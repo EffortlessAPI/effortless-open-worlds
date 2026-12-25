@@ -1196,11 +1196,11 @@
     ],
     "data": []
   },
-  "makesHomeWith": {
+  "homeWith": {
     "Description": "makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
     "schema": [
       {
-        "name": "makesHomeWithId",
+        "name": "homeWithId",
         "datatype": "string",
         "type": "raw",
         "nullable": false,
@@ -1225,11 +1225,11 @@
     ],
     "data": []
   },
-  "isChildAtHomeOf": {
-    "Description": "is a child at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
+  "parentHome": {
+    "Description": "makes their home with their parent: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
     "schema": [
       {
-        "name": "isChildAtHomeOfId",
+        "name": "parentHomeId",
         "datatype": "string",
         "type": "raw",
         "nullable": false,
@@ -1370,11 +1370,11 @@
     ],
     "data": []
   },
-  "isSpouseAtHomeOf": {
-    "Description": "is a spouse at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
+  "spouseHome": {
+    "Description": "makes their home with their spouse: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
     "schema": [
       {
-        "name": "isSpouseAtHomeOfId",
+        "name": "spouseHomeId",
         "datatype": "string",
         "type": "raw",
         "nullable": false,
@@ -2489,13 +2489,13 @@
         "IsAWorking": null,
         "InverseOf": null,
         "SubPropertyOf": null,
-        "ChainFirst": "makesHomeWith",
+        "ChainFirst": "homeWith",
         "ChainSecond": "hasHome",
         "ChainFrom": null
       },
       {
-        "ERBTableId": "makesHomeWith",
-        "TableName": "makesHomeWith",
+        "ERBTableId": "homeWith",
+        "TableName": "homeWith",
         "Description": "makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
         "IsMetaTable": false,
         "IsTenantScoped": null,
@@ -2529,15 +2529,15 @@
         "ChainFrom": null
       },
       {
-        "ERBTableId": "isChildAtHomeOf",
-        "TableName": "isChildAtHomeOf",
-        "Description": "is a child at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
+        "ERBTableId": "parentHome",
+        "TableName": "parentHome",
+        "Description": "makes their home with their parent: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
         "IsMetaTable": false,
         "IsTenantScoped": null,
         "TenantParentTable": null,
         "TenantParentField": null,
         "SortOrder": 22,
-        "Label": "is a child at home of",
+        "Label": "makes their home with their parent",
         "Portrait": null,
         "SubClassOf": null,
         "DisjointWith": null,
@@ -2558,7 +2558,7 @@
         "ValueFormula": null,
         "IsAWorking": null,
         "InverseOf": null,
-        "SubPropertyOf": "makesHomeWith",
+        "SubPropertyOf": "homeWith",
         "ChainFirst": "isChildOf",
         "ChainSecond": null,
         "ChainFrom": "ChildAtHome"
@@ -2704,15 +2704,15 @@
         "ChainFrom": null
       },
       {
-        "ERBTableId": "isSpouseAtHomeOf",
-        "TableName": "isSpouseAtHomeOf",
-        "Description": "is a spouse at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
+        "ERBTableId": "spouseHome",
+        "TableName": "spouseHome",
+        "Description": "makes their home with their spouse: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
         "IsMetaTable": false,
         "IsTenantScoped": null,
         "TenantParentTable": null,
         "TenantParentField": null,
         "SortOrder": 29,
-        "Label": "is a spouse at home of",
+        "Label": "makes their home with their spouse",
         "Portrait": null,
         "SubClassOf": null,
         "DisjointWith": null,
@@ -2733,7 +2733,7 @@
         "ValueFormula": null,
         "IsAWorking": null,
         "InverseOf": null,
-        "SubPropertyOf": "makesHomeWith",
+        "SubPropertyOf": "homeWith",
         "ChainFirst": "isSpouseOf",
         "ChainSecond": null,
         "ChainFrom": "HasNoHomeStated"
@@ -5174,9 +5174,9 @@
         "ChainFrom": null
       },
       {
-        "ERBFieldId": "makesHomeWith.makesHomeWithId",
-        "ERBTable": "makesHomeWith",
-        "FieldName": "makesHomeWithId",
+        "ERBFieldId": "homeWith.homeWithId",
+        "ERBTable": "homeWith",
+        "FieldName": "homeWithId",
         "FieldType": "raw",
         "Datatype": "string",
         "IsPrimaryKey": true,
@@ -5206,8 +5206,8 @@
         "ChainFrom": null
       },
       {
-        "ERBFieldId": "makesHomeWith.Subject",
-        "ERBTable": "makesHomeWith",
+        "ERBFieldId": "homeWith.Subject",
+        "ERBTable": "homeWith",
         "FieldName": "Subject",
         "FieldType": "relationship",
         "Datatype": "string",
@@ -5238,8 +5238,8 @@
         "ChainFrom": null
       },
       {
-        "ERBFieldId": "makesHomeWith.Object",
-        "ERBTable": "makesHomeWith",
+        "ERBFieldId": "homeWith.Object",
+        "ERBTable": "homeWith",
         "FieldName": "Object",
         "FieldType": "relationship",
         "Datatype": "string",
@@ -5270,9 +5270,9 @@
         "ChainFrom": null
       },
       {
-        "ERBFieldId": "isChildAtHomeOf.isChildAtHomeOfId",
-        "ERBTable": "isChildAtHomeOf",
-        "FieldName": "isChildAtHomeOfId",
+        "ERBFieldId": "parentHome.parentHomeId",
+        "ERBTable": "parentHome",
+        "FieldName": "parentHomeId",
         "FieldType": "raw",
         "Datatype": "string",
         "IsPrimaryKey": true,
@@ -5302,8 +5302,8 @@
         "ChainFrom": null
       },
       {
-        "ERBFieldId": "isChildAtHomeOf.Subject",
-        "ERBTable": "isChildAtHomeOf",
+        "ERBFieldId": "parentHome.Subject",
+        "ERBTable": "parentHome",
         "FieldName": "Subject",
         "FieldType": "relationship",
         "Datatype": "string",
@@ -5334,8 +5334,8 @@
         "ChainFrom": null
       },
       {
-        "ERBFieldId": "isChildAtHomeOf.Object",
-        "ERBTable": "isChildAtHomeOf",
+        "ERBFieldId": "parentHome.Object",
+        "ERBTable": "parentHome",
         "FieldName": "Object",
         "FieldType": "relationship",
         "Datatype": "string",
@@ -5750,9 +5750,9 @@
         "ChainFrom": null
       },
       {
-        "ERBFieldId": "isSpouseAtHomeOf.isSpouseAtHomeOfId",
-        "ERBTable": "isSpouseAtHomeOf",
-        "FieldName": "isSpouseAtHomeOfId",
+        "ERBFieldId": "spouseHome.spouseHomeId",
+        "ERBTable": "spouseHome",
+        "FieldName": "spouseHomeId",
         "FieldType": "raw",
         "Datatype": "string",
         "IsPrimaryKey": true,
@@ -5782,8 +5782,8 @@
         "ChainFrom": null
       },
       {
-        "ERBFieldId": "isSpouseAtHomeOf.Subject",
-        "ERBTable": "isSpouseAtHomeOf",
+        "ERBFieldId": "spouseHome.Subject",
+        "ERBTable": "spouseHome",
         "FieldName": "Subject",
         "FieldType": "relationship",
         "Datatype": "string",
@@ -5814,8 +5814,8 @@
         "ChainFrom": null
       },
       {
-        "ERBFieldId": "isSpouseAtHomeOf.Object",
-        "ERBTable": "isSpouseAtHomeOf",
+        "ERBFieldId": "spouseHome.Object",
+        "ERBTable": "spouseHome",
         "FieldName": "Object",
         "FieldType": "relationship",
         "Datatype": "string",

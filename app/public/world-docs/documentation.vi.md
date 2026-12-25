@@ -344,75 +344,6 @@ _ƒ đánh dấu cột được tính._
 
 | Thuật ngữ | Mô tả | Ghi chú diễn giải |
 |------|-------------|-------------------|
-| **Is Child At Home of Links** | isChildAtHomeOf: one row per pair it links. | — |
-| Name | Được tính bằng subject label, tiếp theo là “ is a child at home of ”, tiếp theo là object label. | _The row in words._ |
-| Subject | Thuộc tính đã được định nghĩa. | — |
-| Object | Thuộc tính đã được định nghĩa. | — |
-| Is Stated | Thuộc tính đã được định nghĩa. | — |
-| Reasoning | Thuộc tính đã được định nghĩa. | _The row of Reasoning this row reads its switches from._ |
-| Is Child At Home of is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “child at home of is in”. | _Whether isChildAtHomeOf is part of the ontology._ |
-| Is Child At Home of Stated Here | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “child at home of is in” được bật. | _TRUE when this row states isChildAtHomeOf from Subject to Object._ |
-| Is Child At Home of From is Child At Home of Paths Count | Số lượng is child at home of paths liên quan đến is child at home of links đó. | _How many rows of IsChildAtHomeOfPaths make isChildAtHomeOf true between this row's two ends._ |
-| Is Child At Home of Holds | Đúng khi ít nhất một trong các điều kiện sau đúng: cờ “child at home of stated here” được bật hoặc is child at home of from is child at home of paths count lớn hơn 0. | _TRUE when isChildAtHomeOf holds from Subject to Object: stated here, or made true by a row of another table._ |
-| Makes Home With is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “in”. | _Whether makesHomeWith is part of the ontology._ |
-| Subproperty is on | Đúng khi bản ghi liên kết qua trường “reasoning” là “on”. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Makes Home With Holds | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật, cờ “child at home of is in” được bật, cờ “makes home with is in” được bật, cờ “subproperty is on” được bật và subject khác object. | _TRUE when this row makes makesHomeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
-| Is Child At Home of is Concluded | Đúng khi tất cả các điều kiện sau đều đúng: cờ “child at home of holds” được bật và cờ “stated” không được bật. | _TRUE when isChildAtHomeOf holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | Trường “name” của bản ghi liên kết qua trường “subject”. | _The name of the individual the row begins at._ |
-| Object Label | Trường “name” của bản ghi liên kết qua trường “object”. | _The name of the individual the row ends at._ |
-| Is Child At Home of is Stated and in | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “child at home of is in” được bật. | _TRUE when this row states isChildAtHomeOf and isChildAtHomeOf is part of the ontology._ |
-| Conclusion Count | Được xác định theo thứ tự ưu tiên: 1 nếu cờ “child at home of is concluded” được bật; trong mọi trường hợp còn lại, 0. | _How many conclusions are counted on this row._ |
-| Stated Count | Được xác định theo thứ tự ưu tiên: 1 nếu cờ “child at home of is stated and in” được bật; trong mọi trường hợp còn lại, 0. | _How many facts this row states._ |
-
-<details open>
-<summary>Dữ liệu mẫu</summary>
-
-| Name ƒ | Is Stated | Is Child At Home of is in ƒ | Is Child At Home of Stated Here ƒ | Is Child At Home of From is Child At Home of Paths Count ƒ | Is Child At Home of Holds ƒ | Makes Home With is in ƒ | Subproperty is on ƒ | Makes Home With Holds ƒ | Is Child At Home of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Child At Home of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Cleo is a child at home of Ms. Carter | false | true | — | 0 | — | true | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
-| Donny is a child at home of Martin | false | true | — | 0 | — | true | true | — | — | Donny | Martin | false | 0 | 0 |
-| Martin is a child at home of Otto | false | true | — | 0 | — | true | true | — | — | Martin | Otto | false | 0 | 0 |
-
-_ƒ đánh dấu cột được tính._
-
-</details>
-
-| Thuật ngữ | Mô tả | Ghi chú diễn giải |
-|------|-------------|-------------------|
-| **Is Spouse At Home of Links** | isSpouseAtHomeOf: one row per pair it links. | — |
-| Name | Được tính bằng subject label, tiếp theo là “ is a spouse at home of ”, tiếp theo là object label. | _The row in words._ |
-| Subject | Thuộc tính đã được định nghĩa. | — |
-| Object | Thuộc tính đã được định nghĩa. | — |
-| Is Stated | Thuộc tính đã được định nghĩa. | — |
-| Reasoning | Thuộc tính đã được định nghĩa. | _The row of Reasoning this row reads its switches from._ |
-| Is Spouse At Home of is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “spouse at home of is in”. | _Whether isSpouseAtHomeOf is part of the ontology._ |
-| Is Spouse At Home of Stated Here | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “spouse at home of is in” được bật. | _TRUE when this row states isSpouseAtHomeOf from Subject to Object._ |
-| Is Spouse At Home of From is Spouse At Home of Paths Count | Số lượng is spouse at home of paths liên quan đến is spouse at home of links đó. | _How many rows of IsSpouseAtHomeOfPaths make isSpouseAtHomeOf true between this row's two ends._ |
-| Is Spouse At Home of Holds | Đúng khi ít nhất một trong các điều kiện sau đúng: cờ “spouse at home of stated here” được bật hoặc is spouse at home of from is spouse at home of paths count lớn hơn 0. | _TRUE when isSpouseAtHomeOf holds from Subject to Object: stated here, or made true by a row of another table._ |
-| Makes Home With is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “in”. | _Whether makesHomeWith is part of the ontology._ |
-| Subproperty is on | Đúng khi bản ghi liên kết qua trường “reasoning” là “on”. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Makes Home With Holds | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật, cờ “spouse at home of is in” được bật, cờ “makes home with is in” được bật, cờ “subproperty is on” được bật và subject khác object. | _TRUE when this row makes makesHomeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
-| Is Spouse At Home of is Concluded | Đúng khi tất cả các điều kiện sau đều đúng: cờ “spouse at home of holds” được bật và cờ “stated” không được bật. | _TRUE when isSpouseAtHomeOf holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | Trường “name” của bản ghi liên kết qua trường “subject”. | _The name of the individual the row begins at._ |
-| Object Label | Trường “name” của bản ghi liên kết qua trường “object”. | _The name of the individual the row ends at._ |
-| Is Spouse At Home of is Stated and in | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “spouse at home of is in” được bật. | _TRUE when this row states isSpouseAtHomeOf and isSpouseAtHomeOf is part of the ontology._ |
-| Conclusion Count | Được xác định theo thứ tự ưu tiên: 1 nếu cờ “spouse at home of is concluded” được bật; trong mọi trường hợp còn lại, 0. | _How many conclusions are counted on this row._ |
-| Stated Count | Được xác định theo thứ tự ưu tiên: 1 nếu cờ “spouse at home of is stated and in” được bật; trong mọi trường hợp còn lại, 0. | _How many facts this row states._ |
-
-<details open>
-<summary>Dữ liệu mẫu</summary>
-
-| Name ƒ | Is Stated | Is Spouse At Home of is in ƒ | Is Spouse At Home of Stated Here ƒ | Is Spouse At Home of From is Spouse At Home of Paths Count ƒ | Is Spouse At Home of Holds ƒ | Makes Home With is in ƒ | Subproperty is on ƒ | Makes Home With Holds ƒ | Is Spouse At Home of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Spouse At Home of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara is a spouse at home of Martin | false | true | — | 0 | — | true | true | — | — | Clara | Martin | false | 0 | 0 |
-| Martin is a spouse at home of Clara | false | true | — | 0 | — | true | true | — | — | Martin | Clara | false | 0 | 0 |
-
-_ƒ đánh dấu cột được tính._
-
-</details>
-
-| Thuật ngữ | Mô tả | Ghi chú diễn giải |
-|------|-------------|-------------------|
 | **Lives At Link** | livesAt: one row per pair it links. | — |
 | Name | Được tính bằng subject label, tiếp theo là “ lives at ”, tiếp theo là object label. | _The row in words._ |
 | Subject | Thuộc tính đã được định nghĩa. | — |
@@ -439,6 +370,75 @@ _ƒ đánh dấu cột được tính._
 | Clara lives at 12 Old Mill Rd | false | true | — | 1 | 0 | true | true | Clara | 12 Old Mill Rd | false | 1 | 0 |
 | Clara lives at 14 Old Mill Rd | false | true | — | 0 | 0 | — | — | Clara | 14 Old Mill Rd | false | 0 | 0 |
 | Cleo lives at 3 Market Sq | false | true | — | 1 | 0 | true | true | Cleo | 3 Market Sq | false | 1 | 0 |
+
+_ƒ đánh dấu cột được tính._
+
+</details>
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **Parent Home Link** | parentHome: one row per pair it links. | — |
+| Name | Được tính bằng subject label, tiếp theo là “ makes their home with their parent ”, tiếp theo là object label. | _The row in words._ |
+| Subject | Thuộc tính đã được định nghĩa. | — |
+| Object | Thuộc tính đã được định nghĩa. | — |
+| Is Stated | Thuộc tính đã được định nghĩa. | — |
+| Reasoning | Thuộc tính đã được định nghĩa. | _The row of Reasoning this row reads its switches from._ |
+| Parent Home is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “in”. | _Whether parentHome is part of the ontology._ |
+| Parent Home Stated Here | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “parent home is in” được bật. | _TRUE when this row states parentHome from Subject to Object._ |
+| Parent Home From Parent Home Paths Count | Số lượng parent home paths liên quan đến parent home link đó. | _How many rows of ParentHomePaths make parentHome true between this row's two ends._ |
+| Parent Home Holds | Đúng khi ít nhất một trong các điều kiện sau đúng: cờ “parent home stated here” được bật hoặc parent home from parent home paths count lớn hơn 0. | _TRUE when parentHome holds from Subject to Object: stated here, or made true by a row of another table._ |
+| Home With is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “in”. | _Whether homeWith is part of the ontology._ |
+| Subproperty is on | Đúng khi bản ghi liên kết qua trường “reasoning” là “on”. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Home With Holds | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật, cờ “home with is in” được bật, cờ “parent home is in” được bật, cờ “subproperty is on” được bật và subject khác object. | _TRUE when this row makes homeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Parent Home is Concluded | Đúng khi tất cả các điều kiện sau đều đúng: cờ “parent home holds” được bật và cờ “stated” không được bật. | _TRUE when parentHome holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | Trường “name” của bản ghi liên kết qua trường “subject”. | _The name of the individual the row begins at._ |
+| Object Label | Trường “name” của bản ghi liên kết qua trường “object”. | _The name of the individual the row ends at._ |
+| Parent Home is Stated and in | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “parent home is in” được bật. | _TRUE when this row states parentHome and parentHome is part of the ontology._ |
+| Conclusion Count | Được xác định theo thứ tự ưu tiên: 1 nếu cờ “parent home is concluded” được bật; trong mọi trường hợp còn lại, 0. | _How many conclusions are counted on this row._ |
+| Stated Count | Được xác định theo thứ tự ưu tiên: 1 nếu cờ “parent home is stated and in” được bật; trong mọi trường hợp còn lại, 0. | _How many facts this row states._ |
+
+<details open>
+<summary>Dữ liệu mẫu</summary>
+
+| Name ƒ | Is Stated | Parent Home is in ƒ | Parent Home Stated Here ƒ | Parent Home From Parent Home Paths Count ƒ | Parent Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Parent Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Parent Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cleo makes their home with their parent Ms. Carter | false | true | — | 0 | — | true | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
+| Donny makes their home with their parent Martin | false | true | — | 0 | — | true | true | — | — | Donny | Martin | false | 0 | 0 |
+| Martin makes their home with their parent Otto | false | true | — | 0 | — | true | true | — | — | Martin | Otto | false | 0 | 0 |
+
+_ƒ đánh dấu cột được tính._
+
+</details>
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **Spouse Home Link** | spouseHome: one row per pair it links. | — |
+| Name | Được tính bằng subject label, tiếp theo là “ makes their home with their spouse ”, tiếp theo là object label. | _The row in words._ |
+| Subject | Thuộc tính đã được định nghĩa. | — |
+| Object | Thuộc tính đã được định nghĩa. | — |
+| Is Stated | Thuộc tính đã được định nghĩa. | — |
+| Reasoning | Thuộc tính đã được định nghĩa. | _The row of Reasoning this row reads its switches from._ |
+| Spouse Home is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “in”. | _Whether spouseHome is part of the ontology._ |
+| Spouse Home Stated Here | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “spouse home is in” được bật. | _TRUE when this row states spouseHome from Subject to Object._ |
+| Spouse Home From Spouse Home Paths Count | Số lượng spouse home paths liên quan đến spouse home link đó. | _How many rows of SpouseHomePaths make spouseHome true between this row's two ends._ |
+| Spouse Home Holds | Đúng khi ít nhất một trong các điều kiện sau đúng: cờ “spouse home stated here” được bật hoặc spouse home from spouse home paths count lớn hơn 0. | _TRUE when spouseHome holds from Subject to Object: stated here, or made true by a row of another table._ |
+| Home With is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “in”. | _Whether homeWith is part of the ontology._ |
+| Subproperty is on | Đúng khi bản ghi liên kết qua trường “reasoning” là “on”. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Home With Holds | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật, cờ “home with is in” được bật, cờ “spouse home is in” được bật, cờ “subproperty is on” được bật và subject khác object. | _TRUE when this row makes homeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Spouse Home is Concluded | Đúng khi tất cả các điều kiện sau đều đúng: cờ “spouse home holds” được bật và cờ “stated” không được bật. | _TRUE when spouseHome holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | Trường “name” của bản ghi liên kết qua trường “subject”. | _The name of the individual the row begins at._ |
+| Object Label | Trường “name” của bản ghi liên kết qua trường “object”. | _The name of the individual the row ends at._ |
+| Spouse Home is Stated and in | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “spouse home is in” được bật. | _TRUE when this row states spouseHome and spouseHome is part of the ontology._ |
+| Conclusion Count | Được xác định theo thứ tự ưu tiên: 1 nếu cờ “spouse home is concluded” được bật; trong mọi trường hợp còn lại, 0. | _How many conclusions are counted on this row._ |
+| Stated Count | Được xác định theo thứ tự ưu tiên: 1 nếu cờ “spouse home is stated and in” được bật; trong mọi trường hợp còn lại, 0. | _How many facts this row states._ |
+
+<details open>
+<summary>Dữ liệu mẫu</summary>
+
+| Name ƒ | Is Stated | Spouse Home is in ƒ | Spouse Home Stated Here ƒ | Spouse Home From Spouse Home Paths Count ƒ | Spouse Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Spouse Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Spouse Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara makes their home with their spouse Martin | false | true | — | 0 | — | true | true | — | — | Clara | Martin | false | 0 | 0 |
+| Martin makes their home with their spouse Clara | false | true | — | 0 | — | true | true | — | — | Martin | Clara | false | 0 | 0 |
 
 _ƒ đánh dấu cột được tính._
 
@@ -528,6 +528,45 @@ _ƒ đánh dấu cột được tính._
 
 | Thuật ngữ | Mô tả | Ghi chú diễn giải |
 |------|-------------|-------------------|
+| **Home With Link** | homeWith: one row per pair it links. | — |
+| Name | Được tính bằng subject label, tiếp theo là “ makes their home with ”, tiếp theo là object label. | _The row in words._ |
+| Subject | Thuộc tính đã được định nghĩa. | — |
+| Object | Thuộc tính đã được định nghĩa. | — |
+| Is Stated | Thuộc tính đã được định nghĩa. | — |
+| Reasoning | Thuộc tính đã được định nghĩa. | _The row of Reasoning this row reads its switches from._ |
+| Home With is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “in”. | _Whether homeWith is part of the ontology._ |
+| Home With Stated Here | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “home with is in” được bật. | _TRUE when this row states homeWith from Subject to Object._ |
+| Home With From Parent Home Links Count | Số lượng parent home links liên quan đến home with link đó. | _How many rows of ParentHomeLinks make homeWith true between this row's two ends._ |
+| Home With From Parent Home Paths Count | Số lượng parent home paths liên quan đến home with link đó. | _How many rows of ParentHomePaths make homeWith true between this row's two ends._ |
+| Home With From Spouse Home Links Count | Số lượng spouse home links liên quan đến home with link đó. | _How many rows of SpouseHomeLinks make homeWith true between this row's two ends._ |
+| Home With From Spouse Home Paths Count | Số lượng spouse home paths liên quan đến home with link đó. | _How many rows of SpouseHomePaths make homeWith true between this row's two ends._ |
+| Holds Directly | Đúng khi ít nhất một trong các điều kiện sau đúng: cờ “home with stated here” được bật, home with from parent home links count lớn hơn 0, home with from parent home paths count lớn hơn 0, home with from spouse home links count lớn hơn 0 hoặc home with from spouse home paths count lớn hơn 0. | _TRUE when homeWith holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over._ |
+| Home With Closure | Thuộc tính đã được định nghĩa. | _The transitive closure of homeWith: every pair joined by one or more direct links._ |
+| Home With Reach Count | Số lượng vw home with links closure where holds directly liên quan đến home with link đó. | _1 when the closure of homeWith joins this row's two ends, by any number of links._ |
+| Transitive is on | Đúng khi bản ghi liên kết qua trường “reasoning” là “on”. | _Whether the rule is switched on. Transitive: a transitive property holds over any number of its links._ |
+| Home With Holds | Đúng khi ít nhất một trong các điều kiện sau đúng: cờ “holds directly” được bật hoặc tất cả các điều kiện sau đều đúng: cờ “transitive is on” được bật và home with reach count lớn hơn 0. | _TRUE when homeWith holds between this row's two ends: directly, or over any number of links when the Transitive rule is on._ |
+| Home With is Concluded | Đúng khi tất cả các điều kiện sau đều đúng: cờ “home with holds” được bật và cờ “stated” không được bật. | _TRUE when homeWith holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | Trường “name” của bản ghi liên kết qua trường “subject”. | _The name of the individual the row begins at._ |
+| Object Label | Trường “name” của bản ghi liên kết qua trường “object”. | _The name of the individual the row ends at._ |
+| Home With is Stated and in | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “home with is in” được bật. | _TRUE when this row states homeWith and homeWith is part of the ontology._ |
+| Conclusion Count | Được xác định theo thứ tự ưu tiên: 1 nếu cờ “home with is concluded” được bật; trong mọi trường hợp còn lại, 0. | _How many conclusions are counted on this row._ |
+| Stated Count | Được xác định theo thứ tự ưu tiên: 1 nếu cờ “home with is stated and in” được bật; trong mọi trường hợp còn lại, 0. | _How many facts this row states._ |
+
+<details open>
+<summary>Dữ liệu mẫu</summary>
+
+| Name ƒ | Is Stated | Home With is in ƒ | Home With Stated Here ƒ | Home With From Parent Home Links Count ƒ | Home With From Parent Home Paths Count ƒ | Home With From Spouse Home Links Count ƒ | Home With From Spouse Home Paths Count ƒ | Holds Directly ƒ | Home With Reach Count ƒ | Transitive is on ƒ | Home With Holds ƒ | Home With is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Home With is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara makes their home with Martin | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Martin | false | 0 | 0 |
+| Clara makes their home with Otto | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Otto | false | 0 | 0 |
+| Cleo makes their home with Ms. Carter | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
+
+_ƒ đánh dấu cột được tính._
+
+</details>
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
 | **Is Classmate of Links** | isClassmateOf: one row per pair it links. | — |
 | Name | Được tính bằng subject label, tiếp theo là “ is classmate of ”, tiếp theo là object label. | _The row in words._ |
 | Subject | Thuộc tính đã được định nghĩa. | — |
@@ -546,45 +585,6 @@ _ƒ đánh dấu cột được tính._
 | Is Classmate of is Stated and in | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “classmate of is in” được bật. | _TRUE when this row states isClassmateOf and isClassmateOf is part of the ontology._ |
 | Conclusion Count | Được xác định theo thứ tự ưu tiên: 1 nếu cờ “classmate of is concluded” được bật; trong mọi trường hợp còn lại, 0. | _How many conclusions are counted on this row._ |
 | Stated Count | Được xác định theo thứ tự ưu tiên: 1 nếu cờ “classmate of is stated and in” được bật; trong mọi trường hợp còn lại, 0. | _How many facts this row states._ |
-
-| Thuật ngữ | Mô tả | Ghi chú diễn giải |
-|------|-------------|-------------------|
-| **Makes Home With Link** | makesHomeWith: one row per pair it links. | — |
-| Name | Được tính bằng subject label, tiếp theo là “ makes their home with ”, tiếp theo là object label. | _The row in words._ |
-| Subject | Thuộc tính đã được định nghĩa. | — |
-| Object | Thuộc tính đã được định nghĩa. | — |
-| Is Stated | Thuộc tính đã được định nghĩa. | — |
-| Reasoning | Thuộc tính đã được định nghĩa. | _The row of Reasoning this row reads its switches from._ |
-| Makes Home With is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “in”. | _Whether makesHomeWith is part of the ontology._ |
-| Makes Home With Stated Here | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “makes home with is in” được bật. | _TRUE when this row states makesHomeWith from Subject to Object._ |
-| Makes Home With From is Child At Home of Links Count | Số lượng is child at home of links liên quan đến makes home with link đó. | _How many rows of IsChildAtHomeOfLinks make makesHomeWith true between this row's two ends._ |
-| Makes Home With From is Child At Home of Paths Count | Số lượng is child at home of paths liên quan đến makes home with link đó. | _How many rows of IsChildAtHomeOfPaths make makesHomeWith true between this row's two ends._ |
-| Makes Home With From is Spouse At Home of Links Count | Số lượng is spouse at home of links liên quan đến makes home with link đó. | _How many rows of IsSpouseAtHomeOfLinks make makesHomeWith true between this row's two ends._ |
-| Makes Home With From is Spouse At Home of Paths Count | Số lượng is spouse at home of paths liên quan đến makes home with link đó. | _How many rows of IsSpouseAtHomeOfPaths make makesHomeWith true between this row's two ends._ |
-| Holds Directly | Đúng khi ít nhất một trong các điều kiện sau đúng: cờ “makes home with stated here” được bật, makes home with from is child at home of links count lớn hơn 0, makes home with from is child at home of paths count lớn hơn 0, makes home with from is spouse at home of links count lớn hơn 0 hoặc makes home with from is spouse at home of paths count lớn hơn 0. | _TRUE when makesHomeWith holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over._ |
-| Makes Home With Closure | Thuộc tính đã được định nghĩa. | _The transitive closure of makesHomeWith: every pair joined by one or more direct links._ |
-| Makes Home With Reach Count | Số lượng vw makes home with links closure where holds directly liên quan đến makes home with link đó. | _1 when the closure of makesHomeWith joins this row's two ends, by any number of links._ |
-| Transitive is on | Đúng khi bản ghi liên kết qua trường “reasoning” là “on”. | _Whether the rule is switched on. Transitive: a transitive property holds over any number of its links._ |
-| Makes Home With Holds | Đúng khi ít nhất một trong các điều kiện sau đúng: cờ “holds directly” được bật hoặc tất cả các điều kiện sau đều đúng: cờ “transitive is on” được bật và makes home with reach count lớn hơn 0. | _TRUE when makesHomeWith holds between this row's two ends: directly, or over any number of links when the Transitive rule is on._ |
-| Makes Home With is Concluded | Đúng khi tất cả các điều kiện sau đều đúng: cờ “makes home with holds” được bật và cờ “stated” không được bật. | _TRUE when makesHomeWith holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | Trường “name” của bản ghi liên kết qua trường “subject”. | _The name of the individual the row begins at._ |
-| Object Label | Trường “name” của bản ghi liên kết qua trường “object”. | _The name of the individual the row ends at._ |
-| Makes Home With is Stated and in | Đúng khi tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “makes home with is in” được bật. | _TRUE when this row states makesHomeWith and makesHomeWith is part of the ontology._ |
-| Conclusion Count | Được xác định theo thứ tự ưu tiên: 1 nếu cờ “makes home with is concluded” được bật; trong mọi trường hợp còn lại, 0. | _How many conclusions are counted on this row._ |
-| Stated Count | Được xác định theo thứ tự ưu tiên: 1 nếu cờ “makes home with is stated and in” được bật; trong mọi trường hợp còn lại, 0. | _How many facts this row states._ |
-
-<details open>
-<summary>Dữ liệu mẫu</summary>
-
-| Name ƒ | Is Stated | Makes Home With is in ƒ | Makes Home With Stated Here ƒ | Makes Home With From is Child At Home of Links Count ƒ | Makes Home With From is Child At Home of Paths Count ƒ | Makes Home With From is Spouse At Home of Links Count ƒ | Makes Home With From is Spouse At Home of Paths Count ƒ | Holds Directly ƒ | Makes Home With Reach Count ƒ | Transitive is on ƒ | Makes Home With Holds ƒ | Makes Home With is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Makes Home With is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara makes their home with Martin | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Martin | false | 0 | 0 |
-| Clara makes their home with Otto | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Otto | false | 0 | 0 |
-| Cleo makes their home with Ms. Carter | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
-
-_ƒ đánh dấu cột được tính._
-
-</details>
 
 | Thuật ngữ | Mô tả | Ghi chú diễn giải |
 |------|-------------|-------------------|
@@ -767,19 +767,19 @@ _ƒ đánh dấu cột được tính._
 | Disjoint is on | Thuộc tính đã được định nghĩa. | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
 | Attends is in | Thuộc tính đã được định nghĩa. | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Has Home is in | Thuộc tính đã được định nghĩa. | _Whether hasHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Home With is in | Thuộc tính đã được định nghĩa. | _Whether homeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Ancestor of is in | Thuộc tính đã được định nghĩa. | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Child At Home of is in | Thuộc tính đã được định nghĩa. | _Whether isChildAtHomeOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Child of is in | Thuộc tính đã được định nghĩa. | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Classmate of is in | Thuộc tính đã được định nghĩa. | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Friend of is in | Thuộc tính đã được định nghĩa. | _Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Grandparent of is in | Thuộc tính đã được định nghĩa. | _Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Parent of is in | Thuộc tính đã được định nghĩa. | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Sibling of is in | Thuộc tính đã được định nghĩa. | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Spouse At Home of is in | Thuộc tính đã được định nghĩa. | _Whether isSpouseAtHomeOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Spouse of is in | Thuộc tính đã được định nghĩa. | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Lives At is in | Thuộc tính đã được định nghĩa. | _Whether livesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Makes Home With is in | Thuộc tính đã được định nghĩa. | _Whether makesHomeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Parent Home is in | Thuộc tính đã được định nghĩa. | _Whether parentHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Plays At is in | Thuộc tính đã được định nghĩa. | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Spouse Home is in | Thuộc tính đã được định nghĩa. | _Whether spouseHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Teaches is in | Thuộc tính đã được định nghĩa. | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Teaches At is in | Thuộc tính đã được định nghĩa. | _Whether teachesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Bandstand Class is in | Thuộc tính đã được định nghĩa. | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
@@ -806,13 +806,13 @@ _ƒ đánh dấu cột được tính._
 | Attends Links Stated Count | Giá trị tổng cộng của trường “stated count” trên các attends links liên quan đến reasoning đó. | _How many facts this row states, over every row of AttendsLinks._ |
 | Has Home Links Conclusion Count | Giá trị tổng cộng của trường “conclusion count” trên các has home links liên quan đến reasoning đó. | _How many conclusions are counted on this row, over every row of HasHomeLinks._ |
 | Has Home Links Stated Count | Giá trị tổng cộng của trường “stated count” trên các has home links liên quan đến reasoning đó. | _How many facts this row states, over every row of HasHomeLinks._ |
+| Home With Links Conclusion Count | Giá trị tổng cộng của trường “conclusion count” trên các home with links liên quan đến reasoning đó. | _How many conclusions are counted on this row, over every row of HomeWithLinks._ |
+| Home With Links Stated Count | Giá trị tổng cộng của trường “stated count” trên các home with links liên quan đến reasoning đó. | _How many facts this row states, over every row of HomeWithLinks._ |
 | Individuals Conclusion Count | Giá trị tổng cộng của trường “conclusion count” trên các individuals liên quan đến reasoning đó. | _How many conclusions are counted on this row, over every row of Individuals._ |
 | Individuals Contradiction Count | Giá trị tổng cộng của trường “contradiction count” trên các individuals liên quan đến reasoning đó. | _How many contradictions this row shows, over every row of Individuals._ |
 | Individuals Stated Count | Giá trị tổng cộng của trường “stated count” trên các individuals liên quan đến reasoning đó. | _How many facts this row states, over every row of Individuals._ |
 | Is Ancestor of Links Conclusion Count | Giá trị tổng cộng của trường “conclusion count” trên các is ancestor of links liên quan đến reasoning đó. | _How many conclusions are counted on this row, over every row of IsAncestorOfLinks._ |
 | Is Ancestor of Links Stated Count | Giá trị tổng cộng của trường “stated count” trên các is ancestor of links liên quan đến reasoning đó. | _How many facts this row states, over every row of IsAncestorOfLinks._ |
-| Is Child At Home of Links Conclusion Count | Giá trị tổng cộng của trường “conclusion count” trên các is child at home of links liên quan đến reasoning đó. | _How many conclusions are counted on this row, over every row of IsChildAtHomeOfLinks._ |
-| Is Child At Home of Links Stated Count | Giá trị tổng cộng của trường “stated count” trên các is child at home of links liên quan đến reasoning đó. | _How many facts this row states, over every row of IsChildAtHomeOfLinks._ |
 | Is Classmate of Links Conclusion Count | Giá trị tổng cộng của trường “conclusion count” trên các is classmate of links liên quan đến reasoning đó. | _How many conclusions are counted on this row, over every row of IsClassmateOfLinks._ |
 | Is Classmate of Links Stated Count | Giá trị tổng cộng của trường “stated count” trên các is classmate of links liên quan đến reasoning đó. | _How many facts this row states, over every row of IsClassmateOfLinks._ |
 | Is Friend of Links Conclusion Count | Giá trị tổng cộng của trường “conclusion count” trên các is friend of links liên quan đến reasoning đó. | _How many conclusions are counted on this row, over every row of IsFriendOfLinks._ |
@@ -824,16 +824,16 @@ _ƒ đánh dấu cột được tính._
 | Is Parent of Links Stated Count | Giá trị tổng cộng của trường “stated count” trên các is parent of links liên quan đến reasoning đó. | _How many facts this row states, over every row of IsParentOfLinks._ |
 | Is Sibling of Links Conclusion Count | Giá trị tổng cộng của trường “conclusion count” trên các is sibling of links liên quan đến reasoning đó. | _How many conclusions are counted on this row, over every row of IsSiblingOfLinks._ |
 | Is Sibling of Links Stated Count | Giá trị tổng cộng của trường “stated count” trên các is sibling of links liên quan đến reasoning đó. | _How many facts this row states, over every row of IsSiblingOfLinks._ |
-| Is Spouse At Home of Links Conclusion Count | Giá trị tổng cộng của trường “conclusion count” trên các is spouse at home of links liên quan đến reasoning đó. | _How many conclusions are counted on this row, over every row of IsSpouseAtHomeOfLinks._ |
-| Is Spouse At Home of Links Stated Count | Giá trị tổng cộng của trường “stated count” trên các is spouse at home of links liên quan đến reasoning đó. | _How many facts this row states, over every row of IsSpouseAtHomeOfLinks._ |
 | Is Spouse of Links Conclusion Count | Giá trị tổng cộng của trường “conclusion count” trên các is spouse of links liên quan đến reasoning đó. | _How many conclusions are counted on this row, over every row of IsSpouseOfLinks._ |
 | Is Spouse of Links Stated Count | Giá trị tổng cộng của trường “stated count” trên các is spouse of links liên quan đến reasoning đó. | _How many facts this row states, over every row of IsSpouseOfLinks._ |
 | Lives At Links Conclusion Count | Giá trị tổng cộng của trường “conclusion count” trên các lives at links liên quan đến reasoning đó. | _How many conclusions are counted on this row, over every row of LivesAtLinks._ |
 | Lives At Links Stated Count | Giá trị tổng cộng của trường “stated count” trên các lives at links liên quan đến reasoning đó. | _How many facts this row states, over every row of LivesAtLinks._ |
-| Makes Home With Links Conclusion Count | Giá trị tổng cộng của trường “conclusion count” trên các makes home with links liên quan đến reasoning đó. | _How many conclusions are counted on this row, over every row of MakesHomeWithLinks._ |
-| Makes Home With Links Stated Count | Giá trị tổng cộng của trường “stated count” trên các makes home with links liên quan đến reasoning đó. | _How many facts this row states, over every row of MakesHomeWithLinks._ |
+| Parent Home Links Conclusion Count | Giá trị tổng cộng của trường “conclusion count” trên các parent home links liên quan đến reasoning đó. | _How many conclusions are counted on this row, over every row of ParentHomeLinks._ |
+| Parent Home Links Stated Count | Giá trị tổng cộng của trường “stated count” trên các parent home links liên quan đến reasoning đó. | _How many facts this row states, over every row of ParentHomeLinks._ |
 | Plays At Links Conclusion Count | Giá trị tổng cộng của trường “conclusion count” trên các plays at links liên quan đến reasoning đó. | _How many conclusions are counted on this row, over every row of PlaysAtLinks._ |
 | Plays At Links Stated Count | Giá trị tổng cộng của trường “stated count” trên các plays at links liên quan đến reasoning đó. | _How many facts this row states, over every row of PlaysAtLinks._ |
+| Spouse Home Links Conclusion Count | Giá trị tổng cộng của trường “conclusion count” trên các spouse home links liên quan đến reasoning đó. | _How many conclusions are counted on this row, over every row of SpouseHomeLinks._ |
+| Spouse Home Links Stated Count | Giá trị tổng cộng của trường “stated count” trên các spouse home links liên quan đến reasoning đó. | _How many facts this row states, over every row of SpouseHomeLinks._ |
 | Teaches At Links Conclusion Count | Giá trị tổng cộng của trường “conclusion count” trên các teaches at links liên quan đến reasoning đó. | _How many conclusions are counted on this row, over every row of TeachesAtLinks._ |
 | Teaches At Links Stated Count | Giá trị tổng cộng của trường “stated count” trên các teaches at links liên quan đến reasoning đó. | _How many facts this row states, over every row of TeachesAtLinks._ |
 | Teaches Links Conclusion Count | Giá trị tổng cộng của trường “conclusion count” trên các teaches links liên quan đến reasoning đó. | _How many conclusions are counted on this row, over every row of TeachesLinks._ |
@@ -852,8 +852,8 @@ _ƒ đánh dấu cột được tính._
 | School Member Count | Số lượng individuals liên quan đến reasoning đó, chỉ tính các bản ghi là “school”. | _How many individuals are a School: stated, concluded or by its definition._ |
 | Student Member Count | Số lượng individuals liên quan đến reasoning đó, chỉ tính các bản ghi là “student”. | _How many individuals are a Student: stated, concluded or by its definition._ |
 | Teacher Member Count | Số lượng individuals liên quan đến reasoning đó, chỉ tính các bản ghi là “teacher”. | _How many individuals are a Teacher: stated, concluded or by its definition._ |
-| Count of Stated Facts | Được tính bằng attends links stated count cộng has home links stated count cộng individuals stated count cộng is ancestor of links stated count cộng is child at home of links stated count cộng is classmate of links stated count cộng is friend of links stated count cộng is grandparent of links stated count cộng is parent of links stated count cộng is sibling of links stated count cộng is spouse at home of links stated count cộng is spouse of links stated count cộng lives at links stated count cộng makes home with links stated count cộng plays at links stated count cộng teaches at links stated count cộng teaches links stated count. | _How many facts are stated._ |
-| Count of Conclusions | Được tính bằng attends links conclusion count cộng has home links conclusion count cộng individuals conclusion count cộng is ancestor of links conclusion count cộng is child at home of links conclusion count cộng is classmate of links conclusion count cộng is friend of links conclusion count cộng is grandparent of links conclusion count cộng is parent of links conclusion count cộng is sibling of links conclusion count cộng is spouse at home of links conclusion count cộng is spouse of links conclusion count cộng lives at links conclusion count cộng makes home with links conclusion count cộng plays at links conclusion count cộng teaches at links conclusion count cộng teaches links conclusion count. | _How many facts hold that nobody stated, each counted once._ |
+| Count of Stated Facts | Được tính bằng attends links stated count cộng has home links stated count cộng home with links stated count cộng individuals stated count cộng is ancestor of links stated count cộng is classmate of links stated count cộng is friend of links stated count cộng is grandparent of links stated count cộng is parent of links stated count cộng is sibling of links stated count cộng is spouse of links stated count cộng lives at links stated count cộng parent home links stated count cộng plays at links stated count cộng spouse home links stated count cộng teaches at links stated count cộng teaches links stated count. | _How many facts are stated._ |
+| Count of Conclusions | Được tính bằng attends links conclusion count cộng has home links conclusion count cộng home with links conclusion count cộng individuals conclusion count cộng is ancestor of links conclusion count cộng is classmate of links conclusion count cộng is friend of links conclusion count cộng is grandparent of links conclusion count cộng is parent of links conclusion count cộng is sibling of links conclusion count cộng is spouse of links conclusion count cộng lives at links conclusion count cộng parent home links conclusion count cộng plays at links conclusion count cộng spouse home links conclusion count cộng teaches at links conclusion count cộng teaches links conclusion count. | _How many facts hold that nobody stated, each counted once._ |
 | Count of Contradictions | Được tính bằng individuals contradiction count cộng is parent of links contradiction count. | _How many times two disjoint properties, or two disjoint classes, both hold._ |
 | Count of Violations | Được tính bằng 0. | _How many times an irreflexive property holds of a thing and itself, or an asymmetric one both ways._ |
 | Is Consistent | Đúng khi tất cả các điều kiện sau đều đúng: count of contradictions là 0 và count of violations là 0. | _TRUE when nothing that must not hold does._ |
@@ -861,9 +861,9 @@ _ƒ đánh dấu cột được tính._
 <details open>
 <summary>Dữ liệu mẫu</summary>
 
-| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child At Home of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse At Home of is in | Is Spouse of is in | Lives At is in | Makes Home With is in | Plays At is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Child At Home of Links Conclusion Count ƒ | Is Child At Home of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse At Home of Links Conclusion Count ƒ | Is Spouse At Home of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Makes Home With Links Conclusion Count ƒ | Makes Home With Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
+| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Home With is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Home With Links Conclusion Count ƒ | Home With Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | true | false | true | true | false | true | false | true | true | true | true | true | true | false | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T19:51:00+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 0 | 0 | 1 | 1 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 40 | 0 | 0 | true |
+| true | true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T19:59:27+00:00 | 3 | 0 | 4 | 0 | 8 | 0 | 0 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 40 | 0 | 0 | true |
 
 _ƒ đánh dấu cột được tính._
 
@@ -871,8 +871,8 @@ _ƒ đánh dấu cột được tính._
 
 | Thuật ngữ | Mô tả | Ghi chú diễn giải |
 |------|-------------|-------------------|
-| **Is Spouse At Home of Paths** | isSpouseAtHomeOf: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated. | — |
-| Name | Được tính bằng path start label, tiếp theo là “ is a spouse at home of ”, tiếp theo là path end label. | _The row in words._ |
+| **Spouse Home Path** | spouseHome: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated. | — |
+| Name | Được tính bằng path start label, tiếp theo là “ makes their home with their spouse ”, tiếp theo là path end label. | _The row in words._ |
 | Upper | Thuộc tính đã được định nghĩa. | _The row that makes isSpouseOf true._ |
 | Path Start | Trường “subject” của bản ghi liên kết qua trường “upper”. | _Where the path begins: who the isSpouseOf fact is said of._ |
 | Path End | Trường “object” của bản ghi liên kết qua trường “upper”. | _Where the path ends: what the isSpouseOf fact links to._ |
@@ -881,22 +881,56 @@ _ƒ đánh dấu cột được tính._
 | Meets | Đúng khi path start khác path end. | _Whether the path does not come back to where it began._ |
 | Chain is on | Đúng khi bản ghi liên kết qua trường “reasoning” là “on”. | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
 | Start is Has No Home Stated | Đúng khi bản ghi liên kết qua trường “path start” là “has no home stated”. | _Whether the individual the path begins at (PathStart) is a HasNoHomeStated: the chain is from it._ |
-| Holds | Đúng khi tất cả các điều kiện sau đều đúng: cờ “meets” được bật, cờ “chain is on” được bật, cờ “upper holds” được bật và cờ “start is has no home stated” được bật. | _TRUE when this path makes isSpouseAtHomeOf true from PathStart to PathEnd: the isSpouseOf fact holds, it begins at a HasNoHomeStated, and the Property chain rule is on._ |
-| Is Spouse At Home of is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “spouse at home of is in”. | _Whether isSpouseAtHomeOf is part of the ontology._ |
-| Is Spouse At Home of Holds | Đúng khi tất cả các điều kiện sau đều đúng: cờ “holds” được bật và cờ “spouse at home of is in” được bật. | _TRUE when this row states isSpouseAtHomeOf from PathStart to PathEnd._ |
-| Makes Home With is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “in”. | _Whether makesHomeWith is part of the ontology._ |
+| Holds | Đúng khi tất cả các điều kiện sau đều đúng: cờ “meets” được bật, cờ “chain is on” được bật, cờ “upper holds” được bật và cờ “start is has no home stated” được bật. | _TRUE when this path makes spouseHome true from PathStart to PathEnd: the isSpouseOf fact holds, it begins at a HasNoHomeStated, and the Property chain rule is on._ |
+| Spouse Home is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “in”. | _Whether spouseHome is part of the ontology._ |
+| Spouse Home Holds | Đúng khi tất cả các điều kiện sau đều đúng: cờ “holds” được bật và cờ “spouse home is in” được bật. | _TRUE when this row states spouseHome from PathStart to PathEnd._ |
+| Home With is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “in”. | _Whether homeWith is part of the ontology._ |
 | Subproperty is on | Đúng khi bản ghi liên kết qua trường “reasoning” là “on”. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Makes Home With Holds | Đúng khi tất cả các điều kiện sau đều đúng: cờ “holds” được bật, cờ “spouse at home of is in” được bật, cờ “makes home with is in” được bật, cờ “subproperty is on” được bật và path start khác path end. | _TRUE when this row makes makesHomeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
+| Home With Holds | Đúng khi tất cả các điều kiện sau đều đúng: cờ “holds” được bật, cờ “home with is in” được bật, cờ “spouse home is in” được bật, cờ “subproperty is on” được bật và path start khác path end. | _TRUE when this row makes homeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
 | Path Start Label | Trường “subject label” của bản ghi liên kết qua trường “upper”. | _The name of the individual the path begins at._ |
 | Path End Label | Trường “object label” của bản ghi liên kết qua trường “upper”. | _The name of the individual the path ends at._ |
 
 <details open>
 <summary>Dữ liệu mẫu</summary>
 
-| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Has No Home Stated ƒ | Holds ƒ | Is Spouse At Home of is in ƒ | Is Spouse At Home of Holds ƒ | Makes Home With is in ƒ | Subproperty is on ƒ | Makes Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
+| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Has No Home Stated ƒ | Holds ƒ | Spouse Home is in ƒ | Spouse Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara is a spouse at home of Martin | Clara | Martin | true | true | true | — | — | true | — | true | true | — | Clara | Martin |
-| Martin is a spouse at home of Clara | Martin | Clara | true | true | true | — | — | true | — | true | true | — | Martin | Clara |
+| Clara makes their home with their spouse Martin | Clara | Martin | true | true | true | — | — | true | — | true | true | — | Clara | Martin |
+| Martin makes their home with their spouse Clara | Martin | Clara | true | true | true | — | — | true | — | true | true | — | Martin | Clara |
+
+_ƒ đánh dấu cột được tính._
+
+</details>
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **Parent Home Path** | parentHome: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome. | — |
+| Name | Được tính bằng path start label, tiếp theo là “ makes their home with their parent ”, tiếp theo là path end label. | _The row in words._ |
+| Upper | Thuộc tính đã được định nghĩa. | _The row that makes isChildOf true._ |
+| Path Start | Trường “object” của bản ghi liên kết qua trường “upper”. | _Where the path begins: who the isChildOf fact is said of._ |
+| Path End | Trường “subject” của bản ghi liên kết qua trường “upper”. | _Where the path ends: what the isChildOf fact links to._ |
+| Upper Holds | Đúng khi bản ghi liên kết qua trường “upper” là “child of holds reversed”. | _Whether the isChildOf fact holds._ |
+| Reasoning | Thuộc tính đã được định nghĩa. | _The row of Reasoning this row reads its switches from._ |
+| Meets | Đúng khi path start khác path end. | _Whether the path does not come back to where it began._ |
+| Chain is on | Đúng khi bản ghi liên kết qua trường “reasoning” là “on”. | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
+| Start is Child At Home | Đúng khi bản ghi liên kết qua trường “path start” là “child at home”. | _Whether the individual the path begins at (PathStart) is a ChildAtHome: the chain is from it._ |
+| Holds | Đúng khi tất cả các điều kiện sau đều đúng: cờ “meets” được bật, cờ “chain is on” được bật, cờ “upper holds” được bật và cờ “start is child at home” được bật. | _TRUE when this path makes parentHome true from PathStart to PathEnd: the isChildOf fact holds, it begins at a ChildAtHome, and the Property chain rule is on._ |
+| Parent Home is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “in”. | _Whether parentHome is part of the ontology._ |
+| Parent Home Holds | Đúng khi tất cả các điều kiện sau đều đúng: cờ “holds” được bật và cờ “parent home is in” được bật. | _TRUE when this row states parentHome from PathStart to PathEnd._ |
+| Home With is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “in”. | _Whether homeWith is part of the ontology._ |
+| Subproperty is on | Đúng khi bản ghi liên kết qua trường “reasoning” là “on”. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Home With Holds | Đúng khi tất cả các điều kiện sau đều đúng: cờ “holds” được bật, cờ “home with is in” được bật, cờ “parent home is in” được bật, cờ “subproperty is on” được bật và path start khác path end. | _TRUE when this row makes homeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
+| Path Start Label | Trường “object label” của bản ghi liên kết qua trường “upper”. | _The name of the individual the path begins at._ |
+| Path End Label | Trường “subject label” của bản ghi liên kết qua trường “upper”. | _The name of the individual the path ends at._ |
+
+<details open>
+<summary>Dữ liệu mẫu</summary>
+
+| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Child At Home ƒ | Holds ƒ | Parent Home is in ƒ | Parent Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Donny makes their home with their parent Martin | Donny | Martin | true | true | true | — | — | true | — | true | true | — | Donny | Martin |
+| Cleo makes their home with their parent Ms. Carter | Cleo | MsCarter | true | true | true | — | — | true | — | true | true | — | Cleo | Ms. Carter |
+| Rory makes their home with their parent Ms. Carter | Rory | MsCarter | true | true | true | — | — | true | — | true | true | — | Rory | Ms. Carter |
 
 _ƒ đánh dấu cột được tính._
 
@@ -937,49 +971,15 @@ _ƒ đánh dấu cột được tính._
 
 | Thuật ngữ | Mô tả | Ghi chú diễn giải |
 |------|-------------|-------------------|
-| **Is Child At Home of Paths** | isChildAtHomeOf: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome. | — |
-| Name | Được tính bằng path start label, tiếp theo là “ is a child at home of ”, tiếp theo là path end label. | _The row in words._ |
-| Upper | Thuộc tính đã được định nghĩa. | _The row that makes isChildOf true._ |
-| Path Start | Trường “object” của bản ghi liên kết qua trường “upper”. | _Where the path begins: who the isChildOf fact is said of._ |
-| Path End | Trường “subject” của bản ghi liên kết qua trường “upper”. | _Where the path ends: what the isChildOf fact links to._ |
-| Upper Holds | Đúng khi bản ghi liên kết qua trường “upper” là “child of holds reversed”. | _Whether the isChildOf fact holds._ |
-| Reasoning | Thuộc tính đã được định nghĩa. | _The row of Reasoning this row reads its switches from._ |
-| Meets | Đúng khi path start khác path end. | _Whether the path does not come back to where it began._ |
-| Chain is on | Đúng khi bản ghi liên kết qua trường “reasoning” là “on”. | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
-| Start is Child At Home | Đúng khi bản ghi liên kết qua trường “path start” là “child at home”. | _Whether the individual the path begins at (PathStart) is a ChildAtHome: the chain is from it._ |
-| Holds | Đúng khi tất cả các điều kiện sau đều đúng: cờ “meets” được bật, cờ “chain is on” được bật, cờ “upper holds” được bật và cờ “start is child at home” được bật. | _TRUE when this path makes isChildAtHomeOf true from PathStart to PathEnd: the isChildOf fact holds, it begins at a ChildAtHome, and the Property chain rule is on._ |
-| Is Child At Home of is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “child at home of is in”. | _Whether isChildAtHomeOf is part of the ontology._ |
-| Is Child At Home of Holds | Đúng khi tất cả các điều kiện sau đều đúng: cờ “holds” được bật và cờ “child at home of is in” được bật. | _TRUE when this row states isChildAtHomeOf from PathStart to PathEnd._ |
-| Makes Home With is in | Đúng khi bản ghi liên kết qua trường “reasoning” là “in”. | _Whether makesHomeWith is part of the ontology._ |
-| Subproperty is on | Đúng khi bản ghi liên kết qua trường “reasoning” là “on”. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Makes Home With Holds | Đúng khi tất cả các điều kiện sau đều đúng: cờ “holds” được bật, cờ “child at home of is in” được bật, cờ “makes home with is in” được bật, cờ “subproperty is on” được bật và path start khác path end. | _TRUE when this row makes makesHomeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
-| Path Start Label | Trường “object label” của bản ghi liên kết qua trường “upper”. | _The name of the individual the path begins at._ |
-| Path End Label | Trường “subject label” của bản ghi liên kết qua trường “upper”. | _The name of the individual the path ends at._ |
-
-<details open>
-<summary>Dữ liệu mẫu</summary>
-
-| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Child At Home ƒ | Holds ƒ | Is Child At Home of is in ƒ | Is Child At Home of Holds ƒ | Makes Home With is in ƒ | Subproperty is on ƒ | Makes Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Donny is a child at home of Martin | Donny | Martin | true | true | true | — | — | true | — | true | true | — | Donny | Martin |
-| Cleo is a child at home of Ms. Carter | Cleo | MsCarter | true | true | true | — | — | true | — | true | true | — | Cleo | Ms. Carter |
-| Rory is a child at home of Ms. Carter | Rory | MsCarter | true | true | true | — | — | true | — | true | true | — | Rory | Ms. Carter |
-
-_ƒ đánh dấu cột được tính._
-
-</details>
-
-| Thuật ngữ | Mô tả | Ghi chú diễn giải |
-|------|-------------|-------------------|
-| **Lives At Path** | livesAt: every pair of rows that meet, a makesHomeWith fact then a hasHome fact. A path holds when both do. | — |
+| **Lives At Path** | livesAt: every pair of rows that meet, a homeWith fact then a hasHome fact. A path holds when both do. | — |
 | Name | Được tính bằng path start label, tiếp theo là “ lives at ”, tiếp theo là path end label, tiếp theo là “ through ”, tiếp theo là middle label. | _The row in words._ |
-| Upper | Thuộc tính đã được định nghĩa. | _The row that makes makesHomeWith true._ |
+| Upper | Thuộc tính đã được định nghĩa. | _The row that makes homeWith true._ |
 | Lower | Thuộc tính đã được định nghĩa. | _The row that makes hasHome true._ |
-| Path Start | Trường “subject” của bản ghi liên kết qua trường “upper”. | _Where the path begins: who the makesHomeWith fact is said of._ |
-| Middle | Trường “object” của bản ghi liên kết qua trường “upper”. | _Where the makesHomeWith fact ends._ |
+| Path Start | Trường “subject” của bản ghi liên kết qua trường “upper”. | _Where the path begins: who the homeWith fact is said of._ |
+| Middle | Trường “object” của bản ghi liên kết qua trường “upper”. | _Where the homeWith fact ends._ |
 | Lower Start | Trường “subject” của bản ghi liên kết qua trường “lower”. | _Where the hasHome fact begins._ |
 | Path End | Trường “object” của bản ghi liên kết qua trường “lower”. | _Where the path ends: what the hasHome fact links to._ |
-| Upper Holds | Đúng khi bản ghi liên kết qua trường “upper” thỏa điều kiện “makes home with holds”. | _Whether the makesHomeWith fact holds._ |
+| Upper Holds | Đúng khi bản ghi liên kết qua trường “upper” là “home with holds”. | _Whether the homeWith fact holds._ |
 | Lower Holds | Đúng khi bản ghi liên kết qua trường “lower” có “home holds”. | _Whether the hasHome fact holds._ |
 | Reasoning | Thuộc tính đã được định nghĩa. | _The row of Reasoning this row reads its switches from._ |
 | Meets | Đúng khi tất cả các điều kiện sau đều đúng: middle là lower start và path start khác path end. | _Whether the first fact ends where the second begins, and the path does not come back to where it began._ |
@@ -1047,7 +1047,7 @@ _ƒ đánh dấu cột được tính._
 |---|---|---|---|---|---|---|---|---|---|
 | link | attends | attends | AttendsLinks | Subject | Object | AttendsHolds | IsStated | AttendsIsConcluded | — |
 | link | hasHome | has home | HasHomeLinks | Subject | Object | HasHomeHolds | IsStated | HasHomeIsConcluded | — |
-| link | isAncestorOf | is ancestor of | IsAncestorOfLinks | Subject | Object | IsAncestorOfHolds | IsStated | IsAncestorOfIsConcluded | inverse, subproperty, transitive |
+| link | homeWith | makes their home with | HomeWithLinks | Subject | Object | HomeWithHolds | IsStated | HomeWithIsConcluded | chain, subproperty, transitive |
 
 </details>
 
@@ -1115,20 +1115,20 @@ _ƒ đánh dấu cột được tính._
 - Mỗi **is spouse of links** có thể tham chiếu đến một **individual**
 - Mỗi **attends link** có thể tham chiếu đến một **individual**
 - Mỗi **is ancestor of links** có thể tham chiếu đến một **individual**
-- Mỗi **is child at home of links** có thể tham chiếu đến một **individual**
-- Mỗi **is spouse at home of links** có thể tham chiếu đến một **individual**
 - Mỗi **lives at link** có thể tham chiếu đến một **individual**
+- Mỗi **parent home link** có thể tham chiếu đến một **individual**
+- Mỗi **spouse home link** có thể tham chiếu đến một **individual**
 - Mỗi **is grandparent of links** có thể tham chiếu đến một **individual**
 - Mỗi **is sibling of links** có thể tham chiếu đến một **individual**
 - Mỗi **teaches at link** có thể tham chiếu đến một **individual**
+- Mỗi **home with link** có thể tham chiếu đến một **individual**
 - Mỗi **is classmate of links** có thể tham chiếu đến một **individual**
-- Mỗi **makes home with link** có thể tham chiếu đến một **individual**
 - Mỗi **plays at link** có thể tham chiếu đến một **individual**
 - Mỗi **teaches link** có thể tham chiếu đến một **individual**
-- Mỗi **is spouse at home of paths** có thể tham chiếu đến một **is spouse of links**
+- Mỗi **spouse home path** có thể tham chiếu đến một **is spouse of links**
+- Mỗi **parent home path** có thể tham chiếu đến một **is parent of links**
 - Mỗi **is grandparent of paths** có thể tham chiếu đến một **is parent of links**
-- Mỗi **is child at home of paths** có thể tham chiếu đến một **is parent of links**
-- Mỗi **lives at path** có thể tham chiếu đến một **makes home with link**
+- Mỗi **lives at path** có thể tham chiếu đến một **home with link**
 - Mỗi **lives at path** có thể tham chiếu đến một **has home link**
 - Mỗi **teaches at path** có thể tham chiếu đến một **teaches link**
 - Mỗi **teaches at path** có thể tham chiếu đến một **attends link**
@@ -1147,14 +1147,14 @@ nguồn sự thật duy nhất; các cạnh được suy ra là hệ quả tất
   - **Khoảng cách bước nhảy** của một cặp đến được là độ dài của chuỗi ngắn nhất như vậy
     (bằng 1 đối với cạnh được khẳng định trực tiếp).
   - _The transitive closure of isAncestorOf: every pair joined by one or more direct links._
-- **Makes Home With Closure** — một makes home with link đến được từ một makes home with link khác thông qua quan hệ **makes home with**
-  khi có thể đi từ makes home with link thứ nhất đến makes home with link thứ hai bằng cách lần theo một hoặc nhiều cạnh **makes home with**
+- **Home With Closure** — một home with link đến được từ một home with link khác thông qua quan hệ **home with**
+  khi có thể đi từ home with link thứ nhất đến home with link thứ hai bằng cách lần theo một hoặc nhiều cạnh **home with**
   (mỗi cạnh đi từ trường “subject” đến trường “object”), bất kể đường đi đó được khẳng định trực tiếp hay được suy ra theo tính bắc cầu.
-  - Một cạnh **được khẳng định** khi nó tồn tại trực tiếp trong bảng makes home with links; cạnh đó **được suy ra**
+  - Một cạnh **được khẳng định** khi nó tồn tại trực tiếp trong bảng home with links; cạnh đó **được suy ra**
     khi không có cạnh trực tiếp nào nêu ra nó, nhưng nó là hệ quả của một chuỗi các cạnh được khẳng định.
   - **Khoảng cách bước nhảy** của một cặp đến được là độ dài của chuỗi ngắn nhất như vậy
     (bằng 1 đối với cạnh được khẳng định trực tiếp).
-  - _The transitive closure of makesHomeWith: every pair joined by one or more direct links._
+  - _The transitive closure of homeWith: every pair joined by one or more direct links._
 
 ## 3 Quy tắc tác nghiệp
 
@@ -1343,46 +1343,46 @@ nhưng còn vụng — đó là gợi ý cho một lượt biên tập lại (kh
 | **DR-169 Is Ancestor of is Stated and in** | Mỗi is ancestor of links được coi là “ancestor of is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “ancestor of is in” được bật. |
 | **DR-170 Conclusion Count** | Trường “conclusion count” của mỗi is ancestor of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “ancestor of is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
 | **DR-171 Stated Count** | Trường “stated count” của mỗi is ancestor of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “ancestor of is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-172 Name** | Trường “name” của mỗi is child at home of links được tính bằng subject label, tiếp theo là “ is a child at home of ”, tiếp theo là object label. |
-| **DR-173 Is Child At Home of is in** | Trường “is child at home of is in” của mỗi is child at home of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “child at home of is in”. |
-| **DR-174 Is Child At Home of Stated Here** | Mỗi is child at home of links được coi là “child at home of stated here” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “child at home of is in” được bật. |
-| **DR-175 Is Child At Home of From is Child At Home of Paths Count** | Trường “is child at home of from is child at home of paths count” của mỗi is child at home of links là số lượng is child at home of paths liên quan đến is child at home of links đó. |
-| **DR-176 Is Child At Home of Holds** | Mỗi is child at home of links được coi là “child at home of holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “child at home of stated here” được bật hoặc is child at home of from is child at home of paths count lớn hơn 0. |
-| **DR-177 Makes Home With is in** | Trường “makes home with is in” của mỗi is child at home of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
-| **DR-178 Subproperty is on** | Trường “subproperty is on” của mỗi is child at home of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-179 Makes Home With Holds** | Mỗi is child at home of links được coi là thỏa điều kiện “makes home with holds” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật, cờ “child at home of is in” được bật, cờ “makes home with is in” được bật, cờ “subproperty is on” được bật và subject khác object. |
-| **DR-180 Is Child At Home of is Concluded** | Mỗi is child at home of links được coi là “child at home of is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “child at home of holds” được bật và cờ “stated” không được bật. |
-| **DR-181 Subject Label** | Trường “subject label” của mỗi is child at home of links là trường “name” của bản ghi liên kết qua trường “subject”. |
-| **DR-182 Object Label** | Trường “object label” của mỗi is child at home of links là trường “name” của bản ghi liên kết qua trường “object”. |
-| **DR-183 Is Child At Home of is Stated and in** | Mỗi is child at home of links được coi là “child at home of is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “child at home of is in” được bật. |
-| **DR-184 Conclusion Count** | Trường “conclusion count” của mỗi is child at home of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “child at home of is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-185 Stated Count** | Trường “stated count” của mỗi is child at home of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “child at home of is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-186 Name** | Trường “name” của mỗi is spouse at home of links được tính bằng subject label, tiếp theo là “ is a spouse at home of ”, tiếp theo là object label. |
-| **DR-187 Is Spouse At Home of is in** | Trường “is spouse at home of is in” của mỗi is spouse at home of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “spouse at home of is in”. |
-| **DR-188 Is Spouse At Home of Stated Here** | Mỗi is spouse at home of links được coi là “spouse at home of stated here” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “spouse at home of is in” được bật. |
-| **DR-189 Is Spouse At Home of From is Spouse At Home of Paths Count** | Trường “is spouse at home of from is spouse at home of paths count” của mỗi is spouse at home of links là số lượng is spouse at home of paths liên quan đến is spouse at home of links đó. |
-| **DR-190 Is Spouse At Home of Holds** | Mỗi is spouse at home of links được coi là “spouse at home of holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “spouse at home of stated here” được bật hoặc is spouse at home of from is spouse at home of paths count lớn hơn 0. |
-| **DR-191 Makes Home With is in** | Trường “makes home with is in” của mỗi is spouse at home of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
-| **DR-192 Subproperty is on** | Trường “subproperty is on” của mỗi is spouse at home of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-193 Makes Home With Holds** | Mỗi is spouse at home of links được coi là thỏa điều kiện “makes home with holds” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật, cờ “spouse at home of is in” được bật, cờ “makes home with is in” được bật, cờ “subproperty is on” được bật và subject khác object. |
-| **DR-194 Is Spouse At Home of is Concluded** | Mỗi is spouse at home of links được coi là “spouse at home of is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “spouse at home of holds” được bật và cờ “stated” không được bật. |
-| **DR-195 Subject Label** | Trường “subject label” của mỗi is spouse at home of links là trường “name” của bản ghi liên kết qua trường “subject”. |
-| **DR-196 Object Label** | Trường “object label” của mỗi is spouse at home of links là trường “name” của bản ghi liên kết qua trường “object”. |
-| **DR-197 Is Spouse At Home of is Stated and in** | Mỗi is spouse at home of links được coi là “spouse at home of is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “spouse at home of is in” được bật. |
-| **DR-198 Conclusion Count** | Trường “conclusion count” của mỗi is spouse at home of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “spouse at home of is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-199 Stated Count** | Trường “stated count” của mỗi is spouse at home of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “spouse at home of is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-200 Name** | Trường “name” của mỗi lives at link được tính bằng subject label, tiếp theo là “ lives at ”, tiếp theo là object label. |
-| **DR-201 Lives At is in** | Trường “lives at is in” của mỗi lives at link có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
-| **DR-202 Lives At Stated Here** | Mỗi lives at link được coi là thỏa điều kiện “lives at stated here” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “lives at is in” được bật. |
-| **DR-203 Lives At From Has Home Links Count** | Trường “lives at from has home links count” của mỗi lives at link là số lượng has home links liên quan đến lives at link đó. |
-| **DR-204 Lives At From Lives At Paths Count** | Trường “lives at from lives at paths count” của mỗi lives at link là số lượng lives at paths liên quan đến lives at link đó. |
-| **DR-205 Lives At Holds** | Mỗi lives at link được coi là thỏa điều kiện “lives at holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “lives at stated here” được bật, lives at from has home links count lớn hơn 0 hoặc lives at from lives at paths count lớn hơn 0. |
-| **DR-206 Lives At is Concluded** | Mỗi lives at link được coi là thỏa điều kiện “lives at is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “lives at holds” được bật và cờ “stated” không được bật. |
-| **DR-207 Subject Label** | Trường “subject label” của mỗi lives at link là trường “name” của bản ghi liên kết qua trường “subject”. |
-| **DR-208 Object Label** | Trường “object label” của mỗi lives at link là trường “name” của bản ghi liên kết qua trường “object”. |
-| **DR-209 Lives At is Stated and in** | Mỗi lives at link được coi là thỏa điều kiện “lives at is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “lives at is in” được bật. |
-| **DR-210 Conclusion Count** | Trường “conclusion count” của mỗi lives at link được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “lives at is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-211 Stated Count** | Trường “stated count” của mỗi lives at link được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “lives at is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-172 Name** | Trường “name” của mỗi lives at link được tính bằng subject label, tiếp theo là “ lives at ”, tiếp theo là object label. |
+| **DR-173 Lives At is in** | Trường “lives at is in” của mỗi lives at link có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
+| **DR-174 Lives At Stated Here** | Mỗi lives at link được coi là thỏa điều kiện “lives at stated here” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “lives at is in” được bật. |
+| **DR-175 Lives At From Has Home Links Count** | Trường “lives at from has home links count” của mỗi lives at link là số lượng has home links liên quan đến lives at link đó. |
+| **DR-176 Lives At From Lives At Paths Count** | Trường “lives at from lives at paths count” của mỗi lives at link là số lượng lives at paths liên quan đến lives at link đó. |
+| **DR-177 Lives At Holds** | Mỗi lives at link được coi là thỏa điều kiện “lives at holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “lives at stated here” được bật, lives at from has home links count lớn hơn 0 hoặc lives at from lives at paths count lớn hơn 0. |
+| **DR-178 Lives At is Concluded** | Mỗi lives at link được coi là thỏa điều kiện “lives at is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “lives at holds” được bật và cờ “stated” không được bật. |
+| **DR-179 Subject Label** | Trường “subject label” của mỗi lives at link là trường “name” của bản ghi liên kết qua trường “subject”. |
+| **DR-180 Object Label** | Trường “object label” của mỗi lives at link là trường “name” của bản ghi liên kết qua trường “object”. |
+| **DR-181 Lives At is Stated and in** | Mỗi lives at link được coi là thỏa điều kiện “lives at is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “lives at is in” được bật. |
+| **DR-182 Conclusion Count** | Trường “conclusion count” của mỗi lives at link được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “lives at is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-183 Stated Count** | Trường “stated count” của mỗi lives at link được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “lives at is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-184 Name** | Trường “name” của mỗi parent home link được tính bằng subject label, tiếp theo là “ makes their home with their parent ”, tiếp theo là object label. |
+| **DR-185 Parent Home is in** | Trường “parent home is in” của mỗi parent home link có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
+| **DR-186 Parent Home Stated Here** | Mỗi parent home link được đánh dấu là “parent home stated here” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “parent home is in” được bật. |
+| **DR-187 Parent Home From Parent Home Paths Count** | Trường “parent home from parent home paths count” của mỗi parent home link là số lượng parent home paths liên quan đến parent home link đó. |
+| **DR-188 Parent Home Holds** | Mỗi parent home link được đánh dấu là “parent home holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “parent home stated here” được bật hoặc parent home from parent home paths count lớn hơn 0. |
+| **DR-189 Home With is in** | Trường “home with is in” của mỗi parent home link có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
+| **DR-190 Subproperty is on** | Trường “subproperty is on” của mỗi parent home link có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-191 Home With Holds** | Mỗi parent home link được đánh dấu là “home with holds” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật, cờ “home with is in” được bật, cờ “parent home is in” được bật, cờ “subproperty is on” được bật và subject khác object. |
+| **DR-192 Parent Home is Concluded** | Mỗi parent home link được đánh dấu là “parent home is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “parent home holds” được bật và cờ “stated” không được bật. |
+| **DR-193 Subject Label** | Trường “subject label” của mỗi parent home link là trường “name” của bản ghi liên kết qua trường “subject”. |
+| **DR-194 Object Label** | Trường “object label” của mỗi parent home link là trường “name” của bản ghi liên kết qua trường “object”. |
+| **DR-195 Parent Home is Stated and in** | Mỗi parent home link được đánh dấu là “parent home is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “parent home is in” được bật. |
+| **DR-196 Conclusion Count** | Trường “conclusion count” của mỗi parent home link được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “parent home is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-197 Stated Count** | Trường “stated count” của mỗi parent home link được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “parent home is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-198 Name** | Trường “name” của mỗi spouse home link được tính bằng subject label, tiếp theo là “ makes their home with their spouse ”, tiếp theo là object label. |
+| **DR-199 Spouse Home is in** | Trường “spouse home is in” của mỗi spouse home link có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
+| **DR-200 Spouse Home Stated Here** | Mỗi spouse home link được đánh dấu là “spouse home stated here” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “spouse home is in” được bật. |
+| **DR-201 Spouse Home From Spouse Home Paths Count** | Trường “spouse home from spouse home paths count” của mỗi spouse home link là số lượng spouse home paths liên quan đến spouse home link đó. |
+| **DR-202 Spouse Home Holds** | Mỗi spouse home link được đánh dấu là “spouse home holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “spouse home stated here” được bật hoặc spouse home from spouse home paths count lớn hơn 0. |
+| **DR-203 Home With is in** | Trường “home with is in” của mỗi spouse home link có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
+| **DR-204 Subproperty is on** | Trường “subproperty is on” của mỗi spouse home link có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-205 Home With Holds** | Mỗi spouse home link được đánh dấu là “home with holds” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật, cờ “home with is in” được bật, cờ “spouse home is in” được bật, cờ “subproperty is on” được bật và subject khác object. |
+| **DR-206 Spouse Home is Concluded** | Mỗi spouse home link được đánh dấu là “spouse home is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “spouse home holds” được bật và cờ “stated” không được bật. |
+| **DR-207 Subject Label** | Trường “subject label” của mỗi spouse home link là trường “name” của bản ghi liên kết qua trường “subject”. |
+| **DR-208 Object Label** | Trường “object label” của mỗi spouse home link là trường “name” của bản ghi liên kết qua trường “object”. |
+| **DR-209 Spouse Home is Stated and in** | Mỗi spouse home link được đánh dấu là “spouse home is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “spouse home is in” được bật. |
+| **DR-210 Conclusion Count** | Trường “conclusion count” của mỗi spouse home link được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “spouse home is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-211 Stated Count** | Trường “stated count” của mỗi spouse home link được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “spouse home is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
 | **DR-212 Name** | Trường “name” của mỗi is grandparent of links được tính bằng subject label, tiếp theo là “ is grandparent of ”, tiếp theo là object label. |
 | **DR-213 Is Grandparent of is in** | Trường “is grandparent of is in” của mỗi is grandparent of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “grandparent of is in”. |
 | **DR-214 Is Grandparent of Stated Here** | Mỗi is grandparent of links được coi là “grandparent of stated here” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “grandparent of is in” được bật. |
@@ -1418,36 +1418,36 @@ nhưng còn vụng — đó là gợi ý cho một lượt biên tập lại (kh
 | **DR-244 Teaches At is Stated and in** | Mỗi teaches at link được coi là thỏa điều kiện “teaches at is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “teaches at is in” được bật. |
 | **DR-245 Conclusion Count** | Trường “conclusion count” của mỗi teaches at link được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “teaches at is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
 | **DR-246 Stated Count** | Trường “stated count” của mỗi teaches at link được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “teaches at is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-247 Name** | Trường “name” của mỗi is classmate of links được tính bằng subject label, tiếp theo là “ is classmate of ”, tiếp theo là object label. |
-| **DR-248 Is Classmate of is in** | Trường “is classmate of is in” của mỗi is classmate of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “classmate of is in”. |
-| **DR-249 Is Classmate of Stated Here** | Mỗi is classmate of links được coi là “classmate of stated here” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “classmate of is in” được bật. |
-| **DR-250 Symmetric is on** | Trường “symmetric is on” của mỗi is classmate of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-251 Is Classmate of Holds Reversed** | Mỗi is classmate of links được coi là “classmate of holds reversed” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật, cờ “classmate of is in” được bật, cờ “symmetric is on” được bật và subject khác object. |
-| **DR-252 Is Classmate of From is Classmate of Links Reversed Count** | Trường “is classmate of from is classmate of links reversed count” của mỗi is classmate of links là số lượng is classmate of links liên quan đến is classmate of links đó. |
-| **DR-253 Is Classmate of Holds** | Mỗi is classmate of links được coi là “classmate of holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “classmate of stated here” được bật hoặc is classmate of from is classmate of links reversed count lớn hơn 0. |
-| **DR-254 Is Classmate of is Concluded** | Mỗi is classmate of links được coi là “classmate of is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “classmate of holds” được bật và cờ “stated” không được bật. |
-| **DR-255 Subject Label** | Trường “subject label” của mỗi is classmate of links là trường “name” của bản ghi liên kết qua trường “subject”. |
-| **DR-256 Object Label** | Trường “object label” của mỗi is classmate of links là trường “name” của bản ghi liên kết qua trường “object”. |
-| **DR-257 Is Classmate of is Stated and in** | Mỗi is classmate of links được coi là “classmate of is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “classmate of is in” được bật. |
-| **DR-258 Conclusion Count** | Trường “conclusion count” của mỗi is classmate of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “classmate of is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-259 Stated Count** | Trường “stated count” của mỗi is classmate of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “classmate of is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-260 Name** | Trường “name” của mỗi makes home with link được tính bằng subject label, tiếp theo là “ makes their home with ”, tiếp theo là object label. |
-| **DR-261 Makes Home With is in** | Trường “makes home with is in” của mỗi makes home with link có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
-| **DR-262 Makes Home With Stated Here** | Mỗi makes home with link được coi là thỏa điều kiện “makes home with stated here” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “makes home with is in” được bật. |
-| **DR-263 Makes Home With From is Child At Home of Links Count** | Trường “makes home with from is child at home of links count” của mỗi makes home with link là số lượng is child at home of links liên quan đến makes home with link đó. |
-| **DR-264 Makes Home With From is Child At Home of Paths Count** | Trường “makes home with from is child at home of paths count” của mỗi makes home with link là số lượng is child at home of paths liên quan đến makes home with link đó. |
-| **DR-265 Makes Home With From is Spouse At Home of Links Count** | Trường “makes home with from is spouse at home of links count” của mỗi makes home with link là số lượng is spouse at home of links liên quan đến makes home with link đó. |
-| **DR-266 Makes Home With From is Spouse At Home of Paths Count** | Trường “makes home with from is spouse at home of paths count” của mỗi makes home with link là số lượng is spouse at home of paths liên quan đến makes home with link đó. |
-| **DR-267 Holds Directly** | Mỗi makes home with link được coi là thỏa điều kiện “holds directly” nếu ít nhất một trong các điều kiện sau đúng: cờ “makes home with stated here” được bật, makes home with from is child at home of links count lớn hơn 0, makes home with from is child at home of paths count lớn hơn 0, makes home with from is spouse at home of links count lớn hơn 0 hoặc makes home with from is spouse at home of paths count lớn hơn 0. |
-| **DR-268 Makes Home With Reach Count** | Trường “makes home with reach count” của mỗi makes home with link là số lượng vw makes home with links closure where holds directly liên quan đến makes home with link đó. |
-| **DR-269 Transitive is on** | Trường “transitive is on” của mỗi makes home with link có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-270 Makes Home With Holds** | Mỗi makes home with link được coi là thỏa điều kiện “makes home with holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “holds directly” được bật hoặc tất cả các điều kiện sau đều đúng: cờ “transitive is on” được bật và makes home with reach count lớn hơn 0. |
-| **DR-271 Makes Home With is Concluded** | Mỗi makes home with link được coi là thỏa điều kiện “makes home with is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “makes home with holds” được bật và cờ “stated” không được bật. |
-| **DR-272 Subject Label** | Trường “subject label” của mỗi makes home with link là trường “name” của bản ghi liên kết qua trường “subject”. |
-| **DR-273 Object Label** | Trường “object label” của mỗi makes home with link là trường “name” của bản ghi liên kết qua trường “object”. |
-| **DR-274 Makes Home With is Stated and in** | Mỗi makes home with link được coi là thỏa điều kiện “makes home with is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “makes home with is in” được bật. |
-| **DR-275 Conclusion Count** | Trường “conclusion count” của mỗi makes home with link được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “makes home with is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
-| **DR-276 Stated Count** | Trường “stated count” của mỗi makes home with link được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “makes home with is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-247 Name** | Trường “name” của mỗi home with link được tính bằng subject label, tiếp theo là “ makes their home with ”, tiếp theo là object label. |
+| **DR-248 Home With is in** | Trường “home with is in” của mỗi home with link có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
+| **DR-249 Home With Stated Here** | Mỗi home with link được đánh dấu là “home with stated here” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “home with is in” được bật. |
+| **DR-250 Home With From Parent Home Links Count** | Trường “home with from parent home links count” của mỗi home with link là số lượng parent home links liên quan đến home with link đó. |
+| **DR-251 Home With From Parent Home Paths Count** | Trường “home with from parent home paths count” của mỗi home with link là số lượng parent home paths liên quan đến home with link đó. |
+| **DR-252 Home With From Spouse Home Links Count** | Trường “home with from spouse home links count” của mỗi home with link là số lượng spouse home links liên quan đến home with link đó. |
+| **DR-253 Home With From Spouse Home Paths Count** | Trường “home with from spouse home paths count” của mỗi home with link là số lượng spouse home paths liên quan đến home with link đó. |
+| **DR-254 Holds Directly** | Mỗi home with link được coi là thỏa điều kiện “holds directly” nếu ít nhất một trong các điều kiện sau đúng: cờ “home with stated here” được bật, home with from parent home links count lớn hơn 0, home with from parent home paths count lớn hơn 0, home with from spouse home links count lớn hơn 0 hoặc home with from spouse home paths count lớn hơn 0. |
+| **DR-255 Home With Reach Count** | Trường “home with reach count” của mỗi home with link là số lượng vw home with links closure where holds directly liên quan đến home with link đó. |
+| **DR-256 Transitive is on** | Trường “transitive is on” của mỗi home with link có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-257 Home With Holds** | Mỗi home with link được đánh dấu là “home with holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “holds directly” được bật hoặc tất cả các điều kiện sau đều đúng: cờ “transitive is on” được bật và home with reach count lớn hơn 0. |
+| **DR-258 Home With is Concluded** | Mỗi home with link được đánh dấu là “home with is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “home with holds” được bật và cờ “stated” không được bật. |
+| **DR-259 Subject Label** | Trường “subject label” của mỗi home with link là trường “name” của bản ghi liên kết qua trường “subject”. |
+| **DR-260 Object Label** | Trường “object label” của mỗi home with link là trường “name” của bản ghi liên kết qua trường “object”. |
+| **DR-261 Home With is Stated and in** | Mỗi home with link được đánh dấu là “home with is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “home with is in” được bật. |
+| **DR-262 Conclusion Count** | Trường “conclusion count” của mỗi home with link được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “home with is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-263 Stated Count** | Trường “stated count” của mỗi home with link được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “home with is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-264 Name** | Trường “name” của mỗi is classmate of links được tính bằng subject label, tiếp theo là “ is classmate of ”, tiếp theo là object label. |
+| **DR-265 Is Classmate of is in** | Trường “is classmate of is in” của mỗi is classmate of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “classmate of is in”. |
+| **DR-266 Is Classmate of Stated Here** | Mỗi is classmate of links được coi là “classmate of stated here” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “classmate of is in” được bật. |
+| **DR-267 Symmetric is on** | Trường “symmetric is on” của mỗi is classmate of links có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-268 Is Classmate of Holds Reversed** | Mỗi is classmate of links được coi là “classmate of holds reversed” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật, cờ “classmate of is in” được bật, cờ “symmetric is on” được bật và subject khác object. |
+| **DR-269 Is Classmate of From is Classmate of Links Reversed Count** | Trường “is classmate of from is classmate of links reversed count” của mỗi is classmate of links là số lượng is classmate of links liên quan đến is classmate of links đó. |
+| **DR-270 Is Classmate of Holds** | Mỗi is classmate of links được coi là “classmate of holds” nếu ít nhất một trong các điều kiện sau đúng: cờ “classmate of stated here” được bật hoặc is classmate of from is classmate of links reversed count lớn hơn 0. |
+| **DR-271 Is Classmate of is Concluded** | Mỗi is classmate of links được coi là “classmate of is concluded” nếu tất cả các điều kiện sau đều đúng: cờ “classmate of holds” được bật và cờ “stated” không được bật. |
+| **DR-272 Subject Label** | Trường “subject label” của mỗi is classmate of links là trường “name” của bản ghi liên kết qua trường “subject”. |
+| **DR-273 Object Label** | Trường “object label” của mỗi is classmate of links là trường “name” của bản ghi liên kết qua trường “object”. |
+| **DR-274 Is Classmate of is Stated and in** | Mỗi is classmate of links được coi là “classmate of is stated and in” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “classmate of is in” được bật. |
+| **DR-275 Conclusion Count** | Trường “conclusion count” của mỗi is classmate of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “classmate of is concluded” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
+| **DR-276 Stated Count** | Trường “stated count” của mỗi is classmate of links được xác định theo thứ tự ưu tiên sau:<br>1. 1, nếu cờ “classmate of is stated and in” được bật;<br>2. trong mọi trường hợp còn lại, 0. |
 | **DR-277 Name** | Trường “name” của mỗi plays at link được tính bằng subject label, tiếp theo là “ plays at ”, tiếp theo là object label. |
 | **DR-278 Plays At is in** | Trường “plays at is in” của mỗi plays at link có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
 | **DR-279 Plays At Holds** | Mỗi plays at link được coi là thỏa điều kiện “plays at holds” nếu tất cả các điều kiện sau đều đúng: cờ “stated” được bật và cờ “plays at is in” được bật. |
@@ -1471,13 +1471,13 @@ nhưng còn vụng — đó là gợi ý cho một lượt biên tập lại (kh
 | **DR-297 Attends Links Stated Count** | Trường “attends links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các attends links liên quan đến reasoning đó. |
 | **DR-298 Has Home Links Conclusion Count** | Trường “has home links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các has home links liên quan đến reasoning đó. |
 | **DR-299 Has Home Links Stated Count** | Trường “has home links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các has home links liên quan đến reasoning đó. |
-| **DR-300 Individuals Conclusion Count** | Trường “individuals conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các individuals liên quan đến reasoning đó. |
-| **DR-301 Individuals Contradiction Count** | Trường “individuals contradiction count” của mỗi reasoning là giá trị tổng cộng của trường “contradiction count” trên các individuals liên quan đến reasoning đó. |
-| **DR-302 Individuals Stated Count** | Trường “individuals stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các individuals liên quan đến reasoning đó. |
-| **DR-303 Is Ancestor of Links Conclusion Count** | Trường “is ancestor of links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các is ancestor of links liên quan đến reasoning đó. |
-| **DR-304 Is Ancestor of Links Stated Count** | Trường “is ancestor of links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các is ancestor of links liên quan đến reasoning đó. |
-| **DR-305 Is Child At Home of Links Conclusion Count** | Trường “is child at home of links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các is child at home of links liên quan đến reasoning đó. |
-| **DR-306 Is Child At Home of Links Stated Count** | Trường “is child at home of links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các is child at home of links liên quan đến reasoning đó. |
+| **DR-300 Home With Links Conclusion Count** | Trường “home with links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các home with links liên quan đến reasoning đó. |
+| **DR-301 Home With Links Stated Count** | Trường “home with links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các home with links liên quan đến reasoning đó. |
+| **DR-302 Individuals Conclusion Count** | Trường “individuals conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các individuals liên quan đến reasoning đó. |
+| **DR-303 Individuals Contradiction Count** | Trường “individuals contradiction count” của mỗi reasoning là giá trị tổng cộng của trường “contradiction count” trên các individuals liên quan đến reasoning đó. |
+| **DR-304 Individuals Stated Count** | Trường “individuals stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các individuals liên quan đến reasoning đó. |
+| **DR-305 Is Ancestor of Links Conclusion Count** | Trường “is ancestor of links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các is ancestor of links liên quan đến reasoning đó. |
+| **DR-306 Is Ancestor of Links Stated Count** | Trường “is ancestor of links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các is ancestor of links liên quan đến reasoning đó. |
 | **DR-307 Is Classmate of Links Conclusion Count** | Trường “is classmate of links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các is classmate of links liên quan đến reasoning đó. |
 | **DR-308 Is Classmate of Links Stated Count** | Trường “is classmate of links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các is classmate of links liên quan đến reasoning đó. |
 | **DR-309 Is Friend of Links Conclusion Count** | Trường “is friend of links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các is friend of links liên quan đến reasoning đó. |
@@ -1489,16 +1489,16 @@ nhưng còn vụng — đó là gợi ý cho một lượt biên tập lại (kh
 | **DR-315 Is Parent of Links Stated Count** | Trường “is parent of links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các is parent of links liên quan đến reasoning đó. |
 | **DR-316 Is Sibling of Links Conclusion Count** | Trường “is sibling of links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các is sibling of links liên quan đến reasoning đó. |
 | **DR-317 Is Sibling of Links Stated Count** | Trường “is sibling of links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các is sibling of links liên quan đến reasoning đó. |
-| **DR-318 Is Spouse At Home of Links Conclusion Count** | Trường “is spouse at home of links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các is spouse at home of links liên quan đến reasoning đó. |
-| **DR-319 Is Spouse At Home of Links Stated Count** | Trường “is spouse at home of links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các is spouse at home of links liên quan đến reasoning đó. |
-| **DR-320 Is Spouse of Links Conclusion Count** | Trường “is spouse of links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các is spouse of links liên quan đến reasoning đó. |
-| **DR-321 Is Spouse of Links Stated Count** | Trường “is spouse of links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các is spouse of links liên quan đến reasoning đó. |
-| **DR-322 Lives At Links Conclusion Count** | Trường “lives at links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các lives at links liên quan đến reasoning đó. |
-| **DR-323 Lives At Links Stated Count** | Trường “lives at links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các lives at links liên quan đến reasoning đó. |
-| **DR-324 Makes Home With Links Conclusion Count** | Trường “makes home with links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các makes home with links liên quan đến reasoning đó. |
-| **DR-325 Makes Home With Links Stated Count** | Trường “makes home with links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các makes home with links liên quan đến reasoning đó. |
-| **DR-326 Plays At Links Conclusion Count** | Trường “plays at links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các plays at links liên quan đến reasoning đó. |
-| **DR-327 Plays At Links Stated Count** | Trường “plays at links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các plays at links liên quan đến reasoning đó. |
+| **DR-318 Is Spouse of Links Conclusion Count** | Trường “is spouse of links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các is spouse of links liên quan đến reasoning đó. |
+| **DR-319 Is Spouse of Links Stated Count** | Trường “is spouse of links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các is spouse of links liên quan đến reasoning đó. |
+| **DR-320 Lives At Links Conclusion Count** | Trường “lives at links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các lives at links liên quan đến reasoning đó. |
+| **DR-321 Lives At Links Stated Count** | Trường “lives at links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các lives at links liên quan đến reasoning đó. |
+| **DR-322 Parent Home Links Conclusion Count** | Trường “parent home links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các parent home links liên quan đến reasoning đó. |
+| **DR-323 Parent Home Links Stated Count** | Trường “parent home links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các parent home links liên quan đến reasoning đó. |
+| **DR-324 Plays At Links Conclusion Count** | Trường “plays at links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các plays at links liên quan đến reasoning đó. |
+| **DR-325 Plays At Links Stated Count** | Trường “plays at links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các plays at links liên quan đến reasoning đó. |
+| **DR-326 Spouse Home Links Conclusion Count** | Trường “spouse home links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các spouse home links liên quan đến reasoning đó. |
+| **DR-327 Spouse Home Links Stated Count** | Trường “spouse home links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các spouse home links liên quan đến reasoning đó. |
 | **DR-328 Teaches At Links Conclusion Count** | Trường “teaches at links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các teaches at links liên quan đến reasoning đó. |
 | **DR-329 Teaches At Links Stated Count** | Trường “teaches at links stated count” của mỗi reasoning là giá trị tổng cộng của trường “stated count” trên các teaches at links liên quan đến reasoning đó. |
 | **DR-330 Teaches Links Conclusion Count** | Trường “teaches links conclusion count” của mỗi reasoning là giá trị tổng cộng của trường “conclusion count” trên các teaches links liên quan đến reasoning đó. |
@@ -1517,62 +1517,62 @@ nhưng còn vụng — đó là gợi ý cho một lượt biên tập lại (kh
 | **DR-343 School Member Count** | Trường “school member count” của mỗi reasoning là số lượng individuals liên quan đến reasoning đó, chỉ tính các bản ghi là “school”. |
 | **DR-344 Student Member Count** | Trường “student member count” của mỗi reasoning là số lượng individuals liên quan đến reasoning đó, chỉ tính các bản ghi là “student”. |
 | **DR-345 Teacher Member Count** | Trường “teacher member count” của mỗi reasoning là số lượng individuals liên quan đến reasoning đó, chỉ tính các bản ghi là “teacher”. |
-| **DR-346 Count of Stated Facts** | Trường “count of stated facts” của mỗi reasoning được tính bằng attends links stated count cộng has home links stated count cộng individuals stated count cộng is ancestor of links stated count cộng is child at home of links stated count cộng is classmate of links stated count cộng is friend of links stated count cộng is grandparent of links stated count cộng is parent of links stated count cộng is sibling of links stated count cộng is spouse at home of links stated count cộng is spouse of links stated count cộng lives at links stated count cộng makes home with links stated count cộng plays at links stated count cộng teaches at links stated count cộng teaches links stated count. |
-| **DR-347 Count of Conclusions** | Trường “count of conclusions” của mỗi reasoning được tính bằng attends links conclusion count cộng has home links conclusion count cộng individuals conclusion count cộng is ancestor of links conclusion count cộng is child at home of links conclusion count cộng is classmate of links conclusion count cộng is friend of links conclusion count cộng is grandparent of links conclusion count cộng is parent of links conclusion count cộng is sibling of links conclusion count cộng is spouse at home of links conclusion count cộng is spouse of links conclusion count cộng lives at links conclusion count cộng makes home with links conclusion count cộng plays at links conclusion count cộng teaches at links conclusion count cộng teaches links conclusion count. |
+| **DR-346 Count of Stated Facts** | Trường “count of stated facts” của mỗi reasoning được tính bằng attends links stated count cộng has home links stated count cộng home with links stated count cộng individuals stated count cộng is ancestor of links stated count cộng is classmate of links stated count cộng is friend of links stated count cộng is grandparent of links stated count cộng is parent of links stated count cộng is sibling of links stated count cộng is spouse of links stated count cộng lives at links stated count cộng parent home links stated count cộng plays at links stated count cộng spouse home links stated count cộng teaches at links stated count cộng teaches links stated count. |
+| **DR-347 Count of Conclusions** | Trường “count of conclusions” của mỗi reasoning được tính bằng attends links conclusion count cộng has home links conclusion count cộng home with links conclusion count cộng individuals conclusion count cộng is ancestor of links conclusion count cộng is classmate of links conclusion count cộng is friend of links conclusion count cộng is grandparent of links conclusion count cộng is parent of links conclusion count cộng is sibling of links conclusion count cộng is spouse of links conclusion count cộng lives at links conclusion count cộng parent home links conclusion count cộng plays at links conclusion count cộng spouse home links conclusion count cộng teaches at links conclusion count cộng teaches links conclusion count. |
 | **DR-348 Count of Contradictions** | Trường “count of contradictions” của mỗi reasoning được tính bằng individuals contradiction count cộng is parent of links contradiction count. |
 | **DR-349 Count of Violations** | Trường “count of violations” của mỗi reasoning được tính bằng 0. |
 | **DR-350 Is Consistent** | Mỗi reasoning được coi là “consistent” nếu tất cả các điều kiện sau đều đúng: count of contradictions là 0 và count of violations là 0. |
-| **DR-351 Name** | Trường “name” của mỗi is spouse at home of paths được tính bằng path start label, tiếp theo là “ is a spouse at home of ”, tiếp theo là path end label. |
-| **DR-352 Path Start** | Trường “path start” của mỗi is spouse at home of paths là trường “subject” của bản ghi liên kết qua trường “upper”. |
-| **DR-353 Path End** | Trường “path end” của mỗi is spouse at home of paths là trường “object” của bản ghi liên kết qua trường “upper”. |
-| **DR-354 Upper Holds** | Trường “upper holds” của mỗi is spouse at home of paths có giá trị đúng khi bản ghi liên kết qua trường “upper” là “spouse of holds”. |
-| **DR-355 Meets** | Mỗi is spouse at home of paths được đánh dấu là “meets” nếu path start khác path end. |
-| **DR-356 Chain is on** | Trường “chain is on” của mỗi is spouse at home of paths có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-357 Start is Has No Home Stated** | Trường “start is has no home stated” của mỗi is spouse at home of paths có giá trị đúng khi bản ghi liên kết qua trường “path start” là “has no home stated”. |
-| **DR-358 Holds** | Mỗi is spouse at home of paths được đánh dấu là “holds” nếu tất cả các điều kiện sau đều đúng: cờ “meets” được bật, cờ “chain is on” được bật, cờ “upper holds” được bật và cờ “start is has no home stated” được bật. |
-| **DR-359 Is Spouse At Home of is in** | Trường “is spouse at home of is in” của mỗi is spouse at home of paths có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “spouse at home of is in”. |
-| **DR-360 Is Spouse At Home of Holds** | Mỗi is spouse at home of paths được coi là “spouse at home of holds” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và cờ “spouse at home of is in” được bật. |
-| **DR-361 Makes Home With is in** | Trường “makes home with is in” của mỗi is spouse at home of paths có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
-| **DR-362 Subproperty is on** | Trường “subproperty is on” của mỗi is spouse at home of paths có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-363 Makes Home With Holds** | Mỗi is spouse at home of paths được coi là thỏa điều kiện “makes home with holds” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật, cờ “spouse at home of is in” được bật, cờ “makes home with is in” được bật, cờ “subproperty is on” được bật và path start khác path end. |
-| **DR-364 Path Start Label** | Trường “path start label” của mỗi is spouse at home of paths là trường “subject label” của bản ghi liên kết qua trường “upper”. |
-| **DR-365 Path End Label** | Trường “path end label” của mỗi is spouse at home of paths là trường “object label” của bản ghi liên kết qua trường “upper”. |
-| **DR-366 Name** | Trường “name” của mỗi is grandparent of paths được tính bằng path start label, tiếp theo là “ is grandparent of ”, tiếp theo là path end label, tiếp theo là “ through ”, tiếp theo là middle label. |
-| **DR-367 Path Start** | Trường “path start” của mỗi is grandparent of paths là trường “subject” của bản ghi liên kết qua trường “upper”. |
-| **DR-368 Middle** | Trường “middle” của mỗi is grandparent of paths là trường “object” của bản ghi liên kết qua trường “upper”. |
-| **DR-369 Lower Start** | Trường “lower start” của mỗi is grandparent of paths là trường “subject” của bản ghi liên kết qua trường “lower”. |
-| **DR-370 Path End** | Trường “path end” của mỗi is grandparent of paths là trường “object” của bản ghi liên kết qua trường “lower”. |
-| **DR-371 Upper Holds** | Trường “upper holds” của mỗi is grandparent of paths có giá trị đúng khi bản ghi liên kết qua trường “upper” là “parent of holds”. |
-| **DR-372 Lower Holds** | Trường “lower holds” của mỗi is grandparent of paths có giá trị đúng khi bản ghi liên kết qua trường “lower” là “parent of holds”. |
-| **DR-373 Meets** | Mỗi is grandparent of paths được đánh dấu là “meets” nếu tất cả các điều kiện sau đều đúng: middle là lower start và path start khác path end. |
-| **DR-374 Chain is on** | Trường “chain is on” của mỗi is grandparent of paths có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-375 Holds** | Mỗi is grandparent of paths được đánh dấu là “holds” nếu tất cả các điều kiện sau đều đúng: cờ “meets” được bật, cờ “chain is on” được bật, cờ “upper holds” được bật và cờ “lower holds” được bật. |
-| **DR-376 Is Grandparent of is in** | Trường “is grandparent of is in” của mỗi is grandparent of paths có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “grandparent of is in”. |
-| **DR-377 Is Grandparent of Holds** | Mỗi is grandparent of paths được coi là “grandparent of holds” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và cờ “grandparent of is in” được bật. |
-| **DR-378 Path Start Label** | Trường “path start label” của mỗi is grandparent of paths là trường “subject label” của bản ghi liên kết qua trường “upper”. |
-| **DR-379 Middle Label** | Trường “middle label” của mỗi is grandparent of paths là trường “object label” của bản ghi liên kết qua trường “upper”. |
-| **DR-380 Path End Label** | Trường “path end label” của mỗi is grandparent of paths là trường “object label” của bản ghi liên kết qua trường “lower”. |
-| **DR-381 Name** | Trường “name” của mỗi is child at home of paths được tính bằng path start label, tiếp theo là “ is a child at home of ”, tiếp theo là path end label. |
-| **DR-382 Path Start** | Trường “path start” của mỗi is child at home of paths là trường “object” của bản ghi liên kết qua trường “upper”. |
-| **DR-383 Path End** | Trường “path end” của mỗi is child at home of paths là trường “subject” của bản ghi liên kết qua trường “upper”. |
-| **DR-384 Upper Holds** | Trường “upper holds” của mỗi is child at home of paths có giá trị đúng khi bản ghi liên kết qua trường “upper” là “child of holds reversed”. |
-| **DR-385 Meets** | Mỗi is child at home of paths được đánh dấu là “meets” nếu path start khác path end. |
-| **DR-386 Chain is on** | Trường “chain is on” của mỗi is child at home of paths có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-387 Start is Child At Home** | Trường “start is child at home” của mỗi is child at home of paths có giá trị đúng khi bản ghi liên kết qua trường “path start” là “child at home”. |
-| **DR-388 Holds** | Mỗi is child at home of paths được đánh dấu là “holds” nếu tất cả các điều kiện sau đều đúng: cờ “meets” được bật, cờ “chain is on” được bật, cờ “upper holds” được bật và cờ “start is child at home” được bật. |
-| **DR-389 Is Child At Home of is in** | Trường “is child at home of is in” của mỗi is child at home of paths có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “child at home of is in”. |
-| **DR-390 Is Child At Home of Holds** | Mỗi is child at home of paths được coi là “child at home of holds” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và cờ “child at home of is in” được bật. |
-| **DR-391 Makes Home With is in** | Trường “makes home with is in” của mỗi is child at home of paths có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
-| **DR-392 Subproperty is on** | Trường “subproperty is on” của mỗi is child at home of paths có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-393 Makes Home With Holds** | Mỗi is child at home of paths được coi là thỏa điều kiện “makes home with holds” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật, cờ “child at home of is in” được bật, cờ “makes home with is in” được bật, cờ “subproperty is on” được bật và path start khác path end. |
-| **DR-394 Path Start Label** | Trường “path start label” của mỗi is child at home of paths là trường “object label” của bản ghi liên kết qua trường “upper”. |
-| **DR-395 Path End Label** | Trường “path end label” của mỗi is child at home of paths là trường “subject label” của bản ghi liên kết qua trường “upper”. |
+| **DR-351 Name** | Trường “name” của mỗi spouse home path được tính bằng path start label, tiếp theo là “ makes their home with their spouse ”, tiếp theo là path end label. |
+| **DR-352 Path Start** | Trường “path start” của mỗi spouse home path là trường “subject” của bản ghi liên kết qua trường “upper”. |
+| **DR-353 Path End** | Trường “path end” của mỗi spouse home path là trường “object” của bản ghi liên kết qua trường “upper”. |
+| **DR-354 Upper Holds** | Trường “upper holds” của mỗi spouse home path có giá trị đúng khi bản ghi liên kết qua trường “upper” là “spouse of holds”. |
+| **DR-355 Meets** | Mỗi spouse home path được đánh dấu là “meets” nếu path start khác path end. |
+| **DR-356 Chain is on** | Trường “chain is on” của mỗi spouse home path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-357 Start is Has No Home Stated** | Trường “start is has no home stated” của mỗi spouse home path có giá trị đúng khi bản ghi liên kết qua trường “path start” là “has no home stated”. |
+| **DR-358 Holds** | Mỗi spouse home path được đánh dấu là “holds” nếu tất cả các điều kiện sau đều đúng: cờ “meets” được bật, cờ “chain is on” được bật, cờ “upper holds” được bật và cờ “start is has no home stated” được bật. |
+| **DR-359 Spouse Home is in** | Trường “spouse home is in” của mỗi spouse home path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
+| **DR-360 Spouse Home Holds** | Mỗi spouse home path được đánh dấu là “spouse home holds” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và cờ “spouse home is in” được bật. |
+| **DR-361 Home With is in** | Trường “home with is in” của mỗi spouse home path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
+| **DR-362 Subproperty is on** | Trường “subproperty is on” của mỗi spouse home path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-363 Home With Holds** | Mỗi spouse home path được đánh dấu là “home with holds” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật, cờ “home with is in” được bật, cờ “spouse home is in” được bật, cờ “subproperty is on” được bật và path start khác path end. |
+| **DR-364 Path Start Label** | Trường “path start label” của mỗi spouse home path là trường “subject label” của bản ghi liên kết qua trường “upper”. |
+| **DR-365 Path End Label** | Trường “path end label” của mỗi spouse home path là trường “object label” của bản ghi liên kết qua trường “upper”. |
+| **DR-366 Name** | Trường “name” của mỗi parent home path được tính bằng path start label, tiếp theo là “ makes their home with their parent ”, tiếp theo là path end label. |
+| **DR-367 Path Start** | Trường “path start” của mỗi parent home path là trường “object” của bản ghi liên kết qua trường “upper”. |
+| **DR-368 Path End** | Trường “path end” của mỗi parent home path là trường “subject” của bản ghi liên kết qua trường “upper”. |
+| **DR-369 Upper Holds** | Trường “upper holds” của mỗi parent home path có giá trị đúng khi bản ghi liên kết qua trường “upper” là “child of holds reversed”. |
+| **DR-370 Meets** | Mỗi parent home path được đánh dấu là “meets” nếu path start khác path end. |
+| **DR-371 Chain is on** | Trường “chain is on” của mỗi parent home path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-372 Start is Child At Home** | Trường “start is child at home” của mỗi parent home path có giá trị đúng khi bản ghi liên kết qua trường “path start” là “child at home”. |
+| **DR-373 Holds** | Mỗi parent home path được đánh dấu là “holds” nếu tất cả các điều kiện sau đều đúng: cờ “meets” được bật, cờ “chain is on” được bật, cờ “upper holds” được bật và cờ “start is child at home” được bật. |
+| **DR-374 Parent Home is in** | Trường “parent home is in” của mỗi parent home path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
+| **DR-375 Parent Home Holds** | Mỗi parent home path được đánh dấu là “parent home holds” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và cờ “parent home is in” được bật. |
+| **DR-376 Home With is in** | Trường “home with is in” của mỗi parent home path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
+| **DR-377 Subproperty is on** | Trường “subproperty is on” của mỗi parent home path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-378 Home With Holds** | Mỗi parent home path được đánh dấu là “home with holds” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật, cờ “home with is in” được bật, cờ “parent home is in” được bật, cờ “subproperty is on” được bật và path start khác path end. |
+| **DR-379 Path Start Label** | Trường “path start label” của mỗi parent home path là trường “object label” của bản ghi liên kết qua trường “upper”. |
+| **DR-380 Path End Label** | Trường “path end label” của mỗi parent home path là trường “subject label” của bản ghi liên kết qua trường “upper”. |
+| **DR-381 Name** | Trường “name” của mỗi is grandparent of paths được tính bằng path start label, tiếp theo là “ is grandparent of ”, tiếp theo là path end label, tiếp theo là “ through ”, tiếp theo là middle label. |
+| **DR-382 Path Start** | Trường “path start” của mỗi is grandparent of paths là trường “subject” của bản ghi liên kết qua trường “upper”. |
+| **DR-383 Middle** | Trường “middle” của mỗi is grandparent of paths là trường “object” của bản ghi liên kết qua trường “upper”. |
+| **DR-384 Lower Start** | Trường “lower start” của mỗi is grandparent of paths là trường “subject” của bản ghi liên kết qua trường “lower”. |
+| **DR-385 Path End** | Trường “path end” của mỗi is grandparent of paths là trường “object” của bản ghi liên kết qua trường “lower”. |
+| **DR-386 Upper Holds** | Trường “upper holds” của mỗi is grandparent of paths có giá trị đúng khi bản ghi liên kết qua trường “upper” là “parent of holds”. |
+| **DR-387 Lower Holds** | Trường “lower holds” của mỗi is grandparent of paths có giá trị đúng khi bản ghi liên kết qua trường “lower” là “parent of holds”. |
+| **DR-388 Meets** | Mỗi is grandparent of paths được đánh dấu là “meets” nếu tất cả các điều kiện sau đều đúng: middle là lower start và path start khác path end. |
+| **DR-389 Chain is on** | Trường “chain is on” của mỗi is grandparent of paths có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-390 Holds** | Mỗi is grandparent of paths được đánh dấu là “holds” nếu tất cả các điều kiện sau đều đúng: cờ “meets” được bật, cờ “chain is on” được bật, cờ “upper holds” được bật và cờ “lower holds” được bật. |
+| **DR-391 Is Grandparent of is in** | Trường “is grandparent of is in” của mỗi is grandparent of paths có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “grandparent of is in”. |
+| **DR-392 Is Grandparent of Holds** | Mỗi is grandparent of paths được coi là “grandparent of holds” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và cờ “grandparent of is in” được bật. |
+| **DR-393 Path Start Label** | Trường “path start label” của mỗi is grandparent of paths là trường “subject label” của bản ghi liên kết qua trường “upper”. |
+| **DR-394 Middle Label** | Trường “middle label” của mỗi is grandparent of paths là trường “object label” của bản ghi liên kết qua trường “upper”. |
+| **DR-395 Path End Label** | Trường “path end label” của mỗi is grandparent of paths là trường “object label” của bản ghi liên kết qua trường “lower”. |
 | **DR-396 Name** | Trường “name” của mỗi lives at path được tính bằng path start label, tiếp theo là “ lives at ”, tiếp theo là path end label, tiếp theo là “ through ”, tiếp theo là middle label. |
 | **DR-397 Path Start** | Trường “path start” của mỗi lives at path là trường “subject” của bản ghi liên kết qua trường “upper”. |
 | **DR-398 Middle** | Trường “middle” của mỗi lives at path là trường “object” của bản ghi liên kết qua trường “upper”. |
 | **DR-399 Lower Start** | Trường “lower start” của mỗi lives at path là trường “subject” của bản ghi liên kết qua trường “lower”. |
 | **DR-400 Path End** | Trường “path end” của mỗi lives at path là trường “object” của bản ghi liên kết qua trường “lower”. |
-| **DR-401 Upper Holds** | Trường “upper holds” của mỗi lives at path có giá trị đúng khi bản ghi liên kết qua trường “upper” thỏa điều kiện “makes home with holds”. |
+| **DR-401 Upper Holds** | Trường “upper holds” của mỗi lives at path có giá trị đúng khi bản ghi liên kết qua trường “upper” là “home with holds”. |
 | **DR-402 Lower Holds** | Trường “lower holds” của mỗi lives at path có giá trị đúng khi bản ghi liên kết qua trường “lower” có “home holds”. |
 | **DR-403 Meets** | Mỗi lives at path được đánh dấu là “meets” nếu tất cả các điều kiện sau đều đúng: middle là lower start và path start khác path end. |
 | **DR-404 Chain is on** | Trường “chain is on” của mỗi lives at path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
@@ -1776,34 +1776,6 @@ cùng một logic mà bộ quy tắc lưu trữ, được viết cho người đ
 | **IsAncestorOfLinks.IsAncestorOfIsStatedAndIn** | công thức | `And(IsStated, IsAncestorOfIsIn)` |
 | **IsAncestorOfLinks.ConclusionCount** | công thức | `If(IsAncestorOfIsConcluded, 1, 0)` |
 | **IsAncestorOfLinks.StatedCount** | công thức | `If(IsAncestorOfIsStatedAndIn, 1, 0)` |
-| **IsChildAtHomeOfLinks.Name** | công thức | `Concat(SubjectLabel, " is a child at home of ", ObjectLabel)` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfIsIn** | tra cứu | `Lookup(Reasoning.IsChildAtHomeOfIsIn via Reasoning)` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfStatedHere** | công thức | `If(And(IsStated, IsChildAtHomeOfIsIn), True())` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfFromIsChildAtHomeOfPathsCount** | tổng hợp | `Count(IsChildAtHomeOfPaths via PathStart)` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfHolds** | công thức | `If(Or(IsChildAtHomeOfStatedHere, IsChildAtHomeOfFromIsChildAtHomeOfPathsCount > 0), True())` |
-| **IsChildAtHomeOfLinks.MakesHomeWithIsIn** | tra cứu | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **IsChildAtHomeOfLinks.SubpropertyIsOn** | tra cứu | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **IsChildAtHomeOfLinks.MakesHomeWithHolds** | công thức | `If(And(IsStated, IsChildAtHomeOfIsIn, MakesHomeWithIsIn, SubpropertyIsOn, Subject <> Object), True())` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfIsConcluded** | công thức | `If(And(IsChildAtHomeOfHolds, Not(IsStated)), True())` |
-| **IsChildAtHomeOfLinks.SubjectLabel** | tra cứu | `Lookup(Individuals.Name via Subject)` |
-| **IsChildAtHomeOfLinks.ObjectLabel** | tra cứu | `Lookup(Individuals.Name via Object)` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfIsStatedAndIn** | công thức | `And(IsStated, IsChildAtHomeOfIsIn)` |
-| **IsChildAtHomeOfLinks.ConclusionCount** | công thức | `If(IsChildAtHomeOfIsConcluded, 1, 0)` |
-| **IsChildAtHomeOfLinks.StatedCount** | công thức | `If(IsChildAtHomeOfIsStatedAndIn, 1, 0)` |
-| **IsSpouseAtHomeOfLinks.Name** | công thức | `Concat(SubjectLabel, " is a spouse at home of ", ObjectLabel)` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsIn** | tra cứu | `Lookup(Reasoning.IsSpouseAtHomeOfIsIn via Reasoning)` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfStatedHere** | công thức | `If(And(IsStated, IsSpouseAtHomeOfIsIn), True())` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfFromIsSpouseAtHomeOfPathsCount** | tổng hợp | `Count(IsSpouseAtHomeOfPaths via PathStart)` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfHolds** | công thức | `If(Or(IsSpouseAtHomeOfStatedHere, IsSpouseAtHomeOfFromIsSpouseAtHomeOfPathsCount > 0), True())` |
-| **IsSpouseAtHomeOfLinks.MakesHomeWithIsIn** | tra cứu | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **IsSpouseAtHomeOfLinks.SubpropertyIsOn** | tra cứu | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **IsSpouseAtHomeOfLinks.MakesHomeWithHolds** | công thức | `If(And(IsStated, IsSpouseAtHomeOfIsIn, MakesHomeWithIsIn, SubpropertyIsOn, Subject <> Object), True())` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsConcluded** | công thức | `If(And(IsSpouseAtHomeOfHolds, Not(IsStated)), True())` |
-| **IsSpouseAtHomeOfLinks.SubjectLabel** | tra cứu | `Lookup(Individuals.Name via Subject)` |
-| **IsSpouseAtHomeOfLinks.ObjectLabel** | tra cứu | `Lookup(Individuals.Name via Object)` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsStatedAndIn** | công thức | `And(IsStated, IsSpouseAtHomeOfIsIn)` |
-| **IsSpouseAtHomeOfLinks.ConclusionCount** | công thức | `If(IsSpouseAtHomeOfIsConcluded, 1, 0)` |
-| **IsSpouseAtHomeOfLinks.StatedCount** | công thức | `If(IsSpouseAtHomeOfIsStatedAndIn, 1, 0)` |
 | **LivesAtLinks.Name** | công thức | `Concat(SubjectLabel, " lives at ", ObjectLabel)` |
 | **LivesAtLinks.LivesAtIsIn** | tra cứu | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
 | **LivesAtLinks.LivesAtStatedHere** | công thức | `If(And(IsStated, LivesAtIsIn), True())` |
@@ -1816,6 +1788,34 @@ cùng một logic mà bộ quy tắc lưu trữ, được viết cho người đ
 | **LivesAtLinks.LivesAtIsStatedAndIn** | công thức | `And(IsStated, LivesAtIsIn)` |
 | **LivesAtLinks.ConclusionCount** | công thức | `If(LivesAtIsConcluded, 1, 0)` |
 | **LivesAtLinks.StatedCount** | công thức | `If(LivesAtIsStatedAndIn, 1, 0)` |
+| **ParentHomeLinks.Name** | công thức | `Concat(SubjectLabel, " makes their home with their parent ", ObjectLabel)` |
+| **ParentHomeLinks.ParentHomeIsIn** | tra cứu | `Lookup(Reasoning.ParentHomeIsIn via Reasoning)` |
+| **ParentHomeLinks.ParentHomeStatedHere** | công thức | `If(And(IsStated, ParentHomeIsIn), True())` |
+| **ParentHomeLinks.ParentHomeFromParentHomePathsCount** | tổng hợp | `Count(ParentHomePaths via PathStart)` |
+| **ParentHomeLinks.ParentHomeHolds** | công thức | `If(Or(ParentHomeStatedHere, ParentHomeFromParentHomePathsCount > 0), True())` |
+| **ParentHomeLinks.HomeWithIsIn** | tra cứu | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **ParentHomeLinks.SubpropertyIsOn** | tra cứu | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **ParentHomeLinks.HomeWithHolds** | công thức | `If(And(IsStated, HomeWithIsIn, ParentHomeIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **ParentHomeLinks.ParentHomeIsConcluded** | công thức | `If(And(ParentHomeHolds, Not(IsStated)), True())` |
+| **ParentHomeLinks.SubjectLabel** | tra cứu | `Lookup(Individuals.Name via Subject)` |
+| **ParentHomeLinks.ObjectLabel** | tra cứu | `Lookup(Individuals.Name via Object)` |
+| **ParentHomeLinks.ParentHomeIsStatedAndIn** | công thức | `And(IsStated, ParentHomeIsIn)` |
+| **ParentHomeLinks.ConclusionCount** | công thức | `If(ParentHomeIsConcluded, 1, 0)` |
+| **ParentHomeLinks.StatedCount** | công thức | `If(ParentHomeIsStatedAndIn, 1, 0)` |
+| **SpouseHomeLinks.Name** | công thức | `Concat(SubjectLabel, " makes their home with their spouse ", ObjectLabel)` |
+| **SpouseHomeLinks.SpouseHomeIsIn** | tra cứu | `Lookup(Reasoning.SpouseHomeIsIn via Reasoning)` |
+| **SpouseHomeLinks.SpouseHomeStatedHere** | công thức | `If(And(IsStated, SpouseHomeIsIn), True())` |
+| **SpouseHomeLinks.SpouseHomeFromSpouseHomePathsCount** | tổng hợp | `Count(SpouseHomePaths via PathStart)` |
+| **SpouseHomeLinks.SpouseHomeHolds** | công thức | `If(Or(SpouseHomeStatedHere, SpouseHomeFromSpouseHomePathsCount > 0), True())` |
+| **SpouseHomeLinks.HomeWithIsIn** | tra cứu | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **SpouseHomeLinks.SubpropertyIsOn** | tra cứu | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **SpouseHomeLinks.HomeWithHolds** | công thức | `If(And(IsStated, HomeWithIsIn, SpouseHomeIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **SpouseHomeLinks.SpouseHomeIsConcluded** | công thức | `If(And(SpouseHomeHolds, Not(IsStated)), True())` |
+| **SpouseHomeLinks.SubjectLabel** | tra cứu | `Lookup(Individuals.Name via Subject)` |
+| **SpouseHomeLinks.ObjectLabel** | tra cứu | `Lookup(Individuals.Name via Object)` |
+| **SpouseHomeLinks.SpouseHomeIsStatedAndIn** | công thức | `And(IsStated, SpouseHomeIsIn)` |
+| **SpouseHomeLinks.ConclusionCount** | công thức | `If(SpouseHomeIsConcluded, 1, 0)` |
+| **SpouseHomeLinks.StatedCount** | công thức | `If(SpouseHomeIsStatedAndIn, 1, 0)` |
 | **IsGrandparentOfLinks.Name** | công thức | `Concat(SubjectLabel, " is grandparent of ", ObjectLabel)` |
 | **IsGrandparentOfLinks.IsGrandparentOfIsIn** | tra cứu | `Lookup(Reasoning.IsGrandparentOfIsIn via Reasoning)` |
 | **IsGrandparentOfLinks.IsGrandparentOfStatedHere** | công thức | `If(And(IsStated, IsGrandparentOfIsIn), True())` |
@@ -1851,6 +1851,23 @@ cùng một logic mà bộ quy tắc lưu trữ, được viết cho người đ
 | **TeachesAtLinks.TeachesAtIsStatedAndIn** | công thức | `And(IsStated, TeachesAtIsIn)` |
 | **TeachesAtLinks.ConclusionCount** | công thức | `If(TeachesAtIsConcluded, 1, 0)` |
 | **TeachesAtLinks.StatedCount** | công thức | `If(TeachesAtIsStatedAndIn, 1, 0)` |
+| **HomeWithLinks.Name** | công thức | `Concat(SubjectLabel, " makes their home with ", ObjectLabel)` |
+| **HomeWithLinks.HomeWithIsIn** | tra cứu | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **HomeWithLinks.HomeWithStatedHere** | công thức | `If(And(IsStated, HomeWithIsIn), True())` |
+| **HomeWithLinks.HomeWithFromParentHomeLinksCount** | tổng hợp | `Count(ParentHomeLinks via Subject)` |
+| **HomeWithLinks.HomeWithFromParentHomePathsCount** | tổng hợp | `Count(ParentHomePaths via PathStart)` |
+| **HomeWithLinks.HomeWithFromSpouseHomeLinksCount** | tổng hợp | `Count(SpouseHomeLinks via Subject)` |
+| **HomeWithLinks.HomeWithFromSpouseHomePathsCount** | tổng hợp | `Count(SpouseHomePaths via PathStart)` |
+| **HomeWithLinks.HoldsDirectly** | công thức | `If(Or(HomeWithStatedHere, HomeWithFromParentHomeLinksCount > 0, HomeWithFromParentHomePathsCount > 0, HomeWithFromSpouseHomeLinksCount > 0, HomeWithFromSpouseHomePathsCount > 0), True())` |
+| **HomeWithLinks.HomeWithReachCount** | tổng hợp | `Count(vw_home_with_links_closure_where_holds_directly via FromId)` |
+| **HomeWithLinks.TransitiveIsOn** | tra cứu | `Lookup(Reasoning.TransitiveIsOn via Reasoning)` |
+| **HomeWithLinks.HomeWithHolds** | công thức | `If(Or(HoldsDirectly, And(TransitiveIsOn, HomeWithReachCount > 0)), True())` |
+| **HomeWithLinks.HomeWithIsConcluded** | công thức | `If(And(HomeWithHolds, Not(IsStated)), True())` |
+| **HomeWithLinks.SubjectLabel** | tra cứu | `Lookup(Individuals.Name via Subject)` |
+| **HomeWithLinks.ObjectLabel** | tra cứu | `Lookup(Individuals.Name via Object)` |
+| **HomeWithLinks.HomeWithIsStatedAndIn** | công thức | `And(IsStated, HomeWithIsIn)` |
+| **HomeWithLinks.ConclusionCount** | công thức | `If(HomeWithIsConcluded, 1, 0)` |
+| **HomeWithLinks.StatedCount** | công thức | `If(HomeWithIsStatedAndIn, 1, 0)` |
 | **IsClassmateOfLinks.Name** | công thức | `Concat(SubjectLabel, " is classmate of ", ObjectLabel)` |
 | **IsClassmateOfLinks.IsClassmateOfIsIn** | tra cứu | `Lookup(Reasoning.IsClassmateOfIsIn via Reasoning)` |
 | **IsClassmateOfLinks.IsClassmateOfStatedHere** | công thức | `If(And(IsStated, IsClassmateOfIsIn), True())` |
@@ -1864,23 +1881,6 @@ cùng một logic mà bộ quy tắc lưu trữ, được viết cho người đ
 | **IsClassmateOfLinks.IsClassmateOfIsStatedAndIn** | công thức | `And(IsStated, IsClassmateOfIsIn)` |
 | **IsClassmateOfLinks.ConclusionCount** | công thức | `If(IsClassmateOfIsConcluded, 1, 0)` |
 | **IsClassmateOfLinks.StatedCount** | công thức | `If(IsClassmateOfIsStatedAndIn, 1, 0)` |
-| **MakesHomeWithLinks.Name** | công thức | `Concat(SubjectLabel, " makes their home with ", ObjectLabel)` |
-| **MakesHomeWithLinks.MakesHomeWithIsIn** | tra cứu | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **MakesHomeWithLinks.MakesHomeWithStatedHere** | công thức | `If(And(IsStated, MakesHomeWithIsIn), True())` |
-| **MakesHomeWithLinks.MakesHomeWithFromIsChildAtHomeOfLinksCount** | tổng hợp | `Count(IsChildAtHomeOfLinks via Subject)` |
-| **MakesHomeWithLinks.MakesHomeWithFromIsChildAtHomeOfPathsCount** | tổng hợp | `Count(IsChildAtHomeOfPaths via PathStart)` |
-| **MakesHomeWithLinks.MakesHomeWithFromIsSpouseAtHomeOfLinksCount** | tổng hợp | `Count(IsSpouseAtHomeOfLinks via Subject)` |
-| **MakesHomeWithLinks.MakesHomeWithFromIsSpouseAtHomeOfPathsCount** | tổng hợp | `Count(IsSpouseAtHomeOfPaths via PathStart)` |
-| **MakesHomeWithLinks.HoldsDirectly** | công thức | `If(Or(MakesHomeWithStatedHere, MakesHomeWithFromIsChildAtHomeOfLinksCount > 0, MakesHomeWithFromIsChildAtHomeOfPathsCount > 0, MakesHomeWithFromIsSpouseAtHomeOfLinksCount > 0, MakesHomeWithFromIsSpouseAtHomeOfPathsCount > 0), True())` |
-| **MakesHomeWithLinks.MakesHomeWithReachCount** | tổng hợp | `Count(vw_makes_home_with_links_closure_where_holds_directly via FromId)` |
-| **MakesHomeWithLinks.TransitiveIsOn** | tra cứu | `Lookup(Reasoning.TransitiveIsOn via Reasoning)` |
-| **MakesHomeWithLinks.MakesHomeWithHolds** | công thức | `If(Or(HoldsDirectly, And(TransitiveIsOn, MakesHomeWithReachCount > 0)), True())` |
-| **MakesHomeWithLinks.MakesHomeWithIsConcluded** | công thức | `If(And(MakesHomeWithHolds, Not(IsStated)), True())` |
-| **MakesHomeWithLinks.SubjectLabel** | tra cứu | `Lookup(Individuals.Name via Subject)` |
-| **MakesHomeWithLinks.ObjectLabel** | tra cứu | `Lookup(Individuals.Name via Object)` |
-| **MakesHomeWithLinks.MakesHomeWithIsStatedAndIn** | công thức | `And(IsStated, MakesHomeWithIsIn)` |
-| **MakesHomeWithLinks.ConclusionCount** | công thức | `If(MakesHomeWithIsConcluded, 1, 0)` |
-| **MakesHomeWithLinks.StatedCount** | công thức | `If(MakesHomeWithIsStatedAndIn, 1, 0)` |
 | **PlaysAtLinks.Name** | công thức | `Concat(SubjectLabel, " plays at ", ObjectLabel)` |
 | **PlaysAtLinks.PlaysAtIsIn** | tra cứu | `Lookup(Reasoning.PlaysAtIsIn via Reasoning)` |
 | **PlaysAtLinks.PlaysAtHolds** | công thức | `If(And(IsStated, PlaysAtIsIn), True())` |
@@ -1904,13 +1904,13 @@ cùng một logic mà bộ quy tắc lưu trữ, được viết cho người đ
 | **Reasoning.AttendsLinksStatedCount** | tổng hợp | `Sum(AttendsLinks.StatedCount via Reasoning)` |
 | **Reasoning.HasHomeLinksConclusionCount** | tổng hợp | `Sum(HasHomeLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.HasHomeLinksStatedCount** | tổng hợp | `Sum(HasHomeLinks.StatedCount via Reasoning)` |
+| **Reasoning.HomeWithLinksConclusionCount** | tổng hợp | `Sum(HomeWithLinks.ConclusionCount via Reasoning)` |
+| **Reasoning.HomeWithLinksStatedCount** | tổng hợp | `Sum(HomeWithLinks.StatedCount via Reasoning)` |
 | **Reasoning.IndividualsConclusionCount** | tổng hợp | `Sum(Individuals.ConclusionCount via Reasoning)` |
 | **Reasoning.IndividualsContradictionCount** | tổng hợp | `Sum(Individuals.ContradictionCount via Reasoning)` |
 | **Reasoning.IndividualsStatedCount** | tổng hợp | `Sum(Individuals.StatedCount via Reasoning)` |
 | **Reasoning.IsAncestorOfLinksConclusionCount** | tổng hợp | `Sum(IsAncestorOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsAncestorOfLinksStatedCount** | tổng hợp | `Sum(IsAncestorOfLinks.StatedCount via Reasoning)` |
-| **Reasoning.IsChildAtHomeOfLinksConclusionCount** | tổng hợp | `Sum(IsChildAtHomeOfLinks.ConclusionCount via Reasoning)` |
-| **Reasoning.IsChildAtHomeOfLinksStatedCount** | tổng hợp | `Sum(IsChildAtHomeOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsClassmateOfLinksConclusionCount** | tổng hợp | `Sum(IsClassmateOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsClassmateOfLinksStatedCount** | tổng hợp | `Sum(IsClassmateOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsFriendOfLinksConclusionCount** | tổng hợp | `Sum(IsFriendOfLinks.ConclusionCount via Reasoning)` |
@@ -1922,16 +1922,16 @@ cùng một logic mà bộ quy tắc lưu trữ, được viết cho người đ
 | **Reasoning.IsParentOfLinksStatedCount** | tổng hợp | `Sum(IsParentOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsSiblingOfLinksConclusionCount** | tổng hợp | `Sum(IsSiblingOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsSiblingOfLinksStatedCount** | tổng hợp | `Sum(IsSiblingOfLinks.StatedCount via Reasoning)` |
-| **Reasoning.IsSpouseAtHomeOfLinksConclusionCount** | tổng hợp | `Sum(IsSpouseAtHomeOfLinks.ConclusionCount via Reasoning)` |
-| **Reasoning.IsSpouseAtHomeOfLinksStatedCount** | tổng hợp | `Sum(IsSpouseAtHomeOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsSpouseOfLinksConclusionCount** | tổng hợp | `Sum(IsSpouseOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsSpouseOfLinksStatedCount** | tổng hợp | `Sum(IsSpouseOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.LivesAtLinksConclusionCount** | tổng hợp | `Sum(LivesAtLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.LivesAtLinksStatedCount** | tổng hợp | `Sum(LivesAtLinks.StatedCount via Reasoning)` |
-| **Reasoning.MakesHomeWithLinksConclusionCount** | tổng hợp | `Sum(MakesHomeWithLinks.ConclusionCount via Reasoning)` |
-| **Reasoning.MakesHomeWithLinksStatedCount** | tổng hợp | `Sum(MakesHomeWithLinks.StatedCount via Reasoning)` |
+| **Reasoning.ParentHomeLinksConclusionCount** | tổng hợp | `Sum(ParentHomeLinks.ConclusionCount via Reasoning)` |
+| **Reasoning.ParentHomeLinksStatedCount** | tổng hợp | `Sum(ParentHomeLinks.StatedCount via Reasoning)` |
 | **Reasoning.PlaysAtLinksConclusionCount** | tổng hợp | `Sum(PlaysAtLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.PlaysAtLinksStatedCount** | tổng hợp | `Sum(PlaysAtLinks.StatedCount via Reasoning)` |
+| **Reasoning.SpouseHomeLinksConclusionCount** | tổng hợp | `Sum(SpouseHomeLinks.ConclusionCount via Reasoning)` |
+| **Reasoning.SpouseHomeLinksStatedCount** | tổng hợp | `Sum(SpouseHomeLinks.StatedCount via Reasoning)` |
 | **Reasoning.TeachesAtLinksConclusionCount** | tổng hợp | `Sum(TeachesAtLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.TeachesAtLinksStatedCount** | tổng hợp | `Sum(TeachesAtLinks.StatedCount via Reasoning)` |
 | **Reasoning.TeachesLinksConclusionCount** | tổng hợp | `Sum(TeachesLinks.ConclusionCount via Reasoning)` |
@@ -1950,26 +1950,41 @@ cùng một logic mà bộ quy tắc lưu trữ, được viết cho người đ
 | **Reasoning.SchoolMemberCount** | tổng hợp | `Count(Individuals via Reasoning)` |
 | **Reasoning.StudentMemberCount** | tổng hợp | `Count(Individuals via Reasoning)` |
 | **Reasoning.TeacherMemberCount** | tổng hợp | `Count(Individuals via Reasoning)` |
-| **Reasoning.CountOfStatedFacts** | công thức | `AttendsLinksStatedCount + HasHomeLinksStatedCount + IndividualsStatedCount + IsAncestorOfLinksStatedCount + IsChildAtHomeOfLinksStatedCount + IsClassmateOfLinksStatedCount + IsFriendOfLinksStatedCount + IsGrandparentOfLinksStatedCount + IsParentOfLinksStatedCount + IsSiblingOfLinksStatedCount + IsSpouseAtHomeOfLinksStatedCount + IsSpouseOfLinksStatedCount + LivesAtLinksStatedCount + MakesHomeWithLinksStatedCount + PlaysAtLinksStatedCount + TeachesAtLinksStatedCount + TeachesLinksStatedCount` |
-| **Reasoning.CountOfConclusions** | công thức | `AttendsLinksConclusionCount + HasHomeLinksConclusionCount + IndividualsConclusionCount + IsAncestorOfLinksConclusionCount + IsChildAtHomeOfLinksConclusionCount + IsClassmateOfLinksConclusionCount + IsFriendOfLinksConclusionCount + IsGrandparentOfLinksConclusionCount + IsParentOfLinksConclusionCount + IsSiblingOfLinksConclusionCount + IsSpouseAtHomeOfLinksConclusionCount + IsSpouseOfLinksConclusionCount + LivesAtLinksConclusionCount + MakesHomeWithLinksConclusionCount + PlaysAtLinksConclusionCount + TeachesAtLinksConclusionCount + TeachesLinksConclusionCount` |
+| **Reasoning.CountOfStatedFacts** | công thức | `AttendsLinksStatedCount + HasHomeLinksStatedCount + HomeWithLinksStatedCount + IndividualsStatedCount + IsAncestorOfLinksStatedCount + IsClassmateOfLinksStatedCount + IsFriendOfLinksStatedCount + IsGrandparentOfLinksStatedCount + IsParentOfLinksStatedCount + IsSiblingOfLinksStatedCount + IsSpouseOfLinksStatedCount + LivesAtLinksStatedCount + ParentHomeLinksStatedCount + PlaysAtLinksStatedCount + SpouseHomeLinksStatedCount + TeachesAtLinksStatedCount + TeachesLinksStatedCount` |
+| **Reasoning.CountOfConclusions** | công thức | `AttendsLinksConclusionCount + HasHomeLinksConclusionCount + HomeWithLinksConclusionCount + IndividualsConclusionCount + IsAncestorOfLinksConclusionCount + IsClassmateOfLinksConclusionCount + IsFriendOfLinksConclusionCount + IsGrandparentOfLinksConclusionCount + IsParentOfLinksConclusionCount + IsSiblingOfLinksConclusionCount + IsSpouseOfLinksConclusionCount + LivesAtLinksConclusionCount + ParentHomeLinksConclusionCount + PlaysAtLinksConclusionCount + SpouseHomeLinksConclusionCount + TeachesAtLinksConclusionCount + TeachesLinksConclusionCount` |
 | **Reasoning.CountOfContradictions** | công thức | `IndividualsContradictionCount + IsParentOfLinksContradictionCount` |
 | **Reasoning.CountOfViolations** | công thức | `0` |
 | **Reasoning.IsConsistent** | công thức | `And(CountOfContradictions = 0, CountOfViolations = 0)` |
-| **IsSpouseAtHomeOfPaths.Name** | công thức | `Concat(PathStartLabel, " is a spouse at home of ", PathEndLabel)` |
-| **IsSpouseAtHomeOfPaths.PathStart** | tra cứu | `Lookup(IsSpouseOfLinks.Subject via Upper)` |
-| **IsSpouseAtHomeOfPaths.PathEnd** | tra cứu | `Lookup(IsSpouseOfLinks.Object via Upper)` |
-| **IsSpouseAtHomeOfPaths.UpperHolds** | tra cứu | `Lookup(IsSpouseOfLinks.IsSpouseOfHolds via Upper)` |
-| **IsSpouseAtHomeOfPaths.Meets** | công thức | `PathStart <> PathEnd` |
-| **IsSpouseAtHomeOfPaths.ChainIsOn** | tra cứu | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
-| **IsSpouseAtHomeOfPaths.StartIsHasNoHomeStated** | tra cứu | `Lookup(Individuals.IsHasNoHomeStated via PathStart)` |
-| **IsSpouseAtHomeOfPaths.Holds** | công thức | `If(And(Meets, ChainIsOn, UpperHolds, StartIsHasNoHomeStated), True())` |
-| **IsSpouseAtHomeOfPaths.IsSpouseAtHomeOfIsIn** | tra cứu | `Lookup(Reasoning.IsSpouseAtHomeOfIsIn via Reasoning)` |
-| **IsSpouseAtHomeOfPaths.IsSpouseAtHomeOfHolds** | công thức | `If(And(Holds, IsSpouseAtHomeOfIsIn), True())` |
-| **IsSpouseAtHomeOfPaths.MakesHomeWithIsIn** | tra cứu | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **IsSpouseAtHomeOfPaths.SubpropertyIsOn** | tra cứu | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **IsSpouseAtHomeOfPaths.MakesHomeWithHolds** | công thức | `If(And(Holds, IsSpouseAtHomeOfIsIn, MakesHomeWithIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
-| **IsSpouseAtHomeOfPaths.PathStartLabel** | tra cứu | `Lookup(IsSpouseOfLinks.SubjectLabel via Upper)` |
-| **IsSpouseAtHomeOfPaths.PathEndLabel** | tra cứu | `Lookup(IsSpouseOfLinks.ObjectLabel via Upper)` |
+| **SpouseHomePaths.Name** | công thức | `Concat(PathStartLabel, " makes their home with their spouse ", PathEndLabel)` |
+| **SpouseHomePaths.PathStart** | tra cứu | `Lookup(IsSpouseOfLinks.Subject via Upper)` |
+| **SpouseHomePaths.PathEnd** | tra cứu | `Lookup(IsSpouseOfLinks.Object via Upper)` |
+| **SpouseHomePaths.UpperHolds** | tra cứu | `Lookup(IsSpouseOfLinks.IsSpouseOfHolds via Upper)` |
+| **SpouseHomePaths.Meets** | công thức | `PathStart <> PathEnd` |
+| **SpouseHomePaths.ChainIsOn** | tra cứu | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
+| **SpouseHomePaths.StartIsHasNoHomeStated** | tra cứu | `Lookup(Individuals.IsHasNoHomeStated via PathStart)` |
+| **SpouseHomePaths.Holds** | công thức | `If(And(Meets, ChainIsOn, UpperHolds, StartIsHasNoHomeStated), True())` |
+| **SpouseHomePaths.SpouseHomeIsIn** | tra cứu | `Lookup(Reasoning.SpouseHomeIsIn via Reasoning)` |
+| **SpouseHomePaths.SpouseHomeHolds** | công thức | `If(And(Holds, SpouseHomeIsIn), True())` |
+| **SpouseHomePaths.HomeWithIsIn** | tra cứu | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **SpouseHomePaths.SubpropertyIsOn** | tra cứu | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **SpouseHomePaths.HomeWithHolds** | công thức | `If(And(Holds, HomeWithIsIn, SpouseHomeIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
+| **SpouseHomePaths.PathStartLabel** | tra cứu | `Lookup(IsSpouseOfLinks.SubjectLabel via Upper)` |
+| **SpouseHomePaths.PathEndLabel** | tra cứu | `Lookup(IsSpouseOfLinks.ObjectLabel via Upper)` |
+| **ParentHomePaths.Name** | công thức | `Concat(PathStartLabel, " makes their home with their parent ", PathEndLabel)` |
+| **ParentHomePaths.PathStart** | tra cứu | `Lookup(IsParentOfLinks.Object via Upper)` |
+| **ParentHomePaths.PathEnd** | tra cứu | `Lookup(IsParentOfLinks.Subject via Upper)` |
+| **ParentHomePaths.UpperHolds** | tra cứu | `Lookup(IsParentOfLinks.IsChildOfHoldsReversed via Upper)` |
+| **ParentHomePaths.Meets** | công thức | `PathStart <> PathEnd` |
+| **ParentHomePaths.ChainIsOn** | tra cứu | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
+| **ParentHomePaths.StartIsChildAtHome** | tra cứu | `Lookup(Individuals.IsChildAtHome via PathStart)` |
+| **ParentHomePaths.Holds** | công thức | `If(And(Meets, ChainIsOn, UpperHolds, StartIsChildAtHome), True())` |
+| **ParentHomePaths.ParentHomeIsIn** | tra cứu | `Lookup(Reasoning.ParentHomeIsIn via Reasoning)` |
+| **ParentHomePaths.ParentHomeHolds** | công thức | `If(And(Holds, ParentHomeIsIn), True())` |
+| **ParentHomePaths.HomeWithIsIn** | tra cứu | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **ParentHomePaths.SubpropertyIsOn** | tra cứu | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **ParentHomePaths.HomeWithHolds** | công thức | `If(And(Holds, HomeWithIsIn, ParentHomeIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
+| **ParentHomePaths.PathStartLabel** | tra cứu | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
+| **ParentHomePaths.PathEndLabel** | tra cứu | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
 | **IsGrandparentOfPaths.Name** | công thức | `Concat(PathStartLabel, " is grandparent of ", PathEndLabel, " through ", MiddleLabel)` |
 | **IsGrandparentOfPaths.PathStart** | tra cứu | `Lookup(IsParentOfLinks.Subject via Upper)` |
 | **IsGrandparentOfPaths.Middle** | tra cứu | `Lookup(IsParentOfLinks.Object via Upper)` |
@@ -1985,35 +2000,20 @@ cùng một logic mà bộ quy tắc lưu trữ, được viết cho người đ
 | **IsGrandparentOfPaths.PathStartLabel** | tra cứu | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
 | **IsGrandparentOfPaths.MiddleLabel** | tra cứu | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
 | **IsGrandparentOfPaths.PathEndLabel** | tra cứu | `Lookup(IsParentOfLinks.ObjectLabel via Lower)` |
-| **IsChildAtHomeOfPaths.Name** | công thức | `Concat(PathStartLabel, " is a child at home of ", PathEndLabel)` |
-| **IsChildAtHomeOfPaths.PathStart** | tra cứu | `Lookup(IsParentOfLinks.Object via Upper)` |
-| **IsChildAtHomeOfPaths.PathEnd** | tra cứu | `Lookup(IsParentOfLinks.Subject via Upper)` |
-| **IsChildAtHomeOfPaths.UpperHolds** | tra cứu | `Lookup(IsParentOfLinks.IsChildOfHoldsReversed via Upper)` |
-| **IsChildAtHomeOfPaths.Meets** | công thức | `PathStart <> PathEnd` |
-| **IsChildAtHomeOfPaths.ChainIsOn** | tra cứu | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
-| **IsChildAtHomeOfPaths.StartIsChildAtHome** | tra cứu | `Lookup(Individuals.IsChildAtHome via PathStart)` |
-| **IsChildAtHomeOfPaths.Holds** | công thức | `If(And(Meets, ChainIsOn, UpperHolds, StartIsChildAtHome), True())` |
-| **IsChildAtHomeOfPaths.IsChildAtHomeOfIsIn** | tra cứu | `Lookup(Reasoning.IsChildAtHomeOfIsIn via Reasoning)` |
-| **IsChildAtHomeOfPaths.IsChildAtHomeOfHolds** | công thức | `If(And(Holds, IsChildAtHomeOfIsIn), True())` |
-| **IsChildAtHomeOfPaths.MakesHomeWithIsIn** | tra cứu | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **IsChildAtHomeOfPaths.SubpropertyIsOn** | tra cứu | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **IsChildAtHomeOfPaths.MakesHomeWithHolds** | công thức | `If(And(Holds, IsChildAtHomeOfIsIn, MakesHomeWithIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
-| **IsChildAtHomeOfPaths.PathStartLabel** | tra cứu | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
-| **IsChildAtHomeOfPaths.PathEndLabel** | tra cứu | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
 | **LivesAtPaths.Name** | công thức | `Concat(PathStartLabel, " lives at ", PathEndLabel, " through ", MiddleLabel)` |
-| **LivesAtPaths.PathStart** | tra cứu | `Lookup(MakesHomeWithLinks.Subject via Upper)` |
-| **LivesAtPaths.Middle** | tra cứu | `Lookup(MakesHomeWithLinks.Object via Upper)` |
+| **LivesAtPaths.PathStart** | tra cứu | `Lookup(HomeWithLinks.Subject via Upper)` |
+| **LivesAtPaths.Middle** | tra cứu | `Lookup(HomeWithLinks.Object via Upper)` |
 | **LivesAtPaths.LowerStart** | tra cứu | `Lookup(HasHomeLinks.Subject via Lower)` |
 | **LivesAtPaths.PathEnd** | tra cứu | `Lookup(HasHomeLinks.Object via Lower)` |
-| **LivesAtPaths.UpperHolds** | tra cứu | `Lookup(MakesHomeWithLinks.MakesHomeWithHolds via Upper)` |
+| **LivesAtPaths.UpperHolds** | tra cứu | `Lookup(HomeWithLinks.HomeWithHolds via Upper)` |
 | **LivesAtPaths.LowerHolds** | tra cứu | `Lookup(HasHomeLinks.HasHomeHolds via Lower)` |
 | **LivesAtPaths.Meets** | công thức | `And(Middle = LowerStart, PathStart <> PathEnd)` |
 | **LivesAtPaths.ChainIsOn** | tra cứu | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
 | **LivesAtPaths.Holds** | công thức | `If(And(Meets, ChainIsOn, UpperHolds, LowerHolds), True())` |
 | **LivesAtPaths.LivesAtIsIn** | tra cứu | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
 | **LivesAtPaths.LivesAtHolds** | công thức | `If(And(Holds, LivesAtIsIn), True())` |
-| **LivesAtPaths.PathStartLabel** | tra cứu | `Lookup(MakesHomeWithLinks.SubjectLabel via Upper)` |
-| **LivesAtPaths.MiddleLabel** | tra cứu | `Lookup(MakesHomeWithLinks.ObjectLabel via Upper)` |
+| **LivesAtPaths.PathStartLabel** | tra cứu | `Lookup(HomeWithLinks.SubjectLabel via Upper)` |
+| **LivesAtPaths.MiddleLabel** | tra cứu | `Lookup(HomeWithLinks.ObjectLabel via Upper)` |
 | **LivesAtPaths.PathEndLabel** | tra cứu | `Lookup(HasHomeLinks.ObjectLabel via Lower)` |
 | **TeachesAtPaths.Name** | công thức | `Concat(PathStartLabel, " teaches at ", PathEndLabel, " through ", MiddleLabel)` |
 | **TeachesAtPaths.PathStart** | tra cứu | `Lookup(TeachesLinks.Subject via Upper)` |

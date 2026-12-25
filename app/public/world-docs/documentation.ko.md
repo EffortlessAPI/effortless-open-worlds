@@ -343,75 +343,6 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 
 | 용어 | 설명 | 부연 설명 |
 |------|-------------|-------------------|
-| **Is Child At Home of Links** | isChildAtHomeOf: one row per pair it links. | — |
-| Name | 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is a child at home of ”, 이어서 ‘object label’. | _The row in words._ |
-| Subject | 정의된 속성입니다. | — |
-| Object | 정의된 속성입니다. | — |
-| Is Stated | 정의된 속성입니다. | — |
-| Reasoning | 정의된 속성입니다. | _The row of Reasoning this row reads its switches from._ |
-| Is Child At Home of is in | 연결된 ‘reasoning’ 레코드가 ‘child at home of is in’에 해당하는 경우에 참입니다. | _Whether isChildAtHomeOf is part of the ontology._ |
-| Is Child At Home of Stated Here | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘child at home of is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states isChildAtHomeOf from Subject to Object._ |
-| Is Child At Home of From is Child At Home of Paths Count | 해당 ‘is child at home of links’ 레코드에 연결된 ‘is child at home of paths’ 레코드의 개수. | _How many rows of IsChildAtHomeOfPaths make isChildAtHomeOf true between this row's two ends._ |
-| Is Child At Home of Holds | 다음 중 하나 이상에 해당하는 경우(‘child at home of stated here’ 플래그가 설정된 경우 또는 ‘is child at home of from is child at home of paths count’ 값이 0보다 큰 경우)에 참입니다. | _TRUE when isChildAtHomeOf holds from Subject to Object: stated here, or made true by a row of another table._ |
-| Makes Home With is in | 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. | _Whether makesHomeWith is part of the ontology._ |
-| Subproperty is on | 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Makes Home With Holds | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘child at home of is in’ 플래그가 설정된 경우, ‘makes home with is in’ 플래그가 설정된 경우, ‘subproperty is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우)에 참입니다. | _TRUE when this row makes makesHomeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
-| Is Child At Home of is Concluded | 다음 모두에 해당하는 경우(‘child at home of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우)에 참입니다. | _TRUE when isChildAtHomeOf holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. | _The name of the individual the row begins at._ |
-| Object Label | 연결된 ‘object’ 레코드의 ‘name’ 값입니다. | _The name of the individual the row ends at._ |
-| Is Child At Home of is Stated and in | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘child at home of is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states isChildAtHomeOf and isChildAtHomeOf is part of the ontology._ |
-| Conclusion Count | 우선순위에 따라 결정됩니다: ‘child at home of is concluded’ 플래그가 설정된 경우에는 1; 그 밖의 경우에는 0. | _How many conclusions are counted on this row._ |
-| Stated Count | 우선순위에 따라 결정됩니다: ‘child at home of is stated and in’ 플래그가 설정된 경우에는 1; 그 밖의 경우에는 0. | _How many facts this row states._ |
-
-<details open>
-<summary>예시 데이터</summary>
-
-| Name ƒ | Is Stated | Is Child At Home of is in ƒ | Is Child At Home of Stated Here ƒ | Is Child At Home of From is Child At Home of Paths Count ƒ | Is Child At Home of Holds ƒ | Makes Home With is in ƒ | Subproperty is on ƒ | Makes Home With Holds ƒ | Is Child At Home of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Child At Home of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Cleo is a child at home of Ms. Carter | false | true | — | 0 | — | true | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
-| Donny is a child at home of Martin | false | true | — | 0 | — | true | true | — | — | Donny | Martin | false | 0 | 0 |
-| Martin is a child at home of Otto | false | true | — | 0 | — | true | true | — | — | Martin | Otto | false | 0 | 0 |
-
-_ƒ 표시는 계산된 열을 나타냅니다._
-
-</details>
-
-| 용어 | 설명 | 부연 설명 |
-|------|-------------|-------------------|
-| **Is Spouse At Home of Links** | isSpouseAtHomeOf: one row per pair it links. | — |
-| Name | 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is a spouse at home of ”, 이어서 ‘object label’. | _The row in words._ |
-| Subject | 정의된 속성입니다. | — |
-| Object | 정의된 속성입니다. | — |
-| Is Stated | 정의된 속성입니다. | — |
-| Reasoning | 정의된 속성입니다. | _The row of Reasoning this row reads its switches from._ |
-| Is Spouse At Home of is in | 연결된 ‘reasoning’ 레코드가 ‘spouse at home of is in’에 해당하는 경우에 참입니다. | _Whether isSpouseAtHomeOf is part of the ontology._ |
-| Is Spouse At Home of Stated Here | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘spouse at home of is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states isSpouseAtHomeOf from Subject to Object._ |
-| Is Spouse At Home of From is Spouse At Home of Paths Count | 해당 ‘is spouse at home of links’ 레코드에 연결된 ‘is spouse at home of paths’ 레코드의 개수. | _How many rows of IsSpouseAtHomeOfPaths make isSpouseAtHomeOf true between this row's two ends._ |
-| Is Spouse At Home of Holds | 다음 중 하나 이상에 해당하는 경우(‘spouse at home of stated here’ 플래그가 설정된 경우 또는 ‘is spouse at home of from is spouse at home of paths count’ 값이 0보다 큰 경우)에 참입니다. | _TRUE when isSpouseAtHomeOf holds from Subject to Object: stated here, or made true by a row of another table._ |
-| Makes Home With is in | 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. | _Whether makesHomeWith is part of the ontology._ |
-| Subproperty is on | 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Makes Home With Holds | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘spouse at home of is in’ 플래그가 설정된 경우, ‘makes home with is in’ 플래그가 설정된 경우, ‘subproperty is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우)에 참입니다. | _TRUE when this row makes makesHomeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
-| Is Spouse At Home of is Concluded | 다음 모두에 해당하는 경우(‘spouse at home of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우)에 참입니다. | _TRUE when isSpouseAtHomeOf holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. | _The name of the individual the row begins at._ |
-| Object Label | 연결된 ‘object’ 레코드의 ‘name’ 값입니다. | _The name of the individual the row ends at._ |
-| Is Spouse At Home of is Stated and in | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘spouse at home of is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states isSpouseAtHomeOf and isSpouseAtHomeOf is part of the ontology._ |
-| Conclusion Count | 우선순위에 따라 결정됩니다: ‘spouse at home of is concluded’ 플래그가 설정된 경우에는 1; 그 밖의 경우에는 0. | _How many conclusions are counted on this row._ |
-| Stated Count | 우선순위에 따라 결정됩니다: ‘spouse at home of is stated and in’ 플래그가 설정된 경우에는 1; 그 밖의 경우에는 0. | _How many facts this row states._ |
-
-<details open>
-<summary>예시 데이터</summary>
-
-| Name ƒ | Is Stated | Is Spouse At Home of is in ƒ | Is Spouse At Home of Stated Here ƒ | Is Spouse At Home of From is Spouse At Home of Paths Count ƒ | Is Spouse At Home of Holds ƒ | Makes Home With is in ƒ | Subproperty is on ƒ | Makes Home With Holds ƒ | Is Spouse At Home of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Spouse At Home of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara is a spouse at home of Martin | false | true | — | 0 | — | true | true | — | — | Clara | Martin | false | 0 | 0 |
-| Martin is a spouse at home of Clara | false | true | — | 0 | — | true | true | — | — | Martin | Clara | false | 0 | 0 |
-
-_ƒ 표시는 계산된 열을 나타냅니다._
-
-</details>
-
-| 용어 | 설명 | 부연 설명 |
-|------|-------------|-------------------|
 | **Lives At Link** | livesAt: one row per pair it links. | — |
 | Name | 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ lives at ”, 이어서 ‘object label’. | _The row in words._ |
 | Subject | 정의된 속성입니다. | — |
@@ -438,6 +369,75 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Clara lives at 12 Old Mill Rd | false | true | — | 1 | 0 | true | true | Clara | 12 Old Mill Rd | false | 1 | 0 |
 | Clara lives at 14 Old Mill Rd | false | true | — | 0 | 0 | — | — | Clara | 14 Old Mill Rd | false | 0 | 0 |
 | Cleo lives at 3 Market Sq | false | true | — | 1 | 0 | true | true | Cleo | 3 Market Sq | false | 1 | 0 |
+
+_ƒ 표시는 계산된 열을 나타냅니다._
+
+</details>
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **Parent Home Link** | parentHome: one row per pair it links. | — |
+| Name | 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ makes their home with their parent ”, 이어서 ‘object label’. | _The row in words._ |
+| Subject | 정의된 속성입니다. | — |
+| Object | 정의된 속성입니다. | — |
+| Is Stated | 정의된 속성입니다. | — |
+| Reasoning | 정의된 속성입니다. | _The row of Reasoning this row reads its switches from._ |
+| Parent Home is in | 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. | _Whether parentHome is part of the ontology._ |
+| Parent Home Stated Here | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘parent home is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states parentHome from Subject to Object._ |
+| Parent Home From Parent Home Paths Count | 해당 ‘parent home link’ 레코드에 연결된 ‘parent home paths’ 레코드의 개수. | _How many rows of ParentHomePaths make parentHome true between this row's two ends._ |
+| Parent Home Holds | 다음 중 하나 이상에 해당하는 경우(‘parent home stated here’ 플래그가 설정된 경우 또는 ‘parent home from parent home paths count’ 값이 0보다 큰 경우)에 참입니다. | _TRUE when parentHome holds from Subject to Object: stated here, or made true by a row of another table._ |
+| Home With is in | 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. | _Whether homeWith is part of the ontology._ |
+| Subproperty is on | 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Home With Holds | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘home with is in’ 플래그가 설정된 경우, ‘parent home is in’ 플래그가 설정된 경우, ‘subproperty is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우)에 참입니다. | _TRUE when this row makes homeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Parent Home is Concluded | 다음 모두에 해당하는 경우(‘parent home holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우)에 참입니다. | _TRUE when parentHome holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. | _The name of the individual the row begins at._ |
+| Object Label | 연결된 ‘object’ 레코드의 ‘name’ 값입니다. | _The name of the individual the row ends at._ |
+| Parent Home is Stated and in | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘parent home is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states parentHome and parentHome is part of the ontology._ |
+| Conclusion Count | 우선순위에 따라 결정됩니다: ‘parent home is concluded’ 플래그가 설정된 경우에는 1; 그 밖의 경우에는 0. | _How many conclusions are counted on this row._ |
+| Stated Count | 우선순위에 따라 결정됩니다: ‘parent home is stated and in’ 플래그가 설정된 경우에는 1; 그 밖의 경우에는 0. | _How many facts this row states._ |
+
+<details open>
+<summary>예시 데이터</summary>
+
+| Name ƒ | Is Stated | Parent Home is in ƒ | Parent Home Stated Here ƒ | Parent Home From Parent Home Paths Count ƒ | Parent Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Parent Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Parent Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cleo makes their home with their parent Ms. Carter | false | true | — | 0 | — | true | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
+| Donny makes their home with their parent Martin | false | true | — | 0 | — | true | true | — | — | Donny | Martin | false | 0 | 0 |
+| Martin makes their home with their parent Otto | false | true | — | 0 | — | true | true | — | — | Martin | Otto | false | 0 | 0 |
+
+_ƒ 표시는 계산된 열을 나타냅니다._
+
+</details>
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **Spouse Home Link** | spouseHome: one row per pair it links. | — |
+| Name | 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ makes their home with their spouse ”, 이어서 ‘object label’. | _The row in words._ |
+| Subject | 정의된 속성입니다. | — |
+| Object | 정의된 속성입니다. | — |
+| Is Stated | 정의된 속성입니다. | — |
+| Reasoning | 정의된 속성입니다. | _The row of Reasoning this row reads its switches from._ |
+| Spouse Home is in | 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. | _Whether spouseHome is part of the ontology._ |
+| Spouse Home Stated Here | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘spouse home is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states spouseHome from Subject to Object._ |
+| Spouse Home From Spouse Home Paths Count | 해당 ‘spouse home link’ 레코드에 연결된 ‘spouse home paths’ 레코드의 개수. | _How many rows of SpouseHomePaths make spouseHome true between this row's two ends._ |
+| Spouse Home Holds | 다음 중 하나 이상에 해당하는 경우(‘spouse home stated here’ 플래그가 설정된 경우 또는 ‘spouse home from spouse home paths count’ 값이 0보다 큰 경우)에 참입니다. | _TRUE when spouseHome holds from Subject to Object: stated here, or made true by a row of another table._ |
+| Home With is in | 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. | _Whether homeWith is part of the ontology._ |
+| Subproperty is on | 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Home With Holds | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘home with is in’ 플래그가 설정된 경우, ‘spouse home is in’ 플래그가 설정된 경우, ‘subproperty is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우)에 참입니다. | _TRUE when this row makes homeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Spouse Home is Concluded | 다음 모두에 해당하는 경우(‘spouse home holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우)에 참입니다. | _TRUE when spouseHome holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. | _The name of the individual the row begins at._ |
+| Object Label | 연결된 ‘object’ 레코드의 ‘name’ 값입니다. | _The name of the individual the row ends at._ |
+| Spouse Home is Stated and in | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘spouse home is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states spouseHome and spouseHome is part of the ontology._ |
+| Conclusion Count | 우선순위에 따라 결정됩니다: ‘spouse home is concluded’ 플래그가 설정된 경우에는 1; 그 밖의 경우에는 0. | _How many conclusions are counted on this row._ |
+| Stated Count | 우선순위에 따라 결정됩니다: ‘spouse home is stated and in’ 플래그가 설정된 경우에는 1; 그 밖의 경우에는 0. | _How many facts this row states._ |
+
+<details open>
+<summary>예시 데이터</summary>
+
+| Name ƒ | Is Stated | Spouse Home is in ƒ | Spouse Home Stated Here ƒ | Spouse Home From Spouse Home Paths Count ƒ | Spouse Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Spouse Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Spouse Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara makes their home with their spouse Martin | false | true | — | 0 | — | true | true | — | — | Clara | Martin | false | 0 | 0 |
+| Martin makes their home with their spouse Clara | false | true | — | 0 | — | true | true | — | — | Martin | Clara | false | 0 | 0 |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -527,6 +527,45 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 
 | 용어 | 설명 | 부연 설명 |
 |------|-------------|-------------------|
+| **Home With Link** | homeWith: one row per pair it links. | — |
+| Name | 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ makes their home with ”, 이어서 ‘object label’. | _The row in words._ |
+| Subject | 정의된 속성입니다. | — |
+| Object | 정의된 속성입니다. | — |
+| Is Stated | 정의된 속성입니다. | — |
+| Reasoning | 정의된 속성입니다. | _The row of Reasoning this row reads its switches from._ |
+| Home With is in | 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. | _Whether homeWith is part of the ontology._ |
+| Home With Stated Here | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘home with is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states homeWith from Subject to Object._ |
+| Home With From Parent Home Links Count | 해당 ‘home with link’ 레코드에 연결된 ‘parent home links’ 레코드의 개수. | _How many rows of ParentHomeLinks make homeWith true between this row's two ends._ |
+| Home With From Parent Home Paths Count | 해당 ‘home with link’ 레코드에 연결된 ‘parent home paths’ 레코드의 개수. | _How many rows of ParentHomePaths make homeWith true between this row's two ends._ |
+| Home With From Spouse Home Links Count | 해당 ‘home with link’ 레코드에 연결된 ‘spouse home links’ 레코드의 개수. | _How many rows of SpouseHomeLinks make homeWith true between this row's two ends._ |
+| Home With From Spouse Home Paths Count | 해당 ‘home with link’ 레코드에 연결된 ‘spouse home paths’ 레코드의 개수. | _How many rows of SpouseHomePaths make homeWith true between this row's two ends._ |
+| Holds Directly | 다음 중 하나 이상에 해당하는 경우(‘home with stated here’ 플래그가 설정된 경우, ‘home with from parent home links count’ 값이 0보다 큰 경우, ‘home with from parent home paths count’ 값이 0보다 큰 경우, ‘home with from spouse home links count’ 값이 0보다 큰 경우 또는 ‘home with from spouse home paths count’ 값이 0보다 큰 경우)에 참입니다. | _TRUE when homeWith holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over._ |
+| Home With Closure | 정의된 속성입니다. | _The transitive closure of homeWith: every pair joined by one or more direct links._ |
+| Home With Reach Count | 해당 ‘home with link’ 레코드에 연결된 ‘vw home with links closure where holds directly’ 레코드의 개수. | _1 when the closure of homeWith joins this row's two ends, by any number of links._ |
+| Transitive is on | 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. | _Whether the rule is switched on. Transitive: a transitive property holds over any number of its links._ |
+| Home With Holds | 다음 중 하나 이상에 해당하는 경우(‘holds directly’ 플래그가 설정된 경우 또는 다음 모두에 해당하는 경우(‘transitive is on’ 플래그가 설정된 경우 및 ‘home with reach count’ 값이 0보다 큰 경우))에 참입니다. | _TRUE when homeWith holds between this row's two ends: directly, or over any number of links when the Transitive rule is on._ |
+| Home With is Concluded | 다음 모두에 해당하는 경우(‘home with holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우)에 참입니다. | _TRUE when homeWith holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. | _The name of the individual the row begins at._ |
+| Object Label | 연결된 ‘object’ 레코드의 ‘name’ 값입니다. | _The name of the individual the row ends at._ |
+| Home With is Stated and in | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘home with is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states homeWith and homeWith is part of the ontology._ |
+| Conclusion Count | 우선순위에 따라 결정됩니다: ‘home with is concluded’ 플래그가 설정된 경우에는 1; 그 밖의 경우에는 0. | _How many conclusions are counted on this row._ |
+| Stated Count | 우선순위에 따라 결정됩니다: ‘home with is stated and in’ 플래그가 설정된 경우에는 1; 그 밖의 경우에는 0. | _How many facts this row states._ |
+
+<details open>
+<summary>예시 데이터</summary>
+
+| Name ƒ | Is Stated | Home With is in ƒ | Home With Stated Here ƒ | Home With From Parent Home Links Count ƒ | Home With From Parent Home Paths Count ƒ | Home With From Spouse Home Links Count ƒ | Home With From Spouse Home Paths Count ƒ | Holds Directly ƒ | Home With Reach Count ƒ | Transitive is on ƒ | Home With Holds ƒ | Home With is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Home With is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara makes their home with Martin | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Martin | false | 0 | 0 |
+| Clara makes their home with Otto | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Otto | false | 0 | 0 |
+| Cleo makes their home with Ms. Carter | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
+
+_ƒ 표시는 계산된 열을 나타냅니다._
+
+</details>
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
 | **Is Classmate of Links** | isClassmateOf: one row per pair it links. | — |
 | Name | 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is classmate of ”, 이어서 ‘object label’. | _The row in words._ |
 | Subject | 정의된 속성입니다. | — |
@@ -545,45 +584,6 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Is Classmate of is Stated and in | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘classmate of is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states isClassmateOf and isClassmateOf is part of the ontology._ |
 | Conclusion Count | 우선순위에 따라 결정됩니다: ‘classmate of is concluded’ 플래그가 설정된 경우에는 1; 그 밖의 경우에는 0. | _How many conclusions are counted on this row._ |
 | Stated Count | 우선순위에 따라 결정됩니다: ‘classmate of is stated and in’ 플래그가 설정된 경우에는 1; 그 밖의 경우에는 0. | _How many facts this row states._ |
-
-| 용어 | 설명 | 부연 설명 |
-|------|-------------|-------------------|
-| **Makes Home With Link** | makesHomeWith: one row per pair it links. | — |
-| Name | 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ makes their home with ”, 이어서 ‘object label’. | _The row in words._ |
-| Subject | 정의된 속성입니다. | — |
-| Object | 정의된 속성입니다. | — |
-| Is Stated | 정의된 속성입니다. | — |
-| Reasoning | 정의된 속성입니다. | _The row of Reasoning this row reads its switches from._ |
-| Makes Home With is in | 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. | _Whether makesHomeWith is part of the ontology._ |
-| Makes Home With Stated Here | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘makes home with is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states makesHomeWith from Subject to Object._ |
-| Makes Home With From is Child At Home of Links Count | 해당 ‘makes home with link’ 레코드에 연결된 ‘is child at home of links’ 레코드의 개수. | _How many rows of IsChildAtHomeOfLinks make makesHomeWith true between this row's two ends._ |
-| Makes Home With From is Child At Home of Paths Count | 해당 ‘makes home with link’ 레코드에 연결된 ‘is child at home of paths’ 레코드의 개수. | _How many rows of IsChildAtHomeOfPaths make makesHomeWith true between this row's two ends._ |
-| Makes Home With From is Spouse At Home of Links Count | 해당 ‘makes home with link’ 레코드에 연결된 ‘is spouse at home of links’ 레코드의 개수. | _How many rows of IsSpouseAtHomeOfLinks make makesHomeWith true between this row's two ends._ |
-| Makes Home With From is Spouse At Home of Paths Count | 해당 ‘makes home with link’ 레코드에 연결된 ‘is spouse at home of paths’ 레코드의 개수. | _How many rows of IsSpouseAtHomeOfPaths make makesHomeWith true between this row's two ends._ |
-| Holds Directly | 다음 중 하나 이상에 해당하는 경우(‘makes home with stated here’ 플래그가 설정된 경우, ‘makes home with from is child at home of links count’ 값이 0보다 큰 경우, ‘makes home with from is child at home of paths count’ 값이 0보다 큰 경우, ‘makes home with from is spouse at home of links count’ 값이 0보다 큰 경우 또는 ‘makes home with from is spouse at home of paths count’ 값이 0보다 큰 경우)에 참입니다. | _TRUE when makesHomeWith holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over._ |
-| Makes Home With Closure | 정의된 속성입니다. | _The transitive closure of makesHomeWith: every pair joined by one or more direct links._ |
-| Makes Home With Reach Count | 해당 ‘makes home with link’ 레코드에 연결된 ‘vw makes home with links closure where holds directly’ 레코드의 개수. | _1 when the closure of makesHomeWith joins this row's two ends, by any number of links._ |
-| Transitive is on | 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. | _Whether the rule is switched on. Transitive: a transitive property holds over any number of its links._ |
-| Makes Home With Holds | 다음 중 하나 이상에 해당하는 경우(‘holds directly’ 플래그가 설정된 경우 또는 다음 모두에 해당하는 경우(‘transitive is on’ 플래그가 설정된 경우 및 ‘makes home with reach count’ 값이 0보다 큰 경우))에 참입니다. | _TRUE when makesHomeWith holds between this row's two ends: directly, or over any number of links when the Transitive rule is on._ |
-| Makes Home With is Concluded | 다음 모두에 해당하는 경우(‘makes home with holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우)에 참입니다. | _TRUE when makesHomeWith holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. | _The name of the individual the row begins at._ |
-| Object Label | 연결된 ‘object’ 레코드의 ‘name’ 값입니다. | _The name of the individual the row ends at._ |
-| Makes Home With is Stated and in | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘makes home with is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states makesHomeWith and makesHomeWith is part of the ontology._ |
-| Conclusion Count | 우선순위에 따라 결정됩니다: ‘makes home with is concluded’ 플래그가 설정된 경우에는 1; 그 밖의 경우에는 0. | _How many conclusions are counted on this row._ |
-| Stated Count | 우선순위에 따라 결정됩니다: ‘makes home with is stated and in’ 플래그가 설정된 경우에는 1; 그 밖의 경우에는 0. | _How many facts this row states._ |
-
-<details open>
-<summary>예시 데이터</summary>
-
-| Name ƒ | Is Stated | Makes Home With is in ƒ | Makes Home With Stated Here ƒ | Makes Home With From is Child At Home of Links Count ƒ | Makes Home With From is Child At Home of Paths Count ƒ | Makes Home With From is Spouse At Home of Links Count ƒ | Makes Home With From is Spouse At Home of Paths Count ƒ | Holds Directly ƒ | Makes Home With Reach Count ƒ | Transitive is on ƒ | Makes Home With Holds ƒ | Makes Home With is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Makes Home With is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara makes their home with Martin | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Martin | false | 0 | 0 |
-| Clara makes their home with Otto | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Otto | false | 0 | 0 |
-| Cleo makes their home with Ms. Carter | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
-
-_ƒ 표시는 계산된 열을 나타냅니다._
-
-</details>
 
 | 용어 | 설명 | 부연 설명 |
 |------|-------------|-------------------|
@@ -766,19 +766,19 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Disjoint is on | 정의된 속성입니다. | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
 | Attends is in | 정의된 속성입니다. | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Has Home is in | 정의된 속성입니다. | _Whether hasHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Home With is in | 정의된 속성입니다. | _Whether homeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Ancestor of is in | 정의된 속성입니다. | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Child At Home of is in | 정의된 속성입니다. | _Whether isChildAtHomeOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Child of is in | 정의된 속성입니다. | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Classmate of is in | 정의된 속성입니다. | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Friend of is in | 정의된 속성입니다. | _Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Grandparent of is in | 정의된 속성입니다. | _Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Parent of is in | 정의된 속성입니다. | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Sibling of is in | 정의된 속성입니다. | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Spouse At Home of is in | 정의된 속성입니다. | _Whether isSpouseAtHomeOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Spouse of is in | 정의된 속성입니다. | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Lives At is in | 정의된 속성입니다. | _Whether livesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Makes Home With is in | 정의된 속성입니다. | _Whether makesHomeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Parent Home is in | 정의된 속성입니다. | _Whether parentHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Plays At is in | 정의된 속성입니다. | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Spouse Home is in | 정의된 속성입니다. | _Whether spouseHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Teaches is in | 정의된 속성입니다. | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Teaches At is in | 정의된 속성입니다. | _Whether teachesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Bandstand Class is in | 정의된 속성입니다. | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
@@ -805,13 +805,13 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Attends Links Stated Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘attends links’ 레코드의 총 ‘stated count’. | _How many facts this row states, over every row of AttendsLinks._ |
 | Has Home Links Conclusion Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘has home links’ 레코드의 총 ‘conclusion count’. | _How many conclusions are counted on this row, over every row of HasHomeLinks._ |
 | Has Home Links Stated Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘has home links’ 레코드의 총 ‘stated count’. | _How many facts this row states, over every row of HasHomeLinks._ |
+| Home With Links Conclusion Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘home with links’ 레코드의 총 ‘conclusion count’. | _How many conclusions are counted on this row, over every row of HomeWithLinks._ |
+| Home With Links Stated Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘home with links’ 레코드의 총 ‘stated count’. | _How many facts this row states, over every row of HomeWithLinks._ |
 | Individuals Conclusion Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘individuals’ 레코드의 총 ‘conclusion count’. | _How many conclusions are counted on this row, over every row of Individuals._ |
 | Individuals Contradiction Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘individuals’ 레코드의 총 ‘contradiction count’. | _How many contradictions this row shows, over every row of Individuals._ |
 | Individuals Stated Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘individuals’ 레코드의 총 ‘stated count’. | _How many facts this row states, over every row of Individuals._ |
 | Is Ancestor of Links Conclusion Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is ancestor of links’ 레코드의 총 ‘conclusion count’. | _How many conclusions are counted on this row, over every row of IsAncestorOfLinks._ |
 | Is Ancestor of Links Stated Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is ancestor of links’ 레코드의 총 ‘stated count’. | _How many facts this row states, over every row of IsAncestorOfLinks._ |
-| Is Child At Home of Links Conclusion Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is child at home of links’ 레코드의 총 ‘conclusion count’. | _How many conclusions are counted on this row, over every row of IsChildAtHomeOfLinks._ |
-| Is Child At Home of Links Stated Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is child at home of links’ 레코드의 총 ‘stated count’. | _How many facts this row states, over every row of IsChildAtHomeOfLinks._ |
 | Is Classmate of Links Conclusion Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is classmate of links’ 레코드의 총 ‘conclusion count’. | _How many conclusions are counted on this row, over every row of IsClassmateOfLinks._ |
 | Is Classmate of Links Stated Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is classmate of links’ 레코드의 총 ‘stated count’. | _How many facts this row states, over every row of IsClassmateOfLinks._ |
 | Is Friend of Links Conclusion Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is friend of links’ 레코드의 총 ‘conclusion count’. | _How many conclusions are counted on this row, over every row of IsFriendOfLinks._ |
@@ -823,16 +823,16 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Is Parent of Links Stated Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is parent of links’ 레코드의 총 ‘stated count’. | _How many facts this row states, over every row of IsParentOfLinks._ |
 | Is Sibling of Links Conclusion Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is sibling of links’ 레코드의 총 ‘conclusion count’. | _How many conclusions are counted on this row, over every row of IsSiblingOfLinks._ |
 | Is Sibling of Links Stated Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is sibling of links’ 레코드의 총 ‘stated count’. | _How many facts this row states, over every row of IsSiblingOfLinks._ |
-| Is Spouse At Home of Links Conclusion Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is spouse at home of links’ 레코드의 총 ‘conclusion count’. | _How many conclusions are counted on this row, over every row of IsSpouseAtHomeOfLinks._ |
-| Is Spouse At Home of Links Stated Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is spouse at home of links’ 레코드의 총 ‘stated count’. | _How many facts this row states, over every row of IsSpouseAtHomeOfLinks._ |
 | Is Spouse of Links Conclusion Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is spouse of links’ 레코드의 총 ‘conclusion count’. | _How many conclusions are counted on this row, over every row of IsSpouseOfLinks._ |
 | Is Spouse of Links Stated Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is spouse of links’ 레코드의 총 ‘stated count’. | _How many facts this row states, over every row of IsSpouseOfLinks._ |
 | Lives At Links Conclusion Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘lives at links’ 레코드의 총 ‘conclusion count’. | _How many conclusions are counted on this row, over every row of LivesAtLinks._ |
 | Lives At Links Stated Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘lives at links’ 레코드의 총 ‘stated count’. | _How many facts this row states, over every row of LivesAtLinks._ |
-| Makes Home With Links Conclusion Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘makes home with links’ 레코드의 총 ‘conclusion count’. | _How many conclusions are counted on this row, over every row of MakesHomeWithLinks._ |
-| Makes Home With Links Stated Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘makes home with links’ 레코드의 총 ‘stated count’. | _How many facts this row states, over every row of MakesHomeWithLinks._ |
+| Parent Home Links Conclusion Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘parent home links’ 레코드의 총 ‘conclusion count’. | _How many conclusions are counted on this row, over every row of ParentHomeLinks._ |
+| Parent Home Links Stated Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘parent home links’ 레코드의 총 ‘stated count’. | _How many facts this row states, over every row of ParentHomeLinks._ |
 | Plays At Links Conclusion Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘plays at links’ 레코드의 총 ‘conclusion count’. | _How many conclusions are counted on this row, over every row of PlaysAtLinks._ |
 | Plays At Links Stated Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘plays at links’ 레코드의 총 ‘stated count’. | _How many facts this row states, over every row of PlaysAtLinks._ |
+| Spouse Home Links Conclusion Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘spouse home links’ 레코드의 총 ‘conclusion count’. | _How many conclusions are counted on this row, over every row of SpouseHomeLinks._ |
+| Spouse Home Links Stated Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘spouse home links’ 레코드의 총 ‘stated count’. | _How many facts this row states, over every row of SpouseHomeLinks._ |
 | Teaches At Links Conclusion Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘teaches at links’ 레코드의 총 ‘conclusion count’. | _How many conclusions are counted on this row, over every row of TeachesAtLinks._ |
 | Teaches At Links Stated Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘teaches at links’ 레코드의 총 ‘stated count’. | _How many facts this row states, over every row of TeachesAtLinks._ |
 | Teaches Links Conclusion Count | 해당 ‘reasoning’ 레코드에 연결된 모든 ‘teaches links’ 레코드의 총 ‘conclusion count’. | _How many conclusions are counted on this row, over every row of TeachesLinks._ |
@@ -851,8 +851,8 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | School Member Count | 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘school’에 해당하는 것의 개수. | _How many individuals are a School: stated, concluded or by its definition._ |
 | Student Member Count | 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘student’에 해당하는 것의 개수. | _How many individuals are a Student: stated, concluded or by its definition._ |
 | Teacher Member Count | 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘teacher’에 해당하는 것의 개수. | _How many individuals are a Teacher: stated, concluded or by its definition._ |
-| Count of Stated Facts | 다음과 같이 계산됩니다: ‘attends links stated count’ 더하기 ‘has home links stated count’ 더하기 ‘individuals stated count’ 더하기 ‘is ancestor of links stated count’ 더하기 ‘is child at home of links stated count’ 더하기 ‘is classmate of links stated count’ 더하기 ‘is friend of links stated count’ 더하기 ‘is grandparent of links stated count’ 더하기 ‘is parent of links stated count’ 더하기 ‘is sibling of links stated count’ 더하기 ‘is spouse at home of links stated count’ 더하기 ‘is spouse of links stated count’ 더하기 ‘lives at links stated count’ 더하기 ‘makes home with links stated count’ 더하기 ‘plays at links stated count’ 더하기 ‘teaches at links stated count’ 더하기 ‘teaches links stated count’. | _How many facts are stated._ |
-| Count of Conclusions | 다음과 같이 계산됩니다: ‘attends links conclusion count’ 더하기 ‘has home links conclusion count’ 더하기 ‘individuals conclusion count’ 더하기 ‘is ancestor of links conclusion count’ 더하기 ‘is child at home of links conclusion count’ 더하기 ‘is classmate of links conclusion count’ 더하기 ‘is friend of links conclusion count’ 더하기 ‘is grandparent of links conclusion count’ 더하기 ‘is parent of links conclusion count’ 더하기 ‘is sibling of links conclusion count’ 더하기 ‘is spouse at home of links conclusion count’ 더하기 ‘is spouse of links conclusion count’ 더하기 ‘lives at links conclusion count’ 더하기 ‘makes home with links conclusion count’ 더하기 ‘plays at links conclusion count’ 더하기 ‘teaches at links conclusion count’ 더하기 ‘teaches links conclusion count’. | _How many facts hold that nobody stated, each counted once._ |
+| Count of Stated Facts | 다음과 같이 계산됩니다: ‘attends links stated count’ 더하기 ‘has home links stated count’ 더하기 ‘home with links stated count’ 더하기 ‘individuals stated count’ 더하기 ‘is ancestor of links stated count’ 더하기 ‘is classmate of links stated count’ 더하기 ‘is friend of links stated count’ 더하기 ‘is grandparent of links stated count’ 더하기 ‘is parent of links stated count’ 더하기 ‘is sibling of links stated count’ 더하기 ‘is spouse of links stated count’ 더하기 ‘lives at links stated count’ 더하기 ‘parent home links stated count’ 더하기 ‘plays at links stated count’ 더하기 ‘spouse home links stated count’ 더하기 ‘teaches at links stated count’ 더하기 ‘teaches links stated count’. | _How many facts are stated._ |
+| Count of Conclusions | 다음과 같이 계산됩니다: ‘attends links conclusion count’ 더하기 ‘has home links conclusion count’ 더하기 ‘home with links conclusion count’ 더하기 ‘individuals conclusion count’ 더하기 ‘is ancestor of links conclusion count’ 더하기 ‘is classmate of links conclusion count’ 더하기 ‘is friend of links conclusion count’ 더하기 ‘is grandparent of links conclusion count’ 더하기 ‘is parent of links conclusion count’ 더하기 ‘is sibling of links conclusion count’ 더하기 ‘is spouse of links conclusion count’ 더하기 ‘lives at links conclusion count’ 더하기 ‘parent home links conclusion count’ 더하기 ‘plays at links conclusion count’ 더하기 ‘spouse home links conclusion count’ 더하기 ‘teaches at links conclusion count’ 더하기 ‘teaches links conclusion count’. | _How many facts hold that nobody stated, each counted once._ |
 | Count of Contradictions | 다음과 같이 계산됩니다: ‘individuals contradiction count’ 더하기 ‘is parent of links contradiction count’. | _How many times two disjoint properties, or two disjoint classes, both hold._ |
 | Count of Violations | 다음과 같이 계산됩니다: 0. | _How many times an irreflexive property holds of a thing and itself, or an asymmetric one both ways._ |
 | Is Consistent | 다음 모두에 해당하는 경우(‘count of contradictions’ 값이 0인 경우 및 ‘count of violations’ 값이 0인 경우)에 참입니다. | _TRUE when nothing that must not hold does._ |
@@ -860,9 +860,9 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 <details open>
 <summary>예시 데이터</summary>
 
-| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child At Home of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse At Home of is in | Is Spouse of is in | Lives At is in | Makes Home With is in | Plays At is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Child At Home of Links Conclusion Count ƒ | Is Child At Home of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse At Home of Links Conclusion Count ƒ | Is Spouse At Home of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Makes Home With Links Conclusion Count ƒ | Makes Home With Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
+| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Home With is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Home With Links Conclusion Count ƒ | Home With Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | true | false | true | true | false | true | false | true | true | true | true | true | true | false | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T19:51:00+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 0 | 0 | 1 | 1 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 40 | 0 | 0 | true |
+| true | true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T19:59:27+00:00 | 3 | 0 | 4 | 0 | 8 | 0 | 0 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 40 | 0 | 0 | true |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -870,8 +870,8 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 
 | 용어 | 설명 | 부연 설명 |
 |------|-------------|-------------------|
-| **Is Spouse At Home of Paths** | isSpouseAtHomeOf: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated. | — |
-| Name | 다음과 같이 계산됩니다: ‘path start label’, 이어서 “ is a spouse at home of ”, 이어서 ‘path end label’. | _The row in words._ |
+| **Spouse Home Path** | spouseHome: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated. | — |
+| Name | 다음과 같이 계산됩니다: ‘path start label’, 이어서 “ makes their home with their spouse ”, 이어서 ‘path end label’. | _The row in words._ |
 | Upper | 정의된 속성입니다. | _The row that makes isSpouseOf true._ |
 | Path Start | 연결된 ‘upper’ 레코드의 ‘subject’ 값입니다. | _Where the path begins: who the isSpouseOf fact is said of._ |
 | Path End | 연결된 ‘upper’ 레코드의 ‘object’ 값입니다. | _Where the path ends: what the isSpouseOf fact links to._ |
@@ -880,22 +880,56 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Meets | ‘path start’ 값이 ‘path end’ 이외의 값인 경우에 참입니다. | _Whether the path does not come back to where it began._ |
 | Chain is on | 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
 | Start is Has No Home Stated | 연결된 ‘path start’ 레코드가 ‘has no home stated’에 해당하는 경우에 참입니다. | _Whether the individual the path begins at (PathStart) is a HasNoHomeStated: the chain is from it._ |
-| Holds | 다음 모두에 해당하는 경우(‘meets’ 플래그가 설정된 경우, ‘chain is on’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우 및 ‘start is has no home stated’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this path makes isSpouseAtHomeOf true from PathStart to PathEnd: the isSpouseOf fact holds, it begins at a HasNoHomeStated, and the Property chain rule is on._ |
-| Is Spouse At Home of is in | 연결된 ‘reasoning’ 레코드가 ‘spouse at home of is in’에 해당하는 경우에 참입니다. | _Whether isSpouseAtHomeOf is part of the ontology._ |
-| Is Spouse At Home of Holds | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘spouse at home of is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states isSpouseAtHomeOf from PathStart to PathEnd._ |
-| Makes Home With is in | 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. | _Whether makesHomeWith is part of the ontology._ |
+| Holds | 다음 모두에 해당하는 경우(‘meets’ 플래그가 설정된 경우, ‘chain is on’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우 및 ‘start is has no home stated’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this path makes spouseHome true from PathStart to PathEnd: the isSpouseOf fact holds, it begins at a HasNoHomeStated, and the Property chain rule is on._ |
+| Spouse Home is in | 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. | _Whether spouseHome is part of the ontology._ |
+| Spouse Home Holds | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘spouse home is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states spouseHome from PathStart to PathEnd._ |
+| Home With is in | 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. | _Whether homeWith is part of the ontology._ |
 | Subproperty is on | 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Makes Home With Holds | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우, ‘spouse at home of is in’ 플래그가 설정된 경우, ‘makes home with is in’ 플래그가 설정된 경우, ‘subproperty is on’ 플래그가 설정된 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우)에 참입니다. | _TRUE when this row makes makesHomeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
+| Home With Holds | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우, ‘home with is in’ 플래그가 설정된 경우, ‘spouse home is in’ 플래그가 설정된 경우, ‘subproperty is on’ 플래그가 설정된 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우)에 참입니다. | _TRUE when this row makes homeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
 | Path Start Label | 연결된 ‘upper’ 레코드의 ‘subject label’ 값입니다. | _The name of the individual the path begins at._ |
 | Path End Label | 연결된 ‘upper’ 레코드의 ‘object label’ 값입니다. | _The name of the individual the path ends at._ |
 
 <details open>
 <summary>예시 데이터</summary>
 
-| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Has No Home Stated ƒ | Holds ƒ | Is Spouse At Home of is in ƒ | Is Spouse At Home of Holds ƒ | Makes Home With is in ƒ | Subproperty is on ƒ | Makes Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
+| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Has No Home Stated ƒ | Holds ƒ | Spouse Home is in ƒ | Spouse Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara is a spouse at home of Martin | Clara | Martin | true | true | true | — | — | true | — | true | true | — | Clara | Martin |
-| Martin is a spouse at home of Clara | Martin | Clara | true | true | true | — | — | true | — | true | true | — | Martin | Clara |
+| Clara makes their home with their spouse Martin | Clara | Martin | true | true | true | — | — | true | — | true | true | — | Clara | Martin |
+| Martin makes their home with their spouse Clara | Martin | Clara | true | true | true | — | — | true | — | true | true | — | Martin | Clara |
+
+_ƒ 표시는 계산된 열을 나타냅니다._
+
+</details>
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **Parent Home Path** | parentHome: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome. | — |
+| Name | 다음과 같이 계산됩니다: ‘path start label’, 이어서 “ makes their home with their parent ”, 이어서 ‘path end label’. | _The row in words._ |
+| Upper | 정의된 속성입니다. | _The row that makes isChildOf true._ |
+| Path Start | 연결된 ‘upper’ 레코드의 ‘object’ 값입니다. | _Where the path begins: who the isChildOf fact is said of._ |
+| Path End | 연결된 ‘upper’ 레코드의 ‘subject’ 값입니다. | _Where the path ends: what the isChildOf fact links to._ |
+| Upper Holds | 연결된 ‘upper’ 레코드가 ‘child of holds reversed’에 해당하는 경우에 참입니다. | _Whether the isChildOf fact holds._ |
+| Reasoning | 정의된 속성입니다. | _The row of Reasoning this row reads its switches from._ |
+| Meets | ‘path start’ 값이 ‘path end’ 이외의 값인 경우에 참입니다. | _Whether the path does not come back to where it began._ |
+| Chain is on | 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
+| Start is Child At Home | 연결된 ‘path start’ 레코드가 ‘child at home’에 해당하는 경우에 참입니다. | _Whether the individual the path begins at (PathStart) is a ChildAtHome: the chain is from it._ |
+| Holds | 다음 모두에 해당하는 경우(‘meets’ 플래그가 설정된 경우, ‘chain is on’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우 및 ‘start is child at home’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this path makes parentHome true from PathStart to PathEnd: the isChildOf fact holds, it begins at a ChildAtHome, and the Property chain rule is on._ |
+| Parent Home is in | 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. | _Whether parentHome is part of the ontology._ |
+| Parent Home Holds | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘parent home is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states parentHome from PathStart to PathEnd._ |
+| Home With is in | 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. | _Whether homeWith is part of the ontology._ |
+| Subproperty is on | 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Home With Holds | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우, ‘home with is in’ 플래그가 설정된 경우, ‘parent home is in’ 플래그가 설정된 경우, ‘subproperty is on’ 플래그가 설정된 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우)에 참입니다. | _TRUE when this row makes homeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
+| Path Start Label | 연결된 ‘upper’ 레코드의 ‘object label’ 값입니다. | _The name of the individual the path begins at._ |
+| Path End Label | 연결된 ‘upper’ 레코드의 ‘subject label’ 값입니다. | _The name of the individual the path ends at._ |
+
+<details open>
+<summary>예시 데이터</summary>
+
+| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Child At Home ƒ | Holds ƒ | Parent Home is in ƒ | Parent Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Donny makes their home with their parent Martin | Donny | Martin | true | true | true | — | — | true | — | true | true | — | Donny | Martin |
+| Cleo makes their home with their parent Ms. Carter | Cleo | MsCarter | true | true | true | — | — | true | — | true | true | — | Cleo | Ms. Carter |
+| Rory makes their home with their parent Ms. Carter | Rory | MsCarter | true | true | true | — | — | true | — | true | true | — | Rory | Ms. Carter |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -936,49 +970,15 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 
 | 용어 | 설명 | 부연 설명 |
 |------|-------------|-------------------|
-| **Is Child At Home of Paths** | isChildAtHomeOf: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome. | — |
-| Name | 다음과 같이 계산됩니다: ‘path start label’, 이어서 “ is a child at home of ”, 이어서 ‘path end label’. | _The row in words._ |
-| Upper | 정의된 속성입니다. | _The row that makes isChildOf true._ |
-| Path Start | 연결된 ‘upper’ 레코드의 ‘object’ 값입니다. | _Where the path begins: who the isChildOf fact is said of._ |
-| Path End | 연결된 ‘upper’ 레코드의 ‘subject’ 값입니다. | _Where the path ends: what the isChildOf fact links to._ |
-| Upper Holds | 연결된 ‘upper’ 레코드가 ‘child of holds reversed’에 해당하는 경우에 참입니다. | _Whether the isChildOf fact holds._ |
-| Reasoning | 정의된 속성입니다. | _The row of Reasoning this row reads its switches from._ |
-| Meets | ‘path start’ 값이 ‘path end’ 이외의 값인 경우에 참입니다. | _Whether the path does not come back to where it began._ |
-| Chain is on | 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
-| Start is Child At Home | 연결된 ‘path start’ 레코드가 ‘child at home’에 해당하는 경우에 참입니다. | _Whether the individual the path begins at (PathStart) is a ChildAtHome: the chain is from it._ |
-| Holds | 다음 모두에 해당하는 경우(‘meets’ 플래그가 설정된 경우, ‘chain is on’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우 및 ‘start is child at home’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this path makes isChildAtHomeOf true from PathStart to PathEnd: the isChildOf fact holds, it begins at a ChildAtHome, and the Property chain rule is on._ |
-| Is Child At Home of is in | 연결된 ‘reasoning’ 레코드가 ‘child at home of is in’에 해당하는 경우에 참입니다. | _Whether isChildAtHomeOf is part of the ontology._ |
-| Is Child At Home of Holds | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘child at home of is in’ 플래그가 설정된 경우)에 참입니다. | _TRUE when this row states isChildAtHomeOf from PathStart to PathEnd._ |
-| Makes Home With is in | 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. | _Whether makesHomeWith is part of the ontology._ |
-| Subproperty is on | 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Makes Home With Holds | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우, ‘child at home of is in’ 플래그가 설정된 경우, ‘makes home with is in’ 플래그가 설정된 경우, ‘subproperty is on’ 플래그가 설정된 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우)에 참입니다. | _TRUE when this row makes makesHomeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
-| Path Start Label | 연결된 ‘upper’ 레코드의 ‘object label’ 값입니다. | _The name of the individual the path begins at._ |
-| Path End Label | 연결된 ‘upper’ 레코드의 ‘subject label’ 값입니다. | _The name of the individual the path ends at._ |
-
-<details open>
-<summary>예시 데이터</summary>
-
-| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Child At Home ƒ | Holds ƒ | Is Child At Home of is in ƒ | Is Child At Home of Holds ƒ | Makes Home With is in ƒ | Subproperty is on ƒ | Makes Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Donny is a child at home of Martin | Donny | Martin | true | true | true | — | — | true | — | true | true | — | Donny | Martin |
-| Cleo is a child at home of Ms. Carter | Cleo | MsCarter | true | true | true | — | — | true | — | true | true | — | Cleo | Ms. Carter |
-| Rory is a child at home of Ms. Carter | Rory | MsCarter | true | true | true | — | — | true | — | true | true | — | Rory | Ms. Carter |
-
-_ƒ 표시는 계산된 열을 나타냅니다._
-
-</details>
-
-| 용어 | 설명 | 부연 설명 |
-|------|-------------|-------------------|
-| **Lives At Path** | livesAt: every pair of rows that meet, a makesHomeWith fact then a hasHome fact. A path holds when both do. | — |
+| **Lives At Path** | livesAt: every pair of rows that meet, a homeWith fact then a hasHome fact. A path holds when both do. | — |
 | Name | 다음과 같이 계산됩니다: ‘path start label’, 이어서 “ lives at ”, 이어서 ‘path end label’, 이어서 “ through ”, 이어서 ‘middle label’. | _The row in words._ |
-| Upper | 정의된 속성입니다. | _The row that makes makesHomeWith true._ |
+| Upper | 정의된 속성입니다. | _The row that makes homeWith true._ |
 | Lower | 정의된 속성입니다. | _The row that makes hasHome true._ |
-| Path Start | 연결된 ‘upper’ 레코드의 ‘subject’ 값입니다. | _Where the path begins: who the makesHomeWith fact is said of._ |
-| Middle | 연결된 ‘upper’ 레코드의 ‘object’ 값입니다. | _Where the makesHomeWith fact ends._ |
+| Path Start | 연결된 ‘upper’ 레코드의 ‘subject’ 값입니다. | _Where the path begins: who the homeWith fact is said of._ |
+| Middle | 연결된 ‘upper’ 레코드의 ‘object’ 값입니다. | _Where the homeWith fact ends._ |
 | Lower Start | 연결된 ‘lower’ 레코드의 ‘subject’ 값입니다. | _Where the hasHome fact begins._ |
 | Path End | 연결된 ‘lower’ 레코드의 ‘object’ 값입니다. | _Where the path ends: what the hasHome fact links to._ |
-| Upper Holds | 연결된 ‘upper’ 레코드가 ‘makes home with holds’에 해당하는 경우에 참입니다. | _Whether the makesHomeWith fact holds._ |
+| Upper Holds | 연결된 ‘upper’ 레코드가 ‘home with holds’에 해당하는 경우에 참입니다. | _Whether the homeWith fact holds._ |
 | Lower Holds | 연결된 ‘lower’ 레코드가 ‘home holds’ 항목이 있는 경우에 참입니다. | _Whether the hasHome fact holds._ |
 | Reasoning | 정의된 속성입니다. | _The row of Reasoning this row reads its switches from._ |
 | Meets | 다음 모두에 해당하는 경우(‘middle’ 값이 ‘lower start’인 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우)에 참입니다. | _Whether the first fact ends where the second begins, and the path does not come back to where it began._ |
@@ -1046,7 +1046,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 |---|---|---|---|---|---|---|---|---|---|
 | link | attends | attends | AttendsLinks | Subject | Object | AttendsHolds | IsStated | AttendsIsConcluded | — |
 | link | hasHome | has home | HasHomeLinks | Subject | Object | HasHomeHolds | IsStated | HasHomeIsConcluded | — |
-| link | isAncestorOf | is ancestor of | IsAncestorOfLinks | Subject | Object | IsAncestorOfHolds | IsStated | IsAncestorOfIsConcluded | inverse, subproperty, transitive |
+| link | homeWith | makes their home with | HomeWithLinks | Subject | Object | HomeWithHolds | IsStated | HomeWithIsConcluded | chain, subproperty, transitive |
 
 </details>
 
@@ -1114,20 +1114,20 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 - **is spouse of links** 레코드는 **individual** 레코드를 하나 참조할 수 있습니다
 - **attends link** 레코드는 **individual** 레코드를 하나 참조할 수 있습니다
 - **is ancestor of links** 레코드는 **individual** 레코드를 하나 참조할 수 있습니다
-- **is child at home of links** 레코드는 **individual** 레코드를 하나 참조할 수 있습니다
-- **is spouse at home of links** 레코드는 **individual** 레코드를 하나 참조할 수 있습니다
 - **lives at link** 레코드는 **individual** 레코드를 하나 참조할 수 있습니다
+- **parent home link** 레코드는 **individual** 레코드를 하나 참조할 수 있습니다
+- **spouse home link** 레코드는 **individual** 레코드를 하나 참조할 수 있습니다
 - **is grandparent of links** 레코드는 **individual** 레코드를 하나 참조할 수 있습니다
 - **is sibling of links** 레코드는 **individual** 레코드를 하나 참조할 수 있습니다
 - **teaches at link** 레코드는 **individual** 레코드를 하나 참조할 수 있습니다
+- **home with link** 레코드는 **individual** 레코드를 하나 참조할 수 있습니다
 - **is classmate of links** 레코드는 **individual** 레코드를 하나 참조할 수 있습니다
-- **makes home with link** 레코드는 **individual** 레코드를 하나 참조할 수 있습니다
 - **plays at link** 레코드는 **individual** 레코드를 하나 참조할 수 있습니다
 - **teaches link** 레코드는 **individual** 레코드를 하나 참조할 수 있습니다
-- **is spouse at home of paths** 레코드는 **is spouse of links** 레코드를 하나 참조할 수 있습니다
+- **spouse home path** 레코드는 **is spouse of links** 레코드를 하나 참조할 수 있습니다
+- **parent home path** 레코드는 **is parent of links** 레코드를 하나 참조할 수 있습니다
 - **is grandparent of paths** 레코드는 **is parent of links** 레코드를 하나 참조할 수 있습니다
-- **is child at home of paths** 레코드는 **is parent of links** 레코드를 하나 참조할 수 있습니다
-- **lives at path** 레코드는 **makes home with link** 레코드를 하나 참조할 수 있습니다
+- **lives at path** 레코드는 **home with link** 레코드를 하나 참조할 수 있습니다
 - **lives at path** 레코드는 **has home link** 레코드를 하나 참조할 수 있습니다
 - **teaches at path** 레코드는 **teaches link** 레코드를 하나 참조할 수 있습니다
 - **teaches at path** 레코드는 **attends link** 레코드를 하나 참조할 수 있습니다
@@ -1146,14 +1146,14 @@ _도달 가능성 규칙은 추이적 폐포(transitive closure)입니다. 직�
   - 도달 가능한 쌍의 **홉 거리**는 그러한 연쇄 중 가장 짧은 것의 길이입니다
     (직접 명시된 간선의 경우 1).
   - _The transitive closure of isAncestorOf: every pair joined by one or more direct links._
-- **Makes Home With Closure** — 한 ‘makes home with link’ 레코드는 **makes home with** 관계를 통해 다른 ‘makes home with link’ 레코드에서 도달할 수 있습니다.
-  첫 번째 레코드에서 **makes home with** 간선을 하나 이상 따라가 두 번째 레코드에 이를 수 있는 경우를 말하며
+- **Home With Closure** — 한 ‘home with link’ 레코드는 **home with** 관계를 통해 다른 ‘home with link’ 레코드에서 도달할 수 있습니다.
+  첫 번째 레코드에서 **home with** 간선을 하나 이상 따라가 두 번째 레코드에 이를 수 있는 경우를 말하며
   (간선의 ‘subject’ 값에서 ‘object’ 값 방향), 직접 명시된 것이든 추이적으로 도달한 것이든 모두 해당합니다.
-  - ‘makes home with links’ 테이블에 직접 존재하는 간선은 **명시된** 간선이며,
+  - ‘home with links’ 테이블에 직접 존재하는 간선은 **명시된** 간선이며,
     직접 간선은 없지만 명시된 간선의 연쇄에서 도출되는 간선은 **추론된** 간선입니다.
   - 도달 가능한 쌍의 **홉 거리**는 그러한 연쇄 중 가장 짧은 것의 길이입니다
     (직접 명시된 간선의 경우 1).
-  - _The transitive closure of makesHomeWith: every pair joined by one or more direct links._
+  - _The transitive closure of homeWith: every pair joined by one or more direct links._
 
 ## 3 운영 규칙
 
@@ -1342,46 +1342,46 @@ _모든 문장은 비즈니스 영역에서 성립하는 사실을 서술하며,
 | **DR-169 Is Ancestor of is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘ancestor of is in’ 플래그가 설정된 경우), ‘is ancestor of links’ 레코드는 ‘ancestor of is stated and in’에 해당하는 것으로 간주됩니다. |
 | **DR-170 Conclusion Count** | ‘is ancestor of links’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘ancestor of is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
 | **DR-171 Stated Count** | ‘is ancestor of links’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘ancestor of is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-172 Name** | ‘is child at home of links’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is a child at home of ”, 이어서 ‘object label’. |
-| **DR-173 Is Child At Home of is in** | ‘is child at home of links’ 레코드의 ‘is child at home of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘child at home of is in’에 해당하는 경우에 참입니다. |
-| **DR-174 Is Child At Home of Stated Here** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘child at home of is in’ 플래그가 설정된 경우), ‘is child at home of links’ 레코드는 ‘child at home of stated here’에 해당하는 것으로 간주됩니다. |
-| **DR-175 Is Child At Home of From is Child At Home of Paths Count** | ‘is child at home of links’ 레코드의 ‘is child at home of from is child at home of paths count’ 값은 해당 ‘is child at home of links’ 레코드에 연결된 ‘is child at home of paths’ 레코드의 개수입니다. |
-| **DR-176 Is Child At Home of Holds** | 다음 중 하나 이상에 해당하는 경우(‘child at home of stated here’ 플래그가 설정된 경우 또는 ‘is child at home of from is child at home of paths count’ 값이 0보다 큰 경우), ‘is child at home of links’ 레코드는 ‘child at home of holds’에 해당하는 것으로 간주됩니다. |
-| **DR-177 Makes Home With is in** | ‘is child at home of links’ 레코드의 ‘makes home with is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
-| **DR-178 Subproperty is on** | ‘is child at home of links’ 레코드의 ‘subproperty is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-179 Makes Home With Holds** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘child at home of is in’ 플래그가 설정된 경우, ‘makes home with is in’ 플래그가 설정된 경우, ‘subproperty is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우), ‘is child at home of links’ 레코드는 ‘makes home with holds’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-180 Is Child At Home of is Concluded** | 다음 모두에 해당하는 경우(‘child at home of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘is child at home of links’ 레코드는 ‘child at home of is concluded’에 해당하는 것으로 간주됩니다. |
-| **DR-181 Subject Label** | ‘is child at home of links’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
-| **DR-182 Object Label** | ‘is child at home of links’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
-| **DR-183 Is Child At Home of is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘child at home of is in’ 플래그가 설정된 경우), ‘is child at home of links’ 레코드는 ‘child at home of is stated and in’에 해당하는 것으로 간주됩니다. |
-| **DR-184 Conclusion Count** | ‘is child at home of links’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘child at home of is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-185 Stated Count** | ‘is child at home of links’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘child at home of is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-186 Name** | ‘is spouse at home of links’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is a spouse at home of ”, 이어서 ‘object label’. |
-| **DR-187 Is Spouse At Home of is in** | ‘is spouse at home of links’ 레코드의 ‘is spouse at home of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘spouse at home of is in’에 해당하는 경우에 참입니다. |
-| **DR-188 Is Spouse At Home of Stated Here** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘spouse at home of is in’ 플래그가 설정된 경우), ‘is spouse at home of links’ 레코드는 ‘spouse at home of stated here’에 해당하는 것으로 간주됩니다. |
-| **DR-189 Is Spouse At Home of From is Spouse At Home of Paths Count** | ‘is spouse at home of links’ 레코드의 ‘is spouse at home of from is spouse at home of paths count’ 값은 해당 ‘is spouse at home of links’ 레코드에 연결된 ‘is spouse at home of paths’ 레코드의 개수입니다. |
-| **DR-190 Is Spouse At Home of Holds** | 다음 중 하나 이상에 해당하는 경우(‘spouse at home of stated here’ 플래그가 설정된 경우 또는 ‘is spouse at home of from is spouse at home of paths count’ 값이 0보다 큰 경우), ‘is spouse at home of links’ 레코드는 ‘spouse at home of holds’에 해당하는 것으로 간주됩니다. |
-| **DR-191 Makes Home With is in** | ‘is spouse at home of links’ 레코드의 ‘makes home with is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
-| **DR-192 Subproperty is on** | ‘is spouse at home of links’ 레코드의 ‘subproperty is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-193 Makes Home With Holds** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘spouse at home of is in’ 플래그가 설정된 경우, ‘makes home with is in’ 플래그가 설정된 경우, ‘subproperty is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우), ‘is spouse at home of links’ 레코드는 ‘makes home with holds’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-194 Is Spouse At Home of is Concluded** | 다음 모두에 해당하는 경우(‘spouse at home of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘is spouse at home of links’ 레코드는 ‘spouse at home of is concluded’에 해당하는 것으로 간주됩니다. |
-| **DR-195 Subject Label** | ‘is spouse at home of links’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
-| **DR-196 Object Label** | ‘is spouse at home of links’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
-| **DR-197 Is Spouse At Home of is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘spouse at home of is in’ 플래그가 설정된 경우), ‘is spouse at home of links’ 레코드는 ‘spouse at home of is stated and in’에 해당하는 것으로 간주됩니다. |
-| **DR-198 Conclusion Count** | ‘is spouse at home of links’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘spouse at home of is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-199 Stated Count** | ‘is spouse at home of links’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘spouse at home of is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-200 Name** | ‘lives at link’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ lives at ”, 이어서 ‘object label’. |
-| **DR-201 Lives At is in** | ‘lives at link’ 레코드의 ‘lives at is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
-| **DR-202 Lives At Stated Here** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘lives at is in’ 플래그가 설정된 경우), ‘lives at link’ 레코드는 ‘lives at stated here’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-203 Lives At From Has Home Links Count** | ‘lives at link’ 레코드의 ‘lives at from has home links count’ 값은 해당 ‘lives at link’ 레코드에 연결된 ‘has home links’ 레코드의 개수입니다. |
-| **DR-204 Lives At From Lives At Paths Count** | ‘lives at link’ 레코드의 ‘lives at from lives at paths count’ 값은 해당 ‘lives at link’ 레코드에 연결된 ‘lives at paths’ 레코드의 개수입니다. |
-| **DR-205 Lives At Holds** | 다음 중 하나 이상에 해당하는 경우(‘lives at stated here’ 플래그가 설정된 경우, ‘lives at from has home links count’ 값이 0보다 큰 경우 또는 ‘lives at from lives at paths count’ 값이 0보다 큰 경우), ‘lives at link’ 레코드는 ‘lives at holds’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-206 Lives At is Concluded** | 다음 모두에 해당하는 경우(‘lives at holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘lives at link’ 레코드는 ‘lives at is concluded’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-207 Subject Label** | ‘lives at link’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
-| **DR-208 Object Label** | ‘lives at link’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
-| **DR-209 Lives At is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘lives at is in’ 플래그가 설정된 경우), ‘lives at link’ 레코드는 ‘lives at is stated and in’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-210 Conclusion Count** | ‘lives at link’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘lives at is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-211 Stated Count** | ‘lives at link’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘lives at is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-172 Name** | ‘lives at link’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ lives at ”, 이어서 ‘object label’. |
+| **DR-173 Lives At is in** | ‘lives at link’ 레코드의 ‘lives at is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
+| **DR-174 Lives At Stated Here** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘lives at is in’ 플래그가 설정된 경우), ‘lives at link’ 레코드는 ‘lives at stated here’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-175 Lives At From Has Home Links Count** | ‘lives at link’ 레코드의 ‘lives at from has home links count’ 값은 해당 ‘lives at link’ 레코드에 연결된 ‘has home links’ 레코드의 개수입니다. |
+| **DR-176 Lives At From Lives At Paths Count** | ‘lives at link’ 레코드의 ‘lives at from lives at paths count’ 값은 해당 ‘lives at link’ 레코드에 연결된 ‘lives at paths’ 레코드의 개수입니다. |
+| **DR-177 Lives At Holds** | 다음 중 하나 이상에 해당하는 경우(‘lives at stated here’ 플래그가 설정된 경우, ‘lives at from has home links count’ 값이 0보다 큰 경우 또는 ‘lives at from lives at paths count’ 값이 0보다 큰 경우), ‘lives at link’ 레코드는 ‘lives at holds’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-178 Lives At is Concluded** | 다음 모두에 해당하는 경우(‘lives at holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘lives at link’ 레코드는 ‘lives at is concluded’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-179 Subject Label** | ‘lives at link’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
+| **DR-180 Object Label** | ‘lives at link’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
+| **DR-181 Lives At is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘lives at is in’ 플래그가 설정된 경우), ‘lives at link’ 레코드는 ‘lives at is stated and in’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-182 Conclusion Count** | ‘lives at link’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘lives at is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-183 Stated Count** | ‘lives at link’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘lives at is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-184 Name** | ‘parent home link’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ makes their home with their parent ”, 이어서 ‘object label’. |
+| **DR-185 Parent Home is in** | ‘parent home link’ 레코드의 ‘parent home is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
+| **DR-186 Parent Home Stated Here** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘parent home is in’ 플래그가 설정된 경우), ‘parent home link’ 레코드는 ‘parent home stated here’에 해당하는 것으로 표시됩니다. |
+| **DR-187 Parent Home From Parent Home Paths Count** | ‘parent home link’ 레코드의 ‘parent home from parent home paths count’ 값은 해당 ‘parent home link’ 레코드에 연결된 ‘parent home paths’ 레코드의 개수입니다. |
+| **DR-188 Parent Home Holds** | 다음 중 하나 이상에 해당하는 경우(‘parent home stated here’ 플래그가 설정된 경우 또는 ‘parent home from parent home paths count’ 값이 0보다 큰 경우), ‘parent home link’ 레코드는 ‘parent home holds’에 해당하는 것으로 표시됩니다. |
+| **DR-189 Home With is in** | ‘parent home link’ 레코드의 ‘home with is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
+| **DR-190 Subproperty is on** | ‘parent home link’ 레코드의 ‘subproperty is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-191 Home With Holds** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘home with is in’ 플래그가 설정된 경우, ‘parent home is in’ 플래그가 설정된 경우, ‘subproperty is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우), ‘parent home link’ 레코드는 ‘home with holds’에 해당하는 것으로 표시됩니다. |
+| **DR-192 Parent Home is Concluded** | 다음 모두에 해당하는 경우(‘parent home holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘parent home link’ 레코드는 ‘parent home is concluded’에 해당하는 것으로 표시됩니다. |
+| **DR-193 Subject Label** | ‘parent home link’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
+| **DR-194 Object Label** | ‘parent home link’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
+| **DR-195 Parent Home is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘parent home is in’ 플래그가 설정된 경우), ‘parent home link’ 레코드는 ‘parent home is stated and in’에 해당하는 것으로 표시됩니다. |
+| **DR-196 Conclusion Count** | ‘parent home link’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘parent home is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-197 Stated Count** | ‘parent home link’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘parent home is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-198 Name** | ‘spouse home link’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ makes their home with their spouse ”, 이어서 ‘object label’. |
+| **DR-199 Spouse Home is in** | ‘spouse home link’ 레코드의 ‘spouse home is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
+| **DR-200 Spouse Home Stated Here** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘spouse home is in’ 플래그가 설정된 경우), ‘spouse home link’ 레코드는 ‘spouse home stated here’에 해당하는 것으로 표시됩니다. |
+| **DR-201 Spouse Home From Spouse Home Paths Count** | ‘spouse home link’ 레코드의 ‘spouse home from spouse home paths count’ 값은 해당 ‘spouse home link’ 레코드에 연결된 ‘spouse home paths’ 레코드의 개수입니다. |
+| **DR-202 Spouse Home Holds** | 다음 중 하나 이상에 해당하는 경우(‘spouse home stated here’ 플래그가 설정된 경우 또는 ‘spouse home from spouse home paths count’ 값이 0보다 큰 경우), ‘spouse home link’ 레코드는 ‘spouse home holds’에 해당하는 것으로 표시됩니다. |
+| **DR-203 Home With is in** | ‘spouse home link’ 레코드의 ‘home with is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
+| **DR-204 Subproperty is on** | ‘spouse home link’ 레코드의 ‘subproperty is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-205 Home With Holds** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘home with is in’ 플래그가 설정된 경우, ‘spouse home is in’ 플래그가 설정된 경우, ‘subproperty is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우), ‘spouse home link’ 레코드는 ‘home with holds’에 해당하는 것으로 표시됩니다. |
+| **DR-206 Spouse Home is Concluded** | 다음 모두에 해당하는 경우(‘spouse home holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘spouse home link’ 레코드는 ‘spouse home is concluded’에 해당하는 것으로 표시됩니다. |
+| **DR-207 Subject Label** | ‘spouse home link’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
+| **DR-208 Object Label** | ‘spouse home link’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
+| **DR-209 Spouse Home is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘spouse home is in’ 플래그가 설정된 경우), ‘spouse home link’ 레코드는 ‘spouse home is stated and in’에 해당하는 것으로 표시됩니다. |
+| **DR-210 Conclusion Count** | ‘spouse home link’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘spouse home is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-211 Stated Count** | ‘spouse home link’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘spouse home is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
 | **DR-212 Name** | ‘is grandparent of links’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is grandparent of ”, 이어서 ‘object label’. |
 | **DR-213 Is Grandparent of is in** | ‘is grandparent of links’ 레코드의 ‘is grandparent of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘grandparent of is in’에 해당하는 경우에 참입니다. |
 | **DR-214 Is Grandparent of Stated Here** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘grandparent of is in’ 플래그가 설정된 경우), ‘is grandparent of links’ 레코드는 ‘grandparent of stated here’에 해당하는 것으로 간주됩니다. |
@@ -1417,36 +1417,36 @@ _모든 문장은 비즈니스 영역에서 성립하는 사실을 서술하며,
 | **DR-244 Teaches At is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘teaches at is in’ 플래그가 설정된 경우), ‘teaches at link’ 레코드는 ‘teaches at is stated and in’ 조건에 해당하는 것으로 간주됩니다. |
 | **DR-245 Conclusion Count** | ‘teaches at link’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘teaches at is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
 | **DR-246 Stated Count** | ‘teaches at link’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘teaches at is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-247 Name** | ‘is classmate of links’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is classmate of ”, 이어서 ‘object label’. |
-| **DR-248 Is Classmate of is in** | ‘is classmate of links’ 레코드의 ‘is classmate of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘classmate of is in’에 해당하는 경우에 참입니다. |
-| **DR-249 Is Classmate of Stated Here** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘classmate of is in’ 플래그가 설정된 경우), ‘is classmate of links’ 레코드는 ‘classmate of stated here’에 해당하는 것으로 간주됩니다. |
-| **DR-250 Symmetric is on** | ‘is classmate of links’ 레코드의 ‘symmetric is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-251 Is Classmate of Holds Reversed** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘classmate of is in’ 플래그가 설정된 경우, ‘symmetric is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우), ‘is classmate of links’ 레코드는 ‘classmate of holds reversed’에 해당하는 것으로 간주됩니다. |
-| **DR-252 Is Classmate of From is Classmate of Links Reversed Count** | ‘is classmate of links’ 레코드의 ‘is classmate of from is classmate of links reversed count’ 값은 해당 ‘is classmate of links’ 레코드에 연결된 ‘is classmate of links’ 레코드의 개수입니다. |
-| **DR-253 Is Classmate of Holds** | 다음 중 하나 이상에 해당하는 경우(‘classmate of stated here’ 플래그가 설정된 경우 또는 ‘is classmate of from is classmate of links reversed count’ 값이 0보다 큰 경우), ‘is classmate of links’ 레코드는 ‘classmate of holds’에 해당하는 것으로 간주됩니다. |
-| **DR-254 Is Classmate of is Concluded** | 다음 모두에 해당하는 경우(‘classmate of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘is classmate of links’ 레코드는 ‘classmate of is concluded’에 해당하는 것으로 간주됩니다. |
-| **DR-255 Subject Label** | ‘is classmate of links’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
-| **DR-256 Object Label** | ‘is classmate of links’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
-| **DR-257 Is Classmate of is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘classmate of is in’ 플래그가 설정된 경우), ‘is classmate of links’ 레코드는 ‘classmate of is stated and in’에 해당하는 것으로 간주됩니다. |
-| **DR-258 Conclusion Count** | ‘is classmate of links’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘classmate of is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-259 Stated Count** | ‘is classmate of links’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘classmate of is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-260 Name** | ‘makes home with link’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ makes their home with ”, 이어서 ‘object label’. |
-| **DR-261 Makes Home With is in** | ‘makes home with link’ 레코드의 ‘makes home with is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
-| **DR-262 Makes Home With Stated Here** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘makes home with is in’ 플래그가 설정된 경우), ‘makes home with link’ 레코드는 ‘makes home with stated here’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-263 Makes Home With From is Child At Home of Links Count** | ‘makes home with link’ 레코드의 ‘makes home with from is child at home of links count’ 값은 해당 ‘makes home with link’ 레코드에 연결된 ‘is child at home of links’ 레코드의 개수입니다. |
-| **DR-264 Makes Home With From is Child At Home of Paths Count** | ‘makes home with link’ 레코드의 ‘makes home with from is child at home of paths count’ 값은 해당 ‘makes home with link’ 레코드에 연결된 ‘is child at home of paths’ 레코드의 개수입니다. |
-| **DR-265 Makes Home With From is Spouse At Home of Links Count** | ‘makes home with link’ 레코드의 ‘makes home with from is spouse at home of links count’ 값은 해당 ‘makes home with link’ 레코드에 연결된 ‘is spouse at home of links’ 레코드의 개수입니다. |
-| **DR-266 Makes Home With From is Spouse At Home of Paths Count** | ‘makes home with link’ 레코드의 ‘makes home with from is spouse at home of paths count’ 값은 해당 ‘makes home with link’ 레코드에 연결된 ‘is spouse at home of paths’ 레코드의 개수입니다. |
-| **DR-267 Holds Directly** | 다음 중 하나 이상에 해당하는 경우(‘makes home with stated here’ 플래그가 설정된 경우, ‘makes home with from is child at home of links count’ 값이 0보다 큰 경우, ‘makes home with from is child at home of paths count’ 값이 0보다 큰 경우, ‘makes home with from is spouse at home of links count’ 값이 0보다 큰 경우 또는 ‘makes home with from is spouse at home of paths count’ 값이 0보다 큰 경우), ‘makes home with link’ 레코드는 ‘holds directly’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-268 Makes Home With Reach Count** | ‘makes home with link’ 레코드의 ‘makes home with reach count’ 값은 해당 ‘makes home with link’ 레코드에 연결된 ‘vw makes home with links closure where holds directly’ 레코드의 개수입니다. |
-| **DR-269 Transitive is on** | ‘makes home with link’ 레코드의 ‘transitive is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-270 Makes Home With Holds** | 다음 중 하나 이상에 해당하는 경우(‘holds directly’ 플래그가 설정된 경우 또는 다음 모두에 해당하는 경우(‘transitive is on’ 플래그가 설정된 경우 및 ‘makes home with reach count’ 값이 0보다 큰 경우)), ‘makes home with link’ 레코드는 ‘makes home with holds’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-271 Makes Home With is Concluded** | 다음 모두에 해당하는 경우(‘makes home with holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘makes home with link’ 레코드는 ‘makes home with is concluded’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-272 Subject Label** | ‘makes home with link’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
-| **DR-273 Object Label** | ‘makes home with link’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
-| **DR-274 Makes Home With is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘makes home with is in’ 플래그가 설정된 경우), ‘makes home with link’ 레코드는 ‘makes home with is stated and in’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-275 Conclusion Count** | ‘makes home with link’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘makes home with is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
-| **DR-276 Stated Count** | ‘makes home with link’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘makes home with is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-247 Name** | ‘home with link’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ makes their home with ”, 이어서 ‘object label’. |
+| **DR-248 Home With is in** | ‘home with link’ 레코드의 ‘home with is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
+| **DR-249 Home With Stated Here** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘home with is in’ 플래그가 설정된 경우), ‘home with link’ 레코드는 ‘home with stated here’에 해당하는 것으로 표시됩니다. |
+| **DR-250 Home With From Parent Home Links Count** | ‘home with link’ 레코드의 ‘home with from parent home links count’ 값은 해당 ‘home with link’ 레코드에 연결된 ‘parent home links’ 레코드의 개수입니다. |
+| **DR-251 Home With From Parent Home Paths Count** | ‘home with link’ 레코드의 ‘home with from parent home paths count’ 값은 해당 ‘home with link’ 레코드에 연결된 ‘parent home paths’ 레코드의 개수입니다. |
+| **DR-252 Home With From Spouse Home Links Count** | ‘home with link’ 레코드의 ‘home with from spouse home links count’ 값은 해당 ‘home with link’ 레코드에 연결된 ‘spouse home links’ 레코드의 개수입니다. |
+| **DR-253 Home With From Spouse Home Paths Count** | ‘home with link’ 레코드의 ‘home with from spouse home paths count’ 값은 해당 ‘home with link’ 레코드에 연결된 ‘spouse home paths’ 레코드의 개수입니다. |
+| **DR-254 Holds Directly** | 다음 중 하나 이상에 해당하는 경우(‘home with stated here’ 플래그가 설정된 경우, ‘home with from parent home links count’ 값이 0보다 큰 경우, ‘home with from parent home paths count’ 값이 0보다 큰 경우, ‘home with from spouse home links count’ 값이 0보다 큰 경우 또는 ‘home with from spouse home paths count’ 값이 0보다 큰 경우), ‘home with link’ 레코드는 ‘holds directly’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-255 Home With Reach Count** | ‘home with link’ 레코드의 ‘home with reach count’ 값은 해당 ‘home with link’ 레코드에 연결된 ‘vw home with links closure where holds directly’ 레코드의 개수입니다. |
+| **DR-256 Transitive is on** | ‘home with link’ 레코드의 ‘transitive is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-257 Home With Holds** | 다음 중 하나 이상에 해당하는 경우(‘holds directly’ 플래그가 설정된 경우 또는 다음 모두에 해당하는 경우(‘transitive is on’ 플래그가 설정된 경우 및 ‘home with reach count’ 값이 0보다 큰 경우)), ‘home with link’ 레코드는 ‘home with holds’에 해당하는 것으로 표시됩니다. |
+| **DR-258 Home With is Concluded** | 다음 모두에 해당하는 경우(‘home with holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘home with link’ 레코드는 ‘home with is concluded’에 해당하는 것으로 표시됩니다. |
+| **DR-259 Subject Label** | ‘home with link’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
+| **DR-260 Object Label** | ‘home with link’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
+| **DR-261 Home With is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘home with is in’ 플래그가 설정된 경우), ‘home with link’ 레코드는 ‘home with is stated and in’에 해당하는 것으로 표시됩니다. |
+| **DR-262 Conclusion Count** | ‘home with link’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘home with is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-263 Stated Count** | ‘home with link’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘home with is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-264 Name** | ‘is classmate of links’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ is classmate of ”, 이어서 ‘object label’. |
+| **DR-265 Is Classmate of is in** | ‘is classmate of links’ 레코드의 ‘is classmate of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘classmate of is in’에 해당하는 경우에 참입니다. |
+| **DR-266 Is Classmate of Stated Here** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘classmate of is in’ 플래그가 설정된 경우), ‘is classmate of links’ 레코드는 ‘classmate of stated here’에 해당하는 것으로 간주됩니다. |
+| **DR-267 Symmetric is on** | ‘is classmate of links’ 레코드의 ‘symmetric is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-268 Is Classmate of Holds Reversed** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우, ‘classmate of is in’ 플래그가 설정된 경우, ‘symmetric is on’ 플래그가 설정된 경우 및 ‘subject’ 값이 ‘object’ 이외의 값인 경우), ‘is classmate of links’ 레코드는 ‘classmate of holds reversed’에 해당하는 것으로 간주됩니다. |
+| **DR-269 Is Classmate of From is Classmate of Links Reversed Count** | ‘is classmate of links’ 레코드의 ‘is classmate of from is classmate of links reversed count’ 값은 해당 ‘is classmate of links’ 레코드에 연결된 ‘is classmate of links’ 레코드의 개수입니다. |
+| **DR-270 Is Classmate of Holds** | 다음 중 하나 이상에 해당하는 경우(‘classmate of stated here’ 플래그가 설정된 경우 또는 ‘is classmate of from is classmate of links reversed count’ 값이 0보다 큰 경우), ‘is classmate of links’ 레코드는 ‘classmate of holds’에 해당하는 것으로 간주됩니다. |
+| **DR-271 Is Classmate of is Concluded** | 다음 모두에 해당하는 경우(‘classmate of holds’ 플래그가 설정된 경우 및 ‘stated’ 플래그가 설정되지 않은 경우), ‘is classmate of links’ 레코드는 ‘classmate of is concluded’에 해당하는 것으로 간주됩니다. |
+| **DR-272 Subject Label** | ‘is classmate of links’ 레코드의 ‘subject label’ 값은 연결된 ‘subject’ 레코드의 ‘name’ 값입니다. |
+| **DR-273 Object Label** | ‘is classmate of links’ 레코드의 ‘object label’ 값은 연결된 ‘object’ 레코드의 ‘name’ 값입니다. |
+| **DR-274 Is Classmate of is Stated and in** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘classmate of is in’ 플래그가 설정된 경우), ‘is classmate of links’ 레코드는 ‘classmate of is stated and in’에 해당하는 것으로 간주됩니다. |
+| **DR-275 Conclusion Count** | ‘is classmate of links’ 레코드의 ‘conclusion count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘classmate of is concluded’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
+| **DR-276 Stated Count** | ‘is classmate of links’ 레코드의 ‘stated count’ 값은 다음 우선순위에 따라 결정됩니다:<br>1. ‘classmate of is stated and in’ 플래그가 설정된 경우: 1<br>2. 그 밖의 경우: 0. |
 | **DR-277 Name** | ‘plays at link’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘subject label’, 이어서 “ plays at ”, 이어서 ‘object label’. |
 | **DR-278 Plays At is in** | ‘plays at link’ 레코드의 ‘plays at is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
 | **DR-279 Plays At Holds** | 다음 모두에 해당하는 경우(‘stated’ 플래그가 설정된 경우 및 ‘plays at is in’ 플래그가 설정된 경우), ‘plays at link’ 레코드는 ‘plays at holds’ 조건에 해당하는 것으로 간주됩니다. |
@@ -1470,13 +1470,13 @@ _모든 문장은 비즈니스 영역에서 성립하는 사실을 서술하며,
 | **DR-297 Attends Links Stated Count** | ‘reasoning’ 레코드의 ‘attends links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘attends links’ 레코드의 총 ‘stated count’입니다. |
 | **DR-298 Has Home Links Conclusion Count** | ‘reasoning’ 레코드의 ‘has home links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘has home links’ 레코드의 총 ‘conclusion count’입니다. |
 | **DR-299 Has Home Links Stated Count** | ‘reasoning’ 레코드의 ‘has home links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘has home links’ 레코드의 총 ‘stated count’입니다. |
-| **DR-300 Individuals Conclusion Count** | ‘reasoning’ 레코드의 ‘individuals conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘individuals’ 레코드의 총 ‘conclusion count’입니다. |
-| **DR-301 Individuals Contradiction Count** | ‘reasoning’ 레코드의 ‘individuals contradiction count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘individuals’ 레코드의 총 ‘contradiction count’입니다. |
-| **DR-302 Individuals Stated Count** | ‘reasoning’ 레코드의 ‘individuals stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘individuals’ 레코드의 총 ‘stated count’입니다. |
-| **DR-303 Is Ancestor of Links Conclusion Count** | ‘reasoning’ 레코드의 ‘is ancestor of links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is ancestor of links’ 레코드의 총 ‘conclusion count’입니다. |
-| **DR-304 Is Ancestor of Links Stated Count** | ‘reasoning’ 레코드의 ‘is ancestor of links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is ancestor of links’ 레코드의 총 ‘stated count’입니다. |
-| **DR-305 Is Child At Home of Links Conclusion Count** | ‘reasoning’ 레코드의 ‘is child at home of links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is child at home of links’ 레코드의 총 ‘conclusion count’입니다. |
-| **DR-306 Is Child At Home of Links Stated Count** | ‘reasoning’ 레코드의 ‘is child at home of links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is child at home of links’ 레코드의 총 ‘stated count’입니다. |
+| **DR-300 Home With Links Conclusion Count** | ‘reasoning’ 레코드의 ‘home with links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘home with links’ 레코드의 총 ‘conclusion count’입니다. |
+| **DR-301 Home With Links Stated Count** | ‘reasoning’ 레코드의 ‘home with links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘home with links’ 레코드의 총 ‘stated count’입니다. |
+| **DR-302 Individuals Conclusion Count** | ‘reasoning’ 레코드의 ‘individuals conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘individuals’ 레코드의 총 ‘conclusion count’입니다. |
+| **DR-303 Individuals Contradiction Count** | ‘reasoning’ 레코드의 ‘individuals contradiction count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘individuals’ 레코드의 총 ‘contradiction count’입니다. |
+| **DR-304 Individuals Stated Count** | ‘reasoning’ 레코드의 ‘individuals stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘individuals’ 레코드의 총 ‘stated count’입니다. |
+| **DR-305 Is Ancestor of Links Conclusion Count** | ‘reasoning’ 레코드의 ‘is ancestor of links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is ancestor of links’ 레코드의 총 ‘conclusion count’입니다. |
+| **DR-306 Is Ancestor of Links Stated Count** | ‘reasoning’ 레코드의 ‘is ancestor of links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is ancestor of links’ 레코드의 총 ‘stated count’입니다. |
 | **DR-307 Is Classmate of Links Conclusion Count** | ‘reasoning’ 레코드의 ‘is classmate of links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is classmate of links’ 레코드의 총 ‘conclusion count’입니다. |
 | **DR-308 Is Classmate of Links Stated Count** | ‘reasoning’ 레코드의 ‘is classmate of links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is classmate of links’ 레코드의 총 ‘stated count’입니다. |
 | **DR-309 Is Friend of Links Conclusion Count** | ‘reasoning’ 레코드의 ‘is friend of links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is friend of links’ 레코드의 총 ‘conclusion count’입니다. |
@@ -1488,16 +1488,16 @@ _모든 문장은 비즈니스 영역에서 성립하는 사실을 서술하며,
 | **DR-315 Is Parent of Links Stated Count** | ‘reasoning’ 레코드의 ‘is parent of links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is parent of links’ 레코드의 총 ‘stated count’입니다. |
 | **DR-316 Is Sibling of Links Conclusion Count** | ‘reasoning’ 레코드의 ‘is sibling of links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is sibling of links’ 레코드의 총 ‘conclusion count’입니다. |
 | **DR-317 Is Sibling of Links Stated Count** | ‘reasoning’ 레코드의 ‘is sibling of links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is sibling of links’ 레코드의 총 ‘stated count’입니다. |
-| **DR-318 Is Spouse At Home of Links Conclusion Count** | ‘reasoning’ 레코드의 ‘is spouse at home of links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is spouse at home of links’ 레코드의 총 ‘conclusion count’입니다. |
-| **DR-319 Is Spouse At Home of Links Stated Count** | ‘reasoning’ 레코드의 ‘is spouse at home of links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is spouse at home of links’ 레코드의 총 ‘stated count’입니다. |
-| **DR-320 Is Spouse of Links Conclusion Count** | ‘reasoning’ 레코드의 ‘is spouse of links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is spouse of links’ 레코드의 총 ‘conclusion count’입니다. |
-| **DR-321 Is Spouse of Links Stated Count** | ‘reasoning’ 레코드의 ‘is spouse of links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is spouse of links’ 레코드의 총 ‘stated count’입니다. |
-| **DR-322 Lives At Links Conclusion Count** | ‘reasoning’ 레코드의 ‘lives at links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘lives at links’ 레코드의 총 ‘conclusion count’입니다. |
-| **DR-323 Lives At Links Stated Count** | ‘reasoning’ 레코드의 ‘lives at links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘lives at links’ 레코드의 총 ‘stated count’입니다. |
-| **DR-324 Makes Home With Links Conclusion Count** | ‘reasoning’ 레코드의 ‘makes home with links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘makes home with links’ 레코드의 총 ‘conclusion count’입니다. |
-| **DR-325 Makes Home With Links Stated Count** | ‘reasoning’ 레코드의 ‘makes home with links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘makes home with links’ 레코드의 총 ‘stated count’입니다. |
-| **DR-326 Plays At Links Conclusion Count** | ‘reasoning’ 레코드의 ‘plays at links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘plays at links’ 레코드의 총 ‘conclusion count’입니다. |
-| **DR-327 Plays At Links Stated Count** | ‘reasoning’ 레코드의 ‘plays at links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘plays at links’ 레코드의 총 ‘stated count’입니다. |
+| **DR-318 Is Spouse of Links Conclusion Count** | ‘reasoning’ 레코드의 ‘is spouse of links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is spouse of links’ 레코드의 총 ‘conclusion count’입니다. |
+| **DR-319 Is Spouse of Links Stated Count** | ‘reasoning’ 레코드의 ‘is spouse of links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘is spouse of links’ 레코드의 총 ‘stated count’입니다. |
+| **DR-320 Lives At Links Conclusion Count** | ‘reasoning’ 레코드의 ‘lives at links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘lives at links’ 레코드의 총 ‘conclusion count’입니다. |
+| **DR-321 Lives At Links Stated Count** | ‘reasoning’ 레코드의 ‘lives at links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘lives at links’ 레코드의 총 ‘stated count’입니다. |
+| **DR-322 Parent Home Links Conclusion Count** | ‘reasoning’ 레코드의 ‘parent home links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘parent home links’ 레코드의 총 ‘conclusion count’입니다. |
+| **DR-323 Parent Home Links Stated Count** | ‘reasoning’ 레코드의 ‘parent home links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘parent home links’ 레코드의 총 ‘stated count’입니다. |
+| **DR-324 Plays At Links Conclusion Count** | ‘reasoning’ 레코드의 ‘plays at links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘plays at links’ 레코드의 총 ‘conclusion count’입니다. |
+| **DR-325 Plays At Links Stated Count** | ‘reasoning’ 레코드의 ‘plays at links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘plays at links’ 레코드의 총 ‘stated count’입니다. |
+| **DR-326 Spouse Home Links Conclusion Count** | ‘reasoning’ 레코드의 ‘spouse home links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘spouse home links’ 레코드의 총 ‘conclusion count’입니다. |
+| **DR-327 Spouse Home Links Stated Count** | ‘reasoning’ 레코드의 ‘spouse home links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘spouse home links’ 레코드의 총 ‘stated count’입니다. |
 | **DR-328 Teaches At Links Conclusion Count** | ‘reasoning’ 레코드의 ‘teaches at links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘teaches at links’ 레코드의 총 ‘conclusion count’입니다. |
 | **DR-329 Teaches At Links Stated Count** | ‘reasoning’ 레코드의 ‘teaches at links stated count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘teaches at links’ 레코드의 총 ‘stated count’입니다. |
 | **DR-330 Teaches Links Conclusion Count** | ‘reasoning’ 레코드의 ‘teaches links conclusion count’ 값은 해당 ‘reasoning’ 레코드에 연결된 모든 ‘teaches links’ 레코드의 총 ‘conclusion count’입니다. |
@@ -1516,62 +1516,62 @@ _모든 문장은 비즈니스 영역에서 성립하는 사실을 서술하며,
 | **DR-343 School Member Count** | ‘reasoning’ 레코드의 ‘school member count’ 값은 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘school’에 해당하는 것의 개수입니다. |
 | **DR-344 Student Member Count** | ‘reasoning’ 레코드의 ‘student member count’ 값은 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘student’에 해당하는 것의 개수입니다. |
 | **DR-345 Teacher Member Count** | ‘reasoning’ 레코드의 ‘teacher member count’ 값은 해당 ‘reasoning’ 레코드에 연결된 ‘individuals’ 레코드 중 ‘teacher’에 해당하는 것의 개수입니다. |
-| **DR-346 Count of Stated Facts** | ‘reasoning’ 레코드의 ‘count of stated facts’ 값은 다음과 같이 계산됩니다: ‘attends links stated count’ 더하기 ‘has home links stated count’ 더하기 ‘individuals stated count’ 더하기 ‘is ancestor of links stated count’ 더하기 ‘is child at home of links stated count’ 더하기 ‘is classmate of links stated count’ 더하기 ‘is friend of links stated count’ 더하기 ‘is grandparent of links stated count’ 더하기 ‘is parent of links stated count’ 더하기 ‘is sibling of links stated count’ 더하기 ‘is spouse at home of links stated count’ 더하기 ‘is spouse of links stated count’ 더하기 ‘lives at links stated count’ 더하기 ‘makes home with links stated count’ 더하기 ‘plays at links stated count’ 더하기 ‘teaches at links stated count’ 더하기 ‘teaches links stated count’. |
-| **DR-347 Count of Conclusions** | ‘reasoning’ 레코드의 ‘count of conclusions’ 값은 다음과 같이 계산됩니다: ‘attends links conclusion count’ 더하기 ‘has home links conclusion count’ 더하기 ‘individuals conclusion count’ 더하기 ‘is ancestor of links conclusion count’ 더하기 ‘is child at home of links conclusion count’ 더하기 ‘is classmate of links conclusion count’ 더하기 ‘is friend of links conclusion count’ 더하기 ‘is grandparent of links conclusion count’ 더하기 ‘is parent of links conclusion count’ 더하기 ‘is sibling of links conclusion count’ 더하기 ‘is spouse at home of links conclusion count’ 더하기 ‘is spouse of links conclusion count’ 더하기 ‘lives at links conclusion count’ 더하기 ‘makes home with links conclusion count’ 더하기 ‘plays at links conclusion count’ 더하기 ‘teaches at links conclusion count’ 더하기 ‘teaches links conclusion count’. |
+| **DR-346 Count of Stated Facts** | ‘reasoning’ 레코드의 ‘count of stated facts’ 값은 다음과 같이 계산됩니다: ‘attends links stated count’ 더하기 ‘has home links stated count’ 더하기 ‘home with links stated count’ 더하기 ‘individuals stated count’ 더하기 ‘is ancestor of links stated count’ 더하기 ‘is classmate of links stated count’ 더하기 ‘is friend of links stated count’ 더하기 ‘is grandparent of links stated count’ 더하기 ‘is parent of links stated count’ 더하기 ‘is sibling of links stated count’ 더하기 ‘is spouse of links stated count’ 더하기 ‘lives at links stated count’ 더하기 ‘parent home links stated count’ 더하기 ‘plays at links stated count’ 더하기 ‘spouse home links stated count’ 더하기 ‘teaches at links stated count’ 더하기 ‘teaches links stated count’. |
+| **DR-347 Count of Conclusions** | ‘reasoning’ 레코드의 ‘count of conclusions’ 값은 다음과 같이 계산됩니다: ‘attends links conclusion count’ 더하기 ‘has home links conclusion count’ 더하기 ‘home with links conclusion count’ 더하기 ‘individuals conclusion count’ 더하기 ‘is ancestor of links conclusion count’ 더하기 ‘is classmate of links conclusion count’ 더하기 ‘is friend of links conclusion count’ 더하기 ‘is grandparent of links conclusion count’ 더하기 ‘is parent of links conclusion count’ 더하기 ‘is sibling of links conclusion count’ 더하기 ‘is spouse of links conclusion count’ 더하기 ‘lives at links conclusion count’ 더하기 ‘parent home links conclusion count’ 더하기 ‘plays at links conclusion count’ 더하기 ‘spouse home links conclusion count’ 더하기 ‘teaches at links conclusion count’ 더하기 ‘teaches links conclusion count’. |
 | **DR-348 Count of Contradictions** | ‘reasoning’ 레코드의 ‘count of contradictions’ 값은 다음과 같이 계산됩니다: ‘individuals contradiction count’ 더하기 ‘is parent of links contradiction count’. |
 | **DR-349 Count of Violations** | ‘reasoning’ 레코드의 ‘count of violations’ 값은 다음과 같이 계산됩니다: 0. |
 | **DR-350 Is Consistent** | 다음 모두에 해당하는 경우(‘count of contradictions’ 값이 0인 경우 및 ‘count of violations’ 값이 0인 경우), ‘reasoning’ 레코드는 ‘consistent’에 해당하는 것으로 간주됩니다. |
-| **DR-351 Name** | ‘is spouse at home of paths’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘path start label’, 이어서 “ is a spouse at home of ”, 이어서 ‘path end label’. |
-| **DR-352 Path Start** | ‘is spouse at home of paths’ 레코드의 ‘path start’ 값은 연결된 ‘upper’ 레코드의 ‘subject’ 값입니다. |
-| **DR-353 Path End** | ‘is spouse at home of paths’ 레코드의 ‘path end’ 값은 연결된 ‘upper’ 레코드의 ‘object’ 값입니다. |
-| **DR-354 Upper Holds** | ‘is spouse at home of paths’ 레코드의 ‘upper holds’ 값은 연결된 ‘upper’ 레코드가 ‘spouse of holds’에 해당하는 경우에 참입니다. |
-| **DR-355 Meets** | ‘path start’ 값이 ‘path end’ 이외의 값인 경우, ‘is spouse at home of paths’ 레코드는 ‘meets’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-356 Chain is on** | ‘is spouse at home of paths’ 레코드의 ‘chain is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-357 Start is Has No Home Stated** | ‘is spouse at home of paths’ 레코드의 ‘start is has no home stated’ 값은 연결된 ‘path start’ 레코드가 ‘has no home stated’에 해당하는 경우에 참입니다. |
-| **DR-358 Holds** | 다음 모두에 해당하는 경우(‘meets’ 플래그가 설정된 경우, ‘chain is on’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우 및 ‘start is has no home stated’ 플래그가 설정된 경우), ‘is spouse at home of paths’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-359 Is Spouse At Home of is in** | ‘is spouse at home of paths’ 레코드의 ‘is spouse at home of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘spouse at home of is in’에 해당하는 경우에 참입니다. |
-| **DR-360 Is Spouse At Home of Holds** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘spouse at home of is in’ 플래그가 설정된 경우), ‘is spouse at home of paths’ 레코드는 ‘spouse at home of holds’에 해당하는 것으로 간주됩니다. |
-| **DR-361 Makes Home With is in** | ‘is spouse at home of paths’ 레코드의 ‘makes home with is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
-| **DR-362 Subproperty is on** | ‘is spouse at home of paths’ 레코드의 ‘subproperty is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-363 Makes Home With Holds** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우, ‘spouse at home of is in’ 플래그가 설정된 경우, ‘makes home with is in’ 플래그가 설정된 경우, ‘subproperty is on’ 플래그가 설정된 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우), ‘is spouse at home of paths’ 레코드는 ‘makes home with holds’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-364 Path Start Label** | ‘is spouse at home of paths’ 레코드의 ‘path start label’ 값은 연결된 ‘upper’ 레코드의 ‘subject label’ 값입니다. |
-| **DR-365 Path End Label** | ‘is spouse at home of paths’ 레코드의 ‘path end label’ 값은 연결된 ‘upper’ 레코드의 ‘object label’ 값입니다. |
-| **DR-366 Name** | ‘is grandparent of paths’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘path start label’, 이어서 “ is grandparent of ”, 이어서 ‘path end label’, 이어서 “ through ”, 이어서 ‘middle label’. |
-| **DR-367 Path Start** | ‘is grandparent of paths’ 레코드의 ‘path start’ 값은 연결된 ‘upper’ 레코드의 ‘subject’ 값입니다. |
-| **DR-368 Middle** | ‘is grandparent of paths’ 레코드의 ‘middle’ 값은 연결된 ‘upper’ 레코드의 ‘object’ 값입니다. |
-| **DR-369 Lower Start** | ‘is grandparent of paths’ 레코드의 ‘lower start’ 값은 연결된 ‘lower’ 레코드의 ‘subject’ 값입니다. |
-| **DR-370 Path End** | ‘is grandparent of paths’ 레코드의 ‘path end’ 값은 연결된 ‘lower’ 레코드의 ‘object’ 값입니다. |
-| **DR-371 Upper Holds** | ‘is grandparent of paths’ 레코드의 ‘upper holds’ 값은 연결된 ‘upper’ 레코드가 ‘parent of holds’에 해당하는 경우에 참입니다. |
-| **DR-372 Lower Holds** | ‘is grandparent of paths’ 레코드의 ‘lower holds’ 값은 연결된 ‘lower’ 레코드가 ‘parent of holds’에 해당하는 경우에 참입니다. |
-| **DR-373 Meets** | 다음 모두에 해당하는 경우(‘middle’ 값이 ‘lower start’인 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우), ‘is grandparent of paths’ 레코드는 ‘meets’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-374 Chain is on** | ‘is grandparent of paths’ 레코드의 ‘chain is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-375 Holds** | 다음 모두에 해당하는 경우(‘meets’ 플래그가 설정된 경우, ‘chain is on’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우 및 ‘lower holds’ 플래그가 설정된 경우), ‘is grandparent of paths’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-376 Is Grandparent of is in** | ‘is grandparent of paths’ 레코드의 ‘is grandparent of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘grandparent of is in’에 해당하는 경우에 참입니다. |
-| **DR-377 Is Grandparent of Holds** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘grandparent of is in’ 플래그가 설정된 경우), ‘is grandparent of paths’ 레코드는 ‘grandparent of holds’에 해당하는 것으로 간주됩니다. |
-| **DR-378 Path Start Label** | ‘is grandparent of paths’ 레코드의 ‘path start label’ 값은 연결된 ‘upper’ 레코드의 ‘subject label’ 값입니다. |
-| **DR-379 Middle Label** | ‘is grandparent of paths’ 레코드의 ‘middle label’ 값은 연결된 ‘upper’ 레코드의 ‘object label’ 값입니다. |
-| **DR-380 Path End Label** | ‘is grandparent of paths’ 레코드의 ‘path end label’ 값은 연결된 ‘lower’ 레코드의 ‘object label’ 값입니다. |
-| **DR-381 Name** | ‘is child at home of paths’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘path start label’, 이어서 “ is a child at home of ”, 이어서 ‘path end label’. |
-| **DR-382 Path Start** | ‘is child at home of paths’ 레코드의 ‘path start’ 값은 연결된 ‘upper’ 레코드의 ‘object’ 값입니다. |
-| **DR-383 Path End** | ‘is child at home of paths’ 레코드의 ‘path end’ 값은 연결된 ‘upper’ 레코드의 ‘subject’ 값입니다. |
-| **DR-384 Upper Holds** | ‘is child at home of paths’ 레코드의 ‘upper holds’ 값은 연결된 ‘upper’ 레코드가 ‘child of holds reversed’에 해당하는 경우에 참입니다. |
-| **DR-385 Meets** | ‘path start’ 값이 ‘path end’ 이외의 값인 경우, ‘is child at home of paths’ 레코드는 ‘meets’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-386 Chain is on** | ‘is child at home of paths’ 레코드의 ‘chain is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-387 Start is Child At Home** | ‘is child at home of paths’ 레코드의 ‘start is child at home’ 값은 연결된 ‘path start’ 레코드가 ‘child at home’에 해당하는 경우에 참입니다. |
-| **DR-388 Holds** | 다음 모두에 해당하는 경우(‘meets’ 플래그가 설정된 경우, ‘chain is on’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우 및 ‘start is child at home’ 플래그가 설정된 경우), ‘is child at home of paths’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-389 Is Child At Home of is in** | ‘is child at home of paths’ 레코드의 ‘is child at home of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘child at home of is in’에 해당하는 경우에 참입니다. |
-| **DR-390 Is Child At Home of Holds** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘child at home of is in’ 플래그가 설정된 경우), ‘is child at home of paths’ 레코드는 ‘child at home of holds’에 해당하는 것으로 간주됩니다. |
-| **DR-391 Makes Home With is in** | ‘is child at home of paths’ 레코드의 ‘makes home with is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
-| **DR-392 Subproperty is on** | ‘is child at home of paths’ 레코드의 ‘subproperty is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-393 Makes Home With Holds** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우, ‘child at home of is in’ 플래그가 설정된 경우, ‘makes home with is in’ 플래그가 설정된 경우, ‘subproperty is on’ 플래그가 설정된 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우), ‘is child at home of paths’ 레코드는 ‘makes home with holds’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-394 Path Start Label** | ‘is child at home of paths’ 레코드의 ‘path start label’ 값은 연결된 ‘upper’ 레코드의 ‘object label’ 값입니다. |
-| **DR-395 Path End Label** | ‘is child at home of paths’ 레코드의 ‘path end label’ 값은 연결된 ‘upper’ 레코드의 ‘subject label’ 값입니다. |
+| **DR-351 Name** | ‘spouse home path’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘path start label’, 이어서 “ makes their home with their spouse ”, 이어서 ‘path end label’. |
+| **DR-352 Path Start** | ‘spouse home path’ 레코드의 ‘path start’ 값은 연결된 ‘upper’ 레코드의 ‘subject’ 값입니다. |
+| **DR-353 Path End** | ‘spouse home path’ 레코드의 ‘path end’ 값은 연결된 ‘upper’ 레코드의 ‘object’ 값입니다. |
+| **DR-354 Upper Holds** | ‘spouse home path’ 레코드의 ‘upper holds’ 값은 연결된 ‘upper’ 레코드가 ‘spouse of holds’에 해당하는 경우에 참입니다. |
+| **DR-355 Meets** | ‘path start’ 값이 ‘path end’ 이외의 값인 경우, ‘spouse home path’ 레코드는 ‘meets’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-356 Chain is on** | ‘spouse home path’ 레코드의 ‘chain is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-357 Start is Has No Home Stated** | ‘spouse home path’ 레코드의 ‘start is has no home stated’ 값은 연결된 ‘path start’ 레코드가 ‘has no home stated’에 해당하는 경우에 참입니다. |
+| **DR-358 Holds** | 다음 모두에 해당하는 경우(‘meets’ 플래그가 설정된 경우, ‘chain is on’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우 및 ‘start is has no home stated’ 플래그가 설정된 경우), ‘spouse home path’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-359 Spouse Home is in** | ‘spouse home path’ 레코드의 ‘spouse home is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
+| **DR-360 Spouse Home Holds** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘spouse home is in’ 플래그가 설정된 경우), ‘spouse home path’ 레코드는 ‘spouse home holds’에 해당하는 것으로 표시됩니다. |
+| **DR-361 Home With is in** | ‘spouse home path’ 레코드의 ‘home with is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
+| **DR-362 Subproperty is on** | ‘spouse home path’ 레코드의 ‘subproperty is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-363 Home With Holds** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우, ‘home with is in’ 플래그가 설정된 경우, ‘spouse home is in’ 플래그가 설정된 경우, ‘subproperty is on’ 플래그가 설정된 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우), ‘spouse home path’ 레코드는 ‘home with holds’에 해당하는 것으로 표시됩니다. |
+| **DR-364 Path Start Label** | ‘spouse home path’ 레코드의 ‘path start label’ 값은 연결된 ‘upper’ 레코드의 ‘subject label’ 값입니다. |
+| **DR-365 Path End Label** | ‘spouse home path’ 레코드의 ‘path end label’ 값은 연결된 ‘upper’ 레코드의 ‘object label’ 값입니다. |
+| **DR-366 Name** | ‘parent home path’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘path start label’, 이어서 “ makes their home with their parent ”, 이어서 ‘path end label’. |
+| **DR-367 Path Start** | ‘parent home path’ 레코드의 ‘path start’ 값은 연결된 ‘upper’ 레코드의 ‘object’ 값입니다. |
+| **DR-368 Path End** | ‘parent home path’ 레코드의 ‘path end’ 값은 연결된 ‘upper’ 레코드의 ‘subject’ 값입니다. |
+| **DR-369 Upper Holds** | ‘parent home path’ 레코드의 ‘upper holds’ 값은 연결된 ‘upper’ 레코드가 ‘child of holds reversed’에 해당하는 경우에 참입니다. |
+| **DR-370 Meets** | ‘path start’ 값이 ‘path end’ 이외의 값인 경우, ‘parent home path’ 레코드는 ‘meets’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-371 Chain is on** | ‘parent home path’ 레코드의 ‘chain is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-372 Start is Child At Home** | ‘parent home path’ 레코드의 ‘start is child at home’ 값은 연결된 ‘path start’ 레코드가 ‘child at home’에 해당하는 경우에 참입니다. |
+| **DR-373 Holds** | 다음 모두에 해당하는 경우(‘meets’ 플래그가 설정된 경우, ‘chain is on’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우 및 ‘start is child at home’ 플래그가 설정된 경우), ‘parent home path’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-374 Parent Home is in** | ‘parent home path’ 레코드의 ‘parent home is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
+| **DR-375 Parent Home Holds** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘parent home is in’ 플래그가 설정된 경우), ‘parent home path’ 레코드는 ‘parent home holds’에 해당하는 것으로 표시됩니다. |
+| **DR-376 Home With is in** | ‘parent home path’ 레코드의 ‘home with is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
+| **DR-377 Subproperty is on** | ‘parent home path’ 레코드의 ‘subproperty is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-378 Home With Holds** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우, ‘home with is in’ 플래그가 설정된 경우, ‘parent home is in’ 플래그가 설정된 경우, ‘subproperty is on’ 플래그가 설정된 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우), ‘parent home path’ 레코드는 ‘home with holds’에 해당하는 것으로 표시됩니다. |
+| **DR-379 Path Start Label** | ‘parent home path’ 레코드의 ‘path start label’ 값은 연결된 ‘upper’ 레코드의 ‘object label’ 값입니다. |
+| **DR-380 Path End Label** | ‘parent home path’ 레코드의 ‘path end label’ 값은 연결된 ‘upper’ 레코드의 ‘subject label’ 값입니다. |
+| **DR-381 Name** | ‘is grandparent of paths’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘path start label’, 이어서 “ is grandparent of ”, 이어서 ‘path end label’, 이어서 “ through ”, 이어서 ‘middle label’. |
+| **DR-382 Path Start** | ‘is grandparent of paths’ 레코드의 ‘path start’ 값은 연결된 ‘upper’ 레코드의 ‘subject’ 값입니다. |
+| **DR-383 Middle** | ‘is grandparent of paths’ 레코드의 ‘middle’ 값은 연결된 ‘upper’ 레코드의 ‘object’ 값입니다. |
+| **DR-384 Lower Start** | ‘is grandparent of paths’ 레코드의 ‘lower start’ 값은 연결된 ‘lower’ 레코드의 ‘subject’ 값입니다. |
+| **DR-385 Path End** | ‘is grandparent of paths’ 레코드의 ‘path end’ 값은 연결된 ‘lower’ 레코드의 ‘object’ 값입니다. |
+| **DR-386 Upper Holds** | ‘is grandparent of paths’ 레코드의 ‘upper holds’ 값은 연결된 ‘upper’ 레코드가 ‘parent of holds’에 해당하는 경우에 참입니다. |
+| **DR-387 Lower Holds** | ‘is grandparent of paths’ 레코드의 ‘lower holds’ 값은 연결된 ‘lower’ 레코드가 ‘parent of holds’에 해당하는 경우에 참입니다. |
+| **DR-388 Meets** | 다음 모두에 해당하는 경우(‘middle’ 값이 ‘lower start’인 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우), ‘is grandparent of paths’ 레코드는 ‘meets’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-389 Chain is on** | ‘is grandparent of paths’ 레코드의 ‘chain is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-390 Holds** | 다음 모두에 해당하는 경우(‘meets’ 플래그가 설정된 경우, ‘chain is on’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우 및 ‘lower holds’ 플래그가 설정된 경우), ‘is grandparent of paths’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-391 Is Grandparent of is in** | ‘is grandparent of paths’ 레코드의 ‘is grandparent of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘grandparent of is in’에 해당하는 경우에 참입니다. |
+| **DR-392 Is Grandparent of Holds** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘grandparent of is in’ 플래그가 설정된 경우), ‘is grandparent of paths’ 레코드는 ‘grandparent of holds’에 해당하는 것으로 간주됩니다. |
+| **DR-393 Path Start Label** | ‘is grandparent of paths’ 레코드의 ‘path start label’ 값은 연결된 ‘upper’ 레코드의 ‘subject label’ 값입니다. |
+| **DR-394 Middle Label** | ‘is grandparent of paths’ 레코드의 ‘middle label’ 값은 연결된 ‘upper’ 레코드의 ‘object label’ 값입니다. |
+| **DR-395 Path End Label** | ‘is grandparent of paths’ 레코드의 ‘path end label’ 값은 연결된 ‘lower’ 레코드의 ‘object label’ 값입니다. |
 | **DR-396 Name** | ‘lives at path’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘path start label’, 이어서 “ lives at ”, 이어서 ‘path end label’, 이어서 “ through ”, 이어서 ‘middle label’. |
 | **DR-397 Path Start** | ‘lives at path’ 레코드의 ‘path start’ 값은 연결된 ‘upper’ 레코드의 ‘subject’ 값입니다. |
 | **DR-398 Middle** | ‘lives at path’ 레코드의 ‘middle’ 값은 연결된 ‘upper’ 레코드의 ‘object’ 값입니다. |
 | **DR-399 Lower Start** | ‘lives at path’ 레코드의 ‘lower start’ 값은 연결된 ‘lower’ 레코드의 ‘subject’ 값입니다. |
 | **DR-400 Path End** | ‘lives at path’ 레코드의 ‘path end’ 값은 연결된 ‘lower’ 레코드의 ‘object’ 값입니다. |
-| **DR-401 Upper Holds** | ‘lives at path’ 레코드의 ‘upper holds’ 값은 연결된 ‘upper’ 레코드가 ‘makes home with holds’에 해당하는 경우에 참입니다. |
+| **DR-401 Upper Holds** | ‘lives at path’ 레코드의 ‘upper holds’ 값은 연결된 ‘upper’ 레코드가 ‘home with holds’에 해당하는 경우에 참입니다. |
 | **DR-402 Lower Holds** | ‘lives at path’ 레코드의 ‘lower holds’ 값은 연결된 ‘lower’ 레코드가 ‘home holds’ 항목이 있는 경우에 참입니다. |
 | **DR-403 Meets** | 다음 모두에 해당하는 경우(‘middle’ 값이 ‘lower start’인 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우), ‘lives at path’ 레코드는 ‘meets’ 조건에 해당하는 것으로 간주됩니다. |
 | **DR-404 Chain is on** | ‘lives at path’ 레코드의 ‘chain is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
@@ -1775,34 +1775,6 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **IsAncestorOfLinks.IsAncestorOfIsStatedAndIn** | 수식 | `And(IsStated, IsAncestorOfIsIn)` |
 | **IsAncestorOfLinks.ConclusionCount** | 수식 | `If(IsAncestorOfIsConcluded, 1, 0)` |
 | **IsAncestorOfLinks.StatedCount** | 수식 | `If(IsAncestorOfIsStatedAndIn, 1, 0)` |
-| **IsChildAtHomeOfLinks.Name** | 수식 | `Concat(SubjectLabel, " is a child at home of ", ObjectLabel)` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfIsIn** | 조회 | `Lookup(Reasoning.IsChildAtHomeOfIsIn via Reasoning)` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfStatedHere** | 수식 | `If(And(IsStated, IsChildAtHomeOfIsIn), True())` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfFromIsChildAtHomeOfPathsCount** | 집계 | `Count(IsChildAtHomeOfPaths via PathStart)` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfHolds** | 수식 | `If(Or(IsChildAtHomeOfStatedHere, IsChildAtHomeOfFromIsChildAtHomeOfPathsCount > 0), True())` |
-| **IsChildAtHomeOfLinks.MakesHomeWithIsIn** | 조회 | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **IsChildAtHomeOfLinks.SubpropertyIsOn** | 조회 | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **IsChildAtHomeOfLinks.MakesHomeWithHolds** | 수식 | `If(And(IsStated, IsChildAtHomeOfIsIn, MakesHomeWithIsIn, SubpropertyIsOn, Subject <> Object), True())` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfIsConcluded** | 수식 | `If(And(IsChildAtHomeOfHolds, Not(IsStated)), True())` |
-| **IsChildAtHomeOfLinks.SubjectLabel** | 조회 | `Lookup(Individuals.Name via Subject)` |
-| **IsChildAtHomeOfLinks.ObjectLabel** | 조회 | `Lookup(Individuals.Name via Object)` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfIsStatedAndIn** | 수식 | `And(IsStated, IsChildAtHomeOfIsIn)` |
-| **IsChildAtHomeOfLinks.ConclusionCount** | 수식 | `If(IsChildAtHomeOfIsConcluded, 1, 0)` |
-| **IsChildAtHomeOfLinks.StatedCount** | 수식 | `If(IsChildAtHomeOfIsStatedAndIn, 1, 0)` |
-| **IsSpouseAtHomeOfLinks.Name** | 수식 | `Concat(SubjectLabel, " is a spouse at home of ", ObjectLabel)` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsIn** | 조회 | `Lookup(Reasoning.IsSpouseAtHomeOfIsIn via Reasoning)` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfStatedHere** | 수식 | `If(And(IsStated, IsSpouseAtHomeOfIsIn), True())` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfFromIsSpouseAtHomeOfPathsCount** | 집계 | `Count(IsSpouseAtHomeOfPaths via PathStart)` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfHolds** | 수식 | `If(Or(IsSpouseAtHomeOfStatedHere, IsSpouseAtHomeOfFromIsSpouseAtHomeOfPathsCount > 0), True())` |
-| **IsSpouseAtHomeOfLinks.MakesHomeWithIsIn** | 조회 | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **IsSpouseAtHomeOfLinks.SubpropertyIsOn** | 조회 | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **IsSpouseAtHomeOfLinks.MakesHomeWithHolds** | 수식 | `If(And(IsStated, IsSpouseAtHomeOfIsIn, MakesHomeWithIsIn, SubpropertyIsOn, Subject <> Object), True())` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsConcluded** | 수식 | `If(And(IsSpouseAtHomeOfHolds, Not(IsStated)), True())` |
-| **IsSpouseAtHomeOfLinks.SubjectLabel** | 조회 | `Lookup(Individuals.Name via Subject)` |
-| **IsSpouseAtHomeOfLinks.ObjectLabel** | 조회 | `Lookup(Individuals.Name via Object)` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsStatedAndIn** | 수식 | `And(IsStated, IsSpouseAtHomeOfIsIn)` |
-| **IsSpouseAtHomeOfLinks.ConclusionCount** | 수식 | `If(IsSpouseAtHomeOfIsConcluded, 1, 0)` |
-| **IsSpouseAtHomeOfLinks.StatedCount** | 수식 | `If(IsSpouseAtHomeOfIsStatedAndIn, 1, 0)` |
 | **LivesAtLinks.Name** | 수식 | `Concat(SubjectLabel, " lives at ", ObjectLabel)` |
 | **LivesAtLinks.LivesAtIsIn** | 조회 | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
 | **LivesAtLinks.LivesAtStatedHere** | 수식 | `If(And(IsStated, LivesAtIsIn), True())` |
@@ -1815,6 +1787,34 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **LivesAtLinks.LivesAtIsStatedAndIn** | 수식 | `And(IsStated, LivesAtIsIn)` |
 | **LivesAtLinks.ConclusionCount** | 수식 | `If(LivesAtIsConcluded, 1, 0)` |
 | **LivesAtLinks.StatedCount** | 수식 | `If(LivesAtIsStatedAndIn, 1, 0)` |
+| **ParentHomeLinks.Name** | 수식 | `Concat(SubjectLabel, " makes their home with their parent ", ObjectLabel)` |
+| **ParentHomeLinks.ParentHomeIsIn** | 조회 | `Lookup(Reasoning.ParentHomeIsIn via Reasoning)` |
+| **ParentHomeLinks.ParentHomeStatedHere** | 수식 | `If(And(IsStated, ParentHomeIsIn), True())` |
+| **ParentHomeLinks.ParentHomeFromParentHomePathsCount** | 집계 | `Count(ParentHomePaths via PathStart)` |
+| **ParentHomeLinks.ParentHomeHolds** | 수식 | `If(Or(ParentHomeStatedHere, ParentHomeFromParentHomePathsCount > 0), True())` |
+| **ParentHomeLinks.HomeWithIsIn** | 조회 | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **ParentHomeLinks.SubpropertyIsOn** | 조회 | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **ParentHomeLinks.HomeWithHolds** | 수식 | `If(And(IsStated, HomeWithIsIn, ParentHomeIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **ParentHomeLinks.ParentHomeIsConcluded** | 수식 | `If(And(ParentHomeHolds, Not(IsStated)), True())` |
+| **ParentHomeLinks.SubjectLabel** | 조회 | `Lookup(Individuals.Name via Subject)` |
+| **ParentHomeLinks.ObjectLabel** | 조회 | `Lookup(Individuals.Name via Object)` |
+| **ParentHomeLinks.ParentHomeIsStatedAndIn** | 수식 | `And(IsStated, ParentHomeIsIn)` |
+| **ParentHomeLinks.ConclusionCount** | 수식 | `If(ParentHomeIsConcluded, 1, 0)` |
+| **ParentHomeLinks.StatedCount** | 수식 | `If(ParentHomeIsStatedAndIn, 1, 0)` |
+| **SpouseHomeLinks.Name** | 수식 | `Concat(SubjectLabel, " makes their home with their spouse ", ObjectLabel)` |
+| **SpouseHomeLinks.SpouseHomeIsIn** | 조회 | `Lookup(Reasoning.SpouseHomeIsIn via Reasoning)` |
+| **SpouseHomeLinks.SpouseHomeStatedHere** | 수식 | `If(And(IsStated, SpouseHomeIsIn), True())` |
+| **SpouseHomeLinks.SpouseHomeFromSpouseHomePathsCount** | 집계 | `Count(SpouseHomePaths via PathStart)` |
+| **SpouseHomeLinks.SpouseHomeHolds** | 수식 | `If(Or(SpouseHomeStatedHere, SpouseHomeFromSpouseHomePathsCount > 0), True())` |
+| **SpouseHomeLinks.HomeWithIsIn** | 조회 | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **SpouseHomeLinks.SubpropertyIsOn** | 조회 | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **SpouseHomeLinks.HomeWithHolds** | 수식 | `If(And(IsStated, HomeWithIsIn, SpouseHomeIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **SpouseHomeLinks.SpouseHomeIsConcluded** | 수식 | `If(And(SpouseHomeHolds, Not(IsStated)), True())` |
+| **SpouseHomeLinks.SubjectLabel** | 조회 | `Lookup(Individuals.Name via Subject)` |
+| **SpouseHomeLinks.ObjectLabel** | 조회 | `Lookup(Individuals.Name via Object)` |
+| **SpouseHomeLinks.SpouseHomeIsStatedAndIn** | 수식 | `And(IsStated, SpouseHomeIsIn)` |
+| **SpouseHomeLinks.ConclusionCount** | 수식 | `If(SpouseHomeIsConcluded, 1, 0)` |
+| **SpouseHomeLinks.StatedCount** | 수식 | `If(SpouseHomeIsStatedAndIn, 1, 0)` |
 | **IsGrandparentOfLinks.Name** | 수식 | `Concat(SubjectLabel, " is grandparent of ", ObjectLabel)` |
 | **IsGrandparentOfLinks.IsGrandparentOfIsIn** | 조회 | `Lookup(Reasoning.IsGrandparentOfIsIn via Reasoning)` |
 | **IsGrandparentOfLinks.IsGrandparentOfStatedHere** | 수식 | `If(And(IsStated, IsGrandparentOfIsIn), True())` |
@@ -1850,6 +1850,23 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **TeachesAtLinks.TeachesAtIsStatedAndIn** | 수식 | `And(IsStated, TeachesAtIsIn)` |
 | **TeachesAtLinks.ConclusionCount** | 수식 | `If(TeachesAtIsConcluded, 1, 0)` |
 | **TeachesAtLinks.StatedCount** | 수식 | `If(TeachesAtIsStatedAndIn, 1, 0)` |
+| **HomeWithLinks.Name** | 수식 | `Concat(SubjectLabel, " makes their home with ", ObjectLabel)` |
+| **HomeWithLinks.HomeWithIsIn** | 조회 | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **HomeWithLinks.HomeWithStatedHere** | 수식 | `If(And(IsStated, HomeWithIsIn), True())` |
+| **HomeWithLinks.HomeWithFromParentHomeLinksCount** | 집계 | `Count(ParentHomeLinks via Subject)` |
+| **HomeWithLinks.HomeWithFromParentHomePathsCount** | 집계 | `Count(ParentHomePaths via PathStart)` |
+| **HomeWithLinks.HomeWithFromSpouseHomeLinksCount** | 집계 | `Count(SpouseHomeLinks via Subject)` |
+| **HomeWithLinks.HomeWithFromSpouseHomePathsCount** | 집계 | `Count(SpouseHomePaths via PathStart)` |
+| **HomeWithLinks.HoldsDirectly** | 수식 | `If(Or(HomeWithStatedHere, HomeWithFromParentHomeLinksCount > 0, HomeWithFromParentHomePathsCount > 0, HomeWithFromSpouseHomeLinksCount > 0, HomeWithFromSpouseHomePathsCount > 0), True())` |
+| **HomeWithLinks.HomeWithReachCount** | 집계 | `Count(vw_home_with_links_closure_where_holds_directly via FromId)` |
+| **HomeWithLinks.TransitiveIsOn** | 조회 | `Lookup(Reasoning.TransitiveIsOn via Reasoning)` |
+| **HomeWithLinks.HomeWithHolds** | 수식 | `If(Or(HoldsDirectly, And(TransitiveIsOn, HomeWithReachCount > 0)), True())` |
+| **HomeWithLinks.HomeWithIsConcluded** | 수식 | `If(And(HomeWithHolds, Not(IsStated)), True())` |
+| **HomeWithLinks.SubjectLabel** | 조회 | `Lookup(Individuals.Name via Subject)` |
+| **HomeWithLinks.ObjectLabel** | 조회 | `Lookup(Individuals.Name via Object)` |
+| **HomeWithLinks.HomeWithIsStatedAndIn** | 수식 | `And(IsStated, HomeWithIsIn)` |
+| **HomeWithLinks.ConclusionCount** | 수식 | `If(HomeWithIsConcluded, 1, 0)` |
+| **HomeWithLinks.StatedCount** | 수식 | `If(HomeWithIsStatedAndIn, 1, 0)` |
 | **IsClassmateOfLinks.Name** | 수식 | `Concat(SubjectLabel, " is classmate of ", ObjectLabel)` |
 | **IsClassmateOfLinks.IsClassmateOfIsIn** | 조회 | `Lookup(Reasoning.IsClassmateOfIsIn via Reasoning)` |
 | **IsClassmateOfLinks.IsClassmateOfStatedHere** | 수식 | `If(And(IsStated, IsClassmateOfIsIn), True())` |
@@ -1863,23 +1880,6 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **IsClassmateOfLinks.IsClassmateOfIsStatedAndIn** | 수식 | `And(IsStated, IsClassmateOfIsIn)` |
 | **IsClassmateOfLinks.ConclusionCount** | 수식 | `If(IsClassmateOfIsConcluded, 1, 0)` |
 | **IsClassmateOfLinks.StatedCount** | 수식 | `If(IsClassmateOfIsStatedAndIn, 1, 0)` |
-| **MakesHomeWithLinks.Name** | 수식 | `Concat(SubjectLabel, " makes their home with ", ObjectLabel)` |
-| **MakesHomeWithLinks.MakesHomeWithIsIn** | 조회 | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **MakesHomeWithLinks.MakesHomeWithStatedHere** | 수식 | `If(And(IsStated, MakesHomeWithIsIn), True())` |
-| **MakesHomeWithLinks.MakesHomeWithFromIsChildAtHomeOfLinksCount** | 집계 | `Count(IsChildAtHomeOfLinks via Subject)` |
-| **MakesHomeWithLinks.MakesHomeWithFromIsChildAtHomeOfPathsCount** | 집계 | `Count(IsChildAtHomeOfPaths via PathStart)` |
-| **MakesHomeWithLinks.MakesHomeWithFromIsSpouseAtHomeOfLinksCount** | 집계 | `Count(IsSpouseAtHomeOfLinks via Subject)` |
-| **MakesHomeWithLinks.MakesHomeWithFromIsSpouseAtHomeOfPathsCount** | 집계 | `Count(IsSpouseAtHomeOfPaths via PathStart)` |
-| **MakesHomeWithLinks.HoldsDirectly** | 수식 | `If(Or(MakesHomeWithStatedHere, MakesHomeWithFromIsChildAtHomeOfLinksCount > 0, MakesHomeWithFromIsChildAtHomeOfPathsCount > 0, MakesHomeWithFromIsSpouseAtHomeOfLinksCount > 0, MakesHomeWithFromIsSpouseAtHomeOfPathsCount > 0), True())` |
-| **MakesHomeWithLinks.MakesHomeWithReachCount** | 집계 | `Count(vw_makes_home_with_links_closure_where_holds_directly via FromId)` |
-| **MakesHomeWithLinks.TransitiveIsOn** | 조회 | `Lookup(Reasoning.TransitiveIsOn via Reasoning)` |
-| **MakesHomeWithLinks.MakesHomeWithHolds** | 수식 | `If(Or(HoldsDirectly, And(TransitiveIsOn, MakesHomeWithReachCount > 0)), True())` |
-| **MakesHomeWithLinks.MakesHomeWithIsConcluded** | 수식 | `If(And(MakesHomeWithHolds, Not(IsStated)), True())` |
-| **MakesHomeWithLinks.SubjectLabel** | 조회 | `Lookup(Individuals.Name via Subject)` |
-| **MakesHomeWithLinks.ObjectLabel** | 조회 | `Lookup(Individuals.Name via Object)` |
-| **MakesHomeWithLinks.MakesHomeWithIsStatedAndIn** | 수식 | `And(IsStated, MakesHomeWithIsIn)` |
-| **MakesHomeWithLinks.ConclusionCount** | 수식 | `If(MakesHomeWithIsConcluded, 1, 0)` |
-| **MakesHomeWithLinks.StatedCount** | 수식 | `If(MakesHomeWithIsStatedAndIn, 1, 0)` |
 | **PlaysAtLinks.Name** | 수식 | `Concat(SubjectLabel, " plays at ", ObjectLabel)` |
 | **PlaysAtLinks.PlaysAtIsIn** | 조회 | `Lookup(Reasoning.PlaysAtIsIn via Reasoning)` |
 | **PlaysAtLinks.PlaysAtHolds** | 수식 | `If(And(IsStated, PlaysAtIsIn), True())` |
@@ -1903,13 +1903,13 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **Reasoning.AttendsLinksStatedCount** | 집계 | `Sum(AttendsLinks.StatedCount via Reasoning)` |
 | **Reasoning.HasHomeLinksConclusionCount** | 집계 | `Sum(HasHomeLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.HasHomeLinksStatedCount** | 집계 | `Sum(HasHomeLinks.StatedCount via Reasoning)` |
+| **Reasoning.HomeWithLinksConclusionCount** | 집계 | `Sum(HomeWithLinks.ConclusionCount via Reasoning)` |
+| **Reasoning.HomeWithLinksStatedCount** | 집계 | `Sum(HomeWithLinks.StatedCount via Reasoning)` |
 | **Reasoning.IndividualsConclusionCount** | 집계 | `Sum(Individuals.ConclusionCount via Reasoning)` |
 | **Reasoning.IndividualsContradictionCount** | 집계 | `Sum(Individuals.ContradictionCount via Reasoning)` |
 | **Reasoning.IndividualsStatedCount** | 집계 | `Sum(Individuals.StatedCount via Reasoning)` |
 | **Reasoning.IsAncestorOfLinksConclusionCount** | 집계 | `Sum(IsAncestorOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsAncestorOfLinksStatedCount** | 집계 | `Sum(IsAncestorOfLinks.StatedCount via Reasoning)` |
-| **Reasoning.IsChildAtHomeOfLinksConclusionCount** | 집계 | `Sum(IsChildAtHomeOfLinks.ConclusionCount via Reasoning)` |
-| **Reasoning.IsChildAtHomeOfLinksStatedCount** | 집계 | `Sum(IsChildAtHomeOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsClassmateOfLinksConclusionCount** | 집계 | `Sum(IsClassmateOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsClassmateOfLinksStatedCount** | 집계 | `Sum(IsClassmateOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsFriendOfLinksConclusionCount** | 집계 | `Sum(IsFriendOfLinks.ConclusionCount via Reasoning)` |
@@ -1921,16 +1921,16 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **Reasoning.IsParentOfLinksStatedCount** | 집계 | `Sum(IsParentOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsSiblingOfLinksConclusionCount** | 집계 | `Sum(IsSiblingOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsSiblingOfLinksStatedCount** | 집계 | `Sum(IsSiblingOfLinks.StatedCount via Reasoning)` |
-| **Reasoning.IsSpouseAtHomeOfLinksConclusionCount** | 집계 | `Sum(IsSpouseAtHomeOfLinks.ConclusionCount via Reasoning)` |
-| **Reasoning.IsSpouseAtHomeOfLinksStatedCount** | 집계 | `Sum(IsSpouseAtHomeOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsSpouseOfLinksConclusionCount** | 집계 | `Sum(IsSpouseOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsSpouseOfLinksStatedCount** | 집계 | `Sum(IsSpouseOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.LivesAtLinksConclusionCount** | 집계 | `Sum(LivesAtLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.LivesAtLinksStatedCount** | 집계 | `Sum(LivesAtLinks.StatedCount via Reasoning)` |
-| **Reasoning.MakesHomeWithLinksConclusionCount** | 집계 | `Sum(MakesHomeWithLinks.ConclusionCount via Reasoning)` |
-| **Reasoning.MakesHomeWithLinksStatedCount** | 집계 | `Sum(MakesHomeWithLinks.StatedCount via Reasoning)` |
+| **Reasoning.ParentHomeLinksConclusionCount** | 집계 | `Sum(ParentHomeLinks.ConclusionCount via Reasoning)` |
+| **Reasoning.ParentHomeLinksStatedCount** | 집계 | `Sum(ParentHomeLinks.StatedCount via Reasoning)` |
 | **Reasoning.PlaysAtLinksConclusionCount** | 집계 | `Sum(PlaysAtLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.PlaysAtLinksStatedCount** | 집계 | `Sum(PlaysAtLinks.StatedCount via Reasoning)` |
+| **Reasoning.SpouseHomeLinksConclusionCount** | 집계 | `Sum(SpouseHomeLinks.ConclusionCount via Reasoning)` |
+| **Reasoning.SpouseHomeLinksStatedCount** | 집계 | `Sum(SpouseHomeLinks.StatedCount via Reasoning)` |
 | **Reasoning.TeachesAtLinksConclusionCount** | 집계 | `Sum(TeachesAtLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.TeachesAtLinksStatedCount** | 집계 | `Sum(TeachesAtLinks.StatedCount via Reasoning)` |
 | **Reasoning.TeachesLinksConclusionCount** | 집계 | `Sum(TeachesLinks.ConclusionCount via Reasoning)` |
@@ -1949,26 +1949,41 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **Reasoning.SchoolMemberCount** | 집계 | `Count(Individuals via Reasoning)` |
 | **Reasoning.StudentMemberCount** | 집계 | `Count(Individuals via Reasoning)` |
 | **Reasoning.TeacherMemberCount** | 집계 | `Count(Individuals via Reasoning)` |
-| **Reasoning.CountOfStatedFacts** | 수식 | `AttendsLinksStatedCount + HasHomeLinksStatedCount + IndividualsStatedCount + IsAncestorOfLinksStatedCount + IsChildAtHomeOfLinksStatedCount + IsClassmateOfLinksStatedCount + IsFriendOfLinksStatedCount + IsGrandparentOfLinksStatedCount + IsParentOfLinksStatedCount + IsSiblingOfLinksStatedCount + IsSpouseAtHomeOfLinksStatedCount + IsSpouseOfLinksStatedCount + LivesAtLinksStatedCount + MakesHomeWithLinksStatedCount + PlaysAtLinksStatedCount + TeachesAtLinksStatedCount + TeachesLinksStatedCount` |
-| **Reasoning.CountOfConclusions** | 수식 | `AttendsLinksConclusionCount + HasHomeLinksConclusionCount + IndividualsConclusionCount + IsAncestorOfLinksConclusionCount + IsChildAtHomeOfLinksConclusionCount + IsClassmateOfLinksConclusionCount + IsFriendOfLinksConclusionCount + IsGrandparentOfLinksConclusionCount + IsParentOfLinksConclusionCount + IsSiblingOfLinksConclusionCount + IsSpouseAtHomeOfLinksConclusionCount + IsSpouseOfLinksConclusionCount + LivesAtLinksConclusionCount + MakesHomeWithLinksConclusionCount + PlaysAtLinksConclusionCount + TeachesAtLinksConclusionCount + TeachesLinksConclusionCount` |
+| **Reasoning.CountOfStatedFacts** | 수식 | `AttendsLinksStatedCount + HasHomeLinksStatedCount + HomeWithLinksStatedCount + IndividualsStatedCount + IsAncestorOfLinksStatedCount + IsClassmateOfLinksStatedCount + IsFriendOfLinksStatedCount + IsGrandparentOfLinksStatedCount + IsParentOfLinksStatedCount + IsSiblingOfLinksStatedCount + IsSpouseOfLinksStatedCount + LivesAtLinksStatedCount + ParentHomeLinksStatedCount + PlaysAtLinksStatedCount + SpouseHomeLinksStatedCount + TeachesAtLinksStatedCount + TeachesLinksStatedCount` |
+| **Reasoning.CountOfConclusions** | 수식 | `AttendsLinksConclusionCount + HasHomeLinksConclusionCount + HomeWithLinksConclusionCount + IndividualsConclusionCount + IsAncestorOfLinksConclusionCount + IsClassmateOfLinksConclusionCount + IsFriendOfLinksConclusionCount + IsGrandparentOfLinksConclusionCount + IsParentOfLinksConclusionCount + IsSiblingOfLinksConclusionCount + IsSpouseOfLinksConclusionCount + LivesAtLinksConclusionCount + ParentHomeLinksConclusionCount + PlaysAtLinksConclusionCount + SpouseHomeLinksConclusionCount + TeachesAtLinksConclusionCount + TeachesLinksConclusionCount` |
 | **Reasoning.CountOfContradictions** | 수식 | `IndividualsContradictionCount + IsParentOfLinksContradictionCount` |
 | **Reasoning.CountOfViolations** | 수식 | `0` |
 | **Reasoning.IsConsistent** | 수식 | `And(CountOfContradictions = 0, CountOfViolations = 0)` |
-| **IsSpouseAtHomeOfPaths.Name** | 수식 | `Concat(PathStartLabel, " is a spouse at home of ", PathEndLabel)` |
-| **IsSpouseAtHomeOfPaths.PathStart** | 조회 | `Lookup(IsSpouseOfLinks.Subject via Upper)` |
-| **IsSpouseAtHomeOfPaths.PathEnd** | 조회 | `Lookup(IsSpouseOfLinks.Object via Upper)` |
-| **IsSpouseAtHomeOfPaths.UpperHolds** | 조회 | `Lookup(IsSpouseOfLinks.IsSpouseOfHolds via Upper)` |
-| **IsSpouseAtHomeOfPaths.Meets** | 수식 | `PathStart <> PathEnd` |
-| **IsSpouseAtHomeOfPaths.ChainIsOn** | 조회 | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
-| **IsSpouseAtHomeOfPaths.StartIsHasNoHomeStated** | 조회 | `Lookup(Individuals.IsHasNoHomeStated via PathStart)` |
-| **IsSpouseAtHomeOfPaths.Holds** | 수식 | `If(And(Meets, ChainIsOn, UpperHolds, StartIsHasNoHomeStated), True())` |
-| **IsSpouseAtHomeOfPaths.IsSpouseAtHomeOfIsIn** | 조회 | `Lookup(Reasoning.IsSpouseAtHomeOfIsIn via Reasoning)` |
-| **IsSpouseAtHomeOfPaths.IsSpouseAtHomeOfHolds** | 수식 | `If(And(Holds, IsSpouseAtHomeOfIsIn), True())` |
-| **IsSpouseAtHomeOfPaths.MakesHomeWithIsIn** | 조회 | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **IsSpouseAtHomeOfPaths.SubpropertyIsOn** | 조회 | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **IsSpouseAtHomeOfPaths.MakesHomeWithHolds** | 수식 | `If(And(Holds, IsSpouseAtHomeOfIsIn, MakesHomeWithIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
-| **IsSpouseAtHomeOfPaths.PathStartLabel** | 조회 | `Lookup(IsSpouseOfLinks.SubjectLabel via Upper)` |
-| **IsSpouseAtHomeOfPaths.PathEndLabel** | 조회 | `Lookup(IsSpouseOfLinks.ObjectLabel via Upper)` |
+| **SpouseHomePaths.Name** | 수식 | `Concat(PathStartLabel, " makes their home with their spouse ", PathEndLabel)` |
+| **SpouseHomePaths.PathStart** | 조회 | `Lookup(IsSpouseOfLinks.Subject via Upper)` |
+| **SpouseHomePaths.PathEnd** | 조회 | `Lookup(IsSpouseOfLinks.Object via Upper)` |
+| **SpouseHomePaths.UpperHolds** | 조회 | `Lookup(IsSpouseOfLinks.IsSpouseOfHolds via Upper)` |
+| **SpouseHomePaths.Meets** | 수식 | `PathStart <> PathEnd` |
+| **SpouseHomePaths.ChainIsOn** | 조회 | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
+| **SpouseHomePaths.StartIsHasNoHomeStated** | 조회 | `Lookup(Individuals.IsHasNoHomeStated via PathStart)` |
+| **SpouseHomePaths.Holds** | 수식 | `If(And(Meets, ChainIsOn, UpperHolds, StartIsHasNoHomeStated), True())` |
+| **SpouseHomePaths.SpouseHomeIsIn** | 조회 | `Lookup(Reasoning.SpouseHomeIsIn via Reasoning)` |
+| **SpouseHomePaths.SpouseHomeHolds** | 수식 | `If(And(Holds, SpouseHomeIsIn), True())` |
+| **SpouseHomePaths.HomeWithIsIn** | 조회 | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **SpouseHomePaths.SubpropertyIsOn** | 조회 | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **SpouseHomePaths.HomeWithHolds** | 수식 | `If(And(Holds, HomeWithIsIn, SpouseHomeIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
+| **SpouseHomePaths.PathStartLabel** | 조회 | `Lookup(IsSpouseOfLinks.SubjectLabel via Upper)` |
+| **SpouseHomePaths.PathEndLabel** | 조회 | `Lookup(IsSpouseOfLinks.ObjectLabel via Upper)` |
+| **ParentHomePaths.Name** | 수식 | `Concat(PathStartLabel, " makes their home with their parent ", PathEndLabel)` |
+| **ParentHomePaths.PathStart** | 조회 | `Lookup(IsParentOfLinks.Object via Upper)` |
+| **ParentHomePaths.PathEnd** | 조회 | `Lookup(IsParentOfLinks.Subject via Upper)` |
+| **ParentHomePaths.UpperHolds** | 조회 | `Lookup(IsParentOfLinks.IsChildOfHoldsReversed via Upper)` |
+| **ParentHomePaths.Meets** | 수식 | `PathStart <> PathEnd` |
+| **ParentHomePaths.ChainIsOn** | 조회 | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
+| **ParentHomePaths.StartIsChildAtHome** | 조회 | `Lookup(Individuals.IsChildAtHome via PathStart)` |
+| **ParentHomePaths.Holds** | 수식 | `If(And(Meets, ChainIsOn, UpperHolds, StartIsChildAtHome), True())` |
+| **ParentHomePaths.ParentHomeIsIn** | 조회 | `Lookup(Reasoning.ParentHomeIsIn via Reasoning)` |
+| **ParentHomePaths.ParentHomeHolds** | 수식 | `If(And(Holds, ParentHomeIsIn), True())` |
+| **ParentHomePaths.HomeWithIsIn** | 조회 | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **ParentHomePaths.SubpropertyIsOn** | 조회 | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **ParentHomePaths.HomeWithHolds** | 수식 | `If(And(Holds, HomeWithIsIn, ParentHomeIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
+| **ParentHomePaths.PathStartLabel** | 조회 | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
+| **ParentHomePaths.PathEndLabel** | 조회 | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
 | **IsGrandparentOfPaths.Name** | 수식 | `Concat(PathStartLabel, " is grandparent of ", PathEndLabel, " through ", MiddleLabel)` |
 | **IsGrandparentOfPaths.PathStart** | 조회 | `Lookup(IsParentOfLinks.Subject via Upper)` |
 | **IsGrandparentOfPaths.Middle** | 조회 | `Lookup(IsParentOfLinks.Object via Upper)` |
@@ -1984,35 +1999,20 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **IsGrandparentOfPaths.PathStartLabel** | 조회 | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
 | **IsGrandparentOfPaths.MiddleLabel** | 조회 | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
 | **IsGrandparentOfPaths.PathEndLabel** | 조회 | `Lookup(IsParentOfLinks.ObjectLabel via Lower)` |
-| **IsChildAtHomeOfPaths.Name** | 수식 | `Concat(PathStartLabel, " is a child at home of ", PathEndLabel)` |
-| **IsChildAtHomeOfPaths.PathStart** | 조회 | `Lookup(IsParentOfLinks.Object via Upper)` |
-| **IsChildAtHomeOfPaths.PathEnd** | 조회 | `Lookup(IsParentOfLinks.Subject via Upper)` |
-| **IsChildAtHomeOfPaths.UpperHolds** | 조회 | `Lookup(IsParentOfLinks.IsChildOfHoldsReversed via Upper)` |
-| **IsChildAtHomeOfPaths.Meets** | 수식 | `PathStart <> PathEnd` |
-| **IsChildAtHomeOfPaths.ChainIsOn** | 조회 | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
-| **IsChildAtHomeOfPaths.StartIsChildAtHome** | 조회 | `Lookup(Individuals.IsChildAtHome via PathStart)` |
-| **IsChildAtHomeOfPaths.Holds** | 수식 | `If(And(Meets, ChainIsOn, UpperHolds, StartIsChildAtHome), True())` |
-| **IsChildAtHomeOfPaths.IsChildAtHomeOfIsIn** | 조회 | `Lookup(Reasoning.IsChildAtHomeOfIsIn via Reasoning)` |
-| **IsChildAtHomeOfPaths.IsChildAtHomeOfHolds** | 수식 | `If(And(Holds, IsChildAtHomeOfIsIn), True())` |
-| **IsChildAtHomeOfPaths.MakesHomeWithIsIn** | 조회 | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **IsChildAtHomeOfPaths.SubpropertyIsOn** | 조회 | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **IsChildAtHomeOfPaths.MakesHomeWithHolds** | 수식 | `If(And(Holds, IsChildAtHomeOfIsIn, MakesHomeWithIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
-| **IsChildAtHomeOfPaths.PathStartLabel** | 조회 | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
-| **IsChildAtHomeOfPaths.PathEndLabel** | 조회 | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
 | **LivesAtPaths.Name** | 수식 | `Concat(PathStartLabel, " lives at ", PathEndLabel, " through ", MiddleLabel)` |
-| **LivesAtPaths.PathStart** | 조회 | `Lookup(MakesHomeWithLinks.Subject via Upper)` |
-| **LivesAtPaths.Middle** | 조회 | `Lookup(MakesHomeWithLinks.Object via Upper)` |
+| **LivesAtPaths.PathStart** | 조회 | `Lookup(HomeWithLinks.Subject via Upper)` |
+| **LivesAtPaths.Middle** | 조회 | `Lookup(HomeWithLinks.Object via Upper)` |
 | **LivesAtPaths.LowerStart** | 조회 | `Lookup(HasHomeLinks.Subject via Lower)` |
 | **LivesAtPaths.PathEnd** | 조회 | `Lookup(HasHomeLinks.Object via Lower)` |
-| **LivesAtPaths.UpperHolds** | 조회 | `Lookup(MakesHomeWithLinks.MakesHomeWithHolds via Upper)` |
+| **LivesAtPaths.UpperHolds** | 조회 | `Lookup(HomeWithLinks.HomeWithHolds via Upper)` |
 | **LivesAtPaths.LowerHolds** | 조회 | `Lookup(HasHomeLinks.HasHomeHolds via Lower)` |
 | **LivesAtPaths.Meets** | 수식 | `And(Middle = LowerStart, PathStart <> PathEnd)` |
 | **LivesAtPaths.ChainIsOn** | 조회 | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
 | **LivesAtPaths.Holds** | 수식 | `If(And(Meets, ChainIsOn, UpperHolds, LowerHolds), True())` |
 | **LivesAtPaths.LivesAtIsIn** | 조회 | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
 | **LivesAtPaths.LivesAtHolds** | 수식 | `If(And(Holds, LivesAtIsIn), True())` |
-| **LivesAtPaths.PathStartLabel** | 조회 | `Lookup(MakesHomeWithLinks.SubjectLabel via Upper)` |
-| **LivesAtPaths.MiddleLabel** | 조회 | `Lookup(MakesHomeWithLinks.ObjectLabel via Upper)` |
+| **LivesAtPaths.PathStartLabel** | 조회 | `Lookup(HomeWithLinks.SubjectLabel via Upper)` |
+| **LivesAtPaths.MiddleLabel** | 조회 | `Lookup(HomeWithLinks.ObjectLabel via Upper)` |
 | **LivesAtPaths.PathEndLabel** | 조회 | `Lookup(HasHomeLinks.ObjectLabel via Lower)` |
 | **TeachesAtPaths.Name** | 수식 | `Concat(PathStartLabel, " teaches at ", PathEndLabel, " through ", MiddleLabel)` |
 | **TeachesAtPaths.PathStart** | 조회 | `Lookup(TeachesLinks.Subject via Upper)` |

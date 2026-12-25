@@ -202,13 +202,13 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Term | Beschrijving | Toelichting |
 |------|-------------|-------------------|
-| **makes Home With** | makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **home With** | makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Een gedefinieerd attribuut. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Een gedefinieerd attribuut. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
 | Term | Beschrijving | Toelichting |
 |------|-------------|-------------------|
-| **is Child At Home of** | is a child at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **parent Home** | makes their home with their parent: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Een gedefinieerd attribuut. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Een gedefinieerd attribuut. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -238,7 +238,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Term | Beschrijving | Toelichting |
 |------|-------------|-------------------|
-| **is Spouse At Home of** | is a spouse at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **spouse Home** | makes their home with their spouse: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Een gedefinieerd attribuut. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Een gedefinieerd attribuut. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -380,13 +380,13 @@ _ƒ markeert een berekende kolom._
 - een **has home** verwijst naar precies één **house**
 - een **lives at** verwijst naar precies één **thing**
 - een **lives at** verwijst naar precies één **house**
-- een **makes home with** verwijst naar precies één **thing**
-- een **is child at home of** verwijst naar precies één **thing**
+- een **home with** verwijst naar precies één **thing**
+- een **parent home** verwijst naar precies één **thing**
 - een **teach** verwijst naar precies één **thing**
 - een **is classmate of** verwijst naar precies één **thing**
 - een **plays at** verwijst naar precies één **thing**
 - een **teaches at** verwijst naar precies één **thing**
-- een **is spouse at home of** verwijst naar precies één **thing**
+- een **spouse home** verwijst naar precies één **thing**
 - een **ERB table** kan naar één **ERB table** verwijzen
 - een **ERB table** kan naar één **portrait** verwijzen
 - een **ERB field** kan naar één **ERB table** verwijzen
@@ -435,10 +435,10 @@ boolean die het regelboek al berekent (verwezen als DR-N in de definitieregels).
 - Een has home **moet** naar precies één house verwijzen als zijn object.
 - Een lives at **moet** naar precies één thing verwijzen als zijn subject.
 - Een lives at **moet** naar precies één house verwijzen als zijn object.
-- Een makes home with **moet** naar precies één thing verwijzen als zijn subject.
-- Een makes home with **moet** naar precies één thing verwijzen als zijn object.
-- Een is child at home of **moet** naar precies één thing verwijzen als zijn subject.
-- Een is child at home of **moet** naar precies één thing verwijzen als zijn object.
+- Een home with **moet** naar precies één thing verwijzen als zijn subject.
+- Een home with **moet** naar precies één thing verwijzen als zijn object.
+- Een parent home **moet** naar precies één thing verwijzen als zijn subject.
+- Een parent home **moet** naar precies één thing verwijzen als zijn object.
 - Een teach **moet** naar precies één thing verwijzen als zijn subject.
 - Een teach **moet** naar precies één thing verwijzen als zijn object.
 - Een is classmate of **moet** naar precies één thing verwijzen als zijn subject.
@@ -447,8 +447,8 @@ boolean die het regelboek al berekent (verwezen als DR-N in de definitieregels).
 - Een plays at **moet** naar precies één thing verwijzen als zijn object.
 - Een teaches at **moet** naar precies één thing verwijzen als zijn subject.
 - Een teaches at **moet** naar precies één thing verwijzen als zijn object.
-- Een is spouse at home of **moet** naar precies één thing verwijzen als zijn subject.
-- Een is spouse at home of **moet** naar precies één thing verwijzen als zijn object.
+- Een spouse home **moet** naar precies één thing verwijzen als zijn subject.
+- Een spouse home **moet** naar precies één thing verwijzen als zijn object.
 - Een portrait **moet** een display name; een page; een image; en een sort order hebben.
 
 ## 4 Definitieregels

@@ -202,13 +202,13 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
-| **makes Home With** | makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **home With** | makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Определённый атрибут. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Определённый атрибут. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
-| **is Child At Home of** | is a child at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **parent Home** | makes their home with their parent: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Определённый атрибут. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Определённый атрибут. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -238,7 +238,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
-| **is Spouse At Home of** | is a spouse at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **spouse Home** | makes their home with their spouse: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Определённый атрибут. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Определённый атрибут. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -380,13 +380,13 @@ _ƒ обозначает вычисляемый столбец._
 - **has home** ссылается ровно на один **house**
 - **lives at** ссылается ровно на один **thing**
 - **lives at** ссылается ровно на один **house**
-- **makes home with** ссылается ровно на один **thing**
-- **is child at home of** ссылается ровно на один **thing**
+- **home with** ссылается ровно на один **thing**
+- **parent home** ссылается ровно на один **thing**
 - **teach** ссылается ровно на один **thing**
 - **is classmate of** ссылается ровно на один **thing**
 - **plays at** ссылается ровно на один **thing**
 - **teaches at** ссылается ровно на один **thing**
-- **is spouse at home of** ссылается ровно на один **thing**
+- **spouse home** ссылается ровно на один **thing**
 - **ERB table** может ссылаться на один **ERB table**
 - **ERB table** может ссылаться на один **portrait**
 - **ERB field** может ссылаться на один **ERB table**
@@ -435,10 +435,10 @@ _Оперативные правила формулируют, что бизне
 - Has home **обязан** ссылаться ровно на один «house» в роли «object».
 - Lives at **обязан** ссылаться ровно на один «thing» в роли «subject».
 - Lives at **обязан** ссылаться ровно на один «house» в роли «object».
-- Makes home with **обязан** ссылаться ровно на один «thing» в роли «subject».
-- Makes home with **обязан** ссылаться ровно на один «thing» в роли «object».
-- Is child at home of **обязан** ссылаться ровно на один «thing» в роли «subject».
-- Is child at home of **обязан** ссылаться ровно на один «thing» в роли «object».
+- Home with **обязан** ссылаться ровно на один «thing» в роли «subject».
+- Home with **обязан** ссылаться ровно на один «thing» в роли «object».
+- Parent home **обязан** ссылаться ровно на один «thing» в роли «subject».
+- Parent home **обязан** ссылаться ровно на один «thing» в роли «object».
 - Teach **обязан** ссылаться ровно на один «thing» в роли «subject».
 - Teach **обязан** ссылаться ровно на один «thing» в роли «object».
 - Is classmate of **обязан** ссылаться ровно на один «thing» в роли «subject».
@@ -447,8 +447,8 @@ _Оперативные правила формулируют, что бизне
 - Plays at **обязан** ссылаться ровно на один «thing» в роли «object».
 - Teaches at **обязан** ссылаться ровно на один «thing» в роли «subject».
 - Teaches at **обязан** ссылаться ровно на один «thing» в роли «object».
-- Is spouse at home of **обязан** ссылаться ровно на один «thing» в роли «subject».
-- Is spouse at home of **обязан** ссылаться ровно на один «thing» в роли «object».
+- Spouse home **обязан** ссылаться ровно на один «thing» в роли «subject».
+- Spouse home **обязан** ссылаться ровно на один «thing» в роли «object».
 - Portrait **обязан** иметь display name; page; image; и sort order.
 
 ## 4 Определяющие правила

@@ -16,7 +16,7 @@ import { worldOf, change } from './world.mjs';
 
 const WorldTools = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(PROJECT, 'app/public/world-tools.js'), 'utf8'))(module); return module.exports; })();
 const FAMILY = ['isParentOf', 'isChildOf', 'isGrandparentOf', 'isAncestorOf', 'isSiblingOf', 'isSpouseOf', 'isFriendOf'];
-const PERSON = ['hasRole', 'hasFavoriteColor', 'isJuggler', 'hasHome', 'livesAt', 'makesHomeWith', 'isChildAtHomeOf', 'houseNumber', 'onStreet'];
+const PERSON = ['hasRole', 'hasFavoriteColor', 'isJuggler', 'hasHome', 'livesAt', 'homeWith', 'parentHome', 'houseNumber', 'onStreet'];
 const SCHOOL = ['attends', 'hasGradeLevel'];
 const SCHOOL_CLASSES = ['School', 'Student', 'class:BigSchool', 'class:BigSchoolStudent', 'class:EmptyBuilding'];
 

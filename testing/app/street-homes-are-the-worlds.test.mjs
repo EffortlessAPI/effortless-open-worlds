@@ -26,8 +26,8 @@ const { plan } = (() => { const module = { exports: {} }; new Function('module',
 const source = (file) => fs.readFileSync(path.join(PROJECT, 'app/public/street', file), 'utf8');
 const bindingsOf = async (app) => (await app.api('GET', '/api/visualizers/Street')).widgets;
 // The tests' world: Otto at 101 Main St; Martin, Clara, Donny and Tessa at 102; Dax at 103 (each states their home).
-const HOMES = { Home101MainSt: ['Otto'], Home102MainSt: ['Martin', 'Clara', 'Donny', 'Tessa'], Home103MainSt: ['Dax'] };
-const drawnHomes = (p) => Object.fromEntries(p.households.map((h) => [h.house, h.members]));
+const HOMES = { Home101MainSt: ['Otto'], Home102MainSt: ['Clara', 'Donny', 'Martin', 'Tessa'], Home103MainSt: ['Dax'] };
+const drawnHomes = (p) => Object.fromEntries(p.households.map((h) => [h.house, [...h.members].sort()]));
 // What the world says: each person's homes (lives at, stated or concluded), in the world's order of individuals.
 const livesAt = (view) => {
   const order = new Map(view.individuals.map((i, n) => [i.id, n])), out = {};
@@ -65,7 +65,7 @@ test('changing the world\'s rule changes the street: a spouse with no home state
     const bindings = await bindingsOf(app);
     await change(app, { op: 'unstate', subject: 'Clara', property: 'hasHome', object: 'Home102MainSt' });
     let view = await worldOf(app), p = plan(view, { bindings });
-    assert.deepEqual(drawnHomes(p).Home102MainSt, ['Martin', 'Clara', 'Donny', 'Tessa'], 'Clara still lives at 102: the world concludes it from her spouse');
+    assert.deepEqual(drawnHomes(p).Home102MainSt, ['Clara', 'Donny', 'Martin', 'Tessa'], 'Clara still lives at 102: the world concludes it from her spouse');
     const hers = view.links.find((l) => l.subject === 'Clara' && l.property === 'livesAt');
     assert.equal(hers.stated, false, 'and it is a conclusion, not a stated fact');
     assert.ok(p.homeFacts.Clara.with.some((w) => w.other === 'Martin'), 'the plan carries whom she makes her home with, as the world says');

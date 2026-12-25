@@ -201,13 +201,13 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | المصطلح | الوصف | تعليق توضيحي |
 |------|-------------|-------------------|
-| **makes Home With** | makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **home With** | makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | سمة معرّفة. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | سمة معرّفة. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
 | المصطلح | الوصف | تعليق توضيحي |
 |------|-------------|-------------------|
-| **is Child At Home of** | is a child at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **parent Home** | makes their home with their parent: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | سمة معرّفة. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | سمة معرّفة. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -237,7 +237,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | المصطلح | الوصف | تعليق توضيحي |
 |------|-------------|-------------------|
-| **is Spouse At Home of** | is a spouse at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **spouse Home** | makes their home with their spouse: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | سمة معرّفة. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | سمة معرّفة. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -379,13 +379,13 @@ _ƒ تدل على عمود محسوب._
 - كل سجل «**has home**» يشير إلى سجل «**house**» واحد فقط
 - كل سجل «**lives at**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**lives at**» يشير إلى سجل «**house**» واحد فقط
-- كل سجل «**makes home with**» يشير إلى سجل «**thing**» واحد فقط
-- كل سجل «**is child at home of**» يشير إلى سجل «**thing**» واحد فقط
+- كل سجل «**home with**» يشير إلى سجل «**thing**» واحد فقط
+- كل سجل «**parent home**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**teach**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**is classmate of**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**plays at**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**teaches at**» يشير إلى سجل «**thing**» واحد فقط
-- كل سجل «**is spouse at home of**» يشير إلى سجل «**thing**» واحد فقط
+- كل سجل «**spouse home**» يشير إلى سجل «**thing**» واحد فقط
 - كل سجل «**ERB table**» يجوز أن يشير إلى سجل «**ERB table**» واحد
 - كل سجل «**ERB table**» يجوز أن يشير إلى سجل «**portrait**» واحد
 - كل سجل «**ERB field**» يجوز أن يشير إلى سجل «**ERB table**» واحد
@@ -434,10 +434,10 @@ _القواعد التشغيلية تبيّن ما **يوجبه** العمل و�
 - **يجب أن** يشير كل سجل «has home» إلى سجل «house» واحد فقط عبر حقل «object».
 - **يجب أن** يشير كل سجل «lives at» إلى سجل «thing» واحد فقط عبر حقل «subject».
 - **يجب أن** يشير كل سجل «lives at» إلى سجل «house» واحد فقط عبر حقل «object».
-- **يجب أن** يشير كل سجل «makes home with» إلى سجل «thing» واحد فقط عبر حقل «subject».
-- **يجب أن** يشير كل سجل «makes home with» إلى سجل «thing» واحد فقط عبر حقل «object».
-- **يجب أن** يشير كل سجل «is child at home of» إلى سجل «thing» واحد فقط عبر حقل «subject».
-- **يجب أن** يشير كل سجل «is child at home of» إلى سجل «thing» واحد فقط عبر حقل «object».
+- **يجب أن** يشير كل سجل «home with» إلى سجل «thing» واحد فقط عبر حقل «subject».
+- **يجب أن** يشير كل سجل «home with» إلى سجل «thing» واحد فقط عبر حقل «object».
+- **يجب أن** يشير كل سجل «parent home» إلى سجل «thing» واحد فقط عبر حقل «subject».
+- **يجب أن** يشير كل سجل «parent home» إلى سجل «thing» واحد فقط عبر حقل «object».
 - **يجب أن** يشير كل سجل «teach» إلى سجل «thing» واحد فقط عبر حقل «subject».
 - **يجب أن** يشير كل سجل «teach» إلى سجل «thing» واحد فقط عبر حقل «object».
 - **يجب أن** يشير كل سجل «is classmate of» إلى سجل «thing» واحد فقط عبر حقل «subject».
@@ -446,8 +446,8 @@ _القواعد التشغيلية تبيّن ما **يوجبه** العمل و�
 - **يجب أن** يشير كل سجل «plays at» إلى سجل «thing» واحد فقط عبر حقل «object».
 - **يجب أن** يشير كل سجل «teaches at» إلى سجل «thing» واحد فقط عبر حقل «subject».
 - **يجب أن** يشير كل سجل «teaches at» إلى سجل «thing» واحد فقط عبر حقل «object».
-- **يجب أن** يشير كل سجل «is spouse at home of» إلى سجل «thing» واحد فقط عبر حقل «subject».
-- **يجب أن** يشير كل سجل «is spouse at home of» إلى سجل «thing» واحد فقط عبر حقل «object».
+- **يجب أن** يشير كل سجل «spouse home» إلى سجل «thing» واحد فقط عبر حقل «subject».
+- **يجب أن** يشير كل سجل «spouse home» إلى سجل «thing» واحد فقط عبر حقل «object».
 - في كل سجل «portrait»، **يجب أن** تُحدّد قيمة حقل «display name»، وحقل «page»، وحقل «image»، وحقل «sort order».
 
 ## 4 القواعد التعريفية

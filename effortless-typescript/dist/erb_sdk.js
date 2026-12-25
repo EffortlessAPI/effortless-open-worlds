@@ -699,10 +699,10 @@ export function calcStatementsPlaceUnit(tc) {
     return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.holds)), erbBool3(erbEq(erbNullif(vStrPlain(tc.property)), vS("attends"))))), () => vI(1), () => vI(0))));
 }
 /** Computes the HouseNumberValue calculated field.
- *  The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from.
- *  Formula: =IF(AND({{Property}} = "houseNumber", {{InEffectUnit}} = 1), VALUE({{ObjectValue}}), 0) */
+ *  The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from. (The value is the fact's text, read as the whole number the field is: rulebook-to-typescript translates no VALUE.)
+ *  Formula: =IF(AND({{Property}} = "houseNumber", {{InEffectUnit}} = 1), {{ObjectValue}}, 0) */
 export function calcStatementsHouseNumberValue(tc) {
-    throw new Error("Statements.HouseNumberValue: could not compile formula '=IF(AND({{Property}} = \"houseNumber\", {{InEffectUnit}} = 1), VALUE({{ObjectValue}}), 0)': Unknown function: VALUE");
+    return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(erbEq(erbNullif(vStrPlain(tc.property)), vS("houseNumber"))), erbBool3(erbEq(vInt(tc.in_effect_unit), vI(1))))), () => vStr(tc.object_value), () => vI(0))));
 }
 /** Computes the SnapPosition calculated field.
  *  Order 17. Where the page's reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page's order); any other conclusion after those, by its round.

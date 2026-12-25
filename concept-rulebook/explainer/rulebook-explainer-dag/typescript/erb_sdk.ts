@@ -763,14 +763,14 @@ export function loadlivesAtRows(file: string): livesAtRow[] {
 }
 
 // =============================================================================
-// MAKESHOMEWITH TABLE
+// HOMEWITH TABLE
 // makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.
 // =============================================================================
 
-/** A row in the makesHomeWith table. */
-export interface makesHomeWithRow {
+/** A row in the homeWith table. */
+export interface homeWithRow {
   /** The fact: subject|property|object. */
-  makes_home_with_id: string;
+  home_with_id: string;
   /** Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing. */
   subject: string;
   /** What it links to. The table it links to is the property's range: a class's table, or Things for any thing. */
@@ -778,31 +778,31 @@ export interface makesHomeWithRow {
   _erb_errors?: Record<string, string>;
 }
 
-const makesHomeWithFieldTypes: Record<string, FieldType> = {
-  makes_home_with_id: "string",
+const homeWithFieldTypes: Record<string, FieldType> = {
+  home_with_id: "string",
   subject: "string",
   object: "string",
 };
 
 /** Computes every calculated field of the row in dependency order. */
-export function computemakesHomeWith(tc: makesHomeWithRow): makesHomeWithRow {
+export function computehomeWith(tc: homeWithRow): homeWithRow {
   return tc;
 }
 
-/** Reads makesHomeWith rows from a JSON array file. */
-export function loadmakesHomeWithRows(file: string): makesHomeWithRow[] {
-  return loadRows(file, { fields: makesHomeWithFieldTypes }) as unknown as makesHomeWithRow[];
+/** Reads homeWith rows from a JSON array file. */
+export function loadhomeWithRows(file: string): homeWithRow[] {
+  return loadRows(file, { fields: homeWithFieldTypes }) as unknown as homeWithRow[];
 }
 
 // =============================================================================
-// ISCHILDATHOMEOF TABLE
-// is a child at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.
+// PARENTHOME TABLE
+// makes their home with their parent: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.
 // =============================================================================
 
-/** A row in the isChildAtHomeOf table. */
-export interface isChildAtHomeOfRow {
+/** A row in the parentHome table. */
+export interface parentHomeRow {
   /** The fact: subject|property|object. */
-  is_child_at_home_of_id: string;
+  parent_home_id: string;
   /** Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing. */
   subject: string;
   /** What it links to. The table it links to is the property's range: a class's table, or Things for any thing. */
@@ -810,20 +810,20 @@ export interface isChildAtHomeOfRow {
   _erb_errors?: Record<string, string>;
 }
 
-const isChildAtHomeOfFieldTypes: Record<string, FieldType> = {
-  is_child_at_home_of_id: "string",
+const parentHomeFieldTypes: Record<string, FieldType> = {
+  parent_home_id: "string",
   subject: "string",
   object: "string",
 };
 
 /** Computes every calculated field of the row in dependency order. */
-export function computeisChildAtHomeOf(tc: isChildAtHomeOfRow): isChildAtHomeOfRow {
+export function computeparentHome(tc: parentHomeRow): parentHomeRow {
   return tc;
 }
 
-/** Reads isChildAtHomeOf rows from a JSON array file. */
-export function loadisChildAtHomeOfRows(file: string): isChildAtHomeOfRow[] {
-  return loadRows(file, { fields: isChildAtHomeOfFieldTypes }) as unknown as isChildAtHomeOfRow[];
+/** Reads parentHome rows from a JSON array file. */
+export function loadparentHomeRows(file: string): parentHomeRow[] {
+  return loadRows(file, { fields: parentHomeFieldTypes }) as unknown as parentHomeRow[];
 }
 
 // =============================================================================
@@ -955,14 +955,14 @@ export function loadteachesAtRows(file: string): teachesAtRow[] {
 }
 
 // =============================================================================
-// ISSPOUSEATHOMEOF TABLE
-// is a spouse at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.
+// SPOUSEHOME TABLE
+// makes their home with their spouse: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.
 // =============================================================================
 
-/** A row in the isSpouseAtHomeOf table. */
-export interface isSpouseAtHomeOfRow {
+/** A row in the spouseHome table. */
+export interface spouseHomeRow {
   /** The fact: subject|property|object. */
-  is_spouse_at_home_of_id: string;
+  spouse_home_id: string;
   /** Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing. */
   subject: string;
   /** What it links to. The table it links to is the property's range: a class's table, or Things for any thing. */
@@ -970,20 +970,20 @@ export interface isSpouseAtHomeOfRow {
   _erb_errors?: Record<string, string>;
 }
 
-const isSpouseAtHomeOfFieldTypes: Record<string, FieldType> = {
-  is_spouse_at_home_of_id: "string",
+const spouseHomeFieldTypes: Record<string, FieldType> = {
+  spouse_home_id: "string",
   subject: "string",
   object: "string",
 };
 
 /** Computes every calculated field of the row in dependency order. */
-export function computeisSpouseAtHomeOf(tc: isSpouseAtHomeOfRow): isSpouseAtHomeOfRow {
+export function computespouseHome(tc: spouseHomeRow): spouseHomeRow {
   return tc;
 }
 
-/** Reads isSpouseAtHomeOf rows from a JSON array file. */
-export function loadisSpouseAtHomeOfRows(file: string): isSpouseAtHomeOfRow[] {
-  return loadRows(file, { fields: isSpouseAtHomeOfFieldTypes }) as unknown as isSpouseAtHomeOfRow[];
+/** Reads spouseHome rows from a JSON array file. */
+export function loadspouseHomeRows(file: string): spouseHomeRow[] {
+  return loadRows(file, { fields: spouseHomeFieldTypes }) as unknown as spouseHomeRow[];
 }
 
 // =============================================================================
@@ -1410,17 +1410,17 @@ export const erbTables: TableSpec[] = [
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "makesHomeWith", file: "makes_home_with", rulebookRows: 0, fields: makesHomeWithFieldTypes,
-    columns: { makes_home_with_id: "makesHomeWithId", subject: "Subject", object: "Object" },
-    stored: ["makes_home_with_id", "subject", "object"],
-    compute: (row: any) => computemakesHomeWith(row as makesHomeWithRow),
+  { name: "homeWith", file: "home_with", rulebookRows: 0, fields: homeWithFieldTypes,
+    columns: { home_with_id: "homeWithId", subject: "Subject", object: "Object" },
+    stored: ["home_with_id", "subject", "object"],
+    compute: (row: any) => computehomeWith(row as homeWithRow),
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "isChildAtHomeOf", file: "is_child_at_home_of", rulebookRows: 0, fields: isChildAtHomeOfFieldTypes,
-    columns: { is_child_at_home_of_id: "isChildAtHomeOfId", subject: "Subject", object: "Object" },
-    stored: ["is_child_at_home_of_id", "subject", "object"],
-    compute: (row: any) => computeisChildAtHomeOf(row as isChildAtHomeOfRow),
+  { name: "parentHome", file: "parent_home", rulebookRows: 0, fields: parentHomeFieldTypes,
+    columns: { parent_home_id: "parentHomeId", subject: "Subject", object: "Object" },
+    stored: ["parent_home_id", "subject", "object"],
+    compute: (row: any) => computeparentHome(row as parentHomeRow),
     calcs: [],
     lookups: [],
     aggregations: [] },
@@ -1452,10 +1452,10 @@ export const erbTables: TableSpec[] = [
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "isSpouseAtHomeOf", file: "is_spouse_at_home_of", rulebookRows: 0, fields: isSpouseAtHomeOfFieldTypes,
-    columns: { is_spouse_at_home_of_id: "isSpouseAtHomeOfId", subject: "Subject", object: "Object" },
-    stored: ["is_spouse_at_home_of_id", "subject", "object"],
-    compute: (row: any) => computeisSpouseAtHomeOf(row as isSpouseAtHomeOfRow),
+  { name: "spouseHome", file: "spouse_home", rulebookRows: 0, fields: spouseHomeFieldTypes,
+    columns: { spouse_home_id: "spouseHomeId", subject: "Subject", object: "Object" },
+    stored: ["spouse_home_id", "subject", "object"],
+    compute: (row: any) => computespouseHome(row as spouseHomeRow),
     calcs: [],
     lookups: [],
     aggregations: [] },

@@ -209,10 +209,11 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
 
   // A thing by the name a reader typed; a new name becomes a new individual,
   // with a portrait when the name is one a portrait answers to.
-  function thingNamed(label) {
+  // (an id begins with a letter, as every form of the world needs: a name that begins with a digit, "104 Main St", is given `lead` in front of it)
+  function thingNamed(label, lead = 'Thing') {
     const found = ws.rows('Things').find((thing) => thing.Label === label);
     if (found) return { thing: found, created: false };
-    const base = label.replace(/[^A-Za-z0-9]+/g, '') || 'Thing';
+    const letters = label.replace(/[^A-Za-z0-9]+/g, ''), base = !letters ? 'Thing' : /^[A-Za-z]/.test(letters) ? letters : `${lead}${letters}`;
     let id = base;
     for (let n = 2; ws.get('Things', id); n++) id = `${base}-${n}`;
     const alias = ws.get('PortraitAliases', label.toLowerCase().split(/\s+/).filter(Boolean).join(' '));

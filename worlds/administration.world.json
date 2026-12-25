@@ -1464,7 +1464,7 @@
     [
       "Dwelling",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#makesHomeWith"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#homeWith"
     ],
     [
       "Dwelling",
@@ -1519,7 +1519,7 @@
     [
       "Dwelling",
       "binds",
-      "homeWith=makesHomeWith"
+      "homeWith=homeWith"
     ],
     [
       "Place",

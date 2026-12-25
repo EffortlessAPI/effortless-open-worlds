@@ -38,7 +38,7 @@ test('the catalog gives each widget its terms and its roles, and refuses a bindi
   assert.equal(b.Dwelling.roles.partner, 'isSpouseOf');
   assert.equal(b.Dwelling.roles.parent, 'isParentOf');
   assert.deepEqual([b.Dwelling.roles.home, b.Dwelling.roles.livesAt, b.Dwelling.roles.hasHome, b.Dwelling.roles.number, b.Dwelling.roles.street, b.Dwelling.roles.homeWith],
-    ['House', 'livesAt', 'hasHome', 'houseNumber', 'onStreet', 'makesHomeWith'], 'where people live is the world\'s homes (2026-12-25)');
+    ['House', 'livesAt', 'hasHome', 'houseNumber', 'onStreet', 'homeWith'], 'where people live is the world\'s homes (2026-12-25)');
   assert.equal(b.DailyTrip.roles.teachesAt, 'teachesAt');
   assert.equal(b.Act.roles.juggler, 'Juggles', 'a juggler is the world\'s class');
   for (const [id, w] of Object.entries(b)) for (const t of w.requires) assert.ok(w.iris[t], `${id} requires ${t}`);

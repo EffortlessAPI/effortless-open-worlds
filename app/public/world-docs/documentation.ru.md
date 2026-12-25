@@ -344,75 +344,6 @@ _ƒ обозначает вычисляемый столбец._
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
-| **Is Child At Home of Links** | isChildAtHomeOf: one row per pair it links. | — |
-| Name | Вычисляется как subject label, затем « is a child at home of », затем object label. | _The row in words._ |
-| Subject | Определённый атрибут. | — |
-| Object | Определённый атрибут. | — |
-| Is Stated | Определённый атрибут. | — |
-| Reasoning | Определённый атрибут. | _The row of Reasoning this row reads its switches from._ |
-| Is Child At Home of is in | Истинно, когда связанный «reasoning» является «child at home of is in». | _Whether isChildAtHomeOf is part of the ontology._ |
-| Is Child At Home of Stated Here | Истинно, когда выполняется всё следующее: признак «stated» установлен и признак «child at home of is in» установлен. | _TRUE when this row states isChildAtHomeOf from Subject to Object._ |
-| Is Child At Home of From is Child At Home of Paths Count | Число записей «is child at home of paths», связанных с is child at home of links. | _How many rows of IsChildAtHomeOfPaths make isChildAtHomeOf true between this row's two ends._ |
-| Is Child At Home of Holds | Истинно, когда выполняется хотя бы одно из следующего: признак «child at home of stated here» установлен или is child at home of from is child at home of paths count больше 0. | _TRUE when isChildAtHomeOf holds from Subject to Object: stated here, or made true by a row of another table._ |
-| Makes Home With is in | Истинно, когда связанный «reasoning» является «in». | _Whether makesHomeWith is part of the ontology._ |
-| Subproperty is on | Истинно, когда связанный «reasoning» является «on». | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Makes Home With Holds | Истинно, когда выполняется всё следующее: признак «stated» установлен; признак «child at home of is in» установлен; признак «makes home with is in» установлен; признак «subproperty is on» установлен; и subject не равно object. | _TRUE when this row makes makesHomeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
-| Is Child At Home of is Concluded | Истинно, когда выполняется всё следующее: признак «child at home of holds» установлен и признак «stated» не установлен. | _TRUE when isChildAtHomeOf holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | «name» связанного «subject». | _The name of the individual the row begins at._ |
-| Object Label | «name» связанного «object». | _The name of the individual the row ends at._ |
-| Is Child At Home of is Stated and in | Истинно, когда выполняется всё следующее: признак «stated» установлен и признак «child at home of is in» установлен. | _TRUE when this row states isChildAtHomeOf and isChildAtHomeOf is part of the ontology._ |
-| Conclusion Count | Определяется по приоритету: 1, если признак «child at home of is concluded» установлен; во всех остальных случаях — 0. | _How many conclusions are counted on this row._ |
-| Stated Count | Определяется по приоритету: 1, если признак «child at home of is stated and in» установлен; во всех остальных случаях — 0. | _How many facts this row states._ |
-
-<details open>
-<summary>Примеры данных</summary>
-
-| Name ƒ | Is Stated | Is Child At Home of is in ƒ | Is Child At Home of Stated Here ƒ | Is Child At Home of From is Child At Home of Paths Count ƒ | Is Child At Home of Holds ƒ | Makes Home With is in ƒ | Subproperty is on ƒ | Makes Home With Holds ƒ | Is Child At Home of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Child At Home of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Cleo is a child at home of Ms. Carter | false | true | — | 0 | — | true | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
-| Donny is a child at home of Martin | false | true | — | 0 | — | true | true | — | — | Donny | Martin | false | 0 | 0 |
-| Martin is a child at home of Otto | false | true | — | 0 | — | true | true | — | — | Martin | Otto | false | 0 | 0 |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
-
-| Термин | Описание | Пояснение |
-|------|-------------|-------------------|
-| **Is Spouse At Home of Links** | isSpouseAtHomeOf: one row per pair it links. | — |
-| Name | Вычисляется как subject label, затем « is a spouse at home of », затем object label. | _The row in words._ |
-| Subject | Определённый атрибут. | — |
-| Object | Определённый атрибут. | — |
-| Is Stated | Определённый атрибут. | — |
-| Reasoning | Определённый атрибут. | _The row of Reasoning this row reads its switches from._ |
-| Is Spouse At Home of is in | Истинно, когда связанный «reasoning» является «spouse at home of is in». | _Whether isSpouseAtHomeOf is part of the ontology._ |
-| Is Spouse At Home of Stated Here | Истинно, когда выполняется всё следующее: признак «stated» установлен и признак «spouse at home of is in» установлен. | _TRUE when this row states isSpouseAtHomeOf from Subject to Object._ |
-| Is Spouse At Home of From is Spouse At Home of Paths Count | Число записей «is spouse at home of paths», связанных с is spouse at home of links. | _How many rows of IsSpouseAtHomeOfPaths make isSpouseAtHomeOf true between this row's two ends._ |
-| Is Spouse At Home of Holds | Истинно, когда выполняется хотя бы одно из следующего: признак «spouse at home of stated here» установлен или is spouse at home of from is spouse at home of paths count больше 0. | _TRUE when isSpouseAtHomeOf holds from Subject to Object: stated here, or made true by a row of another table._ |
-| Makes Home With is in | Истинно, когда связанный «reasoning» является «in». | _Whether makesHomeWith is part of the ontology._ |
-| Subproperty is on | Истинно, когда связанный «reasoning» является «on». | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Makes Home With Holds | Истинно, когда выполняется всё следующее: признак «stated» установлен; признак «spouse at home of is in» установлен; признак «makes home with is in» установлен; признак «subproperty is on» установлен; и subject не равно object. | _TRUE when this row makes makesHomeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
-| Is Spouse At Home of is Concluded | Истинно, когда выполняется всё следующее: признак «spouse at home of holds» установлен и признак «stated» не установлен. | _TRUE when isSpouseAtHomeOf holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | «name» связанного «subject». | _The name of the individual the row begins at._ |
-| Object Label | «name» связанного «object». | _The name of the individual the row ends at._ |
-| Is Spouse At Home of is Stated and in | Истинно, когда выполняется всё следующее: признак «stated» установлен и признак «spouse at home of is in» установлен. | _TRUE when this row states isSpouseAtHomeOf and isSpouseAtHomeOf is part of the ontology._ |
-| Conclusion Count | Определяется по приоритету: 1, если признак «spouse at home of is concluded» установлен; во всех остальных случаях — 0. | _How many conclusions are counted on this row._ |
-| Stated Count | Определяется по приоритету: 1, если признак «spouse at home of is stated and in» установлен; во всех остальных случаях — 0. | _How many facts this row states._ |
-
-<details open>
-<summary>Примеры данных</summary>
-
-| Name ƒ | Is Stated | Is Spouse At Home of is in ƒ | Is Spouse At Home of Stated Here ƒ | Is Spouse At Home of From is Spouse At Home of Paths Count ƒ | Is Spouse At Home of Holds ƒ | Makes Home With is in ƒ | Subproperty is on ƒ | Makes Home With Holds ƒ | Is Spouse At Home of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Spouse At Home of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara is a spouse at home of Martin | false | true | — | 0 | — | true | true | — | — | Clara | Martin | false | 0 | 0 |
-| Martin is a spouse at home of Clara | false | true | — | 0 | — | true | true | — | — | Martin | Clara | false | 0 | 0 |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
-
-| Термин | Описание | Пояснение |
-|------|-------------|-------------------|
 | **Lives At Link** | livesAt: one row per pair it links. | — |
 | Name | Вычисляется как subject label, затем « lives at », затем object label. | _The row in words._ |
 | Subject | Определённый атрибут. | — |
@@ -439,6 +370,75 @@ _ƒ обозначает вычисляемый столбец._
 | Clara lives at 12 Old Mill Rd | false | true | — | 1 | 0 | true | true | Clara | 12 Old Mill Rd | false | 1 | 0 |
 | Clara lives at 14 Old Mill Rd | false | true | — | 0 | 0 | — | — | Clara | 14 Old Mill Rd | false | 0 | 0 |
 | Cleo lives at 3 Market Sq | false | true | — | 1 | 0 | true | true | Cleo | 3 Market Sq | false | 1 | 0 |
+
+_ƒ обозначает вычисляемый столбец._
+
+</details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **Parent Home Link** | parentHome: one row per pair it links. | — |
+| Name | Вычисляется как subject label, затем « makes their home with their parent », затем object label. | _The row in words._ |
+| Subject | Определённый атрибут. | — |
+| Object | Определённый атрибут. | — |
+| Is Stated | Определённый атрибут. | — |
+| Reasoning | Определённый атрибут. | _The row of Reasoning this row reads its switches from._ |
+| Parent Home is in | Истинно, когда связанный «reasoning» является «in». | _Whether parentHome is part of the ontology._ |
+| Parent Home Stated Here | Истинно, когда выполняется всё следующее: признак «stated» установлен и признак «parent home is in» установлен. | _TRUE when this row states parentHome from Subject to Object._ |
+| Parent Home From Parent Home Paths Count | Число записей «parent home paths», связанных с parent home link. | _How many rows of ParentHomePaths make parentHome true between this row's two ends._ |
+| Parent Home Holds | Истинно, когда выполняется хотя бы одно из следующего: признак «parent home stated here» установлен или parent home from parent home paths count больше 0. | _TRUE when parentHome holds from Subject to Object: stated here, or made true by a row of another table._ |
+| Home With is in | Истинно, когда связанный «reasoning» является «in». | _Whether homeWith is part of the ontology._ |
+| Subproperty is on | Истинно, когда связанный «reasoning» является «on». | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Home With Holds | Истинно, когда выполняется всё следующее: признак «stated» установлен; признак «home with is in» установлен; признак «parent home is in» установлен; признак «subproperty is on» установлен; и subject не равно object. | _TRUE when this row makes homeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Parent Home is Concluded | Истинно, когда выполняется всё следующее: признак «parent home holds» установлен и признак «stated» не установлен. | _TRUE when parentHome holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | «name» связанного «subject». | _The name of the individual the row begins at._ |
+| Object Label | «name» связанного «object». | _The name of the individual the row ends at._ |
+| Parent Home is Stated and in | Истинно, когда выполняется всё следующее: признак «stated» установлен и признак «parent home is in» установлен. | _TRUE when this row states parentHome and parentHome is part of the ontology._ |
+| Conclusion Count | Определяется по приоритету: 1, если признак «parent home is concluded» установлен; во всех остальных случаях — 0. | _How many conclusions are counted on this row._ |
+| Stated Count | Определяется по приоритету: 1, если признак «parent home is stated and in» установлен; во всех остальных случаях — 0. | _How many facts this row states._ |
+
+<details open>
+<summary>Примеры данных</summary>
+
+| Name ƒ | Is Stated | Parent Home is in ƒ | Parent Home Stated Here ƒ | Parent Home From Parent Home Paths Count ƒ | Parent Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Parent Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Parent Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cleo makes their home with their parent Ms. Carter | false | true | — | 0 | — | true | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
+| Donny makes their home with their parent Martin | false | true | — | 0 | — | true | true | — | — | Donny | Martin | false | 0 | 0 |
+| Martin makes their home with their parent Otto | false | true | — | 0 | — | true | true | — | — | Martin | Otto | false | 0 | 0 |
+
+_ƒ обозначает вычисляемый столбец._
+
+</details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **Spouse Home Link** | spouseHome: one row per pair it links. | — |
+| Name | Вычисляется как subject label, затем « makes their home with their spouse », затем object label. | _The row in words._ |
+| Subject | Определённый атрибут. | — |
+| Object | Определённый атрибут. | — |
+| Is Stated | Определённый атрибут. | — |
+| Reasoning | Определённый атрибут. | _The row of Reasoning this row reads its switches from._ |
+| Spouse Home is in | Истинно, когда связанный «reasoning» является «in». | _Whether spouseHome is part of the ontology._ |
+| Spouse Home Stated Here | Истинно, когда выполняется всё следующее: признак «stated» установлен и признак «spouse home is in» установлен. | _TRUE when this row states spouseHome from Subject to Object._ |
+| Spouse Home From Spouse Home Paths Count | Число записей «spouse home paths», связанных с spouse home link. | _How many rows of SpouseHomePaths make spouseHome true between this row's two ends._ |
+| Spouse Home Holds | Истинно, когда выполняется хотя бы одно из следующего: признак «spouse home stated here» установлен или spouse home from spouse home paths count больше 0. | _TRUE when spouseHome holds from Subject to Object: stated here, or made true by a row of another table._ |
+| Home With is in | Истинно, когда связанный «reasoning» является «in». | _Whether homeWith is part of the ontology._ |
+| Subproperty is on | Истинно, когда связанный «reasoning» является «on». | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Home With Holds | Истинно, когда выполняется всё следующее: признак «stated» установлен; признак «home with is in» установлен; признак «spouse home is in» установлен; признак «subproperty is on» установлен; и subject не равно object. | _TRUE when this row makes homeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Spouse Home is Concluded | Истинно, когда выполняется всё следующее: признак «spouse home holds» установлен и признак «stated» не установлен. | _TRUE when spouseHome holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | «name» связанного «subject». | _The name of the individual the row begins at._ |
+| Object Label | «name» связанного «object». | _The name of the individual the row ends at._ |
+| Spouse Home is Stated and in | Истинно, когда выполняется всё следующее: признак «stated» установлен и признак «spouse home is in» установлен. | _TRUE when this row states spouseHome and spouseHome is part of the ontology._ |
+| Conclusion Count | Определяется по приоритету: 1, если признак «spouse home is concluded» установлен; во всех остальных случаях — 0. | _How many conclusions are counted on this row._ |
+| Stated Count | Определяется по приоритету: 1, если признак «spouse home is stated and in» установлен; во всех остальных случаях — 0. | _How many facts this row states._ |
+
+<details open>
+<summary>Примеры данных</summary>
+
+| Name ƒ | Is Stated | Spouse Home is in ƒ | Spouse Home Stated Here ƒ | Spouse Home From Spouse Home Paths Count ƒ | Spouse Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Spouse Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Spouse Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara makes their home with their spouse Martin | false | true | — | 0 | — | true | true | — | — | Clara | Martin | false | 0 | 0 |
+| Martin makes their home with their spouse Clara | false | true | — | 0 | — | true | true | — | — | Martin | Clara | false | 0 | 0 |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -528,6 +528,45 @@ _ƒ обозначает вычисляемый столбец._
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
+| **Home With Link** | homeWith: one row per pair it links. | — |
+| Name | Вычисляется как subject label, затем « makes their home with », затем object label. | _The row in words._ |
+| Subject | Определённый атрибут. | — |
+| Object | Определённый атрибут. | — |
+| Is Stated | Определённый атрибут. | — |
+| Reasoning | Определённый атрибут. | _The row of Reasoning this row reads its switches from._ |
+| Home With is in | Истинно, когда связанный «reasoning» является «in». | _Whether homeWith is part of the ontology._ |
+| Home With Stated Here | Истинно, когда выполняется всё следующее: признак «stated» установлен и признак «home with is in» установлен. | _TRUE when this row states homeWith from Subject to Object._ |
+| Home With From Parent Home Links Count | Число записей «parent home links», связанных с home with link. | _How many rows of ParentHomeLinks make homeWith true between this row's two ends._ |
+| Home With From Parent Home Paths Count | Число записей «parent home paths», связанных с home with link. | _How many rows of ParentHomePaths make homeWith true between this row's two ends._ |
+| Home With From Spouse Home Links Count | Число записей «spouse home links», связанных с home with link. | _How many rows of SpouseHomeLinks make homeWith true between this row's two ends._ |
+| Home With From Spouse Home Paths Count | Число записей «spouse home paths», связанных с home with link. | _How many rows of SpouseHomePaths make homeWith true between this row's two ends._ |
+| Holds Directly | Истинно, когда выполняется хотя бы одно из следующего: признак «home with stated here» установлен; home with from parent home links count больше 0; home with from parent home paths count больше 0; home with from spouse home links count больше 0; или home with from spouse home paths count больше 0. | _TRUE when homeWith holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over._ |
+| Home With Closure | Определённый атрибут. | _The transitive closure of homeWith: every pair joined by one or more direct links._ |
+| Home With Reach Count | Число записей «vw home with links closure where holds directly», связанных с home with link. | _1 when the closure of homeWith joins this row's two ends, by any number of links._ |
+| Transitive is on | Истинно, когда связанный «reasoning» является «on». | _Whether the rule is switched on. Transitive: a transitive property holds over any number of its links._ |
+| Home With Holds | Истинно, когда выполняется хотя бы одно из следующего: признак «holds directly» установлен или выполняется всё следующее: признак «transitive is on» установлен и home with reach count больше 0. | _TRUE when homeWith holds between this row's two ends: directly, or over any number of links when the Transitive rule is on._ |
+| Home With is Concluded | Истинно, когда выполняется всё следующее: признак «home with holds» установлен и признак «stated» не установлен. | _TRUE when homeWith holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | «name» связанного «subject». | _The name of the individual the row begins at._ |
+| Object Label | «name» связанного «object». | _The name of the individual the row ends at._ |
+| Home With is Stated and in | Истинно, когда выполняется всё следующее: признак «stated» установлен и признак «home with is in» установлен. | _TRUE when this row states homeWith and homeWith is part of the ontology._ |
+| Conclusion Count | Определяется по приоритету: 1, если признак «home with is concluded» установлен; во всех остальных случаях — 0. | _How many conclusions are counted on this row._ |
+| Stated Count | Определяется по приоритету: 1, если признак «home with is stated and in» установлен; во всех остальных случаях — 0. | _How many facts this row states._ |
+
+<details open>
+<summary>Примеры данных</summary>
+
+| Name ƒ | Is Stated | Home With is in ƒ | Home With Stated Here ƒ | Home With From Parent Home Links Count ƒ | Home With From Parent Home Paths Count ƒ | Home With From Spouse Home Links Count ƒ | Home With From Spouse Home Paths Count ƒ | Holds Directly ƒ | Home With Reach Count ƒ | Transitive is on ƒ | Home With Holds ƒ | Home With is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Home With is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara makes their home with Martin | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Martin | false | 0 | 0 |
+| Clara makes their home with Otto | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Otto | false | 0 | 0 |
+| Cleo makes their home with Ms. Carter | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
+
+_ƒ обозначает вычисляемый столбец._
+
+</details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
 | **Is Classmate of Links** | isClassmateOf: one row per pair it links. | — |
 | Name | Вычисляется как subject label, затем « is classmate of », затем object label. | _The row in words._ |
 | Subject | Определённый атрибут. | — |
@@ -546,45 +585,6 @@ _ƒ обозначает вычисляемый столбец._
 | Is Classmate of is Stated and in | Истинно, когда выполняется всё следующее: признак «stated» установлен и признак «classmate of is in» установлен. | _TRUE when this row states isClassmateOf and isClassmateOf is part of the ontology._ |
 | Conclusion Count | Определяется по приоритету: 1, если признак «classmate of is concluded» установлен; во всех остальных случаях — 0. | _How many conclusions are counted on this row._ |
 | Stated Count | Определяется по приоритету: 1, если признак «classmate of is stated and in» установлен; во всех остальных случаях — 0. | _How many facts this row states._ |
-
-| Термин | Описание | Пояснение |
-|------|-------------|-------------------|
-| **Makes Home With Link** | makesHomeWith: one row per pair it links. | — |
-| Name | Вычисляется как subject label, затем « makes their home with », затем object label. | _The row in words._ |
-| Subject | Определённый атрибут. | — |
-| Object | Определённый атрибут. | — |
-| Is Stated | Определённый атрибут. | — |
-| Reasoning | Определённый атрибут. | _The row of Reasoning this row reads its switches from._ |
-| Makes Home With is in | Истинно, когда связанный «reasoning» является «in». | _Whether makesHomeWith is part of the ontology._ |
-| Makes Home With Stated Here | Истинно, когда выполняется всё следующее: признак «stated» установлен и признак «makes home with is in» установлен. | _TRUE when this row states makesHomeWith from Subject to Object._ |
-| Makes Home With From is Child At Home of Links Count | Число записей «is child at home of links», связанных с makes home with link. | _How many rows of IsChildAtHomeOfLinks make makesHomeWith true between this row's two ends._ |
-| Makes Home With From is Child At Home of Paths Count | Число записей «is child at home of paths», связанных с makes home with link. | _How many rows of IsChildAtHomeOfPaths make makesHomeWith true between this row's two ends._ |
-| Makes Home With From is Spouse At Home of Links Count | Число записей «is spouse at home of links», связанных с makes home with link. | _How many rows of IsSpouseAtHomeOfLinks make makesHomeWith true between this row's two ends._ |
-| Makes Home With From is Spouse At Home of Paths Count | Число записей «is spouse at home of paths», связанных с makes home with link. | _How many rows of IsSpouseAtHomeOfPaths make makesHomeWith true between this row's two ends._ |
-| Holds Directly | Истинно, когда выполняется хотя бы одно из следующего: признак «makes home with stated here» установлен; makes home with from is child at home of links count больше 0; makes home with from is child at home of paths count больше 0; makes home with from is spouse at home of links count больше 0; или makes home with from is spouse at home of paths count больше 0. | _TRUE when makesHomeWith holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over._ |
-| Makes Home With Closure | Определённый атрибут. | _The transitive closure of makesHomeWith: every pair joined by one or more direct links._ |
-| Makes Home With Reach Count | Число записей «vw makes home with links closure where holds directly», связанных с makes home with link. | _1 when the closure of makesHomeWith joins this row's two ends, by any number of links._ |
-| Transitive is on | Истинно, когда связанный «reasoning» является «on». | _Whether the rule is switched on. Transitive: a transitive property holds over any number of its links._ |
-| Makes Home With Holds | Истинно, когда выполняется хотя бы одно из следующего: признак «holds directly» установлен или выполняется всё следующее: признак «transitive is on» установлен и makes home with reach count больше 0. | _TRUE when makesHomeWith holds between this row's two ends: directly, or over any number of links when the Transitive rule is on._ |
-| Makes Home With is Concluded | Истинно, когда выполняется всё следующее: признак «makes home with holds» установлен и признак «stated» не установлен. | _TRUE when makesHomeWith holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | «name» связанного «subject». | _The name of the individual the row begins at._ |
-| Object Label | «name» связанного «object». | _The name of the individual the row ends at._ |
-| Makes Home With is Stated and in | Истинно, когда выполняется всё следующее: признак «stated» установлен и признак «makes home with is in» установлен. | _TRUE when this row states makesHomeWith and makesHomeWith is part of the ontology._ |
-| Conclusion Count | Определяется по приоритету: 1, если признак «makes home with is concluded» установлен; во всех остальных случаях — 0. | _How many conclusions are counted on this row._ |
-| Stated Count | Определяется по приоритету: 1, если признак «makes home with is stated and in» установлен; во всех остальных случаях — 0. | _How many facts this row states._ |
-
-<details open>
-<summary>Примеры данных</summary>
-
-| Name ƒ | Is Stated | Makes Home With is in ƒ | Makes Home With Stated Here ƒ | Makes Home With From is Child At Home of Links Count ƒ | Makes Home With From is Child At Home of Paths Count ƒ | Makes Home With From is Spouse At Home of Links Count ƒ | Makes Home With From is Spouse At Home of Paths Count ƒ | Holds Directly ƒ | Makes Home With Reach Count ƒ | Transitive is on ƒ | Makes Home With Holds ƒ | Makes Home With is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Makes Home With is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara makes their home with Martin | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Martin | false | 0 | 0 |
-| Clara makes their home with Otto | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Otto | false | 0 | 0 |
-| Cleo makes their home with Ms. Carter | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
@@ -767,19 +767,19 @@ _ƒ обозначает вычисляемый столбец._
 | Disjoint is on | Определённый атрибут. | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
 | Attends is in | Определённый атрибут. | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Has Home is in | Определённый атрибут. | _Whether hasHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Home With is in | Определённый атрибут. | _Whether homeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Ancestor of is in | Определённый атрибут. | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Child At Home of is in | Определённый атрибут. | _Whether isChildAtHomeOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Child of is in | Определённый атрибут. | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Classmate of is in | Определённый атрибут. | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Friend of is in | Определённый атрибут. | _Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Grandparent of is in | Определённый атрибут. | _Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Parent of is in | Определённый атрибут. | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Sibling of is in | Определённый атрибут. | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Spouse At Home of is in | Определённый атрибут. | _Whether isSpouseAtHomeOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Spouse of is in | Определённый атрибут. | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Lives At is in | Определённый атрибут. | _Whether livesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Makes Home With is in | Определённый атрибут. | _Whether makesHomeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Parent Home is in | Определённый атрибут. | _Whether parentHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Plays At is in | Определённый атрибут. | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Spouse Home is in | Определённый атрибут. | _Whether spouseHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Teaches is in | Определённый атрибут. | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Teaches At is in | Определённый атрибут. | _Whether teachesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Bandstand Class is in | Определённый атрибут. | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
@@ -806,13 +806,13 @@ _ƒ обозначает вычисляемый столбец._
 | Attends Links Stated Count | Сумма «stated count» по записям «attends links», связанным с reasoning. | _How many facts this row states, over every row of AttendsLinks._ |
 | Has Home Links Conclusion Count | Сумма «conclusion count» по записям «has home links», связанным с reasoning. | _How many conclusions are counted on this row, over every row of HasHomeLinks._ |
 | Has Home Links Stated Count | Сумма «stated count» по записям «has home links», связанным с reasoning. | _How many facts this row states, over every row of HasHomeLinks._ |
+| Home With Links Conclusion Count | Сумма «conclusion count» по записям «home with links», связанным с reasoning. | _How many conclusions are counted on this row, over every row of HomeWithLinks._ |
+| Home With Links Stated Count | Сумма «stated count» по записям «home with links», связанным с reasoning. | _How many facts this row states, over every row of HomeWithLinks._ |
 | Individuals Conclusion Count | Сумма «conclusion count» по записям «individuals», связанным с reasoning. | _How many conclusions are counted on this row, over every row of Individuals._ |
 | Individuals Contradiction Count | Сумма «contradiction count» по записям «individuals», связанным с reasoning. | _How many contradictions this row shows, over every row of Individuals._ |
 | Individuals Stated Count | Сумма «stated count» по записям «individuals», связанным с reasoning. | _How many facts this row states, over every row of Individuals._ |
 | Is Ancestor of Links Conclusion Count | Сумма «conclusion count» по записям «is ancestor of links», связанным с reasoning. | _How many conclusions are counted on this row, over every row of IsAncestorOfLinks._ |
 | Is Ancestor of Links Stated Count | Сумма «stated count» по записям «is ancestor of links», связанным с reasoning. | _How many facts this row states, over every row of IsAncestorOfLinks._ |
-| Is Child At Home of Links Conclusion Count | Сумма «conclusion count» по записям «is child at home of links», связанным с reasoning. | _How many conclusions are counted on this row, over every row of IsChildAtHomeOfLinks._ |
-| Is Child At Home of Links Stated Count | Сумма «stated count» по записям «is child at home of links», связанным с reasoning. | _How many facts this row states, over every row of IsChildAtHomeOfLinks._ |
 | Is Classmate of Links Conclusion Count | Сумма «conclusion count» по записям «is classmate of links», связанным с reasoning. | _How many conclusions are counted on this row, over every row of IsClassmateOfLinks._ |
 | Is Classmate of Links Stated Count | Сумма «stated count» по записям «is classmate of links», связанным с reasoning. | _How many facts this row states, over every row of IsClassmateOfLinks._ |
 | Is Friend of Links Conclusion Count | Сумма «conclusion count» по записям «is friend of links», связанным с reasoning. | _How many conclusions are counted on this row, over every row of IsFriendOfLinks._ |
@@ -824,16 +824,16 @@ _ƒ обозначает вычисляемый столбец._
 | Is Parent of Links Stated Count | Сумма «stated count» по записям «is parent of links», связанным с reasoning. | _How many facts this row states, over every row of IsParentOfLinks._ |
 | Is Sibling of Links Conclusion Count | Сумма «conclusion count» по записям «is sibling of links», связанным с reasoning. | _How many conclusions are counted on this row, over every row of IsSiblingOfLinks._ |
 | Is Sibling of Links Stated Count | Сумма «stated count» по записям «is sibling of links», связанным с reasoning. | _How many facts this row states, over every row of IsSiblingOfLinks._ |
-| Is Spouse At Home of Links Conclusion Count | Сумма «conclusion count» по записям «is spouse at home of links», связанным с reasoning. | _How many conclusions are counted on this row, over every row of IsSpouseAtHomeOfLinks._ |
-| Is Spouse At Home of Links Stated Count | Сумма «stated count» по записям «is spouse at home of links», связанным с reasoning. | _How many facts this row states, over every row of IsSpouseAtHomeOfLinks._ |
 | Is Spouse of Links Conclusion Count | Сумма «conclusion count» по записям «is spouse of links», связанным с reasoning. | _How many conclusions are counted on this row, over every row of IsSpouseOfLinks._ |
 | Is Spouse of Links Stated Count | Сумма «stated count» по записям «is spouse of links», связанным с reasoning. | _How many facts this row states, over every row of IsSpouseOfLinks._ |
 | Lives At Links Conclusion Count | Сумма «conclusion count» по записям «lives at links», связанным с reasoning. | _How many conclusions are counted on this row, over every row of LivesAtLinks._ |
 | Lives At Links Stated Count | Сумма «stated count» по записям «lives at links», связанным с reasoning. | _How many facts this row states, over every row of LivesAtLinks._ |
-| Makes Home With Links Conclusion Count | Сумма «conclusion count» по записям «makes home with links», связанным с reasoning. | _How many conclusions are counted on this row, over every row of MakesHomeWithLinks._ |
-| Makes Home With Links Stated Count | Сумма «stated count» по записям «makes home with links», связанным с reasoning. | _How many facts this row states, over every row of MakesHomeWithLinks._ |
+| Parent Home Links Conclusion Count | Сумма «conclusion count» по записям «parent home links», связанным с reasoning. | _How many conclusions are counted on this row, over every row of ParentHomeLinks._ |
+| Parent Home Links Stated Count | Сумма «stated count» по записям «parent home links», связанным с reasoning. | _How many facts this row states, over every row of ParentHomeLinks._ |
 | Plays At Links Conclusion Count | Сумма «conclusion count» по записям «plays at links», связанным с reasoning. | _How many conclusions are counted on this row, over every row of PlaysAtLinks._ |
 | Plays At Links Stated Count | Сумма «stated count» по записям «plays at links», связанным с reasoning. | _How many facts this row states, over every row of PlaysAtLinks._ |
+| Spouse Home Links Conclusion Count | Сумма «conclusion count» по записям «spouse home links», связанным с reasoning. | _How many conclusions are counted on this row, over every row of SpouseHomeLinks._ |
+| Spouse Home Links Stated Count | Сумма «stated count» по записям «spouse home links», связанным с reasoning. | _How many facts this row states, over every row of SpouseHomeLinks._ |
 | Teaches At Links Conclusion Count | Сумма «conclusion count» по записям «teaches at links», связанным с reasoning. | _How many conclusions are counted on this row, over every row of TeachesAtLinks._ |
 | Teaches At Links Stated Count | Сумма «stated count» по записям «teaches at links», связанным с reasoning. | _How many facts this row states, over every row of TeachesAtLinks._ |
 | Teaches Links Conclusion Count | Сумма «conclusion count» по записям «teaches links», связанным с reasoning. | _How many conclusions are counted on this row, over every row of TeachesLinks._ |
@@ -852,8 +852,8 @@ _ƒ обозначает вычисляемый столбец._
 | School Member Count | Число записей «individuals» (reasoning), которые являются «school». | _How many individuals are a School: stated, concluded or by its definition._ |
 | Student Member Count | Число записей «individuals» (reasoning), которые являются «student». | _How many individuals are a Student: stated, concluded or by its definition._ |
 | Teacher Member Count | Число записей «individuals» (reasoning), которые являются «teacher». | _How many individuals are a Teacher: stated, concluded or by its definition._ |
-| Count of Stated Facts | Вычисляется как attends links stated count плюс has home links stated count плюс individuals stated count плюс is ancestor of links stated count плюс is child at home of links stated count плюс is classmate of links stated count плюс is friend of links stated count плюс is grandparent of links stated count плюс is parent of links stated count плюс is sibling of links stated count плюс is spouse at home of links stated count плюс is spouse of links stated count плюс lives at links stated count плюс makes home with links stated count плюс plays at links stated count плюс teaches at links stated count плюс teaches links stated count. | _How many facts are stated._ |
-| Count of Conclusions | Вычисляется как attends links conclusion count плюс has home links conclusion count плюс individuals conclusion count плюс is ancestor of links conclusion count плюс is child at home of links conclusion count плюс is classmate of links conclusion count плюс is friend of links conclusion count плюс is grandparent of links conclusion count плюс is parent of links conclusion count плюс is sibling of links conclusion count плюс is spouse at home of links conclusion count плюс is spouse of links conclusion count плюс lives at links conclusion count плюс makes home with links conclusion count плюс plays at links conclusion count плюс teaches at links conclusion count плюс teaches links conclusion count. | _How many facts hold that nobody stated, each counted once._ |
+| Count of Stated Facts | Вычисляется как attends links stated count плюс has home links stated count плюс home with links stated count плюс individuals stated count плюс is ancestor of links stated count плюс is classmate of links stated count плюс is friend of links stated count плюс is grandparent of links stated count плюс is parent of links stated count плюс is sibling of links stated count плюс is spouse of links stated count плюс lives at links stated count плюс parent home links stated count плюс plays at links stated count плюс spouse home links stated count плюс teaches at links stated count плюс teaches links stated count. | _How many facts are stated._ |
+| Count of Conclusions | Вычисляется как attends links conclusion count плюс has home links conclusion count плюс home with links conclusion count плюс individuals conclusion count плюс is ancestor of links conclusion count плюс is classmate of links conclusion count плюс is friend of links conclusion count плюс is grandparent of links conclusion count плюс is parent of links conclusion count плюс is sibling of links conclusion count плюс is spouse of links conclusion count плюс lives at links conclusion count плюс parent home links conclusion count плюс plays at links conclusion count плюс spouse home links conclusion count плюс teaches at links conclusion count плюс teaches links conclusion count. | _How many facts hold that nobody stated, each counted once._ |
 | Count of Contradictions | Вычисляется как individuals contradiction count плюс is parent of links contradiction count. | _How many times two disjoint properties, or two disjoint classes, both hold._ |
 | Count of Violations | Вычисляется как 0. | _How many times an irreflexive property holds of a thing and itself, or an asymmetric one both ways._ |
 | Is Consistent | Истинно, когда выполняется всё следующее: count of contradictions равно 0 и count of violations равно 0. | _TRUE when nothing that must not hold does._ |
@@ -861,9 +861,9 @@ _ƒ обозначает вычисляемый столбец._
 <details open>
 <summary>Примеры данных</summary>
 
-| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child At Home of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse At Home of is in | Is Spouse of is in | Lives At is in | Makes Home With is in | Plays At is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Child At Home of Links Conclusion Count ƒ | Is Child At Home of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse At Home of Links Conclusion Count ƒ | Is Spouse At Home of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Makes Home With Links Conclusion Count ƒ | Makes Home With Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
+| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Home With is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Home With Links Conclusion Count ƒ | Home With Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | true | false | true | true | false | true | false | true | true | true | true | true | true | false | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T19:51:00+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 0 | 0 | 1 | 1 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 40 | 0 | 0 | true |
+| true | true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T19:59:27+00:00 | 3 | 0 | 4 | 0 | 8 | 0 | 0 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 40 | 0 | 0 | true |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -871,8 +871,8 @@ _ƒ обозначает вычисляемый столбец._
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
-| **Is Spouse At Home of Paths** | isSpouseAtHomeOf: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated. | — |
-| Name | Вычисляется как path start label, затем « is a spouse at home of », затем path end label. | _The row in words._ |
+| **Spouse Home Path** | spouseHome: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated. | — |
+| Name | Вычисляется как path start label, затем « makes their home with their spouse », затем path end label. | _The row in words._ |
 | Upper | Определённый атрибут. | _The row that makes isSpouseOf true._ |
 | Path Start | «subject» связанного «upper». | _Where the path begins: who the isSpouseOf fact is said of._ |
 | Path End | «object» связанного «upper». | _Where the path ends: what the isSpouseOf fact links to._ |
@@ -881,22 +881,56 @@ _ƒ обозначает вычисляемый столбец._
 | Meets | Истинно, когда path start не равно path end. | _Whether the path does not come back to where it began._ |
 | Chain is on | Истинно, когда связанный «reasoning» является «on». | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
 | Start is Has No Home Stated | Истинно, когда связанный «path start» является «has no home stated». | _Whether the individual the path begins at (PathStart) is a HasNoHomeStated: the chain is from it._ |
-| Holds | Истинно, когда выполняется всё следующее: признак «meets» установлен; признак «chain is on» установлен; признак «upper holds» установлен; и признак «start is has no home stated» установлен. | _TRUE when this path makes isSpouseAtHomeOf true from PathStart to PathEnd: the isSpouseOf fact holds, it begins at a HasNoHomeStated, and the Property chain rule is on._ |
-| Is Spouse At Home of is in | Истинно, когда связанный «reasoning» является «spouse at home of is in». | _Whether isSpouseAtHomeOf is part of the ontology._ |
-| Is Spouse At Home of Holds | Истинно, когда выполняется всё следующее: признак «holds» установлен и признак «spouse at home of is in» установлен. | _TRUE when this row states isSpouseAtHomeOf from PathStart to PathEnd._ |
-| Makes Home With is in | Истинно, когда связанный «reasoning» является «in». | _Whether makesHomeWith is part of the ontology._ |
+| Holds | Истинно, когда выполняется всё следующее: признак «meets» установлен; признак «chain is on» установлен; признак «upper holds» установлен; и признак «start is has no home stated» установлен. | _TRUE when this path makes spouseHome true from PathStart to PathEnd: the isSpouseOf fact holds, it begins at a HasNoHomeStated, and the Property chain rule is on._ |
+| Spouse Home is in | Истинно, когда связанный «reasoning» является «in». | _Whether spouseHome is part of the ontology._ |
+| Spouse Home Holds | Истинно, когда выполняется всё следующее: признак «holds» установлен и признак «spouse home is in» установлен. | _TRUE when this row states spouseHome from PathStart to PathEnd._ |
+| Home With is in | Истинно, когда связанный «reasoning» является «in». | _Whether homeWith is part of the ontology._ |
 | Subproperty is on | Истинно, когда связанный «reasoning» является «on». | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Makes Home With Holds | Истинно, когда выполняется всё следующее: признак «holds» установлен; признак «spouse at home of is in» установлен; признак «makes home with is in» установлен; признак «subproperty is on» установлен; и path start не равно path end. | _TRUE when this row makes makesHomeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
+| Home With Holds | Истинно, когда выполняется всё следующее: признак «holds» установлен; признак «home with is in» установлен; признак «spouse home is in» установлен; признак «subproperty is on» установлен; и path start не равно path end. | _TRUE when this row makes homeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
 | Path Start Label | «subject label» связанного «upper». | _The name of the individual the path begins at._ |
 | Path End Label | «object label» связанного «upper». | _The name of the individual the path ends at._ |
 
 <details open>
 <summary>Примеры данных</summary>
 
-| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Has No Home Stated ƒ | Holds ƒ | Is Spouse At Home of is in ƒ | Is Spouse At Home of Holds ƒ | Makes Home With is in ƒ | Subproperty is on ƒ | Makes Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
+| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Has No Home Stated ƒ | Holds ƒ | Spouse Home is in ƒ | Spouse Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara is a spouse at home of Martin | Clara | Martin | true | true | true | — | — | true | — | true | true | — | Clara | Martin |
-| Martin is a spouse at home of Clara | Martin | Clara | true | true | true | — | — | true | — | true | true | — | Martin | Clara |
+| Clara makes their home with their spouse Martin | Clara | Martin | true | true | true | — | — | true | — | true | true | — | Clara | Martin |
+| Martin makes their home with their spouse Clara | Martin | Clara | true | true | true | — | — | true | — | true | true | — | Martin | Clara |
+
+_ƒ обозначает вычисляемый столбец._
+
+</details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **Parent Home Path** | parentHome: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome. | — |
+| Name | Вычисляется как path start label, затем « makes their home with their parent », затем path end label. | _The row in words._ |
+| Upper | Определённый атрибут. | _The row that makes isChildOf true._ |
+| Path Start | «object» связанного «upper». | _Where the path begins: who the isChildOf fact is said of._ |
+| Path End | «subject» связанного «upper». | _Where the path ends: what the isChildOf fact links to._ |
+| Upper Holds | Истинно, когда связанный «upper» является «child of holds reversed». | _Whether the isChildOf fact holds._ |
+| Reasoning | Определённый атрибут. | _The row of Reasoning this row reads its switches from._ |
+| Meets | Истинно, когда path start не равно path end. | _Whether the path does not come back to where it began._ |
+| Chain is on | Истинно, когда связанный «reasoning» является «on». | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
+| Start is Child At Home | Истинно, когда связанный «path start» является «child at home». | _Whether the individual the path begins at (PathStart) is a ChildAtHome: the chain is from it._ |
+| Holds | Истинно, когда выполняется всё следующее: признак «meets» установлен; признак «chain is on» установлен; признак «upper holds» установлен; и признак «start is child at home» установлен. | _TRUE when this path makes parentHome true from PathStart to PathEnd: the isChildOf fact holds, it begins at a ChildAtHome, and the Property chain rule is on._ |
+| Parent Home is in | Истинно, когда связанный «reasoning» является «in». | _Whether parentHome is part of the ontology._ |
+| Parent Home Holds | Истинно, когда выполняется всё следующее: признак «holds» установлен и признак «parent home is in» установлен. | _TRUE when this row states parentHome from PathStart to PathEnd._ |
+| Home With is in | Истинно, когда связанный «reasoning» является «in». | _Whether homeWith is part of the ontology._ |
+| Subproperty is on | Истинно, когда связанный «reasoning» является «on». | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Home With Holds | Истинно, когда выполняется всё следующее: признак «holds» установлен; признак «home with is in» установлен; признак «parent home is in» установлен; признак «subproperty is on» установлен; и path start не равно path end. | _TRUE when this row makes homeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
+| Path Start Label | «object label» связанного «upper». | _The name of the individual the path begins at._ |
+| Path End Label | «subject label» связанного «upper». | _The name of the individual the path ends at._ |
+
+<details open>
+<summary>Примеры данных</summary>
+
+| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Child At Home ƒ | Holds ƒ | Parent Home is in ƒ | Parent Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Donny makes their home with their parent Martin | Donny | Martin | true | true | true | — | — | true | — | true | true | — | Donny | Martin |
+| Cleo makes their home with their parent Ms. Carter | Cleo | MsCarter | true | true | true | — | — | true | — | true | true | — | Cleo | Ms. Carter |
+| Rory makes their home with their parent Ms. Carter | Rory | MsCarter | true | true | true | — | — | true | — | true | true | — | Rory | Ms. Carter |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -937,49 +971,15 @@ _ƒ обозначает вычисляемый столбец._
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
-| **Is Child At Home of Paths** | isChildAtHomeOf: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome. | — |
-| Name | Вычисляется как path start label, затем « is a child at home of », затем path end label. | _The row in words._ |
-| Upper | Определённый атрибут. | _The row that makes isChildOf true._ |
-| Path Start | «object» связанного «upper». | _Where the path begins: who the isChildOf fact is said of._ |
-| Path End | «subject» связанного «upper». | _Where the path ends: what the isChildOf fact links to._ |
-| Upper Holds | Истинно, когда связанный «upper» является «child of holds reversed». | _Whether the isChildOf fact holds._ |
-| Reasoning | Определённый атрибут. | _The row of Reasoning this row reads its switches from._ |
-| Meets | Истинно, когда path start не равно path end. | _Whether the path does not come back to where it began._ |
-| Chain is on | Истинно, когда связанный «reasoning» является «on». | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
-| Start is Child At Home | Истинно, когда связанный «path start» является «child at home». | _Whether the individual the path begins at (PathStart) is a ChildAtHome: the chain is from it._ |
-| Holds | Истинно, когда выполняется всё следующее: признак «meets» установлен; признак «chain is on» установлен; признак «upper holds» установлен; и признак «start is child at home» установлен. | _TRUE when this path makes isChildAtHomeOf true from PathStart to PathEnd: the isChildOf fact holds, it begins at a ChildAtHome, and the Property chain rule is on._ |
-| Is Child At Home of is in | Истинно, когда связанный «reasoning» является «child at home of is in». | _Whether isChildAtHomeOf is part of the ontology._ |
-| Is Child At Home of Holds | Истинно, когда выполняется всё следующее: признак «holds» установлен и признак «child at home of is in» установлен. | _TRUE when this row states isChildAtHomeOf from PathStart to PathEnd._ |
-| Makes Home With is in | Истинно, когда связанный «reasoning» является «in». | _Whether makesHomeWith is part of the ontology._ |
-| Subproperty is on | Истинно, когда связанный «reasoning» является «on». | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Makes Home With Holds | Истинно, когда выполняется всё следующее: признак «holds» установлен; признак «child at home of is in» установлен; признак «makes home with is in» установлен; признак «subproperty is on» установлен; и path start не равно path end. | _TRUE when this row makes makesHomeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
-| Path Start Label | «object label» связанного «upper». | _The name of the individual the path begins at._ |
-| Path End Label | «subject label» связанного «upper». | _The name of the individual the path ends at._ |
-
-<details open>
-<summary>Примеры данных</summary>
-
-| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Child At Home ƒ | Holds ƒ | Is Child At Home of is in ƒ | Is Child At Home of Holds ƒ | Makes Home With is in ƒ | Subproperty is on ƒ | Makes Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Donny is a child at home of Martin | Donny | Martin | true | true | true | — | — | true | — | true | true | — | Donny | Martin |
-| Cleo is a child at home of Ms. Carter | Cleo | MsCarter | true | true | true | — | — | true | — | true | true | — | Cleo | Ms. Carter |
-| Rory is a child at home of Ms. Carter | Rory | MsCarter | true | true | true | — | — | true | — | true | true | — | Rory | Ms. Carter |
-
-_ƒ обозначает вычисляемый столбец._
-
-</details>
-
-| Термин | Описание | Пояснение |
-|------|-------------|-------------------|
-| **Lives At Path** | livesAt: every pair of rows that meet, a makesHomeWith fact then a hasHome fact. A path holds when both do. | — |
+| **Lives At Path** | livesAt: every pair of rows that meet, a homeWith fact then a hasHome fact. A path holds when both do. | — |
 | Name | Вычисляется как path start label, затем « lives at », затем path end label, затем « through », затем middle label. | _The row in words._ |
-| Upper | Определённый атрибут. | _The row that makes makesHomeWith true._ |
+| Upper | Определённый атрибут. | _The row that makes homeWith true._ |
 | Lower | Определённый атрибут. | _The row that makes hasHome true._ |
-| Path Start | «subject» связанного «upper». | _Where the path begins: who the makesHomeWith fact is said of._ |
-| Middle | «object» связанного «upper». | _Where the makesHomeWith fact ends._ |
+| Path Start | «subject» связанного «upper». | _Where the path begins: who the homeWith fact is said of._ |
+| Middle | «object» связанного «upper». | _Where the homeWith fact ends._ |
 | Lower Start | «subject» связанного «lower». | _Where the hasHome fact begins._ |
 | Path End | «object» связанного «lower». | _Where the path ends: what the hasHome fact links to._ |
-| Upper Holds | Истинно, когда связанный «upper» является «makes home with holds». | _Whether the makesHomeWith fact holds._ |
+| Upper Holds | Истинно, когда связанный «upper» является «home with holds». | _Whether the homeWith fact holds._ |
 | Lower Holds | Истинно, когда связанный «lower» имеет «home holds». | _Whether the hasHome fact holds._ |
 | Reasoning | Определённый атрибут. | _The row of Reasoning this row reads its switches from._ |
 | Meets | Истинно, когда выполняется всё следующее: middle равно lower start и path start не равно path end. | _Whether the first fact ends where the second begins, and the path does not come back to where it began._ |
@@ -1047,7 +1047,7 @@ _ƒ обозначает вычисляемый столбец._
 |---|---|---|---|---|---|---|---|---|---|
 | link | attends | attends | AttendsLinks | Subject | Object | AttendsHolds | IsStated | AttendsIsConcluded | — |
 | link | hasHome | has home | HasHomeLinks | Subject | Object | HasHomeHolds | IsStated | HasHomeIsConcluded | — |
-| link | isAncestorOf | is ancestor of | IsAncestorOfLinks | Subject | Object | IsAncestorOfHolds | IsStated | IsAncestorOfIsConcluded | inverse, subproperty, transitive |
+| link | homeWith | makes their home with | HomeWithLinks | Subject | Object | HomeWithHolds | IsStated | HomeWithIsConcluded | chain, subproperty, transitive |
 
 </details>
 
@@ -1115,20 +1115,20 @@ _ƒ обозначает вычисляемый столбец._
 - **is spouse of links** может ссылаться на один **individual**
 - **attends link** может ссылаться на один **individual**
 - **is ancestor of links** может ссылаться на один **individual**
-- **is child at home of links** может ссылаться на один **individual**
-- **is spouse at home of links** может ссылаться на один **individual**
 - **lives at link** может ссылаться на один **individual**
+- **parent home link** может ссылаться на один **individual**
+- **spouse home link** может ссылаться на один **individual**
 - **is grandparent of links** может ссылаться на один **individual**
 - **is sibling of links** может ссылаться на один **individual**
 - **teaches at link** может ссылаться на один **individual**
+- **home with link** может ссылаться на один **individual**
 - **is classmate of links** может ссылаться на один **individual**
-- **makes home with link** может ссылаться на один **individual**
 - **plays at link** может ссылаться на один **individual**
 - **teaches link** может ссылаться на один **individual**
-- **is spouse at home of paths** может ссылаться на один **is spouse of links**
+- **spouse home path** может ссылаться на один **is spouse of links**
+- **parent home path** может ссылаться на один **is parent of links**
 - **is grandparent of paths** может ссылаться на один **is parent of links**
-- **is child at home of paths** может ссылаться на один **is parent of links**
-- **lives at path** может ссылаться на один **makes home with link**
+- **lives at path** может ссылаться на один **home with link**
 - **lives at path** может ссылаться на один **has home link**
 - **teaches at path** может ссылаться на один **teaches link**
 - **teaches at path** может ссылаться на один **attends link**
@@ -1147,14 +1147,14 @@ _Правило достижимости — это транзитивное з�
   - **Дистанция в шагах** достижимой пары — длина кратчайшей такой цепочки
     (1 для напрямую заявленного ребра).
   - _The transitive closure of isAncestorOf: every pair joined by one or more direct links._
-- **Makes Home With Closure** — один makes home with link достижим из другого по отношению **makes home with**
-  когда второй достижим из первого по одному или нескольким рёбрам **makes home with**
+- **Home With Closure** — один home with link достижим из другого по отношению **home with**
+  когда второй достижим из первого по одному или нескольким рёбрам **home with**
   (от его subject к его object), заявленным напрямую или достигнутым транзитивно.
-  - Ребро **заявлено**, когда оно напрямую существует в makes home with links; оно **выведено**,
+  - Ребро **заявлено**, когда оно напрямую существует в home with links; оно **выведено**,
     когда прямого ребра нет, но оно следует из цепочки заявленных рёбер.
   - **Дистанция в шагах** достижимой пары — длина кратчайшей такой цепочки
     (1 для напрямую заявленного ребра).
-  - _The transitive closure of makesHomeWith: every pair joined by one or more direct links._
+  - _The transitive closure of homeWith: every pair joined by one or more direct links._
 
 ## 3 Оперативные правила
 
@@ -1344,46 +1344,46 @@ _Все утверждения выражают истины предметно�
 | **DR-169 Is Ancestor of is Stated and in** | Is ancestor of links считается «ancestor of is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «ancestor of is in» установлен. |
 | **DR-170 Conclusion Count** | Поле «conclusion count» (Is ancestor of links) определяется по следующему приоритету:<br>1. 1, если признак «ancestor of is concluded» установлен;<br>2. во всех остальных случаях — 0. |
 | **DR-171 Stated Count** | Поле «stated count» (Is ancestor of links) определяется по следующему приоритету:<br>1. 1, если признак «ancestor of is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-172 Name** | Is child at home of links: «name» вычисляется как subject label, затем « is a child at home of », затем object label. |
-| **DR-173 Is Child At Home of is in** | Is child at home of links: «is child at home of is in» истинно, когда связанный «reasoning» является «child at home of is in». |
-| **DR-174 Is Child At Home of Stated Here** | Is child at home of links считается «child at home of stated here», если выполняется всё следующее: признак «stated» установлен и признак «child at home of is in» установлен. |
-| **DR-175 Is Child At Home of From is Child At Home of Paths Count** | Is child at home of links: «is child at home of from is child at home of paths count» — это число записей «is child at home of paths», связанных с is child at home of links. |
-| **DR-176 Is Child At Home of Holds** | Is child at home of links считается «child at home of holds», если выполняется хотя бы одно из следующего: признак «child at home of stated here» установлен или is child at home of from is child at home of paths count больше 0. |
-| **DR-177 Makes Home With is in** | Is child at home of links: «makes home with is in» истинно, когда связанный «reasoning» является «in». |
-| **DR-178 Subproperty is on** | Is child at home of links: «subproperty is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-179 Makes Home With Holds** | Is child at home of links считается удовлетворяющим условию «home with holds», если выполняется всё следующее: признак «stated» установлен; признак «child at home of is in» установлен; признак «makes home with is in» установлен; признак «subproperty is on» установлен; и subject не равно object. |
-| **DR-180 Is Child At Home of is Concluded** | Is child at home of links считается «child at home of is concluded», если выполняется всё следующее: признак «child at home of holds» установлен и признак «stated» не установлен. |
-| **DR-181 Subject Label** | Is child at home of links: «subject label» — это «name» связанного «subject». |
-| **DR-182 Object Label** | Is child at home of links: «object label» — это «name» связанного «object». |
-| **DR-183 Is Child At Home of is Stated and in** | Is child at home of links считается «child at home of is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «child at home of is in» установлен. |
-| **DR-184 Conclusion Count** | Поле «conclusion count» (Is child at home of links) определяется по следующему приоритету:<br>1. 1, если признак «child at home of is concluded» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-185 Stated Count** | Поле «stated count» (Is child at home of links) определяется по следующему приоритету:<br>1. 1, если признак «child at home of is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-186 Name** | Is spouse at home of links: «name» вычисляется как subject label, затем « is a spouse at home of », затем object label. |
-| **DR-187 Is Spouse At Home of is in** | Is spouse at home of links: «is spouse at home of is in» истинно, когда связанный «reasoning» является «spouse at home of is in». |
-| **DR-188 Is Spouse At Home of Stated Here** | Is spouse at home of links считается «spouse at home of stated here», если выполняется всё следующее: признак «stated» установлен и признак «spouse at home of is in» установлен. |
-| **DR-189 Is Spouse At Home of From is Spouse At Home of Paths Count** | Is spouse at home of links: «is spouse at home of from is spouse at home of paths count» — это число записей «is spouse at home of paths», связанных с is spouse at home of links. |
-| **DR-190 Is Spouse At Home of Holds** | Is spouse at home of links считается «spouse at home of holds», если выполняется хотя бы одно из следующего: признак «spouse at home of stated here» установлен или is spouse at home of from is spouse at home of paths count больше 0. |
-| **DR-191 Makes Home With is in** | Is spouse at home of links: «makes home with is in» истинно, когда связанный «reasoning» является «in». |
-| **DR-192 Subproperty is on** | Is spouse at home of links: «subproperty is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-193 Makes Home With Holds** | Is spouse at home of links считается удовлетворяющим условию «home with holds», если выполняется всё следующее: признак «stated» установлен; признак «spouse at home of is in» установлен; признак «makes home with is in» установлен; признак «subproperty is on» установлен; и subject не равно object. |
-| **DR-194 Is Spouse At Home of is Concluded** | Is spouse at home of links считается «spouse at home of is concluded», если выполняется всё следующее: признак «spouse at home of holds» установлен и признак «stated» не установлен. |
-| **DR-195 Subject Label** | Is spouse at home of links: «subject label» — это «name» связанного «subject». |
-| **DR-196 Object Label** | Is spouse at home of links: «object label» — это «name» связанного «object». |
-| **DR-197 Is Spouse At Home of is Stated and in** | Is spouse at home of links считается «spouse at home of is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «spouse at home of is in» установлен. |
-| **DR-198 Conclusion Count** | Поле «conclusion count» (Is spouse at home of links) определяется по следующему приоритету:<br>1. 1, если признак «spouse at home of is concluded» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-199 Stated Count** | Поле «stated count» (Is spouse at home of links) определяется по следующему приоритету:<br>1. 1, если признак «spouse at home of is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-200 Name** | Lives at link: «name» вычисляется как subject label, затем « lives at », затем object label. |
-| **DR-201 Lives At is in** | Lives at link: «lives at is in» истинно, когда связанный «reasoning» является «in». |
-| **DR-202 Lives At Stated Here** | Lives at link считается удовлетворяющим условию «at stated here», если выполняется всё следующее: признак «stated» установлен и признак «lives at is in» установлен. |
-| **DR-203 Lives At From Has Home Links Count** | Lives at link: «lives at from has home links count» — это число записей «has home links», связанных с lives at link. |
-| **DR-204 Lives At From Lives At Paths Count** | Lives at link: «lives at from lives at paths count» — это число записей «lives at paths», связанных с lives at link. |
-| **DR-205 Lives At Holds** | Lives at link считается удовлетворяющим условию «at holds», если выполняется хотя бы одно из следующего: признак «lives at stated here» установлен; lives at from has home links count больше 0; или lives at from lives at paths count больше 0. |
-| **DR-206 Lives At is Concluded** | Lives at link считается удовлетворяющим условию «at is concluded», если выполняется всё следующее: признак «lives at holds» установлен и признак «stated» не установлен. |
-| **DR-207 Subject Label** | Lives at link: «subject label» — это «name» связанного «subject». |
-| **DR-208 Object Label** | Lives at link: «object label» — это «name» связанного «object». |
-| **DR-209 Lives At is Stated and in** | Lives at link считается удовлетворяющим условию «at is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «lives at is in» установлен. |
-| **DR-210 Conclusion Count** | Поле «conclusion count» (Lives at link) определяется по следующему приоритету:<br>1. 1, если признак «lives at is concluded» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-211 Stated Count** | Поле «stated count» (Lives at link) определяется по следующему приоритету:<br>1. 1, если признак «lives at is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-172 Name** | Lives at link: «name» вычисляется как subject label, затем « lives at », затем object label. |
+| **DR-173 Lives At is in** | Lives at link: «lives at is in» истинно, когда связанный «reasoning» является «in». |
+| **DR-174 Lives At Stated Here** | Lives at link считается удовлетворяющим условию «at stated here», если выполняется всё следующее: признак «stated» установлен и признак «lives at is in» установлен. |
+| **DR-175 Lives At From Has Home Links Count** | Lives at link: «lives at from has home links count» — это число записей «has home links», связанных с lives at link. |
+| **DR-176 Lives At From Lives At Paths Count** | Lives at link: «lives at from lives at paths count» — это число записей «lives at paths», связанных с lives at link. |
+| **DR-177 Lives At Holds** | Lives at link считается удовлетворяющим условию «at holds», если выполняется хотя бы одно из следующего: признак «lives at stated here» установлен; lives at from has home links count больше 0; или lives at from lives at paths count больше 0. |
+| **DR-178 Lives At is Concluded** | Lives at link считается удовлетворяющим условию «at is concluded», если выполняется всё следующее: признак «lives at holds» установлен и признак «stated» не установлен. |
+| **DR-179 Subject Label** | Lives at link: «subject label» — это «name» связанного «subject». |
+| **DR-180 Object Label** | Lives at link: «object label» — это «name» связанного «object». |
+| **DR-181 Lives At is Stated and in** | Lives at link считается удовлетворяющим условию «at is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «lives at is in» установлен. |
+| **DR-182 Conclusion Count** | Поле «conclusion count» (Lives at link) определяется по следующему приоритету:<br>1. 1, если признак «lives at is concluded» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-183 Stated Count** | Поле «stated count» (Lives at link) определяется по следующему приоритету:<br>1. 1, если признак «lives at is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-184 Name** | Parent home link: «name» вычисляется как subject label, затем « makes their home with their parent », затем object label. |
+| **DR-185 Parent Home is in** | Parent home link: «parent home is in» истинно, когда связанный «reasoning» является «in». |
+| **DR-186 Parent Home Stated Here** | Parent home link помечается как «parent home stated here», если выполняется всё следующее: признак «stated» установлен и признак «parent home is in» установлен. |
+| **DR-187 Parent Home From Parent Home Paths Count** | Parent home link: «parent home from parent home paths count» — это число записей «parent home paths», связанных с parent home link. |
+| **DR-188 Parent Home Holds** | Parent home link помечается как «parent home holds», если выполняется хотя бы одно из следующего: признак «parent home stated here» установлен или parent home from parent home paths count больше 0. |
+| **DR-189 Home With is in** | Parent home link: «home with is in» истинно, когда связанный «reasoning» является «in». |
+| **DR-190 Subproperty is on** | Parent home link: «subproperty is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-191 Home With Holds** | Parent home link помечается как «home with holds», если выполняется всё следующее: признак «stated» установлен; признак «home with is in» установлен; признак «parent home is in» установлен; признак «subproperty is on» установлен; и subject не равно object. |
+| **DR-192 Parent Home is Concluded** | Parent home link помечается как «parent home is concluded», если выполняется всё следующее: признак «parent home holds» установлен и признак «stated» не установлен. |
+| **DR-193 Subject Label** | Parent home link: «subject label» — это «name» связанного «subject». |
+| **DR-194 Object Label** | Parent home link: «object label» — это «name» связанного «object». |
+| **DR-195 Parent Home is Stated and in** | Parent home link помечается как «parent home is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «parent home is in» установлен. |
+| **DR-196 Conclusion Count** | Поле «conclusion count» (Parent home link) определяется по следующему приоритету:<br>1. 1, если признак «parent home is concluded» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-197 Stated Count** | Поле «stated count» (Parent home link) определяется по следующему приоритету:<br>1. 1, если признак «parent home is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-198 Name** | Spouse home link: «name» вычисляется как subject label, затем « makes their home with their spouse », затем object label. |
+| **DR-199 Spouse Home is in** | Spouse home link: «spouse home is in» истинно, когда связанный «reasoning» является «in». |
+| **DR-200 Spouse Home Stated Here** | Spouse home link помечается как «spouse home stated here», если выполняется всё следующее: признак «stated» установлен и признак «spouse home is in» установлен. |
+| **DR-201 Spouse Home From Spouse Home Paths Count** | Spouse home link: «spouse home from spouse home paths count» — это число записей «spouse home paths», связанных с spouse home link. |
+| **DR-202 Spouse Home Holds** | Spouse home link помечается как «spouse home holds», если выполняется хотя бы одно из следующего: признак «spouse home stated here» установлен или spouse home from spouse home paths count больше 0. |
+| **DR-203 Home With is in** | Spouse home link: «home with is in» истинно, когда связанный «reasoning» является «in». |
+| **DR-204 Subproperty is on** | Spouse home link: «subproperty is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-205 Home With Holds** | Spouse home link помечается как «home with holds», если выполняется всё следующее: признак «stated» установлен; признак «home with is in» установлен; признак «spouse home is in» установлен; признак «subproperty is on» установлен; и subject не равно object. |
+| **DR-206 Spouse Home is Concluded** | Spouse home link помечается как «spouse home is concluded», если выполняется всё следующее: признак «spouse home holds» установлен и признак «stated» не установлен. |
+| **DR-207 Subject Label** | Spouse home link: «subject label» — это «name» связанного «subject». |
+| **DR-208 Object Label** | Spouse home link: «object label» — это «name» связанного «object». |
+| **DR-209 Spouse Home is Stated and in** | Spouse home link помечается как «spouse home is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «spouse home is in» установлен. |
+| **DR-210 Conclusion Count** | Поле «conclusion count» (Spouse home link) определяется по следующему приоритету:<br>1. 1, если признак «spouse home is concluded» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-211 Stated Count** | Поле «stated count» (Spouse home link) определяется по следующему приоритету:<br>1. 1, если признак «spouse home is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
 | **DR-212 Name** | Is grandparent of links: «name» вычисляется как subject label, затем « is grandparent of », затем object label. |
 | **DR-213 Is Grandparent of is in** | Is grandparent of links: «is grandparent of is in» истинно, когда связанный «reasoning» является «grandparent of is in». |
 | **DR-214 Is Grandparent of Stated Here** | Is grandparent of links считается «grandparent of stated here», если выполняется всё следующее: признак «stated» установлен и признак «grandparent of is in» установлен. |
@@ -1419,36 +1419,36 @@ _Все утверждения выражают истины предметно�
 | **DR-244 Teaches At is Stated and in** | Teaches at link считается удовлетворяющим условию «at is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «teaches at is in» установлен. |
 | **DR-245 Conclusion Count** | Поле «conclusion count» (Teaches at link) определяется по следующему приоритету:<br>1. 1, если признак «teaches at is concluded» установлен;<br>2. во всех остальных случаях — 0. |
 | **DR-246 Stated Count** | Поле «stated count» (Teaches at link) определяется по следующему приоритету:<br>1. 1, если признак «teaches at is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-247 Name** | Is classmate of links: «name» вычисляется как subject label, затем « is classmate of », затем object label. |
-| **DR-248 Is Classmate of is in** | Is classmate of links: «is classmate of is in» истинно, когда связанный «reasoning» является «classmate of is in». |
-| **DR-249 Is Classmate of Stated Here** | Is classmate of links считается «classmate of stated here», если выполняется всё следующее: признак «stated» установлен и признак «classmate of is in» установлен. |
-| **DR-250 Symmetric is on** | Is classmate of links: «symmetric is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-251 Is Classmate of Holds Reversed** | Is classmate of links считается «classmate of holds reversed», если выполняется всё следующее: признак «stated» установлен; признак «classmate of is in» установлен; признак «symmetric is on» установлен; и subject не равно object. |
-| **DR-252 Is Classmate of From is Classmate of Links Reversed Count** | Is classmate of links: «is classmate of from is classmate of links reversed count» — это число записей «is classmate of links», связанных с is classmate of links. |
-| **DR-253 Is Classmate of Holds** | Is classmate of links считается «classmate of holds», если выполняется хотя бы одно из следующего: признак «classmate of stated here» установлен или is classmate of from is classmate of links reversed count больше 0. |
-| **DR-254 Is Classmate of is Concluded** | Is classmate of links считается «classmate of is concluded», если выполняется всё следующее: признак «classmate of holds» установлен и признак «stated» не установлен. |
-| **DR-255 Subject Label** | Is classmate of links: «subject label» — это «name» связанного «subject». |
-| **DR-256 Object Label** | Is classmate of links: «object label» — это «name» связанного «object». |
-| **DR-257 Is Classmate of is Stated and in** | Is classmate of links считается «classmate of is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «classmate of is in» установлен. |
-| **DR-258 Conclusion Count** | Поле «conclusion count» (Is classmate of links) определяется по следующему приоритету:<br>1. 1, если признак «classmate of is concluded» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-259 Stated Count** | Поле «stated count» (Is classmate of links) определяется по следующему приоритету:<br>1. 1, если признак «classmate of is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-260 Name** | Makes home with link: «name» вычисляется как subject label, затем « makes their home with », затем object label. |
-| **DR-261 Makes Home With is in** | Makes home with link: «makes home with is in» истинно, когда связанный «reasoning» является «in». |
-| **DR-262 Makes Home With Stated Here** | Makes home with link считается удовлетворяющим условию «home with stated here», если выполняется всё следующее: признак «stated» установлен и признак «makes home with is in» установлен. |
-| **DR-263 Makes Home With From is Child At Home of Links Count** | Makes home with link: «makes home with from is child at home of links count» — это число записей «is child at home of links», связанных с makes home with link. |
-| **DR-264 Makes Home With From is Child At Home of Paths Count** | Makes home with link: «makes home with from is child at home of paths count» — это число записей «is child at home of paths», связанных с makes home with link. |
-| **DR-265 Makes Home With From is Spouse At Home of Links Count** | Makes home with link: «makes home with from is spouse at home of links count» — это число записей «is spouse at home of links», связанных с makes home with link. |
-| **DR-266 Makes Home With From is Spouse At Home of Paths Count** | Makes home with link: «makes home with from is spouse at home of paths count» — это число записей «is spouse at home of paths», связанных с makes home with link. |
-| **DR-267 Holds Directly** | Makes home with link считается удовлетворяющим условию «directly», если выполняется хотя бы одно из следующего: признак «makes home with stated here» установлен; makes home with from is child at home of links count больше 0; makes home with from is child at home of paths count больше 0; makes home with from is spouse at home of links count больше 0; или makes home with from is spouse at home of paths count больше 0. |
-| **DR-268 Makes Home With Reach Count** | Makes home with link: «makes home with reach count» — это число записей «vw makes home with links closure where holds directly», связанных с makes home with link. |
-| **DR-269 Transitive is on** | Makes home with link: «transitive is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-270 Makes Home With Holds** | Makes home with link считается удовлетворяющим условию «home with holds», если выполняется хотя бы одно из следующего: признак «holds directly» установлен или выполняется всё следующее: признак «transitive is on» установлен и makes home with reach count больше 0. |
-| **DR-271 Makes Home With is Concluded** | Makes home with link считается удовлетворяющим условию «home with is concluded», если выполняется всё следующее: признак «makes home with holds» установлен и признак «stated» не установлен. |
-| **DR-272 Subject Label** | Makes home with link: «subject label» — это «name» связанного «subject». |
-| **DR-273 Object Label** | Makes home with link: «object label» — это «name» связанного «object». |
-| **DR-274 Makes Home With is Stated and in** | Makes home with link считается удовлетворяющим условию «home with is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «makes home with is in» установлен. |
-| **DR-275 Conclusion Count** | Поле «conclusion count» (Makes home with link) определяется по следующему приоритету:<br>1. 1, если признак «makes home with is concluded» установлен;<br>2. во всех остальных случаях — 0. |
-| **DR-276 Stated Count** | Поле «stated count» (Makes home with link) определяется по следующему приоритету:<br>1. 1, если признак «makes home with is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-247 Name** | Home with link: «name» вычисляется как subject label, затем « makes their home with », затем object label. |
+| **DR-248 Home With is in** | Home with link: «home with is in» истинно, когда связанный «reasoning» является «in». |
+| **DR-249 Home With Stated Here** | Home with link помечается как «home with stated here», если выполняется всё следующее: признак «stated» установлен и признак «home with is in» установлен. |
+| **DR-250 Home With From Parent Home Links Count** | Home with link: «home with from parent home links count» — это число записей «parent home links», связанных с home with link. |
+| **DR-251 Home With From Parent Home Paths Count** | Home with link: «home with from parent home paths count» — это число записей «parent home paths», связанных с home with link. |
+| **DR-252 Home With From Spouse Home Links Count** | Home with link: «home with from spouse home links count» — это число записей «spouse home links», связанных с home with link. |
+| **DR-253 Home With From Spouse Home Paths Count** | Home with link: «home with from spouse home paths count» — это число записей «spouse home paths», связанных с home with link. |
+| **DR-254 Holds Directly** | Home with link считается удовлетворяющим условию «directly», если выполняется хотя бы одно из следующего: признак «home with stated here» установлен; home with from parent home links count больше 0; home with from parent home paths count больше 0; home with from spouse home links count больше 0; или home with from spouse home paths count больше 0. |
+| **DR-255 Home With Reach Count** | Home with link: «home with reach count» — это число записей «vw home with links closure where holds directly», связанных с home with link. |
+| **DR-256 Transitive is on** | Home with link: «transitive is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-257 Home With Holds** | Home with link помечается как «home with holds», если выполняется хотя бы одно из следующего: признак «holds directly» установлен или выполняется всё следующее: признак «transitive is on» установлен и home with reach count больше 0. |
+| **DR-258 Home With is Concluded** | Home with link помечается как «home with is concluded», если выполняется всё следующее: признак «home with holds» установлен и признак «stated» не установлен. |
+| **DR-259 Subject Label** | Home with link: «subject label» — это «name» связанного «subject». |
+| **DR-260 Object Label** | Home with link: «object label» — это «name» связанного «object». |
+| **DR-261 Home With is Stated and in** | Home with link помечается как «home with is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «home with is in» установлен. |
+| **DR-262 Conclusion Count** | Поле «conclusion count» (Home with link) определяется по следующему приоритету:<br>1. 1, если признак «home with is concluded» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-263 Stated Count** | Поле «stated count» (Home with link) определяется по следующему приоритету:<br>1. 1, если признак «home with is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-264 Name** | Is classmate of links: «name» вычисляется как subject label, затем « is classmate of », затем object label. |
+| **DR-265 Is Classmate of is in** | Is classmate of links: «is classmate of is in» истинно, когда связанный «reasoning» является «classmate of is in». |
+| **DR-266 Is Classmate of Stated Here** | Is classmate of links считается «classmate of stated here», если выполняется всё следующее: признак «stated» установлен и признак «classmate of is in» установлен. |
+| **DR-267 Symmetric is on** | Is classmate of links: «symmetric is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-268 Is Classmate of Holds Reversed** | Is classmate of links считается «classmate of holds reversed», если выполняется всё следующее: признак «stated» установлен; признак «classmate of is in» установлен; признак «symmetric is on» установлен; и subject не равно object. |
+| **DR-269 Is Classmate of From is Classmate of Links Reversed Count** | Is classmate of links: «is classmate of from is classmate of links reversed count» — это число записей «is classmate of links», связанных с is classmate of links. |
+| **DR-270 Is Classmate of Holds** | Is classmate of links считается «classmate of holds», если выполняется хотя бы одно из следующего: признак «classmate of stated here» установлен или is classmate of from is classmate of links reversed count больше 0. |
+| **DR-271 Is Classmate of is Concluded** | Is classmate of links считается «classmate of is concluded», если выполняется всё следующее: признак «classmate of holds» установлен и признак «stated» не установлен. |
+| **DR-272 Subject Label** | Is classmate of links: «subject label» — это «name» связанного «subject». |
+| **DR-273 Object Label** | Is classmate of links: «object label» — это «name» связанного «object». |
+| **DR-274 Is Classmate of is Stated and in** | Is classmate of links считается «classmate of is stated and in», если выполняется всё следующее: признак «stated» установлен и признак «classmate of is in» установлен. |
+| **DR-275 Conclusion Count** | Поле «conclusion count» (Is classmate of links) определяется по следующему приоритету:<br>1. 1, если признак «classmate of is concluded» установлен;<br>2. во всех остальных случаях — 0. |
+| **DR-276 Stated Count** | Поле «stated count» (Is classmate of links) определяется по следующему приоритету:<br>1. 1, если признак «classmate of is stated and in» установлен;<br>2. во всех остальных случаях — 0. |
 | **DR-277 Name** | Plays at link: «name» вычисляется как subject label, затем « plays at », затем object label. |
 | **DR-278 Plays At is in** | Plays at link: «plays at is in» истинно, когда связанный «reasoning» является «in». |
 | **DR-279 Plays At Holds** | Plays at link считается удовлетворяющим условию «at holds», если выполняется всё следующее: признак «stated» установлен и признак «plays at is in» установлен. |
@@ -1472,13 +1472,13 @@ _Все утверждения выражают истины предметно�
 | **DR-297 Attends Links Stated Count** | Reasoning: «attends links stated count» — это сумма «stated count» по записям «attends links», связанным с reasoning. |
 | **DR-298 Has Home Links Conclusion Count** | Reasoning: «has home links conclusion count» — это сумма «conclusion count» по записям «has home links», связанным с reasoning. |
 | **DR-299 Has Home Links Stated Count** | Reasoning: «has home links stated count» — это сумма «stated count» по записям «has home links», связанным с reasoning. |
-| **DR-300 Individuals Conclusion Count** | Reasoning: «individuals conclusion count» — это сумма «conclusion count» по записям «individuals», связанным с reasoning. |
-| **DR-301 Individuals Contradiction Count** | Reasoning: «individuals contradiction count» — это сумма «contradiction count» по записям «individuals», связанным с reasoning. |
-| **DR-302 Individuals Stated Count** | Reasoning: «individuals stated count» — это сумма «stated count» по записям «individuals», связанным с reasoning. |
-| **DR-303 Is Ancestor of Links Conclusion Count** | Reasoning: «is ancestor of links conclusion count» — это сумма «conclusion count» по записям «is ancestor of links», связанным с reasoning. |
-| **DR-304 Is Ancestor of Links Stated Count** | Reasoning: «is ancestor of links stated count» — это сумма «stated count» по записям «is ancestor of links», связанным с reasoning. |
-| **DR-305 Is Child At Home of Links Conclusion Count** | Reasoning: «is child at home of links conclusion count» — это сумма «conclusion count» по записям «is child at home of links», связанным с reasoning. |
-| **DR-306 Is Child At Home of Links Stated Count** | Reasoning: «is child at home of links stated count» — это сумма «stated count» по записям «is child at home of links», связанным с reasoning. |
+| **DR-300 Home With Links Conclusion Count** | Reasoning: «home with links conclusion count» — это сумма «conclusion count» по записям «home with links», связанным с reasoning. |
+| **DR-301 Home With Links Stated Count** | Reasoning: «home with links stated count» — это сумма «stated count» по записям «home with links», связанным с reasoning. |
+| **DR-302 Individuals Conclusion Count** | Reasoning: «individuals conclusion count» — это сумма «conclusion count» по записям «individuals», связанным с reasoning. |
+| **DR-303 Individuals Contradiction Count** | Reasoning: «individuals contradiction count» — это сумма «contradiction count» по записям «individuals», связанным с reasoning. |
+| **DR-304 Individuals Stated Count** | Reasoning: «individuals stated count» — это сумма «stated count» по записям «individuals», связанным с reasoning. |
+| **DR-305 Is Ancestor of Links Conclusion Count** | Reasoning: «is ancestor of links conclusion count» — это сумма «conclusion count» по записям «is ancestor of links», связанным с reasoning. |
+| **DR-306 Is Ancestor of Links Stated Count** | Reasoning: «is ancestor of links stated count» — это сумма «stated count» по записям «is ancestor of links», связанным с reasoning. |
 | **DR-307 Is Classmate of Links Conclusion Count** | Reasoning: «is classmate of links conclusion count» — это сумма «conclusion count» по записям «is classmate of links», связанным с reasoning. |
 | **DR-308 Is Classmate of Links Stated Count** | Reasoning: «is classmate of links stated count» — это сумма «stated count» по записям «is classmate of links», связанным с reasoning. |
 | **DR-309 Is Friend of Links Conclusion Count** | Reasoning: «is friend of links conclusion count» — это сумма «conclusion count» по записям «is friend of links», связанным с reasoning. |
@@ -1490,16 +1490,16 @@ _Все утверждения выражают истины предметно�
 | **DR-315 Is Parent of Links Stated Count** | Reasoning: «is parent of links stated count» — это сумма «stated count» по записям «is parent of links», связанным с reasoning. |
 | **DR-316 Is Sibling of Links Conclusion Count** | Reasoning: «is sibling of links conclusion count» — это сумма «conclusion count» по записям «is sibling of links», связанным с reasoning. |
 | **DR-317 Is Sibling of Links Stated Count** | Reasoning: «is sibling of links stated count» — это сумма «stated count» по записям «is sibling of links», связанным с reasoning. |
-| **DR-318 Is Spouse At Home of Links Conclusion Count** | Reasoning: «is spouse at home of links conclusion count» — это сумма «conclusion count» по записям «is spouse at home of links», связанным с reasoning. |
-| **DR-319 Is Spouse At Home of Links Stated Count** | Reasoning: «is spouse at home of links stated count» — это сумма «stated count» по записям «is spouse at home of links», связанным с reasoning. |
-| **DR-320 Is Spouse of Links Conclusion Count** | Reasoning: «is spouse of links conclusion count» — это сумма «conclusion count» по записям «is spouse of links», связанным с reasoning. |
-| **DR-321 Is Spouse of Links Stated Count** | Reasoning: «is spouse of links stated count» — это сумма «stated count» по записям «is spouse of links», связанным с reasoning. |
-| **DR-322 Lives At Links Conclusion Count** | Reasoning: «lives at links conclusion count» — это сумма «conclusion count» по записям «lives at links», связанным с reasoning. |
-| **DR-323 Lives At Links Stated Count** | Reasoning: «lives at links stated count» — это сумма «stated count» по записям «lives at links», связанным с reasoning. |
-| **DR-324 Makes Home With Links Conclusion Count** | Reasoning: «makes home with links conclusion count» — это сумма «conclusion count» по записям «makes home with links», связанным с reasoning. |
-| **DR-325 Makes Home With Links Stated Count** | Reasoning: «makes home with links stated count» — это сумма «stated count» по записям «makes home with links», связанным с reasoning. |
-| **DR-326 Plays At Links Conclusion Count** | Reasoning: «plays at links conclusion count» — это сумма «conclusion count» по записям «plays at links», связанным с reasoning. |
-| **DR-327 Plays At Links Stated Count** | Reasoning: «plays at links stated count» — это сумма «stated count» по записям «plays at links», связанным с reasoning. |
+| **DR-318 Is Spouse of Links Conclusion Count** | Reasoning: «is spouse of links conclusion count» — это сумма «conclusion count» по записям «is spouse of links», связанным с reasoning. |
+| **DR-319 Is Spouse of Links Stated Count** | Reasoning: «is spouse of links stated count» — это сумма «stated count» по записям «is spouse of links», связанным с reasoning. |
+| **DR-320 Lives At Links Conclusion Count** | Reasoning: «lives at links conclusion count» — это сумма «conclusion count» по записям «lives at links», связанным с reasoning. |
+| **DR-321 Lives At Links Stated Count** | Reasoning: «lives at links stated count» — это сумма «stated count» по записям «lives at links», связанным с reasoning. |
+| **DR-322 Parent Home Links Conclusion Count** | Reasoning: «parent home links conclusion count» — это сумма «conclusion count» по записям «parent home links», связанным с reasoning. |
+| **DR-323 Parent Home Links Stated Count** | Reasoning: «parent home links stated count» — это сумма «stated count» по записям «parent home links», связанным с reasoning. |
+| **DR-324 Plays At Links Conclusion Count** | Reasoning: «plays at links conclusion count» — это сумма «conclusion count» по записям «plays at links», связанным с reasoning. |
+| **DR-325 Plays At Links Stated Count** | Reasoning: «plays at links stated count» — это сумма «stated count» по записям «plays at links», связанным с reasoning. |
+| **DR-326 Spouse Home Links Conclusion Count** | Reasoning: «spouse home links conclusion count» — это сумма «conclusion count» по записям «spouse home links», связанным с reasoning. |
+| **DR-327 Spouse Home Links Stated Count** | Reasoning: «spouse home links stated count» — это сумма «stated count» по записям «spouse home links», связанным с reasoning. |
 | **DR-328 Teaches At Links Conclusion Count** | Reasoning: «teaches at links conclusion count» — это сумма «conclusion count» по записям «teaches at links», связанным с reasoning. |
 | **DR-329 Teaches At Links Stated Count** | Reasoning: «teaches at links stated count» — это сумма «stated count» по записям «teaches at links», связанным с reasoning. |
 | **DR-330 Teaches Links Conclusion Count** | Reasoning: «teaches links conclusion count» — это сумма «conclusion count» по записям «teaches links», связанным с reasoning. |
@@ -1518,62 +1518,62 @@ _Все утверждения выражают истины предметно�
 | **DR-343 School Member Count** | Reasoning: «school member count» — это число записей «individuals» (reasoning), которые являются «school». |
 | **DR-344 Student Member Count** | Reasoning: «student member count» — это число записей «individuals» (reasoning), которые являются «student». |
 | **DR-345 Teacher Member Count** | Reasoning: «teacher member count» — это число записей «individuals» (reasoning), которые являются «teacher». |
-| **DR-346 Count of Stated Facts** | Reasoning: «count of stated facts» вычисляется как attends links stated count плюс has home links stated count плюс individuals stated count плюс is ancestor of links stated count плюс is child at home of links stated count плюс is classmate of links stated count плюс is friend of links stated count плюс is grandparent of links stated count плюс is parent of links stated count плюс is sibling of links stated count плюс is spouse at home of links stated count плюс is spouse of links stated count плюс lives at links stated count плюс makes home with links stated count плюс plays at links stated count плюс teaches at links stated count плюс teaches links stated count. |
-| **DR-347 Count of Conclusions** | Reasoning: «count of conclusions» вычисляется как attends links conclusion count плюс has home links conclusion count плюс individuals conclusion count плюс is ancestor of links conclusion count плюс is child at home of links conclusion count плюс is classmate of links conclusion count плюс is friend of links conclusion count плюс is grandparent of links conclusion count плюс is parent of links conclusion count плюс is sibling of links conclusion count плюс is spouse at home of links conclusion count плюс is spouse of links conclusion count плюс lives at links conclusion count плюс makes home with links conclusion count плюс plays at links conclusion count плюс teaches at links conclusion count плюс teaches links conclusion count. |
+| **DR-346 Count of Stated Facts** | Reasoning: «count of stated facts» вычисляется как attends links stated count плюс has home links stated count плюс home with links stated count плюс individuals stated count плюс is ancestor of links stated count плюс is classmate of links stated count плюс is friend of links stated count плюс is grandparent of links stated count плюс is parent of links stated count плюс is sibling of links stated count плюс is spouse of links stated count плюс lives at links stated count плюс parent home links stated count плюс plays at links stated count плюс spouse home links stated count плюс teaches at links stated count плюс teaches links stated count. |
+| **DR-347 Count of Conclusions** | Reasoning: «count of conclusions» вычисляется как attends links conclusion count плюс has home links conclusion count плюс home with links conclusion count плюс individuals conclusion count плюс is ancestor of links conclusion count плюс is classmate of links conclusion count плюс is friend of links conclusion count плюс is grandparent of links conclusion count плюс is parent of links conclusion count плюс is sibling of links conclusion count плюс is spouse of links conclusion count плюс lives at links conclusion count плюс parent home links conclusion count плюс plays at links conclusion count плюс spouse home links conclusion count плюс teaches at links conclusion count плюс teaches links conclusion count. |
 | **DR-348 Count of Contradictions** | Reasoning: «count of contradictions» вычисляется как individuals contradiction count плюс is parent of links contradiction count. |
 | **DR-349 Count of Violations** | Reasoning: «count of violations» вычисляется как 0. |
 | **DR-350 Is Consistent** | Reasoning считается «consistent», если выполняется всё следующее: count of contradictions равно 0 и count of violations равно 0. |
-| **DR-351 Name** | Is spouse at home of paths: «name» вычисляется как path start label, затем « is a spouse at home of », затем path end label. |
-| **DR-352 Path Start** | Is spouse at home of paths: «path start» — это «subject» связанного «upper». |
-| **DR-353 Path End** | Is spouse at home of paths: «path end» — это «object» связанного «upper». |
-| **DR-354 Upper Holds** | Is spouse at home of paths: «upper holds» истинно, когда связанный «upper» является «spouse of holds». |
-| **DR-355 Meets** | Is spouse at home of paths считается удовлетворяющим условию «», если path start не равно path end. |
-| **DR-356 Chain is on** | Is spouse at home of paths: «chain is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-357 Start is Has No Home Stated** | Is spouse at home of paths: «start is has no home stated» истинно, когда связанный «path start» является «has no home stated». |
-| **DR-358 Holds** | Is spouse at home of paths считается удовлетворяющим условию «», если выполняется всё следующее: признак «meets» установлен; признак «chain is on» установлен; признак «upper holds» установлен; и признак «start is has no home stated» установлен. |
-| **DR-359 Is Spouse At Home of is in** | Is spouse at home of paths: «is spouse at home of is in» истинно, когда связанный «reasoning» является «spouse at home of is in». |
-| **DR-360 Is Spouse At Home of Holds** | Is spouse at home of paths считается «spouse at home of holds», если выполняется всё следующее: признак «holds» установлен и признак «spouse at home of is in» установлен. |
-| **DR-361 Makes Home With is in** | Is spouse at home of paths: «makes home with is in» истинно, когда связанный «reasoning» является «in». |
-| **DR-362 Subproperty is on** | Is spouse at home of paths: «subproperty is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-363 Makes Home With Holds** | Is spouse at home of paths считается удовлетворяющим условию «home with holds», если выполняется всё следующее: признак «holds» установлен; признак «spouse at home of is in» установлен; признак «makes home with is in» установлен; признак «subproperty is on» установлен; и path start не равно path end. |
-| **DR-364 Path Start Label** | Is spouse at home of paths: «path start label» — это «subject label» связанного «upper». |
-| **DR-365 Path End Label** | Is spouse at home of paths: «path end label» — это «object label» связанного «upper». |
-| **DR-366 Name** | Is grandparent of paths: «name» вычисляется как path start label, затем « is grandparent of », затем path end label, затем « through », затем middle label. |
-| **DR-367 Path Start** | Is grandparent of paths: «path start» — это «subject» связанного «upper». |
-| **DR-368 Middle** | Is grandparent of paths: «middle» — это «object» связанного «upper». |
-| **DR-369 Lower Start** | Is grandparent of paths: «lower start» — это «subject» связанного «lower». |
-| **DR-370 Path End** | Is grandparent of paths: «path end» — это «object» связанного «lower». |
-| **DR-371 Upper Holds** | Is grandparent of paths: «upper holds» истинно, когда связанный «upper» является «parent of holds». |
-| **DR-372 Lower Holds** | Is grandparent of paths: «lower holds» истинно, когда связанный «lower» является «parent of holds». |
-| **DR-373 Meets** | Is grandparent of paths считается удовлетворяющим условию «», если выполняется всё следующее: middle равно lower start и path start не равно path end. |
-| **DR-374 Chain is on** | Is grandparent of paths: «chain is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-375 Holds** | Is grandparent of paths считается удовлетворяющим условию «», если выполняется всё следующее: признак «meets» установлен; признак «chain is on» установлен; признак «upper holds» установлен; и признак «lower holds» установлен. |
-| **DR-376 Is Grandparent of is in** | Is grandparent of paths: «is grandparent of is in» истинно, когда связанный «reasoning» является «grandparent of is in». |
-| **DR-377 Is Grandparent of Holds** | Is grandparent of paths считается «grandparent of holds», если выполняется всё следующее: признак «holds» установлен и признак «grandparent of is in» установлен. |
-| **DR-378 Path Start Label** | Is grandparent of paths: «path start label» — это «subject label» связанного «upper». |
-| **DR-379 Middle Label** | Is grandparent of paths: «middle label» — это «object label» связанного «upper». |
-| **DR-380 Path End Label** | Is grandparent of paths: «path end label» — это «object label» связанного «lower». |
-| **DR-381 Name** | Is child at home of paths: «name» вычисляется как path start label, затем « is a child at home of », затем path end label. |
-| **DR-382 Path Start** | Is child at home of paths: «path start» — это «object» связанного «upper». |
-| **DR-383 Path End** | Is child at home of paths: «path end» — это «subject» связанного «upper». |
-| **DR-384 Upper Holds** | Is child at home of paths: «upper holds» истинно, когда связанный «upper» является «child of holds reversed». |
-| **DR-385 Meets** | Is child at home of paths считается удовлетворяющим условию «», если path start не равно path end. |
-| **DR-386 Chain is on** | Is child at home of paths: «chain is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-387 Start is Child At Home** | Is child at home of paths: «start is child at home» истинно, когда связанный «path start» является «child at home». |
-| **DR-388 Holds** | Is child at home of paths считается удовлетворяющим условию «», если выполняется всё следующее: признак «meets» установлен; признак «chain is on» установлен; признак «upper holds» установлен; и признак «start is child at home» установлен. |
-| **DR-389 Is Child At Home of is in** | Is child at home of paths: «is child at home of is in» истинно, когда связанный «reasoning» является «child at home of is in». |
-| **DR-390 Is Child At Home of Holds** | Is child at home of paths считается «child at home of holds», если выполняется всё следующее: признак «holds» установлен и признак «child at home of is in» установлен. |
-| **DR-391 Makes Home With is in** | Is child at home of paths: «makes home with is in» истинно, когда связанный «reasoning» является «in». |
-| **DR-392 Subproperty is on** | Is child at home of paths: «subproperty is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-393 Makes Home With Holds** | Is child at home of paths считается удовлетворяющим условию «home with holds», если выполняется всё следующее: признак «holds» установлен; признак «child at home of is in» установлен; признак «makes home with is in» установлен; признак «subproperty is on» установлен; и path start не равно path end. |
-| **DR-394 Path Start Label** | Is child at home of paths: «path start label» — это «object label» связанного «upper». |
-| **DR-395 Path End Label** | Is child at home of paths: «path end label» — это «subject label» связанного «upper». |
+| **DR-351 Name** | Spouse home path: «name» вычисляется как path start label, затем « makes their home with their spouse », затем path end label. |
+| **DR-352 Path Start** | Spouse home path: «path start» — это «subject» связанного «upper». |
+| **DR-353 Path End** | Spouse home path: «path end» — это «object» связанного «upper». |
+| **DR-354 Upper Holds** | Spouse home path: «upper holds» истинно, когда связанный «upper» является «spouse of holds». |
+| **DR-355 Meets** | Spouse home path считается удовлетворяющим условию «», если path start не равно path end. |
+| **DR-356 Chain is on** | Spouse home path: «chain is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-357 Start is Has No Home Stated** | Spouse home path: «start is has no home stated» истинно, когда связанный «path start» является «has no home stated». |
+| **DR-358 Holds** | Spouse home path считается удовлетворяющим условию «», если выполняется всё следующее: признак «meets» установлен; признак «chain is on» установлен; признак «upper holds» установлен; и признак «start is has no home stated» установлен. |
+| **DR-359 Spouse Home is in** | Spouse home path: «spouse home is in» истинно, когда связанный «reasoning» является «in». |
+| **DR-360 Spouse Home Holds** | Spouse home path помечается как «spouse home holds», если выполняется всё следующее: признак «holds» установлен и признак «spouse home is in» установлен. |
+| **DR-361 Home With is in** | Spouse home path: «home with is in» истинно, когда связанный «reasoning» является «in». |
+| **DR-362 Subproperty is on** | Spouse home path: «subproperty is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-363 Home With Holds** | Spouse home path помечается как «home with holds», если выполняется всё следующее: признак «holds» установлен; признак «home with is in» установлен; признак «spouse home is in» установлен; признак «subproperty is on» установлен; и path start не равно path end. |
+| **DR-364 Path Start Label** | Spouse home path: «path start label» — это «subject label» связанного «upper». |
+| **DR-365 Path End Label** | Spouse home path: «path end label» — это «object label» связанного «upper». |
+| **DR-366 Name** | Parent home path: «name» вычисляется как path start label, затем « makes their home with their parent », затем path end label. |
+| **DR-367 Path Start** | Parent home path: «path start» — это «object» связанного «upper». |
+| **DR-368 Path End** | Parent home path: «path end» — это «subject» связанного «upper». |
+| **DR-369 Upper Holds** | Parent home path: «upper holds» истинно, когда связанный «upper» является «child of holds reversed». |
+| **DR-370 Meets** | Parent home path считается удовлетворяющим условию «», если path start не равно path end. |
+| **DR-371 Chain is on** | Parent home path: «chain is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-372 Start is Child At Home** | Parent home path: «start is child at home» истинно, когда связанный «path start» является «child at home». |
+| **DR-373 Holds** | Parent home path считается удовлетворяющим условию «», если выполняется всё следующее: признак «meets» установлен; признак «chain is on» установлен; признак «upper holds» установлен; и признак «start is child at home» установлен. |
+| **DR-374 Parent Home is in** | Parent home path: «parent home is in» истинно, когда связанный «reasoning» является «in». |
+| **DR-375 Parent Home Holds** | Parent home path помечается как «parent home holds», если выполняется всё следующее: признак «holds» установлен и признак «parent home is in» установлен. |
+| **DR-376 Home With is in** | Parent home path: «home with is in» истинно, когда связанный «reasoning» является «in». |
+| **DR-377 Subproperty is on** | Parent home path: «subproperty is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-378 Home With Holds** | Parent home path помечается как «home with holds», если выполняется всё следующее: признак «holds» установлен; признак «home with is in» установлен; признак «parent home is in» установлен; признак «subproperty is on» установлен; и path start не равно path end. |
+| **DR-379 Path Start Label** | Parent home path: «path start label» — это «object label» связанного «upper». |
+| **DR-380 Path End Label** | Parent home path: «path end label» — это «subject label» связанного «upper». |
+| **DR-381 Name** | Is grandparent of paths: «name» вычисляется как path start label, затем « is grandparent of », затем path end label, затем « through », затем middle label. |
+| **DR-382 Path Start** | Is grandparent of paths: «path start» — это «subject» связанного «upper». |
+| **DR-383 Middle** | Is grandparent of paths: «middle» — это «object» связанного «upper». |
+| **DR-384 Lower Start** | Is grandparent of paths: «lower start» — это «subject» связанного «lower». |
+| **DR-385 Path End** | Is grandparent of paths: «path end» — это «object» связанного «lower». |
+| **DR-386 Upper Holds** | Is grandparent of paths: «upper holds» истинно, когда связанный «upper» является «parent of holds». |
+| **DR-387 Lower Holds** | Is grandparent of paths: «lower holds» истинно, когда связанный «lower» является «parent of holds». |
+| **DR-388 Meets** | Is grandparent of paths считается удовлетворяющим условию «», если выполняется всё следующее: middle равно lower start и path start не равно path end. |
+| **DR-389 Chain is on** | Is grandparent of paths: «chain is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-390 Holds** | Is grandparent of paths считается удовлетворяющим условию «», если выполняется всё следующее: признак «meets» установлен; признак «chain is on» установлен; признак «upper holds» установлен; и признак «lower holds» установлен. |
+| **DR-391 Is Grandparent of is in** | Is grandparent of paths: «is grandparent of is in» истинно, когда связанный «reasoning» является «grandparent of is in». |
+| **DR-392 Is Grandparent of Holds** | Is grandparent of paths считается «grandparent of holds», если выполняется всё следующее: признак «holds» установлен и признак «grandparent of is in» установлен. |
+| **DR-393 Path Start Label** | Is grandparent of paths: «path start label» — это «subject label» связанного «upper». |
+| **DR-394 Middle Label** | Is grandparent of paths: «middle label» — это «object label» связанного «upper». |
+| **DR-395 Path End Label** | Is grandparent of paths: «path end label» — это «object label» связанного «lower». |
 | **DR-396 Name** | Lives at path: «name» вычисляется как path start label, затем « lives at », затем path end label, затем « through », затем middle label. |
 | **DR-397 Path Start** | Lives at path: «path start» — это «subject» связанного «upper». |
 | **DR-398 Middle** | Lives at path: «middle» — это «object» связанного «upper». |
 | **DR-399 Lower Start** | Lives at path: «lower start» — это «subject» связанного «lower». |
 | **DR-400 Path End** | Lives at path: «path end» — это «object» связанного «lower». |
-| **DR-401 Upper Holds** | Lives at path: «upper holds» истинно, когда связанный «upper» является «makes home with holds». |
+| **DR-401 Upper Holds** | Lives at path: «upper holds» истинно, когда связанный «upper» является «home with holds». |
 | **DR-402 Lower Holds** | Lives at path: «lower holds» истинно, когда связанный «lower» имеет «home holds». |
 | **DR-403 Meets** | Lives at path считается удовлетворяющим условию «», если выполняется всё следующее: middle равно lower start и path start не равно path end. |
 | **DR-404 Chain is on** | Lives at path: «chain is on» истинно, когда связанный «reasoning» является «on». |
@@ -1777,34 +1777,6 @@ _Колонка выражения — определение правила в 
 | **IsAncestorOfLinks.IsAncestorOfIsStatedAndIn** | формула | `And(IsStated, IsAncestorOfIsIn)` |
 | **IsAncestorOfLinks.ConclusionCount** | формула | `If(IsAncestorOfIsConcluded, 1, 0)` |
 | **IsAncestorOfLinks.StatedCount** | формула | `If(IsAncestorOfIsStatedAndIn, 1, 0)` |
-| **IsChildAtHomeOfLinks.Name** | формула | `Concat(SubjectLabel, " is a child at home of ", ObjectLabel)` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfIsIn** | подстановка | `Lookup(Reasoning.IsChildAtHomeOfIsIn via Reasoning)` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfStatedHere** | формула | `If(And(IsStated, IsChildAtHomeOfIsIn), True())` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfFromIsChildAtHomeOfPathsCount** | свёртка | `Count(IsChildAtHomeOfPaths via PathStart)` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfHolds** | формула | `If(Or(IsChildAtHomeOfStatedHere, IsChildAtHomeOfFromIsChildAtHomeOfPathsCount > 0), True())` |
-| **IsChildAtHomeOfLinks.MakesHomeWithIsIn** | подстановка | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **IsChildAtHomeOfLinks.SubpropertyIsOn** | подстановка | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **IsChildAtHomeOfLinks.MakesHomeWithHolds** | формула | `If(And(IsStated, IsChildAtHomeOfIsIn, MakesHomeWithIsIn, SubpropertyIsOn, Subject <> Object), True())` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfIsConcluded** | формула | `If(And(IsChildAtHomeOfHolds, Not(IsStated)), True())` |
-| **IsChildAtHomeOfLinks.SubjectLabel** | подстановка | `Lookup(Individuals.Name via Subject)` |
-| **IsChildAtHomeOfLinks.ObjectLabel** | подстановка | `Lookup(Individuals.Name via Object)` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfIsStatedAndIn** | формула | `And(IsStated, IsChildAtHomeOfIsIn)` |
-| **IsChildAtHomeOfLinks.ConclusionCount** | формула | `If(IsChildAtHomeOfIsConcluded, 1, 0)` |
-| **IsChildAtHomeOfLinks.StatedCount** | формула | `If(IsChildAtHomeOfIsStatedAndIn, 1, 0)` |
-| **IsSpouseAtHomeOfLinks.Name** | формула | `Concat(SubjectLabel, " is a spouse at home of ", ObjectLabel)` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsIn** | подстановка | `Lookup(Reasoning.IsSpouseAtHomeOfIsIn via Reasoning)` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfStatedHere** | формула | `If(And(IsStated, IsSpouseAtHomeOfIsIn), True())` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfFromIsSpouseAtHomeOfPathsCount** | свёртка | `Count(IsSpouseAtHomeOfPaths via PathStart)` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfHolds** | формула | `If(Or(IsSpouseAtHomeOfStatedHere, IsSpouseAtHomeOfFromIsSpouseAtHomeOfPathsCount > 0), True())` |
-| **IsSpouseAtHomeOfLinks.MakesHomeWithIsIn** | подстановка | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **IsSpouseAtHomeOfLinks.SubpropertyIsOn** | подстановка | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **IsSpouseAtHomeOfLinks.MakesHomeWithHolds** | формула | `If(And(IsStated, IsSpouseAtHomeOfIsIn, MakesHomeWithIsIn, SubpropertyIsOn, Subject <> Object), True())` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsConcluded** | формула | `If(And(IsSpouseAtHomeOfHolds, Not(IsStated)), True())` |
-| **IsSpouseAtHomeOfLinks.SubjectLabel** | подстановка | `Lookup(Individuals.Name via Subject)` |
-| **IsSpouseAtHomeOfLinks.ObjectLabel** | подстановка | `Lookup(Individuals.Name via Object)` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsStatedAndIn** | формула | `And(IsStated, IsSpouseAtHomeOfIsIn)` |
-| **IsSpouseAtHomeOfLinks.ConclusionCount** | формула | `If(IsSpouseAtHomeOfIsConcluded, 1, 0)` |
-| **IsSpouseAtHomeOfLinks.StatedCount** | формула | `If(IsSpouseAtHomeOfIsStatedAndIn, 1, 0)` |
 | **LivesAtLinks.Name** | формула | `Concat(SubjectLabel, " lives at ", ObjectLabel)` |
 | **LivesAtLinks.LivesAtIsIn** | подстановка | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
 | **LivesAtLinks.LivesAtStatedHere** | формула | `If(And(IsStated, LivesAtIsIn), True())` |
@@ -1817,6 +1789,34 @@ _Колонка выражения — определение правила в 
 | **LivesAtLinks.LivesAtIsStatedAndIn** | формула | `And(IsStated, LivesAtIsIn)` |
 | **LivesAtLinks.ConclusionCount** | формула | `If(LivesAtIsConcluded, 1, 0)` |
 | **LivesAtLinks.StatedCount** | формула | `If(LivesAtIsStatedAndIn, 1, 0)` |
+| **ParentHomeLinks.Name** | формула | `Concat(SubjectLabel, " makes their home with their parent ", ObjectLabel)` |
+| **ParentHomeLinks.ParentHomeIsIn** | подстановка | `Lookup(Reasoning.ParentHomeIsIn via Reasoning)` |
+| **ParentHomeLinks.ParentHomeStatedHere** | формула | `If(And(IsStated, ParentHomeIsIn), True())` |
+| **ParentHomeLinks.ParentHomeFromParentHomePathsCount** | свёртка | `Count(ParentHomePaths via PathStart)` |
+| **ParentHomeLinks.ParentHomeHolds** | формула | `If(Or(ParentHomeStatedHere, ParentHomeFromParentHomePathsCount > 0), True())` |
+| **ParentHomeLinks.HomeWithIsIn** | подстановка | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **ParentHomeLinks.SubpropertyIsOn** | подстановка | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **ParentHomeLinks.HomeWithHolds** | формула | `If(And(IsStated, HomeWithIsIn, ParentHomeIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **ParentHomeLinks.ParentHomeIsConcluded** | формула | `If(And(ParentHomeHolds, Not(IsStated)), True())` |
+| **ParentHomeLinks.SubjectLabel** | подстановка | `Lookup(Individuals.Name via Subject)` |
+| **ParentHomeLinks.ObjectLabel** | подстановка | `Lookup(Individuals.Name via Object)` |
+| **ParentHomeLinks.ParentHomeIsStatedAndIn** | формула | `And(IsStated, ParentHomeIsIn)` |
+| **ParentHomeLinks.ConclusionCount** | формула | `If(ParentHomeIsConcluded, 1, 0)` |
+| **ParentHomeLinks.StatedCount** | формула | `If(ParentHomeIsStatedAndIn, 1, 0)` |
+| **SpouseHomeLinks.Name** | формула | `Concat(SubjectLabel, " makes their home with their spouse ", ObjectLabel)` |
+| **SpouseHomeLinks.SpouseHomeIsIn** | подстановка | `Lookup(Reasoning.SpouseHomeIsIn via Reasoning)` |
+| **SpouseHomeLinks.SpouseHomeStatedHere** | формула | `If(And(IsStated, SpouseHomeIsIn), True())` |
+| **SpouseHomeLinks.SpouseHomeFromSpouseHomePathsCount** | свёртка | `Count(SpouseHomePaths via PathStart)` |
+| **SpouseHomeLinks.SpouseHomeHolds** | формула | `If(Or(SpouseHomeStatedHere, SpouseHomeFromSpouseHomePathsCount > 0), True())` |
+| **SpouseHomeLinks.HomeWithIsIn** | подстановка | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **SpouseHomeLinks.SubpropertyIsOn** | подстановка | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **SpouseHomeLinks.HomeWithHolds** | формула | `If(And(IsStated, HomeWithIsIn, SpouseHomeIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **SpouseHomeLinks.SpouseHomeIsConcluded** | формула | `If(And(SpouseHomeHolds, Not(IsStated)), True())` |
+| **SpouseHomeLinks.SubjectLabel** | подстановка | `Lookup(Individuals.Name via Subject)` |
+| **SpouseHomeLinks.ObjectLabel** | подстановка | `Lookup(Individuals.Name via Object)` |
+| **SpouseHomeLinks.SpouseHomeIsStatedAndIn** | формула | `And(IsStated, SpouseHomeIsIn)` |
+| **SpouseHomeLinks.ConclusionCount** | формула | `If(SpouseHomeIsConcluded, 1, 0)` |
+| **SpouseHomeLinks.StatedCount** | формула | `If(SpouseHomeIsStatedAndIn, 1, 0)` |
 | **IsGrandparentOfLinks.Name** | формула | `Concat(SubjectLabel, " is grandparent of ", ObjectLabel)` |
 | **IsGrandparentOfLinks.IsGrandparentOfIsIn** | подстановка | `Lookup(Reasoning.IsGrandparentOfIsIn via Reasoning)` |
 | **IsGrandparentOfLinks.IsGrandparentOfStatedHere** | формула | `If(And(IsStated, IsGrandparentOfIsIn), True())` |
@@ -1852,6 +1852,23 @@ _Колонка выражения — определение правила в 
 | **TeachesAtLinks.TeachesAtIsStatedAndIn** | формула | `And(IsStated, TeachesAtIsIn)` |
 | **TeachesAtLinks.ConclusionCount** | формула | `If(TeachesAtIsConcluded, 1, 0)` |
 | **TeachesAtLinks.StatedCount** | формула | `If(TeachesAtIsStatedAndIn, 1, 0)` |
+| **HomeWithLinks.Name** | формула | `Concat(SubjectLabel, " makes their home with ", ObjectLabel)` |
+| **HomeWithLinks.HomeWithIsIn** | подстановка | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **HomeWithLinks.HomeWithStatedHere** | формула | `If(And(IsStated, HomeWithIsIn), True())` |
+| **HomeWithLinks.HomeWithFromParentHomeLinksCount** | свёртка | `Count(ParentHomeLinks via Subject)` |
+| **HomeWithLinks.HomeWithFromParentHomePathsCount** | свёртка | `Count(ParentHomePaths via PathStart)` |
+| **HomeWithLinks.HomeWithFromSpouseHomeLinksCount** | свёртка | `Count(SpouseHomeLinks via Subject)` |
+| **HomeWithLinks.HomeWithFromSpouseHomePathsCount** | свёртка | `Count(SpouseHomePaths via PathStart)` |
+| **HomeWithLinks.HoldsDirectly** | формула | `If(Or(HomeWithStatedHere, HomeWithFromParentHomeLinksCount > 0, HomeWithFromParentHomePathsCount > 0, HomeWithFromSpouseHomeLinksCount > 0, HomeWithFromSpouseHomePathsCount > 0), True())` |
+| **HomeWithLinks.HomeWithReachCount** | свёртка | `Count(vw_home_with_links_closure_where_holds_directly via FromId)` |
+| **HomeWithLinks.TransitiveIsOn** | подстановка | `Lookup(Reasoning.TransitiveIsOn via Reasoning)` |
+| **HomeWithLinks.HomeWithHolds** | формула | `If(Or(HoldsDirectly, And(TransitiveIsOn, HomeWithReachCount > 0)), True())` |
+| **HomeWithLinks.HomeWithIsConcluded** | формула | `If(And(HomeWithHolds, Not(IsStated)), True())` |
+| **HomeWithLinks.SubjectLabel** | подстановка | `Lookup(Individuals.Name via Subject)` |
+| **HomeWithLinks.ObjectLabel** | подстановка | `Lookup(Individuals.Name via Object)` |
+| **HomeWithLinks.HomeWithIsStatedAndIn** | формула | `And(IsStated, HomeWithIsIn)` |
+| **HomeWithLinks.ConclusionCount** | формула | `If(HomeWithIsConcluded, 1, 0)` |
+| **HomeWithLinks.StatedCount** | формула | `If(HomeWithIsStatedAndIn, 1, 0)` |
 | **IsClassmateOfLinks.Name** | формула | `Concat(SubjectLabel, " is classmate of ", ObjectLabel)` |
 | **IsClassmateOfLinks.IsClassmateOfIsIn** | подстановка | `Lookup(Reasoning.IsClassmateOfIsIn via Reasoning)` |
 | **IsClassmateOfLinks.IsClassmateOfStatedHere** | формула | `If(And(IsStated, IsClassmateOfIsIn), True())` |
@@ -1865,23 +1882,6 @@ _Колонка выражения — определение правила в 
 | **IsClassmateOfLinks.IsClassmateOfIsStatedAndIn** | формула | `And(IsStated, IsClassmateOfIsIn)` |
 | **IsClassmateOfLinks.ConclusionCount** | формула | `If(IsClassmateOfIsConcluded, 1, 0)` |
 | **IsClassmateOfLinks.StatedCount** | формула | `If(IsClassmateOfIsStatedAndIn, 1, 0)` |
-| **MakesHomeWithLinks.Name** | формула | `Concat(SubjectLabel, " makes their home with ", ObjectLabel)` |
-| **MakesHomeWithLinks.MakesHomeWithIsIn** | подстановка | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **MakesHomeWithLinks.MakesHomeWithStatedHere** | формула | `If(And(IsStated, MakesHomeWithIsIn), True())` |
-| **MakesHomeWithLinks.MakesHomeWithFromIsChildAtHomeOfLinksCount** | свёртка | `Count(IsChildAtHomeOfLinks via Subject)` |
-| **MakesHomeWithLinks.MakesHomeWithFromIsChildAtHomeOfPathsCount** | свёртка | `Count(IsChildAtHomeOfPaths via PathStart)` |
-| **MakesHomeWithLinks.MakesHomeWithFromIsSpouseAtHomeOfLinksCount** | свёртка | `Count(IsSpouseAtHomeOfLinks via Subject)` |
-| **MakesHomeWithLinks.MakesHomeWithFromIsSpouseAtHomeOfPathsCount** | свёртка | `Count(IsSpouseAtHomeOfPaths via PathStart)` |
-| **MakesHomeWithLinks.HoldsDirectly** | формула | `If(Or(MakesHomeWithStatedHere, MakesHomeWithFromIsChildAtHomeOfLinksCount > 0, MakesHomeWithFromIsChildAtHomeOfPathsCount > 0, MakesHomeWithFromIsSpouseAtHomeOfLinksCount > 0, MakesHomeWithFromIsSpouseAtHomeOfPathsCount > 0), True())` |
-| **MakesHomeWithLinks.MakesHomeWithReachCount** | свёртка | `Count(vw_makes_home_with_links_closure_where_holds_directly via FromId)` |
-| **MakesHomeWithLinks.TransitiveIsOn** | подстановка | `Lookup(Reasoning.TransitiveIsOn via Reasoning)` |
-| **MakesHomeWithLinks.MakesHomeWithHolds** | формула | `If(Or(HoldsDirectly, And(TransitiveIsOn, MakesHomeWithReachCount > 0)), True())` |
-| **MakesHomeWithLinks.MakesHomeWithIsConcluded** | формула | `If(And(MakesHomeWithHolds, Not(IsStated)), True())` |
-| **MakesHomeWithLinks.SubjectLabel** | подстановка | `Lookup(Individuals.Name via Subject)` |
-| **MakesHomeWithLinks.ObjectLabel** | подстановка | `Lookup(Individuals.Name via Object)` |
-| **MakesHomeWithLinks.MakesHomeWithIsStatedAndIn** | формула | `And(IsStated, MakesHomeWithIsIn)` |
-| **MakesHomeWithLinks.ConclusionCount** | формула | `If(MakesHomeWithIsConcluded, 1, 0)` |
-| **MakesHomeWithLinks.StatedCount** | формула | `If(MakesHomeWithIsStatedAndIn, 1, 0)` |
 | **PlaysAtLinks.Name** | формула | `Concat(SubjectLabel, " plays at ", ObjectLabel)` |
 | **PlaysAtLinks.PlaysAtIsIn** | подстановка | `Lookup(Reasoning.PlaysAtIsIn via Reasoning)` |
 | **PlaysAtLinks.PlaysAtHolds** | формула | `If(And(IsStated, PlaysAtIsIn), True())` |
@@ -1905,13 +1905,13 @@ _Колонка выражения — определение правила в 
 | **Reasoning.AttendsLinksStatedCount** | свёртка | `Sum(AttendsLinks.StatedCount via Reasoning)` |
 | **Reasoning.HasHomeLinksConclusionCount** | свёртка | `Sum(HasHomeLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.HasHomeLinksStatedCount** | свёртка | `Sum(HasHomeLinks.StatedCount via Reasoning)` |
+| **Reasoning.HomeWithLinksConclusionCount** | свёртка | `Sum(HomeWithLinks.ConclusionCount via Reasoning)` |
+| **Reasoning.HomeWithLinksStatedCount** | свёртка | `Sum(HomeWithLinks.StatedCount via Reasoning)` |
 | **Reasoning.IndividualsConclusionCount** | свёртка | `Sum(Individuals.ConclusionCount via Reasoning)` |
 | **Reasoning.IndividualsContradictionCount** | свёртка | `Sum(Individuals.ContradictionCount via Reasoning)` |
 | **Reasoning.IndividualsStatedCount** | свёртка | `Sum(Individuals.StatedCount via Reasoning)` |
 | **Reasoning.IsAncestorOfLinksConclusionCount** | свёртка | `Sum(IsAncestorOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsAncestorOfLinksStatedCount** | свёртка | `Sum(IsAncestorOfLinks.StatedCount via Reasoning)` |
-| **Reasoning.IsChildAtHomeOfLinksConclusionCount** | свёртка | `Sum(IsChildAtHomeOfLinks.ConclusionCount via Reasoning)` |
-| **Reasoning.IsChildAtHomeOfLinksStatedCount** | свёртка | `Sum(IsChildAtHomeOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsClassmateOfLinksConclusionCount** | свёртка | `Sum(IsClassmateOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsClassmateOfLinksStatedCount** | свёртка | `Sum(IsClassmateOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsFriendOfLinksConclusionCount** | свёртка | `Sum(IsFriendOfLinks.ConclusionCount via Reasoning)` |
@@ -1923,16 +1923,16 @@ _Колонка выражения — определение правила в 
 | **Reasoning.IsParentOfLinksStatedCount** | свёртка | `Sum(IsParentOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsSiblingOfLinksConclusionCount** | свёртка | `Sum(IsSiblingOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsSiblingOfLinksStatedCount** | свёртка | `Sum(IsSiblingOfLinks.StatedCount via Reasoning)` |
-| **Reasoning.IsSpouseAtHomeOfLinksConclusionCount** | свёртка | `Sum(IsSpouseAtHomeOfLinks.ConclusionCount via Reasoning)` |
-| **Reasoning.IsSpouseAtHomeOfLinksStatedCount** | свёртка | `Sum(IsSpouseAtHomeOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsSpouseOfLinksConclusionCount** | свёртка | `Sum(IsSpouseOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsSpouseOfLinksStatedCount** | свёртка | `Sum(IsSpouseOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.LivesAtLinksConclusionCount** | свёртка | `Sum(LivesAtLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.LivesAtLinksStatedCount** | свёртка | `Sum(LivesAtLinks.StatedCount via Reasoning)` |
-| **Reasoning.MakesHomeWithLinksConclusionCount** | свёртка | `Sum(MakesHomeWithLinks.ConclusionCount via Reasoning)` |
-| **Reasoning.MakesHomeWithLinksStatedCount** | свёртка | `Sum(MakesHomeWithLinks.StatedCount via Reasoning)` |
+| **Reasoning.ParentHomeLinksConclusionCount** | свёртка | `Sum(ParentHomeLinks.ConclusionCount via Reasoning)` |
+| **Reasoning.ParentHomeLinksStatedCount** | свёртка | `Sum(ParentHomeLinks.StatedCount via Reasoning)` |
 | **Reasoning.PlaysAtLinksConclusionCount** | свёртка | `Sum(PlaysAtLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.PlaysAtLinksStatedCount** | свёртка | `Sum(PlaysAtLinks.StatedCount via Reasoning)` |
+| **Reasoning.SpouseHomeLinksConclusionCount** | свёртка | `Sum(SpouseHomeLinks.ConclusionCount via Reasoning)` |
+| **Reasoning.SpouseHomeLinksStatedCount** | свёртка | `Sum(SpouseHomeLinks.StatedCount via Reasoning)` |
 | **Reasoning.TeachesAtLinksConclusionCount** | свёртка | `Sum(TeachesAtLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.TeachesAtLinksStatedCount** | свёртка | `Sum(TeachesAtLinks.StatedCount via Reasoning)` |
 | **Reasoning.TeachesLinksConclusionCount** | свёртка | `Sum(TeachesLinks.ConclusionCount via Reasoning)` |
@@ -1951,26 +1951,41 @@ _Колонка выражения — определение правила в 
 | **Reasoning.SchoolMemberCount** | свёртка | `Count(Individuals via Reasoning)` |
 | **Reasoning.StudentMemberCount** | свёртка | `Count(Individuals via Reasoning)` |
 | **Reasoning.TeacherMemberCount** | свёртка | `Count(Individuals via Reasoning)` |
-| **Reasoning.CountOfStatedFacts** | формула | `AttendsLinksStatedCount + HasHomeLinksStatedCount + IndividualsStatedCount + IsAncestorOfLinksStatedCount + IsChildAtHomeOfLinksStatedCount + IsClassmateOfLinksStatedCount + IsFriendOfLinksStatedCount + IsGrandparentOfLinksStatedCount + IsParentOfLinksStatedCount + IsSiblingOfLinksStatedCount + IsSpouseAtHomeOfLinksStatedCount + IsSpouseOfLinksStatedCount + LivesAtLinksStatedCount + MakesHomeWithLinksStatedCount + PlaysAtLinksStatedCount + TeachesAtLinksStatedCount + TeachesLinksStatedCount` |
-| **Reasoning.CountOfConclusions** | формула | `AttendsLinksConclusionCount + HasHomeLinksConclusionCount + IndividualsConclusionCount + IsAncestorOfLinksConclusionCount + IsChildAtHomeOfLinksConclusionCount + IsClassmateOfLinksConclusionCount + IsFriendOfLinksConclusionCount + IsGrandparentOfLinksConclusionCount + IsParentOfLinksConclusionCount + IsSiblingOfLinksConclusionCount + IsSpouseAtHomeOfLinksConclusionCount + IsSpouseOfLinksConclusionCount + LivesAtLinksConclusionCount + MakesHomeWithLinksConclusionCount + PlaysAtLinksConclusionCount + TeachesAtLinksConclusionCount + TeachesLinksConclusionCount` |
+| **Reasoning.CountOfStatedFacts** | формула | `AttendsLinksStatedCount + HasHomeLinksStatedCount + HomeWithLinksStatedCount + IndividualsStatedCount + IsAncestorOfLinksStatedCount + IsClassmateOfLinksStatedCount + IsFriendOfLinksStatedCount + IsGrandparentOfLinksStatedCount + IsParentOfLinksStatedCount + IsSiblingOfLinksStatedCount + IsSpouseOfLinksStatedCount + LivesAtLinksStatedCount + ParentHomeLinksStatedCount + PlaysAtLinksStatedCount + SpouseHomeLinksStatedCount + TeachesAtLinksStatedCount + TeachesLinksStatedCount` |
+| **Reasoning.CountOfConclusions** | формула | `AttendsLinksConclusionCount + HasHomeLinksConclusionCount + HomeWithLinksConclusionCount + IndividualsConclusionCount + IsAncestorOfLinksConclusionCount + IsClassmateOfLinksConclusionCount + IsFriendOfLinksConclusionCount + IsGrandparentOfLinksConclusionCount + IsParentOfLinksConclusionCount + IsSiblingOfLinksConclusionCount + IsSpouseOfLinksConclusionCount + LivesAtLinksConclusionCount + ParentHomeLinksConclusionCount + PlaysAtLinksConclusionCount + SpouseHomeLinksConclusionCount + TeachesAtLinksConclusionCount + TeachesLinksConclusionCount` |
 | **Reasoning.CountOfContradictions** | формула | `IndividualsContradictionCount + IsParentOfLinksContradictionCount` |
 | **Reasoning.CountOfViolations** | формула | `0` |
 | **Reasoning.IsConsistent** | формула | `And(CountOfContradictions = 0, CountOfViolations = 0)` |
-| **IsSpouseAtHomeOfPaths.Name** | формула | `Concat(PathStartLabel, " is a spouse at home of ", PathEndLabel)` |
-| **IsSpouseAtHomeOfPaths.PathStart** | подстановка | `Lookup(IsSpouseOfLinks.Subject via Upper)` |
-| **IsSpouseAtHomeOfPaths.PathEnd** | подстановка | `Lookup(IsSpouseOfLinks.Object via Upper)` |
-| **IsSpouseAtHomeOfPaths.UpperHolds** | подстановка | `Lookup(IsSpouseOfLinks.IsSpouseOfHolds via Upper)` |
-| **IsSpouseAtHomeOfPaths.Meets** | формула | `PathStart <> PathEnd` |
-| **IsSpouseAtHomeOfPaths.ChainIsOn** | подстановка | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
-| **IsSpouseAtHomeOfPaths.StartIsHasNoHomeStated** | подстановка | `Lookup(Individuals.IsHasNoHomeStated via PathStart)` |
-| **IsSpouseAtHomeOfPaths.Holds** | формула | `If(And(Meets, ChainIsOn, UpperHolds, StartIsHasNoHomeStated), True())` |
-| **IsSpouseAtHomeOfPaths.IsSpouseAtHomeOfIsIn** | подстановка | `Lookup(Reasoning.IsSpouseAtHomeOfIsIn via Reasoning)` |
-| **IsSpouseAtHomeOfPaths.IsSpouseAtHomeOfHolds** | формула | `If(And(Holds, IsSpouseAtHomeOfIsIn), True())` |
-| **IsSpouseAtHomeOfPaths.MakesHomeWithIsIn** | подстановка | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **IsSpouseAtHomeOfPaths.SubpropertyIsOn** | подстановка | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **IsSpouseAtHomeOfPaths.MakesHomeWithHolds** | формула | `If(And(Holds, IsSpouseAtHomeOfIsIn, MakesHomeWithIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
-| **IsSpouseAtHomeOfPaths.PathStartLabel** | подстановка | `Lookup(IsSpouseOfLinks.SubjectLabel via Upper)` |
-| **IsSpouseAtHomeOfPaths.PathEndLabel** | подстановка | `Lookup(IsSpouseOfLinks.ObjectLabel via Upper)` |
+| **SpouseHomePaths.Name** | формула | `Concat(PathStartLabel, " makes their home with their spouse ", PathEndLabel)` |
+| **SpouseHomePaths.PathStart** | подстановка | `Lookup(IsSpouseOfLinks.Subject via Upper)` |
+| **SpouseHomePaths.PathEnd** | подстановка | `Lookup(IsSpouseOfLinks.Object via Upper)` |
+| **SpouseHomePaths.UpperHolds** | подстановка | `Lookup(IsSpouseOfLinks.IsSpouseOfHolds via Upper)` |
+| **SpouseHomePaths.Meets** | формула | `PathStart <> PathEnd` |
+| **SpouseHomePaths.ChainIsOn** | подстановка | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
+| **SpouseHomePaths.StartIsHasNoHomeStated** | подстановка | `Lookup(Individuals.IsHasNoHomeStated via PathStart)` |
+| **SpouseHomePaths.Holds** | формула | `If(And(Meets, ChainIsOn, UpperHolds, StartIsHasNoHomeStated), True())` |
+| **SpouseHomePaths.SpouseHomeIsIn** | подстановка | `Lookup(Reasoning.SpouseHomeIsIn via Reasoning)` |
+| **SpouseHomePaths.SpouseHomeHolds** | формула | `If(And(Holds, SpouseHomeIsIn), True())` |
+| **SpouseHomePaths.HomeWithIsIn** | подстановка | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **SpouseHomePaths.SubpropertyIsOn** | подстановка | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **SpouseHomePaths.HomeWithHolds** | формула | `If(And(Holds, HomeWithIsIn, SpouseHomeIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
+| **SpouseHomePaths.PathStartLabel** | подстановка | `Lookup(IsSpouseOfLinks.SubjectLabel via Upper)` |
+| **SpouseHomePaths.PathEndLabel** | подстановка | `Lookup(IsSpouseOfLinks.ObjectLabel via Upper)` |
+| **ParentHomePaths.Name** | формула | `Concat(PathStartLabel, " makes their home with their parent ", PathEndLabel)` |
+| **ParentHomePaths.PathStart** | подстановка | `Lookup(IsParentOfLinks.Object via Upper)` |
+| **ParentHomePaths.PathEnd** | подстановка | `Lookup(IsParentOfLinks.Subject via Upper)` |
+| **ParentHomePaths.UpperHolds** | подстановка | `Lookup(IsParentOfLinks.IsChildOfHoldsReversed via Upper)` |
+| **ParentHomePaths.Meets** | формула | `PathStart <> PathEnd` |
+| **ParentHomePaths.ChainIsOn** | подстановка | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
+| **ParentHomePaths.StartIsChildAtHome** | подстановка | `Lookup(Individuals.IsChildAtHome via PathStart)` |
+| **ParentHomePaths.Holds** | формула | `If(And(Meets, ChainIsOn, UpperHolds, StartIsChildAtHome), True())` |
+| **ParentHomePaths.ParentHomeIsIn** | подстановка | `Lookup(Reasoning.ParentHomeIsIn via Reasoning)` |
+| **ParentHomePaths.ParentHomeHolds** | формула | `If(And(Holds, ParentHomeIsIn), True())` |
+| **ParentHomePaths.HomeWithIsIn** | подстановка | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **ParentHomePaths.SubpropertyIsOn** | подстановка | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **ParentHomePaths.HomeWithHolds** | формула | `If(And(Holds, HomeWithIsIn, ParentHomeIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
+| **ParentHomePaths.PathStartLabel** | подстановка | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
+| **ParentHomePaths.PathEndLabel** | подстановка | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
 | **IsGrandparentOfPaths.Name** | формула | `Concat(PathStartLabel, " is grandparent of ", PathEndLabel, " through ", MiddleLabel)` |
 | **IsGrandparentOfPaths.PathStart** | подстановка | `Lookup(IsParentOfLinks.Subject via Upper)` |
 | **IsGrandparentOfPaths.Middle** | подстановка | `Lookup(IsParentOfLinks.Object via Upper)` |
@@ -1986,35 +2001,20 @@ _Колонка выражения — определение правила в 
 | **IsGrandparentOfPaths.PathStartLabel** | подстановка | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
 | **IsGrandparentOfPaths.MiddleLabel** | подстановка | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
 | **IsGrandparentOfPaths.PathEndLabel** | подстановка | `Lookup(IsParentOfLinks.ObjectLabel via Lower)` |
-| **IsChildAtHomeOfPaths.Name** | формула | `Concat(PathStartLabel, " is a child at home of ", PathEndLabel)` |
-| **IsChildAtHomeOfPaths.PathStart** | подстановка | `Lookup(IsParentOfLinks.Object via Upper)` |
-| **IsChildAtHomeOfPaths.PathEnd** | подстановка | `Lookup(IsParentOfLinks.Subject via Upper)` |
-| **IsChildAtHomeOfPaths.UpperHolds** | подстановка | `Lookup(IsParentOfLinks.IsChildOfHoldsReversed via Upper)` |
-| **IsChildAtHomeOfPaths.Meets** | формула | `PathStart <> PathEnd` |
-| **IsChildAtHomeOfPaths.ChainIsOn** | подстановка | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
-| **IsChildAtHomeOfPaths.StartIsChildAtHome** | подстановка | `Lookup(Individuals.IsChildAtHome via PathStart)` |
-| **IsChildAtHomeOfPaths.Holds** | формула | `If(And(Meets, ChainIsOn, UpperHolds, StartIsChildAtHome), True())` |
-| **IsChildAtHomeOfPaths.IsChildAtHomeOfIsIn** | подстановка | `Lookup(Reasoning.IsChildAtHomeOfIsIn via Reasoning)` |
-| **IsChildAtHomeOfPaths.IsChildAtHomeOfHolds** | формула | `If(And(Holds, IsChildAtHomeOfIsIn), True())` |
-| **IsChildAtHomeOfPaths.MakesHomeWithIsIn** | подстановка | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **IsChildAtHomeOfPaths.SubpropertyIsOn** | подстановка | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **IsChildAtHomeOfPaths.MakesHomeWithHolds** | формула | `If(And(Holds, IsChildAtHomeOfIsIn, MakesHomeWithIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
-| **IsChildAtHomeOfPaths.PathStartLabel** | подстановка | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
-| **IsChildAtHomeOfPaths.PathEndLabel** | подстановка | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
 | **LivesAtPaths.Name** | формула | `Concat(PathStartLabel, " lives at ", PathEndLabel, " through ", MiddleLabel)` |
-| **LivesAtPaths.PathStart** | подстановка | `Lookup(MakesHomeWithLinks.Subject via Upper)` |
-| **LivesAtPaths.Middle** | подстановка | `Lookup(MakesHomeWithLinks.Object via Upper)` |
+| **LivesAtPaths.PathStart** | подстановка | `Lookup(HomeWithLinks.Subject via Upper)` |
+| **LivesAtPaths.Middle** | подстановка | `Lookup(HomeWithLinks.Object via Upper)` |
 | **LivesAtPaths.LowerStart** | подстановка | `Lookup(HasHomeLinks.Subject via Lower)` |
 | **LivesAtPaths.PathEnd** | подстановка | `Lookup(HasHomeLinks.Object via Lower)` |
-| **LivesAtPaths.UpperHolds** | подстановка | `Lookup(MakesHomeWithLinks.MakesHomeWithHolds via Upper)` |
+| **LivesAtPaths.UpperHolds** | подстановка | `Lookup(HomeWithLinks.HomeWithHolds via Upper)` |
 | **LivesAtPaths.LowerHolds** | подстановка | `Lookup(HasHomeLinks.HasHomeHolds via Lower)` |
 | **LivesAtPaths.Meets** | формула | `And(Middle = LowerStart, PathStart <> PathEnd)` |
 | **LivesAtPaths.ChainIsOn** | подстановка | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
 | **LivesAtPaths.Holds** | формула | `If(And(Meets, ChainIsOn, UpperHolds, LowerHolds), True())` |
 | **LivesAtPaths.LivesAtIsIn** | подстановка | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
 | **LivesAtPaths.LivesAtHolds** | формула | `If(And(Holds, LivesAtIsIn), True())` |
-| **LivesAtPaths.PathStartLabel** | подстановка | `Lookup(MakesHomeWithLinks.SubjectLabel via Upper)` |
-| **LivesAtPaths.MiddleLabel** | подстановка | `Lookup(MakesHomeWithLinks.ObjectLabel via Upper)` |
+| **LivesAtPaths.PathStartLabel** | подстановка | `Lookup(HomeWithLinks.SubjectLabel via Upper)` |
+| **LivesAtPaths.MiddleLabel** | подстановка | `Lookup(HomeWithLinks.ObjectLabel via Upper)` |
 | **LivesAtPaths.PathEndLabel** | подстановка | `Lookup(HasHomeLinks.ObjectLabel via Lower)` |
 | **TeachesAtPaths.Name** | формула | `Concat(PathStartLabel, " teaches at ", PathEndLabel, " through ", MiddleLabel)` |
 | **TeachesAtPaths.PathStart** | подстановка | `Lookup(TeachesLinks.Subject via Upper)` |

@@ -343,75 +343,6 @@ _ƒ تدل على عمود محسوب._
 
 | المصطلح | الوصف | تعليق توضيحي |
 |------|-------------|-------------------|
-| **Is Child At Home of Links** | isChildAtHomeOf: one row per pair it links. | — |
-| Name | يُحسب على النحو الآتي: حقل «subject label»، ثم « is a child at home of »، ثم حقل «object label». | _The row in words._ |
-| Subject | سمة معرّفة. | — |
-| Object | سمة معرّفة. | — |
-| Is Stated | سمة معرّفة. | — |
-| Reasoning | سمة معرّفة. | _The row of Reasoning this row reads its switches from._ |
-| Is Child At Home of is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «child at home of is in». | _Whether isChildAtHomeOf is part of the ontology._ |
-| Is Child At Home of Stated Here | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «child at home of is in» مفعّلة. | _TRUE when this row states isChildAtHomeOf from Subject to Object._ |
-| Is Child At Home of From is Child At Home of Paths Count | عدد سجلات «is child at home of paths» المرتبطة بسجل «is child at home of links». | _How many rows of IsChildAtHomeOfPaths make isChildAtHomeOf true between this row's two ends._ |
-| Is Child At Home of Holds | صحيح إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «child at home of stated here» مفعّلة أو حقل «is child at home of from is child at home of paths count» أكبر من 0. | _TRUE when isChildAtHomeOf holds from Subject to Object: stated here, or made true by a row of another table._ |
-| Makes Home With is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «in». | _Whether makesHomeWith is part of the ontology._ |
-| Subproperty is on | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «on». | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Makes Home With Holds | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة، وعلامة «child at home of is in» مفعّلة، وعلامة «makes home with is in» مفعّلة، وعلامة «subproperty is on» مفعّلة، وحقل «subject» لا يساوي حقل «object». | _TRUE when this row makes makesHomeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
-| Is Child At Home of is Concluded | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «child at home of holds» مفعّلة وعلامة «stated» غير مفعّلة. | _TRUE when isChildAtHomeOf holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | حقل «name» من السجل المرتبط عبر حقل «subject». | _The name of the individual the row begins at._ |
-| Object Label | حقل «name» من السجل المرتبط عبر حقل «object». | _The name of the individual the row ends at._ |
-| Is Child At Home of is Stated and in | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «child at home of is in» مفعّلة. | _TRUE when this row states isChildAtHomeOf and isChildAtHomeOf is part of the ontology._ |
-| Conclusion Count | يتحدد وفق الأولوية: 1 إذا تحقق أنّ علامة «child at home of is concluded» مفعّلة؛ وفي سائر الحالات 0. | _How many conclusions are counted on this row._ |
-| Stated Count | يتحدد وفق الأولوية: 1 إذا تحقق أنّ علامة «child at home of is stated and in» مفعّلة؛ وفي سائر الحالات 0. | _How many facts this row states._ |
-
-<details open>
-<summary>بيانات توضيحية</summary>
-
-| Name ƒ | Is Stated | Is Child At Home of is in ƒ | Is Child At Home of Stated Here ƒ | Is Child At Home of From is Child At Home of Paths Count ƒ | Is Child At Home of Holds ƒ | Makes Home With is in ƒ | Subproperty is on ƒ | Makes Home With Holds ƒ | Is Child At Home of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Child At Home of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Cleo is a child at home of Ms. Carter | false | true | — | 0 | — | true | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
-| Donny is a child at home of Martin | false | true | — | 0 | — | true | true | — | — | Donny | Martin | false | 0 | 0 |
-| Martin is a child at home of Otto | false | true | — | 0 | — | true | true | — | — | Martin | Otto | false | 0 | 0 |
-
-_ƒ تدل على عمود محسوب._
-
-</details>
-
-| المصطلح | الوصف | تعليق توضيحي |
-|------|-------------|-------------------|
-| **Is Spouse At Home of Links** | isSpouseAtHomeOf: one row per pair it links. | — |
-| Name | يُحسب على النحو الآتي: حقل «subject label»، ثم « is a spouse at home of »، ثم حقل «object label». | _The row in words._ |
-| Subject | سمة معرّفة. | — |
-| Object | سمة معرّفة. | — |
-| Is Stated | سمة معرّفة. | — |
-| Reasoning | سمة معرّفة. | _The row of Reasoning this row reads its switches from._ |
-| Is Spouse At Home of is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «spouse at home of is in». | _Whether isSpouseAtHomeOf is part of the ontology._ |
-| Is Spouse At Home of Stated Here | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «spouse at home of is in» مفعّلة. | _TRUE when this row states isSpouseAtHomeOf from Subject to Object._ |
-| Is Spouse At Home of From is Spouse At Home of Paths Count | عدد سجلات «is spouse at home of paths» المرتبطة بسجل «is spouse at home of links». | _How many rows of IsSpouseAtHomeOfPaths make isSpouseAtHomeOf true between this row's two ends._ |
-| Is Spouse At Home of Holds | صحيح إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «spouse at home of stated here» مفعّلة أو حقل «is spouse at home of from is spouse at home of paths count» أكبر من 0. | _TRUE when isSpouseAtHomeOf holds from Subject to Object: stated here, or made true by a row of another table._ |
-| Makes Home With is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «in». | _Whether makesHomeWith is part of the ontology._ |
-| Subproperty is on | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «on». | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Makes Home With Holds | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة، وعلامة «spouse at home of is in» مفعّلة، وعلامة «makes home with is in» مفعّلة، وعلامة «subproperty is on» مفعّلة، وحقل «subject» لا يساوي حقل «object». | _TRUE when this row makes makesHomeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
-| Is Spouse At Home of is Concluded | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «spouse at home of holds» مفعّلة وعلامة «stated» غير مفعّلة. | _TRUE when isSpouseAtHomeOf holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | حقل «name» من السجل المرتبط عبر حقل «subject». | _The name of the individual the row begins at._ |
-| Object Label | حقل «name» من السجل المرتبط عبر حقل «object». | _The name of the individual the row ends at._ |
-| Is Spouse At Home of is Stated and in | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «spouse at home of is in» مفعّلة. | _TRUE when this row states isSpouseAtHomeOf and isSpouseAtHomeOf is part of the ontology._ |
-| Conclusion Count | يتحدد وفق الأولوية: 1 إذا تحقق أنّ علامة «spouse at home of is concluded» مفعّلة؛ وفي سائر الحالات 0. | _How many conclusions are counted on this row._ |
-| Stated Count | يتحدد وفق الأولوية: 1 إذا تحقق أنّ علامة «spouse at home of is stated and in» مفعّلة؛ وفي سائر الحالات 0. | _How many facts this row states._ |
-
-<details open>
-<summary>بيانات توضيحية</summary>
-
-| Name ƒ | Is Stated | Is Spouse At Home of is in ƒ | Is Spouse At Home of Stated Here ƒ | Is Spouse At Home of From is Spouse At Home of Paths Count ƒ | Is Spouse At Home of Holds ƒ | Makes Home With is in ƒ | Subproperty is on ƒ | Makes Home With Holds ƒ | Is Spouse At Home of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Spouse At Home of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara is a spouse at home of Martin | false | true | — | 0 | — | true | true | — | — | Clara | Martin | false | 0 | 0 |
-| Martin is a spouse at home of Clara | false | true | — | 0 | — | true | true | — | — | Martin | Clara | false | 0 | 0 |
-
-_ƒ تدل على عمود محسوب._
-
-</details>
-
-| المصطلح | الوصف | تعليق توضيحي |
-|------|-------------|-------------------|
 | **Lives At Link** | livesAt: one row per pair it links. | — |
 | Name | يُحسب على النحو الآتي: حقل «subject label»، ثم « lives at »، ثم حقل «object label». | _The row in words._ |
 | Subject | سمة معرّفة. | — |
@@ -438,6 +369,75 @@ _ƒ تدل على عمود محسوب._
 | Clara lives at 12 Old Mill Rd | false | true | — | 1 | 0 | true | true | Clara | 12 Old Mill Rd | false | 1 | 0 |
 | Clara lives at 14 Old Mill Rd | false | true | — | 0 | 0 | — | — | Clara | 14 Old Mill Rd | false | 0 | 0 |
 | Cleo lives at 3 Market Sq | false | true | — | 1 | 0 | true | true | Cleo | 3 Market Sq | false | 1 | 0 |
+
+_ƒ تدل على عمود محسوب._
+
+</details>
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **Parent Home Link** | parentHome: one row per pair it links. | — |
+| Name | يُحسب على النحو الآتي: حقل «subject label»، ثم « makes their home with their parent »، ثم حقل «object label». | _The row in words._ |
+| Subject | سمة معرّفة. | — |
+| Object | سمة معرّفة. | — |
+| Is Stated | سمة معرّفة. | — |
+| Reasoning | سمة معرّفة. | _The row of Reasoning this row reads its switches from._ |
+| Parent Home is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «in». | _Whether parentHome is part of the ontology._ |
+| Parent Home Stated Here | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «parent home is in» مفعّلة. | _TRUE when this row states parentHome from Subject to Object._ |
+| Parent Home From Parent Home Paths Count | عدد سجلات «parent home paths» المرتبطة بسجل «parent home link». | _How many rows of ParentHomePaths make parentHome true between this row's two ends._ |
+| Parent Home Holds | صحيح إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «parent home stated here» مفعّلة أو حقل «parent home from parent home paths count» أكبر من 0. | _TRUE when parentHome holds from Subject to Object: stated here, or made true by a row of another table._ |
+| Home With is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «in». | _Whether homeWith is part of the ontology._ |
+| Subproperty is on | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «on». | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Home With Holds | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة، وعلامة «home with is in» مفعّلة، وعلامة «parent home is in» مفعّلة، وعلامة «subproperty is on» مفعّلة، وحقل «subject» لا يساوي حقل «object». | _TRUE when this row makes homeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Parent Home is Concluded | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «parent home holds» مفعّلة وعلامة «stated» غير مفعّلة. | _TRUE when parentHome holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | حقل «name» من السجل المرتبط عبر حقل «subject». | _The name of the individual the row begins at._ |
+| Object Label | حقل «name» من السجل المرتبط عبر حقل «object». | _The name of the individual the row ends at._ |
+| Parent Home is Stated and in | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «parent home is in» مفعّلة. | _TRUE when this row states parentHome and parentHome is part of the ontology._ |
+| Conclusion Count | يتحدد وفق الأولوية: 1 إذا تحقق أنّ علامة «parent home is concluded» مفعّلة؛ وفي سائر الحالات 0. | _How many conclusions are counted on this row._ |
+| Stated Count | يتحدد وفق الأولوية: 1 إذا تحقق أنّ علامة «parent home is stated and in» مفعّلة؛ وفي سائر الحالات 0. | _How many facts this row states._ |
+
+<details open>
+<summary>بيانات توضيحية</summary>
+
+| Name ƒ | Is Stated | Parent Home is in ƒ | Parent Home Stated Here ƒ | Parent Home From Parent Home Paths Count ƒ | Parent Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Parent Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Parent Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cleo makes their home with their parent Ms. Carter | false | true | — | 0 | — | true | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
+| Donny makes their home with their parent Martin | false | true | — | 0 | — | true | true | — | — | Donny | Martin | false | 0 | 0 |
+| Martin makes their home with their parent Otto | false | true | — | 0 | — | true | true | — | — | Martin | Otto | false | 0 | 0 |
+
+_ƒ تدل على عمود محسوب._
+
+</details>
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **Spouse Home Link** | spouseHome: one row per pair it links. | — |
+| Name | يُحسب على النحو الآتي: حقل «subject label»، ثم « makes their home with their spouse »، ثم حقل «object label». | _The row in words._ |
+| Subject | سمة معرّفة. | — |
+| Object | سمة معرّفة. | — |
+| Is Stated | سمة معرّفة. | — |
+| Reasoning | سمة معرّفة. | _The row of Reasoning this row reads its switches from._ |
+| Spouse Home is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «in». | _Whether spouseHome is part of the ontology._ |
+| Spouse Home Stated Here | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «spouse home is in» مفعّلة. | _TRUE when this row states spouseHome from Subject to Object._ |
+| Spouse Home From Spouse Home Paths Count | عدد سجلات «spouse home paths» المرتبطة بسجل «spouse home link». | _How many rows of SpouseHomePaths make spouseHome true between this row's two ends._ |
+| Spouse Home Holds | صحيح إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «spouse home stated here» مفعّلة أو حقل «spouse home from spouse home paths count» أكبر من 0. | _TRUE when spouseHome holds from Subject to Object: stated here, or made true by a row of another table._ |
+| Home With is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «in». | _Whether homeWith is part of the ontology._ |
+| Subproperty is on | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «on». | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Home With Holds | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة، وعلامة «home with is in» مفعّلة، وعلامة «spouse home is in» مفعّلة، وعلامة «subproperty is on» مفعّلة، وحقل «subject» لا يساوي حقل «object». | _TRUE when this row makes homeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Spouse Home is Concluded | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «spouse home holds» مفعّلة وعلامة «stated» غير مفعّلة. | _TRUE when spouseHome holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | حقل «name» من السجل المرتبط عبر حقل «subject». | _The name of the individual the row begins at._ |
+| Object Label | حقل «name» من السجل المرتبط عبر حقل «object». | _The name of the individual the row ends at._ |
+| Spouse Home is Stated and in | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «spouse home is in» مفعّلة. | _TRUE when this row states spouseHome and spouseHome is part of the ontology._ |
+| Conclusion Count | يتحدد وفق الأولوية: 1 إذا تحقق أنّ علامة «spouse home is concluded» مفعّلة؛ وفي سائر الحالات 0. | _How many conclusions are counted on this row._ |
+| Stated Count | يتحدد وفق الأولوية: 1 إذا تحقق أنّ علامة «spouse home is stated and in» مفعّلة؛ وفي سائر الحالات 0. | _How many facts this row states._ |
+
+<details open>
+<summary>بيانات توضيحية</summary>
+
+| Name ƒ | Is Stated | Spouse Home is in ƒ | Spouse Home Stated Here ƒ | Spouse Home From Spouse Home Paths Count ƒ | Spouse Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Spouse Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Spouse Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara makes their home with their spouse Martin | false | true | — | 0 | — | true | true | — | — | Clara | Martin | false | 0 | 0 |
+| Martin makes their home with their spouse Clara | false | true | — | 0 | — | true | true | — | — | Martin | Clara | false | 0 | 0 |
 
 _ƒ تدل على عمود محسوب._
 
@@ -527,6 +527,45 @@ _ƒ تدل على عمود محسوب._
 
 | المصطلح | الوصف | تعليق توضيحي |
 |------|-------------|-------------------|
+| **Home With Link** | homeWith: one row per pair it links. | — |
+| Name | يُحسب على النحو الآتي: حقل «subject label»، ثم « makes their home with »، ثم حقل «object label». | _The row in words._ |
+| Subject | سمة معرّفة. | — |
+| Object | سمة معرّفة. | — |
+| Is Stated | سمة معرّفة. | — |
+| Reasoning | سمة معرّفة. | _The row of Reasoning this row reads its switches from._ |
+| Home With is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «in». | _Whether homeWith is part of the ontology._ |
+| Home With Stated Here | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «home with is in» مفعّلة. | _TRUE when this row states homeWith from Subject to Object._ |
+| Home With From Parent Home Links Count | عدد سجلات «parent home links» المرتبطة بسجل «home with link». | _How many rows of ParentHomeLinks make homeWith true between this row's two ends._ |
+| Home With From Parent Home Paths Count | عدد سجلات «parent home paths» المرتبطة بسجل «home with link». | _How many rows of ParentHomePaths make homeWith true between this row's two ends._ |
+| Home With From Spouse Home Links Count | عدد سجلات «spouse home links» المرتبطة بسجل «home with link». | _How many rows of SpouseHomeLinks make homeWith true between this row's two ends._ |
+| Home With From Spouse Home Paths Count | عدد سجلات «spouse home paths» المرتبطة بسجل «home with link». | _How many rows of SpouseHomePaths make homeWith true between this row's two ends._ |
+| Holds Directly | صحيح إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «home with stated here» مفعّلة، أو حقل «home with from parent home links count» أكبر من 0، أو حقل «home with from parent home paths count» أكبر من 0، أو حقل «home with from spouse home links count» أكبر من 0، أو حقل «home with from spouse home paths count» أكبر من 0. | _TRUE when homeWith holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over._ |
+| Home With Closure | سمة معرّفة. | _The transitive closure of homeWith: every pair joined by one or more direct links._ |
+| Home With Reach Count | عدد سجلات «vw home with links closure where holds directly» المرتبطة بسجل «home with link». | _1 when the closure of homeWith joins this row's two ends, by any number of links._ |
+| Transitive is on | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «on». | _Whether the rule is switched on. Transitive: a transitive property holds over any number of its links._ |
+| Home With Holds | صحيح إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «holds directly» مفعّلة؛ أو جميع الشروط الآتية متحققة: علامة «transitive is on» مفعّلة وحقل «home with reach count» أكبر من 0. | _TRUE when homeWith holds between this row's two ends: directly, or over any number of links when the Transitive rule is on._ |
+| Home With is Concluded | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «home with holds» مفعّلة وعلامة «stated» غير مفعّلة. | _TRUE when homeWith holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | حقل «name» من السجل المرتبط عبر حقل «subject». | _The name of the individual the row begins at._ |
+| Object Label | حقل «name» من السجل المرتبط عبر حقل «object». | _The name of the individual the row ends at._ |
+| Home With is Stated and in | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «home with is in» مفعّلة. | _TRUE when this row states homeWith and homeWith is part of the ontology._ |
+| Conclusion Count | يتحدد وفق الأولوية: 1 إذا تحقق أنّ علامة «home with is concluded» مفعّلة؛ وفي سائر الحالات 0. | _How many conclusions are counted on this row._ |
+| Stated Count | يتحدد وفق الأولوية: 1 إذا تحقق أنّ علامة «home with is stated and in» مفعّلة؛ وفي سائر الحالات 0. | _How many facts this row states._ |
+
+<details open>
+<summary>بيانات توضيحية</summary>
+
+| Name ƒ | Is Stated | Home With is in ƒ | Home With Stated Here ƒ | Home With From Parent Home Links Count ƒ | Home With From Parent Home Paths Count ƒ | Home With From Spouse Home Links Count ƒ | Home With From Spouse Home Paths Count ƒ | Holds Directly ƒ | Home With Reach Count ƒ | Transitive is on ƒ | Home With Holds ƒ | Home With is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Home With is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara makes their home with Martin | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Martin | false | 0 | 0 |
+| Clara makes their home with Otto | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Otto | false | 0 | 0 |
+| Cleo makes their home with Ms. Carter | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
+
+_ƒ تدل على عمود محسوب._
+
+</details>
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
 | **Is Classmate of Links** | isClassmateOf: one row per pair it links. | — |
 | Name | يُحسب على النحو الآتي: حقل «subject label»، ثم « is classmate of »، ثم حقل «object label». | _The row in words._ |
 | Subject | سمة معرّفة. | — |
@@ -545,45 +584,6 @@ _ƒ تدل على عمود محسوب._
 | Is Classmate of is Stated and in | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «classmate of is in» مفعّلة. | _TRUE when this row states isClassmateOf and isClassmateOf is part of the ontology._ |
 | Conclusion Count | يتحدد وفق الأولوية: 1 إذا تحقق أنّ علامة «classmate of is concluded» مفعّلة؛ وفي سائر الحالات 0. | _How many conclusions are counted on this row._ |
 | Stated Count | يتحدد وفق الأولوية: 1 إذا تحقق أنّ علامة «classmate of is stated and in» مفعّلة؛ وفي سائر الحالات 0. | _How many facts this row states._ |
-
-| المصطلح | الوصف | تعليق توضيحي |
-|------|-------------|-------------------|
-| **Makes Home With Link** | makesHomeWith: one row per pair it links. | — |
-| Name | يُحسب على النحو الآتي: حقل «subject label»، ثم « makes their home with »، ثم حقل «object label». | _The row in words._ |
-| Subject | سمة معرّفة. | — |
-| Object | سمة معرّفة. | — |
-| Is Stated | سمة معرّفة. | — |
-| Reasoning | سمة معرّفة. | _The row of Reasoning this row reads its switches from._ |
-| Makes Home With is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «in». | _Whether makesHomeWith is part of the ontology._ |
-| Makes Home With Stated Here | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «makes home with is in» مفعّلة. | _TRUE when this row states makesHomeWith from Subject to Object._ |
-| Makes Home With From is Child At Home of Links Count | عدد سجلات «is child at home of links» المرتبطة بسجل «makes home with link». | _How many rows of IsChildAtHomeOfLinks make makesHomeWith true between this row's two ends._ |
-| Makes Home With From is Child At Home of Paths Count | عدد سجلات «is child at home of paths» المرتبطة بسجل «makes home with link». | _How many rows of IsChildAtHomeOfPaths make makesHomeWith true between this row's two ends._ |
-| Makes Home With From is Spouse At Home of Links Count | عدد سجلات «is spouse at home of links» المرتبطة بسجل «makes home with link». | _How many rows of IsSpouseAtHomeOfLinks make makesHomeWith true between this row's two ends._ |
-| Makes Home With From is Spouse At Home of Paths Count | عدد سجلات «is spouse at home of paths» المرتبطة بسجل «makes home with link». | _How many rows of IsSpouseAtHomeOfPaths make makesHomeWith true between this row's two ends._ |
-| Holds Directly | صحيح إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «makes home with stated here» مفعّلة، أو حقل «makes home with from is child at home of links count» أكبر من 0، أو حقل «makes home with from is child at home of paths count» أكبر من 0، أو حقل «makes home with from is spouse at home of links count» أكبر من 0، أو حقل «makes home with from is spouse at home of paths count» أكبر من 0. | _TRUE when makesHomeWith holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over._ |
-| Makes Home With Closure | سمة معرّفة. | _The transitive closure of makesHomeWith: every pair joined by one or more direct links._ |
-| Makes Home With Reach Count | عدد سجلات «vw makes home with links closure where holds directly» المرتبطة بسجل «makes home with link». | _1 when the closure of makesHomeWith joins this row's two ends, by any number of links._ |
-| Transitive is on | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «on». | _Whether the rule is switched on. Transitive: a transitive property holds over any number of its links._ |
-| Makes Home With Holds | صحيح إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «holds directly» مفعّلة؛ أو جميع الشروط الآتية متحققة: علامة «transitive is on» مفعّلة وحقل «makes home with reach count» أكبر من 0. | _TRUE when makesHomeWith holds between this row's two ends: directly, or over any number of links when the Transitive rule is on._ |
-| Makes Home With is Concluded | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «makes home with holds» مفعّلة وعلامة «stated» غير مفعّلة. | _TRUE when makesHomeWith holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | حقل «name» من السجل المرتبط عبر حقل «subject». | _The name of the individual the row begins at._ |
-| Object Label | حقل «name» من السجل المرتبط عبر حقل «object». | _The name of the individual the row ends at._ |
-| Makes Home With is Stated and in | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «makes home with is in» مفعّلة. | _TRUE when this row states makesHomeWith and makesHomeWith is part of the ontology._ |
-| Conclusion Count | يتحدد وفق الأولوية: 1 إذا تحقق أنّ علامة «makes home with is concluded» مفعّلة؛ وفي سائر الحالات 0. | _How many conclusions are counted on this row._ |
-| Stated Count | يتحدد وفق الأولوية: 1 إذا تحقق أنّ علامة «makes home with is stated and in» مفعّلة؛ وفي سائر الحالات 0. | _How many facts this row states._ |
-
-<details open>
-<summary>بيانات توضيحية</summary>
-
-| Name ƒ | Is Stated | Makes Home With is in ƒ | Makes Home With Stated Here ƒ | Makes Home With From is Child At Home of Links Count ƒ | Makes Home With From is Child At Home of Paths Count ƒ | Makes Home With From is Spouse At Home of Links Count ƒ | Makes Home With From is Spouse At Home of Paths Count ƒ | Holds Directly ƒ | Makes Home With Reach Count ƒ | Transitive is on ƒ | Makes Home With Holds ƒ | Makes Home With is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Makes Home With is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara makes their home with Martin | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Martin | false | 0 | 0 |
-| Clara makes their home with Otto | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Otto | false | 0 | 0 |
-| Cleo makes their home with Ms. Carter | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
-
-_ƒ تدل على عمود محسوب._
-
-</details>
 
 | المصطلح | الوصف | تعليق توضيحي |
 |------|-------------|-------------------|
@@ -766,19 +766,19 @@ _ƒ تدل على عمود محسوب._
 | Disjoint is on | سمة معرّفة. | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
 | Attends is in | سمة معرّفة. | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Has Home is in | سمة معرّفة. | _Whether hasHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Home With is in | سمة معرّفة. | _Whether homeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Ancestor of is in | سمة معرّفة. | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Child At Home of is in | سمة معرّفة. | _Whether isChildAtHomeOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Child of is in | سمة معرّفة. | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Classmate of is in | سمة معرّفة. | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Friend of is in | سمة معرّفة. | _Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Grandparent of is in | سمة معرّفة. | _Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Parent of is in | سمة معرّفة. | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Sibling of is in | سمة معرّفة. | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Spouse At Home of is in | سمة معرّفة. | _Whether isSpouseAtHomeOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Spouse of is in | سمة معرّفة. | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Lives At is in | سمة معرّفة. | _Whether livesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Makes Home With is in | سمة معرّفة. | _Whether makesHomeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Parent Home is in | سمة معرّفة. | _Whether parentHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Plays At is in | سمة معرّفة. | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Spouse Home is in | سمة معرّفة. | _Whether spouseHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Teaches is in | سمة معرّفة. | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Teaches At is in | سمة معرّفة. | _Whether teachesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Bandstand Class is in | سمة معرّفة. | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
@@ -805,13 +805,13 @@ _ƒ تدل على عمود محسوب._
 | Attends Links Stated Count | مجموع قيم حقل «stated count» عبر سجلات «attends links» المرتبطة بسجل «reasoning». | _How many facts this row states, over every row of AttendsLinks._ |
 | Has Home Links Conclusion Count | مجموع قيم حقل «conclusion count» عبر سجلات «has home links» المرتبطة بسجل «reasoning». | _How many conclusions are counted on this row, over every row of HasHomeLinks._ |
 | Has Home Links Stated Count | مجموع قيم حقل «stated count» عبر سجلات «has home links» المرتبطة بسجل «reasoning». | _How many facts this row states, over every row of HasHomeLinks._ |
+| Home With Links Conclusion Count | مجموع قيم حقل «conclusion count» عبر سجلات «home with links» المرتبطة بسجل «reasoning». | _How many conclusions are counted on this row, over every row of HomeWithLinks._ |
+| Home With Links Stated Count | مجموع قيم حقل «stated count» عبر سجلات «home with links» المرتبطة بسجل «reasoning». | _How many facts this row states, over every row of HomeWithLinks._ |
 | Individuals Conclusion Count | مجموع قيم حقل «conclusion count» عبر سجلات «individuals» المرتبطة بسجل «reasoning». | _How many conclusions are counted on this row, over every row of Individuals._ |
 | Individuals Contradiction Count | مجموع قيم حقل «contradiction count» عبر سجلات «individuals» المرتبطة بسجل «reasoning». | _How many contradictions this row shows, over every row of Individuals._ |
 | Individuals Stated Count | مجموع قيم حقل «stated count» عبر سجلات «individuals» المرتبطة بسجل «reasoning». | _How many facts this row states, over every row of Individuals._ |
 | Is Ancestor of Links Conclusion Count | مجموع قيم حقل «conclusion count» عبر سجلات «is ancestor of links» المرتبطة بسجل «reasoning». | _How many conclusions are counted on this row, over every row of IsAncestorOfLinks._ |
 | Is Ancestor of Links Stated Count | مجموع قيم حقل «stated count» عبر سجلات «is ancestor of links» المرتبطة بسجل «reasoning». | _How many facts this row states, over every row of IsAncestorOfLinks._ |
-| Is Child At Home of Links Conclusion Count | مجموع قيم حقل «conclusion count» عبر سجلات «is child at home of links» المرتبطة بسجل «reasoning». | _How many conclusions are counted on this row, over every row of IsChildAtHomeOfLinks._ |
-| Is Child At Home of Links Stated Count | مجموع قيم حقل «stated count» عبر سجلات «is child at home of links» المرتبطة بسجل «reasoning». | _How many facts this row states, over every row of IsChildAtHomeOfLinks._ |
 | Is Classmate of Links Conclusion Count | مجموع قيم حقل «conclusion count» عبر سجلات «is classmate of links» المرتبطة بسجل «reasoning». | _How many conclusions are counted on this row, over every row of IsClassmateOfLinks._ |
 | Is Classmate of Links Stated Count | مجموع قيم حقل «stated count» عبر سجلات «is classmate of links» المرتبطة بسجل «reasoning». | _How many facts this row states, over every row of IsClassmateOfLinks._ |
 | Is Friend of Links Conclusion Count | مجموع قيم حقل «conclusion count» عبر سجلات «is friend of links» المرتبطة بسجل «reasoning». | _How many conclusions are counted on this row, over every row of IsFriendOfLinks._ |
@@ -823,16 +823,16 @@ _ƒ تدل على عمود محسوب._
 | Is Parent of Links Stated Count | مجموع قيم حقل «stated count» عبر سجلات «is parent of links» المرتبطة بسجل «reasoning». | _How many facts this row states, over every row of IsParentOfLinks._ |
 | Is Sibling of Links Conclusion Count | مجموع قيم حقل «conclusion count» عبر سجلات «is sibling of links» المرتبطة بسجل «reasoning». | _How many conclusions are counted on this row, over every row of IsSiblingOfLinks._ |
 | Is Sibling of Links Stated Count | مجموع قيم حقل «stated count» عبر سجلات «is sibling of links» المرتبطة بسجل «reasoning». | _How many facts this row states, over every row of IsSiblingOfLinks._ |
-| Is Spouse At Home of Links Conclusion Count | مجموع قيم حقل «conclusion count» عبر سجلات «is spouse at home of links» المرتبطة بسجل «reasoning». | _How many conclusions are counted on this row, over every row of IsSpouseAtHomeOfLinks._ |
-| Is Spouse At Home of Links Stated Count | مجموع قيم حقل «stated count» عبر سجلات «is spouse at home of links» المرتبطة بسجل «reasoning». | _How many facts this row states, over every row of IsSpouseAtHomeOfLinks._ |
 | Is Spouse of Links Conclusion Count | مجموع قيم حقل «conclusion count» عبر سجلات «is spouse of links» المرتبطة بسجل «reasoning». | _How many conclusions are counted on this row, over every row of IsSpouseOfLinks._ |
 | Is Spouse of Links Stated Count | مجموع قيم حقل «stated count» عبر سجلات «is spouse of links» المرتبطة بسجل «reasoning». | _How many facts this row states, over every row of IsSpouseOfLinks._ |
 | Lives At Links Conclusion Count | مجموع قيم حقل «conclusion count» عبر سجلات «lives at links» المرتبطة بسجل «reasoning». | _How many conclusions are counted on this row, over every row of LivesAtLinks._ |
 | Lives At Links Stated Count | مجموع قيم حقل «stated count» عبر سجلات «lives at links» المرتبطة بسجل «reasoning». | _How many facts this row states, over every row of LivesAtLinks._ |
-| Makes Home With Links Conclusion Count | مجموع قيم حقل «conclusion count» عبر سجلات «makes home with links» المرتبطة بسجل «reasoning». | _How many conclusions are counted on this row, over every row of MakesHomeWithLinks._ |
-| Makes Home With Links Stated Count | مجموع قيم حقل «stated count» عبر سجلات «makes home with links» المرتبطة بسجل «reasoning». | _How many facts this row states, over every row of MakesHomeWithLinks._ |
+| Parent Home Links Conclusion Count | مجموع قيم حقل «conclusion count» عبر سجلات «parent home links» المرتبطة بسجل «reasoning». | _How many conclusions are counted on this row, over every row of ParentHomeLinks._ |
+| Parent Home Links Stated Count | مجموع قيم حقل «stated count» عبر سجلات «parent home links» المرتبطة بسجل «reasoning». | _How many facts this row states, over every row of ParentHomeLinks._ |
 | Plays At Links Conclusion Count | مجموع قيم حقل «conclusion count» عبر سجلات «plays at links» المرتبطة بسجل «reasoning». | _How many conclusions are counted on this row, over every row of PlaysAtLinks._ |
 | Plays At Links Stated Count | مجموع قيم حقل «stated count» عبر سجلات «plays at links» المرتبطة بسجل «reasoning». | _How many facts this row states, over every row of PlaysAtLinks._ |
+| Spouse Home Links Conclusion Count | مجموع قيم حقل «conclusion count» عبر سجلات «spouse home links» المرتبطة بسجل «reasoning». | _How many conclusions are counted on this row, over every row of SpouseHomeLinks._ |
+| Spouse Home Links Stated Count | مجموع قيم حقل «stated count» عبر سجلات «spouse home links» المرتبطة بسجل «reasoning». | _How many facts this row states, over every row of SpouseHomeLinks._ |
 | Teaches At Links Conclusion Count | مجموع قيم حقل «conclusion count» عبر سجلات «teaches at links» المرتبطة بسجل «reasoning». | _How many conclusions are counted on this row, over every row of TeachesAtLinks._ |
 | Teaches At Links Stated Count | مجموع قيم حقل «stated count» عبر سجلات «teaches at links» المرتبطة بسجل «reasoning». | _How many facts this row states, over every row of TeachesAtLinks._ |
 | Teaches Links Conclusion Count | مجموع قيم حقل «conclusion count» عبر سجلات «teaches links» المرتبطة بسجل «reasoning». | _How many conclusions are counted on this row, over every row of TeachesLinks._ |
@@ -851,8 +851,8 @@ _ƒ تدل على عمود محسوب._
 | School Member Count | عدد سجلات «individuals» المرتبطة بسجل «reasoning» التي تُصنّف على أنها «school». | _How many individuals are a School: stated, concluded or by its definition._ |
 | Student Member Count | عدد سجلات «individuals» المرتبطة بسجل «reasoning» التي تُصنّف على أنها «student». | _How many individuals are a Student: stated, concluded or by its definition._ |
 | Teacher Member Count | عدد سجلات «individuals» المرتبطة بسجل «reasoning» التي تُصنّف على أنها «teacher». | _How many individuals are a Teacher: stated, concluded or by its definition._ |
-| Count of Stated Facts | يُحسب على النحو الآتي: حقل «attends links stated count» زائد حقل «has home links stated count» زائد حقل «individuals stated count» زائد حقل «is ancestor of links stated count» زائد حقل «is child at home of links stated count» زائد حقل «is classmate of links stated count» زائد حقل «is friend of links stated count» زائد حقل «is grandparent of links stated count» زائد حقل «is parent of links stated count» زائد حقل «is sibling of links stated count» زائد حقل «is spouse at home of links stated count» زائد حقل «is spouse of links stated count» زائد حقل «lives at links stated count» زائد حقل «makes home with links stated count» زائد حقل «plays at links stated count» زائد حقل «teaches at links stated count» زائد حقل «teaches links stated count». | _How many facts are stated._ |
-| Count of Conclusions | يُحسب على النحو الآتي: حقل «attends links conclusion count» زائد حقل «has home links conclusion count» زائد حقل «individuals conclusion count» زائد حقل «is ancestor of links conclusion count» زائد حقل «is child at home of links conclusion count» زائد حقل «is classmate of links conclusion count» زائد حقل «is friend of links conclusion count» زائد حقل «is grandparent of links conclusion count» زائد حقل «is parent of links conclusion count» زائد حقل «is sibling of links conclusion count» زائد حقل «is spouse at home of links conclusion count» زائد حقل «is spouse of links conclusion count» زائد حقل «lives at links conclusion count» زائد حقل «makes home with links conclusion count» زائد حقل «plays at links conclusion count» زائد حقل «teaches at links conclusion count» زائد حقل «teaches links conclusion count». | _How many facts hold that nobody stated, each counted once._ |
+| Count of Stated Facts | يُحسب على النحو الآتي: حقل «attends links stated count» زائد حقل «has home links stated count» زائد حقل «home with links stated count» زائد حقل «individuals stated count» زائد حقل «is ancestor of links stated count» زائد حقل «is classmate of links stated count» زائد حقل «is friend of links stated count» زائد حقل «is grandparent of links stated count» زائد حقل «is parent of links stated count» زائد حقل «is sibling of links stated count» زائد حقل «is spouse of links stated count» زائد حقل «lives at links stated count» زائد حقل «parent home links stated count» زائد حقل «plays at links stated count» زائد حقل «spouse home links stated count» زائد حقل «teaches at links stated count» زائد حقل «teaches links stated count». | _How many facts are stated._ |
+| Count of Conclusions | يُحسب على النحو الآتي: حقل «attends links conclusion count» زائد حقل «has home links conclusion count» زائد حقل «home with links conclusion count» زائد حقل «individuals conclusion count» زائد حقل «is ancestor of links conclusion count» زائد حقل «is classmate of links conclusion count» زائد حقل «is friend of links conclusion count» زائد حقل «is grandparent of links conclusion count» زائد حقل «is parent of links conclusion count» زائد حقل «is sibling of links conclusion count» زائد حقل «is spouse of links conclusion count» زائد حقل «lives at links conclusion count» زائد حقل «parent home links conclusion count» زائد حقل «plays at links conclusion count» زائد حقل «spouse home links conclusion count» زائد حقل «teaches at links conclusion count» زائد حقل «teaches links conclusion count». | _How many facts hold that nobody stated, each counted once._ |
 | Count of Contradictions | يُحسب على النحو الآتي: حقل «individuals contradiction count» زائد حقل «is parent of links contradiction count». | _How many times two disjoint properties, or two disjoint classes, both hold._ |
 | Count of Violations | يُحسب على النحو الآتي: 0. | _How many times an irreflexive property holds of a thing and itself, or an asymmetric one both ways._ |
 | Is Consistent | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «count of contradictions» يساوي 0 وحقل «count of violations» يساوي 0. | _TRUE when nothing that must not hold does._ |
@@ -860,9 +860,9 @@ _ƒ تدل على عمود محسوب._
 <details open>
 <summary>بيانات توضيحية</summary>
 
-| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child At Home of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse At Home of is in | Is Spouse of is in | Lives At is in | Makes Home With is in | Plays At is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Child At Home of Links Conclusion Count ƒ | Is Child At Home of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse At Home of Links Conclusion Count ƒ | Is Spouse At Home of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Makes Home With Links Conclusion Count ƒ | Makes Home With Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
+| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Home With is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Home With Links Conclusion Count ƒ | Home With Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | true | false | true | true | false | true | false | true | true | true | true | true | true | false | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T19:51:00+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 0 | 0 | 1 | 1 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 40 | 0 | 0 | true |
+| true | true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T19:59:27+00:00 | 3 | 0 | 4 | 0 | 8 | 0 | 0 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 40 | 0 | 0 | true |
 
 _ƒ تدل على عمود محسوب._
 
@@ -870,8 +870,8 @@ _ƒ تدل على عمود محسوب._
 
 | المصطلح | الوصف | تعليق توضيحي |
 |------|-------------|-------------------|
-| **Is Spouse At Home of Paths** | isSpouseAtHomeOf: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated. | — |
-| Name | يُحسب على النحو الآتي: حقل «path start label»، ثم « is a spouse at home of »، ثم حقل «path end label». | _The row in words._ |
+| **Spouse Home Path** | spouseHome: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated. | — |
+| Name | يُحسب على النحو الآتي: حقل «path start label»، ثم « makes their home with their spouse »، ثم حقل «path end label». | _The row in words._ |
 | Upper | سمة معرّفة. | _The row that makes isSpouseOf true._ |
 | Path Start | حقل «subject» من السجل المرتبط عبر حقل «upper». | _Where the path begins: who the isSpouseOf fact is said of._ |
 | Path End | حقل «object» من السجل المرتبط عبر حقل «upper». | _Where the path ends: what the isSpouseOf fact links to._ |
@@ -880,22 +880,56 @@ _ƒ تدل على عمود محسوب._
 | Meets | صحيح إذا تحقق أنّ حقل «path start» لا يساوي حقل «path end». | _Whether the path does not come back to where it began._ |
 | Chain is on | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «on». | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
 | Start is Has No Home Stated | صحيح عندما يكون السجل المرتبط عبر حقل «path start» مصنّفًا على أنه «has no home stated». | _Whether the individual the path begins at (PathStart) is a HasNoHomeStated: the chain is from it._ |
-| Holds | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «meets» مفعّلة، وعلامة «chain is on» مفعّلة، وعلامة «upper holds» مفعّلة، وعلامة «start is has no home stated» مفعّلة. | _TRUE when this path makes isSpouseAtHomeOf true from PathStart to PathEnd: the isSpouseOf fact holds, it begins at a HasNoHomeStated, and the Property chain rule is on._ |
-| Is Spouse At Home of is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «spouse at home of is in». | _Whether isSpouseAtHomeOf is part of the ontology._ |
-| Is Spouse At Home of Holds | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وعلامة «spouse at home of is in» مفعّلة. | _TRUE when this row states isSpouseAtHomeOf from PathStart to PathEnd._ |
-| Makes Home With is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «in». | _Whether makesHomeWith is part of the ontology._ |
+| Holds | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «meets» مفعّلة، وعلامة «chain is on» مفعّلة، وعلامة «upper holds» مفعّلة، وعلامة «start is has no home stated» مفعّلة. | _TRUE when this path makes spouseHome true from PathStart to PathEnd: the isSpouseOf fact holds, it begins at a HasNoHomeStated, and the Property chain rule is on._ |
+| Spouse Home is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «in». | _Whether spouseHome is part of the ontology._ |
+| Spouse Home Holds | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وعلامة «spouse home is in» مفعّلة. | _TRUE when this row states spouseHome from PathStart to PathEnd._ |
+| Home With is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «in». | _Whether homeWith is part of the ontology._ |
 | Subproperty is on | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «on». | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Makes Home With Holds | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة، وعلامة «spouse at home of is in» مفعّلة، وعلامة «makes home with is in» مفعّلة، وعلامة «subproperty is on» مفعّلة، وحقل «path start» لا يساوي حقل «path end». | _TRUE when this row makes makesHomeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
+| Home With Holds | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة، وعلامة «home with is in» مفعّلة، وعلامة «spouse home is in» مفعّلة، وعلامة «subproperty is on» مفعّلة، وحقل «path start» لا يساوي حقل «path end». | _TRUE when this row makes homeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
 | Path Start Label | حقل «subject label» من السجل المرتبط عبر حقل «upper». | _The name of the individual the path begins at._ |
 | Path End Label | حقل «object label» من السجل المرتبط عبر حقل «upper». | _The name of the individual the path ends at._ |
 
 <details open>
 <summary>بيانات توضيحية</summary>
 
-| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Has No Home Stated ƒ | Holds ƒ | Is Spouse At Home of is in ƒ | Is Spouse At Home of Holds ƒ | Makes Home With is in ƒ | Subproperty is on ƒ | Makes Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
+| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Has No Home Stated ƒ | Holds ƒ | Spouse Home is in ƒ | Spouse Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara is a spouse at home of Martin | Clara | Martin | true | true | true | — | — | true | — | true | true | — | Clara | Martin |
-| Martin is a spouse at home of Clara | Martin | Clara | true | true | true | — | — | true | — | true | true | — | Martin | Clara |
+| Clara makes their home with their spouse Martin | Clara | Martin | true | true | true | — | — | true | — | true | true | — | Clara | Martin |
+| Martin makes their home with their spouse Clara | Martin | Clara | true | true | true | — | — | true | — | true | true | — | Martin | Clara |
+
+_ƒ تدل على عمود محسوب._
+
+</details>
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **Parent Home Path** | parentHome: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome. | — |
+| Name | يُحسب على النحو الآتي: حقل «path start label»، ثم « makes their home with their parent »، ثم حقل «path end label». | _The row in words._ |
+| Upper | سمة معرّفة. | _The row that makes isChildOf true._ |
+| Path Start | حقل «object» من السجل المرتبط عبر حقل «upper». | _Where the path begins: who the isChildOf fact is said of._ |
+| Path End | حقل «subject» من السجل المرتبط عبر حقل «upper». | _Where the path ends: what the isChildOf fact links to._ |
+| Upper Holds | صحيح عندما يكون السجل المرتبط عبر حقل «upper» مصنّفًا على أنه «child of holds reversed». | _Whether the isChildOf fact holds._ |
+| Reasoning | سمة معرّفة. | _The row of Reasoning this row reads its switches from._ |
+| Meets | صحيح إذا تحقق أنّ حقل «path start» لا يساوي حقل «path end». | _Whether the path does not come back to where it began._ |
+| Chain is on | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «on». | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
+| Start is Child At Home | صحيح عندما يكون السجل المرتبط عبر حقل «path start» مصنّفًا على أنه «child at home». | _Whether the individual the path begins at (PathStart) is a ChildAtHome: the chain is from it._ |
+| Holds | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «meets» مفعّلة، وعلامة «chain is on» مفعّلة، وعلامة «upper holds» مفعّلة، وعلامة «start is child at home» مفعّلة. | _TRUE when this path makes parentHome true from PathStart to PathEnd: the isChildOf fact holds, it begins at a ChildAtHome, and the Property chain rule is on._ |
+| Parent Home is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «in». | _Whether parentHome is part of the ontology._ |
+| Parent Home Holds | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وعلامة «parent home is in» مفعّلة. | _TRUE when this row states parentHome from PathStart to PathEnd._ |
+| Home With is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «in». | _Whether homeWith is part of the ontology._ |
+| Subproperty is on | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «on». | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Home With Holds | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة، وعلامة «home with is in» مفعّلة، وعلامة «parent home is in» مفعّلة، وعلامة «subproperty is on» مفعّلة، وحقل «path start» لا يساوي حقل «path end». | _TRUE when this row makes homeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
+| Path Start Label | حقل «object label» من السجل المرتبط عبر حقل «upper». | _The name of the individual the path begins at._ |
+| Path End Label | حقل «subject label» من السجل المرتبط عبر حقل «upper». | _The name of the individual the path ends at._ |
+
+<details open>
+<summary>بيانات توضيحية</summary>
+
+| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Child At Home ƒ | Holds ƒ | Parent Home is in ƒ | Parent Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Donny makes their home with their parent Martin | Donny | Martin | true | true | true | — | — | true | — | true | true | — | Donny | Martin |
+| Cleo makes their home with their parent Ms. Carter | Cleo | MsCarter | true | true | true | — | — | true | — | true | true | — | Cleo | Ms. Carter |
+| Rory makes their home with their parent Ms. Carter | Rory | MsCarter | true | true | true | — | — | true | — | true | true | — | Rory | Ms. Carter |
 
 _ƒ تدل على عمود محسوب._
 
@@ -936,49 +970,15 @@ _ƒ تدل على عمود محسوب._
 
 | المصطلح | الوصف | تعليق توضيحي |
 |------|-------------|-------------------|
-| **Is Child At Home of Paths** | isChildAtHomeOf: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome. | — |
-| Name | يُحسب على النحو الآتي: حقل «path start label»، ثم « is a child at home of »، ثم حقل «path end label». | _The row in words._ |
-| Upper | سمة معرّفة. | _The row that makes isChildOf true._ |
-| Path Start | حقل «object» من السجل المرتبط عبر حقل «upper». | _Where the path begins: who the isChildOf fact is said of._ |
-| Path End | حقل «subject» من السجل المرتبط عبر حقل «upper». | _Where the path ends: what the isChildOf fact links to._ |
-| Upper Holds | صحيح عندما يكون السجل المرتبط عبر حقل «upper» مصنّفًا على أنه «child of holds reversed». | _Whether the isChildOf fact holds._ |
-| Reasoning | سمة معرّفة. | _The row of Reasoning this row reads its switches from._ |
-| Meets | صحيح إذا تحقق أنّ حقل «path start» لا يساوي حقل «path end». | _Whether the path does not come back to where it began._ |
-| Chain is on | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «on». | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
-| Start is Child At Home | صحيح عندما يكون السجل المرتبط عبر حقل «path start» مصنّفًا على أنه «child at home». | _Whether the individual the path begins at (PathStart) is a ChildAtHome: the chain is from it._ |
-| Holds | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «meets» مفعّلة، وعلامة «chain is on» مفعّلة، وعلامة «upper holds» مفعّلة، وعلامة «start is child at home» مفعّلة. | _TRUE when this path makes isChildAtHomeOf true from PathStart to PathEnd: the isChildOf fact holds, it begins at a ChildAtHome, and the Property chain rule is on._ |
-| Is Child At Home of is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «child at home of is in». | _Whether isChildAtHomeOf is part of the ontology._ |
-| Is Child At Home of Holds | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وعلامة «child at home of is in» مفعّلة. | _TRUE when this row states isChildAtHomeOf from PathStart to PathEnd._ |
-| Makes Home With is in | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «in». | _Whether makesHomeWith is part of the ontology._ |
-| Subproperty is on | صحيح عندما يكون السجل المرتبط عبر حقل «reasoning» مصنّفًا على أنه «on». | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Makes Home With Holds | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة، وعلامة «child at home of is in» مفعّلة، وعلامة «makes home with is in» مفعّلة، وعلامة «subproperty is on» مفعّلة، وحقل «path start» لا يساوي حقل «path end». | _TRUE when this row makes makesHomeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
-| Path Start Label | حقل «object label» من السجل المرتبط عبر حقل «upper». | _The name of the individual the path begins at._ |
-| Path End Label | حقل «subject label» من السجل المرتبط عبر حقل «upper». | _The name of the individual the path ends at._ |
-
-<details open>
-<summary>بيانات توضيحية</summary>
-
-| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Child At Home ƒ | Holds ƒ | Is Child At Home of is in ƒ | Is Child At Home of Holds ƒ | Makes Home With is in ƒ | Subproperty is on ƒ | Makes Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Donny is a child at home of Martin | Donny | Martin | true | true | true | — | — | true | — | true | true | — | Donny | Martin |
-| Cleo is a child at home of Ms. Carter | Cleo | MsCarter | true | true | true | — | — | true | — | true | true | — | Cleo | Ms. Carter |
-| Rory is a child at home of Ms. Carter | Rory | MsCarter | true | true | true | — | — | true | — | true | true | — | Rory | Ms. Carter |
-
-_ƒ تدل على عمود محسوب._
-
-</details>
-
-| المصطلح | الوصف | تعليق توضيحي |
-|------|-------------|-------------------|
-| **Lives At Path** | livesAt: every pair of rows that meet, a makesHomeWith fact then a hasHome fact. A path holds when both do. | — |
+| **Lives At Path** | livesAt: every pair of rows that meet, a homeWith fact then a hasHome fact. A path holds when both do. | — |
 | Name | يُحسب على النحو الآتي: حقل «path start label»، ثم « lives at »، ثم حقل «path end label»، ثم « through »، ثم حقل «middle label». | _The row in words._ |
-| Upper | سمة معرّفة. | _The row that makes makesHomeWith true._ |
+| Upper | سمة معرّفة. | _The row that makes homeWith true._ |
 | Lower | سمة معرّفة. | _The row that makes hasHome true._ |
-| Path Start | حقل «subject» من السجل المرتبط عبر حقل «upper». | _Where the path begins: who the makesHomeWith fact is said of._ |
-| Middle | حقل «object» من السجل المرتبط عبر حقل «upper». | _Where the makesHomeWith fact ends._ |
+| Path Start | حقل «subject» من السجل المرتبط عبر حقل «upper». | _Where the path begins: who the homeWith fact is said of._ |
+| Middle | حقل «object» من السجل المرتبط عبر حقل «upper». | _Where the homeWith fact ends._ |
 | Lower Start | حقل «subject» من السجل المرتبط عبر حقل «lower». | _Where the hasHome fact begins._ |
 | Path End | حقل «object» من السجل المرتبط عبر حقل «lower». | _Where the path ends: what the hasHome fact links to._ |
-| Upper Holds | صحيح عندما يكون السجل المرتبط عبر حقل «upper» موسومًا بعلامة «makes home with holds». | _Whether the makesHomeWith fact holds._ |
+| Upper Holds | صحيح عندما يكون السجل المرتبط عبر حقل «upper» موسومًا بعلامة «home with holds». | _Whether the homeWith fact holds._ |
 | Lower Holds | صحيح عندما يكون السجل المرتبط عبر حقل «lower» حائزًا على «home holds». | _Whether the hasHome fact holds._ |
 | Reasoning | سمة معرّفة. | _The row of Reasoning this row reads its switches from._ |
 | Meets | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «middle» يساوي حقل «lower start» وحقل «path start» لا يساوي حقل «path end». | _Whether the first fact ends where the second begins, and the path does not come back to where it began._ |
@@ -1046,7 +1046,7 @@ _ƒ تدل على عمود محسوب._
 |---|---|---|---|---|---|---|---|---|---|
 | link | attends | attends | AttendsLinks | Subject | Object | AttendsHolds | IsStated | AttendsIsConcluded | — |
 | link | hasHome | has home | HasHomeLinks | Subject | Object | HasHomeHolds | IsStated | HasHomeIsConcluded | — |
-| link | isAncestorOf | is ancestor of | IsAncestorOfLinks | Subject | Object | IsAncestorOfHolds | IsStated | IsAncestorOfIsConcluded | inverse, subproperty, transitive |
+| link | homeWith | makes their home with | HomeWithLinks | Subject | Object | HomeWithHolds | IsStated | HomeWithIsConcluded | chain, subproperty, transitive |
 
 </details>
 
@@ -1114,20 +1114,20 @@ _ƒ تدل على عمود محسوب._
 - كل سجل «**is spouse of links**» يجوز أن يشير إلى سجل «**individual**» واحد
 - كل سجل «**attends link**» يجوز أن يشير إلى سجل «**individual**» واحد
 - كل سجل «**is ancestor of links**» يجوز أن يشير إلى سجل «**individual**» واحد
-- كل سجل «**is child at home of links**» يجوز أن يشير إلى سجل «**individual**» واحد
-- كل سجل «**is spouse at home of links**» يجوز أن يشير إلى سجل «**individual**» واحد
 - كل سجل «**lives at link**» يجوز أن يشير إلى سجل «**individual**» واحد
+- كل سجل «**parent home link**» يجوز أن يشير إلى سجل «**individual**» واحد
+- كل سجل «**spouse home link**» يجوز أن يشير إلى سجل «**individual**» واحد
 - كل سجل «**is grandparent of links**» يجوز أن يشير إلى سجل «**individual**» واحد
 - كل سجل «**is sibling of links**» يجوز أن يشير إلى سجل «**individual**» واحد
 - كل سجل «**teaches at link**» يجوز أن يشير إلى سجل «**individual**» واحد
+- كل سجل «**home with link**» يجوز أن يشير إلى سجل «**individual**» واحد
 - كل سجل «**is classmate of links**» يجوز أن يشير إلى سجل «**individual**» واحد
-- كل سجل «**makes home with link**» يجوز أن يشير إلى سجل «**individual**» واحد
 - كل سجل «**plays at link**» يجوز أن يشير إلى سجل «**individual**» واحد
 - كل سجل «**teaches link**» يجوز أن يشير إلى سجل «**individual**» واحد
-- كل سجل «**is spouse at home of paths**» يجوز أن يشير إلى سجل «**is spouse of links**» واحد
+- كل سجل «**spouse home path**» يجوز أن يشير إلى سجل «**is spouse of links**» واحد
+- كل سجل «**parent home path**» يجوز أن يشير إلى سجل «**is parent of links**» واحد
 - كل سجل «**is grandparent of paths**» يجوز أن يشير إلى سجل «**is parent of links**» واحد
-- كل سجل «**is child at home of paths**» يجوز أن يشير إلى سجل «**is parent of links**» واحد
-- كل سجل «**lives at path**» يجوز أن يشير إلى سجل «**makes home with link**» واحد
+- كل سجل «**lives at path**» يجوز أن يشير إلى سجل «**home with link**» واحد
 - كل سجل «**lives at path**» يجوز أن يشير إلى سجل «**has home link**» واحد
 - كل سجل «**teaches at path**» يجوز أن يشير إلى سجل «**teaches link**» واحد
 - كل سجل «**teaches at path**» يجوز أن يشير إلى سجل «**attends link**» واحد
@@ -1146,14 +1146,14 @@ _قاعدة قابلية الوصول إغلاق متعدٍّ: علاقات لا
   - **مسافة القفزات** لزوج قابل للوصول هي طول أقصر سلسلة من هذا النوع
     (1 للحافة المصرّح بها مباشرةً).
   - _The transitive closure of isAncestorOf: every pair joined by one or more direct links._
-- **Makes Home With Closure** — يمكن الوصول إلى سجل «makes home with link» من سجل آخر عبر علاقة **makes home with**
-  عندما يمكن بلوغ الثاني انطلاقًا من الأول باتباع حافة واحدة أو أكثر من حواف **makes home with**
+- **Home With Closure** — يمكن الوصول إلى سجل «home with link» من سجل آخر عبر علاقة **home with**
+  عندما يمكن بلوغ الثاني انطلاقًا من الأول باتباع حافة واحدة أو أكثر من حواف **home with**
   (من حقل «subject» إلى حقل «object»)، سواء كان ذلك مصرّحًا به مباشرةً أم متوصّلًا إليه بالتعدّي.
-  - تكون الحافة **مصرّحًا بها** عندما توجد مباشرةً في سجلات «makes home with links»؛ وتكون **مستنتجة**
+  - تكون الحافة **مصرّحًا بها** عندما توجد مباشرةً في سجلات «home with links»؛ وتكون **مستنتجة**
     عندما لا تنص عليها حافة مباشرة لكنها تنتج عن سلسلة من الحواف المصرّح بها.
   - **مسافة القفزات** لزوج قابل للوصول هي طول أقصر سلسلة من هذا النوع
     (1 للحافة المصرّح بها مباشرةً).
-  - _The transitive closure of makesHomeWith: every pair joined by one or more direct links._
+  - _The transitive closure of homeWith: every pair joined by one or more direct links._
 
 ## 3 القواعد التشغيلية
 
@@ -1341,46 +1341,46 @@ _جميع العبارات تعبّر عن حقيقة في مجال العمل؛
 | **DR-169 Is Ancestor of is Stated and in** | يُصنّف سجل «is ancestor of links» على أنه «ancestor of is stated and in» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «ancestor of is in» مفعّلة. |
 | **DR-170 Conclusion Count** | حقل «conclusion count» في سجل «is ancestor of links» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «ancestor of is concluded» مفعّلة؛<br>2. 0، في سائر الحالات. |
 | **DR-171 Stated Count** | حقل «stated count» في سجل «is ancestor of links» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «ancestor of is stated and in» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-172 Name** | حقل «name» في سجل «is child at home of links» يُحسب على النحو الآتي: حقل «subject label»، ثم « is a child at home of »، ثم حقل «object label». |
-| **DR-173 Is Child At Home of is in** | حقل «is child at home of is in» في سجل «is child at home of links» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «child at home of is in». |
-| **DR-174 Is Child At Home of Stated Here** | يُصنّف سجل «is child at home of links» على أنه «child at home of stated here» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «child at home of is in» مفعّلة. |
-| **DR-175 Is Child At Home of From is Child At Home of Paths Count** | حقل «is child at home of from is child at home of paths count» في سجل «is child at home of links» هو عدد سجلات «is child at home of paths» المرتبطة بسجل «is child at home of links». |
-| **DR-176 Is Child At Home of Holds** | يُصنّف سجل «is child at home of links» على أنه «child at home of holds» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «child at home of stated here» مفعّلة أو حقل «is child at home of from is child at home of paths count» أكبر من 0. |
-| **DR-177 Makes Home With is in** | حقل «makes home with is in» في سجل «is child at home of links» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
-| **DR-178 Subproperty is on** | حقل «subproperty is on» في سجل «is child at home of links» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
-| **DR-179 Makes Home With Holds** | يُعدّ سجل «is child at home of links» محققًا لشرط «makes home with holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة، وعلامة «child at home of is in» مفعّلة، وعلامة «makes home with is in» مفعّلة، وعلامة «subproperty is on» مفعّلة، وحقل «subject» لا يساوي حقل «object». |
-| **DR-180 Is Child At Home of is Concluded** | يُصنّف سجل «is child at home of links» على أنه «child at home of is concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «child at home of holds» مفعّلة وعلامة «stated» غير مفعّلة. |
-| **DR-181 Subject Label** | حقل «subject label» في سجل «is child at home of links» يأخذ قيمة حقل «name» من السجل المرتبط به عبر حقل «subject». |
-| **DR-182 Object Label** | حقل «object label» في سجل «is child at home of links» يأخذ قيمة حقل «name» من السجل المرتبط به عبر حقل «object». |
-| **DR-183 Is Child At Home of is Stated and in** | يُصنّف سجل «is child at home of links» على أنه «child at home of is stated and in» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «child at home of is in» مفعّلة. |
-| **DR-184 Conclusion Count** | حقل «conclusion count» في سجل «is child at home of links» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «child at home of is concluded» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-185 Stated Count** | حقل «stated count» في سجل «is child at home of links» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «child at home of is stated and in» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-186 Name** | حقل «name» في سجل «is spouse at home of links» يُحسب على النحو الآتي: حقل «subject label»، ثم « is a spouse at home of »، ثم حقل «object label». |
-| **DR-187 Is Spouse At Home of is in** | حقل «is spouse at home of is in» في سجل «is spouse at home of links» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «spouse at home of is in». |
-| **DR-188 Is Spouse At Home of Stated Here** | يُصنّف سجل «is spouse at home of links» على أنه «spouse at home of stated here» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «spouse at home of is in» مفعّلة. |
-| **DR-189 Is Spouse At Home of From is Spouse At Home of Paths Count** | حقل «is spouse at home of from is spouse at home of paths count» في سجل «is spouse at home of links» هو عدد سجلات «is spouse at home of paths» المرتبطة بسجل «is spouse at home of links». |
-| **DR-190 Is Spouse At Home of Holds** | يُصنّف سجل «is spouse at home of links» على أنه «spouse at home of holds» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «spouse at home of stated here» مفعّلة أو حقل «is spouse at home of from is spouse at home of paths count» أكبر من 0. |
-| **DR-191 Makes Home With is in** | حقل «makes home with is in» في سجل «is spouse at home of links» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
-| **DR-192 Subproperty is on** | حقل «subproperty is on» في سجل «is spouse at home of links» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
-| **DR-193 Makes Home With Holds** | يُعدّ سجل «is spouse at home of links» محققًا لشرط «makes home with holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة، وعلامة «spouse at home of is in» مفعّلة، وعلامة «makes home with is in» مفعّلة، وعلامة «subproperty is on» مفعّلة، وحقل «subject» لا يساوي حقل «object». |
-| **DR-194 Is Spouse At Home of is Concluded** | يُصنّف سجل «is spouse at home of links» على أنه «spouse at home of is concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «spouse at home of holds» مفعّلة وعلامة «stated» غير مفعّلة. |
-| **DR-195 Subject Label** | حقل «subject label» في سجل «is spouse at home of links» يأخذ قيمة حقل «name» من السجل المرتبط به عبر حقل «subject». |
-| **DR-196 Object Label** | حقل «object label» في سجل «is spouse at home of links» يأخذ قيمة حقل «name» من السجل المرتبط به عبر حقل «object». |
-| **DR-197 Is Spouse At Home of is Stated and in** | يُصنّف سجل «is spouse at home of links» على أنه «spouse at home of is stated and in» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «spouse at home of is in» مفعّلة. |
-| **DR-198 Conclusion Count** | حقل «conclusion count» في سجل «is spouse at home of links» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «spouse at home of is concluded» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-199 Stated Count** | حقل «stated count» في سجل «is spouse at home of links» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «spouse at home of is stated and in» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-200 Name** | حقل «name» في سجل «lives at link» يُحسب على النحو الآتي: حقل «subject label»، ثم « lives at »، ثم حقل «object label». |
-| **DR-201 Lives At is in** | حقل «lives at is in» في سجل «lives at link» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
-| **DR-202 Lives At Stated Here** | يُعدّ سجل «lives at link» محققًا لشرط «lives at stated here» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «lives at is in» مفعّلة. |
-| **DR-203 Lives At From Has Home Links Count** | حقل «lives at from has home links count» في سجل «lives at link» هو عدد سجلات «has home links» المرتبطة بسجل «lives at link». |
-| **DR-204 Lives At From Lives At Paths Count** | حقل «lives at from lives at paths count» في سجل «lives at link» هو عدد سجلات «lives at paths» المرتبطة بسجل «lives at link». |
-| **DR-205 Lives At Holds** | يُعدّ سجل «lives at link» محققًا لشرط «lives at holds» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «lives at stated here» مفعّلة، أو حقل «lives at from has home links count» أكبر من 0، أو حقل «lives at from lives at paths count» أكبر من 0. |
-| **DR-206 Lives At is Concluded** | يُعدّ سجل «lives at link» محققًا لشرط «lives at is concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «lives at holds» مفعّلة وعلامة «stated» غير مفعّلة. |
-| **DR-207 Subject Label** | حقل «subject label» في سجل «lives at link» يأخذ قيمة حقل «name» من السجل المرتبط به عبر حقل «subject». |
-| **DR-208 Object Label** | حقل «object label» في سجل «lives at link» يأخذ قيمة حقل «name» من السجل المرتبط به عبر حقل «object». |
-| **DR-209 Lives At is Stated and in** | يُعدّ سجل «lives at link» محققًا لشرط «lives at is stated and in» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «lives at is in» مفعّلة. |
-| **DR-210 Conclusion Count** | حقل «conclusion count» في سجل «lives at link» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «lives at is concluded» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-211 Stated Count** | حقل «stated count» في سجل «lives at link» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «lives at is stated and in» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-172 Name** | حقل «name» في سجل «lives at link» يُحسب على النحو الآتي: حقل «subject label»، ثم « lives at »، ثم حقل «object label». |
+| **DR-173 Lives At is in** | حقل «lives at is in» في سجل «lives at link» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
+| **DR-174 Lives At Stated Here** | يُعدّ سجل «lives at link» محققًا لشرط «lives at stated here» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «lives at is in» مفعّلة. |
+| **DR-175 Lives At From Has Home Links Count** | حقل «lives at from has home links count» في سجل «lives at link» هو عدد سجلات «has home links» المرتبطة بسجل «lives at link». |
+| **DR-176 Lives At From Lives At Paths Count** | حقل «lives at from lives at paths count» في سجل «lives at link» هو عدد سجلات «lives at paths» المرتبطة بسجل «lives at link». |
+| **DR-177 Lives At Holds** | يُعدّ سجل «lives at link» محققًا لشرط «lives at holds» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «lives at stated here» مفعّلة، أو حقل «lives at from has home links count» أكبر من 0، أو حقل «lives at from lives at paths count» أكبر من 0. |
+| **DR-178 Lives At is Concluded** | يُعدّ سجل «lives at link» محققًا لشرط «lives at is concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «lives at holds» مفعّلة وعلامة «stated» غير مفعّلة. |
+| **DR-179 Subject Label** | حقل «subject label» في سجل «lives at link» يأخذ قيمة حقل «name» من السجل المرتبط به عبر حقل «subject». |
+| **DR-180 Object Label** | حقل «object label» في سجل «lives at link» يأخذ قيمة حقل «name» من السجل المرتبط به عبر حقل «object». |
+| **DR-181 Lives At is Stated and in** | يُعدّ سجل «lives at link» محققًا لشرط «lives at is stated and in» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «lives at is in» مفعّلة. |
+| **DR-182 Conclusion Count** | حقل «conclusion count» في سجل «lives at link» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «lives at is concluded» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-183 Stated Count** | حقل «stated count» في سجل «lives at link» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «lives at is stated and in» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-184 Name** | حقل «name» في سجل «parent home link» يُحسب على النحو الآتي: حقل «subject label»، ثم « makes their home with their parent »، ثم حقل «object label». |
+| **DR-185 Parent Home is in** | حقل «parent home is in» في سجل «parent home link» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
+| **DR-186 Parent Home Stated Here** | يوسم سجل «parent home link» بعلامة «parent home stated here» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «parent home is in» مفعّلة. |
+| **DR-187 Parent Home From Parent Home Paths Count** | حقل «parent home from parent home paths count» في سجل «parent home link» هو عدد سجلات «parent home paths» المرتبطة بسجل «parent home link». |
+| **DR-188 Parent Home Holds** | يوسم سجل «parent home link» بعلامة «parent home holds» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «parent home stated here» مفعّلة أو حقل «parent home from parent home paths count» أكبر من 0. |
+| **DR-189 Home With is in** | حقل «home with is in» في سجل «parent home link» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
+| **DR-190 Subproperty is on** | حقل «subproperty is on» في سجل «parent home link» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
+| **DR-191 Home With Holds** | يوسم سجل «parent home link» بعلامة «home with holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة، وعلامة «home with is in» مفعّلة، وعلامة «parent home is in» مفعّلة، وعلامة «subproperty is on» مفعّلة، وحقل «subject» لا يساوي حقل «object». |
+| **DR-192 Parent Home is Concluded** | يوسم سجل «parent home link» بعلامة «parent home is concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «parent home holds» مفعّلة وعلامة «stated» غير مفعّلة. |
+| **DR-193 Subject Label** | حقل «subject label» في سجل «parent home link» يأخذ قيمة حقل «name» من السجل المرتبط به عبر حقل «subject». |
+| **DR-194 Object Label** | حقل «object label» في سجل «parent home link» يأخذ قيمة حقل «name» من السجل المرتبط به عبر حقل «object». |
+| **DR-195 Parent Home is Stated and in** | يوسم سجل «parent home link» بعلامة «parent home is stated and in» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «parent home is in» مفعّلة. |
+| **DR-196 Conclusion Count** | حقل «conclusion count» في سجل «parent home link» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «parent home is concluded» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-197 Stated Count** | حقل «stated count» في سجل «parent home link» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «parent home is stated and in» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-198 Name** | حقل «name» في سجل «spouse home link» يُحسب على النحو الآتي: حقل «subject label»، ثم « makes their home with their spouse »، ثم حقل «object label». |
+| **DR-199 Spouse Home is in** | حقل «spouse home is in» في سجل «spouse home link» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
+| **DR-200 Spouse Home Stated Here** | يوسم سجل «spouse home link» بعلامة «spouse home stated here» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «spouse home is in» مفعّلة. |
+| **DR-201 Spouse Home From Spouse Home Paths Count** | حقل «spouse home from spouse home paths count» في سجل «spouse home link» هو عدد سجلات «spouse home paths» المرتبطة بسجل «spouse home link». |
+| **DR-202 Spouse Home Holds** | يوسم سجل «spouse home link» بعلامة «spouse home holds» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «spouse home stated here» مفعّلة أو حقل «spouse home from spouse home paths count» أكبر من 0. |
+| **DR-203 Home With is in** | حقل «home with is in» في سجل «spouse home link» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
+| **DR-204 Subproperty is on** | حقل «subproperty is on» في سجل «spouse home link» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
+| **DR-205 Home With Holds** | يوسم سجل «spouse home link» بعلامة «home with holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة، وعلامة «home with is in» مفعّلة، وعلامة «spouse home is in» مفعّلة، وعلامة «subproperty is on» مفعّلة، وحقل «subject» لا يساوي حقل «object». |
+| **DR-206 Spouse Home is Concluded** | يوسم سجل «spouse home link» بعلامة «spouse home is concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «spouse home holds» مفعّلة وعلامة «stated» غير مفعّلة. |
+| **DR-207 Subject Label** | حقل «subject label» في سجل «spouse home link» يأخذ قيمة حقل «name» من السجل المرتبط به عبر حقل «subject». |
+| **DR-208 Object Label** | حقل «object label» في سجل «spouse home link» يأخذ قيمة حقل «name» من السجل المرتبط به عبر حقل «object». |
+| **DR-209 Spouse Home is Stated and in** | يوسم سجل «spouse home link» بعلامة «spouse home is stated and in» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «spouse home is in» مفعّلة. |
+| **DR-210 Conclusion Count** | حقل «conclusion count» في سجل «spouse home link» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «spouse home is concluded» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-211 Stated Count** | حقل «stated count» في سجل «spouse home link» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «spouse home is stated and in» مفعّلة؛<br>2. 0، في سائر الحالات. |
 | **DR-212 Name** | حقل «name» في سجل «is grandparent of links» يُحسب على النحو الآتي: حقل «subject label»، ثم « is grandparent of »، ثم حقل «object label». |
 | **DR-213 Is Grandparent of is in** | حقل «is grandparent of is in» في سجل «is grandparent of links» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «grandparent of is in». |
 | **DR-214 Is Grandparent of Stated Here** | يُصنّف سجل «is grandparent of links» على أنه «grandparent of stated here» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «grandparent of is in» مفعّلة. |
@@ -1416,36 +1416,36 @@ _جميع العبارات تعبّر عن حقيقة في مجال العمل؛
 | **DR-244 Teaches At is Stated and in** | يُعدّ سجل «teaches at link» محققًا لشرط «teaches at is stated and in» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «teaches at is in» مفعّلة. |
 | **DR-245 Conclusion Count** | حقل «conclusion count» في سجل «teaches at link» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «teaches at is concluded» مفعّلة؛<br>2. 0، في سائر الحالات. |
 | **DR-246 Stated Count** | حقل «stated count» في سجل «teaches at link» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «teaches at is stated and in» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-247 Name** | حقل «name» في سجل «is classmate of links» يُحسب على النحو الآتي: حقل «subject label»، ثم « is classmate of »، ثم حقل «object label». |
-| **DR-248 Is Classmate of is in** | حقل «is classmate of is in» في سجل «is classmate of links» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «classmate of is in». |
-| **DR-249 Is Classmate of Stated Here** | يُصنّف سجل «is classmate of links» على أنه «classmate of stated here» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «classmate of is in» مفعّلة. |
-| **DR-250 Symmetric is on** | حقل «symmetric is on» في سجل «is classmate of links» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
-| **DR-251 Is Classmate of Holds Reversed** | يُصنّف سجل «is classmate of links» على أنه «classmate of holds reversed» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة، وعلامة «classmate of is in» مفعّلة، وعلامة «symmetric is on» مفعّلة، وحقل «subject» لا يساوي حقل «object». |
-| **DR-252 Is Classmate of From is Classmate of Links Reversed Count** | حقل «is classmate of from is classmate of links reversed count» في سجل «is classmate of links» هو عدد سجلات «is classmate of links» المرتبطة بسجل «is classmate of links». |
-| **DR-253 Is Classmate of Holds** | يُصنّف سجل «is classmate of links» على أنه «classmate of holds» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «classmate of stated here» مفعّلة أو حقل «is classmate of from is classmate of links reversed count» أكبر من 0. |
-| **DR-254 Is Classmate of is Concluded** | يُصنّف سجل «is classmate of links» على أنه «classmate of is concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «classmate of holds» مفعّلة وعلامة «stated» غير مفعّلة. |
-| **DR-255 Subject Label** | حقل «subject label» في سجل «is classmate of links» يأخذ قيمة حقل «name» من السجل المرتبط به عبر حقل «subject». |
-| **DR-256 Object Label** | حقل «object label» في سجل «is classmate of links» يأخذ قيمة حقل «name» من السجل المرتبط به عبر حقل «object». |
-| **DR-257 Is Classmate of is Stated and in** | يُصنّف سجل «is classmate of links» على أنه «classmate of is stated and in» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «classmate of is in» مفعّلة. |
-| **DR-258 Conclusion Count** | حقل «conclusion count» في سجل «is classmate of links» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «classmate of is concluded» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-259 Stated Count** | حقل «stated count» في سجل «is classmate of links» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «classmate of is stated and in» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-260 Name** | حقل «name» في سجل «makes home with link» يُحسب على النحو الآتي: حقل «subject label»، ثم « makes their home with »، ثم حقل «object label». |
-| **DR-261 Makes Home With is in** | حقل «makes home with is in» في سجل «makes home with link» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
-| **DR-262 Makes Home With Stated Here** | يُعدّ سجل «makes home with link» محققًا لشرط «makes home with stated here» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «makes home with is in» مفعّلة. |
-| **DR-263 Makes Home With From is Child At Home of Links Count** | حقل «makes home with from is child at home of links count» في سجل «makes home with link» هو عدد سجلات «is child at home of links» المرتبطة بسجل «makes home with link». |
-| **DR-264 Makes Home With From is Child At Home of Paths Count** | حقل «makes home with from is child at home of paths count» في سجل «makes home with link» هو عدد سجلات «is child at home of paths» المرتبطة بسجل «makes home with link». |
-| **DR-265 Makes Home With From is Spouse At Home of Links Count** | حقل «makes home with from is spouse at home of links count» في سجل «makes home with link» هو عدد سجلات «is spouse at home of links» المرتبطة بسجل «makes home with link». |
-| **DR-266 Makes Home With From is Spouse At Home of Paths Count** | حقل «makes home with from is spouse at home of paths count» في سجل «makes home with link» هو عدد سجلات «is spouse at home of paths» المرتبطة بسجل «makes home with link». |
-| **DR-267 Holds Directly** | يُعدّ سجل «makes home with link» محققًا لشرط «holds directly» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «makes home with stated here» مفعّلة، أو حقل «makes home with from is child at home of links count» أكبر من 0، أو حقل «makes home with from is child at home of paths count» أكبر من 0، أو حقل «makes home with from is spouse at home of links count» أكبر من 0، أو حقل «makes home with from is spouse at home of paths count» أكبر من 0. |
-| **DR-268 Makes Home With Reach Count** | حقل «makes home with reach count» في سجل «makes home with link» هو عدد سجلات «vw makes home with links closure where holds directly» المرتبطة بسجل «makes home with link». |
-| **DR-269 Transitive is on** | حقل «transitive is on» في سجل «makes home with link» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
-| **DR-270 Makes Home With Holds** | يُعدّ سجل «makes home with link» محققًا لشرط «makes home with holds» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «holds directly» مفعّلة؛ أو جميع الشروط الآتية متحققة: علامة «transitive is on» مفعّلة وحقل «makes home with reach count» أكبر من 0. |
-| **DR-271 Makes Home With is Concluded** | يُعدّ سجل «makes home with link» محققًا لشرط «makes home with is concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «makes home with holds» مفعّلة وعلامة «stated» غير مفعّلة. |
-| **DR-272 Subject Label** | حقل «subject label» في سجل «makes home with link» يأخذ قيمة حقل «name» من السجل المرتبط به عبر حقل «subject». |
-| **DR-273 Object Label** | حقل «object label» في سجل «makes home with link» يأخذ قيمة حقل «name» من السجل المرتبط به عبر حقل «object». |
-| **DR-274 Makes Home With is Stated and in** | يُعدّ سجل «makes home with link» محققًا لشرط «makes home with is stated and in» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «makes home with is in» مفعّلة. |
-| **DR-275 Conclusion Count** | حقل «conclusion count» في سجل «makes home with link» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «makes home with is concluded» مفعّلة؛<br>2. 0، في سائر الحالات. |
-| **DR-276 Stated Count** | حقل «stated count» في سجل «makes home with link» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «makes home with is stated and in» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-247 Name** | حقل «name» في سجل «home with link» يُحسب على النحو الآتي: حقل «subject label»، ثم « makes their home with »، ثم حقل «object label». |
+| **DR-248 Home With is in** | حقل «home with is in» في سجل «home with link» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
+| **DR-249 Home With Stated Here** | يوسم سجل «home with link» بعلامة «home with stated here» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «home with is in» مفعّلة. |
+| **DR-250 Home With From Parent Home Links Count** | حقل «home with from parent home links count» في سجل «home with link» هو عدد سجلات «parent home links» المرتبطة بسجل «home with link». |
+| **DR-251 Home With From Parent Home Paths Count** | حقل «home with from parent home paths count» في سجل «home with link» هو عدد سجلات «parent home paths» المرتبطة بسجل «home with link». |
+| **DR-252 Home With From Spouse Home Links Count** | حقل «home with from spouse home links count» في سجل «home with link» هو عدد سجلات «spouse home links» المرتبطة بسجل «home with link». |
+| **DR-253 Home With From Spouse Home Paths Count** | حقل «home with from spouse home paths count» في سجل «home with link» هو عدد سجلات «spouse home paths» المرتبطة بسجل «home with link». |
+| **DR-254 Holds Directly** | يُعدّ سجل «home with link» محققًا لشرط «holds directly» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «home with stated here» مفعّلة، أو حقل «home with from parent home links count» أكبر من 0، أو حقل «home with from parent home paths count» أكبر من 0، أو حقل «home with from spouse home links count» أكبر من 0، أو حقل «home with from spouse home paths count» أكبر من 0. |
+| **DR-255 Home With Reach Count** | حقل «home with reach count» في سجل «home with link» هو عدد سجلات «vw home with links closure where holds directly» المرتبطة بسجل «home with link». |
+| **DR-256 Transitive is on** | حقل «transitive is on» في سجل «home with link» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
+| **DR-257 Home With Holds** | يوسم سجل «home with link» بعلامة «home with holds» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «holds directly» مفعّلة؛ أو جميع الشروط الآتية متحققة: علامة «transitive is on» مفعّلة وحقل «home with reach count» أكبر من 0. |
+| **DR-258 Home With is Concluded** | يوسم سجل «home with link» بعلامة «home with is concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «home with holds» مفعّلة وعلامة «stated» غير مفعّلة. |
+| **DR-259 Subject Label** | حقل «subject label» في سجل «home with link» يأخذ قيمة حقل «name» من السجل المرتبط به عبر حقل «subject». |
+| **DR-260 Object Label** | حقل «object label» في سجل «home with link» يأخذ قيمة حقل «name» من السجل المرتبط به عبر حقل «object». |
+| **DR-261 Home With is Stated and in** | يوسم سجل «home with link» بعلامة «home with is stated and in» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «home with is in» مفعّلة. |
+| **DR-262 Conclusion Count** | حقل «conclusion count» في سجل «home with link» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «home with is concluded» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-263 Stated Count** | حقل «stated count» في سجل «home with link» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «home with is stated and in» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-264 Name** | حقل «name» في سجل «is classmate of links» يُحسب على النحو الآتي: حقل «subject label»، ثم « is classmate of »، ثم حقل «object label». |
+| **DR-265 Is Classmate of is in** | حقل «is classmate of is in» في سجل «is classmate of links» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «classmate of is in». |
+| **DR-266 Is Classmate of Stated Here** | يُصنّف سجل «is classmate of links» على أنه «classmate of stated here» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «classmate of is in» مفعّلة. |
+| **DR-267 Symmetric is on** | حقل «symmetric is on» في سجل «is classmate of links» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
+| **DR-268 Is Classmate of Holds Reversed** | يُصنّف سجل «is classmate of links» على أنه «classmate of holds reversed» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة، وعلامة «classmate of is in» مفعّلة، وعلامة «symmetric is on» مفعّلة، وحقل «subject» لا يساوي حقل «object». |
+| **DR-269 Is Classmate of From is Classmate of Links Reversed Count** | حقل «is classmate of from is classmate of links reversed count» في سجل «is classmate of links» هو عدد سجلات «is classmate of links» المرتبطة بسجل «is classmate of links». |
+| **DR-270 Is Classmate of Holds** | يُصنّف سجل «is classmate of links» على أنه «classmate of holds» إذا تحقق أنّ واحد على الأقل من الشروط الآتية متحقق: علامة «classmate of stated here» مفعّلة أو حقل «is classmate of from is classmate of links reversed count» أكبر من 0. |
+| **DR-271 Is Classmate of is Concluded** | يُصنّف سجل «is classmate of links» على أنه «classmate of is concluded» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «classmate of holds» مفعّلة وعلامة «stated» غير مفعّلة. |
+| **DR-272 Subject Label** | حقل «subject label» في سجل «is classmate of links» يأخذ قيمة حقل «name» من السجل المرتبط به عبر حقل «subject». |
+| **DR-273 Object Label** | حقل «object label» في سجل «is classmate of links» يأخذ قيمة حقل «name» من السجل المرتبط به عبر حقل «object». |
+| **DR-274 Is Classmate of is Stated and in** | يُصنّف سجل «is classmate of links» على أنه «classmate of is stated and in» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «classmate of is in» مفعّلة. |
+| **DR-275 Conclusion Count** | حقل «conclusion count» في سجل «is classmate of links» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «classmate of is concluded» مفعّلة؛<br>2. 0، في سائر الحالات. |
+| **DR-276 Stated Count** | حقل «stated count» في سجل «is classmate of links» يتحدد وفق ترتيب الأولوية الآتي:<br>1. 1، إذا تحقق أنّ علامة «classmate of is stated and in» مفعّلة؛<br>2. 0، في سائر الحالات. |
 | **DR-277 Name** | حقل «name» في سجل «plays at link» يُحسب على النحو الآتي: حقل «subject label»، ثم « plays at »، ثم حقل «object label». |
 | **DR-278 Plays At is in** | حقل «plays at is in» في سجل «plays at link» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
 | **DR-279 Plays At Holds** | يُعدّ سجل «plays at link» محققًا لشرط «plays at holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «stated» مفعّلة وعلامة «plays at is in» مفعّلة. |
@@ -1469,13 +1469,13 @@ _جميع العبارات تعبّر عن حقيقة في مجال العمل؛
 | **DR-297 Attends Links Stated Count** | حقل «attends links stated count» في سجل «reasoning» هو مجموع قيم حقل «stated count» عبر سجلات «attends links» المرتبطة بسجل «reasoning». |
 | **DR-298 Has Home Links Conclusion Count** | حقل «has home links conclusion count» في سجل «reasoning» هو مجموع قيم حقل «conclusion count» عبر سجلات «has home links» المرتبطة بسجل «reasoning». |
 | **DR-299 Has Home Links Stated Count** | حقل «has home links stated count» في سجل «reasoning» هو مجموع قيم حقل «stated count» عبر سجلات «has home links» المرتبطة بسجل «reasoning». |
-| **DR-300 Individuals Conclusion Count** | حقل «individuals conclusion count» في سجل «reasoning» هو مجموع قيم حقل «conclusion count» عبر سجلات «individuals» المرتبطة بسجل «reasoning». |
-| **DR-301 Individuals Contradiction Count** | حقل «individuals contradiction count» في سجل «reasoning» هو مجموع قيم حقل «contradiction count» عبر سجلات «individuals» المرتبطة بسجل «reasoning». |
-| **DR-302 Individuals Stated Count** | حقل «individuals stated count» في سجل «reasoning» هو مجموع قيم حقل «stated count» عبر سجلات «individuals» المرتبطة بسجل «reasoning». |
-| **DR-303 Is Ancestor of Links Conclusion Count** | حقل «is ancestor of links conclusion count» في سجل «reasoning» هو مجموع قيم حقل «conclusion count» عبر سجلات «is ancestor of links» المرتبطة بسجل «reasoning». |
-| **DR-304 Is Ancestor of Links Stated Count** | حقل «is ancestor of links stated count» في سجل «reasoning» هو مجموع قيم حقل «stated count» عبر سجلات «is ancestor of links» المرتبطة بسجل «reasoning». |
-| **DR-305 Is Child At Home of Links Conclusion Count** | حقل «is child at home of links conclusion count» في سجل «reasoning» هو مجموع قيم حقل «conclusion count» عبر سجلات «is child at home of links» المرتبطة بسجل «reasoning». |
-| **DR-306 Is Child At Home of Links Stated Count** | حقل «is child at home of links stated count» في سجل «reasoning» هو مجموع قيم حقل «stated count» عبر سجلات «is child at home of links» المرتبطة بسجل «reasoning». |
+| **DR-300 Home With Links Conclusion Count** | حقل «home with links conclusion count» في سجل «reasoning» هو مجموع قيم حقل «conclusion count» عبر سجلات «home with links» المرتبطة بسجل «reasoning». |
+| **DR-301 Home With Links Stated Count** | حقل «home with links stated count» في سجل «reasoning» هو مجموع قيم حقل «stated count» عبر سجلات «home with links» المرتبطة بسجل «reasoning». |
+| **DR-302 Individuals Conclusion Count** | حقل «individuals conclusion count» في سجل «reasoning» هو مجموع قيم حقل «conclusion count» عبر سجلات «individuals» المرتبطة بسجل «reasoning». |
+| **DR-303 Individuals Contradiction Count** | حقل «individuals contradiction count» في سجل «reasoning» هو مجموع قيم حقل «contradiction count» عبر سجلات «individuals» المرتبطة بسجل «reasoning». |
+| **DR-304 Individuals Stated Count** | حقل «individuals stated count» في سجل «reasoning» هو مجموع قيم حقل «stated count» عبر سجلات «individuals» المرتبطة بسجل «reasoning». |
+| **DR-305 Is Ancestor of Links Conclusion Count** | حقل «is ancestor of links conclusion count» في سجل «reasoning» هو مجموع قيم حقل «conclusion count» عبر سجلات «is ancestor of links» المرتبطة بسجل «reasoning». |
+| **DR-306 Is Ancestor of Links Stated Count** | حقل «is ancestor of links stated count» في سجل «reasoning» هو مجموع قيم حقل «stated count» عبر سجلات «is ancestor of links» المرتبطة بسجل «reasoning». |
 | **DR-307 Is Classmate of Links Conclusion Count** | حقل «is classmate of links conclusion count» في سجل «reasoning» هو مجموع قيم حقل «conclusion count» عبر سجلات «is classmate of links» المرتبطة بسجل «reasoning». |
 | **DR-308 Is Classmate of Links Stated Count** | حقل «is classmate of links stated count» في سجل «reasoning» هو مجموع قيم حقل «stated count» عبر سجلات «is classmate of links» المرتبطة بسجل «reasoning». |
 | **DR-309 Is Friend of Links Conclusion Count** | حقل «is friend of links conclusion count» في سجل «reasoning» هو مجموع قيم حقل «conclusion count» عبر سجلات «is friend of links» المرتبطة بسجل «reasoning». |
@@ -1487,16 +1487,16 @@ _جميع العبارات تعبّر عن حقيقة في مجال العمل؛
 | **DR-315 Is Parent of Links Stated Count** | حقل «is parent of links stated count» في سجل «reasoning» هو مجموع قيم حقل «stated count» عبر سجلات «is parent of links» المرتبطة بسجل «reasoning». |
 | **DR-316 Is Sibling of Links Conclusion Count** | حقل «is sibling of links conclusion count» في سجل «reasoning» هو مجموع قيم حقل «conclusion count» عبر سجلات «is sibling of links» المرتبطة بسجل «reasoning». |
 | **DR-317 Is Sibling of Links Stated Count** | حقل «is sibling of links stated count» في سجل «reasoning» هو مجموع قيم حقل «stated count» عبر سجلات «is sibling of links» المرتبطة بسجل «reasoning». |
-| **DR-318 Is Spouse At Home of Links Conclusion Count** | حقل «is spouse at home of links conclusion count» في سجل «reasoning» هو مجموع قيم حقل «conclusion count» عبر سجلات «is spouse at home of links» المرتبطة بسجل «reasoning». |
-| **DR-319 Is Spouse At Home of Links Stated Count** | حقل «is spouse at home of links stated count» في سجل «reasoning» هو مجموع قيم حقل «stated count» عبر سجلات «is spouse at home of links» المرتبطة بسجل «reasoning». |
-| **DR-320 Is Spouse of Links Conclusion Count** | حقل «is spouse of links conclusion count» في سجل «reasoning» هو مجموع قيم حقل «conclusion count» عبر سجلات «is spouse of links» المرتبطة بسجل «reasoning». |
-| **DR-321 Is Spouse of Links Stated Count** | حقل «is spouse of links stated count» في سجل «reasoning» هو مجموع قيم حقل «stated count» عبر سجلات «is spouse of links» المرتبطة بسجل «reasoning». |
-| **DR-322 Lives At Links Conclusion Count** | حقل «lives at links conclusion count» في سجل «reasoning» هو مجموع قيم حقل «conclusion count» عبر سجلات «lives at links» المرتبطة بسجل «reasoning». |
-| **DR-323 Lives At Links Stated Count** | حقل «lives at links stated count» في سجل «reasoning» هو مجموع قيم حقل «stated count» عبر سجلات «lives at links» المرتبطة بسجل «reasoning». |
-| **DR-324 Makes Home With Links Conclusion Count** | حقل «makes home with links conclusion count» في سجل «reasoning» هو مجموع قيم حقل «conclusion count» عبر سجلات «makes home with links» المرتبطة بسجل «reasoning». |
-| **DR-325 Makes Home With Links Stated Count** | حقل «makes home with links stated count» في سجل «reasoning» هو مجموع قيم حقل «stated count» عبر سجلات «makes home with links» المرتبطة بسجل «reasoning». |
-| **DR-326 Plays At Links Conclusion Count** | حقل «plays at links conclusion count» في سجل «reasoning» هو مجموع قيم حقل «conclusion count» عبر سجلات «plays at links» المرتبطة بسجل «reasoning». |
-| **DR-327 Plays At Links Stated Count** | حقل «plays at links stated count» في سجل «reasoning» هو مجموع قيم حقل «stated count» عبر سجلات «plays at links» المرتبطة بسجل «reasoning». |
+| **DR-318 Is Spouse of Links Conclusion Count** | حقل «is spouse of links conclusion count» في سجل «reasoning» هو مجموع قيم حقل «conclusion count» عبر سجلات «is spouse of links» المرتبطة بسجل «reasoning». |
+| **DR-319 Is Spouse of Links Stated Count** | حقل «is spouse of links stated count» في سجل «reasoning» هو مجموع قيم حقل «stated count» عبر سجلات «is spouse of links» المرتبطة بسجل «reasoning». |
+| **DR-320 Lives At Links Conclusion Count** | حقل «lives at links conclusion count» في سجل «reasoning» هو مجموع قيم حقل «conclusion count» عبر سجلات «lives at links» المرتبطة بسجل «reasoning». |
+| **DR-321 Lives At Links Stated Count** | حقل «lives at links stated count» في سجل «reasoning» هو مجموع قيم حقل «stated count» عبر سجلات «lives at links» المرتبطة بسجل «reasoning». |
+| **DR-322 Parent Home Links Conclusion Count** | حقل «parent home links conclusion count» في سجل «reasoning» هو مجموع قيم حقل «conclusion count» عبر سجلات «parent home links» المرتبطة بسجل «reasoning». |
+| **DR-323 Parent Home Links Stated Count** | حقل «parent home links stated count» في سجل «reasoning» هو مجموع قيم حقل «stated count» عبر سجلات «parent home links» المرتبطة بسجل «reasoning». |
+| **DR-324 Plays At Links Conclusion Count** | حقل «plays at links conclusion count» في سجل «reasoning» هو مجموع قيم حقل «conclusion count» عبر سجلات «plays at links» المرتبطة بسجل «reasoning». |
+| **DR-325 Plays At Links Stated Count** | حقل «plays at links stated count» في سجل «reasoning» هو مجموع قيم حقل «stated count» عبر سجلات «plays at links» المرتبطة بسجل «reasoning». |
+| **DR-326 Spouse Home Links Conclusion Count** | حقل «spouse home links conclusion count» في سجل «reasoning» هو مجموع قيم حقل «conclusion count» عبر سجلات «spouse home links» المرتبطة بسجل «reasoning». |
+| **DR-327 Spouse Home Links Stated Count** | حقل «spouse home links stated count» في سجل «reasoning» هو مجموع قيم حقل «stated count» عبر سجلات «spouse home links» المرتبطة بسجل «reasoning». |
 | **DR-328 Teaches At Links Conclusion Count** | حقل «teaches at links conclusion count» في سجل «reasoning» هو مجموع قيم حقل «conclusion count» عبر سجلات «teaches at links» المرتبطة بسجل «reasoning». |
 | **DR-329 Teaches At Links Stated Count** | حقل «teaches at links stated count» في سجل «reasoning» هو مجموع قيم حقل «stated count» عبر سجلات «teaches at links» المرتبطة بسجل «reasoning». |
 | **DR-330 Teaches Links Conclusion Count** | حقل «teaches links conclusion count» في سجل «reasoning» هو مجموع قيم حقل «conclusion count» عبر سجلات «teaches links» المرتبطة بسجل «reasoning». |
@@ -1515,62 +1515,62 @@ _جميع العبارات تعبّر عن حقيقة في مجال العمل؛
 | **DR-343 School Member Count** | حقل «school member count» في سجل «reasoning» هو عدد سجلات «individuals» المرتبطة بسجل «reasoning» التي تُصنّف على أنها «school». |
 | **DR-344 Student Member Count** | حقل «student member count» في سجل «reasoning» هو عدد سجلات «individuals» المرتبطة بسجل «reasoning» التي تُصنّف على أنها «student». |
 | **DR-345 Teacher Member Count** | حقل «teacher member count» في سجل «reasoning» هو عدد سجلات «individuals» المرتبطة بسجل «reasoning» التي تُصنّف على أنها «teacher». |
-| **DR-346 Count of Stated Facts** | حقل «count of stated facts» في سجل «reasoning» يُحسب على النحو الآتي: حقل «attends links stated count» زائد حقل «has home links stated count» زائد حقل «individuals stated count» زائد حقل «is ancestor of links stated count» زائد حقل «is child at home of links stated count» زائد حقل «is classmate of links stated count» زائد حقل «is friend of links stated count» زائد حقل «is grandparent of links stated count» زائد حقل «is parent of links stated count» زائد حقل «is sibling of links stated count» زائد حقل «is spouse at home of links stated count» زائد حقل «is spouse of links stated count» زائد حقل «lives at links stated count» زائد حقل «makes home with links stated count» زائد حقل «plays at links stated count» زائد حقل «teaches at links stated count» زائد حقل «teaches links stated count». |
-| **DR-347 Count of Conclusions** | حقل «count of conclusions» في سجل «reasoning» يُحسب على النحو الآتي: حقل «attends links conclusion count» زائد حقل «has home links conclusion count» زائد حقل «individuals conclusion count» زائد حقل «is ancestor of links conclusion count» زائد حقل «is child at home of links conclusion count» زائد حقل «is classmate of links conclusion count» زائد حقل «is friend of links conclusion count» زائد حقل «is grandparent of links conclusion count» زائد حقل «is parent of links conclusion count» زائد حقل «is sibling of links conclusion count» زائد حقل «is spouse at home of links conclusion count» زائد حقل «is spouse of links conclusion count» زائد حقل «lives at links conclusion count» زائد حقل «makes home with links conclusion count» زائد حقل «plays at links conclusion count» زائد حقل «teaches at links conclusion count» زائد حقل «teaches links conclusion count». |
+| **DR-346 Count of Stated Facts** | حقل «count of stated facts» في سجل «reasoning» يُحسب على النحو الآتي: حقل «attends links stated count» زائد حقل «has home links stated count» زائد حقل «home with links stated count» زائد حقل «individuals stated count» زائد حقل «is ancestor of links stated count» زائد حقل «is classmate of links stated count» زائد حقل «is friend of links stated count» زائد حقل «is grandparent of links stated count» زائد حقل «is parent of links stated count» زائد حقل «is sibling of links stated count» زائد حقل «is spouse of links stated count» زائد حقل «lives at links stated count» زائد حقل «parent home links stated count» زائد حقل «plays at links stated count» زائد حقل «spouse home links stated count» زائد حقل «teaches at links stated count» زائد حقل «teaches links stated count». |
+| **DR-347 Count of Conclusions** | حقل «count of conclusions» في سجل «reasoning» يُحسب على النحو الآتي: حقل «attends links conclusion count» زائد حقل «has home links conclusion count» زائد حقل «home with links conclusion count» زائد حقل «individuals conclusion count» زائد حقل «is ancestor of links conclusion count» زائد حقل «is classmate of links conclusion count» زائد حقل «is friend of links conclusion count» زائد حقل «is grandparent of links conclusion count» زائد حقل «is parent of links conclusion count» زائد حقل «is sibling of links conclusion count» زائد حقل «is spouse of links conclusion count» زائد حقل «lives at links conclusion count» زائد حقل «parent home links conclusion count» زائد حقل «plays at links conclusion count» زائد حقل «spouse home links conclusion count» زائد حقل «teaches at links conclusion count» زائد حقل «teaches links conclusion count». |
 | **DR-348 Count of Contradictions** | حقل «count of contradictions» في سجل «reasoning» يُحسب على النحو الآتي: حقل «individuals contradiction count» زائد حقل «is parent of links contradiction count». |
 | **DR-349 Count of Violations** | حقل «count of violations» في سجل «reasoning» يُحسب على النحو الآتي: 0. |
 | **DR-350 Is Consistent** | يُصنّف سجل «reasoning» على أنه «consistent» إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «count of contradictions» يساوي 0 وحقل «count of violations» يساوي 0. |
-| **DR-351 Name** | حقل «name» في سجل «is spouse at home of paths» يُحسب على النحو الآتي: حقل «path start label»، ثم « is a spouse at home of »، ثم حقل «path end label». |
-| **DR-352 Path Start** | حقل «path start» في سجل «is spouse at home of paths» يأخذ قيمة حقل «subject» من السجل المرتبط به عبر حقل «upper». |
-| **DR-353 Path End** | حقل «path end» في سجل «is spouse at home of paths» يأخذ قيمة حقل «object» من السجل المرتبط به عبر حقل «upper». |
-| **DR-354 Upper Holds** | حقل «upper holds» في سجل «is spouse at home of paths» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «upper» مصنّفًا على أنه «spouse of holds». |
-| **DR-355 Meets** | يُعدّ سجل «is spouse at home of paths» محققًا لشرط «meets» إذا تحقق أنّ حقل «path start» لا يساوي حقل «path end». |
-| **DR-356 Chain is on** | حقل «chain is on» في سجل «is spouse at home of paths» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
-| **DR-357 Start is Has No Home Stated** | حقل «start is has no home stated» في سجل «is spouse at home of paths» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «path start» مصنّفًا على أنه «has no home stated». |
-| **DR-358 Holds** | يُعدّ سجل «is spouse at home of paths» محققًا لشرط «holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «meets» مفعّلة، وعلامة «chain is on» مفعّلة، وعلامة «upper holds» مفعّلة، وعلامة «start is has no home stated» مفعّلة. |
-| **DR-359 Is Spouse At Home of is in** | حقل «is spouse at home of is in» في سجل «is spouse at home of paths» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «spouse at home of is in». |
-| **DR-360 Is Spouse At Home of Holds** | يُصنّف سجل «is spouse at home of paths» على أنه «spouse at home of holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وعلامة «spouse at home of is in» مفعّلة. |
-| **DR-361 Makes Home With is in** | حقل «makes home with is in» في سجل «is spouse at home of paths» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
-| **DR-362 Subproperty is on** | حقل «subproperty is on» في سجل «is spouse at home of paths» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
-| **DR-363 Makes Home With Holds** | يُعدّ سجل «is spouse at home of paths» محققًا لشرط «makes home with holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة، وعلامة «spouse at home of is in» مفعّلة، وعلامة «makes home with is in» مفعّلة، وعلامة «subproperty is on» مفعّلة، وحقل «path start» لا يساوي حقل «path end». |
-| **DR-364 Path Start Label** | حقل «path start label» في سجل «is spouse at home of paths» يأخذ قيمة حقل «subject label» من السجل المرتبط به عبر حقل «upper». |
-| **DR-365 Path End Label** | حقل «path end label» في سجل «is spouse at home of paths» يأخذ قيمة حقل «object label» من السجل المرتبط به عبر حقل «upper». |
-| **DR-366 Name** | حقل «name» في سجل «is grandparent of paths» يُحسب على النحو الآتي: حقل «path start label»، ثم « is grandparent of »، ثم حقل «path end label»، ثم « through »، ثم حقل «middle label». |
-| **DR-367 Path Start** | حقل «path start» في سجل «is grandparent of paths» يأخذ قيمة حقل «subject» من السجل المرتبط به عبر حقل «upper». |
-| **DR-368 Middle** | حقل «middle» في سجل «is grandparent of paths» يأخذ قيمة حقل «object» من السجل المرتبط به عبر حقل «upper». |
-| **DR-369 Lower Start** | حقل «lower start» في سجل «is grandparent of paths» يأخذ قيمة حقل «subject» من السجل المرتبط به عبر حقل «lower». |
-| **DR-370 Path End** | حقل «path end» في سجل «is grandparent of paths» يأخذ قيمة حقل «object» من السجل المرتبط به عبر حقل «lower». |
-| **DR-371 Upper Holds** | حقل «upper holds» في سجل «is grandparent of paths» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «upper» مصنّفًا على أنه «parent of holds». |
-| **DR-372 Lower Holds** | حقل «lower holds» في سجل «is grandparent of paths» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «lower» مصنّفًا على أنه «parent of holds». |
-| **DR-373 Meets** | يُعدّ سجل «is grandparent of paths» محققًا لشرط «meets» إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «middle» يساوي حقل «lower start» وحقل «path start» لا يساوي حقل «path end». |
-| **DR-374 Chain is on** | حقل «chain is on» في سجل «is grandparent of paths» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
-| **DR-375 Holds** | يُعدّ سجل «is grandparent of paths» محققًا لشرط «holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «meets» مفعّلة، وعلامة «chain is on» مفعّلة، وعلامة «upper holds» مفعّلة، وعلامة «lower holds» مفعّلة. |
-| **DR-376 Is Grandparent of is in** | حقل «is grandparent of is in» في سجل «is grandparent of paths» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «grandparent of is in». |
-| **DR-377 Is Grandparent of Holds** | يُصنّف سجل «is grandparent of paths» على أنه «grandparent of holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وعلامة «grandparent of is in» مفعّلة. |
-| **DR-378 Path Start Label** | حقل «path start label» في سجل «is grandparent of paths» يأخذ قيمة حقل «subject label» من السجل المرتبط به عبر حقل «upper». |
-| **DR-379 Middle Label** | حقل «middle label» في سجل «is grandparent of paths» يأخذ قيمة حقل «object label» من السجل المرتبط به عبر حقل «upper». |
-| **DR-380 Path End Label** | حقل «path end label» في سجل «is grandparent of paths» يأخذ قيمة حقل «object label» من السجل المرتبط به عبر حقل «lower». |
-| **DR-381 Name** | حقل «name» في سجل «is child at home of paths» يُحسب على النحو الآتي: حقل «path start label»، ثم « is a child at home of »، ثم حقل «path end label». |
-| **DR-382 Path Start** | حقل «path start» في سجل «is child at home of paths» يأخذ قيمة حقل «object» من السجل المرتبط به عبر حقل «upper». |
-| **DR-383 Path End** | حقل «path end» في سجل «is child at home of paths» يأخذ قيمة حقل «subject» من السجل المرتبط به عبر حقل «upper». |
-| **DR-384 Upper Holds** | حقل «upper holds» في سجل «is child at home of paths» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «upper» مصنّفًا على أنه «child of holds reversed». |
-| **DR-385 Meets** | يُعدّ سجل «is child at home of paths» محققًا لشرط «meets» إذا تحقق أنّ حقل «path start» لا يساوي حقل «path end». |
-| **DR-386 Chain is on** | حقل «chain is on» في سجل «is child at home of paths» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
-| **DR-387 Start is Child At Home** | حقل «start is child at home» في سجل «is child at home of paths» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «path start» مصنّفًا على أنه «child at home». |
-| **DR-388 Holds** | يُعدّ سجل «is child at home of paths» محققًا لشرط «holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «meets» مفعّلة، وعلامة «chain is on» مفعّلة، وعلامة «upper holds» مفعّلة، وعلامة «start is child at home» مفعّلة. |
-| **DR-389 Is Child At Home of is in** | حقل «is child at home of is in» في سجل «is child at home of paths» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «child at home of is in». |
-| **DR-390 Is Child At Home of Holds** | يُصنّف سجل «is child at home of paths» على أنه «child at home of holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وعلامة «child at home of is in» مفعّلة. |
-| **DR-391 Makes Home With is in** | حقل «makes home with is in» في سجل «is child at home of paths» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
-| **DR-392 Subproperty is on** | حقل «subproperty is on» في سجل «is child at home of paths» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
-| **DR-393 Makes Home With Holds** | يُعدّ سجل «is child at home of paths» محققًا لشرط «makes home with holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة، وعلامة «child at home of is in» مفعّلة، وعلامة «makes home with is in» مفعّلة، وعلامة «subproperty is on» مفعّلة، وحقل «path start» لا يساوي حقل «path end». |
-| **DR-394 Path Start Label** | حقل «path start label» في سجل «is child at home of paths» يأخذ قيمة حقل «object label» من السجل المرتبط به عبر حقل «upper». |
-| **DR-395 Path End Label** | حقل «path end label» في سجل «is child at home of paths» يأخذ قيمة حقل «subject label» من السجل المرتبط به عبر حقل «upper». |
+| **DR-351 Name** | حقل «name» في سجل «spouse home path» يُحسب على النحو الآتي: حقل «path start label»، ثم « makes their home with their spouse »، ثم حقل «path end label». |
+| **DR-352 Path Start** | حقل «path start» في سجل «spouse home path» يأخذ قيمة حقل «subject» من السجل المرتبط به عبر حقل «upper». |
+| **DR-353 Path End** | حقل «path end» في سجل «spouse home path» يأخذ قيمة حقل «object» من السجل المرتبط به عبر حقل «upper». |
+| **DR-354 Upper Holds** | حقل «upper holds» في سجل «spouse home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «upper» مصنّفًا على أنه «spouse of holds». |
+| **DR-355 Meets** | يُعدّ سجل «spouse home path» محققًا لشرط «meets» إذا تحقق أنّ حقل «path start» لا يساوي حقل «path end». |
+| **DR-356 Chain is on** | حقل «chain is on» في سجل «spouse home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
+| **DR-357 Start is Has No Home Stated** | حقل «start is has no home stated» في سجل «spouse home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «path start» مصنّفًا على أنه «has no home stated». |
+| **DR-358 Holds** | يُعدّ سجل «spouse home path» محققًا لشرط «holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «meets» مفعّلة، وعلامة «chain is on» مفعّلة، وعلامة «upper holds» مفعّلة، وعلامة «start is has no home stated» مفعّلة. |
+| **DR-359 Spouse Home is in** | حقل «spouse home is in» في سجل «spouse home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
+| **DR-360 Spouse Home Holds** | يوسم سجل «spouse home path» بعلامة «spouse home holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وعلامة «spouse home is in» مفعّلة. |
+| **DR-361 Home With is in** | حقل «home with is in» في سجل «spouse home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
+| **DR-362 Subproperty is on** | حقل «subproperty is on» في سجل «spouse home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
+| **DR-363 Home With Holds** | يوسم سجل «spouse home path» بعلامة «home with holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة، وعلامة «home with is in» مفعّلة، وعلامة «spouse home is in» مفعّلة، وعلامة «subproperty is on» مفعّلة، وحقل «path start» لا يساوي حقل «path end». |
+| **DR-364 Path Start Label** | حقل «path start label» في سجل «spouse home path» يأخذ قيمة حقل «subject label» من السجل المرتبط به عبر حقل «upper». |
+| **DR-365 Path End Label** | حقل «path end label» في سجل «spouse home path» يأخذ قيمة حقل «object label» من السجل المرتبط به عبر حقل «upper». |
+| **DR-366 Name** | حقل «name» في سجل «parent home path» يُحسب على النحو الآتي: حقل «path start label»، ثم « makes their home with their parent »، ثم حقل «path end label». |
+| **DR-367 Path Start** | حقل «path start» في سجل «parent home path» يأخذ قيمة حقل «object» من السجل المرتبط به عبر حقل «upper». |
+| **DR-368 Path End** | حقل «path end» في سجل «parent home path» يأخذ قيمة حقل «subject» من السجل المرتبط به عبر حقل «upper». |
+| **DR-369 Upper Holds** | حقل «upper holds» في سجل «parent home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «upper» مصنّفًا على أنه «child of holds reversed». |
+| **DR-370 Meets** | يُعدّ سجل «parent home path» محققًا لشرط «meets» إذا تحقق أنّ حقل «path start» لا يساوي حقل «path end». |
+| **DR-371 Chain is on** | حقل «chain is on» في سجل «parent home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
+| **DR-372 Start is Child At Home** | حقل «start is child at home» في سجل «parent home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «path start» مصنّفًا على أنه «child at home». |
+| **DR-373 Holds** | يُعدّ سجل «parent home path» محققًا لشرط «holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «meets» مفعّلة، وعلامة «chain is on» مفعّلة، وعلامة «upper holds» مفعّلة، وعلامة «start is child at home» مفعّلة. |
+| **DR-374 Parent Home is in** | حقل «parent home is in» في سجل «parent home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
+| **DR-375 Parent Home Holds** | يوسم سجل «parent home path» بعلامة «parent home holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وعلامة «parent home is in» مفعّلة. |
+| **DR-376 Home With is in** | حقل «home with is in» في سجل «parent home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
+| **DR-377 Subproperty is on** | حقل «subproperty is on» في سجل «parent home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
+| **DR-378 Home With Holds** | يوسم سجل «parent home path» بعلامة «home with holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة، وعلامة «home with is in» مفعّلة، وعلامة «parent home is in» مفعّلة، وعلامة «subproperty is on» مفعّلة، وحقل «path start» لا يساوي حقل «path end». |
+| **DR-379 Path Start Label** | حقل «path start label» في سجل «parent home path» يأخذ قيمة حقل «object label» من السجل المرتبط به عبر حقل «upper». |
+| **DR-380 Path End Label** | حقل «path end label» في سجل «parent home path» يأخذ قيمة حقل «subject label» من السجل المرتبط به عبر حقل «upper». |
+| **DR-381 Name** | حقل «name» في سجل «is grandparent of paths» يُحسب على النحو الآتي: حقل «path start label»، ثم « is grandparent of »، ثم حقل «path end label»، ثم « through »، ثم حقل «middle label». |
+| **DR-382 Path Start** | حقل «path start» في سجل «is grandparent of paths» يأخذ قيمة حقل «subject» من السجل المرتبط به عبر حقل «upper». |
+| **DR-383 Middle** | حقل «middle» في سجل «is grandparent of paths» يأخذ قيمة حقل «object» من السجل المرتبط به عبر حقل «upper». |
+| **DR-384 Lower Start** | حقل «lower start» في سجل «is grandparent of paths» يأخذ قيمة حقل «subject» من السجل المرتبط به عبر حقل «lower». |
+| **DR-385 Path End** | حقل «path end» في سجل «is grandparent of paths» يأخذ قيمة حقل «object» من السجل المرتبط به عبر حقل «lower». |
+| **DR-386 Upper Holds** | حقل «upper holds» في سجل «is grandparent of paths» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «upper» مصنّفًا على أنه «parent of holds». |
+| **DR-387 Lower Holds** | حقل «lower holds» في سجل «is grandparent of paths» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «lower» مصنّفًا على أنه «parent of holds». |
+| **DR-388 Meets** | يُعدّ سجل «is grandparent of paths» محققًا لشرط «meets» إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «middle» يساوي حقل «lower start» وحقل «path start» لا يساوي حقل «path end». |
+| **DR-389 Chain is on** | حقل «chain is on» في سجل «is grandparent of paths» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
+| **DR-390 Holds** | يُعدّ سجل «is grandparent of paths» محققًا لشرط «holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «meets» مفعّلة، وعلامة «chain is on» مفعّلة، وعلامة «upper holds» مفعّلة، وعلامة «lower holds» مفعّلة. |
+| **DR-391 Is Grandparent of is in** | حقل «is grandparent of is in» في سجل «is grandparent of paths» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «grandparent of is in». |
+| **DR-392 Is Grandparent of Holds** | يُصنّف سجل «is grandparent of paths» على أنه «grandparent of holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وعلامة «grandparent of is in» مفعّلة. |
+| **DR-393 Path Start Label** | حقل «path start label» في سجل «is grandparent of paths» يأخذ قيمة حقل «subject label» من السجل المرتبط به عبر حقل «upper». |
+| **DR-394 Middle Label** | حقل «middle label» في سجل «is grandparent of paths» يأخذ قيمة حقل «object label» من السجل المرتبط به عبر حقل «upper». |
+| **DR-395 Path End Label** | حقل «path end label» في سجل «is grandparent of paths» يأخذ قيمة حقل «object label» من السجل المرتبط به عبر حقل «lower». |
 | **DR-396 Name** | حقل «name» في سجل «lives at path» يُحسب على النحو الآتي: حقل «path start label»، ثم « lives at »، ثم حقل «path end label»، ثم « through »، ثم حقل «middle label». |
 | **DR-397 Path Start** | حقل «path start» في سجل «lives at path» يأخذ قيمة حقل «subject» من السجل المرتبط به عبر حقل «upper». |
 | **DR-398 Middle** | حقل «middle» في سجل «lives at path» يأخذ قيمة حقل «object» من السجل المرتبط به عبر حقل «upper». |
 | **DR-399 Lower Start** | حقل «lower start» في سجل «lives at path» يأخذ قيمة حقل «subject» من السجل المرتبط به عبر حقل «lower». |
 | **DR-400 Path End** | حقل «path end» في سجل «lives at path» يأخذ قيمة حقل «object» من السجل المرتبط به عبر حقل «lower». |
-| **DR-401 Upper Holds** | حقل «upper holds» في سجل «lives at path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «upper» موسومًا بعلامة «makes home with holds». |
+| **DR-401 Upper Holds** | حقل «upper holds» في سجل «lives at path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «upper» موسومًا بعلامة «home with holds». |
 | **DR-402 Lower Holds** | حقل «lower holds» في سجل «lives at path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «lower» حائزًا على «home holds». |
 | **DR-403 Meets** | يُعدّ سجل «lives at path» محققًا لشرط «meets» إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «middle» يساوي حقل «lower start» وحقل «path start» لا يساوي حقل «path end». |
 | **DR-404 Chain is on** | حقل «chain is on» في سجل «lives at path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
@@ -1774,34 +1774,6 @@ _عمود التعبير هو تعريف القاعدة بترميز التوث�
 | **IsAncestorOfLinks.IsAncestorOfIsStatedAndIn** | صيغة | `And(IsStated, IsAncestorOfIsIn)` |
 | **IsAncestorOfLinks.ConclusionCount** | صيغة | `If(IsAncestorOfIsConcluded, 1, 0)` |
 | **IsAncestorOfLinks.StatedCount** | صيغة | `If(IsAncestorOfIsStatedAndIn, 1, 0)` |
-| **IsChildAtHomeOfLinks.Name** | صيغة | `Concat(SubjectLabel, " is a child at home of ", ObjectLabel)` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfIsIn** | بحث | `Lookup(Reasoning.IsChildAtHomeOfIsIn via Reasoning)` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfStatedHere** | صيغة | `If(And(IsStated, IsChildAtHomeOfIsIn), True())` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfFromIsChildAtHomeOfPathsCount** | تجميع | `Count(IsChildAtHomeOfPaths via PathStart)` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfHolds** | صيغة | `If(Or(IsChildAtHomeOfStatedHere, IsChildAtHomeOfFromIsChildAtHomeOfPathsCount > 0), True())` |
-| **IsChildAtHomeOfLinks.MakesHomeWithIsIn** | بحث | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **IsChildAtHomeOfLinks.SubpropertyIsOn** | بحث | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **IsChildAtHomeOfLinks.MakesHomeWithHolds** | صيغة | `If(And(IsStated, IsChildAtHomeOfIsIn, MakesHomeWithIsIn, SubpropertyIsOn, Subject <> Object), True())` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfIsConcluded** | صيغة | `If(And(IsChildAtHomeOfHolds, Not(IsStated)), True())` |
-| **IsChildAtHomeOfLinks.SubjectLabel** | بحث | `Lookup(Individuals.Name via Subject)` |
-| **IsChildAtHomeOfLinks.ObjectLabel** | بحث | `Lookup(Individuals.Name via Object)` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfIsStatedAndIn** | صيغة | `And(IsStated, IsChildAtHomeOfIsIn)` |
-| **IsChildAtHomeOfLinks.ConclusionCount** | صيغة | `If(IsChildAtHomeOfIsConcluded, 1, 0)` |
-| **IsChildAtHomeOfLinks.StatedCount** | صيغة | `If(IsChildAtHomeOfIsStatedAndIn, 1, 0)` |
-| **IsSpouseAtHomeOfLinks.Name** | صيغة | `Concat(SubjectLabel, " is a spouse at home of ", ObjectLabel)` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsIn** | بحث | `Lookup(Reasoning.IsSpouseAtHomeOfIsIn via Reasoning)` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfStatedHere** | صيغة | `If(And(IsStated, IsSpouseAtHomeOfIsIn), True())` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfFromIsSpouseAtHomeOfPathsCount** | تجميع | `Count(IsSpouseAtHomeOfPaths via PathStart)` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfHolds** | صيغة | `If(Or(IsSpouseAtHomeOfStatedHere, IsSpouseAtHomeOfFromIsSpouseAtHomeOfPathsCount > 0), True())` |
-| **IsSpouseAtHomeOfLinks.MakesHomeWithIsIn** | بحث | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **IsSpouseAtHomeOfLinks.SubpropertyIsOn** | بحث | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **IsSpouseAtHomeOfLinks.MakesHomeWithHolds** | صيغة | `If(And(IsStated, IsSpouseAtHomeOfIsIn, MakesHomeWithIsIn, SubpropertyIsOn, Subject <> Object), True())` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsConcluded** | صيغة | `If(And(IsSpouseAtHomeOfHolds, Not(IsStated)), True())` |
-| **IsSpouseAtHomeOfLinks.SubjectLabel** | بحث | `Lookup(Individuals.Name via Subject)` |
-| **IsSpouseAtHomeOfLinks.ObjectLabel** | بحث | `Lookup(Individuals.Name via Object)` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsStatedAndIn** | صيغة | `And(IsStated, IsSpouseAtHomeOfIsIn)` |
-| **IsSpouseAtHomeOfLinks.ConclusionCount** | صيغة | `If(IsSpouseAtHomeOfIsConcluded, 1, 0)` |
-| **IsSpouseAtHomeOfLinks.StatedCount** | صيغة | `If(IsSpouseAtHomeOfIsStatedAndIn, 1, 0)` |
 | **LivesAtLinks.Name** | صيغة | `Concat(SubjectLabel, " lives at ", ObjectLabel)` |
 | **LivesAtLinks.LivesAtIsIn** | بحث | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
 | **LivesAtLinks.LivesAtStatedHere** | صيغة | `If(And(IsStated, LivesAtIsIn), True())` |
@@ -1814,6 +1786,34 @@ _عمود التعبير هو تعريف القاعدة بترميز التوث�
 | **LivesAtLinks.LivesAtIsStatedAndIn** | صيغة | `And(IsStated, LivesAtIsIn)` |
 | **LivesAtLinks.ConclusionCount** | صيغة | `If(LivesAtIsConcluded, 1, 0)` |
 | **LivesAtLinks.StatedCount** | صيغة | `If(LivesAtIsStatedAndIn, 1, 0)` |
+| **ParentHomeLinks.Name** | صيغة | `Concat(SubjectLabel, " makes their home with their parent ", ObjectLabel)` |
+| **ParentHomeLinks.ParentHomeIsIn** | بحث | `Lookup(Reasoning.ParentHomeIsIn via Reasoning)` |
+| **ParentHomeLinks.ParentHomeStatedHere** | صيغة | `If(And(IsStated, ParentHomeIsIn), True())` |
+| **ParentHomeLinks.ParentHomeFromParentHomePathsCount** | تجميع | `Count(ParentHomePaths via PathStart)` |
+| **ParentHomeLinks.ParentHomeHolds** | صيغة | `If(Or(ParentHomeStatedHere, ParentHomeFromParentHomePathsCount > 0), True())` |
+| **ParentHomeLinks.HomeWithIsIn** | بحث | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **ParentHomeLinks.SubpropertyIsOn** | بحث | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **ParentHomeLinks.HomeWithHolds** | صيغة | `If(And(IsStated, HomeWithIsIn, ParentHomeIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **ParentHomeLinks.ParentHomeIsConcluded** | صيغة | `If(And(ParentHomeHolds, Not(IsStated)), True())` |
+| **ParentHomeLinks.SubjectLabel** | بحث | `Lookup(Individuals.Name via Subject)` |
+| **ParentHomeLinks.ObjectLabel** | بحث | `Lookup(Individuals.Name via Object)` |
+| **ParentHomeLinks.ParentHomeIsStatedAndIn** | صيغة | `And(IsStated, ParentHomeIsIn)` |
+| **ParentHomeLinks.ConclusionCount** | صيغة | `If(ParentHomeIsConcluded, 1, 0)` |
+| **ParentHomeLinks.StatedCount** | صيغة | `If(ParentHomeIsStatedAndIn, 1, 0)` |
+| **SpouseHomeLinks.Name** | صيغة | `Concat(SubjectLabel, " makes their home with their spouse ", ObjectLabel)` |
+| **SpouseHomeLinks.SpouseHomeIsIn** | بحث | `Lookup(Reasoning.SpouseHomeIsIn via Reasoning)` |
+| **SpouseHomeLinks.SpouseHomeStatedHere** | صيغة | `If(And(IsStated, SpouseHomeIsIn), True())` |
+| **SpouseHomeLinks.SpouseHomeFromSpouseHomePathsCount** | تجميع | `Count(SpouseHomePaths via PathStart)` |
+| **SpouseHomeLinks.SpouseHomeHolds** | صيغة | `If(Or(SpouseHomeStatedHere, SpouseHomeFromSpouseHomePathsCount > 0), True())` |
+| **SpouseHomeLinks.HomeWithIsIn** | بحث | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **SpouseHomeLinks.SubpropertyIsOn** | بحث | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **SpouseHomeLinks.HomeWithHolds** | صيغة | `If(And(IsStated, HomeWithIsIn, SpouseHomeIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **SpouseHomeLinks.SpouseHomeIsConcluded** | صيغة | `If(And(SpouseHomeHolds, Not(IsStated)), True())` |
+| **SpouseHomeLinks.SubjectLabel** | بحث | `Lookup(Individuals.Name via Subject)` |
+| **SpouseHomeLinks.ObjectLabel** | بحث | `Lookup(Individuals.Name via Object)` |
+| **SpouseHomeLinks.SpouseHomeIsStatedAndIn** | صيغة | `And(IsStated, SpouseHomeIsIn)` |
+| **SpouseHomeLinks.ConclusionCount** | صيغة | `If(SpouseHomeIsConcluded, 1, 0)` |
+| **SpouseHomeLinks.StatedCount** | صيغة | `If(SpouseHomeIsStatedAndIn, 1, 0)` |
 | **IsGrandparentOfLinks.Name** | صيغة | `Concat(SubjectLabel, " is grandparent of ", ObjectLabel)` |
 | **IsGrandparentOfLinks.IsGrandparentOfIsIn** | بحث | `Lookup(Reasoning.IsGrandparentOfIsIn via Reasoning)` |
 | **IsGrandparentOfLinks.IsGrandparentOfStatedHere** | صيغة | `If(And(IsStated, IsGrandparentOfIsIn), True())` |
@@ -1849,6 +1849,23 @@ _عمود التعبير هو تعريف القاعدة بترميز التوث�
 | **TeachesAtLinks.TeachesAtIsStatedAndIn** | صيغة | `And(IsStated, TeachesAtIsIn)` |
 | **TeachesAtLinks.ConclusionCount** | صيغة | `If(TeachesAtIsConcluded, 1, 0)` |
 | **TeachesAtLinks.StatedCount** | صيغة | `If(TeachesAtIsStatedAndIn, 1, 0)` |
+| **HomeWithLinks.Name** | صيغة | `Concat(SubjectLabel, " makes their home with ", ObjectLabel)` |
+| **HomeWithLinks.HomeWithIsIn** | بحث | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **HomeWithLinks.HomeWithStatedHere** | صيغة | `If(And(IsStated, HomeWithIsIn), True())` |
+| **HomeWithLinks.HomeWithFromParentHomeLinksCount** | تجميع | `Count(ParentHomeLinks via Subject)` |
+| **HomeWithLinks.HomeWithFromParentHomePathsCount** | تجميع | `Count(ParentHomePaths via PathStart)` |
+| **HomeWithLinks.HomeWithFromSpouseHomeLinksCount** | تجميع | `Count(SpouseHomeLinks via Subject)` |
+| **HomeWithLinks.HomeWithFromSpouseHomePathsCount** | تجميع | `Count(SpouseHomePaths via PathStart)` |
+| **HomeWithLinks.HoldsDirectly** | صيغة | `If(Or(HomeWithStatedHere, HomeWithFromParentHomeLinksCount > 0, HomeWithFromParentHomePathsCount > 0, HomeWithFromSpouseHomeLinksCount > 0, HomeWithFromSpouseHomePathsCount > 0), True())` |
+| **HomeWithLinks.HomeWithReachCount** | تجميع | `Count(vw_home_with_links_closure_where_holds_directly via FromId)` |
+| **HomeWithLinks.TransitiveIsOn** | بحث | `Lookup(Reasoning.TransitiveIsOn via Reasoning)` |
+| **HomeWithLinks.HomeWithHolds** | صيغة | `If(Or(HoldsDirectly, And(TransitiveIsOn, HomeWithReachCount > 0)), True())` |
+| **HomeWithLinks.HomeWithIsConcluded** | صيغة | `If(And(HomeWithHolds, Not(IsStated)), True())` |
+| **HomeWithLinks.SubjectLabel** | بحث | `Lookup(Individuals.Name via Subject)` |
+| **HomeWithLinks.ObjectLabel** | بحث | `Lookup(Individuals.Name via Object)` |
+| **HomeWithLinks.HomeWithIsStatedAndIn** | صيغة | `And(IsStated, HomeWithIsIn)` |
+| **HomeWithLinks.ConclusionCount** | صيغة | `If(HomeWithIsConcluded, 1, 0)` |
+| **HomeWithLinks.StatedCount** | صيغة | `If(HomeWithIsStatedAndIn, 1, 0)` |
 | **IsClassmateOfLinks.Name** | صيغة | `Concat(SubjectLabel, " is classmate of ", ObjectLabel)` |
 | **IsClassmateOfLinks.IsClassmateOfIsIn** | بحث | `Lookup(Reasoning.IsClassmateOfIsIn via Reasoning)` |
 | **IsClassmateOfLinks.IsClassmateOfStatedHere** | صيغة | `If(And(IsStated, IsClassmateOfIsIn), True())` |
@@ -1862,23 +1879,6 @@ _عمود التعبير هو تعريف القاعدة بترميز التوث�
 | **IsClassmateOfLinks.IsClassmateOfIsStatedAndIn** | صيغة | `And(IsStated, IsClassmateOfIsIn)` |
 | **IsClassmateOfLinks.ConclusionCount** | صيغة | `If(IsClassmateOfIsConcluded, 1, 0)` |
 | **IsClassmateOfLinks.StatedCount** | صيغة | `If(IsClassmateOfIsStatedAndIn, 1, 0)` |
-| **MakesHomeWithLinks.Name** | صيغة | `Concat(SubjectLabel, " makes their home with ", ObjectLabel)` |
-| **MakesHomeWithLinks.MakesHomeWithIsIn** | بحث | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **MakesHomeWithLinks.MakesHomeWithStatedHere** | صيغة | `If(And(IsStated, MakesHomeWithIsIn), True())` |
-| **MakesHomeWithLinks.MakesHomeWithFromIsChildAtHomeOfLinksCount** | تجميع | `Count(IsChildAtHomeOfLinks via Subject)` |
-| **MakesHomeWithLinks.MakesHomeWithFromIsChildAtHomeOfPathsCount** | تجميع | `Count(IsChildAtHomeOfPaths via PathStart)` |
-| **MakesHomeWithLinks.MakesHomeWithFromIsSpouseAtHomeOfLinksCount** | تجميع | `Count(IsSpouseAtHomeOfLinks via Subject)` |
-| **MakesHomeWithLinks.MakesHomeWithFromIsSpouseAtHomeOfPathsCount** | تجميع | `Count(IsSpouseAtHomeOfPaths via PathStart)` |
-| **MakesHomeWithLinks.HoldsDirectly** | صيغة | `If(Or(MakesHomeWithStatedHere, MakesHomeWithFromIsChildAtHomeOfLinksCount > 0, MakesHomeWithFromIsChildAtHomeOfPathsCount > 0, MakesHomeWithFromIsSpouseAtHomeOfLinksCount > 0, MakesHomeWithFromIsSpouseAtHomeOfPathsCount > 0), True())` |
-| **MakesHomeWithLinks.MakesHomeWithReachCount** | تجميع | `Count(vw_makes_home_with_links_closure_where_holds_directly via FromId)` |
-| **MakesHomeWithLinks.TransitiveIsOn** | بحث | `Lookup(Reasoning.TransitiveIsOn via Reasoning)` |
-| **MakesHomeWithLinks.MakesHomeWithHolds** | صيغة | `If(Or(HoldsDirectly, And(TransitiveIsOn, MakesHomeWithReachCount > 0)), True())` |
-| **MakesHomeWithLinks.MakesHomeWithIsConcluded** | صيغة | `If(And(MakesHomeWithHolds, Not(IsStated)), True())` |
-| **MakesHomeWithLinks.SubjectLabel** | بحث | `Lookup(Individuals.Name via Subject)` |
-| **MakesHomeWithLinks.ObjectLabel** | بحث | `Lookup(Individuals.Name via Object)` |
-| **MakesHomeWithLinks.MakesHomeWithIsStatedAndIn** | صيغة | `And(IsStated, MakesHomeWithIsIn)` |
-| **MakesHomeWithLinks.ConclusionCount** | صيغة | `If(MakesHomeWithIsConcluded, 1, 0)` |
-| **MakesHomeWithLinks.StatedCount** | صيغة | `If(MakesHomeWithIsStatedAndIn, 1, 0)` |
 | **PlaysAtLinks.Name** | صيغة | `Concat(SubjectLabel, " plays at ", ObjectLabel)` |
 | **PlaysAtLinks.PlaysAtIsIn** | بحث | `Lookup(Reasoning.PlaysAtIsIn via Reasoning)` |
 | **PlaysAtLinks.PlaysAtHolds** | صيغة | `If(And(IsStated, PlaysAtIsIn), True())` |
@@ -1902,13 +1902,13 @@ _عمود التعبير هو تعريف القاعدة بترميز التوث�
 | **Reasoning.AttendsLinksStatedCount** | تجميع | `Sum(AttendsLinks.StatedCount via Reasoning)` |
 | **Reasoning.HasHomeLinksConclusionCount** | تجميع | `Sum(HasHomeLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.HasHomeLinksStatedCount** | تجميع | `Sum(HasHomeLinks.StatedCount via Reasoning)` |
+| **Reasoning.HomeWithLinksConclusionCount** | تجميع | `Sum(HomeWithLinks.ConclusionCount via Reasoning)` |
+| **Reasoning.HomeWithLinksStatedCount** | تجميع | `Sum(HomeWithLinks.StatedCount via Reasoning)` |
 | **Reasoning.IndividualsConclusionCount** | تجميع | `Sum(Individuals.ConclusionCount via Reasoning)` |
 | **Reasoning.IndividualsContradictionCount** | تجميع | `Sum(Individuals.ContradictionCount via Reasoning)` |
 | **Reasoning.IndividualsStatedCount** | تجميع | `Sum(Individuals.StatedCount via Reasoning)` |
 | **Reasoning.IsAncestorOfLinksConclusionCount** | تجميع | `Sum(IsAncestorOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsAncestorOfLinksStatedCount** | تجميع | `Sum(IsAncestorOfLinks.StatedCount via Reasoning)` |
-| **Reasoning.IsChildAtHomeOfLinksConclusionCount** | تجميع | `Sum(IsChildAtHomeOfLinks.ConclusionCount via Reasoning)` |
-| **Reasoning.IsChildAtHomeOfLinksStatedCount** | تجميع | `Sum(IsChildAtHomeOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsClassmateOfLinksConclusionCount** | تجميع | `Sum(IsClassmateOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsClassmateOfLinksStatedCount** | تجميع | `Sum(IsClassmateOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsFriendOfLinksConclusionCount** | تجميع | `Sum(IsFriendOfLinks.ConclusionCount via Reasoning)` |
@@ -1920,16 +1920,16 @@ _عمود التعبير هو تعريف القاعدة بترميز التوث�
 | **Reasoning.IsParentOfLinksStatedCount** | تجميع | `Sum(IsParentOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsSiblingOfLinksConclusionCount** | تجميع | `Sum(IsSiblingOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsSiblingOfLinksStatedCount** | تجميع | `Sum(IsSiblingOfLinks.StatedCount via Reasoning)` |
-| **Reasoning.IsSpouseAtHomeOfLinksConclusionCount** | تجميع | `Sum(IsSpouseAtHomeOfLinks.ConclusionCount via Reasoning)` |
-| **Reasoning.IsSpouseAtHomeOfLinksStatedCount** | تجميع | `Sum(IsSpouseAtHomeOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsSpouseOfLinksConclusionCount** | تجميع | `Sum(IsSpouseOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsSpouseOfLinksStatedCount** | تجميع | `Sum(IsSpouseOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.LivesAtLinksConclusionCount** | تجميع | `Sum(LivesAtLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.LivesAtLinksStatedCount** | تجميع | `Sum(LivesAtLinks.StatedCount via Reasoning)` |
-| **Reasoning.MakesHomeWithLinksConclusionCount** | تجميع | `Sum(MakesHomeWithLinks.ConclusionCount via Reasoning)` |
-| **Reasoning.MakesHomeWithLinksStatedCount** | تجميع | `Sum(MakesHomeWithLinks.StatedCount via Reasoning)` |
+| **Reasoning.ParentHomeLinksConclusionCount** | تجميع | `Sum(ParentHomeLinks.ConclusionCount via Reasoning)` |
+| **Reasoning.ParentHomeLinksStatedCount** | تجميع | `Sum(ParentHomeLinks.StatedCount via Reasoning)` |
 | **Reasoning.PlaysAtLinksConclusionCount** | تجميع | `Sum(PlaysAtLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.PlaysAtLinksStatedCount** | تجميع | `Sum(PlaysAtLinks.StatedCount via Reasoning)` |
+| **Reasoning.SpouseHomeLinksConclusionCount** | تجميع | `Sum(SpouseHomeLinks.ConclusionCount via Reasoning)` |
+| **Reasoning.SpouseHomeLinksStatedCount** | تجميع | `Sum(SpouseHomeLinks.StatedCount via Reasoning)` |
 | **Reasoning.TeachesAtLinksConclusionCount** | تجميع | `Sum(TeachesAtLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.TeachesAtLinksStatedCount** | تجميع | `Sum(TeachesAtLinks.StatedCount via Reasoning)` |
 | **Reasoning.TeachesLinksConclusionCount** | تجميع | `Sum(TeachesLinks.ConclusionCount via Reasoning)` |
@@ -1948,26 +1948,41 @@ _عمود التعبير هو تعريف القاعدة بترميز التوث�
 | **Reasoning.SchoolMemberCount** | تجميع | `Count(Individuals via Reasoning)` |
 | **Reasoning.StudentMemberCount** | تجميع | `Count(Individuals via Reasoning)` |
 | **Reasoning.TeacherMemberCount** | تجميع | `Count(Individuals via Reasoning)` |
-| **Reasoning.CountOfStatedFacts** | صيغة | `AttendsLinksStatedCount + HasHomeLinksStatedCount + IndividualsStatedCount + IsAncestorOfLinksStatedCount + IsChildAtHomeOfLinksStatedCount + IsClassmateOfLinksStatedCount + IsFriendOfLinksStatedCount + IsGrandparentOfLinksStatedCount + IsParentOfLinksStatedCount + IsSiblingOfLinksStatedCount + IsSpouseAtHomeOfLinksStatedCount + IsSpouseOfLinksStatedCount + LivesAtLinksStatedCount + MakesHomeWithLinksStatedCount + PlaysAtLinksStatedCount + TeachesAtLinksStatedCount + TeachesLinksStatedCount` |
-| **Reasoning.CountOfConclusions** | صيغة | `AttendsLinksConclusionCount + HasHomeLinksConclusionCount + IndividualsConclusionCount + IsAncestorOfLinksConclusionCount + IsChildAtHomeOfLinksConclusionCount + IsClassmateOfLinksConclusionCount + IsFriendOfLinksConclusionCount + IsGrandparentOfLinksConclusionCount + IsParentOfLinksConclusionCount + IsSiblingOfLinksConclusionCount + IsSpouseAtHomeOfLinksConclusionCount + IsSpouseOfLinksConclusionCount + LivesAtLinksConclusionCount + MakesHomeWithLinksConclusionCount + PlaysAtLinksConclusionCount + TeachesAtLinksConclusionCount + TeachesLinksConclusionCount` |
+| **Reasoning.CountOfStatedFacts** | صيغة | `AttendsLinksStatedCount + HasHomeLinksStatedCount + HomeWithLinksStatedCount + IndividualsStatedCount + IsAncestorOfLinksStatedCount + IsClassmateOfLinksStatedCount + IsFriendOfLinksStatedCount + IsGrandparentOfLinksStatedCount + IsParentOfLinksStatedCount + IsSiblingOfLinksStatedCount + IsSpouseOfLinksStatedCount + LivesAtLinksStatedCount + ParentHomeLinksStatedCount + PlaysAtLinksStatedCount + SpouseHomeLinksStatedCount + TeachesAtLinksStatedCount + TeachesLinksStatedCount` |
+| **Reasoning.CountOfConclusions** | صيغة | `AttendsLinksConclusionCount + HasHomeLinksConclusionCount + HomeWithLinksConclusionCount + IndividualsConclusionCount + IsAncestorOfLinksConclusionCount + IsClassmateOfLinksConclusionCount + IsFriendOfLinksConclusionCount + IsGrandparentOfLinksConclusionCount + IsParentOfLinksConclusionCount + IsSiblingOfLinksConclusionCount + IsSpouseOfLinksConclusionCount + LivesAtLinksConclusionCount + ParentHomeLinksConclusionCount + PlaysAtLinksConclusionCount + SpouseHomeLinksConclusionCount + TeachesAtLinksConclusionCount + TeachesLinksConclusionCount` |
 | **Reasoning.CountOfContradictions** | صيغة | `IndividualsContradictionCount + IsParentOfLinksContradictionCount` |
 | **Reasoning.CountOfViolations** | صيغة | `0` |
 | **Reasoning.IsConsistent** | صيغة | `And(CountOfContradictions = 0, CountOfViolations = 0)` |
-| **IsSpouseAtHomeOfPaths.Name** | صيغة | `Concat(PathStartLabel, " is a spouse at home of ", PathEndLabel)` |
-| **IsSpouseAtHomeOfPaths.PathStart** | بحث | `Lookup(IsSpouseOfLinks.Subject via Upper)` |
-| **IsSpouseAtHomeOfPaths.PathEnd** | بحث | `Lookup(IsSpouseOfLinks.Object via Upper)` |
-| **IsSpouseAtHomeOfPaths.UpperHolds** | بحث | `Lookup(IsSpouseOfLinks.IsSpouseOfHolds via Upper)` |
-| **IsSpouseAtHomeOfPaths.Meets** | صيغة | `PathStart <> PathEnd` |
-| **IsSpouseAtHomeOfPaths.ChainIsOn** | بحث | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
-| **IsSpouseAtHomeOfPaths.StartIsHasNoHomeStated** | بحث | `Lookup(Individuals.IsHasNoHomeStated via PathStart)` |
-| **IsSpouseAtHomeOfPaths.Holds** | صيغة | `If(And(Meets, ChainIsOn, UpperHolds, StartIsHasNoHomeStated), True())` |
-| **IsSpouseAtHomeOfPaths.IsSpouseAtHomeOfIsIn** | بحث | `Lookup(Reasoning.IsSpouseAtHomeOfIsIn via Reasoning)` |
-| **IsSpouseAtHomeOfPaths.IsSpouseAtHomeOfHolds** | صيغة | `If(And(Holds, IsSpouseAtHomeOfIsIn), True())` |
-| **IsSpouseAtHomeOfPaths.MakesHomeWithIsIn** | بحث | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **IsSpouseAtHomeOfPaths.SubpropertyIsOn** | بحث | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **IsSpouseAtHomeOfPaths.MakesHomeWithHolds** | صيغة | `If(And(Holds, IsSpouseAtHomeOfIsIn, MakesHomeWithIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
-| **IsSpouseAtHomeOfPaths.PathStartLabel** | بحث | `Lookup(IsSpouseOfLinks.SubjectLabel via Upper)` |
-| **IsSpouseAtHomeOfPaths.PathEndLabel** | بحث | `Lookup(IsSpouseOfLinks.ObjectLabel via Upper)` |
+| **SpouseHomePaths.Name** | صيغة | `Concat(PathStartLabel, " makes their home with their spouse ", PathEndLabel)` |
+| **SpouseHomePaths.PathStart** | بحث | `Lookup(IsSpouseOfLinks.Subject via Upper)` |
+| **SpouseHomePaths.PathEnd** | بحث | `Lookup(IsSpouseOfLinks.Object via Upper)` |
+| **SpouseHomePaths.UpperHolds** | بحث | `Lookup(IsSpouseOfLinks.IsSpouseOfHolds via Upper)` |
+| **SpouseHomePaths.Meets** | صيغة | `PathStart <> PathEnd` |
+| **SpouseHomePaths.ChainIsOn** | بحث | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
+| **SpouseHomePaths.StartIsHasNoHomeStated** | بحث | `Lookup(Individuals.IsHasNoHomeStated via PathStart)` |
+| **SpouseHomePaths.Holds** | صيغة | `If(And(Meets, ChainIsOn, UpperHolds, StartIsHasNoHomeStated), True())` |
+| **SpouseHomePaths.SpouseHomeIsIn** | بحث | `Lookup(Reasoning.SpouseHomeIsIn via Reasoning)` |
+| **SpouseHomePaths.SpouseHomeHolds** | صيغة | `If(And(Holds, SpouseHomeIsIn), True())` |
+| **SpouseHomePaths.HomeWithIsIn** | بحث | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **SpouseHomePaths.SubpropertyIsOn** | بحث | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **SpouseHomePaths.HomeWithHolds** | صيغة | `If(And(Holds, HomeWithIsIn, SpouseHomeIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
+| **SpouseHomePaths.PathStartLabel** | بحث | `Lookup(IsSpouseOfLinks.SubjectLabel via Upper)` |
+| **SpouseHomePaths.PathEndLabel** | بحث | `Lookup(IsSpouseOfLinks.ObjectLabel via Upper)` |
+| **ParentHomePaths.Name** | صيغة | `Concat(PathStartLabel, " makes their home with their parent ", PathEndLabel)` |
+| **ParentHomePaths.PathStart** | بحث | `Lookup(IsParentOfLinks.Object via Upper)` |
+| **ParentHomePaths.PathEnd** | بحث | `Lookup(IsParentOfLinks.Subject via Upper)` |
+| **ParentHomePaths.UpperHolds** | بحث | `Lookup(IsParentOfLinks.IsChildOfHoldsReversed via Upper)` |
+| **ParentHomePaths.Meets** | صيغة | `PathStart <> PathEnd` |
+| **ParentHomePaths.ChainIsOn** | بحث | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
+| **ParentHomePaths.StartIsChildAtHome** | بحث | `Lookup(Individuals.IsChildAtHome via PathStart)` |
+| **ParentHomePaths.Holds** | صيغة | `If(And(Meets, ChainIsOn, UpperHolds, StartIsChildAtHome), True())` |
+| **ParentHomePaths.ParentHomeIsIn** | بحث | `Lookup(Reasoning.ParentHomeIsIn via Reasoning)` |
+| **ParentHomePaths.ParentHomeHolds** | صيغة | `If(And(Holds, ParentHomeIsIn), True())` |
+| **ParentHomePaths.HomeWithIsIn** | بحث | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **ParentHomePaths.SubpropertyIsOn** | بحث | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **ParentHomePaths.HomeWithHolds** | صيغة | `If(And(Holds, HomeWithIsIn, ParentHomeIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
+| **ParentHomePaths.PathStartLabel** | بحث | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
+| **ParentHomePaths.PathEndLabel** | بحث | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
 | **IsGrandparentOfPaths.Name** | صيغة | `Concat(PathStartLabel, " is grandparent of ", PathEndLabel, " through ", MiddleLabel)` |
 | **IsGrandparentOfPaths.PathStart** | بحث | `Lookup(IsParentOfLinks.Subject via Upper)` |
 | **IsGrandparentOfPaths.Middle** | بحث | `Lookup(IsParentOfLinks.Object via Upper)` |
@@ -1983,35 +1998,20 @@ _عمود التعبير هو تعريف القاعدة بترميز التوث�
 | **IsGrandparentOfPaths.PathStartLabel** | بحث | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
 | **IsGrandparentOfPaths.MiddleLabel** | بحث | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
 | **IsGrandparentOfPaths.PathEndLabel** | بحث | `Lookup(IsParentOfLinks.ObjectLabel via Lower)` |
-| **IsChildAtHomeOfPaths.Name** | صيغة | `Concat(PathStartLabel, " is a child at home of ", PathEndLabel)` |
-| **IsChildAtHomeOfPaths.PathStart** | بحث | `Lookup(IsParentOfLinks.Object via Upper)` |
-| **IsChildAtHomeOfPaths.PathEnd** | بحث | `Lookup(IsParentOfLinks.Subject via Upper)` |
-| **IsChildAtHomeOfPaths.UpperHolds** | بحث | `Lookup(IsParentOfLinks.IsChildOfHoldsReversed via Upper)` |
-| **IsChildAtHomeOfPaths.Meets** | صيغة | `PathStart <> PathEnd` |
-| **IsChildAtHomeOfPaths.ChainIsOn** | بحث | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
-| **IsChildAtHomeOfPaths.StartIsChildAtHome** | بحث | `Lookup(Individuals.IsChildAtHome via PathStart)` |
-| **IsChildAtHomeOfPaths.Holds** | صيغة | `If(And(Meets, ChainIsOn, UpperHolds, StartIsChildAtHome), True())` |
-| **IsChildAtHomeOfPaths.IsChildAtHomeOfIsIn** | بحث | `Lookup(Reasoning.IsChildAtHomeOfIsIn via Reasoning)` |
-| **IsChildAtHomeOfPaths.IsChildAtHomeOfHolds** | صيغة | `If(And(Holds, IsChildAtHomeOfIsIn), True())` |
-| **IsChildAtHomeOfPaths.MakesHomeWithIsIn** | بحث | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **IsChildAtHomeOfPaths.SubpropertyIsOn** | بحث | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **IsChildAtHomeOfPaths.MakesHomeWithHolds** | صيغة | `If(And(Holds, IsChildAtHomeOfIsIn, MakesHomeWithIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
-| **IsChildAtHomeOfPaths.PathStartLabel** | بحث | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
-| **IsChildAtHomeOfPaths.PathEndLabel** | بحث | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
 | **LivesAtPaths.Name** | صيغة | `Concat(PathStartLabel, " lives at ", PathEndLabel, " through ", MiddleLabel)` |
-| **LivesAtPaths.PathStart** | بحث | `Lookup(MakesHomeWithLinks.Subject via Upper)` |
-| **LivesAtPaths.Middle** | بحث | `Lookup(MakesHomeWithLinks.Object via Upper)` |
+| **LivesAtPaths.PathStart** | بحث | `Lookup(HomeWithLinks.Subject via Upper)` |
+| **LivesAtPaths.Middle** | بحث | `Lookup(HomeWithLinks.Object via Upper)` |
 | **LivesAtPaths.LowerStart** | بحث | `Lookup(HasHomeLinks.Subject via Lower)` |
 | **LivesAtPaths.PathEnd** | بحث | `Lookup(HasHomeLinks.Object via Lower)` |
-| **LivesAtPaths.UpperHolds** | بحث | `Lookup(MakesHomeWithLinks.MakesHomeWithHolds via Upper)` |
+| **LivesAtPaths.UpperHolds** | بحث | `Lookup(HomeWithLinks.HomeWithHolds via Upper)` |
 | **LivesAtPaths.LowerHolds** | بحث | `Lookup(HasHomeLinks.HasHomeHolds via Lower)` |
 | **LivesAtPaths.Meets** | صيغة | `And(Middle = LowerStart, PathStart <> PathEnd)` |
 | **LivesAtPaths.ChainIsOn** | بحث | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
 | **LivesAtPaths.Holds** | صيغة | `If(And(Meets, ChainIsOn, UpperHolds, LowerHolds), True())` |
 | **LivesAtPaths.LivesAtIsIn** | بحث | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
 | **LivesAtPaths.LivesAtHolds** | صيغة | `If(And(Holds, LivesAtIsIn), True())` |
-| **LivesAtPaths.PathStartLabel** | بحث | `Lookup(MakesHomeWithLinks.SubjectLabel via Upper)` |
-| **LivesAtPaths.MiddleLabel** | بحث | `Lookup(MakesHomeWithLinks.ObjectLabel via Upper)` |
+| **LivesAtPaths.PathStartLabel** | بحث | `Lookup(HomeWithLinks.SubjectLabel via Upper)` |
+| **LivesAtPaths.MiddleLabel** | بحث | `Lookup(HomeWithLinks.ObjectLabel via Upper)` |
 | **LivesAtPaths.PathEndLabel** | بحث | `Lookup(HasHomeLinks.ObjectLabel via Lower)` |
 | **TeachesAtPaths.Name** | صيغة | `Concat(PathStartLabel, " teaches at ", PathEndLabel, " through ", MiddleLabel)` |
 | **TeachesAtPaths.PathStart** | بحث | `Lookup(TeachesLinks.Subject via Upper)` |

@@ -344,75 +344,6 @@ _ƒ marca uma coluna calculada._
 
 | Termo | Descrição | Comentário narrativo |
 |------|-------------|-------------------|
-| **Is Child At Home of Links** | isChildAtHomeOf: one row per pair it links. | — |
-| Name | Calculado como o subject label, seguido de “ is a child at home of ”, seguido de o object label. | _The row in words._ |
-| Subject | Um atributo definido. | — |
-| Object | Um atributo definido. | — |
-| Is Stated | Um atributo definido. | — |
-| Reasoning | Um atributo definido. | _The row of Reasoning this row reads its switches from._ |
-| Is Child At Home of is in | Verdadeiro quando o reasoning vinculado é um child at home of is in. | _Whether isChildAtHomeOf is part of the ontology._ |
-| Is Child At Home of Stated Here | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “child at home of is in” está ativado. | _TRUE when this row states isChildAtHomeOf from Subject to Object._ |
-| Is Child At Home of From is Child At Home of Paths Count | O número de is child at home of paths relacionados a o is child at home of links. | _How many rows of IsChildAtHomeOfPaths make isChildAtHomeOf true between this row's two ends._ |
-| Is Child At Home of Holds | Verdadeiro quando pelo menos uma das seguintes é verdadeira: o indicador “child at home of stated here” está ativado ou o is child at home of from is child at home of paths count é maior que 0. | _TRUE when isChildAtHomeOf holds from Subject to Object: stated here, or made true by a row of another table._ |
-| Makes Home With is in | Verdadeiro quando o reasoning vinculado é in. | _Whether makesHomeWith is part of the ontology._ |
-| Subproperty is on | Verdadeiro quando o reasoning vinculado é on. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Makes Home With Holds | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated” está ativado; o indicador “child at home of is in” está ativado; o indicador “makes home with is in” está ativado; o indicador “subproperty is on” está ativado; e o subject não é o object. | _TRUE when this row makes makesHomeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
-| Is Child At Home of is Concluded | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “child at home of holds” está ativado e o indicador “stated” não está ativado. | _TRUE when isChildAtHomeOf holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | O name do subject vinculado do is child at home of links. | _The name of the individual the row begins at._ |
-| Object Label | O name do object vinculado do is child at home of links. | _The name of the individual the row ends at._ |
-| Is Child At Home of is Stated and in | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “child at home of is in” está ativado. | _TRUE when this row states isChildAtHomeOf and isChildAtHomeOf is part of the ontology._ |
-| Conclusion Count | Determinado por prioridade: 1 se o indicador “child at home of is concluded” está ativado; em todos os outros casos, 0. | _How many conclusions are counted on this row._ |
-| Stated Count | Determinado por prioridade: 1 se o indicador “child at home of is stated and in” está ativado; em todos os outros casos, 0. | _How many facts this row states._ |
-
-<details open>
-<summary>Dados de exemplo</summary>
-
-| Name ƒ | Is Stated | Is Child At Home of is in ƒ | Is Child At Home of Stated Here ƒ | Is Child At Home of From is Child At Home of Paths Count ƒ | Is Child At Home of Holds ƒ | Makes Home With is in ƒ | Subproperty is on ƒ | Makes Home With Holds ƒ | Is Child At Home of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Child At Home of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Cleo is a child at home of Ms. Carter | false | true | — | 0 | — | true | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
-| Donny is a child at home of Martin | false | true | — | 0 | — | true | true | — | — | Donny | Martin | false | 0 | 0 |
-| Martin is a child at home of Otto | false | true | — | 0 | — | true | true | — | — | Martin | Otto | false | 0 | 0 |
-
-_ƒ marca uma coluna calculada._
-
-</details>
-
-| Termo | Descrição | Comentário narrativo |
-|------|-------------|-------------------|
-| **Is Spouse At Home of Links** | isSpouseAtHomeOf: one row per pair it links. | — |
-| Name | Calculado como o subject label, seguido de “ is a spouse at home of ”, seguido de o object label. | _The row in words._ |
-| Subject | Um atributo definido. | — |
-| Object | Um atributo definido. | — |
-| Is Stated | Um atributo definido. | — |
-| Reasoning | Um atributo definido. | _The row of Reasoning this row reads its switches from._ |
-| Is Spouse At Home of is in | Verdadeiro quando o reasoning vinculado é um spouse at home of is in. | _Whether isSpouseAtHomeOf is part of the ontology._ |
-| Is Spouse At Home of Stated Here | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “spouse at home of is in” está ativado. | _TRUE when this row states isSpouseAtHomeOf from Subject to Object._ |
-| Is Spouse At Home of From is Spouse At Home of Paths Count | O número de is spouse at home of paths relacionados a o is spouse at home of links. | _How many rows of IsSpouseAtHomeOfPaths make isSpouseAtHomeOf true between this row's two ends._ |
-| Is Spouse At Home of Holds | Verdadeiro quando pelo menos uma das seguintes é verdadeira: o indicador “spouse at home of stated here” está ativado ou o is spouse at home of from is spouse at home of paths count é maior que 0. | _TRUE when isSpouseAtHomeOf holds from Subject to Object: stated here, or made true by a row of another table._ |
-| Makes Home With is in | Verdadeiro quando o reasoning vinculado é in. | _Whether makesHomeWith is part of the ontology._ |
-| Subproperty is on | Verdadeiro quando o reasoning vinculado é on. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Makes Home With Holds | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated” está ativado; o indicador “spouse at home of is in” está ativado; o indicador “makes home with is in” está ativado; o indicador “subproperty is on” está ativado; e o subject não é o object. | _TRUE when this row makes makesHomeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
-| Is Spouse At Home of is Concluded | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “spouse at home of holds” está ativado e o indicador “stated” não está ativado. | _TRUE when isSpouseAtHomeOf holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | O name do subject vinculado do is spouse at home of links. | _The name of the individual the row begins at._ |
-| Object Label | O name do object vinculado do is spouse at home of links. | _The name of the individual the row ends at._ |
-| Is Spouse At Home of is Stated and in | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “spouse at home of is in” está ativado. | _TRUE when this row states isSpouseAtHomeOf and isSpouseAtHomeOf is part of the ontology._ |
-| Conclusion Count | Determinado por prioridade: 1 se o indicador “spouse at home of is concluded” está ativado; em todos os outros casos, 0. | _How many conclusions are counted on this row._ |
-| Stated Count | Determinado por prioridade: 1 se o indicador “spouse at home of is stated and in” está ativado; em todos os outros casos, 0. | _How many facts this row states._ |
-
-<details open>
-<summary>Dados de exemplo</summary>
-
-| Name ƒ | Is Stated | Is Spouse At Home of is in ƒ | Is Spouse At Home of Stated Here ƒ | Is Spouse At Home of From is Spouse At Home of Paths Count ƒ | Is Spouse At Home of Holds ƒ | Makes Home With is in ƒ | Subproperty is on ƒ | Makes Home With Holds ƒ | Is Spouse At Home of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Spouse At Home of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara is a spouse at home of Martin | false | true | — | 0 | — | true | true | — | — | Clara | Martin | false | 0 | 0 |
-| Martin is a spouse at home of Clara | false | true | — | 0 | — | true | true | — | — | Martin | Clara | false | 0 | 0 |
-
-_ƒ marca uma coluna calculada._
-
-</details>
-
-| Termo | Descrição | Comentário narrativo |
-|------|-------------|-------------------|
 | **Lives At Link** | livesAt: one row per pair it links. | — |
 | Name | Calculado como o subject label, seguido de “ lives at ”, seguido de o object label. | _The row in words._ |
 | Subject | Um atributo definido. | — |
@@ -439,6 +370,75 @@ _ƒ marca uma coluna calculada._
 | Clara lives at 12 Old Mill Rd | false | true | — | 1 | 0 | true | true | Clara | 12 Old Mill Rd | false | 1 | 0 |
 | Clara lives at 14 Old Mill Rd | false | true | — | 0 | 0 | — | — | Clara | 14 Old Mill Rd | false | 0 | 0 |
 | Cleo lives at 3 Market Sq | false | true | — | 1 | 0 | true | true | Cleo | 3 Market Sq | false | 1 | 0 |
+
+_ƒ marca uma coluna calculada._
+
+</details>
+
+| Termo | Descrição | Comentário narrativo |
+|------|-------------|-------------------|
+| **Parent Home Link** | parentHome: one row per pair it links. | — |
+| Name | Calculado como o subject label, seguido de “ makes their home with their parent ”, seguido de o object label. | _The row in words._ |
+| Subject | Um atributo definido. | — |
+| Object | Um atributo definido. | — |
+| Is Stated | Um atributo definido. | — |
+| Reasoning | Um atributo definido. | _The row of Reasoning this row reads its switches from._ |
+| Parent Home is in | Verdadeiro quando o reasoning vinculado é in. | _Whether parentHome is part of the ontology._ |
+| Parent Home Stated Here | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “parent home is in” está ativado. | _TRUE when this row states parentHome from Subject to Object._ |
+| Parent Home From Parent Home Paths Count | O número de parent home paths relacionados a o parent home link. | _How many rows of ParentHomePaths make parentHome true between this row's two ends._ |
+| Parent Home Holds | Verdadeiro quando pelo menos uma das seguintes é verdadeira: o indicador “parent home stated here” está ativado ou o parent home from parent home paths count é maior que 0. | _TRUE when parentHome holds from Subject to Object: stated here, or made true by a row of another table._ |
+| Home With is in | Verdadeiro quando o reasoning vinculado é in. | _Whether homeWith is part of the ontology._ |
+| Subproperty is on | Verdadeiro quando o reasoning vinculado é on. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Home With Holds | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated” está ativado; o indicador “home with is in” está ativado; o indicador “parent home is in” está ativado; o indicador “subproperty is on” está ativado; e o subject não é o object. | _TRUE when this row makes homeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Parent Home is Concluded | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “parent home holds” está ativado e o indicador “stated” não está ativado. | _TRUE when parentHome holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | O name do subject vinculado do parent home link. | _The name of the individual the row begins at._ |
+| Object Label | O name do object vinculado do parent home link. | _The name of the individual the row ends at._ |
+| Parent Home is Stated and in | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “parent home is in” está ativado. | _TRUE when this row states parentHome and parentHome is part of the ontology._ |
+| Conclusion Count | Determinado por prioridade: 1 se o indicador “parent home is concluded” está ativado; em todos os outros casos, 0. | _How many conclusions are counted on this row._ |
+| Stated Count | Determinado por prioridade: 1 se o indicador “parent home is stated and in” está ativado; em todos os outros casos, 0. | _How many facts this row states._ |
+
+<details open>
+<summary>Dados de exemplo</summary>
+
+| Name ƒ | Is Stated | Parent Home is in ƒ | Parent Home Stated Here ƒ | Parent Home From Parent Home Paths Count ƒ | Parent Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Parent Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Parent Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cleo makes their home with their parent Ms. Carter | false | true | — | 0 | — | true | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
+| Donny makes their home with their parent Martin | false | true | — | 0 | — | true | true | — | — | Donny | Martin | false | 0 | 0 |
+| Martin makes their home with their parent Otto | false | true | — | 0 | — | true | true | — | — | Martin | Otto | false | 0 | 0 |
+
+_ƒ marca uma coluna calculada._
+
+</details>
+
+| Termo | Descrição | Comentário narrativo |
+|------|-------------|-------------------|
+| **Spouse Home Link** | spouseHome: one row per pair it links. | — |
+| Name | Calculado como o subject label, seguido de “ makes their home with their spouse ”, seguido de o object label. | _The row in words._ |
+| Subject | Um atributo definido. | — |
+| Object | Um atributo definido. | — |
+| Is Stated | Um atributo definido. | — |
+| Reasoning | Um atributo definido. | _The row of Reasoning this row reads its switches from._ |
+| Spouse Home is in | Verdadeiro quando o reasoning vinculado é in. | _Whether spouseHome is part of the ontology._ |
+| Spouse Home Stated Here | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “spouse home is in” está ativado. | _TRUE when this row states spouseHome from Subject to Object._ |
+| Spouse Home From Spouse Home Paths Count | O número de spouse home paths relacionados a o spouse home link. | _How many rows of SpouseHomePaths make spouseHome true between this row's two ends._ |
+| Spouse Home Holds | Verdadeiro quando pelo menos uma das seguintes é verdadeira: o indicador “spouse home stated here” está ativado ou o spouse home from spouse home paths count é maior que 0. | _TRUE when spouseHome holds from Subject to Object: stated here, or made true by a row of another table._ |
+| Home With is in | Verdadeiro quando o reasoning vinculado é in. | _Whether homeWith is part of the ontology._ |
+| Subproperty is on | Verdadeiro quando o reasoning vinculado é on. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Home With Holds | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated” está ativado; o indicador “home with is in” está ativado; o indicador “spouse home is in” está ativado; o indicador “subproperty is on” está ativado; e o subject não é o object. | _TRUE when this row makes homeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Spouse Home is Concluded | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “spouse home holds” está ativado e o indicador “stated” não está ativado. | _TRUE when spouseHome holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | O name do subject vinculado do spouse home link. | _The name of the individual the row begins at._ |
+| Object Label | O name do object vinculado do spouse home link. | _The name of the individual the row ends at._ |
+| Spouse Home is Stated and in | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “spouse home is in” está ativado. | _TRUE when this row states spouseHome and spouseHome is part of the ontology._ |
+| Conclusion Count | Determinado por prioridade: 1 se o indicador “spouse home is concluded” está ativado; em todos os outros casos, 0. | _How many conclusions are counted on this row._ |
+| Stated Count | Determinado por prioridade: 1 se o indicador “spouse home is stated and in” está ativado; em todos os outros casos, 0. | _How many facts this row states._ |
+
+<details open>
+<summary>Dados de exemplo</summary>
+
+| Name ƒ | Is Stated | Spouse Home is in ƒ | Spouse Home Stated Here ƒ | Spouse Home From Spouse Home Paths Count ƒ | Spouse Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Spouse Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Spouse Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara makes their home with their spouse Martin | false | true | — | 0 | — | true | true | — | — | Clara | Martin | false | 0 | 0 |
+| Martin makes their home with their spouse Clara | false | true | — | 0 | — | true | true | — | — | Martin | Clara | false | 0 | 0 |
 
 _ƒ marca uma coluna calculada._
 
@@ -528,6 +528,45 @@ _ƒ marca uma coluna calculada._
 
 | Termo | Descrição | Comentário narrativo |
 |------|-------------|-------------------|
+| **Home With Link** | homeWith: one row per pair it links. | — |
+| Name | Calculado como o subject label, seguido de “ makes their home with ”, seguido de o object label. | _The row in words._ |
+| Subject | Um atributo definido. | — |
+| Object | Um atributo definido. | — |
+| Is Stated | Um atributo definido. | — |
+| Reasoning | Um atributo definido. | _The row of Reasoning this row reads its switches from._ |
+| Home With is in | Verdadeiro quando o reasoning vinculado é in. | _Whether homeWith is part of the ontology._ |
+| Home With Stated Here | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “home with is in” está ativado. | _TRUE when this row states homeWith from Subject to Object._ |
+| Home With From Parent Home Links Count | O número de parent home links relacionados a o home with link. | _How many rows of ParentHomeLinks make homeWith true between this row's two ends._ |
+| Home With From Parent Home Paths Count | O número de parent home paths relacionados a o home with link. | _How many rows of ParentHomePaths make homeWith true between this row's two ends._ |
+| Home With From Spouse Home Links Count | O número de spouse home links relacionados a o home with link. | _How many rows of SpouseHomeLinks make homeWith true between this row's two ends._ |
+| Home With From Spouse Home Paths Count | O número de spouse home paths relacionados a o home with link. | _How many rows of SpouseHomePaths make homeWith true between this row's two ends._ |
+| Holds Directly | Verdadeiro quando pelo menos uma das seguintes é verdadeira: o indicador “home with stated here” está ativado; o home with from parent home links count é maior que 0; o home with from parent home paths count é maior que 0; o home with from spouse home links count é maior que 0; ou o home with from spouse home paths count é maior que 0. | _TRUE when homeWith holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over._ |
+| Home With Closure | Um atributo definido. | _The transitive closure of homeWith: every pair joined by one or more direct links._ |
+| Home With Reach Count | O número de vw home with links closure where holds directly relacionados a o home with link. | _1 when the closure of homeWith joins this row's two ends, by any number of links._ |
+| Transitive is on | Verdadeiro quando o reasoning vinculado é on. | _Whether the rule is switched on. Transitive: a transitive property holds over any number of its links._ |
+| Home With Holds | Verdadeiro quando pelo menos uma das seguintes é verdadeira: o indicador “holds directly” está ativado ou tudo o que segue é verdadeiro: o indicador “transitive is on” está ativado e o home with reach count é maior que 0. | _TRUE when homeWith holds between this row's two ends: directly, or over any number of links when the Transitive rule is on._ |
+| Home With is Concluded | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “home with holds” está ativado e o indicador “stated” não está ativado. | _TRUE when homeWith holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | O name do subject vinculado do home with link. | _The name of the individual the row begins at._ |
+| Object Label | O name do object vinculado do home with link. | _The name of the individual the row ends at._ |
+| Home With is Stated and in | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “home with is in” está ativado. | _TRUE when this row states homeWith and homeWith is part of the ontology._ |
+| Conclusion Count | Determinado por prioridade: 1 se o indicador “home with is concluded” está ativado; em todos os outros casos, 0. | _How many conclusions are counted on this row._ |
+| Stated Count | Determinado por prioridade: 1 se o indicador “home with is stated and in” está ativado; em todos os outros casos, 0. | _How many facts this row states._ |
+
+<details open>
+<summary>Dados de exemplo</summary>
+
+| Name ƒ | Is Stated | Home With is in ƒ | Home With Stated Here ƒ | Home With From Parent Home Links Count ƒ | Home With From Parent Home Paths Count ƒ | Home With From Spouse Home Links Count ƒ | Home With From Spouse Home Paths Count ƒ | Holds Directly ƒ | Home With Reach Count ƒ | Transitive is on ƒ | Home With Holds ƒ | Home With is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Home With is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara makes their home with Martin | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Martin | false | 0 | 0 |
+| Clara makes their home with Otto | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Otto | false | 0 | 0 |
+| Cleo makes their home with Ms. Carter | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
+
+_ƒ marca uma coluna calculada._
+
+</details>
+
+| Termo | Descrição | Comentário narrativo |
+|------|-------------|-------------------|
 | **Is Classmate of Links** | isClassmateOf: one row per pair it links. | — |
 | Name | Calculado como o subject label, seguido de “ is classmate of ”, seguido de o object label. | _The row in words._ |
 | Subject | Um atributo definido. | — |
@@ -546,45 +585,6 @@ _ƒ marca uma coluna calculada._
 | Is Classmate of is Stated and in | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “classmate of is in” está ativado. | _TRUE when this row states isClassmateOf and isClassmateOf is part of the ontology._ |
 | Conclusion Count | Determinado por prioridade: 1 se o indicador “classmate of is concluded” está ativado; em todos os outros casos, 0. | _How many conclusions are counted on this row._ |
 | Stated Count | Determinado por prioridade: 1 se o indicador “classmate of is stated and in” está ativado; em todos os outros casos, 0. | _How many facts this row states._ |
-
-| Termo | Descrição | Comentário narrativo |
-|------|-------------|-------------------|
-| **Makes Home With Link** | makesHomeWith: one row per pair it links. | — |
-| Name | Calculado como o subject label, seguido de “ makes their home with ”, seguido de o object label. | _The row in words._ |
-| Subject | Um atributo definido. | — |
-| Object | Um atributo definido. | — |
-| Is Stated | Um atributo definido. | — |
-| Reasoning | Um atributo definido. | _The row of Reasoning this row reads its switches from._ |
-| Makes Home With is in | Verdadeiro quando o reasoning vinculado é in. | _Whether makesHomeWith is part of the ontology._ |
-| Makes Home With Stated Here | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “makes home with is in” está ativado. | _TRUE when this row states makesHomeWith from Subject to Object._ |
-| Makes Home With From is Child At Home of Links Count | O número de is child at home of links relacionados a o makes home with link. | _How many rows of IsChildAtHomeOfLinks make makesHomeWith true between this row's two ends._ |
-| Makes Home With From is Child At Home of Paths Count | O número de is child at home of paths relacionados a o makes home with link. | _How many rows of IsChildAtHomeOfPaths make makesHomeWith true between this row's two ends._ |
-| Makes Home With From is Spouse At Home of Links Count | O número de is spouse at home of links relacionados a o makes home with link. | _How many rows of IsSpouseAtHomeOfLinks make makesHomeWith true between this row's two ends._ |
-| Makes Home With From is Spouse At Home of Paths Count | O número de is spouse at home of paths relacionados a o makes home with link. | _How many rows of IsSpouseAtHomeOfPaths make makesHomeWith true between this row's two ends._ |
-| Holds Directly | Verdadeiro quando pelo menos uma das seguintes é verdadeira: o indicador “makes home with stated here” está ativado; o makes home with from is child at home of links count é maior que 0; o makes home with from is child at home of paths count é maior que 0; o makes home with from is spouse at home of links count é maior que 0; ou o makes home with from is spouse at home of paths count é maior que 0. | _TRUE when makesHomeWith holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over._ |
-| Makes Home With Closure | Um atributo definido. | _The transitive closure of makesHomeWith: every pair joined by one or more direct links._ |
-| Makes Home With Reach Count | O número de vw makes home with links closure where holds directly relacionados a o makes home with link. | _1 when the closure of makesHomeWith joins this row's two ends, by any number of links._ |
-| Transitive is on | Verdadeiro quando o reasoning vinculado é on. | _Whether the rule is switched on. Transitive: a transitive property holds over any number of its links._ |
-| Makes Home With Holds | Verdadeiro quando pelo menos uma das seguintes é verdadeira: o indicador “holds directly” está ativado ou tudo o que segue é verdadeiro: o indicador “transitive is on” está ativado e o makes home with reach count é maior que 0. | _TRUE when makesHomeWith holds between this row's two ends: directly, or over any number of links when the Transitive rule is on._ |
-| Makes Home With is Concluded | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “makes home with holds” está ativado e o indicador “stated” não está ativado. | _TRUE when makesHomeWith holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | O name do subject vinculado do makes home with link. | _The name of the individual the row begins at._ |
-| Object Label | O name do object vinculado do makes home with link. | _The name of the individual the row ends at._ |
-| Makes Home With is Stated and in | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “makes home with is in” está ativado. | _TRUE when this row states makesHomeWith and makesHomeWith is part of the ontology._ |
-| Conclusion Count | Determinado por prioridade: 1 se o indicador “makes home with is concluded” está ativado; em todos os outros casos, 0. | _How many conclusions are counted on this row._ |
-| Stated Count | Determinado por prioridade: 1 se o indicador “makes home with is stated and in” está ativado; em todos os outros casos, 0. | _How many facts this row states._ |
-
-<details open>
-<summary>Dados de exemplo</summary>
-
-| Name ƒ | Is Stated | Makes Home With is in ƒ | Makes Home With Stated Here ƒ | Makes Home With From is Child At Home of Links Count ƒ | Makes Home With From is Child At Home of Paths Count ƒ | Makes Home With From is Spouse At Home of Links Count ƒ | Makes Home With From is Spouse At Home of Paths Count ƒ | Holds Directly ƒ | Makes Home With Reach Count ƒ | Transitive is on ƒ | Makes Home With Holds ƒ | Makes Home With is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Makes Home With is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara makes their home with Martin | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Martin | false | 0 | 0 |
-| Clara makes their home with Otto | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Otto | false | 0 | 0 |
-| Cleo makes their home with Ms. Carter | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
-
-_ƒ marca uma coluna calculada._
-
-</details>
 
 | Termo | Descrição | Comentário narrativo |
 |------|-------------|-------------------|
@@ -767,19 +767,19 @@ _ƒ marca uma coluna calculada._
 | Disjoint is on | Um atributo definido. | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
 | Attends is in | Um atributo definido. | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Has Home is in | Um atributo definido. | _Whether hasHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Home With is in | Um atributo definido. | _Whether homeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Ancestor of is in | Um atributo definido. | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Child At Home of is in | Um atributo definido. | _Whether isChildAtHomeOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Child of is in | Um atributo definido. | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Classmate of is in | Um atributo definido. | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Friend of is in | Um atributo definido. | _Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Grandparent of is in | Um atributo definido. | _Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Parent of is in | Um atributo definido. | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Sibling of is in | Um atributo definido. | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Spouse At Home of is in | Um atributo definido. | _Whether isSpouseAtHomeOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Spouse of is in | Um atributo definido. | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Lives At is in | Um atributo definido. | _Whether livesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Makes Home With is in | Um atributo definido. | _Whether makesHomeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Parent Home is in | Um atributo definido. | _Whether parentHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Plays At is in | Um atributo definido. | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Spouse Home is in | Um atributo definido. | _Whether spouseHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Teaches is in | Um atributo definido. | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Teaches At is in | Um atributo definido. | _Whether teachesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Bandstand Class is in | Um atributo definido. | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
@@ -806,13 +806,13 @@ _ƒ marca uma coluna calculada._
 | Attends Links Stated Count | O total de stated count entre os attends links relacionados a o reasoning. | _How many facts this row states, over every row of AttendsLinks._ |
 | Has Home Links Conclusion Count | O total de conclusion count entre os has home links relacionados a o reasoning. | _How many conclusions are counted on this row, over every row of HasHomeLinks._ |
 | Has Home Links Stated Count | O total de stated count entre os has home links relacionados a o reasoning. | _How many facts this row states, over every row of HasHomeLinks._ |
+| Home With Links Conclusion Count | O total de conclusion count entre os home with links relacionados a o reasoning. | _How many conclusions are counted on this row, over every row of HomeWithLinks._ |
+| Home With Links Stated Count | O total de stated count entre os home with links relacionados a o reasoning. | _How many facts this row states, over every row of HomeWithLinks._ |
 | Individuals Conclusion Count | O total de conclusion count entre os individuals relacionados a o reasoning. | _How many conclusions are counted on this row, over every row of Individuals._ |
 | Individuals Contradiction Count | O total de contradiction count entre os individuals relacionados a o reasoning. | _How many contradictions this row shows, over every row of Individuals._ |
 | Individuals Stated Count | O total de stated count entre os individuals relacionados a o reasoning. | _How many facts this row states, over every row of Individuals._ |
 | Is Ancestor of Links Conclusion Count | O total de conclusion count entre os is ancestor of links relacionados a o reasoning. | _How many conclusions are counted on this row, over every row of IsAncestorOfLinks._ |
 | Is Ancestor of Links Stated Count | O total de stated count entre os is ancestor of links relacionados a o reasoning. | _How many facts this row states, over every row of IsAncestorOfLinks._ |
-| Is Child At Home of Links Conclusion Count | O total de conclusion count entre os is child at home of links relacionados a o reasoning. | _How many conclusions are counted on this row, over every row of IsChildAtHomeOfLinks._ |
-| Is Child At Home of Links Stated Count | O total de stated count entre os is child at home of links relacionados a o reasoning. | _How many facts this row states, over every row of IsChildAtHomeOfLinks._ |
 | Is Classmate of Links Conclusion Count | O total de conclusion count entre os is classmate of links relacionados a o reasoning. | _How many conclusions are counted on this row, over every row of IsClassmateOfLinks._ |
 | Is Classmate of Links Stated Count | O total de stated count entre os is classmate of links relacionados a o reasoning. | _How many facts this row states, over every row of IsClassmateOfLinks._ |
 | Is Friend of Links Conclusion Count | O total de conclusion count entre os is friend of links relacionados a o reasoning. | _How many conclusions are counted on this row, over every row of IsFriendOfLinks._ |
@@ -824,16 +824,16 @@ _ƒ marca uma coluna calculada._
 | Is Parent of Links Stated Count | O total de stated count entre os is parent of links relacionados a o reasoning. | _How many facts this row states, over every row of IsParentOfLinks._ |
 | Is Sibling of Links Conclusion Count | O total de conclusion count entre os is sibling of links relacionados a o reasoning. | _How many conclusions are counted on this row, over every row of IsSiblingOfLinks._ |
 | Is Sibling of Links Stated Count | O total de stated count entre os is sibling of links relacionados a o reasoning. | _How many facts this row states, over every row of IsSiblingOfLinks._ |
-| Is Spouse At Home of Links Conclusion Count | O total de conclusion count entre os is spouse at home of links relacionados a o reasoning. | _How many conclusions are counted on this row, over every row of IsSpouseAtHomeOfLinks._ |
-| Is Spouse At Home of Links Stated Count | O total de stated count entre os is spouse at home of links relacionados a o reasoning. | _How many facts this row states, over every row of IsSpouseAtHomeOfLinks._ |
 | Is Spouse of Links Conclusion Count | O total de conclusion count entre os is spouse of links relacionados a o reasoning. | _How many conclusions are counted on this row, over every row of IsSpouseOfLinks._ |
 | Is Spouse of Links Stated Count | O total de stated count entre os is spouse of links relacionados a o reasoning. | _How many facts this row states, over every row of IsSpouseOfLinks._ |
 | Lives At Links Conclusion Count | O total de conclusion count entre os lives at links relacionados a o reasoning. | _How many conclusions are counted on this row, over every row of LivesAtLinks._ |
 | Lives At Links Stated Count | O total de stated count entre os lives at links relacionados a o reasoning. | _How many facts this row states, over every row of LivesAtLinks._ |
-| Makes Home With Links Conclusion Count | O total de conclusion count entre os makes home with links relacionados a o reasoning. | _How many conclusions are counted on this row, over every row of MakesHomeWithLinks._ |
-| Makes Home With Links Stated Count | O total de stated count entre os makes home with links relacionados a o reasoning. | _How many facts this row states, over every row of MakesHomeWithLinks._ |
+| Parent Home Links Conclusion Count | O total de conclusion count entre os parent home links relacionados a o reasoning. | _How many conclusions are counted on this row, over every row of ParentHomeLinks._ |
+| Parent Home Links Stated Count | O total de stated count entre os parent home links relacionados a o reasoning. | _How many facts this row states, over every row of ParentHomeLinks._ |
 | Plays At Links Conclusion Count | O total de conclusion count entre os plays at links relacionados a o reasoning. | _How many conclusions are counted on this row, over every row of PlaysAtLinks._ |
 | Plays At Links Stated Count | O total de stated count entre os plays at links relacionados a o reasoning. | _How many facts this row states, over every row of PlaysAtLinks._ |
+| Spouse Home Links Conclusion Count | O total de conclusion count entre os spouse home links relacionados a o reasoning. | _How many conclusions are counted on this row, over every row of SpouseHomeLinks._ |
+| Spouse Home Links Stated Count | O total de stated count entre os spouse home links relacionados a o reasoning. | _How many facts this row states, over every row of SpouseHomeLinks._ |
 | Teaches At Links Conclusion Count | O total de conclusion count entre os teaches at links relacionados a o reasoning. | _How many conclusions are counted on this row, over every row of TeachesAtLinks._ |
 | Teaches At Links Stated Count | O total de stated count entre os teaches at links relacionados a o reasoning. | _How many facts this row states, over every row of TeachesAtLinks._ |
 | Teaches Links Conclusion Count | O total de conclusion count entre os teaches links relacionados a o reasoning. | _How many conclusions are counted on this row, over every row of TeachesLinks._ |
@@ -852,8 +852,8 @@ _ƒ marca uma coluna calculada._
 | School Member Count | O número de individuals do reasoning que são school. | _How many individuals are a School: stated, concluded or by its definition._ |
 | Student Member Count | O número de individuals do reasoning que são student. | _How many individuals are a Student: stated, concluded or by its definition._ |
 | Teacher Member Count | O número de individuals do reasoning que são teacher. | _How many individuals are a Teacher: stated, concluded or by its definition._ |
-| Count of Stated Facts | Calculado como o attends links stated count mais o has home links stated count mais o individuals stated count mais o is ancestor of links stated count mais o is child at home of links stated count mais o is classmate of links stated count mais o is friend of links stated count mais o is grandparent of links stated count mais o is parent of links stated count mais o is sibling of links stated count mais o is spouse at home of links stated count mais o is spouse of links stated count mais o lives at links stated count mais o makes home with links stated count mais o plays at links stated count mais o teaches at links stated count mais o teaches links stated count. | _How many facts are stated._ |
-| Count of Conclusions | Calculado como o attends links conclusion count mais o has home links conclusion count mais o individuals conclusion count mais o is ancestor of links conclusion count mais o is child at home of links conclusion count mais o is classmate of links conclusion count mais o is friend of links conclusion count mais o is grandparent of links conclusion count mais o is parent of links conclusion count mais o is sibling of links conclusion count mais o is spouse at home of links conclusion count mais o is spouse of links conclusion count mais o lives at links conclusion count mais o makes home with links conclusion count mais o plays at links conclusion count mais o teaches at links conclusion count mais o teaches links conclusion count. | _How many facts hold that nobody stated, each counted once._ |
+| Count of Stated Facts | Calculado como o attends links stated count mais o has home links stated count mais o home with links stated count mais o individuals stated count mais o is ancestor of links stated count mais o is classmate of links stated count mais o is friend of links stated count mais o is grandparent of links stated count mais o is parent of links stated count mais o is sibling of links stated count mais o is spouse of links stated count mais o lives at links stated count mais o parent home links stated count mais o plays at links stated count mais o spouse home links stated count mais o teaches at links stated count mais o teaches links stated count. | _How many facts are stated._ |
+| Count of Conclusions | Calculado como o attends links conclusion count mais o has home links conclusion count mais o home with links conclusion count mais o individuals conclusion count mais o is ancestor of links conclusion count mais o is classmate of links conclusion count mais o is friend of links conclusion count mais o is grandparent of links conclusion count mais o is parent of links conclusion count mais o is sibling of links conclusion count mais o is spouse of links conclusion count mais o lives at links conclusion count mais o parent home links conclusion count mais o plays at links conclusion count mais o spouse home links conclusion count mais o teaches at links conclusion count mais o teaches links conclusion count. | _How many facts hold that nobody stated, each counted once._ |
 | Count of Contradictions | Calculado como o individuals contradiction count mais o is parent of links contradiction count. | _How many times two disjoint properties, or two disjoint classes, both hold._ |
 | Count of Violations | Calculado como 0. | _How many times an irreflexive property holds of a thing and itself, or an asymmetric one both ways._ |
 | Is Consistent | Verdadeiro quando tudo o que segue é verdadeiro: o count of contradictions é 0 e o count of violations é 0. | _TRUE when nothing that must not hold does._ |
@@ -861,9 +861,9 @@ _ƒ marca uma coluna calculada._
 <details open>
 <summary>Dados de exemplo</summary>
 
-| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child At Home of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse At Home of is in | Is Spouse of is in | Lives At is in | Makes Home With is in | Plays At is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Child At Home of Links Conclusion Count ƒ | Is Child At Home of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse At Home of Links Conclusion Count ƒ | Is Spouse At Home of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Makes Home With Links Conclusion Count ƒ | Makes Home With Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
+| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Home With is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Home With Links Conclusion Count ƒ | Home With Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | true | false | true | true | false | true | false | true | true | true | true | true | true | false | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T19:51:00+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 0 | 0 | 1 | 1 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 40 | 0 | 0 | true |
+| true | true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T19:59:27+00:00 | 3 | 0 | 4 | 0 | 8 | 0 | 0 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 40 | 0 | 0 | true |
 
 _ƒ marca uma coluna calculada._
 
@@ -871,32 +871,66 @@ _ƒ marca uma coluna calculada._
 
 | Termo | Descrição | Comentário narrativo |
 |------|-------------|-------------------|
-| **Is Spouse At Home of Paths** | isSpouseAtHomeOf: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated. | — |
-| Name | Calculado como o path start label, seguido de “ is a spouse at home of ”, seguido de o path end label. | _The row in words._ |
+| **Spouse Home Path** | spouseHome: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated. | — |
+| Name | Calculado como o path start label, seguido de “ makes their home with their spouse ”, seguido de o path end label. | _The row in words._ |
 | Upper | Um atributo definido. | _The row that makes isSpouseOf true._ |
-| Path Start | O subject do upper vinculado do is spouse at home of paths. | _Where the path begins: who the isSpouseOf fact is said of._ |
-| Path End | O object do upper vinculado do is spouse at home of paths. | _Where the path ends: what the isSpouseOf fact links to._ |
+| Path Start | O subject do upper vinculado do spouse home path. | _Where the path begins: who the isSpouseOf fact is said of._ |
+| Path End | O object do upper vinculado do spouse home path. | _Where the path ends: what the isSpouseOf fact links to._ |
 | Upper Holds | Verdadeiro quando o upper vinculado é um spouse of holds. | _Whether the isSpouseOf fact holds._ |
 | Reasoning | Um atributo definido. | _The row of Reasoning this row reads its switches from._ |
 | Meets | Verdadeiro quando o path start não é o path end. | _Whether the path does not come back to where it began._ |
 | Chain is on | Verdadeiro quando o reasoning vinculado é on. | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
 | Start is Has No Home Stated | Verdadeiro quando o path start vinculado é has no home stated. | _Whether the individual the path begins at (PathStart) is a HasNoHomeStated: the chain is from it._ |
-| Holds | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “meets” está ativado; o indicador “chain is on” está ativado; o indicador “upper holds” está ativado; e o indicador “start is has no home stated” está ativado. | _TRUE when this path makes isSpouseAtHomeOf true from PathStart to PathEnd: the isSpouseOf fact holds, it begins at a HasNoHomeStated, and the Property chain rule is on._ |
-| Is Spouse At Home of is in | Verdadeiro quando o reasoning vinculado é um spouse at home of is in. | _Whether isSpouseAtHomeOf is part of the ontology._ |
-| Is Spouse At Home of Holds | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “holds” está ativado e o indicador “spouse at home of is in” está ativado. | _TRUE when this row states isSpouseAtHomeOf from PathStart to PathEnd._ |
-| Makes Home With is in | Verdadeiro quando o reasoning vinculado é in. | _Whether makesHomeWith is part of the ontology._ |
+| Holds | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “meets” está ativado; o indicador “chain is on” está ativado; o indicador “upper holds” está ativado; e o indicador “start is has no home stated” está ativado. | _TRUE when this path makes spouseHome true from PathStart to PathEnd: the isSpouseOf fact holds, it begins at a HasNoHomeStated, and the Property chain rule is on._ |
+| Spouse Home is in | Verdadeiro quando o reasoning vinculado é in. | _Whether spouseHome is part of the ontology._ |
+| Spouse Home Holds | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “holds” está ativado e o indicador “spouse home is in” está ativado. | _TRUE when this row states spouseHome from PathStart to PathEnd._ |
+| Home With is in | Verdadeiro quando o reasoning vinculado é in. | _Whether homeWith is part of the ontology._ |
 | Subproperty is on | Verdadeiro quando o reasoning vinculado é on. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Makes Home With Holds | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “holds” está ativado; o indicador “spouse at home of is in” está ativado; o indicador “makes home with is in” está ativado; o indicador “subproperty is on” está ativado; e o path start não é o path end. | _TRUE when this row makes makesHomeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
-| Path Start Label | O subject label do upper vinculado do is spouse at home of paths. | _The name of the individual the path begins at._ |
-| Path End Label | O object label do upper vinculado do is spouse at home of paths. | _The name of the individual the path ends at._ |
+| Home With Holds | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “holds” está ativado; o indicador “home with is in” está ativado; o indicador “spouse home is in” está ativado; o indicador “subproperty is on” está ativado; e o path start não é o path end. | _TRUE when this row makes homeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
+| Path Start Label | O subject label do upper vinculado do spouse home path. | _The name of the individual the path begins at._ |
+| Path End Label | O object label do upper vinculado do spouse home path. | _The name of the individual the path ends at._ |
 
 <details open>
 <summary>Dados de exemplo</summary>
 
-| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Has No Home Stated ƒ | Holds ƒ | Is Spouse At Home of is in ƒ | Is Spouse At Home of Holds ƒ | Makes Home With is in ƒ | Subproperty is on ƒ | Makes Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
+| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Has No Home Stated ƒ | Holds ƒ | Spouse Home is in ƒ | Spouse Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara is a spouse at home of Martin | Clara | Martin | true | true | true | — | — | true | — | true | true | — | Clara | Martin |
-| Martin is a spouse at home of Clara | Martin | Clara | true | true | true | — | — | true | — | true | true | — | Martin | Clara |
+| Clara makes their home with their spouse Martin | Clara | Martin | true | true | true | — | — | true | — | true | true | — | Clara | Martin |
+| Martin makes their home with their spouse Clara | Martin | Clara | true | true | true | — | — | true | — | true | true | — | Martin | Clara |
+
+_ƒ marca uma coluna calculada._
+
+</details>
+
+| Termo | Descrição | Comentário narrativo |
+|------|-------------|-------------------|
+| **Parent Home Path** | parentHome: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome. | — |
+| Name | Calculado como o path start label, seguido de “ makes their home with their parent ”, seguido de o path end label. | _The row in words._ |
+| Upper | Um atributo definido. | _The row that makes isChildOf true._ |
+| Path Start | O object do upper vinculado do parent home path. | _Where the path begins: who the isChildOf fact is said of._ |
+| Path End | O subject do upper vinculado do parent home path. | _Where the path ends: what the isChildOf fact links to._ |
+| Upper Holds | Verdadeiro quando o upper vinculado é child of holds reversed. | _Whether the isChildOf fact holds._ |
+| Reasoning | Um atributo definido. | _The row of Reasoning this row reads its switches from._ |
+| Meets | Verdadeiro quando o path start não é o path end. | _Whether the path does not come back to where it began._ |
+| Chain is on | Verdadeiro quando o reasoning vinculado é on. | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
+| Start is Child At Home | Verdadeiro quando o path start vinculado é um child at home. | _Whether the individual the path begins at (PathStart) is a ChildAtHome: the chain is from it._ |
+| Holds | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “meets” está ativado; o indicador “chain is on” está ativado; o indicador “upper holds” está ativado; e o indicador “start is child at home” está ativado. | _TRUE when this path makes parentHome true from PathStart to PathEnd: the isChildOf fact holds, it begins at a ChildAtHome, and the Property chain rule is on._ |
+| Parent Home is in | Verdadeiro quando o reasoning vinculado é in. | _Whether parentHome is part of the ontology._ |
+| Parent Home Holds | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “holds” está ativado e o indicador “parent home is in” está ativado. | _TRUE when this row states parentHome from PathStart to PathEnd._ |
+| Home With is in | Verdadeiro quando o reasoning vinculado é in. | _Whether homeWith is part of the ontology._ |
+| Subproperty is on | Verdadeiro quando o reasoning vinculado é on. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Home With Holds | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “holds” está ativado; o indicador “home with is in” está ativado; o indicador “parent home is in” está ativado; o indicador “subproperty is on” está ativado; e o path start não é o path end. | _TRUE when this row makes homeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
+| Path Start Label | O object label do upper vinculado do parent home path. | _The name of the individual the path begins at._ |
+| Path End Label | O subject label do upper vinculado do parent home path. | _The name of the individual the path ends at._ |
+
+<details open>
+<summary>Dados de exemplo</summary>
+
+| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Child At Home ƒ | Holds ƒ | Parent Home is in ƒ | Parent Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Donny makes their home with their parent Martin | Donny | Martin | true | true | true | — | — | true | — | true | true | — | Donny | Martin |
+| Cleo makes their home with their parent Ms. Carter | Cleo | MsCarter | true | true | true | — | — | true | — | true | true | — | Cleo | Ms. Carter |
+| Rory makes their home with their parent Ms. Carter | Rory | MsCarter | true | true | true | — | — | true | — | true | true | — | Rory | Ms. Carter |
 
 _ƒ marca uma coluna calculada._
 
@@ -937,49 +971,15 @@ _ƒ marca uma coluna calculada._
 
 | Termo | Descrição | Comentário narrativo |
 |------|-------------|-------------------|
-| **Is Child At Home of Paths** | isChildAtHomeOf: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome. | — |
-| Name | Calculado como o path start label, seguido de “ is a child at home of ”, seguido de o path end label. | _The row in words._ |
-| Upper | Um atributo definido. | _The row that makes isChildOf true._ |
-| Path Start | O object do upper vinculado do is child at home of paths. | _Where the path begins: who the isChildOf fact is said of._ |
-| Path End | O subject do upper vinculado do is child at home of paths. | _Where the path ends: what the isChildOf fact links to._ |
-| Upper Holds | Verdadeiro quando o upper vinculado é child of holds reversed. | _Whether the isChildOf fact holds._ |
-| Reasoning | Um atributo definido. | _The row of Reasoning this row reads its switches from._ |
-| Meets | Verdadeiro quando o path start não é o path end. | _Whether the path does not come back to where it began._ |
-| Chain is on | Verdadeiro quando o reasoning vinculado é on. | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
-| Start is Child At Home | Verdadeiro quando o path start vinculado é um child at home. | _Whether the individual the path begins at (PathStart) is a ChildAtHome: the chain is from it._ |
-| Holds | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “meets” está ativado; o indicador “chain is on” está ativado; o indicador “upper holds” está ativado; e o indicador “start is child at home” está ativado. | _TRUE when this path makes isChildAtHomeOf true from PathStart to PathEnd: the isChildOf fact holds, it begins at a ChildAtHome, and the Property chain rule is on._ |
-| Is Child At Home of is in | Verdadeiro quando o reasoning vinculado é um child at home of is in. | _Whether isChildAtHomeOf is part of the ontology._ |
-| Is Child At Home of Holds | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “holds” está ativado e o indicador “child at home of is in” está ativado. | _TRUE when this row states isChildAtHomeOf from PathStart to PathEnd._ |
-| Makes Home With is in | Verdadeiro quando o reasoning vinculado é in. | _Whether makesHomeWith is part of the ontology._ |
-| Subproperty is on | Verdadeiro quando o reasoning vinculado é on. | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Makes Home With Holds | Verdadeiro quando tudo o que segue é verdadeiro: o indicador “holds” está ativado; o indicador “child at home of is in” está ativado; o indicador “makes home with is in” está ativado; o indicador “subproperty is on” está ativado; e o path start não é o path end. | _TRUE when this row makes makesHomeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
-| Path Start Label | O object label do upper vinculado do is child at home of paths. | _The name of the individual the path begins at._ |
-| Path End Label | O subject label do upper vinculado do is child at home of paths. | _The name of the individual the path ends at._ |
-
-<details open>
-<summary>Dados de exemplo</summary>
-
-| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Child At Home ƒ | Holds ƒ | Is Child At Home of is in ƒ | Is Child At Home of Holds ƒ | Makes Home With is in ƒ | Subproperty is on ƒ | Makes Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Donny is a child at home of Martin | Donny | Martin | true | true | true | — | — | true | — | true | true | — | Donny | Martin |
-| Cleo is a child at home of Ms. Carter | Cleo | MsCarter | true | true | true | — | — | true | — | true | true | — | Cleo | Ms. Carter |
-| Rory is a child at home of Ms. Carter | Rory | MsCarter | true | true | true | — | — | true | — | true | true | — | Rory | Ms. Carter |
-
-_ƒ marca uma coluna calculada._
-
-</details>
-
-| Termo | Descrição | Comentário narrativo |
-|------|-------------|-------------------|
-| **Lives At Path** | livesAt: every pair of rows that meet, a makesHomeWith fact then a hasHome fact. A path holds when both do. | — |
+| **Lives At Path** | livesAt: every pair of rows that meet, a homeWith fact then a hasHome fact. A path holds when both do. | — |
 | Name | Calculado como o path start label, seguido de “ lives at ”, seguido de o path end label, seguido de “ through ”, seguido de o middle label. | _The row in words._ |
-| Upper | Um atributo definido. | _The row that makes makesHomeWith true._ |
+| Upper | Um atributo definido. | _The row that makes homeWith true._ |
 | Lower | Um atributo definido. | _The row that makes hasHome true._ |
-| Path Start | O subject do upper vinculado do lives at path. | _Where the path begins: who the makesHomeWith fact is said of._ |
-| Middle | O object do upper vinculado do lives at path. | _Where the makesHomeWith fact ends._ |
+| Path Start | O subject do upper vinculado do lives at path. | _Where the path begins: who the homeWith fact is said of._ |
+| Middle | O object do upper vinculado do lives at path. | _Where the homeWith fact ends._ |
 | Lower Start | O subject do lower vinculado do lives at path. | _Where the hasHome fact begins._ |
 | Path End | O object do lower vinculado do lives at path. | _Where the path ends: what the hasHome fact links to._ |
-| Upper Holds | Verdadeiro quando o upper vinculado é makes home with holds. | _Whether the makesHomeWith fact holds._ |
+| Upper Holds | Verdadeiro quando o upper vinculado é home with holds. | _Whether the homeWith fact holds._ |
 | Lower Holds | Verdadeiro quando o lower vinculado tem um home holds. | _Whether the hasHome fact holds._ |
 | Reasoning | Um atributo definido. | _The row of Reasoning this row reads its switches from._ |
 | Meets | Verdadeiro quando tudo o que segue é verdadeiro: o middle é o lower start e o path start não é o path end. | _Whether the first fact ends where the second begins, and the path does not come back to where it began._ |
@@ -1047,7 +1047,7 @@ _ƒ marca uma coluna calculada._
 |---|---|---|---|---|---|---|---|---|---|
 | link | attends | attends | AttendsLinks | Subject | Object | AttendsHolds | IsStated | AttendsIsConcluded | — |
 | link | hasHome | has home | HasHomeLinks | Subject | Object | HasHomeHolds | IsStated | HasHomeIsConcluded | — |
-| link | isAncestorOf | is ancestor of | IsAncestorOfLinks | Subject | Object | IsAncestorOfHolds | IsStated | IsAncestorOfIsConcluded | inverse, subproperty, transitive |
+| link | homeWith | makes their home with | HomeWithLinks | Subject | Object | HomeWithHolds | IsStated | HomeWithIsConcluded | chain, subproperty, transitive |
 
 </details>
 
@@ -1115,20 +1115,20 @@ _ƒ marca uma coluna calculada._
 - um **is spouse of links** pode referenciar um **individual**
 - um **attends link** pode referenciar um **individual**
 - um **is ancestor of links** pode referenciar um **individual**
-- um **is child at home of links** pode referenciar um **individual**
-- um **is spouse at home of links** pode referenciar um **individual**
 - um **lives at link** pode referenciar um **individual**
+- um **parent home link** pode referenciar um **individual**
+- um **spouse home link** pode referenciar um **individual**
 - um **is grandparent of links** pode referenciar um **individual**
 - um **is sibling of links** pode referenciar um **individual**
 - um **teaches at link** pode referenciar um **individual**
+- um **home with link** pode referenciar um **individual**
 - um **is classmate of links** pode referenciar um **individual**
-- um **makes home with link** pode referenciar um **individual**
 - um **plays at link** pode referenciar um **individual**
 - um **teaches link** pode referenciar um **individual**
-- um **is spouse at home of paths** pode referenciar um **is spouse of links**
+- um **spouse home path** pode referenciar um **is spouse of links**
+- um **parent home path** pode referenciar um **is parent of links**
 - um **is grandparent of paths** pode referenciar um **is parent of links**
-- um **is child at home of paths** pode referenciar um **is parent of links**
-- um **lives at path** pode referenciar um **makes home with link**
+- um **lives at path** pode referenciar um **home with link**
 - um **lives at path** pode referenciar um **has home link**
 - um **teaches at path** pode referenciar um **teaches link**
 - um **teaches at path** pode referenciar um **attends link**
@@ -1147,14 +1147,14 @@ diretamente, mas por qualquer cadeia da mesma relação. As arestas afirmadas s�
   - A **distância em saltos** de um par alcançável é o comprimento da cadeia mais curta
     (1 para uma aresta afirmada diretamente).
   - _The transitive closure of isAncestorOf: every pair joined by one or more direct links._
-- **Makes Home With Closure** — um makes home with link é alcançável a partir de outro pela relação **makes home with**
-  quando o segundo pode ser alcançado a partir do primeiro seguindo uma ou mais arestas **makes home with**
+- **Home With Closure** — um home with link é alcançável a partir de outro pela relação **home with**
+  quando o segundo pode ser alcançado a partir do primeiro seguindo uma ou mais arestas **home with**
   (do seu subject para o seu object), seja afirmada diretamente ou alcançada transitivamente.
-  - Uma aresta é **afirmada** quando existe diretamente em makes home with links; é **inferida**
+  - Uma aresta é **afirmada** quando existe diretamente em home with links; é **inferida**
     quando nenhuma aresta direta a enuncia, mas ela decorre de uma cadeia de arestas afirmadas.
   - A **distância em saltos** de um par alcançável é o comprimento da cadeia mais curta
     (1 para uma aresta afirmada diretamente).
-  - _The transitive closure of makesHomeWith: every pair joined by one or more direct links._
+  - _The transitive closure of homeWith: every pair joined by one or more direct links._
 
 ## 3 Regras operativas
 
@@ -1344,46 +1344,46 @@ dura — um sinal para uma reescrita opcional, não um defeito._
 | **DR-169 Is Ancestor of is Stated and in** | Um is ancestor of links é considerado um ancestor of is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “ancestor of is in” está ativado. |
 | **DR-170 Conclusion Count** | O campo “conclusion count” do is ancestor of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “ancestor of is concluded” está ativado;<br>2. em todos os outros casos, 0. |
 | **DR-171 Stated Count** | O campo “stated count” do is ancestor of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “ancestor of is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-172 Name** | Um is child at home of links: name é calculado como o subject label, seguido de “ is a child at home of ”, seguido de o object label. |
-| **DR-173 Is Child At Home of is in** | Um is child at home of links: is child at home of is in é verdadeiro quando o reasoning vinculado é um child at home of is in. |
-| **DR-174 Is Child At Home of Stated Here** | Um is child at home of links é considerado um child at home of stated here se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “child at home of is in” está ativado. |
-| **DR-175 Is Child At Home of From is Child At Home of Paths Count** | Um is child at home of links: is child at home of from is child at home of paths count é o número de is child at home of paths relacionados a o is child at home of links. |
-| **DR-176 Is Child At Home of Holds** | Um is child at home of links é considerado um child at home of holds se pelo menos uma das seguintes é verdadeira: o indicador “child at home of stated here” está ativado ou o is child at home of from is child at home of paths count é maior que 0. |
-| **DR-177 Makes Home With is in** | Um is child at home of links: makes home with is in é verdadeiro quando o reasoning vinculado é in. |
-| **DR-178 Subproperty is on** | Um is child at home of links: subproperty is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-179 Makes Home With Holds** | Um is child at home of links é considerado como satisfazendo: home with holds se tudo o que segue é verdadeiro: o indicador “stated” está ativado; o indicador “child at home of is in” está ativado; o indicador “makes home with is in” está ativado; o indicador “subproperty is on” está ativado; e o subject não é o object. |
-| **DR-180 Is Child At Home of is Concluded** | Um is child at home of links é considerado child at home of is concluded se tudo o que segue é verdadeiro: o indicador “child at home of holds” está ativado e o indicador “stated” não está ativado. |
-| **DR-181 Subject Label** | Um is child at home of links: subject label é o name do subject vinculado. |
-| **DR-182 Object Label** | Um is child at home of links: object label é o name do object vinculado. |
-| **DR-183 Is Child At Home of is Stated and in** | Um is child at home of links é considerado um child at home of is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “child at home of is in” está ativado. |
-| **DR-184 Conclusion Count** | O campo “conclusion count” do is child at home of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “child at home of is concluded” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-185 Stated Count** | O campo “stated count” do is child at home of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “child at home of is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-186 Name** | Um is spouse at home of links: name é calculado como o subject label, seguido de “ is a spouse at home of ”, seguido de o object label. |
-| **DR-187 Is Spouse At Home of is in** | Um is spouse at home of links: is spouse at home of is in é verdadeiro quando o reasoning vinculado é um spouse at home of is in. |
-| **DR-188 Is Spouse At Home of Stated Here** | Um is spouse at home of links é considerado um spouse at home of stated here se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “spouse at home of is in” está ativado. |
-| **DR-189 Is Spouse At Home of From is Spouse At Home of Paths Count** | Um is spouse at home of links: is spouse at home of from is spouse at home of paths count é o número de is spouse at home of paths relacionados a o is spouse at home of links. |
-| **DR-190 Is Spouse At Home of Holds** | Um is spouse at home of links é considerado um spouse at home of holds se pelo menos uma das seguintes é verdadeira: o indicador “spouse at home of stated here” está ativado ou o is spouse at home of from is spouse at home of paths count é maior que 0. |
-| **DR-191 Makes Home With is in** | Um is spouse at home of links: makes home with is in é verdadeiro quando o reasoning vinculado é in. |
-| **DR-192 Subproperty is on** | Um is spouse at home of links: subproperty is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-193 Makes Home With Holds** | Um is spouse at home of links é considerado como satisfazendo: home with holds se tudo o que segue é verdadeiro: o indicador “stated” está ativado; o indicador “spouse at home of is in” está ativado; o indicador “makes home with is in” está ativado; o indicador “subproperty is on” está ativado; e o subject não é o object. |
-| **DR-194 Is Spouse At Home of is Concluded** | Um is spouse at home of links é considerado spouse at home of is concluded se tudo o que segue é verdadeiro: o indicador “spouse at home of holds” está ativado e o indicador “stated” não está ativado. |
-| **DR-195 Subject Label** | Um is spouse at home of links: subject label é o name do subject vinculado. |
-| **DR-196 Object Label** | Um is spouse at home of links: object label é o name do object vinculado. |
-| **DR-197 Is Spouse At Home of is Stated and in** | Um is spouse at home of links é considerado um spouse at home of is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “spouse at home of is in” está ativado. |
-| **DR-198 Conclusion Count** | O campo “conclusion count” do is spouse at home of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “spouse at home of is concluded” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-199 Stated Count** | O campo “stated count” do is spouse at home of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “spouse at home of is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-200 Name** | Um lives at link: name é calculado como o subject label, seguido de “ lives at ”, seguido de o object label. |
-| **DR-201 Lives At is in** | Um lives at link: lives at is in é verdadeiro quando o reasoning vinculado é in. |
-| **DR-202 Lives At Stated Here** | Um lives at link é considerado como satisfazendo: at stated here se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “lives at is in” está ativado. |
-| **DR-203 Lives At From Has Home Links Count** | Um lives at link: lives at from has home links count é o número de has home links relacionados a o lives at link. |
-| **DR-204 Lives At From Lives At Paths Count** | Um lives at link: lives at from lives at paths count é o número de lives at paths relacionados a o lives at link. |
-| **DR-205 Lives At Holds** | Um lives at link é considerado como satisfazendo: at holds se pelo menos uma das seguintes é verdadeira: o indicador “lives at stated here” está ativado; o lives at from has home links count é maior que 0; ou o lives at from lives at paths count é maior que 0. |
-| **DR-206 Lives At is Concluded** | Um lives at link é considerado como satisfazendo: at is concluded se tudo o que segue é verdadeiro: o indicador “lives at holds” está ativado e o indicador “stated” não está ativado. |
-| **DR-207 Subject Label** | Um lives at link: subject label é o name do subject vinculado. |
-| **DR-208 Object Label** | Um lives at link: object label é o name do object vinculado. |
-| **DR-209 Lives At is Stated and in** | Um lives at link é considerado como satisfazendo: at is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “lives at is in” está ativado. |
-| **DR-210 Conclusion Count** | O campo “conclusion count” do lives at link é determinado pela seguinte prioridade:<br>1. 1, se o indicador “lives at is concluded” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-211 Stated Count** | O campo “stated count” do lives at link é determinado pela seguinte prioridade:<br>1. 1, se o indicador “lives at is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-172 Name** | Um lives at link: name é calculado como o subject label, seguido de “ lives at ”, seguido de o object label. |
+| **DR-173 Lives At is in** | Um lives at link: lives at is in é verdadeiro quando o reasoning vinculado é in. |
+| **DR-174 Lives At Stated Here** | Um lives at link é considerado como satisfazendo: at stated here se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “lives at is in” está ativado. |
+| **DR-175 Lives At From Has Home Links Count** | Um lives at link: lives at from has home links count é o número de has home links relacionados a o lives at link. |
+| **DR-176 Lives At From Lives At Paths Count** | Um lives at link: lives at from lives at paths count é o número de lives at paths relacionados a o lives at link. |
+| **DR-177 Lives At Holds** | Um lives at link é considerado como satisfazendo: at holds se pelo menos uma das seguintes é verdadeira: o indicador “lives at stated here” está ativado; o lives at from has home links count é maior que 0; ou o lives at from lives at paths count é maior que 0. |
+| **DR-178 Lives At is Concluded** | Um lives at link é considerado como satisfazendo: at is concluded se tudo o que segue é verdadeiro: o indicador “lives at holds” está ativado e o indicador “stated” não está ativado. |
+| **DR-179 Subject Label** | Um lives at link: subject label é o name do subject vinculado. |
+| **DR-180 Object Label** | Um lives at link: object label é o name do object vinculado. |
+| **DR-181 Lives At is Stated and in** | Um lives at link é considerado como satisfazendo: at is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “lives at is in” está ativado. |
+| **DR-182 Conclusion Count** | O campo “conclusion count” do lives at link é determinado pela seguinte prioridade:<br>1. 1, se o indicador “lives at is concluded” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-183 Stated Count** | O campo “stated count” do lives at link é determinado pela seguinte prioridade:<br>1. 1, se o indicador “lives at is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-184 Name** | Um parent home link: name é calculado como o subject label, seguido de “ makes their home with their parent ”, seguido de o object label. |
+| **DR-185 Parent Home is in** | Um parent home link: parent home is in é verdadeiro quando o reasoning vinculado é in. |
+| **DR-186 Parent Home Stated Here** | Um parent home link está marcado como parent home stated here se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “parent home is in” está ativado. |
+| **DR-187 Parent Home From Parent Home Paths Count** | Um parent home link: parent home from parent home paths count é o número de parent home paths relacionados a o parent home link. |
+| **DR-188 Parent Home Holds** | Um parent home link está marcado como parent home holds se pelo menos uma das seguintes é verdadeira: o indicador “parent home stated here” está ativado ou o parent home from parent home paths count é maior que 0. |
+| **DR-189 Home With is in** | Um parent home link: home with is in é verdadeiro quando o reasoning vinculado é in. |
+| **DR-190 Subproperty is on** | Um parent home link: subproperty is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-191 Home With Holds** | Um parent home link está marcado como home with holds se tudo o que segue é verdadeiro: o indicador “stated” está ativado; o indicador “home with is in” está ativado; o indicador “parent home is in” está ativado; o indicador “subproperty is on” está ativado; e o subject não é o object. |
+| **DR-192 Parent Home is Concluded** | Um parent home link está marcado como parent home is concluded se tudo o que segue é verdadeiro: o indicador “parent home holds” está ativado e o indicador “stated” não está ativado. |
+| **DR-193 Subject Label** | Um parent home link: subject label é o name do subject vinculado. |
+| **DR-194 Object Label** | Um parent home link: object label é o name do object vinculado. |
+| **DR-195 Parent Home is Stated and in** | Um parent home link está marcado como parent home is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “parent home is in” está ativado. |
+| **DR-196 Conclusion Count** | O campo “conclusion count” do parent home link é determinado pela seguinte prioridade:<br>1. 1, se o indicador “parent home is concluded” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-197 Stated Count** | O campo “stated count” do parent home link é determinado pela seguinte prioridade:<br>1. 1, se o indicador “parent home is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-198 Name** | Um spouse home link: name é calculado como o subject label, seguido de “ makes their home with their spouse ”, seguido de o object label. |
+| **DR-199 Spouse Home is in** | Um spouse home link: spouse home is in é verdadeiro quando o reasoning vinculado é in. |
+| **DR-200 Spouse Home Stated Here** | Um spouse home link está marcado como spouse home stated here se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “spouse home is in” está ativado. |
+| **DR-201 Spouse Home From Spouse Home Paths Count** | Um spouse home link: spouse home from spouse home paths count é o número de spouse home paths relacionados a o spouse home link. |
+| **DR-202 Spouse Home Holds** | Um spouse home link está marcado como spouse home holds se pelo menos uma das seguintes é verdadeira: o indicador “spouse home stated here” está ativado ou o spouse home from spouse home paths count é maior que 0. |
+| **DR-203 Home With is in** | Um spouse home link: home with is in é verdadeiro quando o reasoning vinculado é in. |
+| **DR-204 Subproperty is on** | Um spouse home link: subproperty is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-205 Home With Holds** | Um spouse home link está marcado como home with holds se tudo o que segue é verdadeiro: o indicador “stated” está ativado; o indicador “home with is in” está ativado; o indicador “spouse home is in” está ativado; o indicador “subproperty is on” está ativado; e o subject não é o object. |
+| **DR-206 Spouse Home is Concluded** | Um spouse home link está marcado como spouse home is concluded se tudo o que segue é verdadeiro: o indicador “spouse home holds” está ativado e o indicador “stated” não está ativado. |
+| **DR-207 Subject Label** | Um spouse home link: subject label é o name do subject vinculado. |
+| **DR-208 Object Label** | Um spouse home link: object label é o name do object vinculado. |
+| **DR-209 Spouse Home is Stated and in** | Um spouse home link está marcado como spouse home is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “spouse home is in” está ativado. |
+| **DR-210 Conclusion Count** | O campo “conclusion count” do spouse home link é determinado pela seguinte prioridade:<br>1. 1, se o indicador “spouse home is concluded” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-211 Stated Count** | O campo “stated count” do spouse home link é determinado pela seguinte prioridade:<br>1. 1, se o indicador “spouse home is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
 | **DR-212 Name** | Um is grandparent of links: name é calculado como o subject label, seguido de “ is grandparent of ”, seguido de o object label. |
 | **DR-213 Is Grandparent of is in** | Um is grandparent of links: is grandparent of is in é verdadeiro quando o reasoning vinculado é um grandparent of is in. |
 | **DR-214 Is Grandparent of Stated Here** | Um is grandparent of links é considerado um grandparent of stated here se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “grandparent of is in” está ativado. |
@@ -1419,36 +1419,36 @@ dura — um sinal para uma reescrita opcional, não um defeito._
 | **DR-244 Teaches At is Stated and in** | Um teaches at link é considerado como satisfazendo: at is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “teaches at is in” está ativado. |
 | **DR-245 Conclusion Count** | O campo “conclusion count” do teaches at link é determinado pela seguinte prioridade:<br>1. 1, se o indicador “teaches at is concluded” está ativado;<br>2. em todos os outros casos, 0. |
 | **DR-246 Stated Count** | O campo “stated count” do teaches at link é determinado pela seguinte prioridade:<br>1. 1, se o indicador “teaches at is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-247 Name** | Um is classmate of links: name é calculado como o subject label, seguido de “ is classmate of ”, seguido de o object label. |
-| **DR-248 Is Classmate of is in** | Um is classmate of links: is classmate of is in é verdadeiro quando o reasoning vinculado é um classmate of is in. |
-| **DR-249 Is Classmate of Stated Here** | Um is classmate of links é considerado um classmate of stated here se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “classmate of is in” está ativado. |
-| **DR-250 Symmetric is on** | Um is classmate of links: symmetric is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-251 Is Classmate of Holds Reversed** | Um is classmate of links é considerado classmate of holds reversed se tudo o que segue é verdadeiro: o indicador “stated” está ativado; o indicador “classmate of is in” está ativado; o indicador “symmetric is on” está ativado; e o subject não é o object. |
-| **DR-252 Is Classmate of From is Classmate of Links Reversed Count** | Um is classmate of links: is classmate of from is classmate of links reversed count é o número de is classmate of links relacionados a o is classmate of links. |
-| **DR-253 Is Classmate of Holds** | Um is classmate of links é considerado um classmate of holds se pelo menos uma das seguintes é verdadeira: o indicador “classmate of stated here” está ativado ou o is classmate of from is classmate of links reversed count é maior que 0. |
-| **DR-254 Is Classmate of is Concluded** | Um is classmate of links é considerado classmate of is concluded se tudo o que segue é verdadeiro: o indicador “classmate of holds” está ativado e o indicador “stated” não está ativado. |
-| **DR-255 Subject Label** | Um is classmate of links: subject label é o name do subject vinculado. |
-| **DR-256 Object Label** | Um is classmate of links: object label é o name do object vinculado. |
-| **DR-257 Is Classmate of is Stated and in** | Um is classmate of links é considerado um classmate of is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “classmate of is in” está ativado. |
-| **DR-258 Conclusion Count** | O campo “conclusion count” do is classmate of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “classmate of is concluded” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-259 Stated Count** | O campo “stated count” do is classmate of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “classmate of is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-260 Name** | Um makes home with link: name é calculado como o subject label, seguido de “ makes their home with ”, seguido de o object label. |
-| **DR-261 Makes Home With is in** | Um makes home with link: makes home with is in é verdadeiro quando o reasoning vinculado é in. |
-| **DR-262 Makes Home With Stated Here** | Um makes home with link é considerado como satisfazendo: home with stated here se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “makes home with is in” está ativado. |
-| **DR-263 Makes Home With From is Child At Home of Links Count** | Um makes home with link: makes home with from is child at home of links count é o número de is child at home of links relacionados a o makes home with link. |
-| **DR-264 Makes Home With From is Child At Home of Paths Count** | Um makes home with link: makes home with from is child at home of paths count é o número de is child at home of paths relacionados a o makes home with link. |
-| **DR-265 Makes Home With From is Spouse At Home of Links Count** | Um makes home with link: makes home with from is spouse at home of links count é o número de is spouse at home of links relacionados a o makes home with link. |
-| **DR-266 Makes Home With From is Spouse At Home of Paths Count** | Um makes home with link: makes home with from is spouse at home of paths count é o número de is spouse at home of paths relacionados a o makes home with link. |
-| **DR-267 Holds Directly** | Um makes home with link é considerado como satisfazendo: directly se pelo menos uma das seguintes é verdadeira: o indicador “makes home with stated here” está ativado; o makes home with from is child at home of links count é maior que 0; o makes home with from is child at home of paths count é maior que 0; o makes home with from is spouse at home of links count é maior que 0; ou o makes home with from is spouse at home of paths count é maior que 0. |
-| **DR-268 Makes Home With Reach Count** | Um makes home with link: makes home with reach count é o número de vw makes home with links closure where holds directly relacionados a o makes home with link. |
-| **DR-269 Transitive is on** | Um makes home with link: transitive is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-270 Makes Home With Holds** | Um makes home with link é considerado como satisfazendo: home with holds se pelo menos uma das seguintes é verdadeira: o indicador “holds directly” está ativado ou tudo o que segue é verdadeiro: o indicador “transitive is on” está ativado e o makes home with reach count é maior que 0. |
-| **DR-271 Makes Home With is Concluded** | Um makes home with link é considerado como satisfazendo: home with is concluded se tudo o que segue é verdadeiro: o indicador “makes home with holds” está ativado e o indicador “stated” não está ativado. |
-| **DR-272 Subject Label** | Um makes home with link: subject label é o name do subject vinculado. |
-| **DR-273 Object Label** | Um makes home with link: object label é o name do object vinculado. |
-| **DR-274 Makes Home With is Stated and in** | Um makes home with link é considerado como satisfazendo: home with is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “makes home with is in” está ativado. |
-| **DR-275 Conclusion Count** | O campo “conclusion count” do makes home with link é determinado pela seguinte prioridade:<br>1. 1, se o indicador “makes home with is concluded” está ativado;<br>2. em todos os outros casos, 0. |
-| **DR-276 Stated Count** | O campo “stated count” do makes home with link é determinado pela seguinte prioridade:<br>1. 1, se o indicador “makes home with is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-247 Name** | Um home with link: name é calculado como o subject label, seguido de “ makes their home with ”, seguido de o object label. |
+| **DR-248 Home With is in** | Um home with link: home with is in é verdadeiro quando o reasoning vinculado é in. |
+| **DR-249 Home With Stated Here** | Um home with link está marcado como home with stated here se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “home with is in” está ativado. |
+| **DR-250 Home With From Parent Home Links Count** | Um home with link: home with from parent home links count é o número de parent home links relacionados a o home with link. |
+| **DR-251 Home With From Parent Home Paths Count** | Um home with link: home with from parent home paths count é o número de parent home paths relacionados a o home with link. |
+| **DR-252 Home With From Spouse Home Links Count** | Um home with link: home with from spouse home links count é o número de spouse home links relacionados a o home with link. |
+| **DR-253 Home With From Spouse Home Paths Count** | Um home with link: home with from spouse home paths count é o número de spouse home paths relacionados a o home with link. |
+| **DR-254 Holds Directly** | Um home with link é considerado como satisfazendo: directly se pelo menos uma das seguintes é verdadeira: o indicador “home with stated here” está ativado; o home with from parent home links count é maior que 0; o home with from parent home paths count é maior que 0; o home with from spouse home links count é maior que 0; ou o home with from spouse home paths count é maior que 0. |
+| **DR-255 Home With Reach Count** | Um home with link: home with reach count é o número de vw home with links closure where holds directly relacionados a o home with link. |
+| **DR-256 Transitive is on** | Um home with link: transitive is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-257 Home With Holds** | Um home with link está marcado como home with holds se pelo menos uma das seguintes é verdadeira: o indicador “holds directly” está ativado ou tudo o que segue é verdadeiro: o indicador “transitive is on” está ativado e o home with reach count é maior que 0. |
+| **DR-258 Home With is Concluded** | Um home with link está marcado como home with is concluded se tudo o que segue é verdadeiro: o indicador “home with holds” está ativado e o indicador “stated” não está ativado. |
+| **DR-259 Subject Label** | Um home with link: subject label é o name do subject vinculado. |
+| **DR-260 Object Label** | Um home with link: object label é o name do object vinculado. |
+| **DR-261 Home With is Stated and in** | Um home with link está marcado como home with is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “home with is in” está ativado. |
+| **DR-262 Conclusion Count** | O campo “conclusion count” do home with link é determinado pela seguinte prioridade:<br>1. 1, se o indicador “home with is concluded” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-263 Stated Count** | O campo “stated count” do home with link é determinado pela seguinte prioridade:<br>1. 1, se o indicador “home with is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-264 Name** | Um is classmate of links: name é calculado como o subject label, seguido de “ is classmate of ”, seguido de o object label. |
+| **DR-265 Is Classmate of is in** | Um is classmate of links: is classmate of is in é verdadeiro quando o reasoning vinculado é um classmate of is in. |
+| **DR-266 Is Classmate of Stated Here** | Um is classmate of links é considerado um classmate of stated here se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “classmate of is in” está ativado. |
+| **DR-267 Symmetric is on** | Um is classmate of links: symmetric is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-268 Is Classmate of Holds Reversed** | Um is classmate of links é considerado classmate of holds reversed se tudo o que segue é verdadeiro: o indicador “stated” está ativado; o indicador “classmate of is in” está ativado; o indicador “symmetric is on” está ativado; e o subject não é o object. |
+| **DR-269 Is Classmate of From is Classmate of Links Reversed Count** | Um is classmate of links: is classmate of from is classmate of links reversed count é o número de is classmate of links relacionados a o is classmate of links. |
+| **DR-270 Is Classmate of Holds** | Um is classmate of links é considerado um classmate of holds se pelo menos uma das seguintes é verdadeira: o indicador “classmate of stated here” está ativado ou o is classmate of from is classmate of links reversed count é maior que 0. |
+| **DR-271 Is Classmate of is Concluded** | Um is classmate of links é considerado classmate of is concluded se tudo o que segue é verdadeiro: o indicador “classmate of holds” está ativado e o indicador “stated” não está ativado. |
+| **DR-272 Subject Label** | Um is classmate of links: subject label é o name do subject vinculado. |
+| **DR-273 Object Label** | Um is classmate of links: object label é o name do object vinculado. |
+| **DR-274 Is Classmate of is Stated and in** | Um is classmate of links é considerado um classmate of is stated and in se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “classmate of is in” está ativado. |
+| **DR-275 Conclusion Count** | O campo “conclusion count” do is classmate of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “classmate of is concluded” está ativado;<br>2. em todos os outros casos, 0. |
+| **DR-276 Stated Count** | O campo “stated count” do is classmate of links é determinado pela seguinte prioridade:<br>1. 1, se o indicador “classmate of is stated and in” está ativado;<br>2. em todos os outros casos, 0. |
 | **DR-277 Name** | Um plays at link: name é calculado como o subject label, seguido de “ plays at ”, seguido de o object label. |
 | **DR-278 Plays At is in** | Um plays at link: plays at is in é verdadeiro quando o reasoning vinculado é in. |
 | **DR-279 Plays At Holds** | Um plays at link é considerado como satisfazendo: at holds se tudo o que segue é verdadeiro: o indicador “stated” está ativado e o indicador “plays at is in” está ativado. |
@@ -1472,13 +1472,13 @@ dura — um sinal para uma reescrita opcional, não um defeito._
 | **DR-297 Attends Links Stated Count** | Um reasoning: attends links stated count é o total de stated count entre os attends links relacionados a o reasoning. |
 | **DR-298 Has Home Links Conclusion Count** | Um reasoning: has home links conclusion count é o total de conclusion count entre os has home links relacionados a o reasoning. |
 | **DR-299 Has Home Links Stated Count** | Um reasoning: has home links stated count é o total de stated count entre os has home links relacionados a o reasoning. |
-| **DR-300 Individuals Conclusion Count** | Um reasoning: individuals conclusion count é o total de conclusion count entre os individuals relacionados a o reasoning. |
-| **DR-301 Individuals Contradiction Count** | Um reasoning: individuals contradiction count é o total de contradiction count entre os individuals relacionados a o reasoning. |
-| **DR-302 Individuals Stated Count** | Um reasoning: individuals stated count é o total de stated count entre os individuals relacionados a o reasoning. |
-| **DR-303 Is Ancestor of Links Conclusion Count** | Um reasoning: is ancestor of links conclusion count é o total de conclusion count entre os is ancestor of links relacionados a o reasoning. |
-| **DR-304 Is Ancestor of Links Stated Count** | Um reasoning: is ancestor of links stated count é o total de stated count entre os is ancestor of links relacionados a o reasoning. |
-| **DR-305 Is Child At Home of Links Conclusion Count** | Um reasoning: is child at home of links conclusion count é o total de conclusion count entre os is child at home of links relacionados a o reasoning. |
-| **DR-306 Is Child At Home of Links Stated Count** | Um reasoning: is child at home of links stated count é o total de stated count entre os is child at home of links relacionados a o reasoning. |
+| **DR-300 Home With Links Conclusion Count** | Um reasoning: home with links conclusion count é o total de conclusion count entre os home with links relacionados a o reasoning. |
+| **DR-301 Home With Links Stated Count** | Um reasoning: home with links stated count é o total de stated count entre os home with links relacionados a o reasoning. |
+| **DR-302 Individuals Conclusion Count** | Um reasoning: individuals conclusion count é o total de conclusion count entre os individuals relacionados a o reasoning. |
+| **DR-303 Individuals Contradiction Count** | Um reasoning: individuals contradiction count é o total de contradiction count entre os individuals relacionados a o reasoning. |
+| **DR-304 Individuals Stated Count** | Um reasoning: individuals stated count é o total de stated count entre os individuals relacionados a o reasoning. |
+| **DR-305 Is Ancestor of Links Conclusion Count** | Um reasoning: is ancestor of links conclusion count é o total de conclusion count entre os is ancestor of links relacionados a o reasoning. |
+| **DR-306 Is Ancestor of Links Stated Count** | Um reasoning: is ancestor of links stated count é o total de stated count entre os is ancestor of links relacionados a o reasoning. |
 | **DR-307 Is Classmate of Links Conclusion Count** | Um reasoning: is classmate of links conclusion count é o total de conclusion count entre os is classmate of links relacionados a o reasoning. |
 | **DR-308 Is Classmate of Links Stated Count** | Um reasoning: is classmate of links stated count é o total de stated count entre os is classmate of links relacionados a o reasoning. |
 | **DR-309 Is Friend of Links Conclusion Count** | Um reasoning: is friend of links conclusion count é o total de conclusion count entre os is friend of links relacionados a o reasoning. |
@@ -1490,16 +1490,16 @@ dura — um sinal para uma reescrita opcional, não um defeito._
 | **DR-315 Is Parent of Links Stated Count** | Um reasoning: is parent of links stated count é o total de stated count entre os is parent of links relacionados a o reasoning. |
 | **DR-316 Is Sibling of Links Conclusion Count** | Um reasoning: is sibling of links conclusion count é o total de conclusion count entre os is sibling of links relacionados a o reasoning. |
 | **DR-317 Is Sibling of Links Stated Count** | Um reasoning: is sibling of links stated count é o total de stated count entre os is sibling of links relacionados a o reasoning. |
-| **DR-318 Is Spouse At Home of Links Conclusion Count** | Um reasoning: is spouse at home of links conclusion count é o total de conclusion count entre os is spouse at home of links relacionados a o reasoning. |
-| **DR-319 Is Spouse At Home of Links Stated Count** | Um reasoning: is spouse at home of links stated count é o total de stated count entre os is spouse at home of links relacionados a o reasoning. |
-| **DR-320 Is Spouse of Links Conclusion Count** | Um reasoning: is spouse of links conclusion count é o total de conclusion count entre os is spouse of links relacionados a o reasoning. |
-| **DR-321 Is Spouse of Links Stated Count** | Um reasoning: is spouse of links stated count é o total de stated count entre os is spouse of links relacionados a o reasoning. |
-| **DR-322 Lives At Links Conclusion Count** | Um reasoning: lives at links conclusion count é o total de conclusion count entre os lives at links relacionados a o reasoning. |
-| **DR-323 Lives At Links Stated Count** | Um reasoning: lives at links stated count é o total de stated count entre os lives at links relacionados a o reasoning. |
-| **DR-324 Makes Home With Links Conclusion Count** | Um reasoning: makes home with links conclusion count é o total de conclusion count entre os makes home with links relacionados a o reasoning. |
-| **DR-325 Makes Home With Links Stated Count** | Um reasoning: makes home with links stated count é o total de stated count entre os makes home with links relacionados a o reasoning. |
-| **DR-326 Plays At Links Conclusion Count** | Um reasoning: plays at links conclusion count é o total de conclusion count entre os plays at links relacionados a o reasoning. |
-| **DR-327 Plays At Links Stated Count** | Um reasoning: plays at links stated count é o total de stated count entre os plays at links relacionados a o reasoning. |
+| **DR-318 Is Spouse of Links Conclusion Count** | Um reasoning: is spouse of links conclusion count é o total de conclusion count entre os is spouse of links relacionados a o reasoning. |
+| **DR-319 Is Spouse of Links Stated Count** | Um reasoning: is spouse of links stated count é o total de stated count entre os is spouse of links relacionados a o reasoning. |
+| **DR-320 Lives At Links Conclusion Count** | Um reasoning: lives at links conclusion count é o total de conclusion count entre os lives at links relacionados a o reasoning. |
+| **DR-321 Lives At Links Stated Count** | Um reasoning: lives at links stated count é o total de stated count entre os lives at links relacionados a o reasoning. |
+| **DR-322 Parent Home Links Conclusion Count** | Um reasoning: parent home links conclusion count é o total de conclusion count entre os parent home links relacionados a o reasoning. |
+| **DR-323 Parent Home Links Stated Count** | Um reasoning: parent home links stated count é o total de stated count entre os parent home links relacionados a o reasoning. |
+| **DR-324 Plays At Links Conclusion Count** | Um reasoning: plays at links conclusion count é o total de conclusion count entre os plays at links relacionados a o reasoning. |
+| **DR-325 Plays At Links Stated Count** | Um reasoning: plays at links stated count é o total de stated count entre os plays at links relacionados a o reasoning. |
+| **DR-326 Spouse Home Links Conclusion Count** | Um reasoning: spouse home links conclusion count é o total de conclusion count entre os spouse home links relacionados a o reasoning. |
+| **DR-327 Spouse Home Links Stated Count** | Um reasoning: spouse home links stated count é o total de stated count entre os spouse home links relacionados a o reasoning. |
 | **DR-328 Teaches At Links Conclusion Count** | Um reasoning: teaches at links conclusion count é o total de conclusion count entre os teaches at links relacionados a o reasoning. |
 | **DR-329 Teaches At Links Stated Count** | Um reasoning: teaches at links stated count é o total de stated count entre os teaches at links relacionados a o reasoning. |
 | **DR-330 Teaches Links Conclusion Count** | Um reasoning: teaches links conclusion count é o total de conclusion count entre os teaches links relacionados a o reasoning. |
@@ -1518,62 +1518,62 @@ dura — um sinal para uma reescrita opcional, não um defeito._
 | **DR-343 School Member Count** | Um reasoning: school member count é o número de individuals do reasoning que são school. |
 | **DR-344 Student Member Count** | Um reasoning: student member count é o número de individuals do reasoning que são student. |
 | **DR-345 Teacher Member Count** | Um reasoning: teacher member count é o número de individuals do reasoning que são teacher. |
-| **DR-346 Count of Stated Facts** | Um reasoning: count of stated facts é calculado como o attends links stated count mais o has home links stated count mais o individuals stated count mais o is ancestor of links stated count mais o is child at home of links stated count mais o is classmate of links stated count mais o is friend of links stated count mais o is grandparent of links stated count mais o is parent of links stated count mais o is sibling of links stated count mais o is spouse at home of links stated count mais o is spouse of links stated count mais o lives at links stated count mais o makes home with links stated count mais o plays at links stated count mais o teaches at links stated count mais o teaches links stated count. |
-| **DR-347 Count of Conclusions** | Um reasoning: count of conclusions é calculado como o attends links conclusion count mais o has home links conclusion count mais o individuals conclusion count mais o is ancestor of links conclusion count mais o is child at home of links conclusion count mais o is classmate of links conclusion count mais o is friend of links conclusion count mais o is grandparent of links conclusion count mais o is parent of links conclusion count mais o is sibling of links conclusion count mais o is spouse at home of links conclusion count mais o is spouse of links conclusion count mais o lives at links conclusion count mais o makes home with links conclusion count mais o plays at links conclusion count mais o teaches at links conclusion count mais o teaches links conclusion count. |
+| **DR-346 Count of Stated Facts** | Um reasoning: count of stated facts é calculado como o attends links stated count mais o has home links stated count mais o home with links stated count mais o individuals stated count mais o is ancestor of links stated count mais o is classmate of links stated count mais o is friend of links stated count mais o is grandparent of links stated count mais o is parent of links stated count mais o is sibling of links stated count mais o is spouse of links stated count mais o lives at links stated count mais o parent home links stated count mais o plays at links stated count mais o spouse home links stated count mais o teaches at links stated count mais o teaches links stated count. |
+| **DR-347 Count of Conclusions** | Um reasoning: count of conclusions é calculado como o attends links conclusion count mais o has home links conclusion count mais o home with links conclusion count mais o individuals conclusion count mais o is ancestor of links conclusion count mais o is classmate of links conclusion count mais o is friend of links conclusion count mais o is grandparent of links conclusion count mais o is parent of links conclusion count mais o is sibling of links conclusion count mais o is spouse of links conclusion count mais o lives at links conclusion count mais o parent home links conclusion count mais o plays at links conclusion count mais o spouse home links conclusion count mais o teaches at links conclusion count mais o teaches links conclusion count. |
 | **DR-348 Count of Contradictions** | Um reasoning: count of contradictions é calculado como o individuals contradiction count mais o is parent of links contradiction count. |
 | **DR-349 Count of Violations** | Um reasoning: count of violations é calculado como 0. |
 | **DR-350 Is Consistent** | Um reasoning é considerado consistent se tudo o que segue é verdadeiro: o count of contradictions é 0 e o count of violations é 0. |
-| **DR-351 Name** | Um is spouse at home of paths: name é calculado como o path start label, seguido de “ is a spouse at home of ”, seguido de o path end label. |
-| **DR-352 Path Start** | Um is spouse at home of paths: path start é o subject do upper vinculado. |
-| **DR-353 Path End** | Um is spouse at home of paths: path end é o object do upper vinculado. |
-| **DR-354 Upper Holds** | Um is spouse at home of paths: upper holds é verdadeiro quando o upper vinculado é um spouse of holds. |
-| **DR-355 Meets** | Um is spouse at home of paths é considerado como satisfazendo: se o path start não é o path end. |
-| **DR-356 Chain is on** | Um is spouse at home of paths: chain is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-357 Start is Has No Home Stated** | Um is spouse at home of paths: start is has no home stated é verdadeiro quando o path start vinculado é has no home stated. |
-| **DR-358 Holds** | Um is spouse at home of paths é considerado como satisfazendo: se tudo o que segue é verdadeiro: o indicador “meets” está ativado; o indicador “chain is on” está ativado; o indicador “upper holds” está ativado; e o indicador “start is has no home stated” está ativado. |
-| **DR-359 Is Spouse At Home of is in** | Um is spouse at home of paths: is spouse at home of is in é verdadeiro quando o reasoning vinculado é um spouse at home of is in. |
-| **DR-360 Is Spouse At Home of Holds** | Um is spouse at home of paths é considerado um spouse at home of holds se tudo o que segue é verdadeiro: o indicador “holds” está ativado e o indicador “spouse at home of is in” está ativado. |
-| **DR-361 Makes Home With is in** | Um is spouse at home of paths: makes home with is in é verdadeiro quando o reasoning vinculado é in. |
-| **DR-362 Subproperty is on** | Um is spouse at home of paths: subproperty is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-363 Makes Home With Holds** | Um is spouse at home of paths é considerado como satisfazendo: home with holds se tudo o que segue é verdadeiro: o indicador “holds” está ativado; o indicador “spouse at home of is in” está ativado; o indicador “makes home with is in” está ativado; o indicador “subproperty is on” está ativado; e o path start não é o path end. |
-| **DR-364 Path Start Label** | Um is spouse at home of paths: path start label é o subject label do upper vinculado. |
-| **DR-365 Path End Label** | Um is spouse at home of paths: path end label é o object label do upper vinculado. |
-| **DR-366 Name** | Um is grandparent of paths: name é calculado como o path start label, seguido de “ is grandparent of ”, seguido de o path end label, seguido de “ through ”, seguido de o middle label. |
-| **DR-367 Path Start** | Um is grandparent of paths: path start é o subject do upper vinculado. |
-| **DR-368 Middle** | Um is grandparent of paths: middle é o object do upper vinculado. |
-| **DR-369 Lower Start** | Um is grandparent of paths: lower start é o subject do lower vinculado. |
-| **DR-370 Path End** | Um is grandparent of paths: path end é o object do lower vinculado. |
-| **DR-371 Upper Holds** | Um is grandparent of paths: upper holds é verdadeiro quando o upper vinculado é um parent of holds. |
-| **DR-372 Lower Holds** | Um is grandparent of paths: lower holds é verdadeiro quando o lower vinculado é um parent of holds. |
-| **DR-373 Meets** | Um is grandparent of paths é considerado como satisfazendo: se tudo o que segue é verdadeiro: o middle é o lower start e o path start não é o path end. |
-| **DR-374 Chain is on** | Um is grandparent of paths: chain is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-375 Holds** | Um is grandparent of paths é considerado como satisfazendo: se tudo o que segue é verdadeiro: o indicador “meets” está ativado; o indicador “chain is on” está ativado; o indicador “upper holds” está ativado; e o indicador “lower holds” está ativado. |
-| **DR-376 Is Grandparent of is in** | Um is grandparent of paths: is grandparent of is in é verdadeiro quando o reasoning vinculado é um grandparent of is in. |
-| **DR-377 Is Grandparent of Holds** | Um is grandparent of paths é considerado um grandparent of holds se tudo o que segue é verdadeiro: o indicador “holds” está ativado e o indicador “grandparent of is in” está ativado. |
-| **DR-378 Path Start Label** | Um is grandparent of paths: path start label é o subject label do upper vinculado. |
-| **DR-379 Middle Label** | Um is grandparent of paths: middle label é o object label do upper vinculado. |
-| **DR-380 Path End Label** | Um is grandparent of paths: path end label é o object label do lower vinculado. |
-| **DR-381 Name** | Um is child at home of paths: name é calculado como o path start label, seguido de “ is a child at home of ”, seguido de o path end label. |
-| **DR-382 Path Start** | Um is child at home of paths: path start é o object do upper vinculado. |
-| **DR-383 Path End** | Um is child at home of paths: path end é o subject do upper vinculado. |
-| **DR-384 Upper Holds** | Um is child at home of paths: upper holds é verdadeiro quando o upper vinculado é child of holds reversed. |
-| **DR-385 Meets** | Um is child at home of paths é considerado como satisfazendo: se o path start não é o path end. |
-| **DR-386 Chain is on** | Um is child at home of paths: chain is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-387 Start is Child At Home** | Um is child at home of paths: start is child at home é verdadeiro quando o path start vinculado é um child at home. |
-| **DR-388 Holds** | Um is child at home of paths é considerado como satisfazendo: se tudo o que segue é verdadeiro: o indicador “meets” está ativado; o indicador “chain is on” está ativado; o indicador “upper holds” está ativado; e o indicador “start is child at home” está ativado. |
-| **DR-389 Is Child At Home of is in** | Um is child at home of paths: is child at home of is in é verdadeiro quando o reasoning vinculado é um child at home of is in. |
-| **DR-390 Is Child At Home of Holds** | Um is child at home of paths é considerado um child at home of holds se tudo o que segue é verdadeiro: o indicador “holds” está ativado e o indicador “child at home of is in” está ativado. |
-| **DR-391 Makes Home With is in** | Um is child at home of paths: makes home with is in é verdadeiro quando o reasoning vinculado é in. |
-| **DR-392 Subproperty is on** | Um is child at home of paths: subproperty is on é verdadeiro quando o reasoning vinculado é on. |
-| **DR-393 Makes Home With Holds** | Um is child at home of paths é considerado como satisfazendo: home with holds se tudo o que segue é verdadeiro: o indicador “holds” está ativado; o indicador “child at home of is in” está ativado; o indicador “makes home with is in” está ativado; o indicador “subproperty is on” está ativado; e o path start não é o path end. |
-| **DR-394 Path Start Label** | Um is child at home of paths: path start label é o object label do upper vinculado. |
-| **DR-395 Path End Label** | Um is child at home of paths: path end label é o subject label do upper vinculado. |
+| **DR-351 Name** | Um spouse home path: name é calculado como o path start label, seguido de “ makes their home with their spouse ”, seguido de o path end label. |
+| **DR-352 Path Start** | Um spouse home path: path start é o subject do upper vinculado. |
+| **DR-353 Path End** | Um spouse home path: path end é o object do upper vinculado. |
+| **DR-354 Upper Holds** | Um spouse home path: upper holds é verdadeiro quando o upper vinculado é um spouse of holds. |
+| **DR-355 Meets** | Um spouse home path é considerado como satisfazendo: se o path start não é o path end. |
+| **DR-356 Chain is on** | Um spouse home path: chain is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-357 Start is Has No Home Stated** | Um spouse home path: start is has no home stated é verdadeiro quando o path start vinculado é has no home stated. |
+| **DR-358 Holds** | Um spouse home path é considerado como satisfazendo: se tudo o que segue é verdadeiro: o indicador “meets” está ativado; o indicador “chain is on” está ativado; o indicador “upper holds” está ativado; e o indicador “start is has no home stated” está ativado. |
+| **DR-359 Spouse Home is in** | Um spouse home path: spouse home is in é verdadeiro quando o reasoning vinculado é in. |
+| **DR-360 Spouse Home Holds** | Um spouse home path está marcado como spouse home holds se tudo o que segue é verdadeiro: o indicador “holds” está ativado e o indicador “spouse home is in” está ativado. |
+| **DR-361 Home With is in** | Um spouse home path: home with is in é verdadeiro quando o reasoning vinculado é in. |
+| **DR-362 Subproperty is on** | Um spouse home path: subproperty is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-363 Home With Holds** | Um spouse home path está marcado como home with holds se tudo o que segue é verdadeiro: o indicador “holds” está ativado; o indicador “home with is in” está ativado; o indicador “spouse home is in” está ativado; o indicador “subproperty is on” está ativado; e o path start não é o path end. |
+| **DR-364 Path Start Label** | Um spouse home path: path start label é o subject label do upper vinculado. |
+| **DR-365 Path End Label** | Um spouse home path: path end label é o object label do upper vinculado. |
+| **DR-366 Name** | Um parent home path: name é calculado como o path start label, seguido de “ makes their home with their parent ”, seguido de o path end label. |
+| **DR-367 Path Start** | Um parent home path: path start é o object do upper vinculado. |
+| **DR-368 Path End** | Um parent home path: path end é o subject do upper vinculado. |
+| **DR-369 Upper Holds** | Um parent home path: upper holds é verdadeiro quando o upper vinculado é child of holds reversed. |
+| **DR-370 Meets** | Um parent home path é considerado como satisfazendo: se o path start não é o path end. |
+| **DR-371 Chain is on** | Um parent home path: chain is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-372 Start is Child At Home** | Um parent home path: start is child at home é verdadeiro quando o path start vinculado é um child at home. |
+| **DR-373 Holds** | Um parent home path é considerado como satisfazendo: se tudo o que segue é verdadeiro: o indicador “meets” está ativado; o indicador “chain is on” está ativado; o indicador “upper holds” está ativado; e o indicador “start is child at home” está ativado. |
+| **DR-374 Parent Home is in** | Um parent home path: parent home is in é verdadeiro quando o reasoning vinculado é in. |
+| **DR-375 Parent Home Holds** | Um parent home path está marcado como parent home holds se tudo o que segue é verdadeiro: o indicador “holds” está ativado e o indicador “parent home is in” está ativado. |
+| **DR-376 Home With is in** | Um parent home path: home with is in é verdadeiro quando o reasoning vinculado é in. |
+| **DR-377 Subproperty is on** | Um parent home path: subproperty is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-378 Home With Holds** | Um parent home path está marcado como home with holds se tudo o que segue é verdadeiro: o indicador “holds” está ativado; o indicador “home with is in” está ativado; o indicador “parent home is in” está ativado; o indicador “subproperty is on” está ativado; e o path start não é o path end. |
+| **DR-379 Path Start Label** | Um parent home path: path start label é o object label do upper vinculado. |
+| **DR-380 Path End Label** | Um parent home path: path end label é o subject label do upper vinculado. |
+| **DR-381 Name** | Um is grandparent of paths: name é calculado como o path start label, seguido de “ is grandparent of ”, seguido de o path end label, seguido de “ through ”, seguido de o middle label. |
+| **DR-382 Path Start** | Um is grandparent of paths: path start é o subject do upper vinculado. |
+| **DR-383 Middle** | Um is grandparent of paths: middle é o object do upper vinculado. |
+| **DR-384 Lower Start** | Um is grandparent of paths: lower start é o subject do lower vinculado. |
+| **DR-385 Path End** | Um is grandparent of paths: path end é o object do lower vinculado. |
+| **DR-386 Upper Holds** | Um is grandparent of paths: upper holds é verdadeiro quando o upper vinculado é um parent of holds. |
+| **DR-387 Lower Holds** | Um is grandparent of paths: lower holds é verdadeiro quando o lower vinculado é um parent of holds. |
+| **DR-388 Meets** | Um is grandparent of paths é considerado como satisfazendo: se tudo o que segue é verdadeiro: o middle é o lower start e o path start não é o path end. |
+| **DR-389 Chain is on** | Um is grandparent of paths: chain is on é verdadeiro quando o reasoning vinculado é on. |
+| **DR-390 Holds** | Um is grandparent of paths é considerado como satisfazendo: se tudo o que segue é verdadeiro: o indicador “meets” está ativado; o indicador “chain is on” está ativado; o indicador “upper holds” está ativado; e o indicador “lower holds” está ativado. |
+| **DR-391 Is Grandparent of is in** | Um is grandparent of paths: is grandparent of is in é verdadeiro quando o reasoning vinculado é um grandparent of is in. |
+| **DR-392 Is Grandparent of Holds** | Um is grandparent of paths é considerado um grandparent of holds se tudo o que segue é verdadeiro: o indicador “holds” está ativado e o indicador “grandparent of is in” está ativado. |
+| **DR-393 Path Start Label** | Um is grandparent of paths: path start label é o subject label do upper vinculado. |
+| **DR-394 Middle Label** | Um is grandparent of paths: middle label é o object label do upper vinculado. |
+| **DR-395 Path End Label** | Um is grandparent of paths: path end label é o object label do lower vinculado. |
 | **DR-396 Name** | Um lives at path: name é calculado como o path start label, seguido de “ lives at ”, seguido de o path end label, seguido de “ through ”, seguido de o middle label. |
 | **DR-397 Path Start** | Um lives at path: path start é o subject do upper vinculado. |
 | **DR-398 Middle** | Um lives at path: middle é o object do upper vinculado. |
 | **DR-399 Lower Start** | Um lives at path: lower start é o subject do lower vinculado. |
 | **DR-400 Path End** | Um lives at path: path end é o object do lower vinculado. |
-| **DR-401 Upper Holds** | Um lives at path: upper holds é verdadeiro quando o upper vinculado é makes home with holds. |
+| **DR-401 Upper Holds** | Um lives at path: upper holds é verdadeiro quando o upper vinculado é home with holds. |
 | **DR-402 Lower Holds** | Um lives at path: lower holds é verdadeiro quando o lower vinculado tem um home holds. |
 | **DR-403 Meets** | Um lives at path é considerado como satisfazendo: se tudo o que segue é verdadeiro: o middle é o lower start e o path start não é o path end. |
 | **DR-404 Chain is on** | Um lives at path: chain is on é verdadeiro quando o reasoning vinculado é on. |
@@ -1777,34 +1777,6 @@ a mesma lógica que o livro de regras armazena, escrita para um leitor de negóc
 | **IsAncestorOfLinks.IsAncestorOfIsStatedAndIn** | fórmula | `And(IsStated, IsAncestorOfIsIn)` |
 | **IsAncestorOfLinks.ConclusionCount** | fórmula | `If(IsAncestorOfIsConcluded, 1, 0)` |
 | **IsAncestorOfLinks.StatedCount** | fórmula | `If(IsAncestorOfIsStatedAndIn, 1, 0)` |
-| **IsChildAtHomeOfLinks.Name** | fórmula | `Concat(SubjectLabel, " is a child at home of ", ObjectLabel)` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfIsIn** | consulta | `Lookup(Reasoning.IsChildAtHomeOfIsIn via Reasoning)` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfStatedHere** | fórmula | `If(And(IsStated, IsChildAtHomeOfIsIn), True())` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfFromIsChildAtHomeOfPathsCount** | agregado | `Count(IsChildAtHomeOfPaths via PathStart)` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfHolds** | fórmula | `If(Or(IsChildAtHomeOfStatedHere, IsChildAtHomeOfFromIsChildAtHomeOfPathsCount > 0), True())` |
-| **IsChildAtHomeOfLinks.MakesHomeWithIsIn** | consulta | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **IsChildAtHomeOfLinks.SubpropertyIsOn** | consulta | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **IsChildAtHomeOfLinks.MakesHomeWithHolds** | fórmula | `If(And(IsStated, IsChildAtHomeOfIsIn, MakesHomeWithIsIn, SubpropertyIsOn, Subject <> Object), True())` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfIsConcluded** | fórmula | `If(And(IsChildAtHomeOfHolds, Not(IsStated)), True())` |
-| **IsChildAtHomeOfLinks.SubjectLabel** | consulta | `Lookup(Individuals.Name via Subject)` |
-| **IsChildAtHomeOfLinks.ObjectLabel** | consulta | `Lookup(Individuals.Name via Object)` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfIsStatedAndIn** | fórmula | `And(IsStated, IsChildAtHomeOfIsIn)` |
-| **IsChildAtHomeOfLinks.ConclusionCount** | fórmula | `If(IsChildAtHomeOfIsConcluded, 1, 0)` |
-| **IsChildAtHomeOfLinks.StatedCount** | fórmula | `If(IsChildAtHomeOfIsStatedAndIn, 1, 0)` |
-| **IsSpouseAtHomeOfLinks.Name** | fórmula | `Concat(SubjectLabel, " is a spouse at home of ", ObjectLabel)` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsIn** | consulta | `Lookup(Reasoning.IsSpouseAtHomeOfIsIn via Reasoning)` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfStatedHere** | fórmula | `If(And(IsStated, IsSpouseAtHomeOfIsIn), True())` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfFromIsSpouseAtHomeOfPathsCount** | agregado | `Count(IsSpouseAtHomeOfPaths via PathStart)` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfHolds** | fórmula | `If(Or(IsSpouseAtHomeOfStatedHere, IsSpouseAtHomeOfFromIsSpouseAtHomeOfPathsCount > 0), True())` |
-| **IsSpouseAtHomeOfLinks.MakesHomeWithIsIn** | consulta | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **IsSpouseAtHomeOfLinks.SubpropertyIsOn** | consulta | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **IsSpouseAtHomeOfLinks.MakesHomeWithHolds** | fórmula | `If(And(IsStated, IsSpouseAtHomeOfIsIn, MakesHomeWithIsIn, SubpropertyIsOn, Subject <> Object), True())` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsConcluded** | fórmula | `If(And(IsSpouseAtHomeOfHolds, Not(IsStated)), True())` |
-| **IsSpouseAtHomeOfLinks.SubjectLabel** | consulta | `Lookup(Individuals.Name via Subject)` |
-| **IsSpouseAtHomeOfLinks.ObjectLabel** | consulta | `Lookup(Individuals.Name via Object)` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsStatedAndIn** | fórmula | `And(IsStated, IsSpouseAtHomeOfIsIn)` |
-| **IsSpouseAtHomeOfLinks.ConclusionCount** | fórmula | `If(IsSpouseAtHomeOfIsConcluded, 1, 0)` |
-| **IsSpouseAtHomeOfLinks.StatedCount** | fórmula | `If(IsSpouseAtHomeOfIsStatedAndIn, 1, 0)` |
 | **LivesAtLinks.Name** | fórmula | `Concat(SubjectLabel, " lives at ", ObjectLabel)` |
 | **LivesAtLinks.LivesAtIsIn** | consulta | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
 | **LivesAtLinks.LivesAtStatedHere** | fórmula | `If(And(IsStated, LivesAtIsIn), True())` |
@@ -1817,6 +1789,34 @@ a mesma lógica que o livro de regras armazena, escrita para um leitor de negóc
 | **LivesAtLinks.LivesAtIsStatedAndIn** | fórmula | `And(IsStated, LivesAtIsIn)` |
 | **LivesAtLinks.ConclusionCount** | fórmula | `If(LivesAtIsConcluded, 1, 0)` |
 | **LivesAtLinks.StatedCount** | fórmula | `If(LivesAtIsStatedAndIn, 1, 0)` |
+| **ParentHomeLinks.Name** | fórmula | `Concat(SubjectLabel, " makes their home with their parent ", ObjectLabel)` |
+| **ParentHomeLinks.ParentHomeIsIn** | consulta | `Lookup(Reasoning.ParentHomeIsIn via Reasoning)` |
+| **ParentHomeLinks.ParentHomeStatedHere** | fórmula | `If(And(IsStated, ParentHomeIsIn), True())` |
+| **ParentHomeLinks.ParentHomeFromParentHomePathsCount** | agregado | `Count(ParentHomePaths via PathStart)` |
+| **ParentHomeLinks.ParentHomeHolds** | fórmula | `If(Or(ParentHomeStatedHere, ParentHomeFromParentHomePathsCount > 0), True())` |
+| **ParentHomeLinks.HomeWithIsIn** | consulta | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **ParentHomeLinks.SubpropertyIsOn** | consulta | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **ParentHomeLinks.HomeWithHolds** | fórmula | `If(And(IsStated, HomeWithIsIn, ParentHomeIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **ParentHomeLinks.ParentHomeIsConcluded** | fórmula | `If(And(ParentHomeHolds, Not(IsStated)), True())` |
+| **ParentHomeLinks.SubjectLabel** | consulta | `Lookup(Individuals.Name via Subject)` |
+| **ParentHomeLinks.ObjectLabel** | consulta | `Lookup(Individuals.Name via Object)` |
+| **ParentHomeLinks.ParentHomeIsStatedAndIn** | fórmula | `And(IsStated, ParentHomeIsIn)` |
+| **ParentHomeLinks.ConclusionCount** | fórmula | `If(ParentHomeIsConcluded, 1, 0)` |
+| **ParentHomeLinks.StatedCount** | fórmula | `If(ParentHomeIsStatedAndIn, 1, 0)` |
+| **SpouseHomeLinks.Name** | fórmula | `Concat(SubjectLabel, " makes their home with their spouse ", ObjectLabel)` |
+| **SpouseHomeLinks.SpouseHomeIsIn** | consulta | `Lookup(Reasoning.SpouseHomeIsIn via Reasoning)` |
+| **SpouseHomeLinks.SpouseHomeStatedHere** | fórmula | `If(And(IsStated, SpouseHomeIsIn), True())` |
+| **SpouseHomeLinks.SpouseHomeFromSpouseHomePathsCount** | agregado | `Count(SpouseHomePaths via PathStart)` |
+| **SpouseHomeLinks.SpouseHomeHolds** | fórmula | `If(Or(SpouseHomeStatedHere, SpouseHomeFromSpouseHomePathsCount > 0), True())` |
+| **SpouseHomeLinks.HomeWithIsIn** | consulta | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **SpouseHomeLinks.SubpropertyIsOn** | consulta | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **SpouseHomeLinks.HomeWithHolds** | fórmula | `If(And(IsStated, HomeWithIsIn, SpouseHomeIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **SpouseHomeLinks.SpouseHomeIsConcluded** | fórmula | `If(And(SpouseHomeHolds, Not(IsStated)), True())` |
+| **SpouseHomeLinks.SubjectLabel** | consulta | `Lookup(Individuals.Name via Subject)` |
+| **SpouseHomeLinks.ObjectLabel** | consulta | `Lookup(Individuals.Name via Object)` |
+| **SpouseHomeLinks.SpouseHomeIsStatedAndIn** | fórmula | `And(IsStated, SpouseHomeIsIn)` |
+| **SpouseHomeLinks.ConclusionCount** | fórmula | `If(SpouseHomeIsConcluded, 1, 0)` |
+| **SpouseHomeLinks.StatedCount** | fórmula | `If(SpouseHomeIsStatedAndIn, 1, 0)` |
 | **IsGrandparentOfLinks.Name** | fórmula | `Concat(SubjectLabel, " is grandparent of ", ObjectLabel)` |
 | **IsGrandparentOfLinks.IsGrandparentOfIsIn** | consulta | `Lookup(Reasoning.IsGrandparentOfIsIn via Reasoning)` |
 | **IsGrandparentOfLinks.IsGrandparentOfStatedHere** | fórmula | `If(And(IsStated, IsGrandparentOfIsIn), True())` |
@@ -1852,6 +1852,23 @@ a mesma lógica que o livro de regras armazena, escrita para um leitor de negóc
 | **TeachesAtLinks.TeachesAtIsStatedAndIn** | fórmula | `And(IsStated, TeachesAtIsIn)` |
 | **TeachesAtLinks.ConclusionCount** | fórmula | `If(TeachesAtIsConcluded, 1, 0)` |
 | **TeachesAtLinks.StatedCount** | fórmula | `If(TeachesAtIsStatedAndIn, 1, 0)` |
+| **HomeWithLinks.Name** | fórmula | `Concat(SubjectLabel, " makes their home with ", ObjectLabel)` |
+| **HomeWithLinks.HomeWithIsIn** | consulta | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **HomeWithLinks.HomeWithStatedHere** | fórmula | `If(And(IsStated, HomeWithIsIn), True())` |
+| **HomeWithLinks.HomeWithFromParentHomeLinksCount** | agregado | `Count(ParentHomeLinks via Subject)` |
+| **HomeWithLinks.HomeWithFromParentHomePathsCount** | agregado | `Count(ParentHomePaths via PathStart)` |
+| **HomeWithLinks.HomeWithFromSpouseHomeLinksCount** | agregado | `Count(SpouseHomeLinks via Subject)` |
+| **HomeWithLinks.HomeWithFromSpouseHomePathsCount** | agregado | `Count(SpouseHomePaths via PathStart)` |
+| **HomeWithLinks.HoldsDirectly** | fórmula | `If(Or(HomeWithStatedHere, HomeWithFromParentHomeLinksCount > 0, HomeWithFromParentHomePathsCount > 0, HomeWithFromSpouseHomeLinksCount > 0, HomeWithFromSpouseHomePathsCount > 0), True())` |
+| **HomeWithLinks.HomeWithReachCount** | agregado | `Count(vw_home_with_links_closure_where_holds_directly via FromId)` |
+| **HomeWithLinks.TransitiveIsOn** | consulta | `Lookup(Reasoning.TransitiveIsOn via Reasoning)` |
+| **HomeWithLinks.HomeWithHolds** | fórmula | `If(Or(HoldsDirectly, And(TransitiveIsOn, HomeWithReachCount > 0)), True())` |
+| **HomeWithLinks.HomeWithIsConcluded** | fórmula | `If(And(HomeWithHolds, Not(IsStated)), True())` |
+| **HomeWithLinks.SubjectLabel** | consulta | `Lookup(Individuals.Name via Subject)` |
+| **HomeWithLinks.ObjectLabel** | consulta | `Lookup(Individuals.Name via Object)` |
+| **HomeWithLinks.HomeWithIsStatedAndIn** | fórmula | `And(IsStated, HomeWithIsIn)` |
+| **HomeWithLinks.ConclusionCount** | fórmula | `If(HomeWithIsConcluded, 1, 0)` |
+| **HomeWithLinks.StatedCount** | fórmula | `If(HomeWithIsStatedAndIn, 1, 0)` |
 | **IsClassmateOfLinks.Name** | fórmula | `Concat(SubjectLabel, " is classmate of ", ObjectLabel)` |
 | **IsClassmateOfLinks.IsClassmateOfIsIn** | consulta | `Lookup(Reasoning.IsClassmateOfIsIn via Reasoning)` |
 | **IsClassmateOfLinks.IsClassmateOfStatedHere** | fórmula | `If(And(IsStated, IsClassmateOfIsIn), True())` |
@@ -1865,23 +1882,6 @@ a mesma lógica que o livro de regras armazena, escrita para um leitor de negóc
 | **IsClassmateOfLinks.IsClassmateOfIsStatedAndIn** | fórmula | `And(IsStated, IsClassmateOfIsIn)` |
 | **IsClassmateOfLinks.ConclusionCount** | fórmula | `If(IsClassmateOfIsConcluded, 1, 0)` |
 | **IsClassmateOfLinks.StatedCount** | fórmula | `If(IsClassmateOfIsStatedAndIn, 1, 0)` |
-| **MakesHomeWithLinks.Name** | fórmula | `Concat(SubjectLabel, " makes their home with ", ObjectLabel)` |
-| **MakesHomeWithLinks.MakesHomeWithIsIn** | consulta | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **MakesHomeWithLinks.MakesHomeWithStatedHere** | fórmula | `If(And(IsStated, MakesHomeWithIsIn), True())` |
-| **MakesHomeWithLinks.MakesHomeWithFromIsChildAtHomeOfLinksCount** | agregado | `Count(IsChildAtHomeOfLinks via Subject)` |
-| **MakesHomeWithLinks.MakesHomeWithFromIsChildAtHomeOfPathsCount** | agregado | `Count(IsChildAtHomeOfPaths via PathStart)` |
-| **MakesHomeWithLinks.MakesHomeWithFromIsSpouseAtHomeOfLinksCount** | agregado | `Count(IsSpouseAtHomeOfLinks via Subject)` |
-| **MakesHomeWithLinks.MakesHomeWithFromIsSpouseAtHomeOfPathsCount** | agregado | `Count(IsSpouseAtHomeOfPaths via PathStart)` |
-| **MakesHomeWithLinks.HoldsDirectly** | fórmula | `If(Or(MakesHomeWithStatedHere, MakesHomeWithFromIsChildAtHomeOfLinksCount > 0, MakesHomeWithFromIsChildAtHomeOfPathsCount > 0, MakesHomeWithFromIsSpouseAtHomeOfLinksCount > 0, MakesHomeWithFromIsSpouseAtHomeOfPathsCount > 0), True())` |
-| **MakesHomeWithLinks.MakesHomeWithReachCount** | agregado | `Count(vw_makes_home_with_links_closure_where_holds_directly via FromId)` |
-| **MakesHomeWithLinks.TransitiveIsOn** | consulta | `Lookup(Reasoning.TransitiveIsOn via Reasoning)` |
-| **MakesHomeWithLinks.MakesHomeWithHolds** | fórmula | `If(Or(HoldsDirectly, And(TransitiveIsOn, MakesHomeWithReachCount > 0)), True())` |
-| **MakesHomeWithLinks.MakesHomeWithIsConcluded** | fórmula | `If(And(MakesHomeWithHolds, Not(IsStated)), True())` |
-| **MakesHomeWithLinks.SubjectLabel** | consulta | `Lookup(Individuals.Name via Subject)` |
-| **MakesHomeWithLinks.ObjectLabel** | consulta | `Lookup(Individuals.Name via Object)` |
-| **MakesHomeWithLinks.MakesHomeWithIsStatedAndIn** | fórmula | `And(IsStated, MakesHomeWithIsIn)` |
-| **MakesHomeWithLinks.ConclusionCount** | fórmula | `If(MakesHomeWithIsConcluded, 1, 0)` |
-| **MakesHomeWithLinks.StatedCount** | fórmula | `If(MakesHomeWithIsStatedAndIn, 1, 0)` |
 | **PlaysAtLinks.Name** | fórmula | `Concat(SubjectLabel, " plays at ", ObjectLabel)` |
 | **PlaysAtLinks.PlaysAtIsIn** | consulta | `Lookup(Reasoning.PlaysAtIsIn via Reasoning)` |
 | **PlaysAtLinks.PlaysAtHolds** | fórmula | `If(And(IsStated, PlaysAtIsIn), True())` |
@@ -1905,13 +1905,13 @@ a mesma lógica que o livro de regras armazena, escrita para um leitor de negóc
 | **Reasoning.AttendsLinksStatedCount** | agregado | `Sum(AttendsLinks.StatedCount via Reasoning)` |
 | **Reasoning.HasHomeLinksConclusionCount** | agregado | `Sum(HasHomeLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.HasHomeLinksStatedCount** | agregado | `Sum(HasHomeLinks.StatedCount via Reasoning)` |
+| **Reasoning.HomeWithLinksConclusionCount** | agregado | `Sum(HomeWithLinks.ConclusionCount via Reasoning)` |
+| **Reasoning.HomeWithLinksStatedCount** | agregado | `Sum(HomeWithLinks.StatedCount via Reasoning)` |
 | **Reasoning.IndividualsConclusionCount** | agregado | `Sum(Individuals.ConclusionCount via Reasoning)` |
 | **Reasoning.IndividualsContradictionCount** | agregado | `Sum(Individuals.ContradictionCount via Reasoning)` |
 | **Reasoning.IndividualsStatedCount** | agregado | `Sum(Individuals.StatedCount via Reasoning)` |
 | **Reasoning.IsAncestorOfLinksConclusionCount** | agregado | `Sum(IsAncestorOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsAncestorOfLinksStatedCount** | agregado | `Sum(IsAncestorOfLinks.StatedCount via Reasoning)` |
-| **Reasoning.IsChildAtHomeOfLinksConclusionCount** | agregado | `Sum(IsChildAtHomeOfLinks.ConclusionCount via Reasoning)` |
-| **Reasoning.IsChildAtHomeOfLinksStatedCount** | agregado | `Sum(IsChildAtHomeOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsClassmateOfLinksConclusionCount** | agregado | `Sum(IsClassmateOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsClassmateOfLinksStatedCount** | agregado | `Sum(IsClassmateOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsFriendOfLinksConclusionCount** | agregado | `Sum(IsFriendOfLinks.ConclusionCount via Reasoning)` |
@@ -1923,16 +1923,16 @@ a mesma lógica que o livro de regras armazena, escrita para um leitor de negóc
 | **Reasoning.IsParentOfLinksStatedCount** | agregado | `Sum(IsParentOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsSiblingOfLinksConclusionCount** | agregado | `Sum(IsSiblingOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsSiblingOfLinksStatedCount** | agregado | `Sum(IsSiblingOfLinks.StatedCount via Reasoning)` |
-| **Reasoning.IsSpouseAtHomeOfLinksConclusionCount** | agregado | `Sum(IsSpouseAtHomeOfLinks.ConclusionCount via Reasoning)` |
-| **Reasoning.IsSpouseAtHomeOfLinksStatedCount** | agregado | `Sum(IsSpouseAtHomeOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsSpouseOfLinksConclusionCount** | agregado | `Sum(IsSpouseOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsSpouseOfLinksStatedCount** | agregado | `Sum(IsSpouseOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.LivesAtLinksConclusionCount** | agregado | `Sum(LivesAtLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.LivesAtLinksStatedCount** | agregado | `Sum(LivesAtLinks.StatedCount via Reasoning)` |
-| **Reasoning.MakesHomeWithLinksConclusionCount** | agregado | `Sum(MakesHomeWithLinks.ConclusionCount via Reasoning)` |
-| **Reasoning.MakesHomeWithLinksStatedCount** | agregado | `Sum(MakesHomeWithLinks.StatedCount via Reasoning)` |
+| **Reasoning.ParentHomeLinksConclusionCount** | agregado | `Sum(ParentHomeLinks.ConclusionCount via Reasoning)` |
+| **Reasoning.ParentHomeLinksStatedCount** | agregado | `Sum(ParentHomeLinks.StatedCount via Reasoning)` |
 | **Reasoning.PlaysAtLinksConclusionCount** | agregado | `Sum(PlaysAtLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.PlaysAtLinksStatedCount** | agregado | `Sum(PlaysAtLinks.StatedCount via Reasoning)` |
+| **Reasoning.SpouseHomeLinksConclusionCount** | agregado | `Sum(SpouseHomeLinks.ConclusionCount via Reasoning)` |
+| **Reasoning.SpouseHomeLinksStatedCount** | agregado | `Sum(SpouseHomeLinks.StatedCount via Reasoning)` |
 | **Reasoning.TeachesAtLinksConclusionCount** | agregado | `Sum(TeachesAtLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.TeachesAtLinksStatedCount** | agregado | `Sum(TeachesAtLinks.StatedCount via Reasoning)` |
 | **Reasoning.TeachesLinksConclusionCount** | agregado | `Sum(TeachesLinks.ConclusionCount via Reasoning)` |
@@ -1951,26 +1951,41 @@ a mesma lógica que o livro de regras armazena, escrita para um leitor de negóc
 | **Reasoning.SchoolMemberCount** | agregado | `Count(Individuals via Reasoning)` |
 | **Reasoning.StudentMemberCount** | agregado | `Count(Individuals via Reasoning)` |
 | **Reasoning.TeacherMemberCount** | agregado | `Count(Individuals via Reasoning)` |
-| **Reasoning.CountOfStatedFacts** | fórmula | `AttendsLinksStatedCount + HasHomeLinksStatedCount + IndividualsStatedCount + IsAncestorOfLinksStatedCount + IsChildAtHomeOfLinksStatedCount + IsClassmateOfLinksStatedCount + IsFriendOfLinksStatedCount + IsGrandparentOfLinksStatedCount + IsParentOfLinksStatedCount + IsSiblingOfLinksStatedCount + IsSpouseAtHomeOfLinksStatedCount + IsSpouseOfLinksStatedCount + LivesAtLinksStatedCount + MakesHomeWithLinksStatedCount + PlaysAtLinksStatedCount + TeachesAtLinksStatedCount + TeachesLinksStatedCount` |
-| **Reasoning.CountOfConclusions** | fórmula | `AttendsLinksConclusionCount + HasHomeLinksConclusionCount + IndividualsConclusionCount + IsAncestorOfLinksConclusionCount + IsChildAtHomeOfLinksConclusionCount + IsClassmateOfLinksConclusionCount + IsFriendOfLinksConclusionCount + IsGrandparentOfLinksConclusionCount + IsParentOfLinksConclusionCount + IsSiblingOfLinksConclusionCount + IsSpouseAtHomeOfLinksConclusionCount + IsSpouseOfLinksConclusionCount + LivesAtLinksConclusionCount + MakesHomeWithLinksConclusionCount + PlaysAtLinksConclusionCount + TeachesAtLinksConclusionCount + TeachesLinksConclusionCount` |
+| **Reasoning.CountOfStatedFacts** | fórmula | `AttendsLinksStatedCount + HasHomeLinksStatedCount + HomeWithLinksStatedCount + IndividualsStatedCount + IsAncestorOfLinksStatedCount + IsClassmateOfLinksStatedCount + IsFriendOfLinksStatedCount + IsGrandparentOfLinksStatedCount + IsParentOfLinksStatedCount + IsSiblingOfLinksStatedCount + IsSpouseOfLinksStatedCount + LivesAtLinksStatedCount + ParentHomeLinksStatedCount + PlaysAtLinksStatedCount + SpouseHomeLinksStatedCount + TeachesAtLinksStatedCount + TeachesLinksStatedCount` |
+| **Reasoning.CountOfConclusions** | fórmula | `AttendsLinksConclusionCount + HasHomeLinksConclusionCount + HomeWithLinksConclusionCount + IndividualsConclusionCount + IsAncestorOfLinksConclusionCount + IsClassmateOfLinksConclusionCount + IsFriendOfLinksConclusionCount + IsGrandparentOfLinksConclusionCount + IsParentOfLinksConclusionCount + IsSiblingOfLinksConclusionCount + IsSpouseOfLinksConclusionCount + LivesAtLinksConclusionCount + ParentHomeLinksConclusionCount + PlaysAtLinksConclusionCount + SpouseHomeLinksConclusionCount + TeachesAtLinksConclusionCount + TeachesLinksConclusionCount` |
 | **Reasoning.CountOfContradictions** | fórmula | `IndividualsContradictionCount + IsParentOfLinksContradictionCount` |
 | **Reasoning.CountOfViolations** | fórmula | `0` |
 | **Reasoning.IsConsistent** | fórmula | `And(CountOfContradictions = 0, CountOfViolations = 0)` |
-| **IsSpouseAtHomeOfPaths.Name** | fórmula | `Concat(PathStartLabel, " is a spouse at home of ", PathEndLabel)` |
-| **IsSpouseAtHomeOfPaths.PathStart** | consulta | `Lookup(IsSpouseOfLinks.Subject via Upper)` |
-| **IsSpouseAtHomeOfPaths.PathEnd** | consulta | `Lookup(IsSpouseOfLinks.Object via Upper)` |
-| **IsSpouseAtHomeOfPaths.UpperHolds** | consulta | `Lookup(IsSpouseOfLinks.IsSpouseOfHolds via Upper)` |
-| **IsSpouseAtHomeOfPaths.Meets** | fórmula | `PathStart <> PathEnd` |
-| **IsSpouseAtHomeOfPaths.ChainIsOn** | consulta | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
-| **IsSpouseAtHomeOfPaths.StartIsHasNoHomeStated** | consulta | `Lookup(Individuals.IsHasNoHomeStated via PathStart)` |
-| **IsSpouseAtHomeOfPaths.Holds** | fórmula | `If(And(Meets, ChainIsOn, UpperHolds, StartIsHasNoHomeStated), True())` |
-| **IsSpouseAtHomeOfPaths.IsSpouseAtHomeOfIsIn** | consulta | `Lookup(Reasoning.IsSpouseAtHomeOfIsIn via Reasoning)` |
-| **IsSpouseAtHomeOfPaths.IsSpouseAtHomeOfHolds** | fórmula | `If(And(Holds, IsSpouseAtHomeOfIsIn), True())` |
-| **IsSpouseAtHomeOfPaths.MakesHomeWithIsIn** | consulta | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **IsSpouseAtHomeOfPaths.SubpropertyIsOn** | consulta | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **IsSpouseAtHomeOfPaths.MakesHomeWithHolds** | fórmula | `If(And(Holds, IsSpouseAtHomeOfIsIn, MakesHomeWithIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
-| **IsSpouseAtHomeOfPaths.PathStartLabel** | consulta | `Lookup(IsSpouseOfLinks.SubjectLabel via Upper)` |
-| **IsSpouseAtHomeOfPaths.PathEndLabel** | consulta | `Lookup(IsSpouseOfLinks.ObjectLabel via Upper)` |
+| **SpouseHomePaths.Name** | fórmula | `Concat(PathStartLabel, " makes their home with their spouse ", PathEndLabel)` |
+| **SpouseHomePaths.PathStart** | consulta | `Lookup(IsSpouseOfLinks.Subject via Upper)` |
+| **SpouseHomePaths.PathEnd** | consulta | `Lookup(IsSpouseOfLinks.Object via Upper)` |
+| **SpouseHomePaths.UpperHolds** | consulta | `Lookup(IsSpouseOfLinks.IsSpouseOfHolds via Upper)` |
+| **SpouseHomePaths.Meets** | fórmula | `PathStart <> PathEnd` |
+| **SpouseHomePaths.ChainIsOn** | consulta | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
+| **SpouseHomePaths.StartIsHasNoHomeStated** | consulta | `Lookup(Individuals.IsHasNoHomeStated via PathStart)` |
+| **SpouseHomePaths.Holds** | fórmula | `If(And(Meets, ChainIsOn, UpperHolds, StartIsHasNoHomeStated), True())` |
+| **SpouseHomePaths.SpouseHomeIsIn** | consulta | `Lookup(Reasoning.SpouseHomeIsIn via Reasoning)` |
+| **SpouseHomePaths.SpouseHomeHolds** | fórmula | `If(And(Holds, SpouseHomeIsIn), True())` |
+| **SpouseHomePaths.HomeWithIsIn** | consulta | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **SpouseHomePaths.SubpropertyIsOn** | consulta | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **SpouseHomePaths.HomeWithHolds** | fórmula | `If(And(Holds, HomeWithIsIn, SpouseHomeIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
+| **SpouseHomePaths.PathStartLabel** | consulta | `Lookup(IsSpouseOfLinks.SubjectLabel via Upper)` |
+| **SpouseHomePaths.PathEndLabel** | consulta | `Lookup(IsSpouseOfLinks.ObjectLabel via Upper)` |
+| **ParentHomePaths.Name** | fórmula | `Concat(PathStartLabel, " makes their home with their parent ", PathEndLabel)` |
+| **ParentHomePaths.PathStart** | consulta | `Lookup(IsParentOfLinks.Object via Upper)` |
+| **ParentHomePaths.PathEnd** | consulta | `Lookup(IsParentOfLinks.Subject via Upper)` |
+| **ParentHomePaths.UpperHolds** | consulta | `Lookup(IsParentOfLinks.IsChildOfHoldsReversed via Upper)` |
+| **ParentHomePaths.Meets** | fórmula | `PathStart <> PathEnd` |
+| **ParentHomePaths.ChainIsOn** | consulta | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
+| **ParentHomePaths.StartIsChildAtHome** | consulta | `Lookup(Individuals.IsChildAtHome via PathStart)` |
+| **ParentHomePaths.Holds** | fórmula | `If(And(Meets, ChainIsOn, UpperHolds, StartIsChildAtHome), True())` |
+| **ParentHomePaths.ParentHomeIsIn** | consulta | `Lookup(Reasoning.ParentHomeIsIn via Reasoning)` |
+| **ParentHomePaths.ParentHomeHolds** | fórmula | `If(And(Holds, ParentHomeIsIn), True())` |
+| **ParentHomePaths.HomeWithIsIn** | consulta | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **ParentHomePaths.SubpropertyIsOn** | consulta | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **ParentHomePaths.HomeWithHolds** | fórmula | `If(And(Holds, HomeWithIsIn, ParentHomeIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
+| **ParentHomePaths.PathStartLabel** | consulta | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
+| **ParentHomePaths.PathEndLabel** | consulta | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
 | **IsGrandparentOfPaths.Name** | fórmula | `Concat(PathStartLabel, " is grandparent of ", PathEndLabel, " through ", MiddleLabel)` |
 | **IsGrandparentOfPaths.PathStart** | consulta | `Lookup(IsParentOfLinks.Subject via Upper)` |
 | **IsGrandparentOfPaths.Middle** | consulta | `Lookup(IsParentOfLinks.Object via Upper)` |
@@ -1986,35 +2001,20 @@ a mesma lógica que o livro de regras armazena, escrita para um leitor de negóc
 | **IsGrandparentOfPaths.PathStartLabel** | consulta | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
 | **IsGrandparentOfPaths.MiddleLabel** | consulta | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
 | **IsGrandparentOfPaths.PathEndLabel** | consulta | `Lookup(IsParentOfLinks.ObjectLabel via Lower)` |
-| **IsChildAtHomeOfPaths.Name** | fórmula | `Concat(PathStartLabel, " is a child at home of ", PathEndLabel)` |
-| **IsChildAtHomeOfPaths.PathStart** | consulta | `Lookup(IsParentOfLinks.Object via Upper)` |
-| **IsChildAtHomeOfPaths.PathEnd** | consulta | `Lookup(IsParentOfLinks.Subject via Upper)` |
-| **IsChildAtHomeOfPaths.UpperHolds** | consulta | `Lookup(IsParentOfLinks.IsChildOfHoldsReversed via Upper)` |
-| **IsChildAtHomeOfPaths.Meets** | fórmula | `PathStart <> PathEnd` |
-| **IsChildAtHomeOfPaths.ChainIsOn** | consulta | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
-| **IsChildAtHomeOfPaths.StartIsChildAtHome** | consulta | `Lookup(Individuals.IsChildAtHome via PathStart)` |
-| **IsChildAtHomeOfPaths.Holds** | fórmula | `If(And(Meets, ChainIsOn, UpperHolds, StartIsChildAtHome), True())` |
-| **IsChildAtHomeOfPaths.IsChildAtHomeOfIsIn** | consulta | `Lookup(Reasoning.IsChildAtHomeOfIsIn via Reasoning)` |
-| **IsChildAtHomeOfPaths.IsChildAtHomeOfHolds** | fórmula | `If(And(Holds, IsChildAtHomeOfIsIn), True())` |
-| **IsChildAtHomeOfPaths.MakesHomeWithIsIn** | consulta | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **IsChildAtHomeOfPaths.SubpropertyIsOn** | consulta | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **IsChildAtHomeOfPaths.MakesHomeWithHolds** | fórmula | `If(And(Holds, IsChildAtHomeOfIsIn, MakesHomeWithIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
-| **IsChildAtHomeOfPaths.PathStartLabel** | consulta | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
-| **IsChildAtHomeOfPaths.PathEndLabel** | consulta | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
 | **LivesAtPaths.Name** | fórmula | `Concat(PathStartLabel, " lives at ", PathEndLabel, " through ", MiddleLabel)` |
-| **LivesAtPaths.PathStart** | consulta | `Lookup(MakesHomeWithLinks.Subject via Upper)` |
-| **LivesAtPaths.Middle** | consulta | `Lookup(MakesHomeWithLinks.Object via Upper)` |
+| **LivesAtPaths.PathStart** | consulta | `Lookup(HomeWithLinks.Subject via Upper)` |
+| **LivesAtPaths.Middle** | consulta | `Lookup(HomeWithLinks.Object via Upper)` |
 | **LivesAtPaths.LowerStart** | consulta | `Lookup(HasHomeLinks.Subject via Lower)` |
 | **LivesAtPaths.PathEnd** | consulta | `Lookup(HasHomeLinks.Object via Lower)` |
-| **LivesAtPaths.UpperHolds** | consulta | `Lookup(MakesHomeWithLinks.MakesHomeWithHolds via Upper)` |
+| **LivesAtPaths.UpperHolds** | consulta | `Lookup(HomeWithLinks.HomeWithHolds via Upper)` |
 | **LivesAtPaths.LowerHolds** | consulta | `Lookup(HasHomeLinks.HasHomeHolds via Lower)` |
 | **LivesAtPaths.Meets** | fórmula | `And(Middle = LowerStart, PathStart <> PathEnd)` |
 | **LivesAtPaths.ChainIsOn** | consulta | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
 | **LivesAtPaths.Holds** | fórmula | `If(And(Meets, ChainIsOn, UpperHolds, LowerHolds), True())` |
 | **LivesAtPaths.LivesAtIsIn** | consulta | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
 | **LivesAtPaths.LivesAtHolds** | fórmula | `If(And(Holds, LivesAtIsIn), True())` |
-| **LivesAtPaths.PathStartLabel** | consulta | `Lookup(MakesHomeWithLinks.SubjectLabel via Upper)` |
-| **LivesAtPaths.MiddleLabel** | consulta | `Lookup(MakesHomeWithLinks.ObjectLabel via Upper)` |
+| **LivesAtPaths.PathStartLabel** | consulta | `Lookup(HomeWithLinks.SubjectLabel via Upper)` |
+| **LivesAtPaths.MiddleLabel** | consulta | `Lookup(HomeWithLinks.ObjectLabel via Upper)` |
 | **LivesAtPaths.PathEndLabel** | consulta | `Lookup(HasHomeLinks.ObjectLabel via Lower)` |
 | **TeachesAtPaths.Name** | fórmula | `Concat(PathStartLabel, " teaches at ", PathEndLabel, " through ", MiddleLabel)` |
 | **TeachesAtPaths.PathStart** | consulta | `Lookup(TeachesLinks.Subject via Upper)` |

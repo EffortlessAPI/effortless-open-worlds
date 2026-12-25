@@ -343,75 +343,6 @@ _ƒ 表示计算列。_
 
 | 术语 | 描述 | 补充说明 |
 |------|-------------|-------------------|
-| **Is Child At Home of Links** | isChildAtHomeOf: one row per pair it links. | — |
-| Name | 按 subject label,接着是“ is a child at home of ”,接着是object label 计算。 | _The row in words._ |
-| Subject | 一个已定义的属性。 | — |
-| Object | 一个已定义的属性。 | — |
-| Is Stated | 一个已定义的属性。 | — |
-| Reasoning | 一个已定义的属性。 | _The row of Reasoning this row reads its switches from._ |
-| Is Child At Home of is in | 当所关联的“reasoning”是“Child At Home of is in”时为真。 | _Whether isChildAtHomeOf is part of the ontology._ |
-| Is Child At Home of Stated Here | 当以下全部成立:标志“stated”已设置且标志“child at home of is in”已设置时为真。 | _TRUE when this row states isChildAtHomeOf from Subject to Object._ |
-| Is Child At Home of From is Child At Home of Paths Count | 与is child at home of links相关的“is child at home of paths”的数量。 | _How many rows of IsChildAtHomeOfPaths make isChildAtHomeOf true between this row's two ends._ |
-| Is Child At Home of Holds | 当以下至少一项成立:标志“child at home of stated here”已设置或is child at home of from is child at home of paths count大于0时为真。 | _TRUE when isChildAtHomeOf holds from Subject to Object: stated here, or made true by a row of another table._ |
-| Makes Home With is in | 当所关联的“reasoning”是“In”时为真。 | _Whether makesHomeWith is part of the ontology._ |
-| Subproperty is on | 当所关联的“reasoning”是“On”时为真。 | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Makes Home With Holds | 当以下全部成立:标志“stated”已设置、标志“child at home of is in”已设置、标志“makes home with is in”已设置、标志“subproperty is on”已设置,且subject不为object时为真。 | _TRUE when this row makes makesHomeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
-| Is Child At Home of is Concluded | 当以下全部成立:标志“child at home of holds”已设置且标志“stated”未设置时为真。 | _TRUE when isChildAtHomeOf holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | 所关联的“subject”的“name”。 | _The name of the individual the row begins at._ |
-| Object Label | 所关联的“object”的“name”。 | _The name of the individual the row ends at._ |
-| Is Child At Home of is Stated and in | 当以下全部成立:标志“stated”已设置且标志“child at home of is in”已设置时为真。 | _TRUE when this row states isChildAtHomeOf and isChildAtHomeOf is part of the ontology._ |
-| Conclusion Count | 按优先级确定:当标志“child at home of is concluded”已设置时取 1;其余情况取 0。 | _How many conclusions are counted on this row._ |
-| Stated Count | 按优先级确定:当标志“child at home of is stated and in”已设置时取 1;其余情况取 0。 | _How many facts this row states._ |
-
-<details open>
-<summary>示例数据</summary>
-
-| Name ƒ | Is Stated | Is Child At Home of is in ƒ | Is Child At Home of Stated Here ƒ | Is Child At Home of From is Child At Home of Paths Count ƒ | Is Child At Home of Holds ƒ | Makes Home With is in ƒ | Subproperty is on ƒ | Makes Home With Holds ƒ | Is Child At Home of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Child At Home of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Cleo is a child at home of Ms. Carter | false | true | — | 0 | — | true | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
-| Donny is a child at home of Martin | false | true | — | 0 | — | true | true | — | — | Donny | Martin | false | 0 | 0 |
-| Martin is a child at home of Otto | false | true | — | 0 | — | true | true | — | — | Martin | Otto | false | 0 | 0 |
-
-_ƒ 表示计算列。_
-
-</details>
-
-| 术语 | 描述 | 补充说明 |
-|------|-------------|-------------------|
-| **Is Spouse At Home of Links** | isSpouseAtHomeOf: one row per pair it links. | — |
-| Name | 按 subject label,接着是“ is a spouse at home of ”,接着是object label 计算。 | _The row in words._ |
-| Subject | 一个已定义的属性。 | — |
-| Object | 一个已定义的属性。 | — |
-| Is Stated | 一个已定义的属性。 | — |
-| Reasoning | 一个已定义的属性。 | _The row of Reasoning this row reads its switches from._ |
-| Is Spouse At Home of is in | 当所关联的“reasoning”是“Spouse At Home of is in”时为真。 | _Whether isSpouseAtHomeOf is part of the ontology._ |
-| Is Spouse At Home of Stated Here | 当以下全部成立:标志“stated”已设置且标志“spouse at home of is in”已设置时为真。 | _TRUE when this row states isSpouseAtHomeOf from Subject to Object._ |
-| Is Spouse At Home of From is Spouse At Home of Paths Count | 与is spouse at home of links相关的“is spouse at home of paths”的数量。 | _How many rows of IsSpouseAtHomeOfPaths make isSpouseAtHomeOf true between this row's two ends._ |
-| Is Spouse At Home of Holds | 当以下至少一项成立:标志“spouse at home of stated here”已设置或is spouse at home of from is spouse at home of paths count大于0时为真。 | _TRUE when isSpouseAtHomeOf holds from Subject to Object: stated here, or made true by a row of another table._ |
-| Makes Home With is in | 当所关联的“reasoning”是“In”时为真。 | _Whether makesHomeWith is part of the ontology._ |
-| Subproperty is on | 当所关联的“reasoning”是“On”时为真。 | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Makes Home With Holds | 当以下全部成立:标志“stated”已设置、标志“spouse at home of is in”已设置、标志“makes home with is in”已设置、标志“subproperty is on”已设置,且subject不为object时为真。 | _TRUE when this row makes makesHomeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
-| Is Spouse At Home of is Concluded | 当以下全部成立:标志“spouse at home of holds”已设置且标志“stated”未设置时为真。 | _TRUE when isSpouseAtHomeOf holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | 所关联的“subject”的“name”。 | _The name of the individual the row begins at._ |
-| Object Label | 所关联的“object”的“name”。 | _The name of the individual the row ends at._ |
-| Is Spouse At Home of is Stated and in | 当以下全部成立:标志“stated”已设置且标志“spouse at home of is in”已设置时为真。 | _TRUE when this row states isSpouseAtHomeOf and isSpouseAtHomeOf is part of the ontology._ |
-| Conclusion Count | 按优先级确定:当标志“spouse at home of is concluded”已设置时取 1;其余情况取 0。 | _How many conclusions are counted on this row._ |
-| Stated Count | 按优先级确定:当标志“spouse at home of is stated and in”已设置时取 1;其余情况取 0。 | _How many facts this row states._ |
-
-<details open>
-<summary>示例数据</summary>
-
-| Name ƒ | Is Stated | Is Spouse At Home of is in ƒ | Is Spouse At Home of Stated Here ƒ | Is Spouse At Home of From is Spouse At Home of Paths Count ƒ | Is Spouse At Home of Holds ƒ | Makes Home With is in ƒ | Subproperty is on ƒ | Makes Home With Holds ƒ | Is Spouse At Home of is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Is Spouse At Home of is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara is a spouse at home of Martin | false | true | — | 0 | — | true | true | — | — | Clara | Martin | false | 0 | 0 |
-| Martin is a spouse at home of Clara | false | true | — | 0 | — | true | true | — | — | Martin | Clara | false | 0 | 0 |
-
-_ƒ 表示计算列。_
-
-</details>
-
-| 术语 | 描述 | 补充说明 |
-|------|-------------|-------------------|
 | **Lives At Link** | livesAt: one row per pair it links. | — |
 | Name | 按 subject label,接着是“ lives at ”,接着是object label 计算。 | _The row in words._ |
 | Subject | 一个已定义的属性。 | — |
@@ -438,6 +369,75 @@ _ƒ 表示计算列。_
 | Clara lives at 12 Old Mill Rd | false | true | — | 1 | 0 | true | true | Clara | 12 Old Mill Rd | false | 1 | 0 |
 | Clara lives at 14 Old Mill Rd | false | true | — | 0 | 0 | — | — | Clara | 14 Old Mill Rd | false | 0 | 0 |
 | Cleo lives at 3 Market Sq | false | true | — | 1 | 0 | true | true | Cleo | 3 Market Sq | false | 1 | 0 |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Parent Home Link** | parentHome: one row per pair it links. | — |
+| Name | 按 subject label,接着是“ makes their home with their parent ”,接着是object label 计算。 | _The row in words._ |
+| Subject | 一个已定义的属性。 | — |
+| Object | 一个已定义的属性。 | — |
+| Is Stated | 一个已定义的属性。 | — |
+| Reasoning | 一个已定义的属性。 | _The row of Reasoning this row reads its switches from._ |
+| Parent Home is in | 当所关联的“reasoning”是“In”时为真。 | _Whether parentHome is part of the ontology._ |
+| Parent Home Stated Here | 当以下全部成立:标志“stated”已设置且标志“parent home is in”已设置时为真。 | _TRUE when this row states parentHome from Subject to Object._ |
+| Parent Home From Parent Home Paths Count | 与parent home link相关的“parent home paths”的数量。 | _How many rows of ParentHomePaths make parentHome true between this row's two ends._ |
+| Parent Home Holds | 当以下至少一项成立:标志“parent home stated here”已设置或parent home from parent home paths count大于0时为真。 | _TRUE when parentHome holds from Subject to Object: stated here, or made true by a row of another table._ |
+| Home With is in | 当所关联的“reasoning”是“In”时为真。 | _Whether homeWith is part of the ontology._ |
+| Subproperty is on | 当所关联的“reasoning”是“On”时为真。 | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Home With Holds | 当以下全部成立:标志“stated”已设置、标志“home with is in”已设置、标志“parent home is in”已设置、标志“subproperty is on”已设置,且subject不为object时为真。 | _TRUE when this row makes homeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Parent Home is Concluded | 当以下全部成立:标志“parent home holds”已设置且标志“stated”未设置时为真。 | _TRUE when parentHome holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | 所关联的“subject”的“name”。 | _The name of the individual the row begins at._ |
+| Object Label | 所关联的“object”的“name”。 | _The name of the individual the row ends at._ |
+| Parent Home is Stated and in | 当以下全部成立:标志“stated”已设置且标志“parent home is in”已设置时为真。 | _TRUE when this row states parentHome and parentHome is part of the ontology._ |
+| Conclusion Count | 按优先级确定:当标志“parent home is concluded”已设置时取 1;其余情况取 0。 | _How many conclusions are counted on this row._ |
+| Stated Count | 按优先级确定:当标志“parent home is stated and in”已设置时取 1;其余情况取 0。 | _How many facts this row states._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Name ƒ | Is Stated | Parent Home is in ƒ | Parent Home Stated Here ƒ | Parent Home From Parent Home Paths Count ƒ | Parent Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Parent Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Parent Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cleo makes their home with their parent Ms. Carter | false | true | — | 0 | — | true | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
+| Donny makes their home with their parent Martin | false | true | — | 0 | — | true | true | — | — | Donny | Martin | false | 0 | 0 |
+| Martin makes their home with their parent Otto | false | true | — | 0 | — | true | true | — | — | Martin | Otto | false | 0 | 0 |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Spouse Home Link** | spouseHome: one row per pair it links. | — |
+| Name | 按 subject label,接着是“ makes their home with their spouse ”,接着是object label 计算。 | _The row in words._ |
+| Subject | 一个已定义的属性。 | — |
+| Object | 一个已定义的属性。 | — |
+| Is Stated | 一个已定义的属性。 | — |
+| Reasoning | 一个已定义的属性。 | _The row of Reasoning this row reads its switches from._ |
+| Spouse Home is in | 当所关联的“reasoning”是“In”时为真。 | _Whether spouseHome is part of the ontology._ |
+| Spouse Home Stated Here | 当以下全部成立:标志“stated”已设置且标志“spouse home is in”已设置时为真。 | _TRUE when this row states spouseHome from Subject to Object._ |
+| Spouse Home From Spouse Home Paths Count | 与spouse home link相关的“spouse home paths”的数量。 | _How many rows of SpouseHomePaths make spouseHome true between this row's two ends._ |
+| Spouse Home Holds | 当以下至少一项成立:标志“spouse home stated here”已设置或spouse home from spouse home paths count大于0时为真。 | _TRUE when spouseHome holds from Subject to Object: stated here, or made true by a row of another table._ |
+| Home With is in | 当所关联的“reasoning”是“In”时为真。 | _Whether homeWith is part of the ontology._ |
+| Subproperty is on | 当所关联的“reasoning”是“On”时为真。 | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Home With Holds | 当以下全部成立:标志“stated”已设置、标志“home with is in”已设置、标志“spouse home is in”已设置、标志“subproperty is on”已设置,且subject不为object时为真。 | _TRUE when this row makes homeWith true from Subject to Object: stated, or concluded by the rules subproperty._ |
+| Spouse Home is Concluded | 当以下全部成立:标志“spouse home holds”已设置且标志“stated”未设置时为真。 | _TRUE when spouseHome holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | 所关联的“subject”的“name”。 | _The name of the individual the row begins at._ |
+| Object Label | 所关联的“object”的“name”。 | _The name of the individual the row ends at._ |
+| Spouse Home is Stated and in | 当以下全部成立:标志“stated”已设置且标志“spouse home is in”已设置时为真。 | _TRUE when this row states spouseHome and spouseHome is part of the ontology._ |
+| Conclusion Count | 按优先级确定:当标志“spouse home is concluded”已设置时取 1;其余情况取 0。 | _How many conclusions are counted on this row._ |
+| Stated Count | 按优先级确定:当标志“spouse home is stated and in”已设置时取 1;其余情况取 0。 | _How many facts this row states._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Name ƒ | Is Stated | Spouse Home is in ƒ | Spouse Home Stated Here ƒ | Spouse Home From Spouse Home Paths Count ƒ | Spouse Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Spouse Home is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Spouse Home is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara makes their home with their spouse Martin | false | true | — | 0 | — | true | true | — | — | Clara | Martin | false | 0 | 0 |
+| Martin makes their home with their spouse Clara | false | true | — | 0 | — | true | true | — | — | Martin | Clara | false | 0 | 0 |
 
 _ƒ 表示计算列。_
 
@@ -527,6 +527,45 @@ _ƒ 表示计算列。_
 
 | 术语 | 描述 | 补充说明 |
 |------|-------------|-------------------|
+| **Home With Link** | homeWith: one row per pair it links. | — |
+| Name | 按 subject label,接着是“ makes their home with ”,接着是object label 计算。 | _The row in words._ |
+| Subject | 一个已定义的属性。 | — |
+| Object | 一个已定义的属性。 | — |
+| Is Stated | 一个已定义的属性。 | — |
+| Reasoning | 一个已定义的属性。 | _The row of Reasoning this row reads its switches from._ |
+| Home With is in | 当所关联的“reasoning”是“In”时为真。 | _Whether homeWith is part of the ontology._ |
+| Home With Stated Here | 当以下全部成立:标志“stated”已设置且标志“home with is in”已设置时为真。 | _TRUE when this row states homeWith from Subject to Object._ |
+| Home With From Parent Home Links Count | 与home with link相关的“parent home links”的数量。 | _How many rows of ParentHomeLinks make homeWith true between this row's two ends._ |
+| Home With From Parent Home Paths Count | 与home with link相关的“parent home paths”的数量。 | _How many rows of ParentHomePaths make homeWith true between this row's two ends._ |
+| Home With From Spouse Home Links Count | 与home with link相关的“spouse home links”的数量。 | _How many rows of SpouseHomeLinks make homeWith true between this row's two ends._ |
+| Home With From Spouse Home Paths Count | 与home with link相关的“spouse home paths”的数量。 | _How many rows of SpouseHomePaths make homeWith true between this row's two ends._ |
+| Holds Directly | 当以下至少一项成立:标志“home with stated here”已设置、home with from parent home links count大于0、home with from parent home paths count大于0、home with from spouse home links count大于0,或home with from spouse home paths count大于0时为真。 | _TRUE when homeWith holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over._ |
+| Home With Closure | 一个已定义的属性。 | _The transitive closure of homeWith: every pair joined by one or more direct links._ |
+| Home With Reach Count | 与home with link相关的“vw home with links closure where holds directly”的数量。 | _1 when the closure of homeWith joins this row's two ends, by any number of links._ |
+| Transitive is on | 当所关联的“reasoning”是“On”时为真。 | _Whether the rule is switched on. Transitive: a transitive property holds over any number of its links._ |
+| Home With Holds | 当以下至少一项成立:标志“holds directly”已设置或以下全部成立:标志“transitive is on”已设置且home with reach count大于0时为真。 | _TRUE when homeWith holds between this row's two ends: directly, or over any number of links when the Transitive rule is on._ |
+| Home With is Concluded | 当以下全部成立:标志“home with holds”已设置且标志“stated”未设置时为真。 | _TRUE when homeWith holds on this row and nobody stated it: a conclusion._ |
+| Subject Label | 所关联的“subject”的“name”。 | _The name of the individual the row begins at._ |
+| Object Label | 所关联的“object”的“name”。 | _The name of the individual the row ends at._ |
+| Home With is Stated and in | 当以下全部成立:标志“stated”已设置且标志“home with is in”已设置时为真。 | _TRUE when this row states homeWith and homeWith is part of the ontology._ |
+| Conclusion Count | 按优先级确定:当标志“home with is concluded”已设置时取 1;其余情况取 0。 | _How many conclusions are counted on this row._ |
+| Stated Count | 按优先级确定:当标志“home with is stated and in”已设置时取 1;其余情况取 0。 | _How many facts this row states._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Name ƒ | Is Stated | Home With is in ƒ | Home With Stated Here ƒ | Home With From Parent Home Links Count ƒ | Home With From Parent Home Paths Count ƒ | Home With From Spouse Home Links Count ƒ | Home With From Spouse Home Paths Count ƒ | Holds Directly ƒ | Home With Reach Count ƒ | Transitive is on ƒ | Home With Holds ƒ | Home With is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Home With is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Clara makes their home with Martin | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Martin | false | 0 | 0 |
+| Clara makes their home with Otto | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Otto | false | 0 | 0 |
+| Cleo makes their home with Ms. Carter | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
 | **Is Classmate of Links** | isClassmateOf: one row per pair it links. | — |
 | Name | 按 subject label,接着是“ is classmate of ”,接着是object label 计算。 | _The row in words._ |
 | Subject | 一个已定义的属性。 | — |
@@ -545,45 +584,6 @@ _ƒ 表示计算列。_
 | Is Classmate of is Stated and in | 当以下全部成立:标志“stated”已设置且标志“classmate of is in”已设置时为真。 | _TRUE when this row states isClassmateOf and isClassmateOf is part of the ontology._ |
 | Conclusion Count | 按优先级确定:当标志“classmate of is concluded”已设置时取 1;其余情况取 0。 | _How many conclusions are counted on this row._ |
 | Stated Count | 按优先级确定:当标志“classmate of is stated and in”已设置时取 1;其余情况取 0。 | _How many facts this row states._ |
-
-| 术语 | 描述 | 补充说明 |
-|------|-------------|-------------------|
-| **Makes Home With Link** | makesHomeWith: one row per pair it links. | — |
-| Name | 按 subject label,接着是“ makes their home with ”,接着是object label 计算。 | _The row in words._ |
-| Subject | 一个已定义的属性。 | — |
-| Object | 一个已定义的属性。 | — |
-| Is Stated | 一个已定义的属性。 | — |
-| Reasoning | 一个已定义的属性。 | _The row of Reasoning this row reads its switches from._ |
-| Makes Home With is in | 当所关联的“reasoning”是“In”时为真。 | _Whether makesHomeWith is part of the ontology._ |
-| Makes Home With Stated Here | 当以下全部成立:标志“stated”已设置且标志“makes home with is in”已设置时为真。 | _TRUE when this row states makesHomeWith from Subject to Object._ |
-| Makes Home With From is Child At Home of Links Count | 与makes home with link相关的“is child at home of links”的数量。 | _How many rows of IsChildAtHomeOfLinks make makesHomeWith true between this row's two ends._ |
-| Makes Home With From is Child At Home of Paths Count | 与makes home with link相关的“is child at home of paths”的数量。 | _How many rows of IsChildAtHomeOfPaths make makesHomeWith true between this row's two ends._ |
-| Makes Home With From is Spouse At Home of Links Count | 与makes home with link相关的“is spouse at home of links”的数量。 | _How many rows of IsSpouseAtHomeOfLinks make makesHomeWith true between this row's two ends._ |
-| Makes Home With From is Spouse At Home of Paths Count | 与makes home with link相关的“is spouse at home of paths”的数量。 | _How many rows of IsSpouseAtHomeOfPaths make makesHomeWith true between this row's two ends._ |
-| Holds Directly | 当以下至少一项成立:标志“makes home with stated here”已设置、makes home with from is child at home of links count大于0、makes home with from is child at home of paths count大于0、makes home with from is spouse at home of links count大于0,或makes home with from is spouse at home of paths count大于0时为真。 | _TRUE when makesHomeWith holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over._ |
-| Makes Home With Closure | 一个已定义的属性。 | _The transitive closure of makesHomeWith: every pair joined by one or more direct links._ |
-| Makes Home With Reach Count | 与makes home with link相关的“vw makes home with links closure where holds directly”的数量。 | _1 when the closure of makesHomeWith joins this row's two ends, by any number of links._ |
-| Transitive is on | 当所关联的“reasoning”是“On”时为真。 | _Whether the rule is switched on. Transitive: a transitive property holds over any number of its links._ |
-| Makes Home With Holds | 当以下至少一项成立:标志“holds directly”已设置或以下全部成立:标志“transitive is on”已设置且makes home with reach count大于0时为真。 | _TRUE when makesHomeWith holds between this row's two ends: directly, or over any number of links when the Transitive rule is on._ |
-| Makes Home With is Concluded | 当以下全部成立:标志“makes home with holds”已设置且标志“stated”未设置时为真。 | _TRUE when makesHomeWith holds on this row and nobody stated it: a conclusion._ |
-| Subject Label | 所关联的“subject”的“name”。 | _The name of the individual the row begins at._ |
-| Object Label | 所关联的“object”的“name”。 | _The name of the individual the row ends at._ |
-| Makes Home With is Stated and in | 当以下全部成立:标志“stated”已设置且标志“makes home with is in”已设置时为真。 | _TRUE when this row states makesHomeWith and makesHomeWith is part of the ontology._ |
-| Conclusion Count | 按优先级确定:当标志“makes home with is concluded”已设置时取 1;其余情况取 0。 | _How many conclusions are counted on this row._ |
-| Stated Count | 按优先级确定:当标志“makes home with is stated and in”已设置时取 1;其余情况取 0。 | _How many facts this row states._ |
-
-<details open>
-<summary>示例数据</summary>
-
-| Name ƒ | Is Stated | Makes Home With is in ƒ | Makes Home With Stated Here ƒ | Makes Home With From is Child At Home of Links Count ƒ | Makes Home With From is Child At Home of Paths Count ƒ | Makes Home With From is Spouse At Home of Links Count ƒ | Makes Home With From is Spouse At Home of Paths Count ƒ | Holds Directly ƒ | Makes Home With Reach Count ƒ | Transitive is on ƒ | Makes Home With Holds ƒ | Makes Home With is Concluded ƒ | Subject Label ƒ | Object Label ƒ | Makes Home With is Stated and in ƒ | Conclusion Count ƒ | Stated Count ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara makes their home with Martin | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Martin | false | 0 | 0 |
-| Clara makes their home with Otto | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Clara | Otto | false | 0 | 0 |
-| Cleo makes their home with Ms. Carter | false | true | — | 0 | 0 | 0 | 0 | — | 0 | true | — | — | Cleo | Ms. Carter | false | 0 | 0 |
-
-_ƒ 表示计算列。_
-
-</details>
 
 | 术语 | 描述 | 补充说明 |
 |------|-------------|-------------------|
@@ -766,19 +766,19 @@ _ƒ 表示计算列。_
 | Disjoint is on | 一个已定义的属性。 | _Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction._ |
 | Attends is in | 一个已定义的属性。 | _Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Has Home is in | 一个已定义的属性。 | _Whether hasHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Home With is in | 一个已定义的属性。 | _Whether homeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Ancestor of is in | 一个已定义的属性。 | _Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Child At Home of is in | 一个已定义的属性。 | _Whether isChildAtHomeOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Child of is in | 一个已定义的属性。 | _Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Classmate of is in | 一个已定义的属性。 | _Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Friend of is in | 一个已定义的属性。 | _Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Grandparent of is in | 一个已定义的属性。 | _Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Parent of is in | 一个已定义的属性。 | _Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Sibling of is in | 一个已定义的属性。 | _Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Is Spouse At Home of is in | 一个已定义的属性。 | _Whether isSpouseAtHomeOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Is Spouse of is in | 一个已定义的属性。 | _Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Lives At is in | 一个已定义的属性。 | _Whether livesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
-| Makes Home With is in | 一个已定义的属性。 | _Whether makesHomeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Parent Home is in | 一个已定义的属性。 | _Whether parentHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Plays At is in | 一个已定义的属性。 | _Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
+| Spouse Home is in | 一个已定义的属性。 | _Whether spouseHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Teaches is in | 一个已定义的属性。 | _Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Teaches At is in | 一个已定义的属性。 | _Whether teachesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it._ |
 | Bandstand Class is in | 一个已定义的属性。 | _Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded._ |
@@ -805,13 +805,13 @@ _ƒ 表示计算列。_
 | Attends Links Stated Count | 与reasoning相关的所有“attends links”的“stated count”的总和。 | _How many facts this row states, over every row of AttendsLinks._ |
 | Has Home Links Conclusion Count | 与reasoning相关的所有“has home links”的“conclusion count”的总和。 | _How many conclusions are counted on this row, over every row of HasHomeLinks._ |
 | Has Home Links Stated Count | 与reasoning相关的所有“has home links”的“stated count”的总和。 | _How many facts this row states, over every row of HasHomeLinks._ |
+| Home With Links Conclusion Count | 与reasoning相关的所有“home with links”的“conclusion count”的总和。 | _How many conclusions are counted on this row, over every row of HomeWithLinks._ |
+| Home With Links Stated Count | 与reasoning相关的所有“home with links”的“stated count”的总和。 | _How many facts this row states, over every row of HomeWithLinks._ |
 | Individuals Conclusion Count | 与reasoning相关的所有“individuals”的“conclusion count”的总和。 | _How many conclusions are counted on this row, over every row of Individuals._ |
 | Individuals Contradiction Count | 与reasoning相关的所有“individuals”的“contradiction count”的总和。 | _How many contradictions this row shows, over every row of Individuals._ |
 | Individuals Stated Count | 与reasoning相关的所有“individuals”的“stated count”的总和。 | _How many facts this row states, over every row of Individuals._ |
 | Is Ancestor of Links Conclusion Count | 与reasoning相关的所有“is ancestor of links”的“conclusion count”的总和。 | _How many conclusions are counted on this row, over every row of IsAncestorOfLinks._ |
 | Is Ancestor of Links Stated Count | 与reasoning相关的所有“is ancestor of links”的“stated count”的总和。 | _How many facts this row states, over every row of IsAncestorOfLinks._ |
-| Is Child At Home of Links Conclusion Count | 与reasoning相关的所有“is child at home of links”的“conclusion count”的总和。 | _How many conclusions are counted on this row, over every row of IsChildAtHomeOfLinks._ |
-| Is Child At Home of Links Stated Count | 与reasoning相关的所有“is child at home of links”的“stated count”的总和。 | _How many facts this row states, over every row of IsChildAtHomeOfLinks._ |
 | Is Classmate of Links Conclusion Count | 与reasoning相关的所有“is classmate of links”的“conclusion count”的总和。 | _How many conclusions are counted on this row, over every row of IsClassmateOfLinks._ |
 | Is Classmate of Links Stated Count | 与reasoning相关的所有“is classmate of links”的“stated count”的总和。 | _How many facts this row states, over every row of IsClassmateOfLinks._ |
 | Is Friend of Links Conclusion Count | 与reasoning相关的所有“is friend of links”的“conclusion count”的总和。 | _How many conclusions are counted on this row, over every row of IsFriendOfLinks._ |
@@ -823,16 +823,16 @@ _ƒ 表示计算列。_
 | Is Parent of Links Stated Count | 与reasoning相关的所有“is parent of links”的“stated count”的总和。 | _How many facts this row states, over every row of IsParentOfLinks._ |
 | Is Sibling of Links Conclusion Count | 与reasoning相关的所有“is sibling of links”的“conclusion count”的总和。 | _How many conclusions are counted on this row, over every row of IsSiblingOfLinks._ |
 | Is Sibling of Links Stated Count | 与reasoning相关的所有“is sibling of links”的“stated count”的总和。 | _How many facts this row states, over every row of IsSiblingOfLinks._ |
-| Is Spouse At Home of Links Conclusion Count | 与reasoning相关的所有“is spouse at home of links”的“conclusion count”的总和。 | _How many conclusions are counted on this row, over every row of IsSpouseAtHomeOfLinks._ |
-| Is Spouse At Home of Links Stated Count | 与reasoning相关的所有“is spouse at home of links”的“stated count”的总和。 | _How many facts this row states, over every row of IsSpouseAtHomeOfLinks._ |
 | Is Spouse of Links Conclusion Count | 与reasoning相关的所有“is spouse of links”的“conclusion count”的总和。 | _How many conclusions are counted on this row, over every row of IsSpouseOfLinks._ |
 | Is Spouse of Links Stated Count | 与reasoning相关的所有“is spouse of links”的“stated count”的总和。 | _How many facts this row states, over every row of IsSpouseOfLinks._ |
 | Lives At Links Conclusion Count | 与reasoning相关的所有“lives at links”的“conclusion count”的总和。 | _How many conclusions are counted on this row, over every row of LivesAtLinks._ |
 | Lives At Links Stated Count | 与reasoning相关的所有“lives at links”的“stated count”的总和。 | _How many facts this row states, over every row of LivesAtLinks._ |
-| Makes Home With Links Conclusion Count | 与reasoning相关的所有“makes home with links”的“conclusion count”的总和。 | _How many conclusions are counted on this row, over every row of MakesHomeWithLinks._ |
-| Makes Home With Links Stated Count | 与reasoning相关的所有“makes home with links”的“stated count”的总和。 | _How many facts this row states, over every row of MakesHomeWithLinks._ |
+| Parent Home Links Conclusion Count | 与reasoning相关的所有“parent home links”的“conclusion count”的总和。 | _How many conclusions are counted on this row, over every row of ParentHomeLinks._ |
+| Parent Home Links Stated Count | 与reasoning相关的所有“parent home links”的“stated count”的总和。 | _How many facts this row states, over every row of ParentHomeLinks._ |
 | Plays At Links Conclusion Count | 与reasoning相关的所有“plays at links”的“conclusion count”的总和。 | _How many conclusions are counted on this row, over every row of PlaysAtLinks._ |
 | Plays At Links Stated Count | 与reasoning相关的所有“plays at links”的“stated count”的总和。 | _How many facts this row states, over every row of PlaysAtLinks._ |
+| Spouse Home Links Conclusion Count | 与reasoning相关的所有“spouse home links”的“conclusion count”的总和。 | _How many conclusions are counted on this row, over every row of SpouseHomeLinks._ |
+| Spouse Home Links Stated Count | 与reasoning相关的所有“spouse home links”的“stated count”的总和。 | _How many facts this row states, over every row of SpouseHomeLinks._ |
 | Teaches At Links Conclusion Count | 与reasoning相关的所有“teaches at links”的“conclusion count”的总和。 | _How many conclusions are counted on this row, over every row of TeachesAtLinks._ |
 | Teaches At Links Stated Count | 与reasoning相关的所有“teaches at links”的“stated count”的总和。 | _How many facts this row states, over every row of TeachesAtLinks._ |
 | Teaches Links Conclusion Count | 与reasoning相关的所有“teaches links”的“conclusion count”的总和。 | _How many conclusions are counted on this row, over every row of TeachesLinks._ |
@@ -851,8 +851,8 @@ _ƒ 表示计算列。_
 | School Member Count | Reasoning的“individuals”中是“School”的数量。 | _How many individuals are a School: stated, concluded or by its definition._ |
 | Student Member Count | Reasoning的“individuals”中是“Student”的数量。 | _How many individuals are a Student: stated, concluded or by its definition._ |
 | Teacher Member Count | Reasoning的“individuals”中是“Teacher”的数量。 | _How many individuals are a Teacher: stated, concluded or by its definition._ |
-| Count of Stated Facts | 按 attends links stated count加has home links stated count加individuals stated count加is ancestor of links stated count加is child at home of links stated count加is classmate of links stated count加is friend of links stated count加is grandparent of links stated count加is parent of links stated count加is sibling of links stated count加is spouse at home of links stated count加is spouse of links stated count加lives at links stated count加makes home with links stated count加plays at links stated count加teaches at links stated count加teaches links stated count 计算。 | _How many facts are stated._ |
-| Count of Conclusions | 按 attends links conclusion count加has home links conclusion count加individuals conclusion count加is ancestor of links conclusion count加is child at home of links conclusion count加is classmate of links conclusion count加is friend of links conclusion count加is grandparent of links conclusion count加is parent of links conclusion count加is sibling of links conclusion count加is spouse at home of links conclusion count加is spouse of links conclusion count加lives at links conclusion count加makes home with links conclusion count加plays at links conclusion count加teaches at links conclusion count加teaches links conclusion count 计算。 | _How many facts hold that nobody stated, each counted once._ |
+| Count of Stated Facts | 按 attends links stated count加has home links stated count加home with links stated count加individuals stated count加is ancestor of links stated count加is classmate of links stated count加is friend of links stated count加is grandparent of links stated count加is parent of links stated count加is sibling of links stated count加is spouse of links stated count加lives at links stated count加parent home links stated count加plays at links stated count加spouse home links stated count加teaches at links stated count加teaches links stated count 计算。 | _How many facts are stated._ |
+| Count of Conclusions | 按 attends links conclusion count加has home links conclusion count加home with links conclusion count加individuals conclusion count加is ancestor of links conclusion count加is classmate of links conclusion count加is friend of links conclusion count加is grandparent of links conclusion count加is parent of links conclusion count加is sibling of links conclusion count加is spouse of links conclusion count加lives at links conclusion count加parent home links conclusion count加plays at links conclusion count加spouse home links conclusion count加teaches at links conclusion count加teaches links conclusion count 计算。 | _How many facts hold that nobody stated, each counted once._ |
 | Count of Contradictions | 按 individuals contradiction count加is parent of links contradiction count 计算。 | _How many times two disjoint properties, or two disjoint classes, both hold._ |
 | Count of Violations | 按 0 计算。 | _How many times an irreflexive property holds of a thing and itself, or an asymmetric one both ways._ |
 | Is Consistent | 当以下全部成立:count of contradictions为0且count of violations为0时为真。 | _TRUE when nothing that must not hold does._ |
@@ -860,9 +860,9 @@ _ƒ 表示计算列。_
 <details open>
 <summary>示例数据</summary>
 
-| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child At Home of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse At Home of is in | Is Spouse of is in | Lives At is in | Makes Home With is in | Plays At is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Child At Home of Links Conclusion Count ƒ | Is Child At Home of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse At Home of Links Conclusion Count ƒ | Is Spouse At Home of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Makes Home With Links Conclusion Count ƒ | Makes Home With Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
+| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Home With is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Home With Links Conclusion Count ƒ | Home With Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | true | false | true | true | false | true | false | true | true | true | true | true | true | false | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T19:51:00+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 0 | 0 | 1 | 1 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 40 | 0 | 0 | true |
+| true | true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T19:59:27+00:00 | 3 | 0 | 4 | 0 | 8 | 0 | 0 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 40 | 0 | 0 | true |
 
 _ƒ 表示计算列。_
 
@@ -870,8 +870,8 @@ _ƒ 表示计算列。_
 
 | 术语 | 描述 | 补充说明 |
 |------|-------------|-------------------|
-| **Is Spouse At Home of Paths** | isSpouseAtHomeOf: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated. | — |
-| Name | 按 path start label,接着是“ is a spouse at home of ”,接着是path end label 计算。 | _The row in words._ |
+| **Spouse Home Path** | spouseHome: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated. | — |
+| Name | 按 path start label,接着是“ makes their home with their spouse ”,接着是path end label 计算。 | _The row in words._ |
 | Upper | 一个已定义的属性。 | _The row that makes isSpouseOf true._ |
 | Path Start | 所关联的“upper”的“subject”。 | _Where the path begins: who the isSpouseOf fact is said of._ |
 | Path End | 所关联的“upper”的“object”。 | _Where the path ends: what the isSpouseOf fact links to._ |
@@ -880,22 +880,56 @@ _ƒ 表示计算列。_
 | Meets | 当path start不为path end时为真。 | _Whether the path does not come back to where it began._ |
 | Chain is on | 当所关联的“reasoning”是“On”时为真。 | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
 | Start is Has No Home Stated | 当所关联的“path start”是“Has No Home Stated”时为真。 | _Whether the individual the path begins at (PathStart) is a HasNoHomeStated: the chain is from it._ |
-| Holds | 当以下全部成立:标志“meets”已设置、标志“chain is on”已设置、标志“upper holds”已设置,且标志“start is has no home stated”已设置时为真。 | _TRUE when this path makes isSpouseAtHomeOf true from PathStart to PathEnd: the isSpouseOf fact holds, it begins at a HasNoHomeStated, and the Property chain rule is on._ |
-| Is Spouse At Home of is in | 当所关联的“reasoning”是“Spouse At Home of is in”时为真。 | _Whether isSpouseAtHomeOf is part of the ontology._ |
-| Is Spouse At Home of Holds | 当以下全部成立:标志“holds”已设置且标志“spouse at home of is in”已设置时为真。 | _TRUE when this row states isSpouseAtHomeOf from PathStart to PathEnd._ |
-| Makes Home With is in | 当所关联的“reasoning”是“In”时为真。 | _Whether makesHomeWith is part of the ontology._ |
+| Holds | 当以下全部成立:标志“meets”已设置、标志“chain is on”已设置、标志“upper holds”已设置,且标志“start is has no home stated”已设置时为真。 | _TRUE when this path makes spouseHome true from PathStart to PathEnd: the isSpouseOf fact holds, it begins at a HasNoHomeStated, and the Property chain rule is on._ |
+| Spouse Home is in | 当所关联的“reasoning”是“In”时为真。 | _Whether spouseHome is part of the ontology._ |
+| Spouse Home Holds | 当以下全部成立:标志“holds”已设置且标志“spouse home is in”已设置时为真。 | _TRUE when this row states spouseHome from PathStart to PathEnd._ |
+| Home With is in | 当所关联的“reasoning”是“In”时为真。 | _Whether homeWith is part of the ontology._ |
 | Subproperty is on | 当所关联的“reasoning”是“On”时为真。 | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Makes Home With Holds | 当以下全部成立:标志“holds”已设置、标志“spouse at home of is in”已设置、标志“makes home with is in”已设置、标志“subproperty is on”已设置,且path start不为path end时为真。 | _TRUE when this row makes makesHomeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
+| Home With Holds | 当以下全部成立:标志“holds”已设置、标志“home with is in”已设置、标志“spouse home is in”已设置、标志“subproperty is on”已设置,且path start不为path end时为真。 | _TRUE when this row makes homeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
 | Path Start Label | 所关联的“upper”的“subject label”。 | _The name of the individual the path begins at._ |
 | Path End Label | 所关联的“upper”的“object label”。 | _The name of the individual the path ends at._ |
 
 <details open>
 <summary>示例数据</summary>
 
-| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Has No Home Stated ƒ | Holds ƒ | Is Spouse At Home of is in ƒ | Is Spouse At Home of Holds ƒ | Makes Home With is in ƒ | Subproperty is on ƒ | Makes Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
+| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Has No Home Stated ƒ | Holds ƒ | Spouse Home is in ƒ | Spouse Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Clara is a spouse at home of Martin | Clara | Martin | true | true | true | — | — | true | — | true | true | — | Clara | Martin |
-| Martin is a spouse at home of Clara | Martin | Clara | true | true | true | — | — | true | — | true | true | — | Martin | Clara |
+| Clara makes their home with their spouse Martin | Clara | Martin | true | true | true | — | — | true | — | true | true | — | Clara | Martin |
+| Martin makes their home with their spouse Clara | Martin | Clara | true | true | true | — | — | true | — | true | true | — | Martin | Clara |
+
+_ƒ 表示计算列。_
+
+</details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **Parent Home Path** | parentHome: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome. | — |
+| Name | 按 path start label,接着是“ makes their home with their parent ”,接着是path end label 计算。 | _The row in words._ |
+| Upper | 一个已定义的属性。 | _The row that makes isChildOf true._ |
+| Path Start | 所关联的“upper”的“object”。 | _Where the path begins: who the isChildOf fact is said of._ |
+| Path End | 所关联的“upper”的“subject”。 | _Where the path ends: what the isChildOf fact links to._ |
+| Upper Holds | 当所关联的“upper”是“Child of Holds Reversed”时为真。 | _Whether the isChildOf fact holds._ |
+| Reasoning | 一个已定义的属性。 | _The row of Reasoning this row reads its switches from._ |
+| Meets | 当path start不为path end时为真。 | _Whether the path does not come back to where it began._ |
+| Chain is on | 当所关联的“reasoning”是“On”时为真。 | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
+| Start is Child At Home | 当所关联的“path start”是“Child At Home”时为真。 | _Whether the individual the path begins at (PathStart) is a ChildAtHome: the chain is from it._ |
+| Holds | 当以下全部成立:标志“meets”已设置、标志“chain is on”已设置、标志“upper holds”已设置,且标志“start is child at home”已设置时为真。 | _TRUE when this path makes parentHome true from PathStart to PathEnd: the isChildOf fact holds, it begins at a ChildAtHome, and the Property chain rule is on._ |
+| Parent Home is in | 当所关联的“reasoning”是“In”时为真。 | _Whether parentHome is part of the ontology._ |
+| Parent Home Holds | 当以下全部成立:标志“holds”已设置且标志“parent home is in”已设置时为真。 | _TRUE when this row states parentHome from PathStart to PathEnd._ |
+| Home With is in | 当所关联的“reasoning”是“In”时为真。 | _Whether homeWith is part of the ontology._ |
+| Subproperty is on | 当所关联的“reasoning”是“On”时为真。 | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
+| Home With Holds | 当以下全部成立:标志“holds”已设置、标志“home with is in”已设置、标志“parent home is in”已设置、标志“subproperty is on”已设置,且path start不为path end时为真。 | _TRUE when this row makes homeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
+| Path Start Label | 所关联的“upper”的“object label”。 | _The name of the individual the path begins at._ |
+| Path End Label | 所关联的“upper”的“subject label”。 | _The name of the individual the path ends at._ |
+
+<details open>
+<summary>示例数据</summary>
+
+| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Child At Home ƒ | Holds ƒ | Parent Home is in ƒ | Parent Home Holds ƒ | Home With is in ƒ | Subproperty is on ƒ | Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Donny makes their home with their parent Martin | Donny | Martin | true | true | true | — | — | true | — | true | true | — | Donny | Martin |
+| Cleo makes their home with their parent Ms. Carter | Cleo | MsCarter | true | true | true | — | — | true | — | true | true | — | Cleo | Ms. Carter |
+| Rory makes their home with their parent Ms. Carter | Rory | MsCarter | true | true | true | — | — | true | — | true | true | — | Rory | Ms. Carter |
 
 _ƒ 表示计算列。_
 
@@ -936,49 +970,15 @@ _ƒ 表示计算列。_
 
 | 术语 | 描述 | 补充说明 |
 |------|-------------|-------------------|
-| **Is Child At Home of Paths** | isChildAtHomeOf: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome. | — |
-| Name | 按 path start label,接着是“ is a child at home of ”,接着是path end label 计算。 | _The row in words._ |
-| Upper | 一个已定义的属性。 | _The row that makes isChildOf true._ |
-| Path Start | 所关联的“upper”的“object”。 | _Where the path begins: who the isChildOf fact is said of._ |
-| Path End | 所关联的“upper”的“subject”。 | _Where the path ends: what the isChildOf fact links to._ |
-| Upper Holds | 当所关联的“upper”是“Child of Holds Reversed”时为真。 | _Whether the isChildOf fact holds._ |
-| Reasoning | 一个已定义的属性。 | _The row of Reasoning this row reads its switches from._ |
-| Meets | 当path start不为path end时为真。 | _Whether the path does not come back to where it began._ |
-| Chain is on | 当所关联的“reasoning”是“On”时为真。 | _Whether the rule is switched on. Property chain: a property follows from one link then another._ |
-| Start is Child At Home | 当所关联的“path start”是“Child At Home”时为真。 | _Whether the individual the path begins at (PathStart) is a ChildAtHome: the chain is from it._ |
-| Holds | 当以下全部成立:标志“meets”已设置、标志“chain is on”已设置、标志“upper holds”已设置,且标志“start is child at home”已设置时为真。 | _TRUE when this path makes isChildAtHomeOf true from PathStart to PathEnd: the isChildOf fact holds, it begins at a ChildAtHome, and the Property chain rule is on._ |
-| Is Child At Home of is in | 当所关联的“reasoning”是“Child At Home of is in”时为真。 | _Whether isChildAtHomeOf is part of the ontology._ |
-| Is Child At Home of Holds | 当以下全部成立:标志“holds”已设置且标志“child at home of is in”已设置时为真。 | _TRUE when this row states isChildAtHomeOf from PathStart to PathEnd._ |
-| Makes Home With is in | 当所关联的“reasoning”是“In”时为真。 | _Whether makesHomeWith is part of the ontology._ |
-| Subproperty is on | 当所关联的“reasoning”是“On”时为真。 | _Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of._ |
-| Makes Home With Holds | 当以下全部成立:标志“holds”已设置、标志“child at home of is in”已设置、标志“makes home with is in”已设置、标志“subproperty is on”已设置,且path start不为path end时为真。 | _TRUE when this row makes makesHomeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty._ |
-| Path Start Label | 所关联的“upper”的“object label”。 | _The name of the individual the path begins at._ |
-| Path End Label | 所关联的“upper”的“subject label”。 | _The name of the individual the path ends at._ |
-
-<details open>
-<summary>示例数据</summary>
-
-| Name ƒ | Path Start ƒ | Path End ƒ | Upper Holds ƒ | Meets ƒ | Chain is on ƒ | Start is Child At Home ƒ | Holds ƒ | Is Child At Home of is in ƒ | Is Child At Home of Holds ƒ | Makes Home With is in ƒ | Subproperty is on ƒ | Makes Home With Holds ƒ | Path Start Label ƒ | Path End Label ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Donny is a child at home of Martin | Donny | Martin | true | true | true | — | — | true | — | true | true | — | Donny | Martin |
-| Cleo is a child at home of Ms. Carter | Cleo | MsCarter | true | true | true | — | — | true | — | true | true | — | Cleo | Ms. Carter |
-| Rory is a child at home of Ms. Carter | Rory | MsCarter | true | true | true | — | — | true | — | true | true | — | Rory | Ms. Carter |
-
-_ƒ 表示计算列。_
-
-</details>
-
-| 术语 | 描述 | 补充说明 |
-|------|-------------|-------------------|
-| **Lives At Path** | livesAt: every pair of rows that meet, a makesHomeWith fact then a hasHome fact. A path holds when both do. | — |
+| **Lives At Path** | livesAt: every pair of rows that meet, a homeWith fact then a hasHome fact. A path holds when both do. | — |
 | Name | 按 path start label,接着是“ lives at ”,接着是path end label,接着是“ through ”,接着是middle label 计算。 | _The row in words._ |
-| Upper | 一个已定义的属性。 | _The row that makes makesHomeWith true._ |
+| Upper | 一个已定义的属性。 | _The row that makes homeWith true._ |
 | Lower | 一个已定义的属性。 | _The row that makes hasHome true._ |
-| Path Start | 所关联的“upper”的“subject”。 | _Where the path begins: who the makesHomeWith fact is said of._ |
-| Middle | 所关联的“upper”的“object”。 | _Where the makesHomeWith fact ends._ |
+| Path Start | 所关联的“upper”的“subject”。 | _Where the path begins: who the homeWith fact is said of._ |
+| Middle | 所关联的“upper”的“object”。 | _Where the homeWith fact ends._ |
 | Lower Start | 所关联的“lower”的“subject”。 | _Where the hasHome fact begins._ |
 | Path End | 所关联的“lower”的“object”。 | _Where the path ends: what the hasHome fact links to._ |
-| Upper Holds | 当所关联的“upper”是“Makes Home With Holds”时为真。 | _Whether the makesHomeWith fact holds._ |
+| Upper Holds | 当所关联的“upper”是“Home With Holds”时为真。 | _Whether the homeWith fact holds._ |
 | Lower Holds | 当所关联的“lower”具有“Home Holds”时为真。 | _Whether the hasHome fact holds._ |
 | Reasoning | 一个已定义的属性。 | _The row of Reasoning this row reads its switches from._ |
 | Meets | 当以下全部成立:middle为lower start且path start不为path end时为真。 | _Whether the first fact ends where the second begins, and the path does not come back to where it began._ |
@@ -1046,7 +1046,7 @@ _ƒ 表示计算列。_
 |---|---|---|---|---|---|---|---|---|---|
 | link | attends | attends | AttendsLinks | Subject | Object | AttendsHolds | IsStated | AttendsIsConcluded | — |
 | link | hasHome | has home | HasHomeLinks | Subject | Object | HasHomeHolds | IsStated | HasHomeIsConcluded | — |
-| link | isAncestorOf | is ancestor of | IsAncestorOfLinks | Subject | Object | IsAncestorOfHolds | IsStated | IsAncestorOfIsConcluded | inverse, subproperty, transitive |
+| link | homeWith | makes their home with | HomeWithLinks | Subject | Object | HomeWithHolds | IsStated | HomeWithIsConcluded | chain, subproperty, transitive |
 
 </details>
 
@@ -1114,20 +1114,20 @@ _ƒ 表示计算列。_
 - **is spouse of links**可引用一个**individual**
 - **attends link**可引用一个**individual**
 - **is ancestor of links**可引用一个**individual**
-- **is child at home of links**可引用一个**individual**
-- **is spouse at home of links**可引用一个**individual**
 - **lives at link**可引用一个**individual**
+- **parent home link**可引用一个**individual**
+- **spouse home link**可引用一个**individual**
 - **is grandparent of links**可引用一个**individual**
 - **is sibling of links**可引用一个**individual**
 - **teaches at link**可引用一个**individual**
+- **home with link**可引用一个**individual**
 - **is classmate of links**可引用一个**individual**
-- **makes home with link**可引用一个**individual**
 - **plays at link**可引用一个**individual**
 - **teaches link**可引用一个**individual**
-- **is spouse at home of paths**可引用一个**is spouse of links**
+- **spouse home path**可引用一个**is spouse of links**
+- **parent home path**可引用一个**is parent of links**
 - **is grandparent of paths**可引用一个**is parent of links**
-- **is child at home of paths**可引用一个**is parent of links**
-- **lives at path**可引用一个**makes home with link**
+- **lives at path**可引用一个**home with link**
 - **lives at path**可引用一个**has home link**
 - **teaches at path**可引用一个**teaches link**
 - **teaches at path**可引用一个**attends link**
@@ -1145,14 +1145,14 @@ _可达性规则是传递闭包:该关系不仅直接成立,也经由同一关�
   - 可达对的**跳数距离**是这类链条中最短者的长度
     (直接断言的边为 1)。
   - _The transitive closure of isAncestorOf: every pair joined by one or more direct links._
-- **Makes Home With Closure** —— 一个makes home with link可经由关系 **makes home with** 从另一个makes home with link到达
-  当第二个可以从第一个出发,沿一条或多条 **makes home with** 边到达时
+- **Home With Closure** —— 一个home with link可经由关系 **home with** 从另一个home with link到达
+  当第二个可以从第一个出发,沿一条或多条 **home with** 边到达时
   (从其subject到其object),无论是直接断言还是传递到达。
-  - 当一条边直接存在于makes home with links中时,它是**断言的**;当没有直接边表述它,
+  - 当一条边直接存在于home with links中时,它是**断言的**;当没有直接边表述它,
     但它可由断言边的链条推出时,它是**推断的**。
   - 可达对的**跳数距离**是这类链条中最短者的长度
     (直接断言的边为 1)。
-  - _The transitive closure of makesHomeWith: every pair joined by one or more direct links._
+  - _The transitive closure of homeWith: every pair joined by one or more direct links._
 
 ## 3 操作性规则
 
@@ -1340,46 +1340,46 @@ _所有语句都表达业务领域中的真理;它们既不是过程,也不是�
 | **DR-169 Is Ancestor of is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“ancestor of is in”已设置时,is ancestor of links被视为“Ancestor of is Stated and in”。 |
 | **DR-170 Conclusion Count** | Is ancestor of links的“conclusion count”按以下优先级确定:<br>1. 当标志“ancestor of is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
 | **DR-171 Stated Count** | Is ancestor of links的“stated count”按以下优先级确定:<br>1. 当标志“ancestor of is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-172 Name** | is child at home of links的“name”按 subject label,接着是“ is a child at home of ”,接着是object label 计算。 |
-| **DR-173 Is Child At Home of is in** | is child at home of links的“is child at home of is in”在所关联的“reasoning”是“Child At Home of is in”时为真。 |
-| **DR-174 Is Child At Home of Stated Here** | 当以下全部成立:标志“stated”已设置且标志“child at home of is in”已设置时,is child at home of links被视为“Child At Home of Stated Here”。 |
-| **DR-175 Is Child At Home of From is Child At Home of Paths Count** | is child at home of links的“is child at home of from is child at home of paths count”为 与is child at home of links相关的“is child at home of paths”的数量。 |
-| **DR-176 Is Child At Home of Holds** | 当以下至少一项成立:标志“child at home of stated here”已设置或is child at home of from is child at home of paths count大于0时,is child at home of links被视为“Child At Home of Holds”。 |
-| **DR-177 Makes Home With is in** | is child at home of links的“makes home with is in”在所关联的“reasoning”是“In”时为真。 |
-| **DR-178 Subproperty is on** | is child at home of links的“subproperty is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-179 Makes Home With Holds** | 当以下全部成立:标志“stated”已设置、标志“child at home of is in”已设置、标志“makes home with is in”已设置、标志“subproperty is on”已设置,且subject不为object时,is child at home of links被视为满足“Home With Holds”。 |
-| **DR-180 Is Child At Home of is Concluded** | 当以下全部成立:标志“child at home of holds”已设置且标志“stated”未设置时,is child at home of links被视为“Child At Home of is Concluded”。 |
-| **DR-181 Subject Label** | is child at home of links的“subject label”是所关联的“subject”的“name”。 |
-| **DR-182 Object Label** | is child at home of links的“object label”是所关联的“object”的“name”。 |
-| **DR-183 Is Child At Home of is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“child at home of is in”已设置时,is child at home of links被视为“Child At Home of is Stated and in”。 |
-| **DR-184 Conclusion Count** | Is child at home of links的“conclusion count”按以下优先级确定:<br>1. 当标志“child at home of is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-185 Stated Count** | Is child at home of links的“stated count”按以下优先级确定:<br>1. 当标志“child at home of is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-186 Name** | is spouse at home of links的“name”按 subject label,接着是“ is a spouse at home of ”,接着是object label 计算。 |
-| **DR-187 Is Spouse At Home of is in** | is spouse at home of links的“is spouse at home of is in”在所关联的“reasoning”是“Spouse At Home of is in”时为真。 |
-| **DR-188 Is Spouse At Home of Stated Here** | 当以下全部成立:标志“stated”已设置且标志“spouse at home of is in”已设置时,is spouse at home of links被视为“Spouse At Home of Stated Here”。 |
-| **DR-189 Is Spouse At Home of From is Spouse At Home of Paths Count** | is spouse at home of links的“is spouse at home of from is spouse at home of paths count”为 与is spouse at home of links相关的“is spouse at home of paths”的数量。 |
-| **DR-190 Is Spouse At Home of Holds** | 当以下至少一项成立:标志“spouse at home of stated here”已设置或is spouse at home of from is spouse at home of paths count大于0时,is spouse at home of links被视为“Spouse At Home of Holds”。 |
-| **DR-191 Makes Home With is in** | is spouse at home of links的“makes home with is in”在所关联的“reasoning”是“In”时为真。 |
-| **DR-192 Subproperty is on** | is spouse at home of links的“subproperty is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-193 Makes Home With Holds** | 当以下全部成立:标志“stated”已设置、标志“spouse at home of is in”已设置、标志“makes home with is in”已设置、标志“subproperty is on”已设置,且subject不为object时,is spouse at home of links被视为满足“Home With Holds”。 |
-| **DR-194 Is Spouse At Home of is Concluded** | 当以下全部成立:标志“spouse at home of holds”已设置且标志“stated”未设置时,is spouse at home of links被视为“Spouse At Home of is Concluded”。 |
-| **DR-195 Subject Label** | is spouse at home of links的“subject label”是所关联的“subject”的“name”。 |
-| **DR-196 Object Label** | is spouse at home of links的“object label”是所关联的“object”的“name”。 |
-| **DR-197 Is Spouse At Home of is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“spouse at home of is in”已设置时,is spouse at home of links被视为“Spouse At Home of is Stated and in”。 |
-| **DR-198 Conclusion Count** | Is spouse at home of links的“conclusion count”按以下优先级确定:<br>1. 当标志“spouse at home of is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-199 Stated Count** | Is spouse at home of links的“stated count”按以下优先级确定:<br>1. 当标志“spouse at home of is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-200 Name** | lives at link的“name”按 subject label,接着是“ lives at ”,接着是object label 计算。 |
-| **DR-201 Lives At is in** | lives at link的“lives at is in”在所关联的“reasoning”是“In”时为真。 |
-| **DR-202 Lives At Stated Here** | 当以下全部成立:标志“stated”已设置且标志“lives at is in”已设置时,lives at link被视为满足“At Stated Here”。 |
-| **DR-203 Lives At From Has Home Links Count** | lives at link的“lives at from has home links count”为 与lives at link相关的“has home links”的数量。 |
-| **DR-204 Lives At From Lives At Paths Count** | lives at link的“lives at from lives at paths count”为 与lives at link相关的“lives at paths”的数量。 |
-| **DR-205 Lives At Holds** | 当以下至少一项成立:标志“lives at stated here”已设置、lives at from has home links count大于0,或lives at from lives at paths count大于0时,lives at link被视为满足“At Holds”。 |
-| **DR-206 Lives At is Concluded** | 当以下全部成立:标志“lives at holds”已设置且标志“stated”未设置时,lives at link被视为满足“At is Concluded”。 |
-| **DR-207 Subject Label** | lives at link的“subject label”是所关联的“subject”的“name”。 |
-| **DR-208 Object Label** | lives at link的“object label”是所关联的“object”的“name”。 |
-| **DR-209 Lives At is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“lives at is in”已设置时,lives at link被视为满足“At is Stated and in”。 |
-| **DR-210 Conclusion Count** | Lives at link的“conclusion count”按以下优先级确定:<br>1. 当标志“lives at is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-211 Stated Count** | Lives at link的“stated count”按以下优先级确定:<br>1. 当标志“lives at is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-172 Name** | lives at link的“name”按 subject label,接着是“ lives at ”,接着是object label 计算。 |
+| **DR-173 Lives At is in** | lives at link的“lives at is in”在所关联的“reasoning”是“In”时为真。 |
+| **DR-174 Lives At Stated Here** | 当以下全部成立:标志“stated”已设置且标志“lives at is in”已设置时,lives at link被视为满足“At Stated Here”。 |
+| **DR-175 Lives At From Has Home Links Count** | lives at link的“lives at from has home links count”为 与lives at link相关的“has home links”的数量。 |
+| **DR-176 Lives At From Lives At Paths Count** | lives at link的“lives at from lives at paths count”为 与lives at link相关的“lives at paths”的数量。 |
+| **DR-177 Lives At Holds** | 当以下至少一项成立:标志“lives at stated here”已设置、lives at from has home links count大于0,或lives at from lives at paths count大于0时,lives at link被视为满足“At Holds”。 |
+| **DR-178 Lives At is Concluded** | 当以下全部成立:标志“lives at holds”已设置且标志“stated”未设置时,lives at link被视为满足“At is Concluded”。 |
+| **DR-179 Subject Label** | lives at link的“subject label”是所关联的“subject”的“name”。 |
+| **DR-180 Object Label** | lives at link的“object label”是所关联的“object”的“name”。 |
+| **DR-181 Lives At is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“lives at is in”已设置时,lives at link被视为满足“At is Stated and in”。 |
+| **DR-182 Conclusion Count** | Lives at link的“conclusion count”按以下优先级确定:<br>1. 当标志“lives at is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-183 Stated Count** | Lives at link的“stated count”按以下优先级确定:<br>1. 当标志“lives at is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-184 Name** | parent home link的“name”按 subject label,接着是“ makes their home with their parent ”,接着是object label 计算。 |
+| **DR-185 Parent Home is in** | parent home link的“parent home is in”在所关联的“reasoning”是“In”时为真。 |
+| **DR-186 Parent Home Stated Here** | 当以下全部成立:标志“stated”已设置且标志“parent home is in”已设置时,parent home link被标记为“Parent Home Stated Here”。 |
+| **DR-187 Parent Home From Parent Home Paths Count** | parent home link的“parent home from parent home paths count”为 与parent home link相关的“parent home paths”的数量。 |
+| **DR-188 Parent Home Holds** | 当以下至少一项成立:标志“parent home stated here”已设置或parent home from parent home paths count大于0时,parent home link被标记为“Parent Home Holds”。 |
+| **DR-189 Home With is in** | parent home link的“home with is in”在所关联的“reasoning”是“In”时为真。 |
+| **DR-190 Subproperty is on** | parent home link的“subproperty is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-191 Home With Holds** | 当以下全部成立:标志“stated”已设置、标志“home with is in”已设置、标志“parent home is in”已设置、标志“subproperty is on”已设置,且subject不为object时,parent home link被标记为“Home With Holds”。 |
+| **DR-192 Parent Home is Concluded** | 当以下全部成立:标志“parent home holds”已设置且标志“stated”未设置时,parent home link被标记为“Parent Home is Concluded”。 |
+| **DR-193 Subject Label** | parent home link的“subject label”是所关联的“subject”的“name”。 |
+| **DR-194 Object Label** | parent home link的“object label”是所关联的“object”的“name”。 |
+| **DR-195 Parent Home is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“parent home is in”已设置时,parent home link被标记为“Parent Home is Stated and in”。 |
+| **DR-196 Conclusion Count** | Parent home link的“conclusion count”按以下优先级确定:<br>1. 当标志“parent home is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-197 Stated Count** | Parent home link的“stated count”按以下优先级确定:<br>1. 当标志“parent home is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-198 Name** | spouse home link的“name”按 subject label,接着是“ makes their home with their spouse ”,接着是object label 计算。 |
+| **DR-199 Spouse Home is in** | spouse home link的“spouse home is in”在所关联的“reasoning”是“In”时为真。 |
+| **DR-200 Spouse Home Stated Here** | 当以下全部成立:标志“stated”已设置且标志“spouse home is in”已设置时,spouse home link被标记为“Spouse Home Stated Here”。 |
+| **DR-201 Spouse Home From Spouse Home Paths Count** | spouse home link的“spouse home from spouse home paths count”为 与spouse home link相关的“spouse home paths”的数量。 |
+| **DR-202 Spouse Home Holds** | 当以下至少一项成立:标志“spouse home stated here”已设置或spouse home from spouse home paths count大于0时,spouse home link被标记为“Spouse Home Holds”。 |
+| **DR-203 Home With is in** | spouse home link的“home with is in”在所关联的“reasoning”是“In”时为真。 |
+| **DR-204 Subproperty is on** | spouse home link的“subproperty is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-205 Home With Holds** | 当以下全部成立:标志“stated”已设置、标志“home with is in”已设置、标志“spouse home is in”已设置、标志“subproperty is on”已设置,且subject不为object时,spouse home link被标记为“Home With Holds”。 |
+| **DR-206 Spouse Home is Concluded** | 当以下全部成立:标志“spouse home holds”已设置且标志“stated”未设置时,spouse home link被标记为“Spouse Home is Concluded”。 |
+| **DR-207 Subject Label** | spouse home link的“subject label”是所关联的“subject”的“name”。 |
+| **DR-208 Object Label** | spouse home link的“object label”是所关联的“object”的“name”。 |
+| **DR-209 Spouse Home is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“spouse home is in”已设置时,spouse home link被标记为“Spouse Home is Stated and in”。 |
+| **DR-210 Conclusion Count** | Spouse home link的“conclusion count”按以下优先级确定:<br>1. 当标志“spouse home is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-211 Stated Count** | Spouse home link的“stated count”按以下优先级确定:<br>1. 当标志“spouse home is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
 | **DR-212 Name** | is grandparent of links的“name”按 subject label,接着是“ is grandparent of ”,接着是object label 计算。 |
 | **DR-213 Is Grandparent of is in** | is grandparent of links的“is grandparent of is in”在所关联的“reasoning”是“Grandparent of is in”时为真。 |
 | **DR-214 Is Grandparent of Stated Here** | 当以下全部成立:标志“stated”已设置且标志“grandparent of is in”已设置时,is grandparent of links被视为“Grandparent of Stated Here”。 |
@@ -1415,36 +1415,36 @@ _所有语句都表达业务领域中的真理;它们既不是过程,也不是�
 | **DR-244 Teaches At is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“teaches at is in”已设置时,teaches at link被视为满足“At is Stated and in”。 |
 | **DR-245 Conclusion Count** | Teaches at link的“conclusion count”按以下优先级确定:<br>1. 当标志“teaches at is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
 | **DR-246 Stated Count** | Teaches at link的“stated count”按以下优先级确定:<br>1. 当标志“teaches at is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-247 Name** | is classmate of links的“name”按 subject label,接着是“ is classmate of ”,接着是object label 计算。 |
-| **DR-248 Is Classmate of is in** | is classmate of links的“is classmate of is in”在所关联的“reasoning”是“Classmate of is in”时为真。 |
-| **DR-249 Is Classmate of Stated Here** | 当以下全部成立:标志“stated”已设置且标志“classmate of is in”已设置时,is classmate of links被视为“Classmate of Stated Here”。 |
-| **DR-250 Symmetric is on** | is classmate of links的“symmetric is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-251 Is Classmate of Holds Reversed** | 当以下全部成立:标志“stated”已设置、标志“classmate of is in”已设置、标志“symmetric is on”已设置,且subject不为object时,is classmate of links被视为“Classmate of Holds Reversed”。 |
-| **DR-252 Is Classmate of From is Classmate of Links Reversed Count** | is classmate of links的“is classmate of from is classmate of links reversed count”为 与is classmate of links相关的“is classmate of links”的数量。 |
-| **DR-253 Is Classmate of Holds** | 当以下至少一项成立:标志“classmate of stated here”已设置或is classmate of from is classmate of links reversed count大于0时,is classmate of links被视为“Classmate of Holds”。 |
-| **DR-254 Is Classmate of is Concluded** | 当以下全部成立:标志“classmate of holds”已设置且标志“stated”未设置时,is classmate of links被视为“Classmate of is Concluded”。 |
-| **DR-255 Subject Label** | is classmate of links的“subject label”是所关联的“subject”的“name”。 |
-| **DR-256 Object Label** | is classmate of links的“object label”是所关联的“object”的“name”。 |
-| **DR-257 Is Classmate of is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“classmate of is in”已设置时,is classmate of links被视为“Classmate of is Stated and in”。 |
-| **DR-258 Conclusion Count** | Is classmate of links的“conclusion count”按以下优先级确定:<br>1. 当标志“classmate of is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-259 Stated Count** | Is classmate of links的“stated count”按以下优先级确定:<br>1. 当标志“classmate of is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-260 Name** | makes home with link的“name”按 subject label,接着是“ makes their home with ”,接着是object label 计算。 |
-| **DR-261 Makes Home With is in** | makes home with link的“makes home with is in”在所关联的“reasoning”是“In”时为真。 |
-| **DR-262 Makes Home With Stated Here** | 当以下全部成立:标志“stated”已设置且标志“makes home with is in”已设置时,makes home with link被视为满足“Home With Stated Here”。 |
-| **DR-263 Makes Home With From is Child At Home of Links Count** | makes home with link的“makes home with from is child at home of links count”为 与makes home with link相关的“is child at home of links”的数量。 |
-| **DR-264 Makes Home With From is Child At Home of Paths Count** | makes home with link的“makes home with from is child at home of paths count”为 与makes home with link相关的“is child at home of paths”的数量。 |
-| **DR-265 Makes Home With From is Spouse At Home of Links Count** | makes home with link的“makes home with from is spouse at home of links count”为 与makes home with link相关的“is spouse at home of links”的数量。 |
-| **DR-266 Makes Home With From is Spouse At Home of Paths Count** | makes home with link的“makes home with from is spouse at home of paths count”为 与makes home with link相关的“is spouse at home of paths”的数量。 |
-| **DR-267 Holds Directly** | 当以下至少一项成立:标志“makes home with stated here”已设置、makes home with from is child at home of links count大于0、makes home with from is child at home of paths count大于0、makes home with from is spouse at home of links count大于0,或makes home with from is spouse at home of paths count大于0时,makes home with link被视为满足“Directly”。 |
-| **DR-268 Makes Home With Reach Count** | makes home with link的“makes home with reach count”为 与makes home with link相关的“vw makes home with links closure where holds directly”的数量。 |
-| **DR-269 Transitive is on** | makes home with link的“transitive is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-270 Makes Home With Holds** | 当以下至少一项成立:标志“holds directly”已设置或以下全部成立:标志“transitive is on”已设置且makes home with reach count大于0时,makes home with link被视为满足“Home With Holds”。 |
-| **DR-271 Makes Home With is Concluded** | 当以下全部成立:标志“makes home with holds”已设置且标志“stated”未设置时,makes home with link被视为满足“Home With is Concluded”。 |
-| **DR-272 Subject Label** | makes home with link的“subject label”是所关联的“subject”的“name”。 |
-| **DR-273 Object Label** | makes home with link的“object label”是所关联的“object”的“name”。 |
-| **DR-274 Makes Home With is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“makes home with is in”已设置时,makes home with link被视为满足“Home With is Stated and in”。 |
-| **DR-275 Conclusion Count** | Makes home with link的“conclusion count”按以下优先级确定:<br>1. 当标志“makes home with is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
-| **DR-276 Stated Count** | Makes home with link的“stated count”按以下优先级确定:<br>1. 当标志“makes home with is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-247 Name** | home with link的“name”按 subject label,接着是“ makes their home with ”,接着是object label 计算。 |
+| **DR-248 Home With is in** | home with link的“home with is in”在所关联的“reasoning”是“In”时为真。 |
+| **DR-249 Home With Stated Here** | 当以下全部成立:标志“stated”已设置且标志“home with is in”已设置时,home with link被标记为“Home With Stated Here”。 |
+| **DR-250 Home With From Parent Home Links Count** | home with link的“home with from parent home links count”为 与home with link相关的“parent home links”的数量。 |
+| **DR-251 Home With From Parent Home Paths Count** | home with link的“home with from parent home paths count”为 与home with link相关的“parent home paths”的数量。 |
+| **DR-252 Home With From Spouse Home Links Count** | home with link的“home with from spouse home links count”为 与home with link相关的“spouse home links”的数量。 |
+| **DR-253 Home With From Spouse Home Paths Count** | home with link的“home with from spouse home paths count”为 与home with link相关的“spouse home paths”的数量。 |
+| **DR-254 Holds Directly** | 当以下至少一项成立:标志“home with stated here”已设置、home with from parent home links count大于0、home with from parent home paths count大于0、home with from spouse home links count大于0,或home with from spouse home paths count大于0时,home with link被视为满足“Directly”。 |
+| **DR-255 Home With Reach Count** | home with link的“home with reach count”为 与home with link相关的“vw home with links closure where holds directly”的数量。 |
+| **DR-256 Transitive is on** | home with link的“transitive is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-257 Home With Holds** | 当以下至少一项成立:标志“holds directly”已设置或以下全部成立:标志“transitive is on”已设置且home with reach count大于0时,home with link被标记为“Home With Holds”。 |
+| **DR-258 Home With is Concluded** | 当以下全部成立:标志“home with holds”已设置且标志“stated”未设置时,home with link被标记为“Home With is Concluded”。 |
+| **DR-259 Subject Label** | home with link的“subject label”是所关联的“subject”的“name”。 |
+| **DR-260 Object Label** | home with link的“object label”是所关联的“object”的“name”。 |
+| **DR-261 Home With is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“home with is in”已设置时,home with link被标记为“Home With is Stated and in”。 |
+| **DR-262 Conclusion Count** | Home with link的“conclusion count”按以下优先级确定:<br>1. 当标志“home with is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-263 Stated Count** | Home with link的“stated count”按以下优先级确定:<br>1. 当标志“home with is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-264 Name** | is classmate of links的“name”按 subject label,接着是“ is classmate of ”,接着是object label 计算。 |
+| **DR-265 Is Classmate of is in** | is classmate of links的“is classmate of is in”在所关联的“reasoning”是“Classmate of is in”时为真。 |
+| **DR-266 Is Classmate of Stated Here** | 当以下全部成立:标志“stated”已设置且标志“classmate of is in”已设置时,is classmate of links被视为“Classmate of Stated Here”。 |
+| **DR-267 Symmetric is on** | is classmate of links的“symmetric is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-268 Is Classmate of Holds Reversed** | 当以下全部成立:标志“stated”已设置、标志“classmate of is in”已设置、标志“symmetric is on”已设置,且subject不为object时,is classmate of links被视为“Classmate of Holds Reversed”。 |
+| **DR-269 Is Classmate of From is Classmate of Links Reversed Count** | is classmate of links的“is classmate of from is classmate of links reversed count”为 与is classmate of links相关的“is classmate of links”的数量。 |
+| **DR-270 Is Classmate of Holds** | 当以下至少一项成立:标志“classmate of stated here”已设置或is classmate of from is classmate of links reversed count大于0时,is classmate of links被视为“Classmate of Holds”。 |
+| **DR-271 Is Classmate of is Concluded** | 当以下全部成立:标志“classmate of holds”已设置且标志“stated”未设置时,is classmate of links被视为“Classmate of is Concluded”。 |
+| **DR-272 Subject Label** | is classmate of links的“subject label”是所关联的“subject”的“name”。 |
+| **DR-273 Object Label** | is classmate of links的“object label”是所关联的“object”的“name”。 |
+| **DR-274 Is Classmate of is Stated and in** | 当以下全部成立:标志“stated”已设置且标志“classmate of is in”已设置时,is classmate of links被视为“Classmate of is Stated and in”。 |
+| **DR-275 Conclusion Count** | Is classmate of links的“conclusion count”按以下优先级确定:<br>1. 当标志“classmate of is concluded”已设置时,取 1;<br>2. 其余情况取 0。 |
+| **DR-276 Stated Count** | Is classmate of links的“stated count”按以下优先级确定:<br>1. 当标志“classmate of is stated and in”已设置时,取 1;<br>2. 其余情况取 0。 |
 | **DR-277 Name** | plays at link的“name”按 subject label,接着是“ plays at ”,接着是object label 计算。 |
 | **DR-278 Plays At is in** | plays at link的“plays at is in”在所关联的“reasoning”是“In”时为真。 |
 | **DR-279 Plays At Holds** | 当以下全部成立:标志“stated”已设置且标志“plays at is in”已设置时,plays at link被视为满足“At Holds”。 |
@@ -1468,13 +1468,13 @@ _所有语句都表达业务领域中的真理;它们既不是过程,也不是�
 | **DR-297 Attends Links Stated Count** | reasoning的“attends links stated count”为 与reasoning相关的所有“attends links”的“stated count”的总和。 |
 | **DR-298 Has Home Links Conclusion Count** | reasoning的“has home links conclusion count”为 与reasoning相关的所有“has home links”的“conclusion count”的总和。 |
 | **DR-299 Has Home Links Stated Count** | reasoning的“has home links stated count”为 与reasoning相关的所有“has home links”的“stated count”的总和。 |
-| **DR-300 Individuals Conclusion Count** | reasoning的“individuals conclusion count”为 与reasoning相关的所有“individuals”的“conclusion count”的总和。 |
-| **DR-301 Individuals Contradiction Count** | reasoning的“individuals contradiction count”为 与reasoning相关的所有“individuals”的“contradiction count”的总和。 |
-| **DR-302 Individuals Stated Count** | reasoning的“individuals stated count”为 与reasoning相关的所有“individuals”的“stated count”的总和。 |
-| **DR-303 Is Ancestor of Links Conclusion Count** | reasoning的“is ancestor of links conclusion count”为 与reasoning相关的所有“is ancestor of links”的“conclusion count”的总和。 |
-| **DR-304 Is Ancestor of Links Stated Count** | reasoning的“is ancestor of links stated count”为 与reasoning相关的所有“is ancestor of links”的“stated count”的总和。 |
-| **DR-305 Is Child At Home of Links Conclusion Count** | reasoning的“is child at home of links conclusion count”为 与reasoning相关的所有“is child at home of links”的“conclusion count”的总和。 |
-| **DR-306 Is Child At Home of Links Stated Count** | reasoning的“is child at home of links stated count”为 与reasoning相关的所有“is child at home of links”的“stated count”的总和。 |
+| **DR-300 Home With Links Conclusion Count** | reasoning的“home with links conclusion count”为 与reasoning相关的所有“home with links”的“conclusion count”的总和。 |
+| **DR-301 Home With Links Stated Count** | reasoning的“home with links stated count”为 与reasoning相关的所有“home with links”的“stated count”的总和。 |
+| **DR-302 Individuals Conclusion Count** | reasoning的“individuals conclusion count”为 与reasoning相关的所有“individuals”的“conclusion count”的总和。 |
+| **DR-303 Individuals Contradiction Count** | reasoning的“individuals contradiction count”为 与reasoning相关的所有“individuals”的“contradiction count”的总和。 |
+| **DR-304 Individuals Stated Count** | reasoning的“individuals stated count”为 与reasoning相关的所有“individuals”的“stated count”的总和。 |
+| **DR-305 Is Ancestor of Links Conclusion Count** | reasoning的“is ancestor of links conclusion count”为 与reasoning相关的所有“is ancestor of links”的“conclusion count”的总和。 |
+| **DR-306 Is Ancestor of Links Stated Count** | reasoning的“is ancestor of links stated count”为 与reasoning相关的所有“is ancestor of links”的“stated count”的总和。 |
 | **DR-307 Is Classmate of Links Conclusion Count** | reasoning的“is classmate of links conclusion count”为 与reasoning相关的所有“is classmate of links”的“conclusion count”的总和。 |
 | **DR-308 Is Classmate of Links Stated Count** | reasoning的“is classmate of links stated count”为 与reasoning相关的所有“is classmate of links”的“stated count”的总和。 |
 | **DR-309 Is Friend of Links Conclusion Count** | reasoning的“is friend of links conclusion count”为 与reasoning相关的所有“is friend of links”的“conclusion count”的总和。 |
@@ -1486,16 +1486,16 @@ _所有语句都表达业务领域中的真理;它们既不是过程,也不是�
 | **DR-315 Is Parent of Links Stated Count** | reasoning的“is parent of links stated count”为 与reasoning相关的所有“is parent of links”的“stated count”的总和。 |
 | **DR-316 Is Sibling of Links Conclusion Count** | reasoning的“is sibling of links conclusion count”为 与reasoning相关的所有“is sibling of links”的“conclusion count”的总和。 |
 | **DR-317 Is Sibling of Links Stated Count** | reasoning的“is sibling of links stated count”为 与reasoning相关的所有“is sibling of links”的“stated count”的总和。 |
-| **DR-318 Is Spouse At Home of Links Conclusion Count** | reasoning的“is spouse at home of links conclusion count”为 与reasoning相关的所有“is spouse at home of links”的“conclusion count”的总和。 |
-| **DR-319 Is Spouse At Home of Links Stated Count** | reasoning的“is spouse at home of links stated count”为 与reasoning相关的所有“is spouse at home of links”的“stated count”的总和。 |
-| **DR-320 Is Spouse of Links Conclusion Count** | reasoning的“is spouse of links conclusion count”为 与reasoning相关的所有“is spouse of links”的“conclusion count”的总和。 |
-| **DR-321 Is Spouse of Links Stated Count** | reasoning的“is spouse of links stated count”为 与reasoning相关的所有“is spouse of links”的“stated count”的总和。 |
-| **DR-322 Lives At Links Conclusion Count** | reasoning的“lives at links conclusion count”为 与reasoning相关的所有“lives at links”的“conclusion count”的总和。 |
-| **DR-323 Lives At Links Stated Count** | reasoning的“lives at links stated count”为 与reasoning相关的所有“lives at links”的“stated count”的总和。 |
-| **DR-324 Makes Home With Links Conclusion Count** | reasoning的“makes home with links conclusion count”为 与reasoning相关的所有“makes home with links”的“conclusion count”的总和。 |
-| **DR-325 Makes Home With Links Stated Count** | reasoning的“makes home with links stated count”为 与reasoning相关的所有“makes home with links”的“stated count”的总和。 |
-| **DR-326 Plays At Links Conclusion Count** | reasoning的“plays at links conclusion count”为 与reasoning相关的所有“plays at links”的“conclusion count”的总和。 |
-| **DR-327 Plays At Links Stated Count** | reasoning的“plays at links stated count”为 与reasoning相关的所有“plays at links”的“stated count”的总和。 |
+| **DR-318 Is Spouse of Links Conclusion Count** | reasoning的“is spouse of links conclusion count”为 与reasoning相关的所有“is spouse of links”的“conclusion count”的总和。 |
+| **DR-319 Is Spouse of Links Stated Count** | reasoning的“is spouse of links stated count”为 与reasoning相关的所有“is spouse of links”的“stated count”的总和。 |
+| **DR-320 Lives At Links Conclusion Count** | reasoning的“lives at links conclusion count”为 与reasoning相关的所有“lives at links”的“conclusion count”的总和。 |
+| **DR-321 Lives At Links Stated Count** | reasoning的“lives at links stated count”为 与reasoning相关的所有“lives at links”的“stated count”的总和。 |
+| **DR-322 Parent Home Links Conclusion Count** | reasoning的“parent home links conclusion count”为 与reasoning相关的所有“parent home links”的“conclusion count”的总和。 |
+| **DR-323 Parent Home Links Stated Count** | reasoning的“parent home links stated count”为 与reasoning相关的所有“parent home links”的“stated count”的总和。 |
+| **DR-324 Plays At Links Conclusion Count** | reasoning的“plays at links conclusion count”为 与reasoning相关的所有“plays at links”的“conclusion count”的总和。 |
+| **DR-325 Plays At Links Stated Count** | reasoning的“plays at links stated count”为 与reasoning相关的所有“plays at links”的“stated count”的总和。 |
+| **DR-326 Spouse Home Links Conclusion Count** | reasoning的“spouse home links conclusion count”为 与reasoning相关的所有“spouse home links”的“conclusion count”的总和。 |
+| **DR-327 Spouse Home Links Stated Count** | reasoning的“spouse home links stated count”为 与reasoning相关的所有“spouse home links”的“stated count”的总和。 |
 | **DR-328 Teaches At Links Conclusion Count** | reasoning的“teaches at links conclusion count”为 与reasoning相关的所有“teaches at links”的“conclusion count”的总和。 |
 | **DR-329 Teaches At Links Stated Count** | reasoning的“teaches at links stated count”为 与reasoning相关的所有“teaches at links”的“stated count”的总和。 |
 | **DR-330 Teaches Links Conclusion Count** | reasoning的“teaches links conclusion count”为 与reasoning相关的所有“teaches links”的“conclusion count”的总和。 |
@@ -1514,62 +1514,62 @@ _所有语句都表达业务领域中的真理;它们既不是过程,也不是�
 | **DR-343 School Member Count** | reasoning的“school member count”为 reasoning的“individuals”中是“School”的数量。 |
 | **DR-344 Student Member Count** | reasoning的“student member count”为 reasoning的“individuals”中是“Student”的数量。 |
 | **DR-345 Teacher Member Count** | reasoning的“teacher member count”为 reasoning的“individuals”中是“Teacher”的数量。 |
-| **DR-346 Count of Stated Facts** | reasoning的“count of stated facts”按 attends links stated count加has home links stated count加individuals stated count加is ancestor of links stated count加is child at home of links stated count加is classmate of links stated count加is friend of links stated count加is grandparent of links stated count加is parent of links stated count加is sibling of links stated count加is spouse at home of links stated count加is spouse of links stated count加lives at links stated count加makes home with links stated count加plays at links stated count加teaches at links stated count加teaches links stated count 计算。 |
-| **DR-347 Count of Conclusions** | reasoning的“count of conclusions”按 attends links conclusion count加has home links conclusion count加individuals conclusion count加is ancestor of links conclusion count加is child at home of links conclusion count加is classmate of links conclusion count加is friend of links conclusion count加is grandparent of links conclusion count加is parent of links conclusion count加is sibling of links conclusion count加is spouse at home of links conclusion count加is spouse of links conclusion count加lives at links conclusion count加makes home with links conclusion count加plays at links conclusion count加teaches at links conclusion count加teaches links conclusion count 计算。 |
+| **DR-346 Count of Stated Facts** | reasoning的“count of stated facts”按 attends links stated count加has home links stated count加home with links stated count加individuals stated count加is ancestor of links stated count加is classmate of links stated count加is friend of links stated count加is grandparent of links stated count加is parent of links stated count加is sibling of links stated count加is spouse of links stated count加lives at links stated count加parent home links stated count加plays at links stated count加spouse home links stated count加teaches at links stated count加teaches links stated count 计算。 |
+| **DR-347 Count of Conclusions** | reasoning的“count of conclusions”按 attends links conclusion count加has home links conclusion count加home with links conclusion count加individuals conclusion count加is ancestor of links conclusion count加is classmate of links conclusion count加is friend of links conclusion count加is grandparent of links conclusion count加is parent of links conclusion count加is sibling of links conclusion count加is spouse of links conclusion count加lives at links conclusion count加parent home links conclusion count加plays at links conclusion count加spouse home links conclusion count加teaches at links conclusion count加teaches links conclusion count 计算。 |
 | **DR-348 Count of Contradictions** | reasoning的“count of contradictions”按 individuals contradiction count加is parent of links contradiction count 计算。 |
 | **DR-349 Count of Violations** | reasoning的“count of violations”按 0 计算。 |
 | **DR-350 Is Consistent** | 当以下全部成立:count of contradictions为0且count of violations为0时,reasoning被视为“Consistent”。 |
-| **DR-351 Name** | is spouse at home of paths的“name”按 path start label,接着是“ is a spouse at home of ”,接着是path end label 计算。 |
-| **DR-352 Path Start** | is spouse at home of paths的“path start”是所关联的“upper”的“subject”。 |
-| **DR-353 Path End** | is spouse at home of paths的“path end”是所关联的“upper”的“object”。 |
-| **DR-354 Upper Holds** | is spouse at home of paths的“upper holds”在所关联的“upper”是“Spouse of Holds”时为真。 |
-| **DR-355 Meets** | 当path start不为path end时,is spouse at home of paths被视为满足“”。 |
-| **DR-356 Chain is on** | is spouse at home of paths的“chain is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-357 Start is Has No Home Stated** | is spouse at home of paths的“start is has no home stated”在所关联的“path start”是“Has No Home Stated”时为真。 |
-| **DR-358 Holds** | 当以下全部成立:标志“meets”已设置、标志“chain is on”已设置、标志“upper holds”已设置,且标志“start is has no home stated”已设置时,is spouse at home of paths被视为满足“”。 |
-| **DR-359 Is Spouse At Home of is in** | is spouse at home of paths的“is spouse at home of is in”在所关联的“reasoning”是“Spouse At Home of is in”时为真。 |
-| **DR-360 Is Spouse At Home of Holds** | 当以下全部成立:标志“holds”已设置且标志“spouse at home of is in”已设置时,is spouse at home of paths被视为“Spouse At Home of Holds”。 |
-| **DR-361 Makes Home With is in** | is spouse at home of paths的“makes home with is in”在所关联的“reasoning”是“In”时为真。 |
-| **DR-362 Subproperty is on** | is spouse at home of paths的“subproperty is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-363 Makes Home With Holds** | 当以下全部成立:标志“holds”已设置、标志“spouse at home of is in”已设置、标志“makes home with is in”已设置、标志“subproperty is on”已设置,且path start不为path end时,is spouse at home of paths被视为满足“Home With Holds”。 |
-| **DR-364 Path Start Label** | is spouse at home of paths的“path start label”是所关联的“upper”的“subject label”。 |
-| **DR-365 Path End Label** | is spouse at home of paths的“path end label”是所关联的“upper”的“object label”。 |
-| **DR-366 Name** | is grandparent of paths的“name”按 path start label,接着是“ is grandparent of ”,接着是path end label,接着是“ through ”,接着是middle label 计算。 |
-| **DR-367 Path Start** | is grandparent of paths的“path start”是所关联的“upper”的“subject”。 |
-| **DR-368 Middle** | is grandparent of paths的“middle”是所关联的“upper”的“object”。 |
-| **DR-369 Lower Start** | is grandparent of paths的“lower start”是所关联的“lower”的“subject”。 |
-| **DR-370 Path End** | is grandparent of paths的“path end”是所关联的“lower”的“object”。 |
-| **DR-371 Upper Holds** | is grandparent of paths的“upper holds”在所关联的“upper”是“Parent of Holds”时为真。 |
-| **DR-372 Lower Holds** | is grandparent of paths的“lower holds”在所关联的“lower”是“Parent of Holds”时为真。 |
-| **DR-373 Meets** | 当以下全部成立:middle为lower start且path start不为path end时,is grandparent of paths被视为满足“”。 |
-| **DR-374 Chain is on** | is grandparent of paths的“chain is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-375 Holds** | 当以下全部成立:标志“meets”已设置、标志“chain is on”已设置、标志“upper holds”已设置,且标志“lower holds”已设置时,is grandparent of paths被视为满足“”。 |
-| **DR-376 Is Grandparent of is in** | is grandparent of paths的“is grandparent of is in”在所关联的“reasoning”是“Grandparent of is in”时为真。 |
-| **DR-377 Is Grandparent of Holds** | 当以下全部成立:标志“holds”已设置且标志“grandparent of is in”已设置时,is grandparent of paths被视为“Grandparent of Holds”。 |
-| **DR-378 Path Start Label** | is grandparent of paths的“path start label”是所关联的“upper”的“subject label”。 |
-| **DR-379 Middle Label** | is grandparent of paths的“middle label”是所关联的“upper”的“object label”。 |
-| **DR-380 Path End Label** | is grandparent of paths的“path end label”是所关联的“lower”的“object label”。 |
-| **DR-381 Name** | is child at home of paths的“name”按 path start label,接着是“ is a child at home of ”,接着是path end label 计算。 |
-| **DR-382 Path Start** | is child at home of paths的“path start”是所关联的“upper”的“object”。 |
-| **DR-383 Path End** | is child at home of paths的“path end”是所关联的“upper”的“subject”。 |
-| **DR-384 Upper Holds** | is child at home of paths的“upper holds”在所关联的“upper”是“Child of Holds Reversed”时为真。 |
-| **DR-385 Meets** | 当path start不为path end时,is child at home of paths被视为满足“”。 |
-| **DR-386 Chain is on** | is child at home of paths的“chain is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-387 Start is Child At Home** | is child at home of paths的“start is child at home”在所关联的“path start”是“Child At Home”时为真。 |
-| **DR-388 Holds** | 当以下全部成立:标志“meets”已设置、标志“chain is on”已设置、标志“upper holds”已设置,且标志“start is child at home”已设置时,is child at home of paths被视为满足“”。 |
-| **DR-389 Is Child At Home of is in** | is child at home of paths的“is child at home of is in”在所关联的“reasoning”是“Child At Home of is in”时为真。 |
-| **DR-390 Is Child At Home of Holds** | 当以下全部成立:标志“holds”已设置且标志“child at home of is in”已设置时,is child at home of paths被视为“Child At Home of Holds”。 |
-| **DR-391 Makes Home With is in** | is child at home of paths的“makes home with is in”在所关联的“reasoning”是“In”时为真。 |
-| **DR-392 Subproperty is on** | is child at home of paths的“subproperty is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-393 Makes Home With Holds** | 当以下全部成立:标志“holds”已设置、标志“child at home of is in”已设置、标志“makes home with is in”已设置、标志“subproperty is on”已设置,且path start不为path end时,is child at home of paths被视为满足“Home With Holds”。 |
-| **DR-394 Path Start Label** | is child at home of paths的“path start label”是所关联的“upper”的“object label”。 |
-| **DR-395 Path End Label** | is child at home of paths的“path end label”是所关联的“upper”的“subject label”。 |
+| **DR-351 Name** | spouse home path的“name”按 path start label,接着是“ makes their home with their spouse ”,接着是path end label 计算。 |
+| **DR-352 Path Start** | spouse home path的“path start”是所关联的“upper”的“subject”。 |
+| **DR-353 Path End** | spouse home path的“path end”是所关联的“upper”的“object”。 |
+| **DR-354 Upper Holds** | spouse home path的“upper holds”在所关联的“upper”是“Spouse of Holds”时为真。 |
+| **DR-355 Meets** | 当path start不为path end时,spouse home path被视为满足“”。 |
+| **DR-356 Chain is on** | spouse home path的“chain is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-357 Start is Has No Home Stated** | spouse home path的“start is has no home stated”在所关联的“path start”是“Has No Home Stated”时为真。 |
+| **DR-358 Holds** | 当以下全部成立:标志“meets”已设置、标志“chain is on”已设置、标志“upper holds”已设置,且标志“start is has no home stated”已设置时,spouse home path被视为满足“”。 |
+| **DR-359 Spouse Home is in** | spouse home path的“spouse home is in”在所关联的“reasoning”是“In”时为真。 |
+| **DR-360 Spouse Home Holds** | 当以下全部成立:标志“holds”已设置且标志“spouse home is in”已设置时,spouse home path被标记为“Spouse Home Holds”。 |
+| **DR-361 Home With is in** | spouse home path的“home with is in”在所关联的“reasoning”是“In”时为真。 |
+| **DR-362 Subproperty is on** | spouse home path的“subproperty is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-363 Home With Holds** | 当以下全部成立:标志“holds”已设置、标志“home with is in”已设置、标志“spouse home is in”已设置、标志“subproperty is on”已设置,且path start不为path end时,spouse home path被标记为“Home With Holds”。 |
+| **DR-364 Path Start Label** | spouse home path的“path start label”是所关联的“upper”的“subject label”。 |
+| **DR-365 Path End Label** | spouse home path的“path end label”是所关联的“upper”的“object label”。 |
+| **DR-366 Name** | parent home path的“name”按 path start label,接着是“ makes their home with their parent ”,接着是path end label 计算。 |
+| **DR-367 Path Start** | parent home path的“path start”是所关联的“upper”的“object”。 |
+| **DR-368 Path End** | parent home path的“path end”是所关联的“upper”的“subject”。 |
+| **DR-369 Upper Holds** | parent home path的“upper holds”在所关联的“upper”是“Child of Holds Reversed”时为真。 |
+| **DR-370 Meets** | 当path start不为path end时,parent home path被视为满足“”。 |
+| **DR-371 Chain is on** | parent home path的“chain is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-372 Start is Child At Home** | parent home path的“start is child at home”在所关联的“path start”是“Child At Home”时为真。 |
+| **DR-373 Holds** | 当以下全部成立:标志“meets”已设置、标志“chain is on”已设置、标志“upper holds”已设置,且标志“start is child at home”已设置时,parent home path被视为满足“”。 |
+| **DR-374 Parent Home is in** | parent home path的“parent home is in”在所关联的“reasoning”是“In”时为真。 |
+| **DR-375 Parent Home Holds** | 当以下全部成立:标志“holds”已设置且标志“parent home is in”已设置时,parent home path被标记为“Parent Home Holds”。 |
+| **DR-376 Home With is in** | parent home path的“home with is in”在所关联的“reasoning”是“In”时为真。 |
+| **DR-377 Subproperty is on** | parent home path的“subproperty is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-378 Home With Holds** | 当以下全部成立:标志“holds”已设置、标志“home with is in”已设置、标志“parent home is in”已设置、标志“subproperty is on”已设置,且path start不为path end时,parent home path被标记为“Home With Holds”。 |
+| **DR-379 Path Start Label** | parent home path的“path start label”是所关联的“upper”的“object label”。 |
+| **DR-380 Path End Label** | parent home path的“path end label”是所关联的“upper”的“subject label”。 |
+| **DR-381 Name** | is grandparent of paths的“name”按 path start label,接着是“ is grandparent of ”,接着是path end label,接着是“ through ”,接着是middle label 计算。 |
+| **DR-382 Path Start** | is grandparent of paths的“path start”是所关联的“upper”的“subject”。 |
+| **DR-383 Middle** | is grandparent of paths的“middle”是所关联的“upper”的“object”。 |
+| **DR-384 Lower Start** | is grandparent of paths的“lower start”是所关联的“lower”的“subject”。 |
+| **DR-385 Path End** | is grandparent of paths的“path end”是所关联的“lower”的“object”。 |
+| **DR-386 Upper Holds** | is grandparent of paths的“upper holds”在所关联的“upper”是“Parent of Holds”时为真。 |
+| **DR-387 Lower Holds** | is grandparent of paths的“lower holds”在所关联的“lower”是“Parent of Holds”时为真。 |
+| **DR-388 Meets** | 当以下全部成立:middle为lower start且path start不为path end时,is grandparent of paths被视为满足“”。 |
+| **DR-389 Chain is on** | is grandparent of paths的“chain is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-390 Holds** | 当以下全部成立:标志“meets”已设置、标志“chain is on”已设置、标志“upper holds”已设置,且标志“lower holds”已设置时,is grandparent of paths被视为满足“”。 |
+| **DR-391 Is Grandparent of is in** | is grandparent of paths的“is grandparent of is in”在所关联的“reasoning”是“Grandparent of is in”时为真。 |
+| **DR-392 Is Grandparent of Holds** | 当以下全部成立:标志“holds”已设置且标志“grandparent of is in”已设置时,is grandparent of paths被视为“Grandparent of Holds”。 |
+| **DR-393 Path Start Label** | is grandparent of paths的“path start label”是所关联的“upper”的“subject label”。 |
+| **DR-394 Middle Label** | is grandparent of paths的“middle label”是所关联的“upper”的“object label”。 |
+| **DR-395 Path End Label** | is grandparent of paths的“path end label”是所关联的“lower”的“object label”。 |
 | **DR-396 Name** | lives at path的“name”按 path start label,接着是“ lives at ”,接着是path end label,接着是“ through ”,接着是middle label 计算。 |
 | **DR-397 Path Start** | lives at path的“path start”是所关联的“upper”的“subject”。 |
 | **DR-398 Middle** | lives at path的“middle”是所关联的“upper”的“object”。 |
 | **DR-399 Lower Start** | lives at path的“lower start”是所关联的“lower”的“subject”。 |
 | **DR-400 Path End** | lives at path的“path end”是所关联的“lower”的“object”。 |
-| **DR-401 Upper Holds** | lives at path的“upper holds”在所关联的“upper”是“Makes Home With Holds”时为真。 |
+| **DR-401 Upper Holds** | lives at path的“upper holds”在所关联的“upper”是“Home With Holds”时为真。 |
 | **DR-402 Lower Holds** | lives at path的“lower holds”在所关联的“lower”具有“Home Holds”时为真。 |
 | **DR-403 Meets** | 当以下全部成立:middle为lower start且path start不为path end时,lives at path被视为满足“”。 |
 | **DR-404 Chain is on** | lives at path的“chain is on”在所关联的“reasoning”是“On”时为真。 |
@@ -1773,34 +1773,6 @@ _表达式列是规则在 文档 记法中的定义——
 | **IsAncestorOfLinks.IsAncestorOfIsStatedAndIn** | 公式 | `And(IsStated, IsAncestorOfIsIn)` |
 | **IsAncestorOfLinks.ConclusionCount** | 公式 | `If(IsAncestorOfIsConcluded, 1, 0)` |
 | **IsAncestorOfLinks.StatedCount** | 公式 | `If(IsAncestorOfIsStatedAndIn, 1, 0)` |
-| **IsChildAtHomeOfLinks.Name** | 公式 | `Concat(SubjectLabel, " is a child at home of ", ObjectLabel)` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfIsIn** | 查找 | `Lookup(Reasoning.IsChildAtHomeOfIsIn via Reasoning)` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfStatedHere** | 公式 | `If(And(IsStated, IsChildAtHomeOfIsIn), True())` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfFromIsChildAtHomeOfPathsCount** | 汇总 | `Count(IsChildAtHomeOfPaths via PathStart)` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfHolds** | 公式 | `If(Or(IsChildAtHomeOfStatedHere, IsChildAtHomeOfFromIsChildAtHomeOfPathsCount > 0), True())` |
-| **IsChildAtHomeOfLinks.MakesHomeWithIsIn** | 查找 | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **IsChildAtHomeOfLinks.SubpropertyIsOn** | 查找 | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **IsChildAtHomeOfLinks.MakesHomeWithHolds** | 公式 | `If(And(IsStated, IsChildAtHomeOfIsIn, MakesHomeWithIsIn, SubpropertyIsOn, Subject <> Object), True())` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfIsConcluded** | 公式 | `If(And(IsChildAtHomeOfHolds, Not(IsStated)), True())` |
-| **IsChildAtHomeOfLinks.SubjectLabel** | 查找 | `Lookup(Individuals.Name via Subject)` |
-| **IsChildAtHomeOfLinks.ObjectLabel** | 查找 | `Lookup(Individuals.Name via Object)` |
-| **IsChildAtHomeOfLinks.IsChildAtHomeOfIsStatedAndIn** | 公式 | `And(IsStated, IsChildAtHomeOfIsIn)` |
-| **IsChildAtHomeOfLinks.ConclusionCount** | 公式 | `If(IsChildAtHomeOfIsConcluded, 1, 0)` |
-| **IsChildAtHomeOfLinks.StatedCount** | 公式 | `If(IsChildAtHomeOfIsStatedAndIn, 1, 0)` |
-| **IsSpouseAtHomeOfLinks.Name** | 公式 | `Concat(SubjectLabel, " is a spouse at home of ", ObjectLabel)` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsIn** | 查找 | `Lookup(Reasoning.IsSpouseAtHomeOfIsIn via Reasoning)` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfStatedHere** | 公式 | `If(And(IsStated, IsSpouseAtHomeOfIsIn), True())` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfFromIsSpouseAtHomeOfPathsCount** | 汇总 | `Count(IsSpouseAtHomeOfPaths via PathStart)` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfHolds** | 公式 | `If(Or(IsSpouseAtHomeOfStatedHere, IsSpouseAtHomeOfFromIsSpouseAtHomeOfPathsCount > 0), True())` |
-| **IsSpouseAtHomeOfLinks.MakesHomeWithIsIn** | 查找 | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **IsSpouseAtHomeOfLinks.SubpropertyIsOn** | 查找 | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **IsSpouseAtHomeOfLinks.MakesHomeWithHolds** | 公式 | `If(And(IsStated, IsSpouseAtHomeOfIsIn, MakesHomeWithIsIn, SubpropertyIsOn, Subject <> Object), True())` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsConcluded** | 公式 | `If(And(IsSpouseAtHomeOfHolds, Not(IsStated)), True())` |
-| **IsSpouseAtHomeOfLinks.SubjectLabel** | 查找 | `Lookup(Individuals.Name via Subject)` |
-| **IsSpouseAtHomeOfLinks.ObjectLabel** | 查找 | `Lookup(Individuals.Name via Object)` |
-| **IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsStatedAndIn** | 公式 | `And(IsStated, IsSpouseAtHomeOfIsIn)` |
-| **IsSpouseAtHomeOfLinks.ConclusionCount** | 公式 | `If(IsSpouseAtHomeOfIsConcluded, 1, 0)` |
-| **IsSpouseAtHomeOfLinks.StatedCount** | 公式 | `If(IsSpouseAtHomeOfIsStatedAndIn, 1, 0)` |
 | **LivesAtLinks.Name** | 公式 | `Concat(SubjectLabel, " lives at ", ObjectLabel)` |
 | **LivesAtLinks.LivesAtIsIn** | 查找 | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
 | **LivesAtLinks.LivesAtStatedHere** | 公式 | `If(And(IsStated, LivesAtIsIn), True())` |
@@ -1813,6 +1785,34 @@ _表达式列是规则在 文档 记法中的定义——
 | **LivesAtLinks.LivesAtIsStatedAndIn** | 公式 | `And(IsStated, LivesAtIsIn)` |
 | **LivesAtLinks.ConclusionCount** | 公式 | `If(LivesAtIsConcluded, 1, 0)` |
 | **LivesAtLinks.StatedCount** | 公式 | `If(LivesAtIsStatedAndIn, 1, 0)` |
+| **ParentHomeLinks.Name** | 公式 | `Concat(SubjectLabel, " makes their home with their parent ", ObjectLabel)` |
+| **ParentHomeLinks.ParentHomeIsIn** | 查找 | `Lookup(Reasoning.ParentHomeIsIn via Reasoning)` |
+| **ParentHomeLinks.ParentHomeStatedHere** | 公式 | `If(And(IsStated, ParentHomeIsIn), True())` |
+| **ParentHomeLinks.ParentHomeFromParentHomePathsCount** | 汇总 | `Count(ParentHomePaths via PathStart)` |
+| **ParentHomeLinks.ParentHomeHolds** | 公式 | `If(Or(ParentHomeStatedHere, ParentHomeFromParentHomePathsCount > 0), True())` |
+| **ParentHomeLinks.HomeWithIsIn** | 查找 | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **ParentHomeLinks.SubpropertyIsOn** | 查找 | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **ParentHomeLinks.HomeWithHolds** | 公式 | `If(And(IsStated, HomeWithIsIn, ParentHomeIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **ParentHomeLinks.ParentHomeIsConcluded** | 公式 | `If(And(ParentHomeHolds, Not(IsStated)), True())` |
+| **ParentHomeLinks.SubjectLabel** | 查找 | `Lookup(Individuals.Name via Subject)` |
+| **ParentHomeLinks.ObjectLabel** | 查找 | `Lookup(Individuals.Name via Object)` |
+| **ParentHomeLinks.ParentHomeIsStatedAndIn** | 公式 | `And(IsStated, ParentHomeIsIn)` |
+| **ParentHomeLinks.ConclusionCount** | 公式 | `If(ParentHomeIsConcluded, 1, 0)` |
+| **ParentHomeLinks.StatedCount** | 公式 | `If(ParentHomeIsStatedAndIn, 1, 0)` |
+| **SpouseHomeLinks.Name** | 公式 | `Concat(SubjectLabel, " makes their home with their spouse ", ObjectLabel)` |
+| **SpouseHomeLinks.SpouseHomeIsIn** | 查找 | `Lookup(Reasoning.SpouseHomeIsIn via Reasoning)` |
+| **SpouseHomeLinks.SpouseHomeStatedHere** | 公式 | `If(And(IsStated, SpouseHomeIsIn), True())` |
+| **SpouseHomeLinks.SpouseHomeFromSpouseHomePathsCount** | 汇总 | `Count(SpouseHomePaths via PathStart)` |
+| **SpouseHomeLinks.SpouseHomeHolds** | 公式 | `If(Or(SpouseHomeStatedHere, SpouseHomeFromSpouseHomePathsCount > 0), True())` |
+| **SpouseHomeLinks.HomeWithIsIn** | 查找 | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **SpouseHomeLinks.SubpropertyIsOn** | 查找 | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **SpouseHomeLinks.HomeWithHolds** | 公式 | `If(And(IsStated, HomeWithIsIn, SpouseHomeIsIn, SubpropertyIsOn, Subject <> Object), True())` |
+| **SpouseHomeLinks.SpouseHomeIsConcluded** | 公式 | `If(And(SpouseHomeHolds, Not(IsStated)), True())` |
+| **SpouseHomeLinks.SubjectLabel** | 查找 | `Lookup(Individuals.Name via Subject)` |
+| **SpouseHomeLinks.ObjectLabel** | 查找 | `Lookup(Individuals.Name via Object)` |
+| **SpouseHomeLinks.SpouseHomeIsStatedAndIn** | 公式 | `And(IsStated, SpouseHomeIsIn)` |
+| **SpouseHomeLinks.ConclusionCount** | 公式 | `If(SpouseHomeIsConcluded, 1, 0)` |
+| **SpouseHomeLinks.StatedCount** | 公式 | `If(SpouseHomeIsStatedAndIn, 1, 0)` |
 | **IsGrandparentOfLinks.Name** | 公式 | `Concat(SubjectLabel, " is grandparent of ", ObjectLabel)` |
 | **IsGrandparentOfLinks.IsGrandparentOfIsIn** | 查找 | `Lookup(Reasoning.IsGrandparentOfIsIn via Reasoning)` |
 | **IsGrandparentOfLinks.IsGrandparentOfStatedHere** | 公式 | `If(And(IsStated, IsGrandparentOfIsIn), True())` |
@@ -1848,6 +1848,23 @@ _表达式列是规则在 文档 记法中的定义——
 | **TeachesAtLinks.TeachesAtIsStatedAndIn** | 公式 | `And(IsStated, TeachesAtIsIn)` |
 | **TeachesAtLinks.ConclusionCount** | 公式 | `If(TeachesAtIsConcluded, 1, 0)` |
 | **TeachesAtLinks.StatedCount** | 公式 | `If(TeachesAtIsStatedAndIn, 1, 0)` |
+| **HomeWithLinks.Name** | 公式 | `Concat(SubjectLabel, " makes their home with ", ObjectLabel)` |
+| **HomeWithLinks.HomeWithIsIn** | 查找 | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **HomeWithLinks.HomeWithStatedHere** | 公式 | `If(And(IsStated, HomeWithIsIn), True())` |
+| **HomeWithLinks.HomeWithFromParentHomeLinksCount** | 汇总 | `Count(ParentHomeLinks via Subject)` |
+| **HomeWithLinks.HomeWithFromParentHomePathsCount** | 汇总 | `Count(ParentHomePaths via PathStart)` |
+| **HomeWithLinks.HomeWithFromSpouseHomeLinksCount** | 汇总 | `Count(SpouseHomeLinks via Subject)` |
+| **HomeWithLinks.HomeWithFromSpouseHomePathsCount** | 汇总 | `Count(SpouseHomePaths via PathStart)` |
+| **HomeWithLinks.HoldsDirectly** | 公式 | `If(Or(HomeWithStatedHere, HomeWithFromParentHomeLinksCount > 0, HomeWithFromParentHomePathsCount > 0, HomeWithFromSpouseHomeLinksCount > 0, HomeWithFromSpouseHomePathsCount > 0), True())` |
+| **HomeWithLinks.HomeWithReachCount** | 汇总 | `Count(vw_home_with_links_closure_where_holds_directly via FromId)` |
+| **HomeWithLinks.TransitiveIsOn** | 查找 | `Lookup(Reasoning.TransitiveIsOn via Reasoning)` |
+| **HomeWithLinks.HomeWithHolds** | 公式 | `If(Or(HoldsDirectly, And(TransitiveIsOn, HomeWithReachCount > 0)), True())` |
+| **HomeWithLinks.HomeWithIsConcluded** | 公式 | `If(And(HomeWithHolds, Not(IsStated)), True())` |
+| **HomeWithLinks.SubjectLabel** | 查找 | `Lookup(Individuals.Name via Subject)` |
+| **HomeWithLinks.ObjectLabel** | 查找 | `Lookup(Individuals.Name via Object)` |
+| **HomeWithLinks.HomeWithIsStatedAndIn** | 公式 | `And(IsStated, HomeWithIsIn)` |
+| **HomeWithLinks.ConclusionCount** | 公式 | `If(HomeWithIsConcluded, 1, 0)` |
+| **HomeWithLinks.StatedCount** | 公式 | `If(HomeWithIsStatedAndIn, 1, 0)` |
 | **IsClassmateOfLinks.Name** | 公式 | `Concat(SubjectLabel, " is classmate of ", ObjectLabel)` |
 | **IsClassmateOfLinks.IsClassmateOfIsIn** | 查找 | `Lookup(Reasoning.IsClassmateOfIsIn via Reasoning)` |
 | **IsClassmateOfLinks.IsClassmateOfStatedHere** | 公式 | `If(And(IsStated, IsClassmateOfIsIn), True())` |
@@ -1861,23 +1878,6 @@ _表达式列是规则在 文档 记法中的定义——
 | **IsClassmateOfLinks.IsClassmateOfIsStatedAndIn** | 公式 | `And(IsStated, IsClassmateOfIsIn)` |
 | **IsClassmateOfLinks.ConclusionCount** | 公式 | `If(IsClassmateOfIsConcluded, 1, 0)` |
 | **IsClassmateOfLinks.StatedCount** | 公式 | `If(IsClassmateOfIsStatedAndIn, 1, 0)` |
-| **MakesHomeWithLinks.Name** | 公式 | `Concat(SubjectLabel, " makes their home with ", ObjectLabel)` |
-| **MakesHomeWithLinks.MakesHomeWithIsIn** | 查找 | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **MakesHomeWithLinks.MakesHomeWithStatedHere** | 公式 | `If(And(IsStated, MakesHomeWithIsIn), True())` |
-| **MakesHomeWithLinks.MakesHomeWithFromIsChildAtHomeOfLinksCount** | 汇总 | `Count(IsChildAtHomeOfLinks via Subject)` |
-| **MakesHomeWithLinks.MakesHomeWithFromIsChildAtHomeOfPathsCount** | 汇总 | `Count(IsChildAtHomeOfPaths via PathStart)` |
-| **MakesHomeWithLinks.MakesHomeWithFromIsSpouseAtHomeOfLinksCount** | 汇总 | `Count(IsSpouseAtHomeOfLinks via Subject)` |
-| **MakesHomeWithLinks.MakesHomeWithFromIsSpouseAtHomeOfPathsCount** | 汇总 | `Count(IsSpouseAtHomeOfPaths via PathStart)` |
-| **MakesHomeWithLinks.HoldsDirectly** | 公式 | `If(Or(MakesHomeWithStatedHere, MakesHomeWithFromIsChildAtHomeOfLinksCount > 0, MakesHomeWithFromIsChildAtHomeOfPathsCount > 0, MakesHomeWithFromIsSpouseAtHomeOfLinksCount > 0, MakesHomeWithFromIsSpouseAtHomeOfPathsCount > 0), True())` |
-| **MakesHomeWithLinks.MakesHomeWithReachCount** | 汇总 | `Count(vw_makes_home_with_links_closure_where_holds_directly via FromId)` |
-| **MakesHomeWithLinks.TransitiveIsOn** | 查找 | `Lookup(Reasoning.TransitiveIsOn via Reasoning)` |
-| **MakesHomeWithLinks.MakesHomeWithHolds** | 公式 | `If(Or(HoldsDirectly, And(TransitiveIsOn, MakesHomeWithReachCount > 0)), True())` |
-| **MakesHomeWithLinks.MakesHomeWithIsConcluded** | 公式 | `If(And(MakesHomeWithHolds, Not(IsStated)), True())` |
-| **MakesHomeWithLinks.SubjectLabel** | 查找 | `Lookup(Individuals.Name via Subject)` |
-| **MakesHomeWithLinks.ObjectLabel** | 查找 | `Lookup(Individuals.Name via Object)` |
-| **MakesHomeWithLinks.MakesHomeWithIsStatedAndIn** | 公式 | `And(IsStated, MakesHomeWithIsIn)` |
-| **MakesHomeWithLinks.ConclusionCount** | 公式 | `If(MakesHomeWithIsConcluded, 1, 0)` |
-| **MakesHomeWithLinks.StatedCount** | 公式 | `If(MakesHomeWithIsStatedAndIn, 1, 0)` |
 | **PlaysAtLinks.Name** | 公式 | `Concat(SubjectLabel, " plays at ", ObjectLabel)` |
 | **PlaysAtLinks.PlaysAtIsIn** | 查找 | `Lookup(Reasoning.PlaysAtIsIn via Reasoning)` |
 | **PlaysAtLinks.PlaysAtHolds** | 公式 | `If(And(IsStated, PlaysAtIsIn), True())` |
@@ -1901,13 +1901,13 @@ _表达式列是规则在 文档 记法中的定义——
 | **Reasoning.AttendsLinksStatedCount** | 汇总 | `Sum(AttendsLinks.StatedCount via Reasoning)` |
 | **Reasoning.HasHomeLinksConclusionCount** | 汇总 | `Sum(HasHomeLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.HasHomeLinksStatedCount** | 汇总 | `Sum(HasHomeLinks.StatedCount via Reasoning)` |
+| **Reasoning.HomeWithLinksConclusionCount** | 汇总 | `Sum(HomeWithLinks.ConclusionCount via Reasoning)` |
+| **Reasoning.HomeWithLinksStatedCount** | 汇总 | `Sum(HomeWithLinks.StatedCount via Reasoning)` |
 | **Reasoning.IndividualsConclusionCount** | 汇总 | `Sum(Individuals.ConclusionCount via Reasoning)` |
 | **Reasoning.IndividualsContradictionCount** | 汇总 | `Sum(Individuals.ContradictionCount via Reasoning)` |
 | **Reasoning.IndividualsStatedCount** | 汇总 | `Sum(Individuals.StatedCount via Reasoning)` |
 | **Reasoning.IsAncestorOfLinksConclusionCount** | 汇总 | `Sum(IsAncestorOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsAncestorOfLinksStatedCount** | 汇总 | `Sum(IsAncestorOfLinks.StatedCount via Reasoning)` |
-| **Reasoning.IsChildAtHomeOfLinksConclusionCount** | 汇总 | `Sum(IsChildAtHomeOfLinks.ConclusionCount via Reasoning)` |
-| **Reasoning.IsChildAtHomeOfLinksStatedCount** | 汇总 | `Sum(IsChildAtHomeOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsClassmateOfLinksConclusionCount** | 汇总 | `Sum(IsClassmateOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsClassmateOfLinksStatedCount** | 汇总 | `Sum(IsClassmateOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsFriendOfLinksConclusionCount** | 汇总 | `Sum(IsFriendOfLinks.ConclusionCount via Reasoning)` |
@@ -1919,16 +1919,16 @@ _表达式列是规则在 文档 记法中的定义——
 | **Reasoning.IsParentOfLinksStatedCount** | 汇总 | `Sum(IsParentOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsSiblingOfLinksConclusionCount** | 汇总 | `Sum(IsSiblingOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsSiblingOfLinksStatedCount** | 汇总 | `Sum(IsSiblingOfLinks.StatedCount via Reasoning)` |
-| **Reasoning.IsSpouseAtHomeOfLinksConclusionCount** | 汇总 | `Sum(IsSpouseAtHomeOfLinks.ConclusionCount via Reasoning)` |
-| **Reasoning.IsSpouseAtHomeOfLinksStatedCount** | 汇总 | `Sum(IsSpouseAtHomeOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.IsSpouseOfLinksConclusionCount** | 汇总 | `Sum(IsSpouseOfLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.IsSpouseOfLinksStatedCount** | 汇总 | `Sum(IsSpouseOfLinks.StatedCount via Reasoning)` |
 | **Reasoning.LivesAtLinksConclusionCount** | 汇总 | `Sum(LivesAtLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.LivesAtLinksStatedCount** | 汇总 | `Sum(LivesAtLinks.StatedCount via Reasoning)` |
-| **Reasoning.MakesHomeWithLinksConclusionCount** | 汇总 | `Sum(MakesHomeWithLinks.ConclusionCount via Reasoning)` |
-| **Reasoning.MakesHomeWithLinksStatedCount** | 汇总 | `Sum(MakesHomeWithLinks.StatedCount via Reasoning)` |
+| **Reasoning.ParentHomeLinksConclusionCount** | 汇总 | `Sum(ParentHomeLinks.ConclusionCount via Reasoning)` |
+| **Reasoning.ParentHomeLinksStatedCount** | 汇总 | `Sum(ParentHomeLinks.StatedCount via Reasoning)` |
 | **Reasoning.PlaysAtLinksConclusionCount** | 汇总 | `Sum(PlaysAtLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.PlaysAtLinksStatedCount** | 汇总 | `Sum(PlaysAtLinks.StatedCount via Reasoning)` |
+| **Reasoning.SpouseHomeLinksConclusionCount** | 汇总 | `Sum(SpouseHomeLinks.ConclusionCount via Reasoning)` |
+| **Reasoning.SpouseHomeLinksStatedCount** | 汇总 | `Sum(SpouseHomeLinks.StatedCount via Reasoning)` |
 | **Reasoning.TeachesAtLinksConclusionCount** | 汇总 | `Sum(TeachesAtLinks.ConclusionCount via Reasoning)` |
 | **Reasoning.TeachesAtLinksStatedCount** | 汇总 | `Sum(TeachesAtLinks.StatedCount via Reasoning)` |
 | **Reasoning.TeachesLinksConclusionCount** | 汇总 | `Sum(TeachesLinks.ConclusionCount via Reasoning)` |
@@ -1947,26 +1947,41 @@ _表达式列是规则在 文档 记法中的定义——
 | **Reasoning.SchoolMemberCount** | 汇总 | `Count(Individuals via Reasoning)` |
 | **Reasoning.StudentMemberCount** | 汇总 | `Count(Individuals via Reasoning)` |
 | **Reasoning.TeacherMemberCount** | 汇总 | `Count(Individuals via Reasoning)` |
-| **Reasoning.CountOfStatedFacts** | 公式 | `AttendsLinksStatedCount + HasHomeLinksStatedCount + IndividualsStatedCount + IsAncestorOfLinksStatedCount + IsChildAtHomeOfLinksStatedCount + IsClassmateOfLinksStatedCount + IsFriendOfLinksStatedCount + IsGrandparentOfLinksStatedCount + IsParentOfLinksStatedCount + IsSiblingOfLinksStatedCount + IsSpouseAtHomeOfLinksStatedCount + IsSpouseOfLinksStatedCount + LivesAtLinksStatedCount + MakesHomeWithLinksStatedCount + PlaysAtLinksStatedCount + TeachesAtLinksStatedCount + TeachesLinksStatedCount` |
-| **Reasoning.CountOfConclusions** | 公式 | `AttendsLinksConclusionCount + HasHomeLinksConclusionCount + IndividualsConclusionCount + IsAncestorOfLinksConclusionCount + IsChildAtHomeOfLinksConclusionCount + IsClassmateOfLinksConclusionCount + IsFriendOfLinksConclusionCount + IsGrandparentOfLinksConclusionCount + IsParentOfLinksConclusionCount + IsSiblingOfLinksConclusionCount + IsSpouseAtHomeOfLinksConclusionCount + IsSpouseOfLinksConclusionCount + LivesAtLinksConclusionCount + MakesHomeWithLinksConclusionCount + PlaysAtLinksConclusionCount + TeachesAtLinksConclusionCount + TeachesLinksConclusionCount` |
+| **Reasoning.CountOfStatedFacts** | 公式 | `AttendsLinksStatedCount + HasHomeLinksStatedCount + HomeWithLinksStatedCount + IndividualsStatedCount + IsAncestorOfLinksStatedCount + IsClassmateOfLinksStatedCount + IsFriendOfLinksStatedCount + IsGrandparentOfLinksStatedCount + IsParentOfLinksStatedCount + IsSiblingOfLinksStatedCount + IsSpouseOfLinksStatedCount + LivesAtLinksStatedCount + ParentHomeLinksStatedCount + PlaysAtLinksStatedCount + SpouseHomeLinksStatedCount + TeachesAtLinksStatedCount + TeachesLinksStatedCount` |
+| **Reasoning.CountOfConclusions** | 公式 | `AttendsLinksConclusionCount + HasHomeLinksConclusionCount + HomeWithLinksConclusionCount + IndividualsConclusionCount + IsAncestorOfLinksConclusionCount + IsClassmateOfLinksConclusionCount + IsFriendOfLinksConclusionCount + IsGrandparentOfLinksConclusionCount + IsParentOfLinksConclusionCount + IsSiblingOfLinksConclusionCount + IsSpouseOfLinksConclusionCount + LivesAtLinksConclusionCount + ParentHomeLinksConclusionCount + PlaysAtLinksConclusionCount + SpouseHomeLinksConclusionCount + TeachesAtLinksConclusionCount + TeachesLinksConclusionCount` |
 | **Reasoning.CountOfContradictions** | 公式 | `IndividualsContradictionCount + IsParentOfLinksContradictionCount` |
 | **Reasoning.CountOfViolations** | 公式 | `0` |
 | **Reasoning.IsConsistent** | 公式 | `And(CountOfContradictions = 0, CountOfViolations = 0)` |
-| **IsSpouseAtHomeOfPaths.Name** | 公式 | `Concat(PathStartLabel, " is a spouse at home of ", PathEndLabel)` |
-| **IsSpouseAtHomeOfPaths.PathStart** | 查找 | `Lookup(IsSpouseOfLinks.Subject via Upper)` |
-| **IsSpouseAtHomeOfPaths.PathEnd** | 查找 | `Lookup(IsSpouseOfLinks.Object via Upper)` |
-| **IsSpouseAtHomeOfPaths.UpperHolds** | 查找 | `Lookup(IsSpouseOfLinks.IsSpouseOfHolds via Upper)` |
-| **IsSpouseAtHomeOfPaths.Meets** | 公式 | `PathStart <> PathEnd` |
-| **IsSpouseAtHomeOfPaths.ChainIsOn** | 查找 | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
-| **IsSpouseAtHomeOfPaths.StartIsHasNoHomeStated** | 查找 | `Lookup(Individuals.IsHasNoHomeStated via PathStart)` |
-| **IsSpouseAtHomeOfPaths.Holds** | 公式 | `If(And(Meets, ChainIsOn, UpperHolds, StartIsHasNoHomeStated), True())` |
-| **IsSpouseAtHomeOfPaths.IsSpouseAtHomeOfIsIn** | 查找 | `Lookup(Reasoning.IsSpouseAtHomeOfIsIn via Reasoning)` |
-| **IsSpouseAtHomeOfPaths.IsSpouseAtHomeOfHolds** | 公式 | `If(And(Holds, IsSpouseAtHomeOfIsIn), True())` |
-| **IsSpouseAtHomeOfPaths.MakesHomeWithIsIn** | 查找 | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **IsSpouseAtHomeOfPaths.SubpropertyIsOn** | 查找 | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **IsSpouseAtHomeOfPaths.MakesHomeWithHolds** | 公式 | `If(And(Holds, IsSpouseAtHomeOfIsIn, MakesHomeWithIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
-| **IsSpouseAtHomeOfPaths.PathStartLabel** | 查找 | `Lookup(IsSpouseOfLinks.SubjectLabel via Upper)` |
-| **IsSpouseAtHomeOfPaths.PathEndLabel** | 查找 | `Lookup(IsSpouseOfLinks.ObjectLabel via Upper)` |
+| **SpouseHomePaths.Name** | 公式 | `Concat(PathStartLabel, " makes their home with their spouse ", PathEndLabel)` |
+| **SpouseHomePaths.PathStart** | 查找 | `Lookup(IsSpouseOfLinks.Subject via Upper)` |
+| **SpouseHomePaths.PathEnd** | 查找 | `Lookup(IsSpouseOfLinks.Object via Upper)` |
+| **SpouseHomePaths.UpperHolds** | 查找 | `Lookup(IsSpouseOfLinks.IsSpouseOfHolds via Upper)` |
+| **SpouseHomePaths.Meets** | 公式 | `PathStart <> PathEnd` |
+| **SpouseHomePaths.ChainIsOn** | 查找 | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
+| **SpouseHomePaths.StartIsHasNoHomeStated** | 查找 | `Lookup(Individuals.IsHasNoHomeStated via PathStart)` |
+| **SpouseHomePaths.Holds** | 公式 | `If(And(Meets, ChainIsOn, UpperHolds, StartIsHasNoHomeStated), True())` |
+| **SpouseHomePaths.SpouseHomeIsIn** | 查找 | `Lookup(Reasoning.SpouseHomeIsIn via Reasoning)` |
+| **SpouseHomePaths.SpouseHomeHolds** | 公式 | `If(And(Holds, SpouseHomeIsIn), True())` |
+| **SpouseHomePaths.HomeWithIsIn** | 查找 | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **SpouseHomePaths.SubpropertyIsOn** | 查找 | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **SpouseHomePaths.HomeWithHolds** | 公式 | `If(And(Holds, HomeWithIsIn, SpouseHomeIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
+| **SpouseHomePaths.PathStartLabel** | 查找 | `Lookup(IsSpouseOfLinks.SubjectLabel via Upper)` |
+| **SpouseHomePaths.PathEndLabel** | 查找 | `Lookup(IsSpouseOfLinks.ObjectLabel via Upper)` |
+| **ParentHomePaths.Name** | 公式 | `Concat(PathStartLabel, " makes their home with their parent ", PathEndLabel)` |
+| **ParentHomePaths.PathStart** | 查找 | `Lookup(IsParentOfLinks.Object via Upper)` |
+| **ParentHomePaths.PathEnd** | 查找 | `Lookup(IsParentOfLinks.Subject via Upper)` |
+| **ParentHomePaths.UpperHolds** | 查找 | `Lookup(IsParentOfLinks.IsChildOfHoldsReversed via Upper)` |
+| **ParentHomePaths.Meets** | 公式 | `PathStart <> PathEnd` |
+| **ParentHomePaths.ChainIsOn** | 查找 | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
+| **ParentHomePaths.StartIsChildAtHome** | 查找 | `Lookup(Individuals.IsChildAtHome via PathStart)` |
+| **ParentHomePaths.Holds** | 公式 | `If(And(Meets, ChainIsOn, UpperHolds, StartIsChildAtHome), True())` |
+| **ParentHomePaths.ParentHomeIsIn** | 查找 | `Lookup(Reasoning.ParentHomeIsIn via Reasoning)` |
+| **ParentHomePaths.ParentHomeHolds** | 公式 | `If(And(Holds, ParentHomeIsIn), True())` |
+| **ParentHomePaths.HomeWithIsIn** | 查找 | `Lookup(Reasoning.HomeWithIsIn via Reasoning)` |
+| **ParentHomePaths.SubpropertyIsOn** | 查找 | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
+| **ParentHomePaths.HomeWithHolds** | 公式 | `If(And(Holds, HomeWithIsIn, ParentHomeIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
+| **ParentHomePaths.PathStartLabel** | 查找 | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
+| **ParentHomePaths.PathEndLabel** | 查找 | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
 | **IsGrandparentOfPaths.Name** | 公式 | `Concat(PathStartLabel, " is grandparent of ", PathEndLabel, " through ", MiddleLabel)` |
 | **IsGrandparentOfPaths.PathStart** | 查找 | `Lookup(IsParentOfLinks.Subject via Upper)` |
 | **IsGrandparentOfPaths.Middle** | 查找 | `Lookup(IsParentOfLinks.Object via Upper)` |
@@ -1982,35 +1997,20 @@ _表达式列是规则在 文档 记法中的定义——
 | **IsGrandparentOfPaths.PathStartLabel** | 查找 | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
 | **IsGrandparentOfPaths.MiddleLabel** | 查找 | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
 | **IsGrandparentOfPaths.PathEndLabel** | 查找 | `Lookup(IsParentOfLinks.ObjectLabel via Lower)` |
-| **IsChildAtHomeOfPaths.Name** | 公式 | `Concat(PathStartLabel, " is a child at home of ", PathEndLabel)` |
-| **IsChildAtHomeOfPaths.PathStart** | 查找 | `Lookup(IsParentOfLinks.Object via Upper)` |
-| **IsChildAtHomeOfPaths.PathEnd** | 查找 | `Lookup(IsParentOfLinks.Subject via Upper)` |
-| **IsChildAtHomeOfPaths.UpperHolds** | 查找 | `Lookup(IsParentOfLinks.IsChildOfHoldsReversed via Upper)` |
-| **IsChildAtHomeOfPaths.Meets** | 公式 | `PathStart <> PathEnd` |
-| **IsChildAtHomeOfPaths.ChainIsOn** | 查找 | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
-| **IsChildAtHomeOfPaths.StartIsChildAtHome** | 查找 | `Lookup(Individuals.IsChildAtHome via PathStart)` |
-| **IsChildAtHomeOfPaths.Holds** | 公式 | `If(And(Meets, ChainIsOn, UpperHolds, StartIsChildAtHome), True())` |
-| **IsChildAtHomeOfPaths.IsChildAtHomeOfIsIn** | 查找 | `Lookup(Reasoning.IsChildAtHomeOfIsIn via Reasoning)` |
-| **IsChildAtHomeOfPaths.IsChildAtHomeOfHolds** | 公式 | `If(And(Holds, IsChildAtHomeOfIsIn), True())` |
-| **IsChildAtHomeOfPaths.MakesHomeWithIsIn** | 查找 | `Lookup(Reasoning.MakesHomeWithIsIn via Reasoning)` |
-| **IsChildAtHomeOfPaths.SubpropertyIsOn** | 查找 | `Lookup(Reasoning.SubpropertyIsOn via Reasoning)` |
-| **IsChildAtHomeOfPaths.MakesHomeWithHolds** | 公式 | `If(And(Holds, IsChildAtHomeOfIsIn, MakesHomeWithIsIn, SubpropertyIsOn, PathStart <> PathEnd), True())` |
-| **IsChildAtHomeOfPaths.PathStartLabel** | 查找 | `Lookup(IsParentOfLinks.ObjectLabel via Upper)` |
-| **IsChildAtHomeOfPaths.PathEndLabel** | 查找 | `Lookup(IsParentOfLinks.SubjectLabel via Upper)` |
 | **LivesAtPaths.Name** | 公式 | `Concat(PathStartLabel, " lives at ", PathEndLabel, " through ", MiddleLabel)` |
-| **LivesAtPaths.PathStart** | 查找 | `Lookup(MakesHomeWithLinks.Subject via Upper)` |
-| **LivesAtPaths.Middle** | 查找 | `Lookup(MakesHomeWithLinks.Object via Upper)` |
+| **LivesAtPaths.PathStart** | 查找 | `Lookup(HomeWithLinks.Subject via Upper)` |
+| **LivesAtPaths.Middle** | 查找 | `Lookup(HomeWithLinks.Object via Upper)` |
 | **LivesAtPaths.LowerStart** | 查找 | `Lookup(HasHomeLinks.Subject via Lower)` |
 | **LivesAtPaths.PathEnd** | 查找 | `Lookup(HasHomeLinks.Object via Lower)` |
-| **LivesAtPaths.UpperHolds** | 查找 | `Lookup(MakesHomeWithLinks.MakesHomeWithHolds via Upper)` |
+| **LivesAtPaths.UpperHolds** | 查找 | `Lookup(HomeWithLinks.HomeWithHolds via Upper)` |
 | **LivesAtPaths.LowerHolds** | 查找 | `Lookup(HasHomeLinks.HasHomeHolds via Lower)` |
 | **LivesAtPaths.Meets** | 公式 | `And(Middle = LowerStart, PathStart <> PathEnd)` |
 | **LivesAtPaths.ChainIsOn** | 查找 | `Lookup(Reasoning.ChainIsOn via Reasoning)` |
 | **LivesAtPaths.Holds** | 公式 | `If(And(Meets, ChainIsOn, UpperHolds, LowerHolds), True())` |
 | **LivesAtPaths.LivesAtIsIn** | 查找 | `Lookup(Reasoning.LivesAtIsIn via Reasoning)` |
 | **LivesAtPaths.LivesAtHolds** | 公式 | `If(And(Holds, LivesAtIsIn), True())` |
-| **LivesAtPaths.PathStartLabel** | 查找 | `Lookup(MakesHomeWithLinks.SubjectLabel via Upper)` |
-| **LivesAtPaths.MiddleLabel** | 查找 | `Lookup(MakesHomeWithLinks.ObjectLabel via Upper)` |
+| **LivesAtPaths.PathStartLabel** | 查找 | `Lookup(HomeWithLinks.SubjectLabel via Upper)` |
+| **LivesAtPaths.MiddleLabel** | 查找 | `Lookup(HomeWithLinks.ObjectLabel via Upper)` |
 | **LivesAtPaths.PathEndLabel** | 查找 | `Lookup(HasHomeLinks.ObjectLabel via Lower)` |
 | **TeachesAtPaths.Name** | 公式 | `Concat(PathStartLabel, " teaches at ", PathEndLabel, " through ", MiddleLabel)` |
 | **TeachesAtPaths.PathStart** | 查找 | `Lookup(TeachesLinks.Subject via Upper)` |

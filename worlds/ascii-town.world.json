@@ -481,7 +481,7 @@
     "subclass": true
   },
   "uses": {
-    "hasFavoriteColor": false, "hasRole": false, "isJuggler": false, "worksAt": true, "livesAt": true, "makesHomeWith": true, "isSpouseAtHomeOf": true, "isChildAtHomeOf": true
+    "hasFavoriteColor": false, "hasRole": false, "isJuggler": false, "worksAt": true, "livesAt": true, "homeWith": true, "spouseHome": true, "parentHome": true
   },
   "settings": {
     "BigSchoolMinSize": 3

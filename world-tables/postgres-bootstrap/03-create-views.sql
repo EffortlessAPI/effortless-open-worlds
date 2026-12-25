@@ -16,9 +16,9 @@ DROP VIEW IF EXISTS vw_erb_check_sources CASCADE;
 DROP VIEW IF EXISTS vw_erb_fact_sources CASCADE;
 DROP VIEW IF EXISTS vw_teaches_at_paths CASCADE;
 DROP VIEW IF EXISTS vw_lives_at_paths CASCADE;
-DROP VIEW IF EXISTS vw_is_child_at_home_of_paths CASCADE;
 DROP VIEW IF EXISTS vw_is_grandparent_of_paths CASCADE;
-DROP VIEW IF EXISTS vw_is_spouse_at_home_of_paths CASCADE;
+DROP VIEW IF EXISTS vw_parent_home_paths CASCADE;
+DROP VIEW IF EXISTS vw_spouse_home_paths CASCADE;
 DROP VIEW IF EXISTS vw_reasoning CASCADE;
 DROP VIEW IF EXISTS vw_vocabulary_links CASCADE;
 DROP VIEW IF EXISTS vw_vocabularies CASCADE;
@@ -27,14 +27,14 @@ DROP VIEW IF EXISTS vw_erb_fields CASCADE;
 DROP VIEW IF EXISTS vw_erb_tables CASCADE;
 DROP VIEW IF EXISTS vw_teaches_links CASCADE;
 DROP VIEW IF EXISTS vw_plays_at_links CASCADE;
-DROP VIEW IF EXISTS vw_makes_home_with_links CASCADE;
 DROP VIEW IF EXISTS vw_is_classmate_of_links CASCADE;
+DROP VIEW IF EXISTS vw_home_with_links CASCADE;
 DROP VIEW IF EXISTS vw_teaches_at_links CASCADE;
 DROP VIEW IF EXISTS vw_is_sibling_of_links CASCADE;
 DROP VIEW IF EXISTS vw_is_grandparent_of_links CASCADE;
+DROP VIEW IF EXISTS vw_spouse_home_links CASCADE;
+DROP VIEW IF EXISTS vw_parent_home_links CASCADE;
 DROP VIEW IF EXISTS vw_lives_at_links CASCADE;
-DROP VIEW IF EXISTS vw_is_spouse_at_home_of_links CASCADE;
-DROP VIEW IF EXISTS vw_is_child_at_home_of_links CASCADE;
 DROP VIEW IF EXISTS vw_is_ancestor_of_links CASCADE;
 DROP VIEW IF EXISTS vw_attends_links CASCADE;
 DROP VIEW IF EXISTS vw_is_spouse_of_links CASCADE;
@@ -328,62 +328,6 @@ SELECT
 FROM is_ancestor_of_links t;
 
 -- ----------------------------------------------------------------------------
--- vw_is_child_at_home_of_links: isChildAtHomeOf: one row per pair it links.
--- Combines base table columns with calculated/lookup/aggregation fields.
--- ----------------------------------------------------------------------------
-DROP VIEW IF EXISTS vw_is_child_at_home_of_links CASCADE;
-CREATE VIEW vw_is_child_at_home_of_links WITH (security_invoker = ON) AS
-SELECT
-  t.is_child_at_home_of_links_id,
-  calc_is_child_at_home_of_links_name(t.is_child_at_home_of_links_id) AS name,  -- The row in words.
-  t.subject,
-  t.object,
-  t.is_stated,
-  t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
-  calc_is_child_at_home_of_links_is_child_at_home_of_is_in(t.is_child_at_home_of_links_id) AS is_child_at_home_of_is_in,-- Whether isChildAtHomeOf is part of the ontology.
-  calc_is_child_at_home_of_links_is_child_at_home_of_stated_here(t.is_child_at_home_of_links_id) AS is_child_at_home_of_stated_here,-- TRUE when this row states isChildAtHomeOf from Subject to Object.
-  calc_is_child_at_home_of_links_is_child_at_home_of_from_is_chil(t.is_child_at_home_of_links_id) AS is_child_at_home_of_from_is_child_at_home_of_paths_count,-- How many rows of IsChildAtHomeOfPaths make isChildAtHomeOf true between this row's two ends.
-  calc_is_child_at_home_of_links_is_child_at_home_of_holds(t.is_child_at_home_of_links_id) AS is_child_at_home_of_holds,-- TRUE when isChildAtHomeOf holds from Subject to Object: stated here, or made true by a row of another table.
-  calc_is_child_at_home_of_links_makes_home_with_is_in(t.is_child_at_home_of_links_id) AS makes_home_with_is_in,-- Whether makesHomeWith is part of the ontology.
-  calc_is_child_at_home_of_links_subproperty_is_on(t.is_child_at_home_of_links_id) AS subproperty_is_on,-- Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of.
-  calc_is_child_at_home_of_links_makes_home_with_holds(t.is_child_at_home_of_links_id) AS makes_home_with_holds,-- TRUE when this row makes makesHomeWith true from Subject to Object: stated, or concluded by the rules subproperty.
-  calc_is_child_at_home_of_links_is_child_at_home_of_is_concluded(t.is_child_at_home_of_links_id) AS is_child_at_home_of_is_concluded,-- TRUE when isChildAtHomeOf holds on this row and nobody stated it: a conclusion.
-  calc_is_child_at_home_of_links_subject_label(t.is_child_at_home_of_links_id) AS subject_label,-- The name of the individual the row begins at.
-  calc_is_child_at_home_of_links_object_label(t.is_child_at_home_of_links_id) AS object_label,-- The name of the individual the row ends at.
-  calc_is_child_at_home_of_links_is_child_at_home_of_is_stated_an(t.is_child_at_home_of_links_id) AS is_child_at_home_of_is_stated_and_in,-- TRUE when this row states isChildAtHomeOf and isChildAtHomeOf is part of the ontology.
-  calc_is_child_at_home_of_links_conclusion_count(t.is_child_at_home_of_links_id) AS conclusion_count,-- How many conclusions are counted on this row.
-  calc_is_child_at_home_of_links_stated_count(t.is_child_at_home_of_links_id) AS stated_count-- How many facts this row states.
-FROM is_child_at_home_of_links t;
-
--- ----------------------------------------------------------------------------
--- vw_is_spouse_at_home_of_links: isSpouseAtHomeOf: one row per pair it links.
--- Combines base table columns with calculated/lookup/aggregation fields.
--- ----------------------------------------------------------------------------
-DROP VIEW IF EXISTS vw_is_spouse_at_home_of_links CASCADE;
-CREATE VIEW vw_is_spouse_at_home_of_links WITH (security_invoker = ON) AS
-SELECT
-  t.is_spouse_at_home_of_links_id,
-  calc_is_spouse_at_home_of_links_name(t.is_spouse_at_home_of_links_id) AS name,-- The row in words.
-  t.subject,
-  t.object,
-  t.is_stated,
-  t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
-  calc_is_spouse_at_home_of_links_is_spouse_at_home_of_is_in(t.is_spouse_at_home_of_links_id) AS is_spouse_at_home_of_is_in,-- Whether isSpouseAtHomeOf is part of the ontology.
-  calc_is_spouse_at_home_of_links_is_spouse_at_home_of_stated_her(t.is_spouse_at_home_of_links_id) AS is_spouse_at_home_of_stated_here,-- TRUE when this row states isSpouseAtHomeOf from Subject to Object.
-  calc_is_spouse_at_home_of_links_is_spouse_at_home_of_from_is_sp(t.is_spouse_at_home_of_links_id) AS is_spouse_at_home_of_from_is_spouse_at_home_of_paths_count,-- How many rows of IsSpouseAtHomeOfPaths make isSpouseAtHomeOf true between this row's two ends.
-  calc_is_spouse_at_home_of_links_is_spouse_at_home_of_holds(t.is_spouse_at_home_of_links_id) AS is_spouse_at_home_of_holds,-- TRUE when isSpouseAtHomeOf holds from Subject to Object: stated here, or made true by a row of another table.
-  calc_is_spouse_at_home_of_links_makes_home_with_is_in(t.is_spouse_at_home_of_links_id) AS makes_home_with_is_in,-- Whether makesHomeWith is part of the ontology.
-  calc_is_spouse_at_home_of_links_subproperty_is_on(t.is_spouse_at_home_of_links_id) AS subproperty_is_on,-- Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of.
-  calc_is_spouse_at_home_of_links_makes_home_with_holds(t.is_spouse_at_home_of_links_id) AS makes_home_with_holds,-- TRUE when this row makes makesHomeWith true from Subject to Object: stated, or concluded by the rules subproperty.
-  calc_is_spouse_at_home_of_links_is_spouse_at_home_of_is_conclud(t.is_spouse_at_home_of_links_id) AS is_spouse_at_home_of_is_concluded,-- TRUE when isSpouseAtHomeOf holds on this row and nobody stated it: a conclusion.
-  calc_is_spouse_at_home_of_links_subject_label(t.is_spouse_at_home_of_links_id) AS subject_label,-- The name of the individual the row begins at.
-  calc_is_spouse_at_home_of_links_object_label(t.is_spouse_at_home_of_links_id) AS object_label,-- The name of the individual the row ends at.
-  calc_is_spouse_at_home_of_links_is_spouse_at_home_of_is_stated_(t.is_spouse_at_home_of_links_id) AS is_spouse_at_home_of_is_stated_and_in,-- TRUE when this row states isSpouseAtHomeOf and isSpouseAtHomeOf is part of the ontology.
-  calc_is_spouse_at_home_of_links_conclusion_count(t.is_spouse_at_home_of_links_id) AS conclusion_count,-- How many conclusions are counted on this row.
-  calc_is_spouse_at_home_of_links_stated_count(t.is_spouse_at_home_of_links_id) AS stated_count-- How many facts this row states.
-FROM is_spouse_at_home_of_links t;
-
--- ----------------------------------------------------------------------------
 -- vw_lives_at_links: livesAt: one row per pair it links.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
@@ -408,6 +352,62 @@ SELECT
   calc_lives_at_links_conclusion_count(t.lives_at_links_id) AS conclusion_count,-- How many conclusions are counted on this row.
   calc_lives_at_links_stated_count(t.lives_at_links_id) AS stated_count         -- How many facts this row states.
 FROM lives_at_links t;
+
+-- ----------------------------------------------------------------------------
+-- vw_parent_home_links: parentHome: one row per pair it links.
+-- Combines base table columns with calculated/lookup/aggregation fields.
+-- ----------------------------------------------------------------------------
+DROP VIEW IF EXISTS vw_parent_home_links CASCADE;
+CREATE VIEW vw_parent_home_links WITH (security_invoker = ON) AS
+SELECT
+  t.parent_home_links_id,
+  calc_parent_home_links_name(t.parent_home_links_id) AS name,                  -- The row in words.
+  t.subject,
+  t.object,
+  t.is_stated,
+  t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
+  calc_parent_home_links_parent_home_is_in(t.parent_home_links_id) AS parent_home_is_in,-- Whether parentHome is part of the ontology.
+  calc_parent_home_links_parent_home_stated_here(t.parent_home_links_id) AS parent_home_stated_here,-- TRUE when this row states parentHome from Subject to Object.
+  calc_parent_home_links_parent_home_from_parent_home_paths_count(t.parent_home_links_id) AS parent_home_from_parent_home_paths_count,-- How many rows of ParentHomePaths make parentHome true between this row's two ends.
+  calc_parent_home_links_parent_home_holds(t.parent_home_links_id) AS parent_home_holds,-- TRUE when parentHome holds from Subject to Object: stated here, or made true by a row of another table.
+  calc_parent_home_links_home_with_is_in(t.parent_home_links_id) AS home_with_is_in,-- Whether homeWith is part of the ontology.
+  calc_parent_home_links_subproperty_is_on(t.parent_home_links_id) AS subproperty_is_on,-- Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of.
+  calc_parent_home_links_home_with_holds(t.parent_home_links_id) AS home_with_holds,-- TRUE when this row makes homeWith true from Subject to Object: stated, or concluded by the rules subproperty.
+  calc_parent_home_links_parent_home_is_concluded(t.parent_home_links_id) AS parent_home_is_concluded,-- TRUE when parentHome holds on this row and nobody stated it: a conclusion.
+  calc_parent_home_links_subject_label(t.parent_home_links_id) AS subject_label,-- The name of the individual the row begins at.
+  calc_parent_home_links_object_label(t.parent_home_links_id) AS object_label,  -- The name of the individual the row ends at.
+  calc_parent_home_links_parent_home_is_stated_and_in(t.parent_home_links_id) AS parent_home_is_stated_and_in,-- TRUE when this row states parentHome and parentHome is part of the ontology.
+  calc_parent_home_links_conclusion_count(t.parent_home_links_id) AS conclusion_count,-- How many conclusions are counted on this row.
+  calc_parent_home_links_stated_count(t.parent_home_links_id) AS stated_count   -- How many facts this row states.
+FROM parent_home_links t;
+
+-- ----------------------------------------------------------------------------
+-- vw_spouse_home_links: spouseHome: one row per pair it links.
+-- Combines base table columns with calculated/lookup/aggregation fields.
+-- ----------------------------------------------------------------------------
+DROP VIEW IF EXISTS vw_spouse_home_links CASCADE;
+CREATE VIEW vw_spouse_home_links WITH (security_invoker = ON) AS
+SELECT
+  t.spouse_home_links_id,
+  calc_spouse_home_links_name(t.spouse_home_links_id) AS name,                  -- The row in words.
+  t.subject,
+  t.object,
+  t.is_stated,
+  t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
+  calc_spouse_home_links_spouse_home_is_in(t.spouse_home_links_id) AS spouse_home_is_in,-- Whether spouseHome is part of the ontology.
+  calc_spouse_home_links_spouse_home_stated_here(t.spouse_home_links_id) AS spouse_home_stated_here,-- TRUE when this row states spouseHome from Subject to Object.
+  calc_spouse_home_links_spouse_home_from_spouse_home_paths_count(t.spouse_home_links_id) AS spouse_home_from_spouse_home_paths_count,-- How many rows of SpouseHomePaths make spouseHome true between this row's two ends.
+  calc_spouse_home_links_spouse_home_holds(t.spouse_home_links_id) AS spouse_home_holds,-- TRUE when spouseHome holds from Subject to Object: stated here, or made true by a row of another table.
+  calc_spouse_home_links_home_with_is_in(t.spouse_home_links_id) AS home_with_is_in,-- Whether homeWith is part of the ontology.
+  calc_spouse_home_links_subproperty_is_on(t.spouse_home_links_id) AS subproperty_is_on,-- Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of.
+  calc_spouse_home_links_home_with_holds(t.spouse_home_links_id) AS home_with_holds,-- TRUE when this row makes homeWith true from Subject to Object: stated, or concluded by the rules subproperty.
+  calc_spouse_home_links_spouse_home_is_concluded(t.spouse_home_links_id) AS spouse_home_is_concluded,-- TRUE when spouseHome holds on this row and nobody stated it: a conclusion.
+  calc_spouse_home_links_subject_label(t.spouse_home_links_id) AS subject_label,-- The name of the individual the row begins at.
+  calc_spouse_home_links_object_label(t.spouse_home_links_id) AS object_label,  -- The name of the individual the row ends at.
+  calc_spouse_home_links_spouse_home_is_stated_and_in(t.spouse_home_links_id) AS spouse_home_is_stated_and_in,-- TRUE when this row states spouseHome and spouseHome is part of the ontology.
+  calc_spouse_home_links_conclusion_count(t.spouse_home_links_id) AS conclusion_count,-- How many conclusions are counted on this row.
+  calc_spouse_home_links_stated_count(t.spouse_home_links_id) AS stated_count   -- How many facts this row states.
+FROM spouse_home_links t;
 
 -- ----------------------------------------------------------------------------
 -- vw_is_grandparent_of_links: isGrandparentOf: one row per pair it links.
@@ -487,6 +487,37 @@ SELECT
 FROM teaches_at_links t;
 
 -- ----------------------------------------------------------------------------
+-- vw_home_with_links: homeWith: one row per pair it links.
+-- Combines base table columns with calculated/lookup/aggregation fields.
+-- ----------------------------------------------------------------------------
+DROP VIEW IF EXISTS vw_home_with_links CASCADE;
+CREATE VIEW vw_home_with_links WITH (security_invoker = ON) AS
+SELECT
+  t.home_with_links_id,
+  calc_home_with_links_name(t.home_with_links_id) AS name,                      -- The row in words.
+  t.subject,
+  t.object,
+  t.is_stated,
+  t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
+  calc_home_with_links_home_with_is_in(t.home_with_links_id) AS home_with_is_in,-- Whether homeWith is part of the ontology.
+  calc_home_with_links_home_with_stated_here(t.home_with_links_id) AS home_with_stated_here,-- TRUE when this row states homeWith from Subject to Object.
+  calc_home_with_links_home_with_from_parent_home_links_count(t.home_with_links_id) AS home_with_from_parent_home_links_count,-- How many rows of ParentHomeLinks make homeWith true between this row's two ends.
+  calc_home_with_links_home_with_from_parent_home_paths_count(t.home_with_links_id) AS home_with_from_parent_home_paths_count,-- How many rows of ParentHomePaths make homeWith true between this row's two ends.
+  calc_home_with_links_home_with_from_spouse_home_links_count(t.home_with_links_id) AS home_with_from_spouse_home_links_count,-- How many rows of SpouseHomeLinks make homeWith true between this row's two ends.
+  calc_home_with_links_home_with_from_spouse_home_paths_count(t.home_with_links_id) AS home_with_from_spouse_home_paths_count,-- How many rows of SpouseHomePaths make homeWith true between this row's two ends.
+  calc_home_with_links_holds_directly(t.home_with_links_id) AS holds_directly,  -- TRUE when homeWith holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over.
+  calc_home_with_links_home_with_reach_count(t.home_with_links_id) AS home_with_reach_count,-- 1 when the closure of homeWith joins this row's two ends, by any number of links.
+  calc_home_with_links_transitive_is_on(t.home_with_links_id) AS transitive_is_on,-- Whether the rule is switched on. Transitive: a transitive property holds over any number of its links.
+  calc_home_with_links_home_with_holds(t.home_with_links_id) AS home_with_holds,-- TRUE when homeWith holds between this row's two ends: directly, or over any number of links when the Transitive rule is on.
+  calc_home_with_links_home_with_is_concluded(t.home_with_links_id) AS home_with_is_concluded,-- TRUE when homeWith holds on this row and nobody stated it: a conclusion.
+  calc_home_with_links_subject_label(t.home_with_links_id) AS subject_label,    -- The name of the individual the row begins at.
+  calc_home_with_links_object_label(t.home_with_links_id) AS object_label,      -- The name of the individual the row ends at.
+  calc_home_with_links_home_with_is_stated_and_in(t.home_with_links_id) AS home_with_is_stated_and_in,-- TRUE when this row states homeWith and homeWith is part of the ontology.
+  calc_home_with_links_conclusion_count(t.home_with_links_id) AS conclusion_count,-- How many conclusions are counted on this row.
+  calc_home_with_links_stated_count(t.home_with_links_id) AS stated_count       -- How many facts this row states.
+FROM home_with_links t;
+
+-- ----------------------------------------------------------------------------
 -- vw_is_classmate_of_links: isClassmateOf: one row per pair it links.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
@@ -512,37 +543,6 @@ SELECT
   calc_is_classmate_of_links_conclusion_count(t.is_classmate_of_links_id) AS conclusion_count,-- How many conclusions are counted on this row.
   calc_is_classmate_of_links_stated_count(t.is_classmate_of_links_id) AS stated_count-- How many facts this row states.
 FROM is_classmate_of_links t;
-
--- ----------------------------------------------------------------------------
--- vw_makes_home_with_links: makesHomeWith: one row per pair it links.
--- Combines base table columns with calculated/lookup/aggregation fields.
--- ----------------------------------------------------------------------------
-DROP VIEW IF EXISTS vw_makes_home_with_links CASCADE;
-CREATE VIEW vw_makes_home_with_links WITH (security_invoker = ON) AS
-SELECT
-  t.makes_home_with_links_id,
-  calc_makes_home_with_links_name(t.makes_home_with_links_id) AS name,          -- The row in words.
-  t.subject,
-  t.object,
-  t.is_stated,
-  t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
-  calc_makes_home_with_links_makes_home_with_is_in(t.makes_home_with_links_id) AS makes_home_with_is_in,-- Whether makesHomeWith is part of the ontology.
-  calc_makes_home_with_links_makes_home_with_stated_here(t.makes_home_with_links_id) AS makes_home_with_stated_here,-- TRUE when this row states makesHomeWith from Subject to Object.
-  calc_makes_home_with_links_makes_home_with_from_is_chi_880b4273(t.makes_home_with_links_id) AS makes_home_with_from_is_child_at_home_of_links_count,-- How many rows of IsChildAtHomeOfLinks make makesHomeWith true between this row's two ends.
-  calc_makes_home_with_links_makes_home_with_from_is_chi_9e54a634(t.makes_home_with_links_id) AS makes_home_with_from_is_child_at_home_of_paths_count,-- How many rows of IsChildAtHomeOfPaths make makesHomeWith true between this row's two ends.
-  calc_makes_home_with_links_makes_home_with_from_is_spo_46268206(t.makes_home_with_links_id) AS makes_home_with_from_is_spouse_at_home_of_links_count,-- How many rows of IsSpouseAtHomeOfLinks make makesHomeWith true between this row's two ends.
-  calc_makes_home_with_links_makes_home_with_from_is_spo_f27b1f89(t.makes_home_with_links_id) AS makes_home_with_from_is_spouse_at_home_of_paths_count,-- How many rows of IsSpouseAtHomeOfPaths make makesHomeWith true between this row's two ends.
-  calc_makes_home_with_links_holds_directly(t.makes_home_with_links_id) AS holds_directly,-- TRUE when makesHomeWith holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over.
-  calc_makes_home_with_links_makes_home_with_reach_count(t.makes_home_with_links_id) AS makes_home_with_reach_count,-- 1 when the closure of makesHomeWith joins this row's two ends, by any number of links.
-  calc_makes_home_with_links_transitive_is_on(t.makes_home_with_links_id) AS transitive_is_on,-- Whether the rule is switched on. Transitive: a transitive property holds over any number of its links.
-  calc_makes_home_with_links_makes_home_with_holds(t.makes_home_with_links_id) AS makes_home_with_holds,-- TRUE when makesHomeWith holds between this row's two ends: directly, or over any number of links when the Transitive rule is on.
-  calc_makes_home_with_links_makes_home_with_is_concluded(t.makes_home_with_links_id) AS makes_home_with_is_concluded,-- TRUE when makesHomeWith holds on this row and nobody stated it: a conclusion.
-  calc_makes_home_with_links_subject_label(t.makes_home_with_links_id) AS subject_label,-- The name of the individual the row begins at.
-  calc_makes_home_with_links_object_label(t.makes_home_with_links_id) AS object_label,-- The name of the individual the row ends at.
-  calc_makes_home_with_links_makes_home_with_is_stated_and_in(t.makes_home_with_links_id) AS makes_home_with_is_stated_and_in,-- TRUE when this row states makesHomeWith and makesHomeWith is part of the ontology.
-  calc_makes_home_with_links_conclusion_count(t.makes_home_with_links_id) AS conclusion_count,-- How many conclusions are counted on this row.
-  calc_makes_home_with_links_stated_count(t.makes_home_with_links_id) AS stated_count-- How many facts this row states.
-FROM makes_home_with_links t;
 
 -- ----------------------------------------------------------------------------
 -- vw_plays_at_links: playsAt: one row per pair it links.
@@ -718,19 +718,19 @@ SELECT
   t.disjoint_is_on,                                                             -- Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction.
   t.attends_is_in,                                                              -- Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.has_home_is_in,                                                             -- Whether hasHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
+  t.home_with_is_in,                                                            -- Whether homeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.is_ancestor_of_is_in,                                                       -- Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
-  t.is_child_at_home_of_is_in,                                                  -- Whether isChildAtHomeOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.is_child_of_is_in,                                                          -- Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.is_classmate_of_is_in,                                                      -- Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.is_friend_of_is_in,                                                         -- Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.is_grandparent_of_is_in,                                                    -- Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.is_parent_of_is_in,                                                         -- Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.is_sibling_of_is_in,                                                        -- Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
-  t.is_spouse_at_home_of_is_in,                                                 -- Whether isSpouseAtHomeOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.is_spouse_of_is_in,                                                         -- Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.lives_at_is_in,                                                             -- Whether livesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
-  t.makes_home_with_is_in,                                                      -- Whether makesHomeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
+  t.parent_home_is_in,                                                          -- Whether parentHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.plays_at_is_in,                                                             -- Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
+  t.spouse_home_is_in,                                                          -- Whether spouseHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.teaches_is_in,                                                              -- Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.teaches_at_is_in,                                                           -- Whether teachesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.bandstand_class_is_in,                                                      -- Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded.
@@ -757,13 +757,13 @@ SELECT
   calc_reasoning_attends_links_stated_count(t.reasoning_id) AS attends_links_stated_count,-- How many facts this row states, over every row of AttendsLinks.
   calc_reasoning_has_home_links_conclusion_count(t.reasoning_id) AS has_home_links_conclusion_count,-- How many conclusions are counted on this row, over every row of HasHomeLinks.
   calc_reasoning_has_home_links_stated_count(t.reasoning_id) AS has_home_links_stated_count,-- How many facts this row states, over every row of HasHomeLinks.
+  calc_reasoning_home_with_links_conclusion_count(t.reasoning_id) AS home_with_links_conclusion_count,-- How many conclusions are counted on this row, over every row of HomeWithLinks.
+  calc_reasoning_home_with_links_stated_count(t.reasoning_id) AS home_with_links_stated_count,-- How many facts this row states, over every row of HomeWithLinks.
   calc_reasoning_individuals_conclusion_count(t.reasoning_id) AS individuals_conclusion_count,-- How many conclusions are counted on this row, over every row of Individuals.
   calc_reasoning_individuals_contradiction_count(t.reasoning_id) AS individuals_contradiction_count,-- How many contradictions this row shows, over every row of Individuals.
   calc_reasoning_individuals_stated_count(t.reasoning_id) AS individuals_stated_count,-- How many facts this row states, over every row of Individuals.
   calc_reasoning_is_ancestor_of_links_conclusion_count(t.reasoning_id) AS is_ancestor_of_links_conclusion_count,-- How many conclusions are counted on this row, over every row of IsAncestorOfLinks.
   calc_reasoning_is_ancestor_of_links_stated_count(t.reasoning_id) AS is_ancestor_of_links_stated_count,-- How many facts this row states, over every row of IsAncestorOfLinks.
-  calc_reasoning_is_child_at_home_of_links_conclusion_count(t.reasoning_id) AS is_child_at_home_of_links_conclusion_count,-- How many conclusions are counted on this row, over every row of IsChildAtHomeOfLinks.
-  calc_reasoning_is_child_at_home_of_links_stated_count(t.reasoning_id) AS is_child_at_home_of_links_stated_count,-- How many facts this row states, over every row of IsChildAtHomeOfLinks.
   calc_reasoning_is_classmate_of_links_conclusion_count(t.reasoning_id) AS is_classmate_of_links_conclusion_count,-- How many conclusions are counted on this row, over every row of IsClassmateOfLinks.
   calc_reasoning_is_classmate_of_links_stated_count(t.reasoning_id) AS is_classmate_of_links_stated_count,-- How many facts this row states, over every row of IsClassmateOfLinks.
   calc_reasoning_is_friend_of_links_conclusion_count(t.reasoning_id) AS is_friend_of_links_conclusion_count,-- How many conclusions are counted on this row, over every row of IsFriendOfLinks.
@@ -775,16 +775,16 @@ SELECT
   calc_reasoning_is_parent_of_links_stated_count(t.reasoning_id) AS is_parent_of_links_stated_count,-- How many facts this row states, over every row of IsParentOfLinks.
   calc_reasoning_is_sibling_of_links_conclusion_count(t.reasoning_id) AS is_sibling_of_links_conclusion_count,-- How many conclusions are counted on this row, over every row of IsSiblingOfLinks.
   calc_reasoning_is_sibling_of_links_stated_count(t.reasoning_id) AS is_sibling_of_links_stated_count,-- How many facts this row states, over every row of IsSiblingOfLinks.
-  calc_reasoning_is_spouse_at_home_of_links_conclusion_count(t.reasoning_id) AS is_spouse_at_home_of_links_conclusion_count,-- How many conclusions are counted on this row, over every row of IsSpouseAtHomeOfLinks.
-  calc_reasoning_is_spouse_at_home_of_links_stated_count(t.reasoning_id) AS is_spouse_at_home_of_links_stated_count,-- How many facts this row states, over every row of IsSpouseAtHomeOfLinks.
   calc_reasoning_is_spouse_of_links_conclusion_count(t.reasoning_id) AS is_spouse_of_links_conclusion_count,-- How many conclusions are counted on this row, over every row of IsSpouseOfLinks.
   calc_reasoning_is_spouse_of_links_stated_count(t.reasoning_id) AS is_spouse_of_links_stated_count,-- How many facts this row states, over every row of IsSpouseOfLinks.
   calc_reasoning_lives_at_links_conclusion_count(t.reasoning_id) AS lives_at_links_conclusion_count,-- How many conclusions are counted on this row, over every row of LivesAtLinks.
   calc_reasoning_lives_at_links_stated_count(t.reasoning_id) AS lives_at_links_stated_count,-- How many facts this row states, over every row of LivesAtLinks.
-  calc_reasoning_makes_home_with_links_conclusion_count(t.reasoning_id) AS makes_home_with_links_conclusion_count,-- How many conclusions are counted on this row, over every row of MakesHomeWithLinks.
-  calc_reasoning_makes_home_with_links_stated_count(t.reasoning_id) AS makes_home_with_links_stated_count,-- How many facts this row states, over every row of MakesHomeWithLinks.
+  calc_reasoning_parent_home_links_conclusion_count(t.reasoning_id) AS parent_home_links_conclusion_count,-- How many conclusions are counted on this row, over every row of ParentHomeLinks.
+  calc_reasoning_parent_home_links_stated_count(t.reasoning_id) AS parent_home_links_stated_count,-- How many facts this row states, over every row of ParentHomeLinks.
   calc_reasoning_plays_at_links_conclusion_count(t.reasoning_id) AS plays_at_links_conclusion_count,-- How many conclusions are counted on this row, over every row of PlaysAtLinks.
   calc_reasoning_plays_at_links_stated_count(t.reasoning_id) AS plays_at_links_stated_count,-- How many facts this row states, over every row of PlaysAtLinks.
+  calc_reasoning_spouse_home_links_conclusion_count(t.reasoning_id) AS spouse_home_links_conclusion_count,-- How many conclusions are counted on this row, over every row of SpouseHomeLinks.
+  calc_reasoning_spouse_home_links_stated_count(t.reasoning_id) AS spouse_home_links_stated_count,-- How many facts this row states, over every row of SpouseHomeLinks.
   calc_reasoning_teaches_at_links_conclusion_count(t.reasoning_id) AS teaches_at_links_conclusion_count,-- How many conclusions are counted on this row, over every row of TeachesAtLinks.
   calc_reasoning_teaches_at_links_stated_count(t.reasoning_id) AS teaches_at_links_stated_count,-- How many facts this row states, over every row of TeachesAtLinks.
   calc_reasoning_teaches_links_conclusion_count(t.reasoning_id) AS teaches_links_conclusion_count,-- How many conclusions are counted on this row, over every row of TeachesLinks.
@@ -811,31 +811,58 @@ SELECT
 FROM reasoning t;
 
 -- ----------------------------------------------------------------------------
--- vw_is_spouse_at_home_of_paths: isSpouseAtHomeOf: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated.
+-- vw_spouse_home_paths: spouseHome: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
-DROP VIEW IF EXISTS vw_is_spouse_at_home_of_paths CASCADE;
-CREATE VIEW vw_is_spouse_at_home_of_paths WITH (security_invoker = ON) AS
+DROP VIEW IF EXISTS vw_spouse_home_paths CASCADE;
+CREATE VIEW vw_spouse_home_paths WITH (security_invoker = ON) AS
 SELECT
-  t.is_spouse_at_home_of_paths_id,                                              -- One way isSpouseAtHomeOf could follow: a row that makes isSpouseOf true, from a HasNoHomeStated.
-  calc_is_spouse_at_home_of_paths_name(t.is_spouse_at_home_of_paths_id) AS name,-- The row in words.
+  t.spouse_home_paths_id,                                                       -- One way spouseHome could follow: a row that makes isSpouseOf true, from a HasNoHomeStated.
+  calc_spouse_home_paths_name(t.spouse_home_paths_id) AS name,                  -- The row in words.
   t.upper,                                                                      -- The row that makes isSpouseOf true.
-  calc_is_spouse_at_home_of_paths_path_start(t.is_spouse_at_home_of_paths_id) AS path_start,-- Where the path begins: who the isSpouseOf fact is said of.
-  calc_is_spouse_at_home_of_paths_path_end(t.is_spouse_at_home_of_paths_id) AS path_end,-- Where the path ends: what the isSpouseOf fact links to.
-  calc_is_spouse_at_home_of_paths_upper_holds(t.is_spouse_at_home_of_paths_id) AS upper_holds,-- Whether the isSpouseOf fact holds.
+  calc_spouse_home_paths_path_start(t.spouse_home_paths_id) AS path_start,      -- Where the path begins: who the isSpouseOf fact is said of.
+  calc_spouse_home_paths_path_end(t.spouse_home_paths_id) AS path_end,          -- Where the path ends: what the isSpouseOf fact links to.
+  calc_spouse_home_paths_upper_holds(t.spouse_home_paths_id) AS upper_holds,    -- Whether the isSpouseOf fact holds.
   t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
-  calc_is_spouse_at_home_of_paths_meets(t.is_spouse_at_home_of_paths_id) AS meets,-- Whether the path does not come back to where it began.
-  calc_is_spouse_at_home_of_paths_chain_is_on(t.is_spouse_at_home_of_paths_id) AS chain_is_on,-- Whether the rule is switched on. Property chain: a property follows from one link then another.
-  calc_is_spouse_at_home_of_paths_start_is_has_no_home_stated(t.is_spouse_at_home_of_paths_id) AS start_is_has_no_home_stated,-- Whether the individual the path begins at (PathStart) is a HasNoHomeStated: the chain is from it.
-  calc_is_spouse_at_home_of_paths_holds(t.is_spouse_at_home_of_paths_id) AS holds,-- TRUE when this path makes isSpouseAtHomeOf true from PathStart to PathEnd: the isSpouseOf fact holds, it begins at a HasNoHomeStated, and the Property chain rule is on.
-  calc_is_spouse_at_home_of_paths_is_spouse_at_home_of_is_in(t.is_spouse_at_home_of_paths_id) AS is_spouse_at_home_of_is_in,-- Whether isSpouseAtHomeOf is part of the ontology.
-  calc_is_spouse_at_home_of_paths_is_spouse_at_home_of_holds(t.is_spouse_at_home_of_paths_id) AS is_spouse_at_home_of_holds,-- TRUE when this row states isSpouseAtHomeOf from PathStart to PathEnd.
-  calc_is_spouse_at_home_of_paths_makes_home_with_is_in(t.is_spouse_at_home_of_paths_id) AS makes_home_with_is_in,-- Whether makesHomeWith is part of the ontology.
-  calc_is_spouse_at_home_of_paths_subproperty_is_on(t.is_spouse_at_home_of_paths_id) AS subproperty_is_on,-- Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of.
-  calc_is_spouse_at_home_of_paths_makes_home_with_holds(t.is_spouse_at_home_of_paths_id) AS makes_home_with_holds,-- TRUE when this row makes makesHomeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty.
-  calc_is_spouse_at_home_of_paths_path_start_label(t.is_spouse_at_home_of_paths_id) AS path_start_label,-- The name of the individual the path begins at.
-  calc_is_spouse_at_home_of_paths_path_end_label(t.is_spouse_at_home_of_paths_id) AS path_end_label-- The name of the individual the path ends at.
-FROM is_spouse_at_home_of_paths t;
+  calc_spouse_home_paths_meets(t.spouse_home_paths_id) AS meets,                -- Whether the path does not come back to where it began.
+  calc_spouse_home_paths_chain_is_on(t.spouse_home_paths_id) AS chain_is_on,    -- Whether the rule is switched on. Property chain: a property follows from one link then another.
+  calc_spouse_home_paths_start_is_has_no_home_stated(t.spouse_home_paths_id) AS start_is_has_no_home_stated,-- Whether the individual the path begins at (PathStart) is a HasNoHomeStated: the chain is from it.
+  calc_spouse_home_paths_holds(t.spouse_home_paths_id) AS holds,                -- TRUE when this path makes spouseHome true from PathStart to PathEnd: the isSpouseOf fact holds, it begins at a HasNoHomeStated, and the Property chain rule is on.
+  calc_spouse_home_paths_spouse_home_is_in(t.spouse_home_paths_id) AS spouse_home_is_in,-- Whether spouseHome is part of the ontology.
+  calc_spouse_home_paths_spouse_home_holds(t.spouse_home_paths_id) AS spouse_home_holds,-- TRUE when this row states spouseHome from PathStart to PathEnd.
+  calc_spouse_home_paths_home_with_is_in(t.spouse_home_paths_id) AS home_with_is_in,-- Whether homeWith is part of the ontology.
+  calc_spouse_home_paths_subproperty_is_on(t.spouse_home_paths_id) AS subproperty_is_on,-- Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of.
+  calc_spouse_home_paths_home_with_holds(t.spouse_home_paths_id) AS home_with_holds,-- TRUE when this row makes homeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty.
+  calc_spouse_home_paths_path_start_label(t.spouse_home_paths_id) AS path_start_label,-- The name of the individual the path begins at.
+  calc_spouse_home_paths_path_end_label(t.spouse_home_paths_id) AS path_end_label-- The name of the individual the path ends at.
+FROM spouse_home_paths t;
+
+-- ----------------------------------------------------------------------------
+-- vw_parent_home_paths: parentHome: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome.
+-- Combines base table columns with calculated/lookup/aggregation fields.
+-- ----------------------------------------------------------------------------
+DROP VIEW IF EXISTS vw_parent_home_paths CASCADE;
+CREATE VIEW vw_parent_home_paths WITH (security_invoker = ON) AS
+SELECT
+  t.parent_home_paths_id,                                                       -- One way parentHome could follow: a row that makes isChildOf true, from a ChildAtHome.
+  calc_parent_home_paths_name(t.parent_home_paths_id) AS name,                  -- The row in words.
+  t.upper,                                                                      -- The row that makes isChildOf true.
+  calc_parent_home_paths_path_start(t.parent_home_paths_id) AS path_start,      -- Where the path begins: who the isChildOf fact is said of.
+  calc_parent_home_paths_path_end(t.parent_home_paths_id) AS path_end,          -- Where the path ends: what the isChildOf fact links to.
+  calc_parent_home_paths_upper_holds(t.parent_home_paths_id) AS upper_holds,    -- Whether the isChildOf fact holds.
+  t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
+  calc_parent_home_paths_meets(t.parent_home_paths_id) AS meets,                -- Whether the path does not come back to where it began.
+  calc_parent_home_paths_chain_is_on(t.parent_home_paths_id) AS chain_is_on,    -- Whether the rule is switched on. Property chain: a property follows from one link then another.
+  calc_parent_home_paths_start_is_child_at_home(t.parent_home_paths_id) AS start_is_child_at_home,-- Whether the individual the path begins at (PathStart) is a ChildAtHome: the chain is from it.
+  calc_parent_home_paths_holds(t.parent_home_paths_id) AS holds,                -- TRUE when this path makes parentHome true from PathStart to PathEnd: the isChildOf fact holds, it begins at a ChildAtHome, and the Property chain rule is on.
+  calc_parent_home_paths_parent_home_is_in(t.parent_home_paths_id) AS parent_home_is_in,-- Whether parentHome is part of the ontology.
+  calc_parent_home_paths_parent_home_holds(t.parent_home_paths_id) AS parent_home_holds,-- TRUE when this row states parentHome from PathStart to PathEnd.
+  calc_parent_home_paths_home_with_is_in(t.parent_home_paths_id) AS home_with_is_in,-- Whether homeWith is part of the ontology.
+  calc_parent_home_paths_subproperty_is_on(t.parent_home_paths_id) AS subproperty_is_on,-- Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of.
+  calc_parent_home_paths_home_with_holds(t.parent_home_paths_id) AS home_with_holds,-- TRUE when this row makes homeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty.
+  calc_parent_home_paths_path_start_label(t.parent_home_paths_id) AS path_start_label,-- The name of the individual the path begins at.
+  calc_parent_home_paths_path_end_label(t.parent_home_paths_id) AS path_end_label-- The name of the individual the path ends at.
+FROM parent_home_paths t;
 
 -- ----------------------------------------------------------------------------
 -- vw_is_grandparent_of_paths: isGrandparentOf: every pair of rows that meet, a isParentOf fact then a isParentOf fact. A path holds when both do.
@@ -866,48 +893,21 @@ SELECT
 FROM is_grandparent_of_paths t;
 
 -- ----------------------------------------------------------------------------
--- vw_is_child_at_home_of_paths: isChildAtHomeOf: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome.
--- Combines base table columns with calculated/lookup/aggregation fields.
--- ----------------------------------------------------------------------------
-DROP VIEW IF EXISTS vw_is_child_at_home_of_paths CASCADE;
-CREATE VIEW vw_is_child_at_home_of_paths WITH (security_invoker = ON) AS
-SELECT
-  t.is_child_at_home_of_paths_id,                                               -- One way isChildAtHomeOf could follow: a row that makes isChildOf true, from a ChildAtHome.
-  calc_is_child_at_home_of_paths_name(t.is_child_at_home_of_paths_id) AS name,  -- The row in words.
-  t.upper,                                                                      -- The row that makes isChildOf true.
-  calc_is_child_at_home_of_paths_path_start(t.is_child_at_home_of_paths_id) AS path_start,-- Where the path begins: who the isChildOf fact is said of.
-  calc_is_child_at_home_of_paths_path_end(t.is_child_at_home_of_paths_id) AS path_end,-- Where the path ends: what the isChildOf fact links to.
-  calc_is_child_at_home_of_paths_upper_holds(t.is_child_at_home_of_paths_id) AS upper_holds,-- Whether the isChildOf fact holds.
-  t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
-  calc_is_child_at_home_of_paths_meets(t.is_child_at_home_of_paths_id) AS meets,-- Whether the path does not come back to where it began.
-  calc_is_child_at_home_of_paths_chain_is_on(t.is_child_at_home_of_paths_id) AS chain_is_on,-- Whether the rule is switched on. Property chain: a property follows from one link then another.
-  calc_is_child_at_home_of_paths_start_is_child_at_home(t.is_child_at_home_of_paths_id) AS start_is_child_at_home,-- Whether the individual the path begins at (PathStart) is a ChildAtHome: the chain is from it.
-  calc_is_child_at_home_of_paths_holds(t.is_child_at_home_of_paths_id) AS holds,-- TRUE when this path makes isChildAtHomeOf true from PathStart to PathEnd: the isChildOf fact holds, it begins at a ChildAtHome, and the Property chain rule is on.
-  calc_is_child_at_home_of_paths_is_child_at_home_of_is_in(t.is_child_at_home_of_paths_id) AS is_child_at_home_of_is_in,-- Whether isChildAtHomeOf is part of the ontology.
-  calc_is_child_at_home_of_paths_is_child_at_home_of_holds(t.is_child_at_home_of_paths_id) AS is_child_at_home_of_holds,-- TRUE when this row states isChildAtHomeOf from PathStart to PathEnd.
-  calc_is_child_at_home_of_paths_makes_home_with_is_in(t.is_child_at_home_of_paths_id) AS makes_home_with_is_in,-- Whether makesHomeWith is part of the ontology.
-  calc_is_child_at_home_of_paths_subproperty_is_on(t.is_child_at_home_of_paths_id) AS subproperty_is_on,-- Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of.
-  calc_is_child_at_home_of_paths_makes_home_with_holds(t.is_child_at_home_of_paths_id) AS makes_home_with_holds,-- TRUE when this row makes makesHomeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty.
-  calc_is_child_at_home_of_paths_path_start_label(t.is_child_at_home_of_paths_id) AS path_start_label,-- The name of the individual the path begins at.
-  calc_is_child_at_home_of_paths_path_end_label(t.is_child_at_home_of_paths_id) AS path_end_label-- The name of the individual the path ends at.
-FROM is_child_at_home_of_paths t;
-
--- ----------------------------------------------------------------------------
--- vw_lives_at_paths: livesAt: every pair of rows that meet, a makesHomeWith fact then a hasHome fact. A path holds when both do.
+-- vw_lives_at_paths: livesAt: every pair of rows that meet, a homeWith fact then a hasHome fact. A path holds when both do.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
 DROP VIEW IF EXISTS vw_lives_at_paths CASCADE;
 CREATE VIEW vw_lives_at_paths WITH (security_invoker = ON) AS
 SELECT
-  t.lives_at_paths_id,                                                          -- One way livesAt could follow: a row that makes makesHomeWith true, then a row that makes hasHome true.
+  t.lives_at_paths_id,                                                          -- One way livesAt could follow: a row that makes homeWith true, then a row that makes hasHome true.
   calc_lives_at_paths_name(t.lives_at_paths_id) AS name,                        -- The row in words.
-  t.upper,                                                                      -- The row that makes makesHomeWith true.
+  t.upper,                                                                      -- The row that makes homeWith true.
   t.lower,                                                                      -- The row that makes hasHome true.
-  calc_lives_at_paths_path_start(t.lives_at_paths_id) AS path_start,            -- Where the path begins: who the makesHomeWith fact is said of.
-  calc_lives_at_paths_middle(t.lives_at_paths_id) AS middle,                    -- Where the makesHomeWith fact ends.
+  calc_lives_at_paths_path_start(t.lives_at_paths_id) AS path_start,            -- Where the path begins: who the homeWith fact is said of.
+  calc_lives_at_paths_middle(t.lives_at_paths_id) AS middle,                    -- Where the homeWith fact ends.
   calc_lives_at_paths_lower_start(t.lives_at_paths_id) AS lower_start,          -- Where the hasHome fact begins.
   calc_lives_at_paths_path_end(t.lives_at_paths_id) AS path_end,                -- Where the path ends: what the hasHome fact links to.
-  calc_lives_at_paths_upper_holds(t.lives_at_paths_id) AS upper_holds,          -- Whether the makesHomeWith fact holds.
+  calc_lives_at_paths_upper_holds(t.lives_at_paths_id) AS upper_holds,          -- Whether the homeWith fact holds.
   calc_lives_at_paths_lower_holds(t.lives_at_paths_id) AS lower_holds,          -- Whether the hasHome fact holds.
   t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
   calc_lives_at_paths_meets(t.lives_at_paths_id) AS meets,                      -- Whether the first fact ends where the second begins, and the path does not come back to where it began.
@@ -1083,17 +1083,17 @@ SELECT from_id, to_id, hop_distance, is_inferred FROM vw_is_ancestor_of_links_cl
 
 
 -- ----------------------------------------------------------------------------
--- vw_makes_home_with_links_closure_where_holds_directly: The transitive closure of makesHomeWith: every pair joined by one or more direct links.
--- Cycle-safe transitive closure of makes_home_with_links(subject -> object) [junction edge table].
+-- vw_home_with_links_closure_where_holds_directly: The transitive closure of homeWith: every pair joined by one or more direct links.
+-- Cycle-safe transitive closure of home_with_links(subject -> object) [junction edge table].
 -- Columns: from_id, to_id, hop_distance (shortest derivation), is_inferred
 --          (TRUE iff no direct hop-1 edge asserts the pair).
 -- ----------------------------------------------------------------------------
-DROP VIEW IF EXISTS vw_makes_home_with_links_closure_where_holds_directly CASCADE;
-DROP VIEW IF EXISTS vw_makes_home_with_links_closure_where_holds_directly__compute CASCADE;
-CREATE VIEW vw_makes_home_with_links_closure_where_holds_directly__compute WITH (security_invoker = ON) AS
+DROP VIEW IF EXISTS vw_home_with_links_closure_where_holds_directly CASCADE;
+DROP VIEW IF EXISTS vw_home_with_links_closure_where_holds_directly__compute CASCADE;
+CREATE VIEW vw_home_with_links_closure_where_holds_directly__compute WITH (security_invoker = ON) AS
 WITH RECURSIVE edges AS (
     SELECT subject AS from_id, object AS to_id
-    FROM vw_makes_home_with_links
+    FROM vw_home_with_links
     -- Treat NULL and empty-string FKs as 'no edge' (the transpiler stores absent
     -- relationship values as '' rather than NULL, so both must be excluded).
     WHERE subject IS NOT NULL AND subject <> '' AND object IS NOT NULL AND object <> '' AND holds_directly IS TRUE
@@ -1133,14 +1133,14 @@ SELECT
 FROM closure cl
 GROUP BY cl.from_id, cl.to_id;
 
--- memo_closures: vw_makes_home_with_links_closure_where_holds_directly answers from erb_closure_makes_home_with_links_closure_where_holds_directly once erb_refresh_memos() has filled it (erb_memo_filled
+-- memo_closures: vw_home_with_links_closure_where_holds_directly answers from erb_closure_home_with_links_closure_where_holds_directly once erb_refresh_memos() has filled it (erb_memo_filled
 -- names it), and walks the edges itself until then. A write to a table the edges reach empties both.
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_filled (name TEXT PRIMARY KEY);
-CREATE UNLOGGED TABLE IF NOT EXISTS erb_closure_makes_home_with_links_closure_where_holds_directly (from_id TEXT NOT NULL, to_id TEXT NOT NULL, hop_distance INTEGER, is_inferred BOOLEAN, PRIMARY KEY (from_id, to_id));
-CREATE VIEW vw_makes_home_with_links_closure_where_holds_directly WITH (security_invoker = ON) AS
-SELECT from_id, to_id, hop_distance, is_inferred FROM erb_closure_makes_home_with_links_closure_where_holds_directly WHERE EXISTS (SELECT 1 FROM erb_memo_filled WHERE name = 'vw_makes_home_with_links_closure_where_holds_directly')
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_closure_home_with_links_closure_where_holds_directly (from_id TEXT NOT NULL, to_id TEXT NOT NULL, hop_distance INTEGER, is_inferred BOOLEAN, PRIMARY KEY (from_id, to_id));
+CREATE VIEW vw_home_with_links_closure_where_holds_directly WITH (security_invoker = ON) AS
+SELECT from_id, to_id, hop_distance, is_inferred FROM erb_closure_home_with_links_closure_where_holds_directly WHERE EXISTS (SELECT 1 FROM erb_memo_filled WHERE name = 'vw_home_with_links_closure_where_holds_directly')
 UNION ALL
-SELECT from_id, to_id, hop_distance, is_inferred FROM vw_makes_home_with_links_closure_where_holds_directly__compute WHERE NOT EXISTS (SELECT 1 FROM erb_memo_filled WHERE name = 'vw_makes_home_with_links_closure_where_holds_directly');
+SELECT from_id, to_id, hop_distance, is_inferred FROM vw_home_with_links_closure_where_holds_directly__compute WHERE NOT EXISTS (SELECT 1 FROM erb_memo_filled WHERE name = 'vw_home_with_links_closure_where_holds_directly');
 
 
 -- ----------------------------------------------------------------------------

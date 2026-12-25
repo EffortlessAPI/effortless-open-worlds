@@ -18,9 +18,9 @@
     dcterms:title "Effortless Open Worlds, with a rulebook underneath" ;
     dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
     dcterms:source <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
-    rdfs:comment "Outside OWL 2 RL (inside OWL 2 DL): the chain of isChildAtHomeOf from ChildAtHome (owl:hasSelf); the chain of isSpouseAtHomeOf from HasNoHomeStated (owl:hasSelf); the definition of towns:BigSchool (a minimum cardinality); the definition of towns:BigSchoolStudent (an existential, owl:someValuesFrom, in an equivalence)." ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/towns/version/fd9b208840d28ec1> ;
-    owl:versionInfo "fd9b208840d28ec1" .
+    rdfs:comment "Outside OWL 2 RL (inside OWL 2 DL): the chain of parentHome from ChildAtHome (owl:hasSelf); the chain of spouseHome from HasNoHomeStated (owl:hasSelf); the definition of towns:BigSchool (a minimum cardinality); the definition of towns:BigSchoolStudent (an existential, owl:someValuesFrom, in an equivalence)." ;
+    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/towns/version/60b67044f8b63e0c> ;
+    owl:versionInfo "60b67044f8b63e0c" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -135,14 +135,14 @@ towns:hasHome a owl:ObjectProperty ;
 towns:livesAt a owl:ObjectProperty ;
     rdfs:label "lives at" ;
     rdfs:range towns:House ;
-    owl:propertyChainAxiom ( towns:makesHomeWith towns:hasHome ) .
+    owl:propertyChainAxiom ( towns:homeWith towns:hasHome ) .
 
-towns:makesHomeWith a owl:ObjectProperty, owl:TransitiveProperty ;
+towns:homeWith a owl:ObjectProperty, owl:TransitiveProperty ;
     rdfs:label "makes their home with" .
 
-towns:isChildAtHomeOf a owl:ObjectProperty ;
-    rdfs:label "is a child at home of" ;
-    rdfs:subPropertyOf towns:makesHomeWith ;
+towns:parentHome a owl:ObjectProperty ;
+    rdfs:label "makes their home with their parent" ;
+    rdfs:subPropertyOf towns:homeWith ;
     owl:propertyChainAxiom ( towns:ChildAtHomeSelf towns:isChildOf ) .
 
 towns:houseNumber a owl:DatatypeProperty ;
@@ -168,9 +168,9 @@ towns:teachesAt a owl:ObjectProperty ;
     rdfs:label "teaches at" ;
     owl:propertyChainAxiom ( towns:teaches towns:attends ) .
 
-towns:isSpouseAtHomeOf a owl:ObjectProperty ;
-    rdfs:label "is a spouse at home of" ;
-    rdfs:subPropertyOf towns:makesHomeWith ;
+towns:spouseHome a owl:ObjectProperty ;
+    rdfs:label "makes their home with their spouse" ;
+    rdfs:subPropertyOf towns:homeWith ;
     owl:propertyChainAxiom ( towns:HasNoHomeStatedSelf towns:isSpouseOf ) .
 
 towns:ChildAtHome a owl:Class ;
@@ -178,7 +178,7 @@ towns:ChildAtHome a owl:Class ;
 
 towns:ChildAtHomeSelf a owl:ObjectProperty ;
     rdfs:label "is this Child at home itself" ;
-    rdfs:comment "Links a ChildAtHome to itself and nothing else: the first link of the chain of isChildAtHomeOf, which therefore holds only from a ChildAtHome." .
+    rdfs:comment "Links a ChildAtHome to itself and nothing else: the first link of the chain of parentHome, which therefore holds only from a ChildAtHome." .
 
 towns:ChildAtHome owl:equivalentClass [ a owl:Restriction ; owl:onProperty towns:ChildAtHomeSelf ; owl:hasSelf true ] .
 
@@ -187,7 +187,7 @@ towns:HasNoHomeStated a owl:Class ;
 
 towns:HasNoHomeStatedSelf a owl:ObjectProperty ;
     rdfs:label "is this Has no home stated itself" ;
-    rdfs:comment "Links a HasNoHomeStated to itself and nothing else: the first link of the chain of isSpouseAtHomeOf, which therefore holds only from a HasNoHomeStated." .
+    rdfs:comment "Links a HasNoHomeStated to itself and nothing else: the first link of the chain of spouseHome, which therefore holds only from a HasNoHomeStated." .
 
 towns:HasNoHomeStated owl:equivalentClass [ a owl:Restriction ; owl:onProperty towns:HasNoHomeStatedSelf ; owl:hasSelf true ] .
 

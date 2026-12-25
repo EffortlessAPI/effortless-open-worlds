@@ -1767,294 +1767,6 @@ export function loadIsAncestorOfLinksRows(file: string): IsAncestorOfLinksRow[] 
 }
 
 // =============================================================================
-// ISCHILDATHOMEOFLINKS TABLE
-// isChildAtHomeOf: one row per pair it links.
-// =============================================================================
-
-/** A row in the IsChildAtHomeOfLinks table. */
-export interface IsChildAtHomeOfLinksRow {
-  is_child_at_home_of_links_id: string | null;
-  /** The row in words. */
-  name: string | null;
-  subject: string | null;
-  object: string | null;
-  is_stated: boolean | null;
-  /** The row of Reasoning this row reads its switches from. */
-  reasoning: string | null;
-  /** Whether isChildAtHomeOf is part of the ontology. */
-  is_child_at_home_of_is_in: boolean | null;
-  /** TRUE when this row states isChildAtHomeOf from Subject to Object. */
-  is_child_at_home_of_stated_here: boolean | null;
-  /** How many rows of IsChildAtHomeOfPaths make isChildAtHomeOf true between this row's two ends. */
-  is_child_at_home_of_from_is_child_at_home_of_paths_count: number | null;
-  /** TRUE when isChildAtHomeOf holds from Subject to Object: stated here, or made true by a row of another table. */
-  is_child_at_home_of_holds: boolean | null;
-  /** Whether makesHomeWith is part of the ontology. */
-  makes_home_with_is_in: boolean | null;
-  /** Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of. */
-  subproperty_is_on: boolean | null;
-  /** TRUE when this row makes makesHomeWith true from Subject to Object: stated, or concluded by the rules subproperty. */
-  makes_home_with_holds: boolean | null;
-  /** TRUE when isChildAtHomeOf holds on this row and nobody stated it: a conclusion. */
-  is_child_at_home_of_is_concluded: boolean | null;
-  /** The name of the individual the row begins at. */
-  subject_label: string | null;
-  /** The name of the individual the row ends at. */
-  object_label: string | null;
-  /** TRUE when this row states isChildAtHomeOf and isChildAtHomeOf is part of the ontology. */
-  is_child_at_home_of_is_stated_and_in: boolean | null;
-  /** How many conclusions are counted on this row. */
-  conclusion_count: number | null;
-  /** How many facts this row states. */
-  stated_count: number | null;
-  _erb_errors?: Record<string, string>;
-}
-
-const isChildAtHomeOfLinksFieldTypes: Record<string, FieldType> = {
-  is_child_at_home_of_links_id: "*string",
-  name: "*string",
-  subject: "*string",
-  object: "*string",
-  is_stated: "*bool",
-  reasoning: "*string",
-  is_child_at_home_of_is_in: "*bool",
-  is_child_at_home_of_stated_here: "*bool",
-  is_child_at_home_of_from_is_child_at_home_of_paths_count: "*int",
-  is_child_at_home_of_holds: "*bool",
-  makes_home_with_is_in: "*bool",
-  subproperty_is_on: "*bool",
-  makes_home_with_holds: "*bool",
-  is_child_at_home_of_is_concluded: "*bool",
-  subject_label: "*string",
-  object_label: "*string",
-  is_child_at_home_of_is_stated_and_in: "*bool",
-  conclusion_count: "*int",
-  stated_count: "*int",
-};
-
-/** Computes the Name calculated field.
- *  The row in words.
- *  Formula: =CONCAT({{SubjectLabel}}, " is a child at home of ", {{ObjectLabel}}) */
-export function calcIsChildAtHomeOfLinksName(tc: IsChildAtHomeOfLinksRow): string | null {
-  return toStringPtr(erbConcat(erbText(vStr(tc.subject_label)), vS(" is a child at home of "), erbText(vStr(tc.object_label))));
-}
-
-/** Computes the IsChildAtHomeOfStatedHere calculated field.
- *  TRUE when this row states isChildAtHomeOf from Subject to Object.
- *  Formula: =IF(AND({{IsStated}}, {{IsChildAtHomeOfIsIn}}), TRUE()) */
-export function calcIsChildAtHomeOfLinksIsChildAtHomeOfStatedHere(tc: IsChildAtHomeOfLinksRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.is_child_at_home_of_is_in)))), () => vB(true), () => Null));
-}
-
-/** Computes the IsChildAtHomeOfHolds calculated field.
- *  TRUE when isChildAtHomeOf holds from Subject to Object: stated here, or made true by a row of another table.
- *  Formula: =IF(OR({{IsChildAtHomeOfStatedHere}}, {{IsChildAtHomeOfFromIsChildAtHomeOfPathsCount}} > 0), TRUE()) */
-export function calcIsChildAtHomeOfLinksIsChildAtHomeOfHolds(tc: IsChildAtHomeOfLinksRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.is_child_at_home_of_stated_here)), erbBool3(erbCmp(vInt(tc.is_child_at_home_of_from_is_child_at_home_of_paths_count), ">", vI(0))))), () => vB(true), () => Null));
-}
-
-/** Computes the MakesHomeWithHolds calculated field.
- *  TRUE when this row makes makesHomeWith true from Subject to Object: stated, or concluded by the rules subproperty.
- *  Formula: =IF(AND({{IsStated}}, {{IsChildAtHomeOfIsIn}}, {{MakesHomeWithIsIn}}, {{SubpropertyIsOn}}, {{Subject}} <> {{Object}}), TRUE()) */
-export function calcIsChildAtHomeOfLinksMakesHomeWithHolds(tc: IsChildAtHomeOfLinksRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.is_child_at_home_of_is_in)), erbBool3(vBool(tc.makes_home_with_is_in)), erbBool3(vBool(tc.subproperty_is_on)), erbBool3(erbNe(erbNullif(vStr(tc.subject)), erbNullif(vStr(tc.object)))))), () => vB(true), () => Null));
-}
-
-/** Computes the IsChildAtHomeOfIsConcluded calculated field.
- *  TRUE when isChildAtHomeOf holds on this row and nobody stated it: a conclusion.
- *  Formula: =IF(AND({{IsChildAtHomeOfHolds}}, NOT({{IsStated}})), TRUE()) */
-export function calcIsChildAtHomeOfLinksIsChildAtHomeOfIsConcluded(tc: IsChildAtHomeOfLinksRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.is_child_at_home_of_holds)), erbBool3(erbNot(erbIsTrue(vBool(tc.is_stated)))))), () => vB(true), () => Null));
-}
-
-/** Computes the IsChildAtHomeOfIsStatedAndIn calculated field.
- *  TRUE when this row states isChildAtHomeOf and isChildAtHomeOf is part of the ontology.
- *  Formula: =AND({{IsStated}}, {{IsChildAtHomeOfIsIn}}) */
-export function calcIsChildAtHomeOfLinksIsChildAtHomeOfIsStatedAndIn(tc: IsChildAtHomeOfLinksRow): boolean | null {
-  return toBoolPtr(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.is_child_at_home_of_is_in))));
-}
-
-/** Computes the ConclusionCount calculated field.
- *  How many conclusions are counted on this row.
- *  Formula: =IF({{IsChildAtHomeOfIsConcluded}}, 1, 0) */
-export function calcIsChildAtHomeOfLinksConclusionCount(tc: IsChildAtHomeOfLinksRow): number | null {
-  return toIntPtr(erbInteger(erbIf(erbBool3(vBool(tc.is_child_at_home_of_is_concluded)), () => vI(1), () => vI(0))));
-}
-
-/** Computes the StatedCount calculated field.
- *  How many facts this row states.
- *  Formula: =IF({{IsChildAtHomeOfIsStatedAndIn}}, 1, 0) */
-export function calcIsChildAtHomeOfLinksStatedCount(tc: IsChildAtHomeOfLinksRow): number | null {
-  return toIntPtr(erbInteger(erbIf(erbBool3(vBool(tc.is_child_at_home_of_is_stated_and_in)), () => vI(1), () => vI(0))));
-}
-
-/** Computes every calculated field of the row in dependency order. */
-export function computeIsChildAtHomeOfLinks(tc: IsChildAtHomeOfLinksRow): IsChildAtHomeOfLinksRow {
-  // Level 1
-  calcGuard(tc, isChildAtHomeOfLinksFieldTypes, "name", () => { tc.name = calcIsChildAtHomeOfLinksName(tc); });
-  calcGuard(tc, isChildAtHomeOfLinksFieldTypes, "is_child_at_home_of_stated_here", () => { tc.is_child_at_home_of_stated_here = calcIsChildAtHomeOfLinksIsChildAtHomeOfStatedHere(tc); });
-  calcGuard(tc, isChildAtHomeOfLinksFieldTypes, "makes_home_with_holds", () => { tc.makes_home_with_holds = calcIsChildAtHomeOfLinksMakesHomeWithHolds(tc); });
-  calcGuard(tc, isChildAtHomeOfLinksFieldTypes, "is_child_at_home_of_is_stated_and_in", () => { tc.is_child_at_home_of_is_stated_and_in = calcIsChildAtHomeOfLinksIsChildAtHomeOfIsStatedAndIn(tc); });
-  // Level 2
-  calcGuard(tc, isChildAtHomeOfLinksFieldTypes, "is_child_at_home_of_holds", () => { tc.is_child_at_home_of_holds = calcIsChildAtHomeOfLinksIsChildAtHomeOfHolds(tc); });
-  calcGuard(tc, isChildAtHomeOfLinksFieldTypes, "stated_count", () => { tc.stated_count = calcIsChildAtHomeOfLinksStatedCount(tc); });
-  // Level 3
-  calcGuard(tc, isChildAtHomeOfLinksFieldTypes, "is_child_at_home_of_is_concluded", () => { tc.is_child_at_home_of_is_concluded = calcIsChildAtHomeOfLinksIsChildAtHomeOfIsConcluded(tc); });
-  // Level 4
-  calcGuard(tc, isChildAtHomeOfLinksFieldTypes, "conclusion_count", () => { tc.conclusion_count = calcIsChildAtHomeOfLinksConclusionCount(tc); });
-  return tc;
-}
-
-/** Reads IsChildAtHomeOfLinks rows from a JSON array file. */
-export function loadIsChildAtHomeOfLinksRows(file: string): IsChildAtHomeOfLinksRow[] {
-  return loadRows(file, { fields: isChildAtHomeOfLinksFieldTypes }) as unknown as IsChildAtHomeOfLinksRow[];
-}
-
-// =============================================================================
-// ISSPOUSEATHOMEOFLINKS TABLE
-// isSpouseAtHomeOf: one row per pair it links.
-// =============================================================================
-
-/** A row in the IsSpouseAtHomeOfLinks table. */
-export interface IsSpouseAtHomeOfLinksRow {
-  is_spouse_at_home_of_links_id: string | null;
-  /** The row in words. */
-  name: string | null;
-  subject: string | null;
-  object: string | null;
-  is_stated: boolean | null;
-  /** The row of Reasoning this row reads its switches from. */
-  reasoning: string | null;
-  /** Whether isSpouseAtHomeOf is part of the ontology. */
-  is_spouse_at_home_of_is_in: boolean | null;
-  /** TRUE when this row states isSpouseAtHomeOf from Subject to Object. */
-  is_spouse_at_home_of_stated_here: boolean | null;
-  /** How many rows of IsSpouseAtHomeOfPaths make isSpouseAtHomeOf true between this row's two ends. */
-  is_spouse_at_home_of_from_is_spouse_at_home_of_paths_count: number | null;
-  /** TRUE when isSpouseAtHomeOf holds from Subject to Object: stated here, or made true by a row of another table. */
-  is_spouse_at_home_of_holds: boolean | null;
-  /** Whether makesHomeWith is part of the ontology. */
-  makes_home_with_is_in: boolean | null;
-  /** Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of. */
-  subproperty_is_on: boolean | null;
-  /** TRUE when this row makes makesHomeWith true from Subject to Object: stated, or concluded by the rules subproperty. */
-  makes_home_with_holds: boolean | null;
-  /** TRUE when isSpouseAtHomeOf holds on this row and nobody stated it: a conclusion. */
-  is_spouse_at_home_of_is_concluded: boolean | null;
-  /** The name of the individual the row begins at. */
-  subject_label: string | null;
-  /** The name of the individual the row ends at. */
-  object_label: string | null;
-  /** TRUE when this row states isSpouseAtHomeOf and isSpouseAtHomeOf is part of the ontology. */
-  is_spouse_at_home_of_is_stated_and_in: boolean | null;
-  /** How many conclusions are counted on this row. */
-  conclusion_count: number | null;
-  /** How many facts this row states. */
-  stated_count: number | null;
-  _erb_errors?: Record<string, string>;
-}
-
-const isSpouseAtHomeOfLinksFieldTypes: Record<string, FieldType> = {
-  is_spouse_at_home_of_links_id: "*string",
-  name: "*string",
-  subject: "*string",
-  object: "*string",
-  is_stated: "*bool",
-  reasoning: "*string",
-  is_spouse_at_home_of_is_in: "*bool",
-  is_spouse_at_home_of_stated_here: "*bool",
-  is_spouse_at_home_of_from_is_spouse_at_home_of_paths_count: "*int",
-  is_spouse_at_home_of_holds: "*bool",
-  makes_home_with_is_in: "*bool",
-  subproperty_is_on: "*bool",
-  makes_home_with_holds: "*bool",
-  is_spouse_at_home_of_is_concluded: "*bool",
-  subject_label: "*string",
-  object_label: "*string",
-  is_spouse_at_home_of_is_stated_and_in: "*bool",
-  conclusion_count: "*int",
-  stated_count: "*int",
-};
-
-/** Computes the Name calculated field.
- *  The row in words.
- *  Formula: =CONCAT({{SubjectLabel}}, " is a spouse at home of ", {{ObjectLabel}}) */
-export function calcIsSpouseAtHomeOfLinksName(tc: IsSpouseAtHomeOfLinksRow): string | null {
-  return toStringPtr(erbConcat(erbText(vStr(tc.subject_label)), vS(" is a spouse at home of "), erbText(vStr(tc.object_label))));
-}
-
-/** Computes the IsSpouseAtHomeOfStatedHere calculated field.
- *  TRUE when this row states isSpouseAtHomeOf from Subject to Object.
- *  Formula: =IF(AND({{IsStated}}, {{IsSpouseAtHomeOfIsIn}}), TRUE()) */
-export function calcIsSpouseAtHomeOfLinksIsSpouseAtHomeOfStatedHere(tc: IsSpouseAtHomeOfLinksRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.is_spouse_at_home_of_is_in)))), () => vB(true), () => Null));
-}
-
-/** Computes the IsSpouseAtHomeOfHolds calculated field.
- *  TRUE when isSpouseAtHomeOf holds from Subject to Object: stated here, or made true by a row of another table.
- *  Formula: =IF(OR({{IsSpouseAtHomeOfStatedHere}}, {{IsSpouseAtHomeOfFromIsSpouseAtHomeOfPathsCount}} > 0), TRUE()) */
-export function calcIsSpouseAtHomeOfLinksIsSpouseAtHomeOfHolds(tc: IsSpouseAtHomeOfLinksRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.is_spouse_at_home_of_stated_here)), erbBool3(erbCmp(vInt(tc.is_spouse_at_home_of_from_is_spouse_at_home_of_paths_count), ">", vI(0))))), () => vB(true), () => Null));
-}
-
-/** Computes the MakesHomeWithHolds calculated field.
- *  TRUE when this row makes makesHomeWith true from Subject to Object: stated, or concluded by the rules subproperty.
- *  Formula: =IF(AND({{IsStated}}, {{IsSpouseAtHomeOfIsIn}}, {{MakesHomeWithIsIn}}, {{SubpropertyIsOn}}, {{Subject}} <> {{Object}}), TRUE()) */
-export function calcIsSpouseAtHomeOfLinksMakesHomeWithHolds(tc: IsSpouseAtHomeOfLinksRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.is_spouse_at_home_of_is_in)), erbBool3(vBool(tc.makes_home_with_is_in)), erbBool3(vBool(tc.subproperty_is_on)), erbBool3(erbNe(erbNullif(vStr(tc.subject)), erbNullif(vStr(tc.object)))))), () => vB(true), () => Null));
-}
-
-/** Computes the IsSpouseAtHomeOfIsConcluded calculated field.
- *  TRUE when isSpouseAtHomeOf holds on this row and nobody stated it: a conclusion.
- *  Formula: =IF(AND({{IsSpouseAtHomeOfHolds}}, NOT({{IsStated}})), TRUE()) */
-export function calcIsSpouseAtHomeOfLinksIsSpouseAtHomeOfIsConcluded(tc: IsSpouseAtHomeOfLinksRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.is_spouse_at_home_of_holds)), erbBool3(erbNot(erbIsTrue(vBool(tc.is_stated)))))), () => vB(true), () => Null));
-}
-
-/** Computes the IsSpouseAtHomeOfIsStatedAndIn calculated field.
- *  TRUE when this row states isSpouseAtHomeOf and isSpouseAtHomeOf is part of the ontology.
- *  Formula: =AND({{IsStated}}, {{IsSpouseAtHomeOfIsIn}}) */
-export function calcIsSpouseAtHomeOfLinksIsSpouseAtHomeOfIsStatedAndIn(tc: IsSpouseAtHomeOfLinksRow): boolean | null {
-  return toBoolPtr(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.is_spouse_at_home_of_is_in))));
-}
-
-/** Computes the ConclusionCount calculated field.
- *  How many conclusions are counted on this row.
- *  Formula: =IF({{IsSpouseAtHomeOfIsConcluded}}, 1, 0) */
-export function calcIsSpouseAtHomeOfLinksConclusionCount(tc: IsSpouseAtHomeOfLinksRow): number | null {
-  return toIntPtr(erbInteger(erbIf(erbBool3(vBool(tc.is_spouse_at_home_of_is_concluded)), () => vI(1), () => vI(0))));
-}
-
-/** Computes the StatedCount calculated field.
- *  How many facts this row states.
- *  Formula: =IF({{IsSpouseAtHomeOfIsStatedAndIn}}, 1, 0) */
-export function calcIsSpouseAtHomeOfLinksStatedCount(tc: IsSpouseAtHomeOfLinksRow): number | null {
-  return toIntPtr(erbInteger(erbIf(erbBool3(vBool(tc.is_spouse_at_home_of_is_stated_and_in)), () => vI(1), () => vI(0))));
-}
-
-/** Computes every calculated field of the row in dependency order. */
-export function computeIsSpouseAtHomeOfLinks(tc: IsSpouseAtHomeOfLinksRow): IsSpouseAtHomeOfLinksRow {
-  // Level 1
-  calcGuard(tc, isSpouseAtHomeOfLinksFieldTypes, "name", () => { tc.name = calcIsSpouseAtHomeOfLinksName(tc); });
-  calcGuard(tc, isSpouseAtHomeOfLinksFieldTypes, "is_spouse_at_home_of_stated_here", () => { tc.is_spouse_at_home_of_stated_here = calcIsSpouseAtHomeOfLinksIsSpouseAtHomeOfStatedHere(tc); });
-  calcGuard(tc, isSpouseAtHomeOfLinksFieldTypes, "makes_home_with_holds", () => { tc.makes_home_with_holds = calcIsSpouseAtHomeOfLinksMakesHomeWithHolds(tc); });
-  calcGuard(tc, isSpouseAtHomeOfLinksFieldTypes, "is_spouse_at_home_of_is_stated_and_in", () => { tc.is_spouse_at_home_of_is_stated_and_in = calcIsSpouseAtHomeOfLinksIsSpouseAtHomeOfIsStatedAndIn(tc); });
-  // Level 2
-  calcGuard(tc, isSpouseAtHomeOfLinksFieldTypes, "is_spouse_at_home_of_holds", () => { tc.is_spouse_at_home_of_holds = calcIsSpouseAtHomeOfLinksIsSpouseAtHomeOfHolds(tc); });
-  calcGuard(tc, isSpouseAtHomeOfLinksFieldTypes, "stated_count", () => { tc.stated_count = calcIsSpouseAtHomeOfLinksStatedCount(tc); });
-  // Level 3
-  calcGuard(tc, isSpouseAtHomeOfLinksFieldTypes, "is_spouse_at_home_of_is_concluded", () => { tc.is_spouse_at_home_of_is_concluded = calcIsSpouseAtHomeOfLinksIsSpouseAtHomeOfIsConcluded(tc); });
-  // Level 4
-  calcGuard(tc, isSpouseAtHomeOfLinksFieldTypes, "conclusion_count", () => { tc.conclusion_count = calcIsSpouseAtHomeOfLinksConclusionCount(tc); });
-  return tc;
-}
-
-/** Reads IsSpouseAtHomeOfLinks rows from a JSON array file. */
-export function loadIsSpouseAtHomeOfLinksRows(file: string): IsSpouseAtHomeOfLinksRow[] {
-  return loadRows(file, { fields: isSpouseAtHomeOfLinksFieldTypes }) as unknown as IsSpouseAtHomeOfLinksRow[];
-}
-
-// =============================================================================
 // LIVESATLINKS TABLE
 // livesAt: one row per pair it links.
 // =============================================================================
@@ -2182,6 +1894,294 @@ export function computeLivesAtLinks(tc: LivesAtLinksRow): LivesAtLinksRow {
 /** Reads LivesAtLinks rows from a JSON array file. */
 export function loadLivesAtLinksRows(file: string): LivesAtLinksRow[] {
   return loadRows(file, { fields: livesAtLinksFieldTypes }) as unknown as LivesAtLinksRow[];
+}
+
+// =============================================================================
+// PARENTHOMELINKS TABLE
+// parentHome: one row per pair it links.
+// =============================================================================
+
+/** A row in the ParentHomeLinks table. */
+export interface ParentHomeLinksRow {
+  parent_home_links_id: string | null;
+  /** The row in words. */
+  name: string | null;
+  subject: string | null;
+  object: string | null;
+  is_stated: boolean | null;
+  /** The row of Reasoning this row reads its switches from. */
+  reasoning: string | null;
+  /** Whether parentHome is part of the ontology. */
+  parent_home_is_in: boolean | null;
+  /** TRUE when this row states parentHome from Subject to Object. */
+  parent_home_stated_here: boolean | null;
+  /** How many rows of ParentHomePaths make parentHome true between this row's two ends. */
+  parent_home_from_parent_home_paths_count: number | null;
+  /** TRUE when parentHome holds from Subject to Object: stated here, or made true by a row of another table. */
+  parent_home_holds: boolean | null;
+  /** Whether homeWith is part of the ontology. */
+  home_with_is_in: boolean | null;
+  /** Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of. */
+  subproperty_is_on: boolean | null;
+  /** TRUE when this row makes homeWith true from Subject to Object: stated, or concluded by the rules subproperty. */
+  home_with_holds: boolean | null;
+  /** TRUE when parentHome holds on this row and nobody stated it: a conclusion. */
+  parent_home_is_concluded: boolean | null;
+  /** The name of the individual the row begins at. */
+  subject_label: string | null;
+  /** The name of the individual the row ends at. */
+  object_label: string | null;
+  /** TRUE when this row states parentHome and parentHome is part of the ontology. */
+  parent_home_is_stated_and_in: boolean | null;
+  /** How many conclusions are counted on this row. */
+  conclusion_count: number | null;
+  /** How many facts this row states. */
+  stated_count: number | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const parentHomeLinksFieldTypes: Record<string, FieldType> = {
+  parent_home_links_id: "*string",
+  name: "*string",
+  subject: "*string",
+  object: "*string",
+  is_stated: "*bool",
+  reasoning: "*string",
+  parent_home_is_in: "*bool",
+  parent_home_stated_here: "*bool",
+  parent_home_from_parent_home_paths_count: "*int",
+  parent_home_holds: "*bool",
+  home_with_is_in: "*bool",
+  subproperty_is_on: "*bool",
+  home_with_holds: "*bool",
+  parent_home_is_concluded: "*bool",
+  subject_label: "*string",
+  object_label: "*string",
+  parent_home_is_stated_and_in: "*bool",
+  conclusion_count: "*int",
+  stated_count: "*int",
+};
+
+/** Computes the Name calculated field.
+ *  The row in words.
+ *  Formula: =CONCAT({{SubjectLabel}}, " makes their home with their parent ", {{ObjectLabel}}) */
+export function calcParentHomeLinksName(tc: ParentHomeLinksRow): string | null {
+  return toStringPtr(erbConcat(erbText(vStr(tc.subject_label)), vS(" makes their home with their parent "), erbText(vStr(tc.object_label))));
+}
+
+/** Computes the ParentHomeStatedHere calculated field.
+ *  TRUE when this row states parentHome from Subject to Object.
+ *  Formula: =IF(AND({{IsStated}}, {{ParentHomeIsIn}}), TRUE()) */
+export function calcParentHomeLinksParentHomeStatedHere(tc: ParentHomeLinksRow): boolean | null {
+  return toBoolPtr(erbIf(erbBool3(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.parent_home_is_in)))), () => vB(true), () => Null));
+}
+
+/** Computes the ParentHomeHolds calculated field.
+ *  TRUE when parentHome holds from Subject to Object: stated here, or made true by a row of another table.
+ *  Formula: =IF(OR({{ParentHomeStatedHere}}, {{ParentHomeFromParentHomePathsCount}} > 0), TRUE()) */
+export function calcParentHomeLinksParentHomeHolds(tc: ParentHomeLinksRow): boolean | null {
+  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.parent_home_stated_here)), erbBool3(erbCmp(vInt(tc.parent_home_from_parent_home_paths_count), ">", vI(0))))), () => vB(true), () => Null));
+}
+
+/** Computes the HomeWithHolds calculated field.
+ *  TRUE when this row makes homeWith true from Subject to Object: stated, or concluded by the rules subproperty.
+ *  Formula: =IF(AND({{IsStated}}, {{HomeWithIsIn}}, {{ParentHomeIsIn}}, {{SubpropertyIsOn}}, {{Subject}} <> {{Object}}), TRUE()) */
+export function calcParentHomeLinksHomeWithHolds(tc: ParentHomeLinksRow): boolean | null {
+  return toBoolPtr(erbIf(erbBool3(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.home_with_is_in)), erbBool3(vBool(tc.parent_home_is_in)), erbBool3(vBool(tc.subproperty_is_on)), erbBool3(erbNe(erbNullif(vStr(tc.subject)), erbNullif(vStr(tc.object)))))), () => vB(true), () => Null));
+}
+
+/** Computes the ParentHomeIsConcluded calculated field.
+ *  TRUE when parentHome holds on this row and nobody stated it: a conclusion.
+ *  Formula: =IF(AND({{ParentHomeHolds}}, NOT({{IsStated}})), TRUE()) */
+export function calcParentHomeLinksParentHomeIsConcluded(tc: ParentHomeLinksRow): boolean | null {
+  return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.parent_home_holds)), erbBool3(erbNot(erbIsTrue(vBool(tc.is_stated)))))), () => vB(true), () => Null));
+}
+
+/** Computes the ParentHomeIsStatedAndIn calculated field.
+ *  TRUE when this row states parentHome and parentHome is part of the ontology.
+ *  Formula: =AND({{IsStated}}, {{ParentHomeIsIn}}) */
+export function calcParentHomeLinksParentHomeIsStatedAndIn(tc: ParentHomeLinksRow): boolean | null {
+  return toBoolPtr(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.parent_home_is_in))));
+}
+
+/** Computes the ConclusionCount calculated field.
+ *  How many conclusions are counted on this row.
+ *  Formula: =IF({{ParentHomeIsConcluded}}, 1, 0) */
+export function calcParentHomeLinksConclusionCount(tc: ParentHomeLinksRow): number | null {
+  return toIntPtr(erbInteger(erbIf(erbBool3(vBool(tc.parent_home_is_concluded)), () => vI(1), () => vI(0))));
+}
+
+/** Computes the StatedCount calculated field.
+ *  How many facts this row states.
+ *  Formula: =IF({{ParentHomeIsStatedAndIn}}, 1, 0) */
+export function calcParentHomeLinksStatedCount(tc: ParentHomeLinksRow): number | null {
+  return toIntPtr(erbInteger(erbIf(erbBool3(vBool(tc.parent_home_is_stated_and_in)), () => vI(1), () => vI(0))));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeParentHomeLinks(tc: ParentHomeLinksRow): ParentHomeLinksRow {
+  // Level 1
+  calcGuard(tc, parentHomeLinksFieldTypes, "name", () => { tc.name = calcParentHomeLinksName(tc); });
+  calcGuard(tc, parentHomeLinksFieldTypes, "parent_home_stated_here", () => { tc.parent_home_stated_here = calcParentHomeLinksParentHomeStatedHere(tc); });
+  calcGuard(tc, parentHomeLinksFieldTypes, "home_with_holds", () => { tc.home_with_holds = calcParentHomeLinksHomeWithHolds(tc); });
+  calcGuard(tc, parentHomeLinksFieldTypes, "parent_home_is_stated_and_in", () => { tc.parent_home_is_stated_and_in = calcParentHomeLinksParentHomeIsStatedAndIn(tc); });
+  // Level 2
+  calcGuard(tc, parentHomeLinksFieldTypes, "parent_home_holds", () => { tc.parent_home_holds = calcParentHomeLinksParentHomeHolds(tc); });
+  calcGuard(tc, parentHomeLinksFieldTypes, "stated_count", () => { tc.stated_count = calcParentHomeLinksStatedCount(tc); });
+  // Level 3
+  calcGuard(tc, parentHomeLinksFieldTypes, "parent_home_is_concluded", () => { tc.parent_home_is_concluded = calcParentHomeLinksParentHomeIsConcluded(tc); });
+  // Level 4
+  calcGuard(tc, parentHomeLinksFieldTypes, "conclusion_count", () => { tc.conclusion_count = calcParentHomeLinksConclusionCount(tc); });
+  return tc;
+}
+
+/** Reads ParentHomeLinks rows from a JSON array file. */
+export function loadParentHomeLinksRows(file: string): ParentHomeLinksRow[] {
+  return loadRows(file, { fields: parentHomeLinksFieldTypes }) as unknown as ParentHomeLinksRow[];
+}
+
+// =============================================================================
+// SPOUSEHOMELINKS TABLE
+// spouseHome: one row per pair it links.
+// =============================================================================
+
+/** A row in the SpouseHomeLinks table. */
+export interface SpouseHomeLinksRow {
+  spouse_home_links_id: string | null;
+  /** The row in words. */
+  name: string | null;
+  subject: string | null;
+  object: string | null;
+  is_stated: boolean | null;
+  /** The row of Reasoning this row reads its switches from. */
+  reasoning: string | null;
+  /** Whether spouseHome is part of the ontology. */
+  spouse_home_is_in: boolean | null;
+  /** TRUE when this row states spouseHome from Subject to Object. */
+  spouse_home_stated_here: boolean | null;
+  /** How many rows of SpouseHomePaths make spouseHome true between this row's two ends. */
+  spouse_home_from_spouse_home_paths_count: number | null;
+  /** TRUE when spouseHome holds from Subject to Object: stated here, or made true by a row of another table. */
+  spouse_home_holds: boolean | null;
+  /** Whether homeWith is part of the ontology. */
+  home_with_is_in: boolean | null;
+  /** Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of. */
+  subproperty_is_on: boolean | null;
+  /** TRUE when this row makes homeWith true from Subject to Object: stated, or concluded by the rules subproperty. */
+  home_with_holds: boolean | null;
+  /** TRUE when spouseHome holds on this row and nobody stated it: a conclusion. */
+  spouse_home_is_concluded: boolean | null;
+  /** The name of the individual the row begins at. */
+  subject_label: string | null;
+  /** The name of the individual the row ends at. */
+  object_label: string | null;
+  /** TRUE when this row states spouseHome and spouseHome is part of the ontology. */
+  spouse_home_is_stated_and_in: boolean | null;
+  /** How many conclusions are counted on this row. */
+  conclusion_count: number | null;
+  /** How many facts this row states. */
+  stated_count: number | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const spouseHomeLinksFieldTypes: Record<string, FieldType> = {
+  spouse_home_links_id: "*string",
+  name: "*string",
+  subject: "*string",
+  object: "*string",
+  is_stated: "*bool",
+  reasoning: "*string",
+  spouse_home_is_in: "*bool",
+  spouse_home_stated_here: "*bool",
+  spouse_home_from_spouse_home_paths_count: "*int",
+  spouse_home_holds: "*bool",
+  home_with_is_in: "*bool",
+  subproperty_is_on: "*bool",
+  home_with_holds: "*bool",
+  spouse_home_is_concluded: "*bool",
+  subject_label: "*string",
+  object_label: "*string",
+  spouse_home_is_stated_and_in: "*bool",
+  conclusion_count: "*int",
+  stated_count: "*int",
+};
+
+/** Computes the Name calculated field.
+ *  The row in words.
+ *  Formula: =CONCAT({{SubjectLabel}}, " makes their home with their spouse ", {{ObjectLabel}}) */
+export function calcSpouseHomeLinksName(tc: SpouseHomeLinksRow): string | null {
+  return toStringPtr(erbConcat(erbText(vStr(tc.subject_label)), vS(" makes their home with their spouse "), erbText(vStr(tc.object_label))));
+}
+
+/** Computes the SpouseHomeStatedHere calculated field.
+ *  TRUE when this row states spouseHome from Subject to Object.
+ *  Formula: =IF(AND({{IsStated}}, {{SpouseHomeIsIn}}), TRUE()) */
+export function calcSpouseHomeLinksSpouseHomeStatedHere(tc: SpouseHomeLinksRow): boolean | null {
+  return toBoolPtr(erbIf(erbBool3(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.spouse_home_is_in)))), () => vB(true), () => Null));
+}
+
+/** Computes the SpouseHomeHolds calculated field.
+ *  TRUE when spouseHome holds from Subject to Object: stated here, or made true by a row of another table.
+ *  Formula: =IF(OR({{SpouseHomeStatedHere}}, {{SpouseHomeFromSpouseHomePathsCount}} > 0), TRUE()) */
+export function calcSpouseHomeLinksSpouseHomeHolds(tc: SpouseHomeLinksRow): boolean | null {
+  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.spouse_home_stated_here)), erbBool3(erbCmp(vInt(tc.spouse_home_from_spouse_home_paths_count), ">", vI(0))))), () => vB(true), () => Null));
+}
+
+/** Computes the HomeWithHolds calculated field.
+ *  TRUE when this row makes homeWith true from Subject to Object: stated, or concluded by the rules subproperty.
+ *  Formula: =IF(AND({{IsStated}}, {{HomeWithIsIn}}, {{SpouseHomeIsIn}}, {{SubpropertyIsOn}}, {{Subject}} <> {{Object}}), TRUE()) */
+export function calcSpouseHomeLinksHomeWithHolds(tc: SpouseHomeLinksRow): boolean | null {
+  return toBoolPtr(erbIf(erbBool3(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.home_with_is_in)), erbBool3(vBool(tc.spouse_home_is_in)), erbBool3(vBool(tc.subproperty_is_on)), erbBool3(erbNe(erbNullif(vStr(tc.subject)), erbNullif(vStr(tc.object)))))), () => vB(true), () => Null));
+}
+
+/** Computes the SpouseHomeIsConcluded calculated field.
+ *  TRUE when spouseHome holds on this row and nobody stated it: a conclusion.
+ *  Formula: =IF(AND({{SpouseHomeHolds}}, NOT({{IsStated}})), TRUE()) */
+export function calcSpouseHomeLinksSpouseHomeIsConcluded(tc: SpouseHomeLinksRow): boolean | null {
+  return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.spouse_home_holds)), erbBool3(erbNot(erbIsTrue(vBool(tc.is_stated)))))), () => vB(true), () => Null));
+}
+
+/** Computes the SpouseHomeIsStatedAndIn calculated field.
+ *  TRUE when this row states spouseHome and spouseHome is part of the ontology.
+ *  Formula: =AND({{IsStated}}, {{SpouseHomeIsIn}}) */
+export function calcSpouseHomeLinksSpouseHomeIsStatedAndIn(tc: SpouseHomeLinksRow): boolean | null {
+  return toBoolPtr(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.spouse_home_is_in))));
+}
+
+/** Computes the ConclusionCount calculated field.
+ *  How many conclusions are counted on this row.
+ *  Formula: =IF({{SpouseHomeIsConcluded}}, 1, 0) */
+export function calcSpouseHomeLinksConclusionCount(tc: SpouseHomeLinksRow): number | null {
+  return toIntPtr(erbInteger(erbIf(erbBool3(vBool(tc.spouse_home_is_concluded)), () => vI(1), () => vI(0))));
+}
+
+/** Computes the StatedCount calculated field.
+ *  How many facts this row states.
+ *  Formula: =IF({{SpouseHomeIsStatedAndIn}}, 1, 0) */
+export function calcSpouseHomeLinksStatedCount(tc: SpouseHomeLinksRow): number | null {
+  return toIntPtr(erbInteger(erbIf(erbBool3(vBool(tc.spouse_home_is_stated_and_in)), () => vI(1), () => vI(0))));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeSpouseHomeLinks(tc: SpouseHomeLinksRow): SpouseHomeLinksRow {
+  // Level 1
+  calcGuard(tc, spouseHomeLinksFieldTypes, "name", () => { tc.name = calcSpouseHomeLinksName(tc); });
+  calcGuard(tc, spouseHomeLinksFieldTypes, "spouse_home_stated_here", () => { tc.spouse_home_stated_here = calcSpouseHomeLinksSpouseHomeStatedHere(tc); });
+  calcGuard(tc, spouseHomeLinksFieldTypes, "home_with_holds", () => { tc.home_with_holds = calcSpouseHomeLinksHomeWithHolds(tc); });
+  calcGuard(tc, spouseHomeLinksFieldTypes, "spouse_home_is_stated_and_in", () => { tc.spouse_home_is_stated_and_in = calcSpouseHomeLinksSpouseHomeIsStatedAndIn(tc); });
+  // Level 2
+  calcGuard(tc, spouseHomeLinksFieldTypes, "spouse_home_holds", () => { tc.spouse_home_holds = calcSpouseHomeLinksSpouseHomeHolds(tc); });
+  calcGuard(tc, spouseHomeLinksFieldTypes, "stated_count", () => { tc.stated_count = calcSpouseHomeLinksStatedCount(tc); });
+  // Level 3
+  calcGuard(tc, spouseHomeLinksFieldTypes, "spouse_home_is_concluded", () => { tc.spouse_home_is_concluded = calcSpouseHomeLinksSpouseHomeIsConcluded(tc); });
+  // Level 4
+  calcGuard(tc, spouseHomeLinksFieldTypes, "conclusion_count", () => { tc.conclusion_count = calcSpouseHomeLinksConclusionCount(tc); });
+  return tc;
+}
+
+/** Reads SpouseHomeLinks rows from a JSON array file. */
+export function loadSpouseHomeLinksRows(file: string): SpouseHomeLinksRow[] {
+  return loadRows(file, { fields: spouseHomeLinksFieldTypes }) as unknown as SpouseHomeLinksRow[];
 }
 
 // =============================================================================
@@ -2580,6 +2580,163 @@ export function loadTeachesAtLinksRows(file: string): TeachesAtLinksRow[] {
 }
 
 // =============================================================================
+// HOMEWITHLINKS TABLE
+// homeWith: one row per pair it links.
+// =============================================================================
+
+/** A row in the HomeWithLinks table. */
+export interface HomeWithLinksRow {
+  home_with_links_id: string | null;
+  /** The row in words. */
+  name: string | null;
+  subject: string | null;
+  object: string | null;
+  is_stated: boolean | null;
+  /** The row of Reasoning this row reads its switches from. */
+  reasoning: string | null;
+  /** Whether homeWith is part of the ontology. */
+  home_with_is_in: boolean | null;
+  /** TRUE when this row states homeWith from Subject to Object. */
+  home_with_stated_here: boolean | null;
+  /** How many rows of ParentHomeLinks make homeWith true between this row's two ends. */
+  home_with_from_parent_home_links_count: number | null;
+  /** How many rows of ParentHomePaths make homeWith true between this row's two ends. */
+  home_with_from_parent_home_paths_count: number | null;
+  /** How many rows of SpouseHomeLinks make homeWith true between this row's two ends. */
+  home_with_from_spouse_home_links_count: number | null;
+  /** How many rows of SpouseHomePaths make homeWith true between this row's two ends. */
+  home_with_from_spouse_home_paths_count: number | null;
+  /** TRUE when homeWith holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over. */
+  holds_directly: boolean | null;
+  /** The transitive closure of homeWith: every pair joined by one or more direct links. */
+  home_with_closure: unknown;
+  /** 1 when the closure of homeWith joins this row's two ends, by any number of links. */
+  home_with_reach_count: number | null;
+  /** Whether the rule is switched on. Transitive: a transitive property holds over any number of its links. */
+  transitive_is_on: boolean | null;
+  /** TRUE when homeWith holds between this row's two ends: directly, or over any number of links when the Transitive rule is on. */
+  home_with_holds: boolean | null;
+  /** TRUE when homeWith holds on this row and nobody stated it: a conclusion. */
+  home_with_is_concluded: boolean | null;
+  /** The name of the individual the row begins at. */
+  subject_label: string | null;
+  /** The name of the individual the row ends at. */
+  object_label: string | null;
+  /** TRUE when this row states homeWith and homeWith is part of the ontology. */
+  home_with_is_stated_and_in: boolean | null;
+  /** How many conclusions are counted on this row. */
+  conclusion_count: number | null;
+  /** How many facts this row states. */
+  stated_count: number | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const homeWithLinksFieldTypes: Record<string, FieldType> = {
+  home_with_links_id: "*string",
+  name: "*string",
+  subject: "*string",
+  object: "*string",
+  is_stated: "*bool",
+  reasoning: "*string",
+  home_with_is_in: "*bool",
+  home_with_stated_here: "*bool",
+  home_with_from_parent_home_links_count: "*int",
+  home_with_from_parent_home_paths_count: "*int",
+  home_with_from_spouse_home_links_count: "*int",
+  home_with_from_spouse_home_paths_count: "*int",
+  holds_directly: "*bool",
+  home_with_closure: "any",
+  home_with_reach_count: "*int",
+  transitive_is_on: "*bool",
+  home_with_holds: "*bool",
+  home_with_is_concluded: "*bool",
+  subject_label: "*string",
+  object_label: "*string",
+  home_with_is_stated_and_in: "*bool",
+  conclusion_count: "*int",
+  stated_count: "*int",
+};
+
+/** Computes the Name calculated field.
+ *  The row in words.
+ *  Formula: =CONCAT({{SubjectLabel}}, " makes their home with ", {{ObjectLabel}}) */
+export function calcHomeWithLinksName(tc: HomeWithLinksRow): string | null {
+  return toStringPtr(erbConcat(erbText(vStr(tc.subject_label)), vS(" makes their home with "), erbText(vStr(tc.object_label))));
+}
+
+/** Computes the HomeWithStatedHere calculated field.
+ *  TRUE when this row states homeWith from Subject to Object.
+ *  Formula: =IF(AND({{IsStated}}, {{HomeWithIsIn}}), TRUE()) */
+export function calcHomeWithLinksHomeWithStatedHere(tc: HomeWithLinksRow): boolean | null {
+  return toBoolPtr(erbIf(erbBool3(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.home_with_is_in)))), () => vB(true), () => Null));
+}
+
+/** Computes the HoldsDirectly calculated field.
+ *  TRUE when homeWith holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over.
+ *  Formula: =IF(OR({{HomeWithStatedHere}}, {{HomeWithFromParentHomeLinksCount}} > 0, {{HomeWithFromParentHomePathsCount}} > 0, {{HomeWithFromSpouseHomeLinksCount}} > 0, {{HomeWithFromSpouseHomePathsCount}} > 0), TRUE()) */
+export function calcHomeWithLinksHoldsDirectly(tc: HomeWithLinksRow): boolean | null {
+  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.home_with_stated_here)), erbBool3(erbCmp(vInt(tc.home_with_from_parent_home_links_count), ">", vI(0))), erbBool3(erbCmp(vInt(tc.home_with_from_parent_home_paths_count), ">", vI(0))), erbBool3(erbCmp(vInt(tc.home_with_from_spouse_home_links_count), ">", vI(0))), erbBool3(erbCmp(vInt(tc.home_with_from_spouse_home_paths_count), ">", vI(0))))), () => vB(true), () => Null));
+}
+
+/** Computes the HomeWithHolds calculated field.
+ *  TRUE when homeWith holds between this row's two ends: directly, or over any number of links when the Transitive rule is on.
+ *  Formula: =IF(OR({{HoldsDirectly}}, AND({{TransitiveIsOn}}, {{HomeWithReachCount}} > 0)), TRUE()) */
+export function calcHomeWithLinksHomeWithHolds(tc: HomeWithLinksRow): boolean | null {
+  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.holds_directly)), erbBool3(erbAnd(erbBool3(vBool(tc.transitive_is_on)), erbBool3(erbCmp(vInt(tc.home_with_reach_count), ">", vI(0))))))), () => vB(true), () => Null));
+}
+
+/** Computes the HomeWithIsConcluded calculated field.
+ *  TRUE when homeWith holds on this row and nobody stated it: a conclusion.
+ *  Formula: =IF(AND({{HomeWithHolds}}, NOT({{IsStated}})), TRUE()) */
+export function calcHomeWithLinksHomeWithIsConcluded(tc: HomeWithLinksRow): boolean | null {
+  return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.home_with_holds)), erbBool3(erbNot(erbIsTrue(vBool(tc.is_stated)))))), () => vB(true), () => Null));
+}
+
+/** Computes the HomeWithIsStatedAndIn calculated field.
+ *  TRUE when this row states homeWith and homeWith is part of the ontology.
+ *  Formula: =AND({{IsStated}}, {{HomeWithIsIn}}) */
+export function calcHomeWithLinksHomeWithIsStatedAndIn(tc: HomeWithLinksRow): boolean | null {
+  return toBoolPtr(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.home_with_is_in))));
+}
+
+/** Computes the ConclusionCount calculated field.
+ *  How many conclusions are counted on this row.
+ *  Formula: =IF({{HomeWithIsConcluded}}, 1, 0) */
+export function calcHomeWithLinksConclusionCount(tc: HomeWithLinksRow): number | null {
+  return toIntPtr(erbInteger(erbIf(erbBool3(vBool(tc.home_with_is_concluded)), () => vI(1), () => vI(0))));
+}
+
+/** Computes the StatedCount calculated field.
+ *  How many facts this row states.
+ *  Formula: =IF({{HomeWithIsStatedAndIn}}, 1, 0) */
+export function calcHomeWithLinksStatedCount(tc: HomeWithLinksRow): number | null {
+  return toIntPtr(erbInteger(erbIf(erbBool3(vBool(tc.home_with_is_stated_and_in)), () => vI(1), () => vI(0))));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeHomeWithLinks(tc: HomeWithLinksRow): HomeWithLinksRow {
+  // Level 1
+  calcGuard(tc, homeWithLinksFieldTypes, "name", () => { tc.name = calcHomeWithLinksName(tc); });
+  calcGuard(tc, homeWithLinksFieldTypes, "home_with_stated_here", () => { tc.home_with_stated_here = calcHomeWithLinksHomeWithStatedHere(tc); });
+  calcGuard(tc, homeWithLinksFieldTypes, "home_with_is_stated_and_in", () => { tc.home_with_is_stated_and_in = calcHomeWithLinksHomeWithIsStatedAndIn(tc); });
+  // Level 2
+  calcGuard(tc, homeWithLinksFieldTypes, "holds_directly", () => { tc.holds_directly = calcHomeWithLinksHoldsDirectly(tc); });
+  calcGuard(tc, homeWithLinksFieldTypes, "stated_count", () => { tc.stated_count = calcHomeWithLinksStatedCount(tc); });
+  // Level 3
+  calcGuard(tc, homeWithLinksFieldTypes, "home_with_holds", () => { tc.home_with_holds = calcHomeWithLinksHomeWithHolds(tc); });
+  // Level 4
+  calcGuard(tc, homeWithLinksFieldTypes, "home_with_is_concluded", () => { tc.home_with_is_concluded = calcHomeWithLinksHomeWithIsConcluded(tc); });
+  // Level 5
+  calcGuard(tc, homeWithLinksFieldTypes, "conclusion_count", () => { tc.conclusion_count = calcHomeWithLinksConclusionCount(tc); });
+  return tc;
+}
+
+/** Reads HomeWithLinks rows from a JSON array file. */
+export function loadHomeWithLinksRows(file: string): HomeWithLinksRow[] {
+  return loadRows(file, { fields: homeWithLinksFieldTypes }) as unknown as HomeWithLinksRow[];
+}
+
+// =============================================================================
 // ISCLASSMATEOFLINKS TABLE
 // isClassmateOf: one row per pair it links.
 // =============================================================================
@@ -2718,163 +2875,6 @@ export function computeIsClassmateOfLinks(tc: IsClassmateOfLinksRow): IsClassmat
 /** Reads IsClassmateOfLinks rows from a JSON array file. */
 export function loadIsClassmateOfLinksRows(file: string): IsClassmateOfLinksRow[] {
   return loadRows(file, { fields: isClassmateOfLinksFieldTypes }) as unknown as IsClassmateOfLinksRow[];
-}
-
-// =============================================================================
-// MAKESHOMEWITHLINKS TABLE
-// makesHomeWith: one row per pair it links.
-// =============================================================================
-
-/** A row in the MakesHomeWithLinks table. */
-export interface MakesHomeWithLinksRow {
-  makes_home_with_links_id: string | null;
-  /** The row in words. */
-  name: string | null;
-  subject: string | null;
-  object: string | null;
-  is_stated: boolean | null;
-  /** The row of Reasoning this row reads its switches from. */
-  reasoning: string | null;
-  /** Whether makesHomeWith is part of the ontology. */
-  makes_home_with_is_in: boolean | null;
-  /** TRUE when this row states makesHomeWith from Subject to Object. */
-  makes_home_with_stated_here: boolean | null;
-  /** How many rows of IsChildAtHomeOfLinks make makesHomeWith true between this row's two ends. */
-  makes_home_with_from_is_child_at_home_of_links_count: number | null;
-  /** How many rows of IsChildAtHomeOfPaths make makesHomeWith true between this row's two ends. */
-  makes_home_with_from_is_child_at_home_of_paths_count: number | null;
-  /** How many rows of IsSpouseAtHomeOfLinks make makesHomeWith true between this row's two ends. */
-  makes_home_with_from_is_spouse_at_home_of_links_count: number | null;
-  /** How many rows of IsSpouseAtHomeOfPaths make makesHomeWith true between this row's two ends. */
-  makes_home_with_from_is_spouse_at_home_of_paths_count: number | null;
-  /** TRUE when makesHomeWith holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over. */
-  holds_directly: boolean | null;
-  /** The transitive closure of makesHomeWith: every pair joined by one or more direct links. */
-  makes_home_with_closure: unknown;
-  /** 1 when the closure of makesHomeWith joins this row's two ends, by any number of links. */
-  makes_home_with_reach_count: number | null;
-  /** Whether the rule is switched on. Transitive: a transitive property holds over any number of its links. */
-  transitive_is_on: boolean | null;
-  /** TRUE when makesHomeWith holds between this row's two ends: directly, or over any number of links when the Transitive rule is on. */
-  makes_home_with_holds: boolean | null;
-  /** TRUE when makesHomeWith holds on this row and nobody stated it: a conclusion. */
-  makes_home_with_is_concluded: boolean | null;
-  /** The name of the individual the row begins at. */
-  subject_label: string | null;
-  /** The name of the individual the row ends at. */
-  object_label: string | null;
-  /** TRUE when this row states makesHomeWith and makesHomeWith is part of the ontology. */
-  makes_home_with_is_stated_and_in: boolean | null;
-  /** How many conclusions are counted on this row. */
-  conclusion_count: number | null;
-  /** How many facts this row states. */
-  stated_count: number | null;
-  _erb_errors?: Record<string, string>;
-}
-
-const makesHomeWithLinksFieldTypes: Record<string, FieldType> = {
-  makes_home_with_links_id: "*string",
-  name: "*string",
-  subject: "*string",
-  object: "*string",
-  is_stated: "*bool",
-  reasoning: "*string",
-  makes_home_with_is_in: "*bool",
-  makes_home_with_stated_here: "*bool",
-  makes_home_with_from_is_child_at_home_of_links_count: "*int",
-  makes_home_with_from_is_child_at_home_of_paths_count: "*int",
-  makes_home_with_from_is_spouse_at_home_of_links_count: "*int",
-  makes_home_with_from_is_spouse_at_home_of_paths_count: "*int",
-  holds_directly: "*bool",
-  makes_home_with_closure: "any",
-  makes_home_with_reach_count: "*int",
-  transitive_is_on: "*bool",
-  makes_home_with_holds: "*bool",
-  makes_home_with_is_concluded: "*bool",
-  subject_label: "*string",
-  object_label: "*string",
-  makes_home_with_is_stated_and_in: "*bool",
-  conclusion_count: "*int",
-  stated_count: "*int",
-};
-
-/** Computes the Name calculated field.
- *  The row in words.
- *  Formula: =CONCAT({{SubjectLabel}}, " makes their home with ", {{ObjectLabel}}) */
-export function calcMakesHomeWithLinksName(tc: MakesHomeWithLinksRow): string | null {
-  return toStringPtr(erbConcat(erbText(vStr(tc.subject_label)), vS(" makes their home with "), erbText(vStr(tc.object_label))));
-}
-
-/** Computes the MakesHomeWithStatedHere calculated field.
- *  TRUE when this row states makesHomeWith from Subject to Object.
- *  Formula: =IF(AND({{IsStated}}, {{MakesHomeWithIsIn}}), TRUE()) */
-export function calcMakesHomeWithLinksMakesHomeWithStatedHere(tc: MakesHomeWithLinksRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.makes_home_with_is_in)))), () => vB(true), () => Null));
-}
-
-/** Computes the HoldsDirectly calculated field.
- *  TRUE when makesHomeWith holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over.
- *  Formula: =IF(OR({{MakesHomeWithStatedHere}}, {{MakesHomeWithFromIsChildAtHomeOfLinksCount}} > 0, {{MakesHomeWithFromIsChildAtHomeOfPathsCount}} > 0, {{MakesHomeWithFromIsSpouseAtHomeOfLinksCount}} > 0, {{MakesHomeWithFromIsSpouseAtHomeOfPathsCount}} > 0), TRUE()) */
-export function calcMakesHomeWithLinksHoldsDirectly(tc: MakesHomeWithLinksRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.makes_home_with_stated_here)), erbBool3(erbCmp(vInt(tc.makes_home_with_from_is_child_at_home_of_links_count), ">", vI(0))), erbBool3(erbCmp(vInt(tc.makes_home_with_from_is_child_at_home_of_paths_count), ">", vI(0))), erbBool3(erbCmp(vInt(tc.makes_home_with_from_is_spouse_at_home_of_links_count), ">", vI(0))), erbBool3(erbCmp(vInt(tc.makes_home_with_from_is_spouse_at_home_of_paths_count), ">", vI(0))))), () => vB(true), () => Null));
-}
-
-/** Computes the MakesHomeWithHolds calculated field.
- *  TRUE when makesHomeWith holds between this row's two ends: directly, or over any number of links when the Transitive rule is on.
- *  Formula: =IF(OR({{HoldsDirectly}}, AND({{TransitiveIsOn}}, {{MakesHomeWithReachCount}} > 0)), TRUE()) */
-export function calcMakesHomeWithLinksMakesHomeWithHolds(tc: MakesHomeWithLinksRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbOr(erbBool3(vBool(tc.holds_directly)), erbBool3(erbAnd(erbBool3(vBool(tc.transitive_is_on)), erbBool3(erbCmp(vInt(tc.makes_home_with_reach_count), ">", vI(0))))))), () => vB(true), () => Null));
-}
-
-/** Computes the MakesHomeWithIsConcluded calculated field.
- *  TRUE when makesHomeWith holds on this row and nobody stated it: a conclusion.
- *  Formula: =IF(AND({{MakesHomeWithHolds}}, NOT({{IsStated}})), TRUE()) */
-export function calcMakesHomeWithLinksMakesHomeWithIsConcluded(tc: MakesHomeWithLinksRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.makes_home_with_holds)), erbBool3(erbNot(erbIsTrue(vBool(tc.is_stated)))))), () => vB(true), () => Null));
-}
-
-/** Computes the MakesHomeWithIsStatedAndIn calculated field.
- *  TRUE when this row states makesHomeWith and makesHomeWith is part of the ontology.
- *  Formula: =AND({{IsStated}}, {{MakesHomeWithIsIn}}) */
-export function calcMakesHomeWithLinksMakesHomeWithIsStatedAndIn(tc: MakesHomeWithLinksRow): boolean | null {
-  return toBoolPtr(erbAnd(erbIsTrue(vBool(tc.is_stated)), erbBool3(vBool(tc.makes_home_with_is_in))));
-}
-
-/** Computes the ConclusionCount calculated field.
- *  How many conclusions are counted on this row.
- *  Formula: =IF({{MakesHomeWithIsConcluded}}, 1, 0) */
-export function calcMakesHomeWithLinksConclusionCount(tc: MakesHomeWithLinksRow): number | null {
-  return toIntPtr(erbInteger(erbIf(erbBool3(vBool(tc.makes_home_with_is_concluded)), () => vI(1), () => vI(0))));
-}
-
-/** Computes the StatedCount calculated field.
- *  How many facts this row states.
- *  Formula: =IF({{MakesHomeWithIsStatedAndIn}}, 1, 0) */
-export function calcMakesHomeWithLinksStatedCount(tc: MakesHomeWithLinksRow): number | null {
-  return toIntPtr(erbInteger(erbIf(erbBool3(vBool(tc.makes_home_with_is_stated_and_in)), () => vI(1), () => vI(0))));
-}
-
-/** Computes every calculated field of the row in dependency order. */
-export function computeMakesHomeWithLinks(tc: MakesHomeWithLinksRow): MakesHomeWithLinksRow {
-  // Level 1
-  calcGuard(tc, makesHomeWithLinksFieldTypes, "name", () => { tc.name = calcMakesHomeWithLinksName(tc); });
-  calcGuard(tc, makesHomeWithLinksFieldTypes, "makes_home_with_stated_here", () => { tc.makes_home_with_stated_here = calcMakesHomeWithLinksMakesHomeWithStatedHere(tc); });
-  calcGuard(tc, makesHomeWithLinksFieldTypes, "makes_home_with_is_stated_and_in", () => { tc.makes_home_with_is_stated_and_in = calcMakesHomeWithLinksMakesHomeWithIsStatedAndIn(tc); });
-  // Level 2
-  calcGuard(tc, makesHomeWithLinksFieldTypes, "holds_directly", () => { tc.holds_directly = calcMakesHomeWithLinksHoldsDirectly(tc); });
-  calcGuard(tc, makesHomeWithLinksFieldTypes, "stated_count", () => { tc.stated_count = calcMakesHomeWithLinksStatedCount(tc); });
-  // Level 3
-  calcGuard(tc, makesHomeWithLinksFieldTypes, "makes_home_with_holds", () => { tc.makes_home_with_holds = calcMakesHomeWithLinksMakesHomeWithHolds(tc); });
-  // Level 4
-  calcGuard(tc, makesHomeWithLinksFieldTypes, "makes_home_with_is_concluded", () => { tc.makes_home_with_is_concluded = calcMakesHomeWithLinksMakesHomeWithIsConcluded(tc); });
-  // Level 5
-  calcGuard(tc, makesHomeWithLinksFieldTypes, "conclusion_count", () => { tc.conclusion_count = calcMakesHomeWithLinksConclusionCount(tc); });
-  return tc;
-}
-
-/** Reads MakesHomeWithLinks rows from a JSON array file. */
-export function loadMakesHomeWithLinksRows(file: string): MakesHomeWithLinksRow[] {
-  return loadRows(file, { fields: makesHomeWithLinksFieldTypes }) as unknown as MakesHomeWithLinksRow[];
 }
 
 // =============================================================================
@@ -3371,10 +3371,10 @@ export interface ReasoningRow {
   attends_is_in: boolean | null;
   /** Whether hasHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it. */
   has_home_is_in: boolean | null;
+  /** Whether homeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it. */
+  home_with_is_in: boolean | null;
   /** Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it. */
   is_ancestor_of_is_in: boolean | null;
-  /** Whether isChildAtHomeOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it. */
-  is_child_at_home_of_is_in: boolean | null;
   /** Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it. */
   is_child_of_is_in: boolean | null;
   /** Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it. */
@@ -3387,16 +3387,16 @@ export interface ReasoningRow {
   is_parent_of_is_in: boolean | null;
   /** Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it. */
   is_sibling_of_is_in: boolean | null;
-  /** Whether isSpouseAtHomeOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it. */
-  is_spouse_at_home_of_is_in: boolean | null;
   /** Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it. */
   is_spouse_of_is_in: boolean | null;
   /** Whether livesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it. */
   lives_at_is_in: boolean | null;
-  /** Whether makesHomeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it. */
-  makes_home_with_is_in: boolean | null;
+  /** Whether parentHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it. */
+  parent_home_is_in: boolean | null;
   /** Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it. */
   plays_at_is_in: boolean | null;
+  /** Whether spouseHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it. */
+  spouse_home_is_in: boolean | null;
   /** Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it. */
   teaches_is_in: boolean | null;
   /** Whether teachesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it. */
@@ -3449,6 +3449,10 @@ export interface ReasoningRow {
   has_home_links_conclusion_count: number | null;
   /** How many facts this row states, over every row of HasHomeLinks. */
   has_home_links_stated_count: number | null;
+  /** How many conclusions are counted on this row, over every row of HomeWithLinks. */
+  home_with_links_conclusion_count: number | null;
+  /** How many facts this row states, over every row of HomeWithLinks. */
+  home_with_links_stated_count: number | null;
   /** How many conclusions are counted on this row, over every row of Individuals. */
   individuals_conclusion_count: number | null;
   /** How many contradictions this row shows, over every row of Individuals. */
@@ -3459,10 +3463,6 @@ export interface ReasoningRow {
   is_ancestor_of_links_conclusion_count: number | null;
   /** How many facts this row states, over every row of IsAncestorOfLinks. */
   is_ancestor_of_links_stated_count: number | null;
-  /** How many conclusions are counted on this row, over every row of IsChildAtHomeOfLinks. */
-  is_child_at_home_of_links_conclusion_count: number | null;
-  /** How many facts this row states, over every row of IsChildAtHomeOfLinks. */
-  is_child_at_home_of_links_stated_count: number | null;
   /** How many conclusions are counted on this row, over every row of IsClassmateOfLinks. */
   is_classmate_of_links_conclusion_count: number | null;
   /** How many facts this row states, over every row of IsClassmateOfLinks. */
@@ -3485,10 +3485,6 @@ export interface ReasoningRow {
   is_sibling_of_links_conclusion_count: number | null;
   /** How many facts this row states, over every row of IsSiblingOfLinks. */
   is_sibling_of_links_stated_count: number | null;
-  /** How many conclusions are counted on this row, over every row of IsSpouseAtHomeOfLinks. */
-  is_spouse_at_home_of_links_conclusion_count: number | null;
-  /** How many facts this row states, over every row of IsSpouseAtHomeOfLinks. */
-  is_spouse_at_home_of_links_stated_count: number | null;
   /** How many conclusions are counted on this row, over every row of IsSpouseOfLinks. */
   is_spouse_of_links_conclusion_count: number | null;
   /** How many facts this row states, over every row of IsSpouseOfLinks. */
@@ -3497,14 +3493,18 @@ export interface ReasoningRow {
   lives_at_links_conclusion_count: number | null;
   /** How many facts this row states, over every row of LivesAtLinks. */
   lives_at_links_stated_count: number | null;
-  /** How many conclusions are counted on this row, over every row of MakesHomeWithLinks. */
-  makes_home_with_links_conclusion_count: number | null;
-  /** How many facts this row states, over every row of MakesHomeWithLinks. */
-  makes_home_with_links_stated_count: number | null;
+  /** How many conclusions are counted on this row, over every row of ParentHomeLinks. */
+  parent_home_links_conclusion_count: number | null;
+  /** How many facts this row states, over every row of ParentHomeLinks. */
+  parent_home_links_stated_count: number | null;
   /** How many conclusions are counted on this row, over every row of PlaysAtLinks. */
   plays_at_links_conclusion_count: number | null;
   /** How many facts this row states, over every row of PlaysAtLinks. */
   plays_at_links_stated_count: number | null;
+  /** How many conclusions are counted on this row, over every row of SpouseHomeLinks. */
+  spouse_home_links_conclusion_count: number | null;
+  /** How many facts this row states, over every row of SpouseHomeLinks. */
+  spouse_home_links_stated_count: number | null;
   /** How many conclusions are counted on this row, over every row of TeachesAtLinks. */
   teaches_at_links_conclusion_count: number | null;
   /** How many facts this row states, over every row of TeachesAtLinks. */
@@ -3566,19 +3566,19 @@ const reasoningFieldTypes: Record<string, FieldType> = {
   disjoint_is_on: "*bool",
   attends_is_in: "*bool",
   has_home_is_in: "*bool",
+  home_with_is_in: "*bool",
   is_ancestor_of_is_in: "*bool",
-  is_child_at_home_of_is_in: "*bool",
   is_child_of_is_in: "*bool",
   is_classmate_of_is_in: "*bool",
   is_friend_of_is_in: "*bool",
   is_grandparent_of_is_in: "*bool",
   is_parent_of_is_in: "*bool",
   is_sibling_of_is_in: "*bool",
-  is_spouse_at_home_of_is_in: "*bool",
   is_spouse_of_is_in: "*bool",
   lives_at_is_in: "*bool",
-  makes_home_with_is_in: "*bool",
+  parent_home_is_in: "*bool",
   plays_at_is_in: "*bool",
+  spouse_home_is_in: "*bool",
   teaches_is_in: "*bool",
   teaches_at_is_in: "*bool",
   bandstand_class_is_in: "*bool",
@@ -3605,13 +3605,13 @@ const reasoningFieldTypes: Record<string, FieldType> = {
   attends_links_stated_count: "*int",
   has_home_links_conclusion_count: "*int",
   has_home_links_stated_count: "*int",
+  home_with_links_conclusion_count: "*int",
+  home_with_links_stated_count: "*int",
   individuals_conclusion_count: "*int",
   individuals_contradiction_count: "*int",
   individuals_stated_count: "*int",
   is_ancestor_of_links_conclusion_count: "*int",
   is_ancestor_of_links_stated_count: "*int",
-  is_child_at_home_of_links_conclusion_count: "*int",
-  is_child_at_home_of_links_stated_count: "*int",
   is_classmate_of_links_conclusion_count: "*int",
   is_classmate_of_links_stated_count: "*int",
   is_friend_of_links_conclusion_count: "*int",
@@ -3623,16 +3623,16 @@ const reasoningFieldTypes: Record<string, FieldType> = {
   is_parent_of_links_stated_count: "*int",
   is_sibling_of_links_conclusion_count: "*int",
   is_sibling_of_links_stated_count: "*int",
-  is_spouse_at_home_of_links_conclusion_count: "*int",
-  is_spouse_at_home_of_links_stated_count: "*int",
   is_spouse_of_links_conclusion_count: "*int",
   is_spouse_of_links_stated_count: "*int",
   lives_at_links_conclusion_count: "*int",
   lives_at_links_stated_count: "*int",
-  makes_home_with_links_conclusion_count: "*int",
-  makes_home_with_links_stated_count: "*int",
+  parent_home_links_conclusion_count: "*int",
+  parent_home_links_stated_count: "*int",
   plays_at_links_conclusion_count: "*int",
   plays_at_links_stated_count: "*int",
+  spouse_home_links_conclusion_count: "*int",
+  spouse_home_links_stated_count: "*int",
   teaches_at_links_conclusion_count: "*int",
   teaches_at_links_stated_count: "*int",
   teaches_links_conclusion_count: "*int",
@@ -3667,16 +3667,16 @@ export function calcReasoningWorldNow(tc: ReasoningRow): string | null {
 
 /** Computes the CountOfStatedFacts calculated field.
  *  How many facts are stated.
- *  Formula: ={{AttendsLinksStatedCount}} + {{HasHomeLinksStatedCount}} + {{IndividualsStatedCount}} + {{IsAncestorOfLinksStatedCount}} + {{IsChildAtHomeOfLinksStatedCount}} + {{IsClassmateOfLinksStatedCount}} + {{IsFriendOfLinksStatedCount}} + {{IsGrandparentOfLinksStatedCount}} + {{IsParentOfLinksStatedCount}} + {{IsSiblingOfLinksStatedCount}} + {{IsSpouseAtHomeOfLinksStatedCount}} + {{IsSpouseOfLinksStatedCount}} + {{LivesAtLinksStatedCount}} + {{MakesHomeWithLinksStatedCount}} + {{PlaysAtLinksStatedCount}} + {{TeachesAtLinksStatedCount}} + {{TeachesLinksStatedCount}} */
+ *  Formula: ={{AttendsLinksStatedCount}} + {{HasHomeLinksStatedCount}} + {{HomeWithLinksStatedCount}} + {{IndividualsStatedCount}} + {{IsAncestorOfLinksStatedCount}} + {{IsClassmateOfLinksStatedCount}} + {{IsFriendOfLinksStatedCount}} + {{IsGrandparentOfLinksStatedCount}} + {{IsParentOfLinksStatedCount}} + {{IsSiblingOfLinksStatedCount}} + {{IsSpouseOfLinksStatedCount}} + {{LivesAtLinksStatedCount}} + {{ParentHomeLinksStatedCount}} + {{PlaysAtLinksStatedCount}} + {{SpouseHomeLinksStatedCount}} + {{TeachesAtLinksStatedCount}} + {{TeachesLinksStatedCount}} */
 export function calcReasoningCountOfStatedFacts(tc: ReasoningRow): number | null {
-  return toIntPtr(erbInteger(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(vInt(tc.attends_links_stated_count), vInt(tc.has_home_links_stated_count)), vInt(tc.individuals_stated_count)), vInt(tc.is_ancestor_of_links_stated_count)), vInt(tc.is_child_at_home_of_links_stated_count)), vInt(tc.is_classmate_of_links_stated_count)), vInt(tc.is_friend_of_links_stated_count)), vInt(tc.is_grandparent_of_links_stated_count)), vInt(tc.is_parent_of_links_stated_count)), vInt(tc.is_sibling_of_links_stated_count)), vInt(tc.is_spouse_at_home_of_links_stated_count)), vInt(tc.is_spouse_of_links_stated_count)), vInt(tc.lives_at_links_stated_count)), vInt(tc.makes_home_with_links_stated_count)), vInt(tc.plays_at_links_stated_count)), vInt(tc.teaches_at_links_stated_count)), vInt(tc.teaches_links_stated_count))));
+  return toIntPtr(erbInteger(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(vInt(tc.attends_links_stated_count), vInt(tc.has_home_links_stated_count)), vInt(tc.home_with_links_stated_count)), vInt(tc.individuals_stated_count)), vInt(tc.is_ancestor_of_links_stated_count)), vInt(tc.is_classmate_of_links_stated_count)), vInt(tc.is_friend_of_links_stated_count)), vInt(tc.is_grandparent_of_links_stated_count)), vInt(tc.is_parent_of_links_stated_count)), vInt(tc.is_sibling_of_links_stated_count)), vInt(tc.is_spouse_of_links_stated_count)), vInt(tc.lives_at_links_stated_count)), vInt(tc.parent_home_links_stated_count)), vInt(tc.plays_at_links_stated_count)), vInt(tc.spouse_home_links_stated_count)), vInt(tc.teaches_at_links_stated_count)), vInt(tc.teaches_links_stated_count))));
 }
 
 /** Computes the CountOfConclusions calculated field.
  *  How many facts hold that nobody stated, each counted once.
- *  Formula: ={{AttendsLinksConclusionCount}} + {{HasHomeLinksConclusionCount}} + {{IndividualsConclusionCount}} + {{IsAncestorOfLinksConclusionCount}} + {{IsChildAtHomeOfLinksConclusionCount}} + {{IsClassmateOfLinksConclusionCount}} + {{IsFriendOfLinksConclusionCount}} + {{IsGrandparentOfLinksConclusionCount}} + {{IsParentOfLinksConclusionCount}} + {{IsSiblingOfLinksConclusionCount}} + {{IsSpouseAtHomeOfLinksConclusionCount}} + {{IsSpouseOfLinksConclusionCount}} + {{LivesAtLinksConclusionCount}} + {{MakesHomeWithLinksConclusionCount}} + {{PlaysAtLinksConclusionCount}} + {{TeachesAtLinksConclusionCount}} + {{TeachesLinksConclusionCount}} */
+ *  Formula: ={{AttendsLinksConclusionCount}} + {{HasHomeLinksConclusionCount}} + {{HomeWithLinksConclusionCount}} + {{IndividualsConclusionCount}} + {{IsAncestorOfLinksConclusionCount}} + {{IsClassmateOfLinksConclusionCount}} + {{IsFriendOfLinksConclusionCount}} + {{IsGrandparentOfLinksConclusionCount}} + {{IsParentOfLinksConclusionCount}} + {{IsSiblingOfLinksConclusionCount}} + {{IsSpouseOfLinksConclusionCount}} + {{LivesAtLinksConclusionCount}} + {{ParentHomeLinksConclusionCount}} + {{PlaysAtLinksConclusionCount}} + {{SpouseHomeLinksConclusionCount}} + {{TeachesAtLinksConclusionCount}} + {{TeachesLinksConclusionCount}} */
 export function calcReasoningCountOfConclusions(tc: ReasoningRow): number | null {
-  return toIntPtr(erbInteger(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(vInt(tc.attends_links_conclusion_count), vInt(tc.has_home_links_conclusion_count)), vInt(tc.individuals_conclusion_count)), vInt(tc.is_ancestor_of_links_conclusion_count)), vInt(tc.is_child_at_home_of_links_conclusion_count)), vInt(tc.is_classmate_of_links_conclusion_count)), vInt(tc.is_friend_of_links_conclusion_count)), vInt(tc.is_grandparent_of_links_conclusion_count)), vInt(tc.is_parent_of_links_conclusion_count)), vInt(tc.is_sibling_of_links_conclusion_count)), vInt(tc.is_spouse_at_home_of_links_conclusion_count)), vInt(tc.is_spouse_of_links_conclusion_count)), vInt(tc.lives_at_links_conclusion_count)), vInt(tc.makes_home_with_links_conclusion_count)), vInt(tc.plays_at_links_conclusion_count)), vInt(tc.teaches_at_links_conclusion_count)), vInt(tc.teaches_links_conclusion_count))));
+  return toIntPtr(erbInteger(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(erbAdd(vInt(tc.attends_links_conclusion_count), vInt(tc.has_home_links_conclusion_count)), vInt(tc.home_with_links_conclusion_count)), vInt(tc.individuals_conclusion_count)), vInt(tc.is_ancestor_of_links_conclusion_count)), vInt(tc.is_classmate_of_links_conclusion_count)), vInt(tc.is_friend_of_links_conclusion_count)), vInt(tc.is_grandparent_of_links_conclusion_count)), vInt(tc.is_parent_of_links_conclusion_count)), vInt(tc.is_sibling_of_links_conclusion_count)), vInt(tc.is_spouse_of_links_conclusion_count)), vInt(tc.lives_at_links_conclusion_count)), vInt(tc.parent_home_links_conclusion_count)), vInt(tc.plays_at_links_conclusion_count)), vInt(tc.spouse_home_links_conclusion_count)), vInt(tc.teaches_at_links_conclusion_count)), vInt(tc.teaches_links_conclusion_count))));
 }
 
 /** Computes the CountOfContradictions calculated field.
@@ -3719,14 +3719,14 @@ export function loadReasoningRows(file: string): ReasoningRow[] {
 }
 
 // =============================================================================
-// ISSPOUSEATHOMEOFPATHS TABLE
-// isSpouseAtHomeOf: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated.
+// SPOUSEHOMEPATHS TABLE
+// spouseHome: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated.
 // =============================================================================
 
-/** A row in the IsSpouseAtHomeOfPaths table. */
-export interface IsSpouseAtHomeOfPathsRow {
-  /** One way isSpouseAtHomeOf could follow: a row that makes isSpouseOf true, from a HasNoHomeStated. */
-  is_spouse_at_home_of_paths_id: string | null;
+/** A row in the SpouseHomePaths table. */
+export interface SpouseHomePathsRow {
+  /** One way spouseHome could follow: a row that makes isSpouseOf true, from a HasNoHomeStated. */
+  spouse_home_paths_id: string | null;
   /** The row in words. */
   name: string | null;
   /** The row that makes isSpouseOf true. */
@@ -3745,18 +3745,18 @@ export interface IsSpouseAtHomeOfPathsRow {
   chain_is_on: boolean | null;
   /** Whether the individual the path begins at (PathStart) is a HasNoHomeStated: the chain is from it. */
   start_is_has_no_home_stated: boolean | null;
-  /** TRUE when this path makes isSpouseAtHomeOf true from PathStart to PathEnd: the isSpouseOf fact holds, it begins at a HasNoHomeStated, and the Property chain rule is on. */
+  /** TRUE when this path makes spouseHome true from PathStart to PathEnd: the isSpouseOf fact holds, it begins at a HasNoHomeStated, and the Property chain rule is on. */
   holds: boolean | null;
-  /** Whether isSpouseAtHomeOf is part of the ontology. */
-  is_spouse_at_home_of_is_in: boolean | null;
-  /** TRUE when this row states isSpouseAtHomeOf from PathStart to PathEnd. */
-  is_spouse_at_home_of_holds: boolean | null;
-  /** Whether makesHomeWith is part of the ontology. */
-  makes_home_with_is_in: boolean | null;
+  /** Whether spouseHome is part of the ontology. */
+  spouse_home_is_in: boolean | null;
+  /** TRUE when this row states spouseHome from PathStart to PathEnd. */
+  spouse_home_holds: boolean | null;
+  /** Whether homeWith is part of the ontology. */
+  home_with_is_in: boolean | null;
   /** Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of. */
   subproperty_is_on: boolean | null;
-  /** TRUE when this row makes makesHomeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty. */
-  makes_home_with_holds: boolean | null;
+  /** TRUE when this row makes homeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty. */
+  home_with_holds: boolean | null;
   /** The name of the individual the path begins at. */
   path_start_label: string | null;
   /** The name of the individual the path ends at. */
@@ -3764,8 +3764,8 @@ export interface IsSpouseAtHomeOfPathsRow {
   _erb_errors?: Record<string, string>;
 }
 
-const isSpouseAtHomeOfPathsFieldTypes: Record<string, FieldType> = {
-  is_spouse_at_home_of_paths_id: "*string",
+const spouseHomePathsFieldTypes: Record<string, FieldType> = {
+  spouse_home_paths_id: "*string",
   name: "*string",
   upper: "*string",
   path_start: "*string",
@@ -3776,66 +3776,186 @@ const isSpouseAtHomeOfPathsFieldTypes: Record<string, FieldType> = {
   chain_is_on: "*bool",
   start_is_has_no_home_stated: "*bool",
   holds: "*bool",
-  is_spouse_at_home_of_is_in: "*bool",
-  is_spouse_at_home_of_holds: "*bool",
-  makes_home_with_is_in: "*bool",
+  spouse_home_is_in: "*bool",
+  spouse_home_holds: "*bool",
+  home_with_is_in: "*bool",
   subproperty_is_on: "*bool",
-  makes_home_with_holds: "*bool",
+  home_with_holds: "*bool",
   path_start_label: "*string",
   path_end_label: "*string",
 };
 
 /** Computes the Name calculated field.
  *  The row in words.
- *  Formula: =CONCAT({{PathStartLabel}}, " is a spouse at home of ", {{PathEndLabel}}) */
-export function calcIsSpouseAtHomeOfPathsName(tc: IsSpouseAtHomeOfPathsRow): string | null {
-  return toStringPtr(erbConcat(erbText(vStr(tc.path_start_label)), vS(" is a spouse at home of "), erbText(vStr(tc.path_end_label))));
+ *  Formula: =CONCAT({{PathStartLabel}}, " makes their home with their spouse ", {{PathEndLabel}}) */
+export function calcSpouseHomePathsName(tc: SpouseHomePathsRow): string | null {
+  return toStringPtr(erbConcat(erbText(vStr(tc.path_start_label)), vS(" makes their home with their spouse "), erbText(vStr(tc.path_end_label))));
 }
 
 /** Computes the Meets calculated field.
  *  Whether the path does not come back to where it began.
  *  Formula: ={{PathStart}} <> {{PathEnd}} */
-export function calcIsSpouseAtHomeOfPathsMeets(tc: IsSpouseAtHomeOfPathsRow): boolean | null {
+export function calcSpouseHomePathsMeets(tc: SpouseHomePathsRow): boolean | null {
   return toBoolPtr(erbNe(vStr(tc.path_start), vStr(tc.path_end)));
 }
 
 /** Computes the Holds calculated field.
- *  TRUE when this path makes isSpouseAtHomeOf true from PathStart to PathEnd: the isSpouseOf fact holds, it begins at a HasNoHomeStated, and the Property chain rule is on.
+ *  TRUE when this path makes spouseHome true from PathStart to PathEnd: the isSpouseOf fact holds, it begins at a HasNoHomeStated, and the Property chain rule is on.
  *  Formula: =IF(AND({{Meets}}, {{ChainIsOn}}, {{UpperHolds}}, {{StartIsHasNoHomeStated}}), TRUE()) */
-export function calcIsSpouseAtHomeOfPathsHolds(tc: IsSpouseAtHomeOfPathsRow): boolean | null {
+export function calcSpouseHomePathsHolds(tc: SpouseHomePathsRow): boolean | null {
   return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.meets)), erbBool3(vBool(tc.chain_is_on)), erbBool3(vBool(tc.upper_holds)), erbBool3(vBool(tc.start_is_has_no_home_stated)))), () => vB(true), () => Null));
 }
 
-/** Computes the IsSpouseAtHomeOfHolds calculated field.
- *  TRUE when this row states isSpouseAtHomeOf from PathStart to PathEnd.
- *  Formula: =IF(AND({{Holds}}, {{IsSpouseAtHomeOfIsIn}}), TRUE()) */
-export function calcIsSpouseAtHomeOfPathsIsSpouseAtHomeOfHolds(tc: IsSpouseAtHomeOfPathsRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.holds)), erbBool3(vBool(tc.is_spouse_at_home_of_is_in)))), () => vB(true), () => Null));
+/** Computes the SpouseHomeHolds calculated field.
+ *  TRUE when this row states spouseHome from PathStart to PathEnd.
+ *  Formula: =IF(AND({{Holds}}, {{SpouseHomeIsIn}}), TRUE()) */
+export function calcSpouseHomePathsSpouseHomeHolds(tc: SpouseHomePathsRow): boolean | null {
+  return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.holds)), erbBool3(vBool(tc.spouse_home_is_in)))), () => vB(true), () => Null));
 }
 
-/** Computes the MakesHomeWithHolds calculated field.
- *  TRUE when this row makes makesHomeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty.
- *  Formula: =IF(AND({{Holds}}, {{IsSpouseAtHomeOfIsIn}}, {{MakesHomeWithIsIn}}, {{SubpropertyIsOn}}, {{PathStart}} <> {{PathEnd}}), TRUE()) */
-export function calcIsSpouseAtHomeOfPathsMakesHomeWithHolds(tc: IsSpouseAtHomeOfPathsRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.holds)), erbBool3(vBool(tc.is_spouse_at_home_of_is_in)), erbBool3(vBool(tc.makes_home_with_is_in)), erbBool3(vBool(tc.subproperty_is_on)), erbBool3(erbNe(vStr(tc.path_start), vStr(tc.path_end))))), () => vB(true), () => Null));
+/** Computes the HomeWithHolds calculated field.
+ *  TRUE when this row makes homeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty.
+ *  Formula: =IF(AND({{Holds}}, {{HomeWithIsIn}}, {{SpouseHomeIsIn}}, {{SubpropertyIsOn}}, {{PathStart}} <> {{PathEnd}}), TRUE()) */
+export function calcSpouseHomePathsHomeWithHolds(tc: SpouseHomePathsRow): boolean | null {
+  return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.holds)), erbBool3(vBool(tc.home_with_is_in)), erbBool3(vBool(tc.spouse_home_is_in)), erbBool3(vBool(tc.subproperty_is_on)), erbBool3(erbNe(vStr(tc.path_start), vStr(tc.path_end))))), () => vB(true), () => Null));
 }
 
 /** Computes every calculated field of the row in dependency order. */
-export function computeIsSpouseAtHomeOfPaths(tc: IsSpouseAtHomeOfPathsRow): IsSpouseAtHomeOfPathsRow {
+export function computeSpouseHomePaths(tc: SpouseHomePathsRow): SpouseHomePathsRow {
   // Level 1
-  calcGuard(tc, isSpouseAtHomeOfPathsFieldTypes, "name", () => { tc.name = calcIsSpouseAtHomeOfPathsName(tc); });
-  calcGuard(tc, isSpouseAtHomeOfPathsFieldTypes, "meets", () => { tc.meets = calcIsSpouseAtHomeOfPathsMeets(tc); });
+  calcGuard(tc, spouseHomePathsFieldTypes, "name", () => { tc.name = calcSpouseHomePathsName(tc); });
+  calcGuard(tc, spouseHomePathsFieldTypes, "meets", () => { tc.meets = calcSpouseHomePathsMeets(tc); });
   // Level 2
-  calcGuard(tc, isSpouseAtHomeOfPathsFieldTypes, "holds", () => { tc.holds = calcIsSpouseAtHomeOfPathsHolds(tc); });
+  calcGuard(tc, spouseHomePathsFieldTypes, "holds", () => { tc.holds = calcSpouseHomePathsHolds(tc); });
   // Level 3
-  calcGuard(tc, isSpouseAtHomeOfPathsFieldTypes, "is_spouse_at_home_of_holds", () => { tc.is_spouse_at_home_of_holds = calcIsSpouseAtHomeOfPathsIsSpouseAtHomeOfHolds(tc); });
-  calcGuard(tc, isSpouseAtHomeOfPathsFieldTypes, "makes_home_with_holds", () => { tc.makes_home_with_holds = calcIsSpouseAtHomeOfPathsMakesHomeWithHolds(tc); });
+  calcGuard(tc, spouseHomePathsFieldTypes, "spouse_home_holds", () => { tc.spouse_home_holds = calcSpouseHomePathsSpouseHomeHolds(tc); });
+  calcGuard(tc, spouseHomePathsFieldTypes, "home_with_holds", () => { tc.home_with_holds = calcSpouseHomePathsHomeWithHolds(tc); });
   return tc;
 }
 
-/** Reads IsSpouseAtHomeOfPaths rows from a JSON array file. */
-export function loadIsSpouseAtHomeOfPathsRows(file: string): IsSpouseAtHomeOfPathsRow[] {
-  return loadRows(file, { fields: isSpouseAtHomeOfPathsFieldTypes }) as unknown as IsSpouseAtHomeOfPathsRow[];
+/** Reads SpouseHomePaths rows from a JSON array file. */
+export function loadSpouseHomePathsRows(file: string): SpouseHomePathsRow[] {
+  return loadRows(file, { fields: spouseHomePathsFieldTypes }) as unknown as SpouseHomePathsRow[];
+}
+
+// =============================================================================
+// PARENTHOMEPATHS TABLE
+// parentHome: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome.
+// =============================================================================
+
+/** A row in the ParentHomePaths table. */
+export interface ParentHomePathsRow {
+  /** One way parentHome could follow: a row that makes isChildOf true, from a ChildAtHome. */
+  parent_home_paths_id: string | null;
+  /** The row in words. */
+  name: string | null;
+  /** The row that makes isChildOf true. */
+  upper: string | null;
+  /** Where the path begins: who the isChildOf fact is said of. */
+  path_start: string | null;
+  /** Where the path ends: what the isChildOf fact links to. */
+  path_end: string | null;
+  /** Whether the isChildOf fact holds. */
+  upper_holds: boolean | null;
+  /** The row of Reasoning this row reads its switches from. */
+  reasoning: string | null;
+  /** Whether the path does not come back to where it began. */
+  meets: boolean | null;
+  /** Whether the rule is switched on. Property chain: a property follows from one link then another. */
+  chain_is_on: boolean | null;
+  /** Whether the individual the path begins at (PathStart) is a ChildAtHome: the chain is from it. */
+  start_is_child_at_home: boolean | null;
+  /** TRUE when this path makes parentHome true from PathStart to PathEnd: the isChildOf fact holds, it begins at a ChildAtHome, and the Property chain rule is on. */
+  holds: boolean | null;
+  /** Whether parentHome is part of the ontology. */
+  parent_home_is_in: boolean | null;
+  /** TRUE when this row states parentHome from PathStart to PathEnd. */
+  parent_home_holds: boolean | null;
+  /** Whether homeWith is part of the ontology. */
+  home_with_is_in: boolean | null;
+  /** Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of. */
+  subproperty_is_on: boolean | null;
+  /** TRUE when this row makes homeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty. */
+  home_with_holds: boolean | null;
+  /** The name of the individual the path begins at. */
+  path_start_label: string | null;
+  /** The name of the individual the path ends at. */
+  path_end_label: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const parentHomePathsFieldTypes: Record<string, FieldType> = {
+  parent_home_paths_id: "*string",
+  name: "*string",
+  upper: "*string",
+  path_start: "*string",
+  path_end: "*string",
+  upper_holds: "*bool",
+  reasoning: "*string",
+  meets: "*bool",
+  chain_is_on: "*bool",
+  start_is_child_at_home: "*bool",
+  holds: "*bool",
+  parent_home_is_in: "*bool",
+  parent_home_holds: "*bool",
+  home_with_is_in: "*bool",
+  subproperty_is_on: "*bool",
+  home_with_holds: "*bool",
+  path_start_label: "*string",
+  path_end_label: "*string",
+};
+
+/** Computes the Name calculated field.
+ *  The row in words.
+ *  Formula: =CONCAT({{PathStartLabel}}, " makes their home with their parent ", {{PathEndLabel}}) */
+export function calcParentHomePathsName(tc: ParentHomePathsRow): string | null {
+  return toStringPtr(erbConcat(erbText(vStr(tc.path_start_label)), vS(" makes their home with their parent "), erbText(vStr(tc.path_end_label))));
+}
+
+/** Computes the Meets calculated field.
+ *  Whether the path does not come back to where it began.
+ *  Formula: ={{PathStart}} <> {{PathEnd}} */
+export function calcParentHomePathsMeets(tc: ParentHomePathsRow): boolean | null {
+  return toBoolPtr(erbNe(vStr(tc.path_start), vStr(tc.path_end)));
+}
+
+/** Computes the Holds calculated field.
+ *  TRUE when this path makes parentHome true from PathStart to PathEnd: the isChildOf fact holds, it begins at a ChildAtHome, and the Property chain rule is on.
+ *  Formula: =IF(AND({{Meets}}, {{ChainIsOn}}, {{UpperHolds}}, {{StartIsChildAtHome}}), TRUE()) */
+export function calcParentHomePathsHolds(tc: ParentHomePathsRow): boolean | null {
+  return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.meets)), erbBool3(vBool(tc.chain_is_on)), erbBool3(vBool(tc.upper_holds)), erbBool3(vBool(tc.start_is_child_at_home)))), () => vB(true), () => Null));
+}
+
+/** Computes the ParentHomeHolds calculated field.
+ *  TRUE when this row states parentHome from PathStart to PathEnd.
+ *  Formula: =IF(AND({{Holds}}, {{ParentHomeIsIn}}), TRUE()) */
+export function calcParentHomePathsParentHomeHolds(tc: ParentHomePathsRow): boolean | null {
+  return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.holds)), erbBool3(vBool(tc.parent_home_is_in)))), () => vB(true), () => Null));
+}
+
+/** Computes the HomeWithHolds calculated field.
+ *  TRUE when this row makes homeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty.
+ *  Formula: =IF(AND({{Holds}}, {{HomeWithIsIn}}, {{ParentHomeIsIn}}, {{SubpropertyIsOn}}, {{PathStart}} <> {{PathEnd}}), TRUE()) */
+export function calcParentHomePathsHomeWithHolds(tc: ParentHomePathsRow): boolean | null {
+  return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.holds)), erbBool3(vBool(tc.home_with_is_in)), erbBool3(vBool(tc.parent_home_is_in)), erbBool3(vBool(tc.subproperty_is_on)), erbBool3(erbNe(vStr(tc.path_start), vStr(tc.path_end))))), () => vB(true), () => Null));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeParentHomePaths(tc: ParentHomePathsRow): ParentHomePathsRow {
+  // Level 1
+  calcGuard(tc, parentHomePathsFieldTypes, "name", () => { tc.name = calcParentHomePathsName(tc); });
+  calcGuard(tc, parentHomePathsFieldTypes, "meets", () => { tc.meets = calcParentHomePathsMeets(tc); });
+  // Level 2
+  calcGuard(tc, parentHomePathsFieldTypes, "holds", () => { tc.holds = calcParentHomePathsHolds(tc); });
+  // Level 3
+  calcGuard(tc, parentHomePathsFieldTypes, "parent_home_holds", () => { tc.parent_home_holds = calcParentHomePathsParentHomeHolds(tc); });
+  calcGuard(tc, parentHomePathsFieldTypes, "home_with_holds", () => { tc.home_with_holds = calcParentHomePathsHomeWithHolds(tc); });
+  return tc;
+}
+
+/** Reads ParentHomePaths rows from a JSON array file. */
+export function loadParentHomePathsRows(file: string): ParentHomePathsRow[] {
+  return loadRows(file, { fields: parentHomePathsFieldTypes }) as unknown as ParentHomePathsRow[];
 }
 
 // =============================================================================
@@ -3954,149 +4074,29 @@ export function loadIsGrandparentOfPathsRows(file: string): IsGrandparentOfPaths
 }
 
 // =============================================================================
-// ISCHILDATHOMEOFPATHS TABLE
-// isChildAtHomeOf: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome.
-// =============================================================================
-
-/** A row in the IsChildAtHomeOfPaths table. */
-export interface IsChildAtHomeOfPathsRow {
-  /** One way isChildAtHomeOf could follow: a row that makes isChildOf true, from a ChildAtHome. */
-  is_child_at_home_of_paths_id: string | null;
-  /** The row in words. */
-  name: string | null;
-  /** The row that makes isChildOf true. */
-  upper: string | null;
-  /** Where the path begins: who the isChildOf fact is said of. */
-  path_start: string | null;
-  /** Where the path ends: what the isChildOf fact links to. */
-  path_end: string | null;
-  /** Whether the isChildOf fact holds. */
-  upper_holds: boolean | null;
-  /** The row of Reasoning this row reads its switches from. */
-  reasoning: string | null;
-  /** Whether the path does not come back to where it began. */
-  meets: boolean | null;
-  /** Whether the rule is switched on. Property chain: a property follows from one link then another. */
-  chain_is_on: boolean | null;
-  /** Whether the individual the path begins at (PathStart) is a ChildAtHome: the chain is from it. */
-  start_is_child_at_home: boolean | null;
-  /** TRUE when this path makes isChildAtHomeOf true from PathStart to PathEnd: the isChildOf fact holds, it begins at a ChildAtHome, and the Property chain rule is on. */
-  holds: boolean | null;
-  /** Whether isChildAtHomeOf is part of the ontology. */
-  is_child_at_home_of_is_in: boolean | null;
-  /** TRUE when this row states isChildAtHomeOf from PathStart to PathEnd. */
-  is_child_at_home_of_holds: boolean | null;
-  /** Whether makesHomeWith is part of the ontology. */
-  makes_home_with_is_in: boolean | null;
-  /** Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of. */
-  subproperty_is_on: boolean | null;
-  /** TRUE when this row makes makesHomeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty. */
-  makes_home_with_holds: boolean | null;
-  /** The name of the individual the path begins at. */
-  path_start_label: string | null;
-  /** The name of the individual the path ends at. */
-  path_end_label: string | null;
-  _erb_errors?: Record<string, string>;
-}
-
-const isChildAtHomeOfPathsFieldTypes: Record<string, FieldType> = {
-  is_child_at_home_of_paths_id: "*string",
-  name: "*string",
-  upper: "*string",
-  path_start: "*string",
-  path_end: "*string",
-  upper_holds: "*bool",
-  reasoning: "*string",
-  meets: "*bool",
-  chain_is_on: "*bool",
-  start_is_child_at_home: "*bool",
-  holds: "*bool",
-  is_child_at_home_of_is_in: "*bool",
-  is_child_at_home_of_holds: "*bool",
-  makes_home_with_is_in: "*bool",
-  subproperty_is_on: "*bool",
-  makes_home_with_holds: "*bool",
-  path_start_label: "*string",
-  path_end_label: "*string",
-};
-
-/** Computes the Name calculated field.
- *  The row in words.
- *  Formula: =CONCAT({{PathStartLabel}}, " is a child at home of ", {{PathEndLabel}}) */
-export function calcIsChildAtHomeOfPathsName(tc: IsChildAtHomeOfPathsRow): string | null {
-  return toStringPtr(erbConcat(erbText(vStr(tc.path_start_label)), vS(" is a child at home of "), erbText(vStr(tc.path_end_label))));
-}
-
-/** Computes the Meets calculated field.
- *  Whether the path does not come back to where it began.
- *  Formula: ={{PathStart}} <> {{PathEnd}} */
-export function calcIsChildAtHomeOfPathsMeets(tc: IsChildAtHomeOfPathsRow): boolean | null {
-  return toBoolPtr(erbNe(vStr(tc.path_start), vStr(tc.path_end)));
-}
-
-/** Computes the Holds calculated field.
- *  TRUE when this path makes isChildAtHomeOf true from PathStart to PathEnd: the isChildOf fact holds, it begins at a ChildAtHome, and the Property chain rule is on.
- *  Formula: =IF(AND({{Meets}}, {{ChainIsOn}}, {{UpperHolds}}, {{StartIsChildAtHome}}), TRUE()) */
-export function calcIsChildAtHomeOfPathsHolds(tc: IsChildAtHomeOfPathsRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.meets)), erbBool3(vBool(tc.chain_is_on)), erbBool3(vBool(tc.upper_holds)), erbBool3(vBool(tc.start_is_child_at_home)))), () => vB(true), () => Null));
-}
-
-/** Computes the IsChildAtHomeOfHolds calculated field.
- *  TRUE when this row states isChildAtHomeOf from PathStart to PathEnd.
- *  Formula: =IF(AND({{Holds}}, {{IsChildAtHomeOfIsIn}}), TRUE()) */
-export function calcIsChildAtHomeOfPathsIsChildAtHomeOfHolds(tc: IsChildAtHomeOfPathsRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.holds)), erbBool3(vBool(tc.is_child_at_home_of_is_in)))), () => vB(true), () => Null));
-}
-
-/** Computes the MakesHomeWithHolds calculated field.
- *  TRUE when this row makes makesHomeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty.
- *  Formula: =IF(AND({{Holds}}, {{IsChildAtHomeOfIsIn}}, {{MakesHomeWithIsIn}}, {{SubpropertyIsOn}}, {{PathStart}} <> {{PathEnd}}), TRUE()) */
-export function calcIsChildAtHomeOfPathsMakesHomeWithHolds(tc: IsChildAtHomeOfPathsRow): boolean | null {
-  return toBoolPtr(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.holds)), erbBool3(vBool(tc.is_child_at_home_of_is_in)), erbBool3(vBool(tc.makes_home_with_is_in)), erbBool3(vBool(tc.subproperty_is_on)), erbBool3(erbNe(vStr(tc.path_start), vStr(tc.path_end))))), () => vB(true), () => Null));
-}
-
-/** Computes every calculated field of the row in dependency order. */
-export function computeIsChildAtHomeOfPaths(tc: IsChildAtHomeOfPathsRow): IsChildAtHomeOfPathsRow {
-  // Level 1
-  calcGuard(tc, isChildAtHomeOfPathsFieldTypes, "name", () => { tc.name = calcIsChildAtHomeOfPathsName(tc); });
-  calcGuard(tc, isChildAtHomeOfPathsFieldTypes, "meets", () => { tc.meets = calcIsChildAtHomeOfPathsMeets(tc); });
-  // Level 2
-  calcGuard(tc, isChildAtHomeOfPathsFieldTypes, "holds", () => { tc.holds = calcIsChildAtHomeOfPathsHolds(tc); });
-  // Level 3
-  calcGuard(tc, isChildAtHomeOfPathsFieldTypes, "is_child_at_home_of_holds", () => { tc.is_child_at_home_of_holds = calcIsChildAtHomeOfPathsIsChildAtHomeOfHolds(tc); });
-  calcGuard(tc, isChildAtHomeOfPathsFieldTypes, "makes_home_with_holds", () => { tc.makes_home_with_holds = calcIsChildAtHomeOfPathsMakesHomeWithHolds(tc); });
-  return tc;
-}
-
-/** Reads IsChildAtHomeOfPaths rows from a JSON array file. */
-export function loadIsChildAtHomeOfPathsRows(file: string): IsChildAtHomeOfPathsRow[] {
-  return loadRows(file, { fields: isChildAtHomeOfPathsFieldTypes }) as unknown as IsChildAtHomeOfPathsRow[];
-}
-
-// =============================================================================
 // LIVESATPATHS TABLE
-// livesAt: every pair of rows that meet, a makesHomeWith fact then a hasHome fact. A path holds when both do.
+// livesAt: every pair of rows that meet, a homeWith fact then a hasHome fact. A path holds when both do.
 // =============================================================================
 
 /** A row in the LivesAtPaths table. */
 export interface LivesAtPathsRow {
-  /** One way livesAt could follow: a row that makes makesHomeWith true, then a row that makes hasHome true. */
+  /** One way livesAt could follow: a row that makes homeWith true, then a row that makes hasHome true. */
   lives_at_paths_id: string | null;
   /** The row in words. */
   name: string | null;
-  /** The row that makes makesHomeWith true. */
+  /** The row that makes homeWith true. */
   upper: string | null;
   /** The row that makes hasHome true. */
   lower: string | null;
-  /** Where the path begins: who the makesHomeWith fact is said of. */
+  /** Where the path begins: who the homeWith fact is said of. */
   path_start: string | null;
-  /** Where the makesHomeWith fact ends. */
+  /** Where the homeWith fact ends. */
   middle: string | null;
   /** Where the hasHome fact begins. */
   lower_start: string | null;
   /** Where the path ends: what the hasHome fact links to. */
   path_end: string | null;
-  /** Whether the makesHomeWith fact holds. */
+  /** Whether the homeWith fact holds. */
   upper_holds: boolean | null;
   /** Whether the hasHome fact holds. */
   lower_holds: boolean | null;
@@ -4738,48 +4738,6 @@ export const erbTables: TableSpec[] = [
     aggregations: [
       { field: "is_ancestor_of_from_is_parent_of_links_count", op: "COUNTIFS", table: "is_parent_of_links", criteria: [{ range: "subject", kind: "field", field: "subject" }, { range: "object", kind: "field", field: "object" }, { range: "is_ancestor_of_holds", kind: "literal", literal: vB(true) }] },
       { field: "is_ancestor_of_reach_count", op: "COUNTIFS", table: "vw_is_ancestor_of_links_closure_where_holds_directly", criteria: [{ range: "from_id", kind: "field", field: "subject" }, { range: "to_id", kind: "field", field: "object" }] },] },
-  { name: "IsChildAtHomeOfLinks", file: "is_child_at_home_of_links", rulebookRows: 4, fields: isChildAtHomeOfLinksFieldTypes,
-    columns: { is_child_at_home_of_links_id: "IsChildAtHomeOfLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", is_child_at_home_of_is_in: "IsChildAtHomeOfIsIn", is_child_at_home_of_stated_here: "IsChildAtHomeOfStatedHere", is_child_at_home_of_from_is_child_at_home_of_paths_count: "IsChildAtHomeOfFromIsChildAtHomeOfPathsCount", is_child_at_home_of_holds: "IsChildAtHomeOfHolds", makes_home_with_is_in: "MakesHomeWithIsIn", subproperty_is_on: "SubpropertyIsOn", makes_home_with_holds: "MakesHomeWithHolds", is_child_at_home_of_is_concluded: "IsChildAtHomeOfIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", is_child_at_home_of_is_stated_and_in: "IsChildAtHomeOfIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
-    stored: ["is_child_at_home_of_links_id", "subject", "object", "is_stated", "reasoning"],
-    compute: (row: any) => computeIsChildAtHomeOfLinks(row as IsChildAtHomeOfLinksRow),
-    calcs: [
-      { field: "name", deps: ["subject_label", "object_label"], run: (tc: any) => calcGuard(tc, isChildAtHomeOfLinksFieldTypes, "name", () => { tc.name = calcIsChildAtHomeOfLinksName(tc as IsChildAtHomeOfLinksRow); }) },
-      { field: "is_child_at_home_of_stated_here", deps: ["is_stated", "is_child_at_home_of_is_in"], run: (tc: any) => calcGuard(tc, isChildAtHomeOfLinksFieldTypes, "is_child_at_home_of_stated_here", () => { tc.is_child_at_home_of_stated_here = calcIsChildAtHomeOfLinksIsChildAtHomeOfStatedHere(tc as IsChildAtHomeOfLinksRow); }) },
-      { field: "makes_home_with_holds", deps: ["is_stated", "is_child_at_home_of_is_in", "makes_home_with_is_in", "subproperty_is_on", "subject", "object"], run: (tc: any) => calcGuard(tc, isChildAtHomeOfLinksFieldTypes, "makes_home_with_holds", () => { tc.makes_home_with_holds = calcIsChildAtHomeOfLinksMakesHomeWithHolds(tc as IsChildAtHomeOfLinksRow); }) },
-      { field: "is_child_at_home_of_is_stated_and_in", deps: ["is_stated", "is_child_at_home_of_is_in"], run: (tc: any) => calcGuard(tc, isChildAtHomeOfLinksFieldTypes, "is_child_at_home_of_is_stated_and_in", () => { tc.is_child_at_home_of_is_stated_and_in = calcIsChildAtHomeOfLinksIsChildAtHomeOfIsStatedAndIn(tc as IsChildAtHomeOfLinksRow); }) },
-      { field: "is_child_at_home_of_holds", deps: ["is_child_at_home_of_stated_here", "is_child_at_home_of_from_is_child_at_home_of_paths_count"], run: (tc: any) => calcGuard(tc, isChildAtHomeOfLinksFieldTypes, "is_child_at_home_of_holds", () => { tc.is_child_at_home_of_holds = calcIsChildAtHomeOfLinksIsChildAtHomeOfHolds(tc as IsChildAtHomeOfLinksRow); }) },
-      { field: "stated_count", deps: ["is_child_at_home_of_is_stated_and_in"], run: (tc: any) => calcGuard(tc, isChildAtHomeOfLinksFieldTypes, "stated_count", () => { tc.stated_count = calcIsChildAtHomeOfLinksStatedCount(tc as IsChildAtHomeOfLinksRow); }) },
-      { field: "is_child_at_home_of_is_concluded", deps: ["is_child_at_home_of_holds", "is_stated"], run: (tc: any) => calcGuard(tc, isChildAtHomeOfLinksFieldTypes, "is_child_at_home_of_is_concluded", () => { tc.is_child_at_home_of_is_concluded = calcIsChildAtHomeOfLinksIsChildAtHomeOfIsConcluded(tc as IsChildAtHomeOfLinksRow); }) },
-      { field: "conclusion_count", deps: ["is_child_at_home_of_is_concluded"], run: (tc: any) => calcGuard(tc, isChildAtHomeOfLinksFieldTypes, "conclusion_count", () => { tc.conclusion_count = calcIsChildAtHomeOfLinksConclusionCount(tc as IsChildAtHomeOfLinksRow); }) },],
-    lookups: [
-      { field: "is_child_at_home_of_is_in", target: "reasoning", ret: "is_child_at_home_of_is_in", key: "reasoning", match: "reasoning_id" },
-      { field: "makes_home_with_is_in", target: "reasoning", ret: "makes_home_with_is_in", key: "reasoning", match: "reasoning_id" },
-      { field: "subproperty_is_on", target: "reasoning", ret: "subproperty_is_on", key: "reasoning", match: "reasoning_id" },
-      { field: "subject_label", target: "individuals", ret: "name", key: "subject", match: "individual_id" },
-      { field: "object_label", target: "individuals", ret: "name", key: "object", match: "individual_id" },],
-    aggregations: [
-      { field: "is_child_at_home_of_from_is_child_at_home_of_paths_count", op: "COUNTIFS", table: "is_child_at_home_of_paths", criteria: [{ range: "path_start", kind: "field", field: "subject" }, { range: "path_end", kind: "field", field: "object" }, { range: "is_child_at_home_of_holds", kind: "literal", literal: vB(true) }] },] },
-  { name: "IsSpouseAtHomeOfLinks", file: "is_spouse_at_home_of_links", rulebookRows: 2, fields: isSpouseAtHomeOfLinksFieldTypes,
-    columns: { is_spouse_at_home_of_links_id: "IsSpouseAtHomeOfLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", is_spouse_at_home_of_is_in: "IsSpouseAtHomeOfIsIn", is_spouse_at_home_of_stated_here: "IsSpouseAtHomeOfStatedHere", is_spouse_at_home_of_from_is_spouse_at_home_of_paths_count: "IsSpouseAtHomeOfFromIsSpouseAtHomeOfPathsCount", is_spouse_at_home_of_holds: "IsSpouseAtHomeOfHolds", makes_home_with_is_in: "MakesHomeWithIsIn", subproperty_is_on: "SubpropertyIsOn", makes_home_with_holds: "MakesHomeWithHolds", is_spouse_at_home_of_is_concluded: "IsSpouseAtHomeOfIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", is_spouse_at_home_of_is_stated_and_in: "IsSpouseAtHomeOfIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
-    stored: ["is_spouse_at_home_of_links_id", "subject", "object", "is_stated", "reasoning"],
-    compute: (row: any) => computeIsSpouseAtHomeOfLinks(row as IsSpouseAtHomeOfLinksRow),
-    calcs: [
-      { field: "name", deps: ["subject_label", "object_label"], run: (tc: any) => calcGuard(tc, isSpouseAtHomeOfLinksFieldTypes, "name", () => { tc.name = calcIsSpouseAtHomeOfLinksName(tc as IsSpouseAtHomeOfLinksRow); }) },
-      { field: "is_spouse_at_home_of_stated_here", deps: ["is_stated", "is_spouse_at_home_of_is_in"], run: (tc: any) => calcGuard(tc, isSpouseAtHomeOfLinksFieldTypes, "is_spouse_at_home_of_stated_here", () => { tc.is_spouse_at_home_of_stated_here = calcIsSpouseAtHomeOfLinksIsSpouseAtHomeOfStatedHere(tc as IsSpouseAtHomeOfLinksRow); }) },
-      { field: "makes_home_with_holds", deps: ["is_stated", "is_spouse_at_home_of_is_in", "makes_home_with_is_in", "subproperty_is_on", "subject", "object"], run: (tc: any) => calcGuard(tc, isSpouseAtHomeOfLinksFieldTypes, "makes_home_with_holds", () => { tc.makes_home_with_holds = calcIsSpouseAtHomeOfLinksMakesHomeWithHolds(tc as IsSpouseAtHomeOfLinksRow); }) },
-      { field: "is_spouse_at_home_of_is_stated_and_in", deps: ["is_stated", "is_spouse_at_home_of_is_in"], run: (tc: any) => calcGuard(tc, isSpouseAtHomeOfLinksFieldTypes, "is_spouse_at_home_of_is_stated_and_in", () => { tc.is_spouse_at_home_of_is_stated_and_in = calcIsSpouseAtHomeOfLinksIsSpouseAtHomeOfIsStatedAndIn(tc as IsSpouseAtHomeOfLinksRow); }) },
-      { field: "is_spouse_at_home_of_holds", deps: ["is_spouse_at_home_of_stated_here", "is_spouse_at_home_of_from_is_spouse_at_home_of_paths_count"], run: (tc: any) => calcGuard(tc, isSpouseAtHomeOfLinksFieldTypes, "is_spouse_at_home_of_holds", () => { tc.is_spouse_at_home_of_holds = calcIsSpouseAtHomeOfLinksIsSpouseAtHomeOfHolds(tc as IsSpouseAtHomeOfLinksRow); }) },
-      { field: "stated_count", deps: ["is_spouse_at_home_of_is_stated_and_in"], run: (tc: any) => calcGuard(tc, isSpouseAtHomeOfLinksFieldTypes, "stated_count", () => { tc.stated_count = calcIsSpouseAtHomeOfLinksStatedCount(tc as IsSpouseAtHomeOfLinksRow); }) },
-      { field: "is_spouse_at_home_of_is_concluded", deps: ["is_spouse_at_home_of_holds", "is_stated"], run: (tc: any) => calcGuard(tc, isSpouseAtHomeOfLinksFieldTypes, "is_spouse_at_home_of_is_concluded", () => { tc.is_spouse_at_home_of_is_concluded = calcIsSpouseAtHomeOfLinksIsSpouseAtHomeOfIsConcluded(tc as IsSpouseAtHomeOfLinksRow); }) },
-      { field: "conclusion_count", deps: ["is_spouse_at_home_of_is_concluded"], run: (tc: any) => calcGuard(tc, isSpouseAtHomeOfLinksFieldTypes, "conclusion_count", () => { tc.conclusion_count = calcIsSpouseAtHomeOfLinksConclusionCount(tc as IsSpouseAtHomeOfLinksRow); }) },],
-    lookups: [
-      { field: "is_spouse_at_home_of_is_in", target: "reasoning", ret: "is_spouse_at_home_of_is_in", key: "reasoning", match: "reasoning_id" },
-      { field: "makes_home_with_is_in", target: "reasoning", ret: "makes_home_with_is_in", key: "reasoning", match: "reasoning_id" },
-      { field: "subproperty_is_on", target: "reasoning", ret: "subproperty_is_on", key: "reasoning", match: "reasoning_id" },
-      { field: "subject_label", target: "individuals", ret: "name", key: "subject", match: "individual_id" },
-      { field: "object_label", target: "individuals", ret: "name", key: "object", match: "individual_id" },],
-    aggregations: [
-      { field: "is_spouse_at_home_of_from_is_spouse_at_home_of_paths_count", op: "COUNTIFS", table: "is_spouse_at_home_of_paths", criteria: [{ range: "path_start", kind: "field", field: "subject" }, { range: "path_end", kind: "field", field: "object" }, { range: "is_spouse_at_home_of_holds", kind: "literal", literal: vB(true) }] },] },
   { name: "LivesAtLinks", file: "lives_at_links", rulebookRows: 11, fields: livesAtLinksFieldTypes,
     columns: { lives_at_links_id: "LivesAtLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", lives_at_is_in: "LivesAtIsIn", lives_at_stated_here: "LivesAtStatedHere", lives_at_from_has_home_links_count: "LivesAtFromHasHomeLinksCount", lives_at_from_lives_at_paths_count: "LivesAtFromLivesAtPathsCount", lives_at_holds: "LivesAtHolds", lives_at_is_concluded: "LivesAtIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", lives_at_is_stated_and_in: "LivesAtIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
     stored: ["lives_at_links_id", "subject", "object", "is_stated", "reasoning"],
@@ -4799,6 +4757,48 @@ export const erbTables: TableSpec[] = [
     aggregations: [
       { field: "lives_at_from_has_home_links_count", op: "COUNTIFS", table: "has_home_links", criteria: [{ range: "subject", kind: "field", field: "subject" }, { range: "object", kind: "field", field: "object" }, { range: "lives_at_holds", kind: "literal", literal: vB(true) }] },
       { field: "lives_at_from_lives_at_paths_count", op: "COUNTIFS", table: "lives_at_paths", criteria: [{ range: "path_start", kind: "field", field: "subject" }, { range: "path_end", kind: "field", field: "object" }, { range: "lives_at_holds", kind: "literal", literal: vB(true) }] },] },
+  { name: "ParentHomeLinks", file: "parent_home_links", rulebookRows: 4, fields: parentHomeLinksFieldTypes,
+    columns: { parent_home_links_id: "ParentHomeLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", parent_home_is_in: "ParentHomeIsIn", parent_home_stated_here: "ParentHomeStatedHere", parent_home_from_parent_home_paths_count: "ParentHomeFromParentHomePathsCount", parent_home_holds: "ParentHomeHolds", home_with_is_in: "HomeWithIsIn", subproperty_is_on: "SubpropertyIsOn", home_with_holds: "HomeWithHolds", parent_home_is_concluded: "ParentHomeIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", parent_home_is_stated_and_in: "ParentHomeIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
+    stored: ["parent_home_links_id", "subject", "object", "is_stated", "reasoning"],
+    compute: (row: any) => computeParentHomeLinks(row as ParentHomeLinksRow),
+    calcs: [
+      { field: "name", deps: ["subject_label", "object_label"], run: (tc: any) => calcGuard(tc, parentHomeLinksFieldTypes, "name", () => { tc.name = calcParentHomeLinksName(tc as ParentHomeLinksRow); }) },
+      { field: "parent_home_stated_here", deps: ["is_stated", "parent_home_is_in"], run: (tc: any) => calcGuard(tc, parentHomeLinksFieldTypes, "parent_home_stated_here", () => { tc.parent_home_stated_here = calcParentHomeLinksParentHomeStatedHere(tc as ParentHomeLinksRow); }) },
+      { field: "home_with_holds", deps: ["is_stated", "home_with_is_in", "parent_home_is_in", "subproperty_is_on", "subject", "object"], run: (tc: any) => calcGuard(tc, parentHomeLinksFieldTypes, "home_with_holds", () => { tc.home_with_holds = calcParentHomeLinksHomeWithHolds(tc as ParentHomeLinksRow); }) },
+      { field: "parent_home_is_stated_and_in", deps: ["is_stated", "parent_home_is_in"], run: (tc: any) => calcGuard(tc, parentHomeLinksFieldTypes, "parent_home_is_stated_and_in", () => { tc.parent_home_is_stated_and_in = calcParentHomeLinksParentHomeIsStatedAndIn(tc as ParentHomeLinksRow); }) },
+      { field: "parent_home_holds", deps: ["parent_home_stated_here", "parent_home_from_parent_home_paths_count"], run: (tc: any) => calcGuard(tc, parentHomeLinksFieldTypes, "parent_home_holds", () => { tc.parent_home_holds = calcParentHomeLinksParentHomeHolds(tc as ParentHomeLinksRow); }) },
+      { field: "stated_count", deps: ["parent_home_is_stated_and_in"], run: (tc: any) => calcGuard(tc, parentHomeLinksFieldTypes, "stated_count", () => { tc.stated_count = calcParentHomeLinksStatedCount(tc as ParentHomeLinksRow); }) },
+      { field: "parent_home_is_concluded", deps: ["parent_home_holds", "is_stated"], run: (tc: any) => calcGuard(tc, parentHomeLinksFieldTypes, "parent_home_is_concluded", () => { tc.parent_home_is_concluded = calcParentHomeLinksParentHomeIsConcluded(tc as ParentHomeLinksRow); }) },
+      { field: "conclusion_count", deps: ["parent_home_is_concluded"], run: (tc: any) => calcGuard(tc, parentHomeLinksFieldTypes, "conclusion_count", () => { tc.conclusion_count = calcParentHomeLinksConclusionCount(tc as ParentHomeLinksRow); }) },],
+    lookups: [
+      { field: "parent_home_is_in", target: "reasoning", ret: "parent_home_is_in", key: "reasoning", match: "reasoning_id" },
+      { field: "home_with_is_in", target: "reasoning", ret: "home_with_is_in", key: "reasoning", match: "reasoning_id" },
+      { field: "subproperty_is_on", target: "reasoning", ret: "subproperty_is_on", key: "reasoning", match: "reasoning_id" },
+      { field: "subject_label", target: "individuals", ret: "name", key: "subject", match: "individual_id" },
+      { field: "object_label", target: "individuals", ret: "name", key: "object", match: "individual_id" },],
+    aggregations: [
+      { field: "parent_home_from_parent_home_paths_count", op: "COUNTIFS", table: "parent_home_paths", criteria: [{ range: "path_start", kind: "field", field: "subject" }, { range: "path_end", kind: "field", field: "object" }, { range: "parent_home_holds", kind: "literal", literal: vB(true) }] },] },
+  { name: "SpouseHomeLinks", file: "spouse_home_links", rulebookRows: 2, fields: spouseHomeLinksFieldTypes,
+    columns: { spouse_home_links_id: "SpouseHomeLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", spouse_home_is_in: "SpouseHomeIsIn", spouse_home_stated_here: "SpouseHomeStatedHere", spouse_home_from_spouse_home_paths_count: "SpouseHomeFromSpouseHomePathsCount", spouse_home_holds: "SpouseHomeHolds", home_with_is_in: "HomeWithIsIn", subproperty_is_on: "SubpropertyIsOn", home_with_holds: "HomeWithHolds", spouse_home_is_concluded: "SpouseHomeIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", spouse_home_is_stated_and_in: "SpouseHomeIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
+    stored: ["spouse_home_links_id", "subject", "object", "is_stated", "reasoning"],
+    compute: (row: any) => computeSpouseHomeLinks(row as SpouseHomeLinksRow),
+    calcs: [
+      { field: "name", deps: ["subject_label", "object_label"], run: (tc: any) => calcGuard(tc, spouseHomeLinksFieldTypes, "name", () => { tc.name = calcSpouseHomeLinksName(tc as SpouseHomeLinksRow); }) },
+      { field: "spouse_home_stated_here", deps: ["is_stated", "spouse_home_is_in"], run: (tc: any) => calcGuard(tc, spouseHomeLinksFieldTypes, "spouse_home_stated_here", () => { tc.spouse_home_stated_here = calcSpouseHomeLinksSpouseHomeStatedHere(tc as SpouseHomeLinksRow); }) },
+      { field: "home_with_holds", deps: ["is_stated", "home_with_is_in", "spouse_home_is_in", "subproperty_is_on", "subject", "object"], run: (tc: any) => calcGuard(tc, spouseHomeLinksFieldTypes, "home_with_holds", () => { tc.home_with_holds = calcSpouseHomeLinksHomeWithHolds(tc as SpouseHomeLinksRow); }) },
+      { field: "spouse_home_is_stated_and_in", deps: ["is_stated", "spouse_home_is_in"], run: (tc: any) => calcGuard(tc, spouseHomeLinksFieldTypes, "spouse_home_is_stated_and_in", () => { tc.spouse_home_is_stated_and_in = calcSpouseHomeLinksSpouseHomeIsStatedAndIn(tc as SpouseHomeLinksRow); }) },
+      { field: "spouse_home_holds", deps: ["spouse_home_stated_here", "spouse_home_from_spouse_home_paths_count"], run: (tc: any) => calcGuard(tc, spouseHomeLinksFieldTypes, "spouse_home_holds", () => { tc.spouse_home_holds = calcSpouseHomeLinksSpouseHomeHolds(tc as SpouseHomeLinksRow); }) },
+      { field: "stated_count", deps: ["spouse_home_is_stated_and_in"], run: (tc: any) => calcGuard(tc, spouseHomeLinksFieldTypes, "stated_count", () => { tc.stated_count = calcSpouseHomeLinksStatedCount(tc as SpouseHomeLinksRow); }) },
+      { field: "spouse_home_is_concluded", deps: ["spouse_home_holds", "is_stated"], run: (tc: any) => calcGuard(tc, spouseHomeLinksFieldTypes, "spouse_home_is_concluded", () => { tc.spouse_home_is_concluded = calcSpouseHomeLinksSpouseHomeIsConcluded(tc as SpouseHomeLinksRow); }) },
+      { field: "conclusion_count", deps: ["spouse_home_is_concluded"], run: (tc: any) => calcGuard(tc, spouseHomeLinksFieldTypes, "conclusion_count", () => { tc.conclusion_count = calcSpouseHomeLinksConclusionCount(tc as SpouseHomeLinksRow); }) },],
+    lookups: [
+      { field: "spouse_home_is_in", target: "reasoning", ret: "spouse_home_is_in", key: "reasoning", match: "reasoning_id" },
+      { field: "home_with_is_in", target: "reasoning", ret: "home_with_is_in", key: "reasoning", match: "reasoning_id" },
+      { field: "subproperty_is_on", target: "reasoning", ret: "subproperty_is_on", key: "reasoning", match: "reasoning_id" },
+      { field: "subject_label", target: "individuals", ret: "name", key: "subject", match: "individual_id" },
+      { field: "object_label", target: "individuals", ret: "name", key: "object", match: "individual_id" },],
+    aggregations: [
+      { field: "spouse_home_from_spouse_home_paths_count", op: "COUNTIFS", table: "spouse_home_paths", criteria: [{ range: "path_start", kind: "field", field: "subject" }, { range: "path_end", kind: "field", field: "object" }, { range: "spouse_home_holds", kind: "literal", literal: vB(true) }] },] },
   { name: "IsGrandparentOfLinks", file: "is_grandparent_of_links", rulebookRows: 1, fields: isGrandparentOfLinksFieldTypes,
     columns: { is_grandparent_of_links_id: "IsGrandparentOfLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", is_grandparent_of_is_in: "IsGrandparentOfIsIn", is_grandparent_of_stated_here: "IsGrandparentOfStatedHere", is_grandparent_of_from_is_grandparent_of_paths_count: "IsGrandparentOfFromIsGrandparentOfPathsCount", is_grandparent_of_holds: "IsGrandparentOfHolds", is_grandparent_of_is_concluded: "IsGrandparentOfIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", is_grandparent_of_is_stated_and_in: "IsGrandparentOfIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
     stored: ["is_grandparent_of_links_id", "subject", "object", "is_stated", "reasoning"],
@@ -4855,6 +4855,30 @@ export const erbTables: TableSpec[] = [
       { field: "object_label", target: "individuals", ret: "name", key: "object", match: "individual_id" },],
     aggregations: [
       { field: "teaches_at_from_teaches_at_paths_count", op: "COUNTIFS", table: "teaches_at_paths", criteria: [{ range: "path_start", kind: "field", field: "subject" }, { range: "path_end", kind: "field", field: "object" }, { range: "teaches_at_holds", kind: "literal", literal: vB(true) }] },] },
+  { name: "HomeWithLinks", file: "home_with_links", rulebookRows: 9, fields: homeWithLinksFieldTypes,
+    columns: { home_with_links_id: "HomeWithLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", home_with_is_in: "HomeWithIsIn", home_with_stated_here: "HomeWithStatedHere", home_with_from_parent_home_links_count: "HomeWithFromParentHomeLinksCount", home_with_from_parent_home_paths_count: "HomeWithFromParentHomePathsCount", home_with_from_spouse_home_links_count: "HomeWithFromSpouseHomeLinksCount", home_with_from_spouse_home_paths_count: "HomeWithFromSpouseHomePathsCount", holds_directly: "HoldsDirectly", home_with_closure: "HomeWithClosure", home_with_reach_count: "HomeWithReachCount", transitive_is_on: "TransitiveIsOn", home_with_holds: "HomeWithHolds", home_with_is_concluded: "HomeWithIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", home_with_is_stated_and_in: "HomeWithIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
+    stored: ["home_with_links_id", "subject", "object", "is_stated", "reasoning"],
+    compute: (row: any) => computeHomeWithLinks(row as HomeWithLinksRow),
+    calcs: [
+      { field: "name", deps: ["subject_label", "object_label"], run: (tc: any) => calcGuard(tc, homeWithLinksFieldTypes, "name", () => { tc.name = calcHomeWithLinksName(tc as HomeWithLinksRow); }) },
+      { field: "home_with_stated_here", deps: ["is_stated", "home_with_is_in"], run: (tc: any) => calcGuard(tc, homeWithLinksFieldTypes, "home_with_stated_here", () => { tc.home_with_stated_here = calcHomeWithLinksHomeWithStatedHere(tc as HomeWithLinksRow); }) },
+      { field: "home_with_is_stated_and_in", deps: ["is_stated", "home_with_is_in"], run: (tc: any) => calcGuard(tc, homeWithLinksFieldTypes, "home_with_is_stated_and_in", () => { tc.home_with_is_stated_and_in = calcHomeWithLinksHomeWithIsStatedAndIn(tc as HomeWithLinksRow); }) },
+      { field: "holds_directly", deps: ["home_with_stated_here", "home_with_from_parent_home_links_count", "home_with_from_parent_home_paths_count", "home_with_from_spouse_home_links_count", "home_with_from_spouse_home_paths_count"], run: (tc: any) => calcGuard(tc, homeWithLinksFieldTypes, "holds_directly", () => { tc.holds_directly = calcHomeWithLinksHoldsDirectly(tc as HomeWithLinksRow); }) },
+      { field: "stated_count", deps: ["home_with_is_stated_and_in"], run: (tc: any) => calcGuard(tc, homeWithLinksFieldTypes, "stated_count", () => { tc.stated_count = calcHomeWithLinksStatedCount(tc as HomeWithLinksRow); }) },
+      { field: "home_with_holds", deps: ["holds_directly", "transitive_is_on", "home_with_reach_count"], run: (tc: any) => calcGuard(tc, homeWithLinksFieldTypes, "home_with_holds", () => { tc.home_with_holds = calcHomeWithLinksHomeWithHolds(tc as HomeWithLinksRow); }) },
+      { field: "home_with_is_concluded", deps: ["home_with_holds", "is_stated"], run: (tc: any) => calcGuard(tc, homeWithLinksFieldTypes, "home_with_is_concluded", () => { tc.home_with_is_concluded = calcHomeWithLinksHomeWithIsConcluded(tc as HomeWithLinksRow); }) },
+      { field: "conclusion_count", deps: ["home_with_is_concluded"], run: (tc: any) => calcGuard(tc, homeWithLinksFieldTypes, "conclusion_count", () => { tc.conclusion_count = calcHomeWithLinksConclusionCount(tc as HomeWithLinksRow); }) },],
+    lookups: [
+      { field: "home_with_is_in", target: "reasoning", ret: "home_with_is_in", key: "reasoning", match: "reasoning_id" },
+      { field: "transitive_is_on", target: "reasoning", ret: "transitive_is_on", key: "reasoning", match: "reasoning_id" },
+      { field: "subject_label", target: "individuals", ret: "name", key: "subject", match: "individual_id" },
+      { field: "object_label", target: "individuals", ret: "name", key: "object", match: "individual_id" },],
+    aggregations: [
+      { field: "home_with_from_parent_home_links_count", op: "COUNTIFS", table: "parent_home_links", criteria: [{ range: "subject", kind: "field", field: "subject" }, { range: "object", kind: "field", field: "object" }, { range: "home_with_holds", kind: "literal", literal: vB(true) }] },
+      { field: "home_with_from_parent_home_paths_count", op: "COUNTIFS", table: "parent_home_paths", criteria: [{ range: "path_start", kind: "field", field: "subject" }, { range: "path_end", kind: "field", field: "object" }, { range: "home_with_holds", kind: "literal", literal: vB(true) }] },
+      { field: "home_with_from_spouse_home_links_count", op: "COUNTIFS", table: "spouse_home_links", criteria: [{ range: "subject", kind: "field", field: "subject" }, { range: "object", kind: "field", field: "object" }, { range: "home_with_holds", kind: "literal", literal: vB(true) }] },
+      { field: "home_with_from_spouse_home_paths_count", op: "COUNTIFS", table: "spouse_home_paths", criteria: [{ range: "path_start", kind: "field", field: "subject" }, { range: "path_end", kind: "field", field: "object" }, { range: "home_with_holds", kind: "literal", literal: vB(true) }] },
+      { field: "home_with_reach_count", op: "COUNTIFS", table: "vw_home_with_links_closure_where_holds_directly", criteria: [{ range: "from_id", kind: "field", field: "subject" }, { range: "to_id", kind: "field", field: "object" }] },] },
   { name: "IsClassmateOfLinks", file: "is_classmate_of_links", rulebookRows: 0, fields: isClassmateOfLinksFieldTypes,
     columns: { is_classmate_of_links_id: "IsClassmateOfLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", is_classmate_of_is_in: "IsClassmateOfIsIn", is_classmate_of_stated_here: "IsClassmateOfStatedHere", symmetric_is_on: "SymmetricIsOn", is_classmate_of_holds_reversed: "IsClassmateOfHoldsReversed", is_classmate_of_from_is_classmate_of_links_reversed_count: "IsClassmateOfFromIsClassmateOfLinksReversedCount", is_classmate_of_holds: "IsClassmateOfHolds", is_classmate_of_is_concluded: "IsClassmateOfIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", is_classmate_of_is_stated_and_in: "IsClassmateOfIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
     stored: ["is_classmate_of_links_id", "subject", "object", "is_stated", "reasoning"],
@@ -4875,30 +4899,6 @@ export const erbTables: TableSpec[] = [
       { field: "object_label", target: "individuals", ret: "name", key: "object", match: "individual_id" },],
     aggregations: [
       { field: "is_classmate_of_from_is_classmate_of_links_reversed_count", op: "COUNTIFS", table: "is_classmate_of_links", criteria: [{ range: "object", kind: "field", field: "subject" }, { range: "subject", kind: "field", field: "object" }, { range: "is_classmate_of_holds_reversed", kind: "literal", literal: vB(true) }] },] },
-  { name: "MakesHomeWithLinks", file: "makes_home_with_links", rulebookRows: 9, fields: makesHomeWithLinksFieldTypes,
-    columns: { makes_home_with_links_id: "MakesHomeWithLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", makes_home_with_is_in: "MakesHomeWithIsIn", makes_home_with_stated_here: "MakesHomeWithStatedHere", makes_home_with_from_is_child_at_home_of_links_count: "MakesHomeWithFromIsChildAtHomeOfLinksCount", makes_home_with_from_is_child_at_home_of_paths_count: "MakesHomeWithFromIsChildAtHomeOfPathsCount", makes_home_with_from_is_spouse_at_home_of_links_count: "MakesHomeWithFromIsSpouseAtHomeOfLinksCount", makes_home_with_from_is_spouse_at_home_of_paths_count: "MakesHomeWithFromIsSpouseAtHomeOfPathsCount", holds_directly: "HoldsDirectly", makes_home_with_closure: "MakesHomeWithClosure", makes_home_with_reach_count: "MakesHomeWithReachCount", transitive_is_on: "TransitiveIsOn", makes_home_with_holds: "MakesHomeWithHolds", makes_home_with_is_concluded: "MakesHomeWithIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", makes_home_with_is_stated_and_in: "MakesHomeWithIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
-    stored: ["makes_home_with_links_id", "subject", "object", "is_stated", "reasoning"],
-    compute: (row: any) => computeMakesHomeWithLinks(row as MakesHomeWithLinksRow),
-    calcs: [
-      { field: "name", deps: ["subject_label", "object_label"], run: (tc: any) => calcGuard(tc, makesHomeWithLinksFieldTypes, "name", () => { tc.name = calcMakesHomeWithLinksName(tc as MakesHomeWithLinksRow); }) },
-      { field: "makes_home_with_stated_here", deps: ["is_stated", "makes_home_with_is_in"], run: (tc: any) => calcGuard(tc, makesHomeWithLinksFieldTypes, "makes_home_with_stated_here", () => { tc.makes_home_with_stated_here = calcMakesHomeWithLinksMakesHomeWithStatedHere(tc as MakesHomeWithLinksRow); }) },
-      { field: "makes_home_with_is_stated_and_in", deps: ["is_stated", "makes_home_with_is_in"], run: (tc: any) => calcGuard(tc, makesHomeWithLinksFieldTypes, "makes_home_with_is_stated_and_in", () => { tc.makes_home_with_is_stated_and_in = calcMakesHomeWithLinksMakesHomeWithIsStatedAndIn(tc as MakesHomeWithLinksRow); }) },
-      { field: "holds_directly", deps: ["makes_home_with_stated_here", "makes_home_with_from_is_child_at_home_of_links_count", "makes_home_with_from_is_child_at_home_of_paths_count", "makes_home_with_from_is_spouse_at_home_of_links_count", "makes_home_with_from_is_spouse_at_home_of_paths_count"], run: (tc: any) => calcGuard(tc, makesHomeWithLinksFieldTypes, "holds_directly", () => { tc.holds_directly = calcMakesHomeWithLinksHoldsDirectly(tc as MakesHomeWithLinksRow); }) },
-      { field: "stated_count", deps: ["makes_home_with_is_stated_and_in"], run: (tc: any) => calcGuard(tc, makesHomeWithLinksFieldTypes, "stated_count", () => { tc.stated_count = calcMakesHomeWithLinksStatedCount(tc as MakesHomeWithLinksRow); }) },
-      { field: "makes_home_with_holds", deps: ["holds_directly", "transitive_is_on", "makes_home_with_reach_count"], run: (tc: any) => calcGuard(tc, makesHomeWithLinksFieldTypes, "makes_home_with_holds", () => { tc.makes_home_with_holds = calcMakesHomeWithLinksMakesHomeWithHolds(tc as MakesHomeWithLinksRow); }) },
-      { field: "makes_home_with_is_concluded", deps: ["makes_home_with_holds", "is_stated"], run: (tc: any) => calcGuard(tc, makesHomeWithLinksFieldTypes, "makes_home_with_is_concluded", () => { tc.makes_home_with_is_concluded = calcMakesHomeWithLinksMakesHomeWithIsConcluded(tc as MakesHomeWithLinksRow); }) },
-      { field: "conclusion_count", deps: ["makes_home_with_is_concluded"], run: (tc: any) => calcGuard(tc, makesHomeWithLinksFieldTypes, "conclusion_count", () => { tc.conclusion_count = calcMakesHomeWithLinksConclusionCount(tc as MakesHomeWithLinksRow); }) },],
-    lookups: [
-      { field: "makes_home_with_is_in", target: "reasoning", ret: "makes_home_with_is_in", key: "reasoning", match: "reasoning_id" },
-      { field: "transitive_is_on", target: "reasoning", ret: "transitive_is_on", key: "reasoning", match: "reasoning_id" },
-      { field: "subject_label", target: "individuals", ret: "name", key: "subject", match: "individual_id" },
-      { field: "object_label", target: "individuals", ret: "name", key: "object", match: "individual_id" },],
-    aggregations: [
-      { field: "makes_home_with_from_is_child_at_home_of_links_count", op: "COUNTIFS", table: "is_child_at_home_of_links", criteria: [{ range: "subject", kind: "field", field: "subject" }, { range: "object", kind: "field", field: "object" }, { range: "makes_home_with_holds", kind: "literal", literal: vB(true) }] },
-      { field: "makes_home_with_from_is_child_at_home_of_paths_count", op: "COUNTIFS", table: "is_child_at_home_of_paths", criteria: [{ range: "path_start", kind: "field", field: "subject" }, { range: "path_end", kind: "field", field: "object" }, { range: "makes_home_with_holds", kind: "literal", literal: vB(true) }] },
-      { field: "makes_home_with_from_is_spouse_at_home_of_links_count", op: "COUNTIFS", table: "is_spouse_at_home_of_links", criteria: [{ range: "subject", kind: "field", field: "subject" }, { range: "object", kind: "field", field: "object" }, { range: "makes_home_with_holds", kind: "literal", literal: vB(true) }] },
-      { field: "makes_home_with_from_is_spouse_at_home_of_paths_count", op: "COUNTIFS", table: "is_spouse_at_home_of_paths", criteria: [{ range: "path_start", kind: "field", field: "subject" }, { range: "path_end", kind: "field", field: "object" }, { range: "makes_home_with_holds", kind: "literal", literal: vB(true) }] },
-      { field: "makes_home_with_reach_count", op: "COUNTIFS", table: "vw_makes_home_with_links_closure_where_holds_directly", criteria: [{ range: "from_id", kind: "field", field: "subject" }, { range: "to_id", kind: "field", field: "object" }] },] },
   { name: "PlaysAtLinks", file: "plays_at_links", rulebookRows: 0, fields: playsAtLinksFieldTypes,
     columns: { plays_at_links_id: "PlaysAtLinksId", name: "Name", subject: "Subject", object: "Object", is_stated: "IsStated", reasoning: "Reasoning", plays_at_is_in: "PlaysAtIsIn", plays_at_holds: "PlaysAtHolds", plays_at_is_concluded: "PlaysAtIsConcluded", subject_label: "SubjectLabel", object_label: "ObjectLabel", plays_at_is_stated_and_in: "PlaysAtIsStatedAndIn", conclusion_count: "ConclusionCount", stated_count: "StatedCount" },
     stored: ["plays_at_links_id", "subject", "object", "is_stated", "reasoning"],
@@ -4967,13 +4967,13 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "Reasoning", file: "reasoning", rulebookRows: 1, fields: reasoningFieldTypes,
-    columns: { reasoning_id: "ReasoningId", inverse_is_on: "InverseIsOn", symmetric_is_on: "SymmetricIsOn", subproperty_is_on: "SubpropertyIsOn", chain_is_on: "ChainIsOn", transitive_is_on: "TransitiveIsOn", domain_range_is_on: "DomainRangeIsOn", subclass_is_on: "SubclassIsOn", disjoint_is_on: "DisjointIsOn", attends_is_in: "AttendsIsIn", has_home_is_in: "HasHomeIsIn", is_ancestor_of_is_in: "IsAncestorOfIsIn", is_child_at_home_of_is_in: "IsChildAtHomeOfIsIn", is_child_of_is_in: "IsChildOfIsIn", is_classmate_of_is_in: "IsClassmateOfIsIn", is_friend_of_is_in: "IsFriendOfIsIn", is_grandparent_of_is_in: "IsGrandparentOfIsIn", is_parent_of_is_in: "IsParentOfIsIn", is_sibling_of_is_in: "IsSiblingOfIsIn", is_spouse_at_home_of_is_in: "IsSpouseAtHomeOfIsIn", is_spouse_of_is_in: "IsSpouseOfIsIn", lives_at_is_in: "LivesAtIsIn", makes_home_with_is_in: "MakesHomeWithIsIn", plays_at_is_in: "PlaysAtIsIn", teaches_is_in: "TeachesIsIn", teaches_at_is_in: "TeachesAtIsIn", bandstand_class_is_in: "BandstandClassIsIn", big_school_class_is_in: "BigSchoolClassIsIn", big_school_student_class_is_in: "BigSchoolStudentClassIsIn", building_class_is_in: "BuildingClassIsIn", child_at_home_class_is_in: "ChildAtHomeClassIsIn", empty_building_class_is_in: "EmptyBuildingClassIsIn", has_no_home_stated_class_is_in: "HasNoHomeStatedClassIsIn", house_class_is_in: "HouseClassIsIn", juggles_class_is_in: "JugglesClassIsIn", not_a_parent_class_is_in: "NotAParentClassIsIn", person_class_is_in: "PersonClassIsIn", school_class_is_in: "SchoolClassIsIn", student_class_is_in: "StudentClassIsIn", teacher_class_is_in: "TeacherClassIsIn", clock_instant: "ClockInstant", clock_set_at: "ClockSetAt", clock_is_running: "ClockIsRunning", clock_speed: "ClockSpeed", world_now: "WorldNow", big_school_min_size: "BigSchoolMinSize", attends_links_conclusion_count: "AttendsLinksConclusionCount", attends_links_stated_count: "AttendsLinksStatedCount", has_home_links_conclusion_count: "HasHomeLinksConclusionCount", has_home_links_stated_count: "HasHomeLinksStatedCount", individuals_conclusion_count: "IndividualsConclusionCount", individuals_contradiction_count: "IndividualsContradictionCount", individuals_stated_count: "IndividualsStatedCount", is_ancestor_of_links_conclusion_count: "IsAncestorOfLinksConclusionCount", is_ancestor_of_links_stated_count: "IsAncestorOfLinksStatedCount", is_child_at_home_of_links_conclusion_count: "IsChildAtHomeOfLinksConclusionCount", is_child_at_home_of_links_stated_count: "IsChildAtHomeOfLinksStatedCount", is_classmate_of_links_conclusion_count: "IsClassmateOfLinksConclusionCount", is_classmate_of_links_stated_count: "IsClassmateOfLinksStatedCount", is_friend_of_links_conclusion_count: "IsFriendOfLinksConclusionCount", is_friend_of_links_stated_count: "IsFriendOfLinksStatedCount", is_grandparent_of_links_conclusion_count: "IsGrandparentOfLinksConclusionCount", is_grandparent_of_links_stated_count: "IsGrandparentOfLinksStatedCount", is_parent_of_links_conclusion_count: "IsParentOfLinksConclusionCount", is_parent_of_links_contradiction_count: "IsParentOfLinksContradictionCount", is_parent_of_links_stated_count: "IsParentOfLinksStatedCount", is_sibling_of_links_conclusion_count: "IsSiblingOfLinksConclusionCount", is_sibling_of_links_stated_count: "IsSiblingOfLinksStatedCount", is_spouse_at_home_of_links_conclusion_count: "IsSpouseAtHomeOfLinksConclusionCount", is_spouse_at_home_of_links_stated_count: "IsSpouseAtHomeOfLinksStatedCount", is_spouse_of_links_conclusion_count: "IsSpouseOfLinksConclusionCount", is_spouse_of_links_stated_count: "IsSpouseOfLinksStatedCount", lives_at_links_conclusion_count: "LivesAtLinksConclusionCount", lives_at_links_stated_count: "LivesAtLinksStatedCount", makes_home_with_links_conclusion_count: "MakesHomeWithLinksConclusionCount", makes_home_with_links_stated_count: "MakesHomeWithLinksStatedCount", plays_at_links_conclusion_count: "PlaysAtLinksConclusionCount", plays_at_links_stated_count: "PlaysAtLinksStatedCount", teaches_at_links_conclusion_count: "TeachesAtLinksConclusionCount", teaches_at_links_stated_count: "TeachesAtLinksStatedCount", teaches_links_conclusion_count: "TeachesLinksConclusionCount", teaches_links_stated_count: "TeachesLinksStatedCount", bandstand_member_count: "BandstandMemberCount", big_school_member_count: "BigSchoolMemberCount", big_school_student_member_count: "BigSchoolStudentMemberCount", building_member_count: "BuildingMemberCount", child_at_home_member_count: "ChildAtHomeMemberCount", empty_building_member_count: "EmptyBuildingMemberCount", has_no_home_stated_member_count: "HasNoHomeStatedMemberCount", house_member_count: "HouseMemberCount", juggles_member_count: "JugglesMemberCount", not_a_parent_member_count: "NotAParentMemberCount", person_member_count: "PersonMemberCount", school_member_count: "SchoolMemberCount", student_member_count: "StudentMemberCount", teacher_member_count: "TeacherMemberCount", count_of_stated_facts: "CountOfStatedFacts", count_of_conclusions: "CountOfConclusions", count_of_contradictions: "CountOfContradictions", count_of_violations: "CountOfViolations", is_consistent: "IsConsistent" },
-    stored: ["reasoning_id", "inverse_is_on", "symmetric_is_on", "subproperty_is_on", "chain_is_on", "transitive_is_on", "domain_range_is_on", "subclass_is_on", "disjoint_is_on", "attends_is_in", "has_home_is_in", "is_ancestor_of_is_in", "is_child_at_home_of_is_in", "is_child_of_is_in", "is_classmate_of_is_in", "is_friend_of_is_in", "is_grandparent_of_is_in", "is_parent_of_is_in", "is_sibling_of_is_in", "is_spouse_at_home_of_is_in", "is_spouse_of_is_in", "lives_at_is_in", "makes_home_with_is_in", "plays_at_is_in", "teaches_is_in", "teaches_at_is_in", "bandstand_class_is_in", "big_school_class_is_in", "big_school_student_class_is_in", "building_class_is_in", "child_at_home_class_is_in", "empty_building_class_is_in", "has_no_home_stated_class_is_in", "house_class_is_in", "juggles_class_is_in", "not_a_parent_class_is_in", "person_class_is_in", "school_class_is_in", "student_class_is_in", "teacher_class_is_in", "clock_instant", "clock_set_at", "clock_is_running", "clock_speed", "big_school_min_size"],
+    columns: { reasoning_id: "ReasoningId", inverse_is_on: "InverseIsOn", symmetric_is_on: "SymmetricIsOn", subproperty_is_on: "SubpropertyIsOn", chain_is_on: "ChainIsOn", transitive_is_on: "TransitiveIsOn", domain_range_is_on: "DomainRangeIsOn", subclass_is_on: "SubclassIsOn", disjoint_is_on: "DisjointIsOn", attends_is_in: "AttendsIsIn", has_home_is_in: "HasHomeIsIn", home_with_is_in: "HomeWithIsIn", is_ancestor_of_is_in: "IsAncestorOfIsIn", is_child_of_is_in: "IsChildOfIsIn", is_classmate_of_is_in: "IsClassmateOfIsIn", is_friend_of_is_in: "IsFriendOfIsIn", is_grandparent_of_is_in: "IsGrandparentOfIsIn", is_parent_of_is_in: "IsParentOfIsIn", is_sibling_of_is_in: "IsSiblingOfIsIn", is_spouse_of_is_in: "IsSpouseOfIsIn", lives_at_is_in: "LivesAtIsIn", parent_home_is_in: "ParentHomeIsIn", plays_at_is_in: "PlaysAtIsIn", spouse_home_is_in: "SpouseHomeIsIn", teaches_is_in: "TeachesIsIn", teaches_at_is_in: "TeachesAtIsIn", bandstand_class_is_in: "BandstandClassIsIn", big_school_class_is_in: "BigSchoolClassIsIn", big_school_student_class_is_in: "BigSchoolStudentClassIsIn", building_class_is_in: "BuildingClassIsIn", child_at_home_class_is_in: "ChildAtHomeClassIsIn", empty_building_class_is_in: "EmptyBuildingClassIsIn", has_no_home_stated_class_is_in: "HasNoHomeStatedClassIsIn", house_class_is_in: "HouseClassIsIn", juggles_class_is_in: "JugglesClassIsIn", not_a_parent_class_is_in: "NotAParentClassIsIn", person_class_is_in: "PersonClassIsIn", school_class_is_in: "SchoolClassIsIn", student_class_is_in: "StudentClassIsIn", teacher_class_is_in: "TeacherClassIsIn", clock_instant: "ClockInstant", clock_set_at: "ClockSetAt", clock_is_running: "ClockIsRunning", clock_speed: "ClockSpeed", world_now: "WorldNow", big_school_min_size: "BigSchoolMinSize", attends_links_conclusion_count: "AttendsLinksConclusionCount", attends_links_stated_count: "AttendsLinksStatedCount", has_home_links_conclusion_count: "HasHomeLinksConclusionCount", has_home_links_stated_count: "HasHomeLinksStatedCount", home_with_links_conclusion_count: "HomeWithLinksConclusionCount", home_with_links_stated_count: "HomeWithLinksStatedCount", individuals_conclusion_count: "IndividualsConclusionCount", individuals_contradiction_count: "IndividualsContradictionCount", individuals_stated_count: "IndividualsStatedCount", is_ancestor_of_links_conclusion_count: "IsAncestorOfLinksConclusionCount", is_ancestor_of_links_stated_count: "IsAncestorOfLinksStatedCount", is_classmate_of_links_conclusion_count: "IsClassmateOfLinksConclusionCount", is_classmate_of_links_stated_count: "IsClassmateOfLinksStatedCount", is_friend_of_links_conclusion_count: "IsFriendOfLinksConclusionCount", is_friend_of_links_stated_count: "IsFriendOfLinksStatedCount", is_grandparent_of_links_conclusion_count: "IsGrandparentOfLinksConclusionCount", is_grandparent_of_links_stated_count: "IsGrandparentOfLinksStatedCount", is_parent_of_links_conclusion_count: "IsParentOfLinksConclusionCount", is_parent_of_links_contradiction_count: "IsParentOfLinksContradictionCount", is_parent_of_links_stated_count: "IsParentOfLinksStatedCount", is_sibling_of_links_conclusion_count: "IsSiblingOfLinksConclusionCount", is_sibling_of_links_stated_count: "IsSiblingOfLinksStatedCount", is_spouse_of_links_conclusion_count: "IsSpouseOfLinksConclusionCount", is_spouse_of_links_stated_count: "IsSpouseOfLinksStatedCount", lives_at_links_conclusion_count: "LivesAtLinksConclusionCount", lives_at_links_stated_count: "LivesAtLinksStatedCount", parent_home_links_conclusion_count: "ParentHomeLinksConclusionCount", parent_home_links_stated_count: "ParentHomeLinksStatedCount", plays_at_links_conclusion_count: "PlaysAtLinksConclusionCount", plays_at_links_stated_count: "PlaysAtLinksStatedCount", spouse_home_links_conclusion_count: "SpouseHomeLinksConclusionCount", spouse_home_links_stated_count: "SpouseHomeLinksStatedCount", teaches_at_links_conclusion_count: "TeachesAtLinksConclusionCount", teaches_at_links_stated_count: "TeachesAtLinksStatedCount", teaches_links_conclusion_count: "TeachesLinksConclusionCount", teaches_links_stated_count: "TeachesLinksStatedCount", bandstand_member_count: "BandstandMemberCount", big_school_member_count: "BigSchoolMemberCount", big_school_student_member_count: "BigSchoolStudentMemberCount", building_member_count: "BuildingMemberCount", child_at_home_member_count: "ChildAtHomeMemberCount", empty_building_member_count: "EmptyBuildingMemberCount", has_no_home_stated_member_count: "HasNoHomeStatedMemberCount", house_member_count: "HouseMemberCount", juggles_member_count: "JugglesMemberCount", not_a_parent_member_count: "NotAParentMemberCount", person_member_count: "PersonMemberCount", school_member_count: "SchoolMemberCount", student_member_count: "StudentMemberCount", teacher_member_count: "TeacherMemberCount", count_of_stated_facts: "CountOfStatedFacts", count_of_conclusions: "CountOfConclusions", count_of_contradictions: "CountOfContradictions", count_of_violations: "CountOfViolations", is_consistent: "IsConsistent" },
+    stored: ["reasoning_id", "inverse_is_on", "symmetric_is_on", "subproperty_is_on", "chain_is_on", "transitive_is_on", "domain_range_is_on", "subclass_is_on", "disjoint_is_on", "attends_is_in", "has_home_is_in", "home_with_is_in", "is_ancestor_of_is_in", "is_child_of_is_in", "is_classmate_of_is_in", "is_friend_of_is_in", "is_grandparent_of_is_in", "is_parent_of_is_in", "is_sibling_of_is_in", "is_spouse_of_is_in", "lives_at_is_in", "parent_home_is_in", "plays_at_is_in", "spouse_home_is_in", "teaches_is_in", "teaches_at_is_in", "bandstand_class_is_in", "big_school_class_is_in", "big_school_student_class_is_in", "building_class_is_in", "child_at_home_class_is_in", "empty_building_class_is_in", "has_no_home_stated_class_is_in", "house_class_is_in", "juggles_class_is_in", "not_a_parent_class_is_in", "person_class_is_in", "school_class_is_in", "student_class_is_in", "teacher_class_is_in", "clock_instant", "clock_set_at", "clock_is_running", "clock_speed", "big_school_min_size"],
     compute: (row: any) => computeReasoning(row as ReasoningRow),
     calcs: [
       { field: "world_now", deps: ["clock_instant", "clock_is_running", "clock_set_at", "clock_speed"], run: (tc: any) => calcGuard(tc, reasoningFieldTypes, "world_now", () => { tc.world_now = calcReasoningWorldNow(tc as ReasoningRow); }) },
-      { field: "count_of_stated_facts", deps: ["attends_links_stated_count", "has_home_links_stated_count", "individuals_stated_count", "is_ancestor_of_links_stated_count", "is_child_at_home_of_links_stated_count", "is_classmate_of_links_stated_count", "is_friend_of_links_stated_count", "is_grandparent_of_links_stated_count", "is_parent_of_links_stated_count", "is_sibling_of_links_stated_count", "is_spouse_at_home_of_links_stated_count", "is_spouse_of_links_stated_count", "lives_at_links_stated_count", "makes_home_with_links_stated_count", "plays_at_links_stated_count", "teaches_at_links_stated_count", "teaches_links_stated_count"], run: (tc: any) => calcGuard(tc, reasoningFieldTypes, "count_of_stated_facts", () => { tc.count_of_stated_facts = calcReasoningCountOfStatedFacts(tc as ReasoningRow); }) },
-      { field: "count_of_conclusions", deps: ["attends_links_conclusion_count", "has_home_links_conclusion_count", "individuals_conclusion_count", "is_ancestor_of_links_conclusion_count", "is_child_at_home_of_links_conclusion_count", "is_classmate_of_links_conclusion_count", "is_friend_of_links_conclusion_count", "is_grandparent_of_links_conclusion_count", "is_parent_of_links_conclusion_count", "is_sibling_of_links_conclusion_count", "is_spouse_at_home_of_links_conclusion_count", "is_spouse_of_links_conclusion_count", "lives_at_links_conclusion_count", "makes_home_with_links_conclusion_count", "plays_at_links_conclusion_count", "teaches_at_links_conclusion_count", "teaches_links_conclusion_count"], run: (tc: any) => calcGuard(tc, reasoningFieldTypes, "count_of_conclusions", () => { tc.count_of_conclusions = calcReasoningCountOfConclusions(tc as ReasoningRow); }) },
+      { field: "count_of_stated_facts", deps: ["attends_links_stated_count", "has_home_links_stated_count", "home_with_links_stated_count", "individuals_stated_count", "is_ancestor_of_links_stated_count", "is_classmate_of_links_stated_count", "is_friend_of_links_stated_count", "is_grandparent_of_links_stated_count", "is_parent_of_links_stated_count", "is_sibling_of_links_stated_count", "is_spouse_of_links_stated_count", "lives_at_links_stated_count", "parent_home_links_stated_count", "plays_at_links_stated_count", "spouse_home_links_stated_count", "teaches_at_links_stated_count", "teaches_links_stated_count"], run: (tc: any) => calcGuard(tc, reasoningFieldTypes, "count_of_stated_facts", () => { tc.count_of_stated_facts = calcReasoningCountOfStatedFacts(tc as ReasoningRow); }) },
+      { field: "count_of_conclusions", deps: ["attends_links_conclusion_count", "has_home_links_conclusion_count", "home_with_links_conclusion_count", "individuals_conclusion_count", "is_ancestor_of_links_conclusion_count", "is_classmate_of_links_conclusion_count", "is_friend_of_links_conclusion_count", "is_grandparent_of_links_conclusion_count", "is_parent_of_links_conclusion_count", "is_sibling_of_links_conclusion_count", "is_spouse_of_links_conclusion_count", "lives_at_links_conclusion_count", "parent_home_links_conclusion_count", "plays_at_links_conclusion_count", "spouse_home_links_conclusion_count", "teaches_at_links_conclusion_count", "teaches_links_conclusion_count"], run: (tc: any) => calcGuard(tc, reasoningFieldTypes, "count_of_conclusions", () => { tc.count_of_conclusions = calcReasoningCountOfConclusions(tc as ReasoningRow); }) },
       { field: "count_of_contradictions", deps: ["individuals_contradiction_count", "is_parent_of_links_contradiction_count"], run: (tc: any) => calcGuard(tc, reasoningFieldTypes, "count_of_contradictions", () => { tc.count_of_contradictions = calcReasoningCountOfContradictions(tc as ReasoningRow); }) },
       { field: "count_of_violations", deps: [], run: (tc: any) => calcGuard(tc, reasoningFieldTypes, "count_of_violations", () => { tc.count_of_violations = calcReasoningCountOfViolations(tc as ReasoningRow); }) },
       { field: "is_consistent", deps: ["count_of_contradictions", "count_of_violations"], run: (tc: any) => calcGuard(tc, reasoningFieldTypes, "is_consistent", () => { tc.is_consistent = calcReasoningIsConsistent(tc as ReasoningRow); }) },],
@@ -4983,13 +4983,13 @@ export const erbTables: TableSpec[] = [
       { field: "attends_links_stated_count", op: "SUM", table: "attends_links", target: "stated_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
       { field: "has_home_links_conclusion_count", op: "SUM", table: "has_home_links", target: "conclusion_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
       { field: "has_home_links_stated_count", op: "SUM", table: "has_home_links", target: "stated_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
+      { field: "home_with_links_conclusion_count", op: "SUM", table: "home_with_links", target: "conclusion_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
+      { field: "home_with_links_stated_count", op: "SUM", table: "home_with_links", target: "stated_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
       { field: "individuals_conclusion_count", op: "SUM", table: "individuals", target: "conclusion_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
       { field: "individuals_contradiction_count", op: "SUM", table: "individuals", target: "contradiction_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
       { field: "individuals_stated_count", op: "SUM", table: "individuals", target: "stated_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
       { field: "is_ancestor_of_links_conclusion_count", op: "SUM", table: "is_ancestor_of_links", target: "conclusion_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
       { field: "is_ancestor_of_links_stated_count", op: "SUM", table: "is_ancestor_of_links", target: "stated_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
-      { field: "is_child_at_home_of_links_conclusion_count", op: "SUM", table: "is_child_at_home_of_links", target: "conclusion_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
-      { field: "is_child_at_home_of_links_stated_count", op: "SUM", table: "is_child_at_home_of_links", target: "stated_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
       { field: "is_classmate_of_links_conclusion_count", op: "SUM", table: "is_classmate_of_links", target: "conclusion_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
       { field: "is_classmate_of_links_stated_count", op: "SUM", table: "is_classmate_of_links", target: "stated_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
       { field: "is_friend_of_links_conclusion_count", op: "SUM", table: "is_friend_of_links", target: "conclusion_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
@@ -5001,16 +5001,16 @@ export const erbTables: TableSpec[] = [
       { field: "is_parent_of_links_stated_count", op: "SUM", table: "is_parent_of_links", target: "stated_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
       { field: "is_sibling_of_links_conclusion_count", op: "SUM", table: "is_sibling_of_links", target: "conclusion_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
       { field: "is_sibling_of_links_stated_count", op: "SUM", table: "is_sibling_of_links", target: "stated_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
-      { field: "is_spouse_at_home_of_links_conclusion_count", op: "SUM", table: "is_spouse_at_home_of_links", target: "conclusion_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
-      { field: "is_spouse_at_home_of_links_stated_count", op: "SUM", table: "is_spouse_at_home_of_links", target: "stated_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
       { field: "is_spouse_of_links_conclusion_count", op: "SUM", table: "is_spouse_of_links", target: "conclusion_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
       { field: "is_spouse_of_links_stated_count", op: "SUM", table: "is_spouse_of_links", target: "stated_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
       { field: "lives_at_links_conclusion_count", op: "SUM", table: "lives_at_links", target: "conclusion_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
       { field: "lives_at_links_stated_count", op: "SUM", table: "lives_at_links", target: "stated_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
-      { field: "makes_home_with_links_conclusion_count", op: "SUM", table: "makes_home_with_links", target: "conclusion_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
-      { field: "makes_home_with_links_stated_count", op: "SUM", table: "makes_home_with_links", target: "stated_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
+      { field: "parent_home_links_conclusion_count", op: "SUM", table: "parent_home_links", target: "conclusion_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
+      { field: "parent_home_links_stated_count", op: "SUM", table: "parent_home_links", target: "stated_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
       { field: "plays_at_links_conclusion_count", op: "SUM", table: "plays_at_links", target: "conclusion_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
       { field: "plays_at_links_stated_count", op: "SUM", table: "plays_at_links", target: "stated_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
+      { field: "spouse_home_links_conclusion_count", op: "SUM", table: "spouse_home_links", target: "conclusion_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
+      { field: "spouse_home_links_stated_count", op: "SUM", table: "spouse_home_links", target: "stated_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
       { field: "teaches_at_links_conclusion_count", op: "SUM", table: "teaches_at_links", target: "conclusion_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
       { field: "teaches_at_links_stated_count", op: "SUM", table: "teaches_at_links", target: "stated_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
       { field: "teaches_links_conclusion_count", op: "SUM", table: "teaches_links", target: "conclusion_count", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }] },
@@ -5029,27 +5029,49 @@ export const erbTables: TableSpec[] = [
       { field: "school_member_count", op: "COUNTIFS", table: "individuals", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }, { range: "is_school", kind: "literal", literal: vB(true) }] },
       { field: "student_member_count", op: "COUNTIFS", table: "individuals", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }, { range: "is_student", kind: "literal", literal: vB(true) }] },
       { field: "teacher_member_count", op: "COUNTIFS", table: "individuals", criteria: [{ range: "reasoning", kind: "field", field: "reasoning_id" }, { range: "is_teacher", kind: "literal", literal: vB(true) }] },] },
-  { name: "IsSpouseAtHomeOfPaths", file: "is_spouse_at_home_of_paths", rulebookRows: 2, fields: isSpouseAtHomeOfPathsFieldTypes,
-    columns: { is_spouse_at_home_of_paths_id: "IsSpouseAtHomeOfPathsId", name: "Name", upper: "Upper", path_start: "PathStart", path_end: "PathEnd", upper_holds: "UpperHolds", reasoning: "Reasoning", meets: "Meets", chain_is_on: "ChainIsOn", start_is_has_no_home_stated: "StartIsHasNoHomeStated", holds: "Holds", is_spouse_at_home_of_is_in: "IsSpouseAtHomeOfIsIn", is_spouse_at_home_of_holds: "IsSpouseAtHomeOfHolds", makes_home_with_is_in: "MakesHomeWithIsIn", subproperty_is_on: "SubpropertyIsOn", makes_home_with_holds: "MakesHomeWithHolds", path_start_label: "PathStartLabel", path_end_label: "PathEndLabel" },
-    stored: ["is_spouse_at_home_of_paths_id", "upper", "reasoning"],
-    compute: (row: any) => computeIsSpouseAtHomeOfPaths(row as IsSpouseAtHomeOfPathsRow),
+  { name: "SpouseHomePaths", file: "spouse_home_paths", rulebookRows: 2, fields: spouseHomePathsFieldTypes,
+    columns: { spouse_home_paths_id: "SpouseHomePathsId", name: "Name", upper: "Upper", path_start: "PathStart", path_end: "PathEnd", upper_holds: "UpperHolds", reasoning: "Reasoning", meets: "Meets", chain_is_on: "ChainIsOn", start_is_has_no_home_stated: "StartIsHasNoHomeStated", holds: "Holds", spouse_home_is_in: "SpouseHomeIsIn", spouse_home_holds: "SpouseHomeHolds", home_with_is_in: "HomeWithIsIn", subproperty_is_on: "SubpropertyIsOn", home_with_holds: "HomeWithHolds", path_start_label: "PathStartLabel", path_end_label: "PathEndLabel" },
+    stored: ["spouse_home_paths_id", "upper", "reasoning"],
+    compute: (row: any) => computeSpouseHomePaths(row as SpouseHomePathsRow),
     calcs: [
-      { field: "name", deps: ["path_start_label", "path_end_label"], run: (tc: any) => calcGuard(tc, isSpouseAtHomeOfPathsFieldTypes, "name", () => { tc.name = calcIsSpouseAtHomeOfPathsName(tc as IsSpouseAtHomeOfPathsRow); }) },
-      { field: "meets", deps: ["path_start", "path_end"], run: (tc: any) => calcGuard(tc, isSpouseAtHomeOfPathsFieldTypes, "meets", () => { tc.meets = calcIsSpouseAtHomeOfPathsMeets(tc as IsSpouseAtHomeOfPathsRow); }) },
-      { field: "holds", deps: ["meets", "chain_is_on", "upper_holds", "start_is_has_no_home_stated"], run: (tc: any) => calcGuard(tc, isSpouseAtHomeOfPathsFieldTypes, "holds", () => { tc.holds = calcIsSpouseAtHomeOfPathsHolds(tc as IsSpouseAtHomeOfPathsRow); }) },
-      { field: "is_spouse_at_home_of_holds", deps: ["holds", "is_spouse_at_home_of_is_in"], run: (tc: any) => calcGuard(tc, isSpouseAtHomeOfPathsFieldTypes, "is_spouse_at_home_of_holds", () => { tc.is_spouse_at_home_of_holds = calcIsSpouseAtHomeOfPathsIsSpouseAtHomeOfHolds(tc as IsSpouseAtHomeOfPathsRow); }) },
-      { field: "makes_home_with_holds", deps: ["holds", "is_spouse_at_home_of_is_in", "makes_home_with_is_in", "subproperty_is_on", "path_start", "path_end"], run: (tc: any) => calcGuard(tc, isSpouseAtHomeOfPathsFieldTypes, "makes_home_with_holds", () => { tc.makes_home_with_holds = calcIsSpouseAtHomeOfPathsMakesHomeWithHolds(tc as IsSpouseAtHomeOfPathsRow); }) },],
+      { field: "name", deps: ["path_start_label", "path_end_label"], run: (tc: any) => calcGuard(tc, spouseHomePathsFieldTypes, "name", () => { tc.name = calcSpouseHomePathsName(tc as SpouseHomePathsRow); }) },
+      { field: "meets", deps: ["path_start", "path_end"], run: (tc: any) => calcGuard(tc, spouseHomePathsFieldTypes, "meets", () => { tc.meets = calcSpouseHomePathsMeets(tc as SpouseHomePathsRow); }) },
+      { field: "holds", deps: ["meets", "chain_is_on", "upper_holds", "start_is_has_no_home_stated"], run: (tc: any) => calcGuard(tc, spouseHomePathsFieldTypes, "holds", () => { tc.holds = calcSpouseHomePathsHolds(tc as SpouseHomePathsRow); }) },
+      { field: "spouse_home_holds", deps: ["holds", "spouse_home_is_in"], run: (tc: any) => calcGuard(tc, spouseHomePathsFieldTypes, "spouse_home_holds", () => { tc.spouse_home_holds = calcSpouseHomePathsSpouseHomeHolds(tc as SpouseHomePathsRow); }) },
+      { field: "home_with_holds", deps: ["holds", "home_with_is_in", "spouse_home_is_in", "subproperty_is_on", "path_start", "path_end"], run: (tc: any) => calcGuard(tc, spouseHomePathsFieldTypes, "home_with_holds", () => { tc.home_with_holds = calcSpouseHomePathsHomeWithHolds(tc as SpouseHomePathsRow); }) },],
     lookups: [
       { field: "path_start", target: "is_spouse_of_links", ret: "subject", key: "upper", match: "is_spouse_of_links_id" },
       { field: "path_end", target: "is_spouse_of_links", ret: "object", key: "upper", match: "is_spouse_of_links_id" },
       { field: "upper_holds", target: "is_spouse_of_links", ret: "is_spouse_of_holds", key: "upper", match: "is_spouse_of_links_id" },
       { field: "chain_is_on", target: "reasoning", ret: "chain_is_on", key: "reasoning", match: "reasoning_id" },
       { field: "start_is_has_no_home_stated", target: "individuals", ret: "is_has_no_home_stated", key: "path_start", match: "individual_id" },
-      { field: "is_spouse_at_home_of_is_in", target: "reasoning", ret: "is_spouse_at_home_of_is_in", key: "reasoning", match: "reasoning_id" },
-      { field: "makes_home_with_is_in", target: "reasoning", ret: "makes_home_with_is_in", key: "reasoning", match: "reasoning_id" },
+      { field: "spouse_home_is_in", target: "reasoning", ret: "spouse_home_is_in", key: "reasoning", match: "reasoning_id" },
+      { field: "home_with_is_in", target: "reasoning", ret: "home_with_is_in", key: "reasoning", match: "reasoning_id" },
       { field: "subproperty_is_on", target: "reasoning", ret: "subproperty_is_on", key: "reasoning", match: "reasoning_id" },
       { field: "path_start_label", target: "is_spouse_of_links", ret: "subject_label", key: "upper", match: "is_spouse_of_links_id" },
       { field: "path_end_label", target: "is_spouse_of_links", ret: "object_label", key: "upper", match: "is_spouse_of_links_id" },],
+    aggregations: [] },
+  { name: "ParentHomePaths", file: "parent_home_paths", rulebookRows: 4, fields: parentHomePathsFieldTypes,
+    columns: { parent_home_paths_id: "ParentHomePathsId", name: "Name", upper: "Upper", path_start: "PathStart", path_end: "PathEnd", upper_holds: "UpperHolds", reasoning: "Reasoning", meets: "Meets", chain_is_on: "ChainIsOn", start_is_child_at_home: "StartIsChildAtHome", holds: "Holds", parent_home_is_in: "ParentHomeIsIn", parent_home_holds: "ParentHomeHolds", home_with_is_in: "HomeWithIsIn", subproperty_is_on: "SubpropertyIsOn", home_with_holds: "HomeWithHolds", path_start_label: "PathStartLabel", path_end_label: "PathEndLabel" },
+    stored: ["parent_home_paths_id", "upper", "reasoning"],
+    compute: (row: any) => computeParentHomePaths(row as ParentHomePathsRow),
+    calcs: [
+      { field: "name", deps: ["path_start_label", "path_end_label"], run: (tc: any) => calcGuard(tc, parentHomePathsFieldTypes, "name", () => { tc.name = calcParentHomePathsName(tc as ParentHomePathsRow); }) },
+      { field: "meets", deps: ["path_start", "path_end"], run: (tc: any) => calcGuard(tc, parentHomePathsFieldTypes, "meets", () => { tc.meets = calcParentHomePathsMeets(tc as ParentHomePathsRow); }) },
+      { field: "holds", deps: ["meets", "chain_is_on", "upper_holds", "start_is_child_at_home"], run: (tc: any) => calcGuard(tc, parentHomePathsFieldTypes, "holds", () => { tc.holds = calcParentHomePathsHolds(tc as ParentHomePathsRow); }) },
+      { field: "parent_home_holds", deps: ["holds", "parent_home_is_in"], run: (tc: any) => calcGuard(tc, parentHomePathsFieldTypes, "parent_home_holds", () => { tc.parent_home_holds = calcParentHomePathsParentHomeHolds(tc as ParentHomePathsRow); }) },
+      { field: "home_with_holds", deps: ["holds", "home_with_is_in", "parent_home_is_in", "subproperty_is_on", "path_start", "path_end"], run: (tc: any) => calcGuard(tc, parentHomePathsFieldTypes, "home_with_holds", () => { tc.home_with_holds = calcParentHomePathsHomeWithHolds(tc as ParentHomePathsRow); }) },],
+    lookups: [
+      { field: "path_start", target: "is_parent_of_links", ret: "object", key: "upper", match: "is_parent_of_links_id" },
+      { field: "path_end", target: "is_parent_of_links", ret: "subject", key: "upper", match: "is_parent_of_links_id" },
+      { field: "upper_holds", target: "is_parent_of_links", ret: "is_child_of_holds_reversed", key: "upper", match: "is_parent_of_links_id" },
+      { field: "chain_is_on", target: "reasoning", ret: "chain_is_on", key: "reasoning", match: "reasoning_id" },
+      { field: "start_is_child_at_home", target: "individuals", ret: "is_child_at_home", key: "path_start", match: "individual_id" },
+      { field: "parent_home_is_in", target: "reasoning", ret: "parent_home_is_in", key: "reasoning", match: "reasoning_id" },
+      { field: "home_with_is_in", target: "reasoning", ret: "home_with_is_in", key: "reasoning", match: "reasoning_id" },
+      { field: "subproperty_is_on", target: "reasoning", ret: "subproperty_is_on", key: "reasoning", match: "reasoning_id" },
+      { field: "path_start_label", target: "is_parent_of_links", ret: "object_label", key: "upper", match: "is_parent_of_links_id" },
+      { field: "path_end_label", target: "is_parent_of_links", ret: "subject_label", key: "upper", match: "is_parent_of_links_id" },],
     aggregations: [] },
   { name: "IsGrandparentOfPaths", file: "is_grandparent_of_paths", rulebookRows: 1, fields: isGrandparentOfPathsFieldTypes,
     columns: { is_grandparent_of_paths_id: "IsGrandparentOfPathsId", name: "Name", upper: "Upper", lower: "Lower", path_start: "PathStart", middle: "Middle", lower_start: "LowerStart", path_end: "PathEnd", upper_holds: "UpperHolds", lower_holds: "LowerHolds", reasoning: "Reasoning", meets: "Meets", chain_is_on: "ChainIsOn", holds: "Holds", is_grandparent_of_is_in: "IsGrandparentOfIsIn", is_grandparent_of_holds: "IsGrandparentOfHolds", path_start_label: "PathStartLabel", middle_label: "MiddleLabel", path_end_label: "PathEndLabel" },
@@ -5073,28 +5095,6 @@ export const erbTables: TableSpec[] = [
       { field: "middle_label", target: "is_parent_of_links", ret: "object_label", key: "upper", match: "is_parent_of_links_id" },
       { field: "path_end_label", target: "is_parent_of_links", ret: "object_label", key: "lower", match: "is_parent_of_links_id" },],
     aggregations: [] },
-  { name: "IsChildAtHomeOfPaths", file: "is_child_at_home_of_paths", rulebookRows: 4, fields: isChildAtHomeOfPathsFieldTypes,
-    columns: { is_child_at_home_of_paths_id: "IsChildAtHomeOfPathsId", name: "Name", upper: "Upper", path_start: "PathStart", path_end: "PathEnd", upper_holds: "UpperHolds", reasoning: "Reasoning", meets: "Meets", chain_is_on: "ChainIsOn", start_is_child_at_home: "StartIsChildAtHome", holds: "Holds", is_child_at_home_of_is_in: "IsChildAtHomeOfIsIn", is_child_at_home_of_holds: "IsChildAtHomeOfHolds", makes_home_with_is_in: "MakesHomeWithIsIn", subproperty_is_on: "SubpropertyIsOn", makes_home_with_holds: "MakesHomeWithHolds", path_start_label: "PathStartLabel", path_end_label: "PathEndLabel" },
-    stored: ["is_child_at_home_of_paths_id", "upper", "reasoning"],
-    compute: (row: any) => computeIsChildAtHomeOfPaths(row as IsChildAtHomeOfPathsRow),
-    calcs: [
-      { field: "name", deps: ["path_start_label", "path_end_label"], run: (tc: any) => calcGuard(tc, isChildAtHomeOfPathsFieldTypes, "name", () => { tc.name = calcIsChildAtHomeOfPathsName(tc as IsChildAtHomeOfPathsRow); }) },
-      { field: "meets", deps: ["path_start", "path_end"], run: (tc: any) => calcGuard(tc, isChildAtHomeOfPathsFieldTypes, "meets", () => { tc.meets = calcIsChildAtHomeOfPathsMeets(tc as IsChildAtHomeOfPathsRow); }) },
-      { field: "holds", deps: ["meets", "chain_is_on", "upper_holds", "start_is_child_at_home"], run: (tc: any) => calcGuard(tc, isChildAtHomeOfPathsFieldTypes, "holds", () => { tc.holds = calcIsChildAtHomeOfPathsHolds(tc as IsChildAtHomeOfPathsRow); }) },
-      { field: "is_child_at_home_of_holds", deps: ["holds", "is_child_at_home_of_is_in"], run: (tc: any) => calcGuard(tc, isChildAtHomeOfPathsFieldTypes, "is_child_at_home_of_holds", () => { tc.is_child_at_home_of_holds = calcIsChildAtHomeOfPathsIsChildAtHomeOfHolds(tc as IsChildAtHomeOfPathsRow); }) },
-      { field: "makes_home_with_holds", deps: ["holds", "is_child_at_home_of_is_in", "makes_home_with_is_in", "subproperty_is_on", "path_start", "path_end"], run: (tc: any) => calcGuard(tc, isChildAtHomeOfPathsFieldTypes, "makes_home_with_holds", () => { tc.makes_home_with_holds = calcIsChildAtHomeOfPathsMakesHomeWithHolds(tc as IsChildAtHomeOfPathsRow); }) },],
-    lookups: [
-      { field: "path_start", target: "is_parent_of_links", ret: "object", key: "upper", match: "is_parent_of_links_id" },
-      { field: "path_end", target: "is_parent_of_links", ret: "subject", key: "upper", match: "is_parent_of_links_id" },
-      { field: "upper_holds", target: "is_parent_of_links", ret: "is_child_of_holds_reversed", key: "upper", match: "is_parent_of_links_id" },
-      { field: "chain_is_on", target: "reasoning", ret: "chain_is_on", key: "reasoning", match: "reasoning_id" },
-      { field: "start_is_child_at_home", target: "individuals", ret: "is_child_at_home", key: "path_start", match: "individual_id" },
-      { field: "is_child_at_home_of_is_in", target: "reasoning", ret: "is_child_at_home_of_is_in", key: "reasoning", match: "reasoning_id" },
-      { field: "makes_home_with_is_in", target: "reasoning", ret: "makes_home_with_is_in", key: "reasoning", match: "reasoning_id" },
-      { field: "subproperty_is_on", target: "reasoning", ret: "subproperty_is_on", key: "reasoning", match: "reasoning_id" },
-      { field: "path_start_label", target: "is_parent_of_links", ret: "object_label", key: "upper", match: "is_parent_of_links_id" },
-      { field: "path_end_label", target: "is_parent_of_links", ret: "subject_label", key: "upper", match: "is_parent_of_links_id" },],
-    aggregations: [] },
   { name: "LivesAtPaths", file: "lives_at_paths", rulebookRows: 9, fields: livesAtPathsFieldTypes,
     columns: { lives_at_paths_id: "LivesAtPathsId", name: "Name", upper: "Upper", lower: "Lower", path_start: "PathStart", middle: "Middle", lower_start: "LowerStart", path_end: "PathEnd", upper_holds: "UpperHolds", lower_holds: "LowerHolds", reasoning: "Reasoning", meets: "Meets", chain_is_on: "ChainIsOn", holds: "Holds", lives_at_is_in: "LivesAtIsIn", lives_at_holds: "LivesAtHolds", path_start_label: "PathStartLabel", middle_label: "MiddleLabel", path_end_label: "PathEndLabel" },
     stored: ["lives_at_paths_id", "upper", "lower", "reasoning"],
@@ -5105,16 +5105,16 @@ export const erbTables: TableSpec[] = [
       { field: "holds", deps: ["meets", "chain_is_on", "upper_holds", "lower_holds"], run: (tc: any) => calcGuard(tc, livesAtPathsFieldTypes, "holds", () => { tc.holds = calcLivesAtPathsHolds(tc as LivesAtPathsRow); }) },
       { field: "lives_at_holds", deps: ["holds", "lives_at_is_in"], run: (tc: any) => calcGuard(tc, livesAtPathsFieldTypes, "lives_at_holds", () => { tc.lives_at_holds = calcLivesAtPathsLivesAtHolds(tc as LivesAtPathsRow); }) },],
     lookups: [
-      { field: "path_start", target: "makes_home_with_links", ret: "subject", key: "upper", match: "makes_home_with_links_id" },
-      { field: "middle", target: "makes_home_with_links", ret: "object", key: "upper", match: "makes_home_with_links_id" },
+      { field: "path_start", target: "home_with_links", ret: "subject", key: "upper", match: "home_with_links_id" },
+      { field: "middle", target: "home_with_links", ret: "object", key: "upper", match: "home_with_links_id" },
       { field: "lower_start", target: "has_home_links", ret: "subject", key: "lower", match: "has_home_links_id" },
       { field: "path_end", target: "has_home_links", ret: "object", key: "lower", match: "has_home_links_id" },
-      { field: "upper_holds", target: "makes_home_with_links", ret: "makes_home_with_holds", key: "upper", match: "makes_home_with_links_id" },
+      { field: "upper_holds", target: "home_with_links", ret: "home_with_holds", key: "upper", match: "home_with_links_id" },
       { field: "lower_holds", target: "has_home_links", ret: "has_home_holds", key: "lower", match: "has_home_links_id" },
       { field: "chain_is_on", target: "reasoning", ret: "chain_is_on", key: "reasoning", match: "reasoning_id" },
       { field: "lives_at_is_in", target: "reasoning", ret: "lives_at_is_in", key: "reasoning", match: "reasoning_id" },
-      { field: "path_start_label", target: "makes_home_with_links", ret: "subject_label", key: "upper", match: "makes_home_with_links_id" },
-      { field: "middle_label", target: "makes_home_with_links", ret: "object_label", key: "upper", match: "makes_home_with_links_id" },
+      { field: "path_start_label", target: "home_with_links", ret: "subject_label", key: "upper", match: "home_with_links_id" },
+      { field: "middle_label", target: "home_with_links", ret: "object_label", key: "upper", match: "home_with_links_id" },
       { field: "path_end_label", target: "has_home_links", ret: "object_label", key: "lower", match: "has_home_links_id" },],
     aggregations: [] },
   { name: "TeachesAtPaths", file: "teaches_at_paths", rulebookRows: 0, fields: teachesAtPathsFieldTypes,
@@ -5171,8 +5171,8 @@ export const erbTables: TableSpec[] = [
 
 /** Materializes each vw_<entity>_closure view aggregations read. */
 export const erbClosures: ClosureSpec[] = [
+  { view: "vw_home_with_links_closure_where_holds_directly", source: "home_with_links", from: "subject", to: "object", filter: "holds_directly" },
   { view: "vw_is_ancestor_of_links_closure_where_holds_directly", source: "is_ancestor_of_links", from: "subject", to: "object", filter: "holds_directly" },
-  { view: "vw_makes_home_with_links_closure_where_holds_directly", source: "makes_home_with_links", from: "subject", to: "object", filter: "holds_directly" },
 ];
 
 /**

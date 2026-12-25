@@ -170,32 +170,6 @@ COMMENT ON TABLE is_ancestor_of_links IS 'isAncestorOf: one row per pair it link
 COMMENT ON COLUMN is_ancestor_of_links.reasoning IS 'The row of Reasoning this row reads its switches from.';
 
 -- ----------------------------------------------------------------------------
--- IsChildAtHomeOfLinks: isChildAtHomeOf: one row per pair it links.
--- ----------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS is_child_at_home_of_links (
-  is_child_at_home_of_links_id        TEXT                 PRIMARY KEY
-);
-ALTER TABLE is_child_at_home_of_links ADD COLUMN IF NOT EXISTS subject TEXT;
-ALTER TABLE is_child_at_home_of_links ADD COLUMN IF NOT EXISTS object TEXT;
-ALTER TABLE is_child_at_home_of_links ADD COLUMN IF NOT EXISTS is_stated BOOLEAN;
-ALTER TABLE is_child_at_home_of_links ADD COLUMN IF NOT EXISTS reasoning TEXT;                      -- The row of Reasoning this row reads its switches from.
-COMMENT ON TABLE is_child_at_home_of_links IS 'isChildAtHomeOf: one row per pair it links.';
-COMMENT ON COLUMN is_child_at_home_of_links.reasoning IS 'The row of Reasoning this row reads its switches from.';
-
--- ----------------------------------------------------------------------------
--- IsSpouseAtHomeOfLinks: isSpouseAtHomeOf: one row per pair it links.
--- ----------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS is_spouse_at_home_of_links (
-  is_spouse_at_home_of_links_id       TEXT                 PRIMARY KEY
-);
-ALTER TABLE is_spouse_at_home_of_links ADD COLUMN IF NOT EXISTS subject TEXT;
-ALTER TABLE is_spouse_at_home_of_links ADD COLUMN IF NOT EXISTS object TEXT;
-ALTER TABLE is_spouse_at_home_of_links ADD COLUMN IF NOT EXISTS is_stated BOOLEAN;
-ALTER TABLE is_spouse_at_home_of_links ADD COLUMN IF NOT EXISTS reasoning TEXT;                     -- The row of Reasoning this row reads its switches from.
-COMMENT ON TABLE is_spouse_at_home_of_links IS 'isSpouseAtHomeOf: one row per pair it links.';
-COMMENT ON COLUMN is_spouse_at_home_of_links.reasoning IS 'The row of Reasoning this row reads its switches from.';
-
--- ----------------------------------------------------------------------------
 -- LivesAtLinks: livesAt: one row per pair it links.
 -- ----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS lives_at_links (
@@ -207,6 +181,32 @@ ALTER TABLE lives_at_links ADD COLUMN IF NOT EXISTS is_stated BOOLEAN;
 ALTER TABLE lives_at_links ADD COLUMN IF NOT EXISTS reasoning TEXT;                                 -- The row of Reasoning this row reads its switches from.
 COMMENT ON TABLE lives_at_links IS 'livesAt: one row per pair it links.';
 COMMENT ON COLUMN lives_at_links.reasoning IS 'The row of Reasoning this row reads its switches from.';
+
+-- ----------------------------------------------------------------------------
+-- ParentHomeLinks: parentHome: one row per pair it links.
+-- ----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS parent_home_links (
+  parent_home_links_id                TEXT                 PRIMARY KEY
+);
+ALTER TABLE parent_home_links ADD COLUMN IF NOT EXISTS subject TEXT;
+ALTER TABLE parent_home_links ADD COLUMN IF NOT EXISTS object TEXT;
+ALTER TABLE parent_home_links ADD COLUMN IF NOT EXISTS is_stated BOOLEAN;
+ALTER TABLE parent_home_links ADD COLUMN IF NOT EXISTS reasoning TEXT;                              -- The row of Reasoning this row reads its switches from.
+COMMENT ON TABLE parent_home_links IS 'parentHome: one row per pair it links.';
+COMMENT ON COLUMN parent_home_links.reasoning IS 'The row of Reasoning this row reads its switches from.';
+
+-- ----------------------------------------------------------------------------
+-- SpouseHomeLinks: spouseHome: one row per pair it links.
+-- ----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS spouse_home_links (
+  spouse_home_links_id                TEXT                 PRIMARY KEY
+);
+ALTER TABLE spouse_home_links ADD COLUMN IF NOT EXISTS subject TEXT;
+ALTER TABLE spouse_home_links ADD COLUMN IF NOT EXISTS object TEXT;
+ALTER TABLE spouse_home_links ADD COLUMN IF NOT EXISTS is_stated BOOLEAN;
+ALTER TABLE spouse_home_links ADD COLUMN IF NOT EXISTS reasoning TEXT;                              -- The row of Reasoning this row reads its switches from.
+COMMENT ON TABLE spouse_home_links IS 'spouseHome: one row per pair it links.';
+COMMENT ON COLUMN spouse_home_links.reasoning IS 'The row of Reasoning this row reads its switches from.';
 
 -- ----------------------------------------------------------------------------
 -- IsGrandparentOfLinks: isGrandparentOf: one row per pair it links.
@@ -248,6 +248,19 @@ COMMENT ON TABLE teaches_at_links IS 'teachesAt: one row per pair it links.';
 COMMENT ON COLUMN teaches_at_links.reasoning IS 'The row of Reasoning this row reads its switches from.';
 
 -- ----------------------------------------------------------------------------
+-- HomeWithLinks: homeWith: one row per pair it links.
+-- ----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS home_with_links (
+  home_with_links_id                  TEXT                 PRIMARY KEY
+);
+ALTER TABLE home_with_links ADD COLUMN IF NOT EXISTS subject TEXT;
+ALTER TABLE home_with_links ADD COLUMN IF NOT EXISTS object TEXT;
+ALTER TABLE home_with_links ADD COLUMN IF NOT EXISTS is_stated BOOLEAN;
+ALTER TABLE home_with_links ADD COLUMN IF NOT EXISTS reasoning TEXT;                                -- The row of Reasoning this row reads its switches from.
+COMMENT ON TABLE home_with_links IS 'homeWith: one row per pair it links.';
+COMMENT ON COLUMN home_with_links.reasoning IS 'The row of Reasoning this row reads its switches from.';
+
+-- ----------------------------------------------------------------------------
 -- IsClassmateOfLinks: isClassmateOf: one row per pair it links.
 -- ----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS is_classmate_of_links (
@@ -259,19 +272,6 @@ ALTER TABLE is_classmate_of_links ADD COLUMN IF NOT EXISTS is_stated BOOLEAN;
 ALTER TABLE is_classmate_of_links ADD COLUMN IF NOT EXISTS reasoning TEXT;                          -- The row of Reasoning this row reads its switches from.
 COMMENT ON TABLE is_classmate_of_links IS 'isClassmateOf: one row per pair it links.';
 COMMENT ON COLUMN is_classmate_of_links.reasoning IS 'The row of Reasoning this row reads its switches from.';
-
--- ----------------------------------------------------------------------------
--- MakesHomeWithLinks: makesHomeWith: one row per pair it links.
--- ----------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS makes_home_with_links (
-  makes_home_with_links_id            TEXT                 PRIMARY KEY
-);
-ALTER TABLE makes_home_with_links ADD COLUMN IF NOT EXISTS subject TEXT;
-ALTER TABLE makes_home_with_links ADD COLUMN IF NOT EXISTS object TEXT;
-ALTER TABLE makes_home_with_links ADD COLUMN IF NOT EXISTS is_stated BOOLEAN;
-ALTER TABLE makes_home_with_links ADD COLUMN IF NOT EXISTS reasoning TEXT;                          -- The row of Reasoning this row reads its switches from.
-COMMENT ON TABLE makes_home_with_links IS 'makesHomeWith: one row per pair it links.';
-COMMENT ON COLUMN makes_home_with_links.reasoning IS 'The row of Reasoning this row reads its switches from.';
 
 -- ----------------------------------------------------------------------------
 -- PlaysAtLinks: playsAt: one row per pair it links.
@@ -411,19 +411,19 @@ ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS subclass_is_on BOOLEAN;          
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS disjoint_is_on BOOLEAN;                              -- Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS attends_is_in BOOLEAN;                               -- Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS has_home_is_in BOOLEAN;                              -- Whether hasHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
+ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS home_with_is_in BOOLEAN;                             -- Whether homeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS is_ancestor_of_is_in BOOLEAN;                        -- Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
-ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS is_child_at_home_of_is_in BOOLEAN;                   -- Whether isChildAtHomeOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS is_child_of_is_in BOOLEAN;                           -- Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS is_classmate_of_is_in BOOLEAN;                       -- Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS is_friend_of_is_in BOOLEAN;                          -- Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS is_grandparent_of_is_in BOOLEAN;                     -- Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS is_parent_of_is_in BOOLEAN;                          -- Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS is_sibling_of_is_in BOOLEAN;                         -- Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
-ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS is_spouse_at_home_of_is_in BOOLEAN;                  -- Whether isSpouseAtHomeOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS is_spouse_of_is_in BOOLEAN;                          -- Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS lives_at_is_in BOOLEAN;                              -- Whether livesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
-ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS makes_home_with_is_in BOOLEAN;                       -- Whether makesHomeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
+ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS parent_home_is_in BOOLEAN;                           -- Whether parentHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS plays_at_is_in BOOLEAN;                              -- Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
+ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS spouse_home_is_in BOOLEAN;                           -- Whether spouseHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS teaches_is_in BOOLEAN;                               -- Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS teaches_at_is_in BOOLEAN;                            -- Whether teachesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS bandstand_class_is_in BOOLEAN;                       -- Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded.
@@ -457,19 +457,19 @@ COMMENT ON COLUMN reasoning.subclass_is_on IS 'Subclass: a member of a class is 
 COMMENT ON COLUMN reasoning.disjoint_is_on IS 'Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction.';
 COMMENT ON COLUMN reasoning.attends_is_in IS 'Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
 COMMENT ON COLUMN reasoning.has_home_is_in IS 'Whether hasHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
+COMMENT ON COLUMN reasoning.home_with_is_in IS 'Whether homeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
 COMMENT ON COLUMN reasoning.is_ancestor_of_is_in IS 'Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
-COMMENT ON COLUMN reasoning.is_child_at_home_of_is_in IS 'Whether isChildAtHomeOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
 COMMENT ON COLUMN reasoning.is_child_of_is_in IS 'Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
 COMMENT ON COLUMN reasoning.is_classmate_of_is_in IS 'Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
 COMMENT ON COLUMN reasoning.is_friend_of_is_in IS 'Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
 COMMENT ON COLUMN reasoning.is_grandparent_of_is_in IS 'Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
 COMMENT ON COLUMN reasoning.is_parent_of_is_in IS 'Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
 COMMENT ON COLUMN reasoning.is_sibling_of_is_in IS 'Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
-COMMENT ON COLUMN reasoning.is_spouse_at_home_of_is_in IS 'Whether isSpouseAtHomeOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
 COMMENT ON COLUMN reasoning.is_spouse_of_is_in IS 'Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
 COMMENT ON COLUMN reasoning.lives_at_is_in IS 'Whether livesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
-COMMENT ON COLUMN reasoning.makes_home_with_is_in IS 'Whether makesHomeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
+COMMENT ON COLUMN reasoning.parent_home_is_in IS 'Whether parentHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
 COMMENT ON COLUMN reasoning.plays_at_is_in IS 'Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
+COMMENT ON COLUMN reasoning.spouse_home_is_in IS 'Whether spouseHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
 COMMENT ON COLUMN reasoning.teaches_is_in IS 'Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
 COMMENT ON COLUMN reasoning.teaches_at_is_in IS 'Whether teachesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
 COMMENT ON COLUMN reasoning.bandstand_class_is_in IS 'Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded.';
@@ -493,17 +493,30 @@ COMMENT ON COLUMN reasoning.clock_speed IS 'How many of the world''s seconds pas
 COMMENT ON COLUMN reasoning.big_school_min_size IS 'A setting: the least number that makes a BigSchool.';
 
 -- ----------------------------------------------------------------------------
--- IsSpouseAtHomeOfPaths: isSpouseAtHomeOf: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated.
+-- SpouseHomePaths: spouseHome: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated.
 -- ----------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS is_spouse_at_home_of_paths (
-  is_spouse_at_home_of_paths_id       TEXT                 PRIMARY KEY          -- One way isSpouseAtHomeOf could follow: a row that makes isSpouseOf true, from a HasNoHomeStated.
+CREATE TABLE IF NOT EXISTS spouse_home_paths (
+  spouse_home_paths_id                TEXT                 PRIMARY KEY          -- One way spouseHome could follow: a row that makes isSpouseOf true, from a HasNoHomeStated.
 );
-ALTER TABLE is_spouse_at_home_of_paths ADD COLUMN IF NOT EXISTS upper TEXT;                         -- The row that makes isSpouseOf true.
-ALTER TABLE is_spouse_at_home_of_paths ADD COLUMN IF NOT EXISTS reasoning TEXT;                     -- The row of Reasoning this row reads its switches from.
-COMMENT ON TABLE is_spouse_at_home_of_paths IS 'isSpouseAtHomeOf: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated.';
-COMMENT ON COLUMN is_spouse_at_home_of_paths.is_spouse_at_home_of_paths_id IS 'One way isSpouseAtHomeOf could follow: a row that makes isSpouseOf true, from a HasNoHomeStated.';
-COMMENT ON COLUMN is_spouse_at_home_of_paths.upper IS 'The row that makes isSpouseOf true.';
-COMMENT ON COLUMN is_spouse_at_home_of_paths.reasoning IS 'The row of Reasoning this row reads its switches from.';
+ALTER TABLE spouse_home_paths ADD COLUMN IF NOT EXISTS upper TEXT;                                  -- The row that makes isSpouseOf true.
+ALTER TABLE spouse_home_paths ADD COLUMN IF NOT EXISTS reasoning TEXT;                              -- The row of Reasoning this row reads its switches from.
+COMMENT ON TABLE spouse_home_paths IS 'spouseHome: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated.';
+COMMENT ON COLUMN spouse_home_paths.spouse_home_paths_id IS 'One way spouseHome could follow: a row that makes isSpouseOf true, from a HasNoHomeStated.';
+COMMENT ON COLUMN spouse_home_paths.upper IS 'The row that makes isSpouseOf true.';
+COMMENT ON COLUMN spouse_home_paths.reasoning IS 'The row of Reasoning this row reads its switches from.';
+
+-- ----------------------------------------------------------------------------
+-- ParentHomePaths: parentHome: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome.
+-- ----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS parent_home_paths (
+  parent_home_paths_id                TEXT                 PRIMARY KEY          -- One way parentHome could follow: a row that makes isChildOf true, from a ChildAtHome.
+);
+ALTER TABLE parent_home_paths ADD COLUMN IF NOT EXISTS upper TEXT;                                  -- The row that makes isChildOf true.
+ALTER TABLE parent_home_paths ADD COLUMN IF NOT EXISTS reasoning TEXT;                              -- The row of Reasoning this row reads its switches from.
+COMMENT ON TABLE parent_home_paths IS 'parentHome: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome.';
+COMMENT ON COLUMN parent_home_paths.parent_home_paths_id IS 'One way parentHome could follow: a row that makes isChildOf true, from a ChildAtHome.';
+COMMENT ON COLUMN parent_home_paths.upper IS 'The row that makes isChildOf true.';
+COMMENT ON COLUMN parent_home_paths.reasoning IS 'The row of Reasoning this row reads its switches from.';
 
 -- ----------------------------------------------------------------------------
 -- IsGrandparentOfPaths: isGrandparentOf: every pair of rows that meet, a isParentOf fact then a isParentOf fact. A path holds when both do.
@@ -521,30 +534,17 @@ COMMENT ON COLUMN is_grandparent_of_paths.lower IS 'The row that makes isParentO
 COMMENT ON COLUMN is_grandparent_of_paths.reasoning IS 'The row of Reasoning this row reads its switches from.';
 
 -- ----------------------------------------------------------------------------
--- IsChildAtHomeOfPaths: isChildAtHomeOf: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome.
--- ----------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS is_child_at_home_of_paths (
-  is_child_at_home_of_paths_id        TEXT                 PRIMARY KEY          -- One way isChildAtHomeOf could follow: a row that makes isChildOf true, from a ChildAtHome.
-);
-ALTER TABLE is_child_at_home_of_paths ADD COLUMN IF NOT EXISTS upper TEXT;                          -- The row that makes isChildOf true.
-ALTER TABLE is_child_at_home_of_paths ADD COLUMN IF NOT EXISTS reasoning TEXT;                      -- The row of Reasoning this row reads its switches from.
-COMMENT ON TABLE is_child_at_home_of_paths IS 'isChildAtHomeOf: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome.';
-COMMENT ON COLUMN is_child_at_home_of_paths.is_child_at_home_of_paths_id IS 'One way isChildAtHomeOf could follow: a row that makes isChildOf true, from a ChildAtHome.';
-COMMENT ON COLUMN is_child_at_home_of_paths.upper IS 'The row that makes isChildOf true.';
-COMMENT ON COLUMN is_child_at_home_of_paths.reasoning IS 'The row of Reasoning this row reads its switches from.';
-
--- ----------------------------------------------------------------------------
--- LivesAtPaths: livesAt: every pair of rows that meet, a makesHomeWith fact then a hasHome fact. A path holds when both do.
+-- LivesAtPaths: livesAt: every pair of rows that meet, a homeWith fact then a hasHome fact. A path holds when both do.
 -- ----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS lives_at_paths (
-  lives_at_paths_id                   TEXT                 PRIMARY KEY          -- One way livesAt could follow: a row that makes makesHomeWith true, then a row that makes hasHome true.
+  lives_at_paths_id                   TEXT                 PRIMARY KEY          -- One way livesAt could follow: a row that makes homeWith true, then a row that makes hasHome true.
 );
-ALTER TABLE lives_at_paths ADD COLUMN IF NOT EXISTS upper TEXT;                                     -- The row that makes makesHomeWith true.
+ALTER TABLE lives_at_paths ADD COLUMN IF NOT EXISTS upper TEXT;                                     -- The row that makes homeWith true.
 ALTER TABLE lives_at_paths ADD COLUMN IF NOT EXISTS lower TEXT;                                     -- The row that makes hasHome true.
 ALTER TABLE lives_at_paths ADD COLUMN IF NOT EXISTS reasoning TEXT;                                 -- The row of Reasoning this row reads its switches from.
-COMMENT ON TABLE lives_at_paths IS 'livesAt: every pair of rows that meet, a makesHomeWith fact then a hasHome fact. A path holds when both do.';
-COMMENT ON COLUMN lives_at_paths.lives_at_paths_id IS 'One way livesAt could follow: a row that makes makesHomeWith true, then a row that makes hasHome true.';
-COMMENT ON COLUMN lives_at_paths.upper IS 'The row that makes makesHomeWith true.';
+COMMENT ON TABLE lives_at_paths IS 'livesAt: every pair of rows that meet, a homeWith fact then a hasHome fact. A path holds when both do.';
+COMMENT ON COLUMN lives_at_paths.lives_at_paths_id IS 'One way livesAt could follow: a row that makes homeWith true, then a row that makes hasHome true.';
+COMMENT ON COLUMN lives_at_paths.upper IS 'The row that makes homeWith true.';
 COMMENT ON COLUMN lives_at_paths.lower IS 'The row that makes hasHome true.';
 COMMENT ON COLUMN lives_at_paths.reasoning IS 'The row of Reasoning this row reads its switches from.';
 
@@ -702,20 +702,20 @@ CREATE INDEX IF NOT EXISTS idx_is_ancestor_of_links_subject ON is_ancestor_of_li
 CREATE INDEX IF NOT EXISTS idx_is_ancestor_of_links_object ON is_ancestor_of_links (object);
 CREATE INDEX IF NOT EXISTS idx_is_ancestor_of_links_reasoning ON is_ancestor_of_links (reasoning);
 
--- IsChildAtHomeOfLinks
-CREATE INDEX IF NOT EXISTS idx_is_child_at_home_of_links_subject ON is_child_at_home_of_links (subject);
-CREATE INDEX IF NOT EXISTS idx_is_child_at_home_of_links_object ON is_child_at_home_of_links (object);
-CREATE INDEX IF NOT EXISTS idx_is_child_at_home_of_links_reasoning ON is_child_at_home_of_links (reasoning);
-
--- IsSpouseAtHomeOfLinks
-CREATE INDEX IF NOT EXISTS idx_is_spouse_at_home_of_links_subject ON is_spouse_at_home_of_links (subject);
-CREATE INDEX IF NOT EXISTS idx_is_spouse_at_home_of_links_object ON is_spouse_at_home_of_links (object);
-CREATE INDEX IF NOT EXISTS idx_is_spouse_at_home_of_links_reasoning ON is_spouse_at_home_of_links (reasoning);
-
 -- LivesAtLinks
 CREATE INDEX IF NOT EXISTS idx_lives_at_links_subject ON lives_at_links (subject);
 CREATE INDEX IF NOT EXISTS idx_lives_at_links_object ON lives_at_links (object);
 CREATE INDEX IF NOT EXISTS idx_lives_at_links_reasoning ON lives_at_links (reasoning);
+
+-- ParentHomeLinks
+CREATE INDEX IF NOT EXISTS idx_parent_home_links_subject ON parent_home_links (subject);
+CREATE INDEX IF NOT EXISTS idx_parent_home_links_object ON parent_home_links (object);
+CREATE INDEX IF NOT EXISTS idx_parent_home_links_reasoning ON parent_home_links (reasoning);
+
+-- SpouseHomeLinks
+CREATE INDEX IF NOT EXISTS idx_spouse_home_links_subject ON spouse_home_links (subject);
+CREATE INDEX IF NOT EXISTS idx_spouse_home_links_object ON spouse_home_links (object);
+CREATE INDEX IF NOT EXISTS idx_spouse_home_links_reasoning ON spouse_home_links (reasoning);
 
 -- IsGrandparentOfLinks
 CREATE INDEX IF NOT EXISTS idx_is_grandparent_of_links_subject ON is_grandparent_of_links (subject);
@@ -732,15 +732,15 @@ CREATE INDEX IF NOT EXISTS idx_teaches_at_links_subject ON teaches_at_links (sub
 CREATE INDEX IF NOT EXISTS idx_teaches_at_links_object ON teaches_at_links (object);
 CREATE INDEX IF NOT EXISTS idx_teaches_at_links_reasoning ON teaches_at_links (reasoning);
 
+-- HomeWithLinks
+CREATE INDEX IF NOT EXISTS idx_home_with_links_subject ON home_with_links (subject);
+CREATE INDEX IF NOT EXISTS idx_home_with_links_object ON home_with_links (object);
+CREATE INDEX IF NOT EXISTS idx_home_with_links_reasoning ON home_with_links (reasoning);
+
 -- IsClassmateOfLinks
 CREATE INDEX IF NOT EXISTS idx_is_classmate_of_links_subject ON is_classmate_of_links (subject);
 CREATE INDEX IF NOT EXISTS idx_is_classmate_of_links_object ON is_classmate_of_links (object);
 CREATE INDEX IF NOT EXISTS idx_is_classmate_of_links_reasoning ON is_classmate_of_links (reasoning);
-
--- MakesHomeWithLinks
-CREATE INDEX IF NOT EXISTS idx_makes_home_with_links_subject ON makes_home_with_links (subject);
-CREATE INDEX IF NOT EXISTS idx_makes_home_with_links_object ON makes_home_with_links (object);
-CREATE INDEX IF NOT EXISTS idx_makes_home_with_links_reasoning ON makes_home_with_links (reasoning);
 
 -- PlaysAtLinks
 CREATE INDEX IF NOT EXISTS idx_plays_at_links_subject ON plays_at_links (subject);
@@ -752,18 +752,18 @@ CREATE INDEX IF NOT EXISTS idx_teaches_links_subject ON teaches_links (subject);
 CREATE INDEX IF NOT EXISTS idx_teaches_links_object ON teaches_links (object);
 CREATE INDEX IF NOT EXISTS idx_teaches_links_reasoning ON teaches_links (reasoning);
 
--- IsSpouseAtHomeOfPaths
-CREATE INDEX IF NOT EXISTS idx_is_spouse_at_home_of_paths_upper ON is_spouse_at_home_of_paths (upper);
-CREATE INDEX IF NOT EXISTS idx_is_spouse_at_home_of_paths_reasoning ON is_spouse_at_home_of_paths (reasoning);
+-- SpouseHomePaths
+CREATE INDEX IF NOT EXISTS idx_spouse_home_paths_upper ON spouse_home_paths (upper);
+CREATE INDEX IF NOT EXISTS idx_spouse_home_paths_reasoning ON spouse_home_paths (reasoning);
+
+-- ParentHomePaths
+CREATE INDEX IF NOT EXISTS idx_parent_home_paths_upper ON parent_home_paths (upper);
+CREATE INDEX IF NOT EXISTS idx_parent_home_paths_reasoning ON parent_home_paths (reasoning);
 
 -- IsGrandparentOfPaths
 CREATE INDEX IF NOT EXISTS idx_is_grandparent_of_paths_upper ON is_grandparent_of_paths (upper);
 CREATE INDEX IF NOT EXISTS idx_is_grandparent_of_paths_lower ON is_grandparent_of_paths (lower);
 CREATE INDEX IF NOT EXISTS idx_is_grandparent_of_paths_reasoning ON is_grandparent_of_paths (reasoning);
-
--- IsChildAtHomeOfPaths
-CREATE INDEX IF NOT EXISTS idx_is_child_at_home_of_paths_upper ON is_child_at_home_of_paths (upper);
-CREATE INDEX IF NOT EXISTS idx_is_child_at_home_of_paths_reasoning ON is_child_at_home_of_paths (reasoning);
 
 -- LivesAtPaths
 CREATE INDEX IF NOT EXISTS idx_lives_at_paths_upper ON lives_at_paths (upper);
@@ -1272,6 +1272,15 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT has_home_is_in FROM reasoning WHERE reasoning_id = p_reasoning_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_reasoning_home_with_is_in
+-- Helper function: Get HomeWithIsIn from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_home_with_is_in(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT home_with_is_in FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
 -- get_reasoning_is_ancestor_of_is_in
 -- Helper function: Get IsAncestorOfIsIn from Reasoning by ReasoningId
 -- Used for join-free cross-table references in aggregations
@@ -1279,15 +1288,6 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION get_reasoning_is_ancestor_of_is_in(p_reasoning_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (SELECT is_ancestor_of_is_in FROM reasoning WHERE reasoning_id = p_reasoning_id);
-$$ LANGUAGE sql STABLE;
-
--- get_reasoning_is_child_at_home_of_is_in
--- Helper function: Get IsChildAtHomeOfIsIn from Reasoning by ReasoningId
--- Used for join-free cross-table references in aggregations
-
-CREATE OR REPLACE FUNCTION get_reasoning_is_child_at_home_of_is_in(p_reasoning_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT is_child_at_home_of_is_in FROM reasoning WHERE reasoning_id = p_reasoning_id);
 $$ LANGUAGE sql STABLE;
 
 -- get_reasoning_is_child_of_is_in
@@ -1344,15 +1344,6 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT is_sibling_of_is_in FROM reasoning WHERE reasoning_id = p_reasoning_id);
 $$ LANGUAGE sql STABLE;
 
--- get_reasoning_is_spouse_at_home_of_is_in
--- Helper function: Get IsSpouseAtHomeOfIsIn from Reasoning by ReasoningId
--- Used for join-free cross-table references in aggregations
-
-CREATE OR REPLACE FUNCTION get_reasoning_is_spouse_at_home_of_is_in(p_reasoning_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT is_spouse_at_home_of_is_in FROM reasoning WHERE reasoning_id = p_reasoning_id);
-$$ LANGUAGE sql STABLE;
-
 -- get_reasoning_is_spouse_of_is_in
 -- Helper function: Get IsSpouseOfIsIn from Reasoning by ReasoningId
 -- Used for join-free cross-table references in aggregations
@@ -1371,13 +1362,13 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT lives_at_is_in FROM reasoning WHERE reasoning_id = p_reasoning_id);
 $$ LANGUAGE sql STABLE;
 
--- get_reasoning_makes_home_with_is_in
--- Helper function: Get MakesHomeWithIsIn from Reasoning by ReasoningId
+-- get_reasoning_parent_home_is_in
+-- Helper function: Get ParentHomeIsIn from Reasoning by ReasoningId
 -- Used for join-free cross-table references in aggregations
 
-CREATE OR REPLACE FUNCTION get_reasoning_makes_home_with_is_in(p_reasoning_id TEXT)
+CREATE OR REPLACE FUNCTION get_reasoning_parent_home_is_in(p_reasoning_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (SELECT makes_home_with_is_in FROM reasoning WHERE reasoning_id = p_reasoning_id);
+  SELECT (SELECT parent_home_is_in FROM reasoning WHERE reasoning_id = p_reasoning_id);
 $$ LANGUAGE sql STABLE;
 
 -- get_reasoning_plays_at_is_in
@@ -1387,6 +1378,15 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION get_reasoning_plays_at_is_in(p_reasoning_id TEXT)
 RETURNS BOOLEAN AS $$
   SELECT (SELECT plays_at_is_in FROM reasoning WHERE reasoning_id = p_reasoning_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_reasoning_spouse_home_is_in
+-- Helper function: Get SpouseHomeIsIn from Reasoning by ReasoningId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_reasoning_spouse_home_is_in(p_reasoning_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT spouse_home_is_in FROM reasoning WHERE reasoning_id = p_reasoning_id);
 $$ LANGUAGE sql STABLE;
 
 -- get_reasoning_teaches_is_in
@@ -3291,296 +3291,6 @@ RETURNS INTEGER AS $$
   SELECT (NULLIF((CASE WHEN calc_is_ancestor_of_links_is_ancestor_of_is_stated_and_in(p_is_ancestor_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
--- calc_is_child_at_home_of_links_is_child_at_home_of_is_in
--- Field: IsChildAtHomeOfLinks.IsChildAtHomeOfIsIn
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: IsChildAtHomeOfIsIn from related Reasoning
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_links_is_child_at_home_of_is_in(p_is_child_at_home_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT is_child_at_home_of_is_in::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM is_child_at_home_of_links WHERE is_child_at_home_of_links_id = p_is_child_at_home_of_links_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_child_at_home_of_links_makes_home_with_is_in
--- Field: IsChildAtHomeOfLinks.MakesHomeWithIsIn
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: MakesHomeWithIsIn from related Reasoning
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_links_makes_home_with_is_in(p_is_child_at_home_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT makes_home_with_is_in::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM is_child_at_home_of_links WHERE is_child_at_home_of_links_id = p_is_child_at_home_of_links_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_child_at_home_of_links_subproperty_is_on
--- Field: IsChildAtHomeOfLinks.SubpropertyIsOn
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: SubpropertyIsOn from related Reasoning
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_links_subproperty_is_on(p_is_child_at_home_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT subproperty_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM is_child_at_home_of_links WHERE is_child_at_home_of_links_id = p_is_child_at_home_of_links_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_child_at_home_of_links_subject_label
--- Field: IsChildAtHomeOfLinks.SubjectLabel
--- Type: lookup | DataType: string | Returns: TEXT
--- Lookup: Name from related Individuals
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_links_subject_label(p_is_child_at_home_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (SELECT calc_individuals_name(individual_id) FROM individuals WHERE individual_id = (SELECT subject FROM is_child_at_home_of_links WHERE is_child_at_home_of_links_id = p_is_child_at_home_of_links_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_child_at_home_of_links_object_label
--- Field: IsChildAtHomeOfLinks.ObjectLabel
--- Type: lookup | DataType: string | Returns: TEXT
--- Lookup: Name from related Individuals
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_links_object_label(p_is_child_at_home_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (SELECT calc_individuals_name(individual_id) FROM individuals WHERE individual_id = (SELECT object FROM is_child_at_home_of_links WHERE is_child_at_home_of_links_id = p_is_child_at_home_of_links_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_child_at_home_of_links_name
--- Field: IsChildAtHomeOfLinks.Name
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_links_name(p_is_child_at_home_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT(calc_is_child_at_home_of_links_subject_label(p_is_child_at_home_of_links_id), ' is a child at home of ', calc_is_child_at_home_of_links_object_label(p_is_child_at_home_of_links_id)))::text;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_child_at_home_of_links_is_child_at_home_of_stated_here
--- Field: IsChildAtHomeOfLinks.IsChildAtHomeOfStatedHere
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_links_is_child_at_home_of_stated_here(p_is_child_at_home_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM is_child_at_home_of_links WHERE is_child_at_home_of_links_id = p_is_child_at_home_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_child_at_home_of_links_is_child_at_home_of_is_in(p_is_child_at_home_of_links_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_child_at_home_of_links_is_child_at_home_of_from_is_chil
--- Field: IsChildAtHomeOfLinks.IsChildAtHomeOfFromIsChildAtHomeOfPathsCount
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_links_is_child_at_home_of_from_is_chil(p_is_child_at_home_of_links_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM is_child_at_home_of_paths erb_r3 WHERE calc_is_child_at_home_of_paths_path_start(is_child_at_home_of_paths_id) = (SELECT (SELECT NULLIF(subject, '') FROM is_child_at_home_of_links WHERE is_child_at_home_of_links_id = p_is_child_at_home_of_links_id)) AND calc_is_child_at_home_of_paths_path_end(is_child_at_home_of_paths_id) = (SELECT (SELECT NULLIF(object, '') FROM is_child_at_home_of_links WHERE is_child_at_home_of_links_id = p_is_child_at_home_of_links_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_is_child_at_home_of_paths_holds(erb_r3.is_child_at_home_of_paths_id), FALSE) AND COALESCE(calc_is_child_at_home_of_paths_is_child_at_home_of_is_in(erb_r3.is_child_at_home_of_paths_id), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_child_at_home_of_links_is_child_at_home_of_holds
--- Field: IsChildAtHomeOfLinks.IsChildAtHomeOfHolds
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_links_is_child_at_home_of_holds(p_is_child_at_home_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_is_child_at_home_of_links_is_child_at_home_of_stated_here(p_is_child_at_home_of_links_id), FALSE) OR COALESCE(COALESCE((calc_is_child_at_home_of_links_is_child_at_home_of_from_is_chil(p_is_child_at_home_of_links_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_child_at_home_of_links_makes_home_with_holds
--- Field: IsChildAtHomeOfLinks.MakesHomeWithHolds
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_links_makes_home_with_holds(p_is_child_at_home_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM is_child_at_home_of_links WHERE is_child_at_home_of_links_id = p_is_child_at_home_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_child_at_home_of_links_is_child_at_home_of_is_in(p_is_child_at_home_of_links_id), FALSE) AND COALESCE(calc_is_child_at_home_of_links_makes_home_with_is_in(p_is_child_at_home_of_links_id), FALSE) AND COALESCE(calc_is_child_at_home_of_links_subproperty_is_on(p_is_child_at_home_of_links_id), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(subject, '') FROM is_child_at_home_of_links WHERE is_child_at_home_of_links_id = p_is_child_at_home_of_links_id), '') <> COALESCE((SELECT NULLIF(object, '') FROM is_child_at_home_of_links WHERE is_child_at_home_of_links_id = p_is_child_at_home_of_links_id), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_child_at_home_of_links_is_child_at_home_of_is_concluded
--- Field: IsChildAtHomeOfLinks.IsChildAtHomeOfIsConcluded
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_links_is_child_at_home_of_is_concluded(p_is_child_at_home_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_is_child_at_home_of_links_is_child_at_home_of_holds(p_is_child_at_home_of_links_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated FROM is_child_at_home_of_links WHERE is_child_at_home_of_links_id = p_is_child_at_home_of_links_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_child_at_home_of_links_is_child_at_home_of_is_stated_an
--- Field: IsChildAtHomeOfLinks.IsChildAtHomeOfIsStatedAndIn
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_links_is_child_at_home_of_is_stated_an(p_is_child_at_home_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT ((COALESCE(COALESCE((SELECT is_stated FROM is_child_at_home_of_links WHERE is_child_at_home_of_links_id = p_is_child_at_home_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_child_at_home_of_links_is_child_at_home_of_is_in(p_is_child_at_home_of_links_id), FALSE)))::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_child_at_home_of_links_conclusion_count
--- Field: IsChildAtHomeOfLinks.ConclusionCount
--- Type: calculated | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_links_conclusion_count(p_is_child_at_home_of_links_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT (NULLIF((CASE WHEN calc_is_child_at_home_of_links_is_child_at_home_of_is_concluded(p_is_child_at_home_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_child_at_home_of_links_stated_count
--- Field: IsChildAtHomeOfLinks.StatedCount
--- Type: calculated | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_links_stated_count(p_is_child_at_home_of_links_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT (NULLIF((CASE WHEN (calc_is_child_at_home_of_links_is_child_at_home_of_is_stated_an(p_is_child_at_home_of_links_id) = 'true') THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_at_home_of_links_is_spouse_at_home_of_is_in
--- Field: IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsIn
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: IsSpouseAtHomeOfIsIn from related Reasoning
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_links_is_spouse_at_home_of_is_in(p_is_spouse_at_home_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT is_spouse_at_home_of_is_in::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM is_spouse_at_home_of_links WHERE is_spouse_at_home_of_links_id = p_is_spouse_at_home_of_links_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_at_home_of_links_makes_home_with_is_in
--- Field: IsSpouseAtHomeOfLinks.MakesHomeWithIsIn
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: MakesHomeWithIsIn from related Reasoning
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_links_makes_home_with_is_in(p_is_spouse_at_home_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT makes_home_with_is_in::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM is_spouse_at_home_of_links WHERE is_spouse_at_home_of_links_id = p_is_spouse_at_home_of_links_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_at_home_of_links_subproperty_is_on
--- Field: IsSpouseAtHomeOfLinks.SubpropertyIsOn
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: SubpropertyIsOn from related Reasoning
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_links_subproperty_is_on(p_is_spouse_at_home_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT subproperty_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM is_spouse_at_home_of_links WHERE is_spouse_at_home_of_links_id = p_is_spouse_at_home_of_links_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_at_home_of_links_subject_label
--- Field: IsSpouseAtHomeOfLinks.SubjectLabel
--- Type: lookup | DataType: string | Returns: TEXT
--- Lookup: Name from related Individuals
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_links_subject_label(p_is_spouse_at_home_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (SELECT calc_individuals_name(individual_id) FROM individuals WHERE individual_id = (SELECT subject FROM is_spouse_at_home_of_links WHERE is_spouse_at_home_of_links_id = p_is_spouse_at_home_of_links_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_at_home_of_links_object_label
--- Field: IsSpouseAtHomeOfLinks.ObjectLabel
--- Type: lookup | DataType: string | Returns: TEXT
--- Lookup: Name from related Individuals
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_links_object_label(p_is_spouse_at_home_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (SELECT calc_individuals_name(individual_id) FROM individuals WHERE individual_id = (SELECT object FROM is_spouse_at_home_of_links WHERE is_spouse_at_home_of_links_id = p_is_spouse_at_home_of_links_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_at_home_of_links_name
--- Field: IsSpouseAtHomeOfLinks.Name
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_links_name(p_is_spouse_at_home_of_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT(calc_is_spouse_at_home_of_links_subject_label(p_is_spouse_at_home_of_links_id), ' is a spouse at home of ', calc_is_spouse_at_home_of_links_object_label(p_is_spouse_at_home_of_links_id)))::text;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_at_home_of_links_is_spouse_at_home_of_stated_her
--- Field: IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfStatedHere
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_links_is_spouse_at_home_of_stated_her(p_is_spouse_at_home_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM is_spouse_at_home_of_links WHERE is_spouse_at_home_of_links_id = p_is_spouse_at_home_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_spouse_at_home_of_links_is_spouse_at_home_of_is_in(p_is_spouse_at_home_of_links_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_at_home_of_links_is_spouse_at_home_of_from_is_sp
--- Field: IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfFromIsSpouseAtHomeOfPathsCount
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_links_is_spouse_at_home_of_from_is_sp(p_is_spouse_at_home_of_links_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM is_spouse_at_home_of_paths erb_r3 WHERE calc_is_spouse_at_home_of_paths_path_start(is_spouse_at_home_of_paths_id) = (SELECT (SELECT NULLIF(subject, '') FROM is_spouse_at_home_of_links WHERE is_spouse_at_home_of_links_id = p_is_spouse_at_home_of_links_id)) AND calc_is_spouse_at_home_of_paths_path_end(is_spouse_at_home_of_paths_id) = (SELECT (SELECT NULLIF(object, '') FROM is_spouse_at_home_of_links WHERE is_spouse_at_home_of_links_id = p_is_spouse_at_home_of_links_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_is_spouse_at_home_of_paths_holds(erb_r3.is_spouse_at_home_of_paths_id), FALSE) AND COALESCE(calc_is_spouse_at_home_of_paths_is_spouse_at_home_of_is_in(erb_r3.is_spouse_at_home_of_paths_id), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_at_home_of_links_is_spouse_at_home_of_holds
--- Field: IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfHolds
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_links_is_spouse_at_home_of_holds(p_is_spouse_at_home_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE((calc_is_spouse_at_home_of_links_is_spouse_at_home_of_stated_her(p_is_spouse_at_home_of_links_id) = 'true'), FALSE) OR COALESCE(COALESCE((calc_is_spouse_at_home_of_links_is_spouse_at_home_of_from_is_sp(p_is_spouse_at_home_of_links_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_at_home_of_links_makes_home_with_holds
--- Field: IsSpouseAtHomeOfLinks.MakesHomeWithHolds
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_links_makes_home_with_holds(p_is_spouse_at_home_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM is_spouse_at_home_of_links WHERE is_spouse_at_home_of_links_id = p_is_spouse_at_home_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_spouse_at_home_of_links_is_spouse_at_home_of_is_in(p_is_spouse_at_home_of_links_id), FALSE) AND COALESCE(calc_is_spouse_at_home_of_links_makes_home_with_is_in(p_is_spouse_at_home_of_links_id), FALSE) AND COALESCE(calc_is_spouse_at_home_of_links_subproperty_is_on(p_is_spouse_at_home_of_links_id), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(subject, '') FROM is_spouse_at_home_of_links WHERE is_spouse_at_home_of_links_id = p_is_spouse_at_home_of_links_id), '') <> COALESCE((SELECT NULLIF(object, '') FROM is_spouse_at_home_of_links WHERE is_spouse_at_home_of_links_id = p_is_spouse_at_home_of_links_id), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_at_home_of_links_is_spouse_at_home_of_is_conclud
--- Field: IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsConcluded
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_links_is_spouse_at_home_of_is_conclud(p_is_spouse_at_home_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_is_spouse_at_home_of_links_is_spouse_at_home_of_holds(p_is_spouse_at_home_of_links_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated FROM is_spouse_at_home_of_links WHERE is_spouse_at_home_of_links_id = p_is_spouse_at_home_of_links_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_at_home_of_links_is_spouse_at_home_of_is_stated_
--- Field: IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsStatedAndIn
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_links_is_spouse_at_home_of_is_stated_(p_is_spouse_at_home_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT ((COALESCE(COALESCE((SELECT is_stated FROM is_spouse_at_home_of_links WHERE is_spouse_at_home_of_links_id = p_is_spouse_at_home_of_links_id), FALSE), FALSE) AND COALESCE(calc_is_spouse_at_home_of_links_is_spouse_at_home_of_is_in(p_is_spouse_at_home_of_links_id), FALSE)))::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_at_home_of_links_conclusion_count
--- Field: IsSpouseAtHomeOfLinks.ConclusionCount
--- Type: calculated | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_links_conclusion_count(p_is_spouse_at_home_of_links_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT (NULLIF((CASE WHEN (calc_is_spouse_at_home_of_links_is_spouse_at_home_of_is_conclud(p_is_spouse_at_home_of_links_id) = 'true') THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_spouse_at_home_of_links_stated_count
--- Field: IsSpouseAtHomeOfLinks.StatedCount
--- Type: calculated | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_links_stated_count(p_is_spouse_at_home_of_links_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT (NULLIF((CASE WHEN (calc_is_spouse_at_home_of_links_is_spouse_at_home_of_is_stated_(p_is_spouse_at_home_of_links_id) = 'true') THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
-$$ LANGUAGE sql STABLE;
-
 -- calc_lives_at_links_lives_at_is_in
 -- Field: LivesAtLinks.LivesAtIsIn
 -- Type: lookup | DataType: boolean | Returns: BOOLEAN
@@ -3702,6 +3412,296 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_lives_at_links_stated_count(p_lives_at_links_id TEXT)
 RETURNS INTEGER AS $$
   SELECT (NULLIF((CASE WHEN calc_lives_at_links_lives_at_is_stated_and_in(p_lives_at_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_links_parent_home_is_in
+-- Field: ParentHomeLinks.ParentHomeIsIn
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: ParentHomeIsIn from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_links_parent_home_is_in(p_parent_home_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT parent_home_is_in::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM parent_home_links WHERE parent_home_links_id = p_parent_home_links_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_links_home_with_is_in
+-- Field: ParentHomeLinks.HomeWithIsIn
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: HomeWithIsIn from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_links_home_with_is_in(p_parent_home_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT home_with_is_in::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM parent_home_links WHERE parent_home_links_id = p_parent_home_links_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_links_subproperty_is_on
+-- Field: ParentHomeLinks.SubpropertyIsOn
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: SubpropertyIsOn from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_links_subproperty_is_on(p_parent_home_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT subproperty_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM parent_home_links WHERE parent_home_links_id = p_parent_home_links_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_links_subject_label
+-- Field: ParentHomeLinks.SubjectLabel
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: Name from related Individuals
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_links_subject_label(p_parent_home_links_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT calc_individuals_name(individual_id) FROM individuals WHERE individual_id = (SELECT subject FROM parent_home_links WHERE parent_home_links_id = p_parent_home_links_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_links_object_label
+-- Field: ParentHomeLinks.ObjectLabel
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: Name from related Individuals
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_links_object_label(p_parent_home_links_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT calc_individuals_name(individual_id) FROM individuals WHERE individual_id = (SELECT object FROM parent_home_links WHERE parent_home_links_id = p_parent_home_links_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_links_name
+-- Field: ParentHomeLinks.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_links_name(p_parent_home_links_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (CONCAT(calc_parent_home_links_subject_label(p_parent_home_links_id), ' makes their home with their parent ', calc_parent_home_links_object_label(p_parent_home_links_id)))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_links_parent_home_stated_here
+-- Field: ParentHomeLinks.ParentHomeStatedHere
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_links_parent_home_stated_here(p_parent_home_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM parent_home_links WHERE parent_home_links_id = p_parent_home_links_id), FALSE), FALSE) AND COALESCE(calc_parent_home_links_parent_home_is_in(p_parent_home_links_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_links_parent_home_from_parent_home_paths_count
+-- Field: ParentHomeLinks.ParentHomeFromParentHomePathsCount
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_links_parent_home_from_parent_home_paths_count(p_parent_home_links_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM parent_home_paths erb_r3 WHERE calc_parent_home_paths_path_start(parent_home_paths_id) = (SELECT (SELECT NULLIF(subject, '') FROM parent_home_links WHERE parent_home_links_id = p_parent_home_links_id)) AND calc_parent_home_paths_path_end(parent_home_paths_id) = (SELECT (SELECT NULLIF(object, '') FROM parent_home_links WHERE parent_home_links_id = p_parent_home_links_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_parent_home_paths_holds(erb_r3.parent_home_paths_id), FALSE) AND COALESCE(calc_parent_home_paths_parent_home_is_in(erb_r3.parent_home_paths_id), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_links_parent_home_holds
+-- Field: ParentHomeLinks.ParentHomeHolds
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_links_parent_home_holds(p_parent_home_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(calc_parent_home_links_parent_home_stated_here(p_parent_home_links_id), FALSE) OR COALESCE(COALESCE((calc_parent_home_links_parent_home_from_parent_home_paths_count(p_parent_home_links_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_links_home_with_holds
+-- Field: ParentHomeLinks.HomeWithHolds
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_links_home_with_holds(p_parent_home_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM parent_home_links WHERE parent_home_links_id = p_parent_home_links_id), FALSE), FALSE) AND COALESCE(calc_parent_home_links_home_with_is_in(p_parent_home_links_id), FALSE) AND COALESCE(calc_parent_home_links_parent_home_is_in(p_parent_home_links_id), FALSE) AND COALESCE(calc_parent_home_links_subproperty_is_on(p_parent_home_links_id), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(subject, '') FROM parent_home_links WHERE parent_home_links_id = p_parent_home_links_id), '') <> COALESCE((SELECT NULLIF(object, '') FROM parent_home_links WHERE parent_home_links_id = p_parent_home_links_id), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_links_parent_home_is_concluded
+-- Field: ParentHomeLinks.ParentHomeIsConcluded
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_links_parent_home_is_concluded(p_parent_home_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(calc_parent_home_links_parent_home_holds(p_parent_home_links_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated FROM parent_home_links WHERE parent_home_links_id = p_parent_home_links_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_links_parent_home_is_stated_and_in
+-- Field: ParentHomeLinks.ParentHomeIsStatedAndIn
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_links_parent_home_is_stated_and_in(p_parent_home_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT ((COALESCE(COALESCE((SELECT is_stated FROM parent_home_links WHERE parent_home_links_id = p_parent_home_links_id), FALSE), FALSE) AND COALESCE(calc_parent_home_links_parent_home_is_in(p_parent_home_links_id), FALSE)))::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_links_conclusion_count
+-- Field: ParentHomeLinks.ConclusionCount
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_links_conclusion_count(p_parent_home_links_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (NULLIF((CASE WHEN calc_parent_home_links_parent_home_is_concluded(p_parent_home_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_links_stated_count
+-- Field: ParentHomeLinks.StatedCount
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_links_stated_count(p_parent_home_links_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (NULLIF((CASE WHEN calc_parent_home_links_parent_home_is_stated_and_in(p_parent_home_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_spouse_home_links_spouse_home_is_in
+-- Field: SpouseHomeLinks.SpouseHomeIsIn
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: SpouseHomeIsIn from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_spouse_home_links_spouse_home_is_in(p_spouse_home_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT spouse_home_is_in::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM spouse_home_links WHERE spouse_home_links_id = p_spouse_home_links_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_spouse_home_links_home_with_is_in
+-- Field: SpouseHomeLinks.HomeWithIsIn
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: HomeWithIsIn from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_spouse_home_links_home_with_is_in(p_spouse_home_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT home_with_is_in::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM spouse_home_links WHERE spouse_home_links_id = p_spouse_home_links_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_spouse_home_links_subproperty_is_on
+-- Field: SpouseHomeLinks.SubpropertyIsOn
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: SubpropertyIsOn from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_spouse_home_links_subproperty_is_on(p_spouse_home_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT subproperty_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM spouse_home_links WHERE spouse_home_links_id = p_spouse_home_links_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_spouse_home_links_subject_label
+-- Field: SpouseHomeLinks.SubjectLabel
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: Name from related Individuals
+
+
+CREATE OR REPLACE FUNCTION calc_spouse_home_links_subject_label(p_spouse_home_links_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT calc_individuals_name(individual_id) FROM individuals WHERE individual_id = (SELECT subject FROM spouse_home_links WHERE spouse_home_links_id = p_spouse_home_links_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_spouse_home_links_object_label
+-- Field: SpouseHomeLinks.ObjectLabel
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: Name from related Individuals
+
+
+CREATE OR REPLACE FUNCTION calc_spouse_home_links_object_label(p_spouse_home_links_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT calc_individuals_name(individual_id) FROM individuals WHERE individual_id = (SELECT object FROM spouse_home_links WHERE spouse_home_links_id = p_spouse_home_links_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_spouse_home_links_name
+-- Field: SpouseHomeLinks.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_spouse_home_links_name(p_spouse_home_links_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (CONCAT(calc_spouse_home_links_subject_label(p_spouse_home_links_id), ' makes their home with their spouse ', calc_spouse_home_links_object_label(p_spouse_home_links_id)))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_spouse_home_links_spouse_home_stated_here
+-- Field: SpouseHomeLinks.SpouseHomeStatedHere
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_spouse_home_links_spouse_home_stated_here(p_spouse_home_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM spouse_home_links WHERE spouse_home_links_id = p_spouse_home_links_id), FALSE), FALSE) AND COALESCE(calc_spouse_home_links_spouse_home_is_in(p_spouse_home_links_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_spouse_home_links_spouse_home_from_spouse_home_paths_count
+-- Field: SpouseHomeLinks.SpouseHomeFromSpouseHomePathsCount
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_spouse_home_links_spouse_home_from_spouse_home_paths_count(p_spouse_home_links_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM spouse_home_paths erb_r3 WHERE calc_spouse_home_paths_path_start(spouse_home_paths_id) = (SELECT (SELECT NULLIF(subject, '') FROM spouse_home_links WHERE spouse_home_links_id = p_spouse_home_links_id)) AND calc_spouse_home_paths_path_end(spouse_home_paths_id) = (SELECT (SELECT NULLIF(object, '') FROM spouse_home_links WHERE spouse_home_links_id = p_spouse_home_links_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_spouse_home_paths_holds(erb_r3.spouse_home_paths_id), FALSE) AND COALESCE(calc_spouse_home_paths_spouse_home_is_in(erb_r3.spouse_home_paths_id), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_spouse_home_links_spouse_home_holds
+-- Field: SpouseHomeLinks.SpouseHomeHolds
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_spouse_home_links_spouse_home_holds(p_spouse_home_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(calc_spouse_home_links_spouse_home_stated_here(p_spouse_home_links_id), FALSE) OR COALESCE(COALESCE((calc_spouse_home_links_spouse_home_from_spouse_home_paths_count(p_spouse_home_links_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_spouse_home_links_home_with_holds
+-- Field: SpouseHomeLinks.HomeWithHolds
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_spouse_home_links_home_with_holds(p_spouse_home_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM spouse_home_links WHERE spouse_home_links_id = p_spouse_home_links_id), FALSE), FALSE) AND COALESCE(calc_spouse_home_links_home_with_is_in(p_spouse_home_links_id), FALSE) AND COALESCE(calc_spouse_home_links_spouse_home_is_in(p_spouse_home_links_id), FALSE) AND COALESCE(calc_spouse_home_links_subproperty_is_on(p_spouse_home_links_id), FALSE) AND COALESCE(COALESCE((SELECT NULLIF(subject, '') FROM spouse_home_links WHERE spouse_home_links_id = p_spouse_home_links_id), '') <> COALESCE((SELECT NULLIF(object, '') FROM spouse_home_links WHERE spouse_home_links_id = p_spouse_home_links_id), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_spouse_home_links_spouse_home_is_concluded
+-- Field: SpouseHomeLinks.SpouseHomeIsConcluded
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_spouse_home_links_spouse_home_is_concluded(p_spouse_home_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(calc_spouse_home_links_spouse_home_holds(p_spouse_home_links_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated FROM spouse_home_links WHERE spouse_home_links_id = p_spouse_home_links_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_spouse_home_links_spouse_home_is_stated_and_in
+-- Field: SpouseHomeLinks.SpouseHomeIsStatedAndIn
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_spouse_home_links_spouse_home_is_stated_and_in(p_spouse_home_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT ((COALESCE(COALESCE((SELECT is_stated FROM spouse_home_links WHERE spouse_home_links_id = p_spouse_home_links_id), FALSE), FALSE) AND COALESCE(calc_spouse_home_links_spouse_home_is_in(p_spouse_home_links_id), FALSE)))::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_spouse_home_links_conclusion_count
+-- Field: SpouseHomeLinks.ConclusionCount
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_spouse_home_links_conclusion_count(p_spouse_home_links_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (NULLIF((CASE WHEN calc_spouse_home_links_spouse_home_is_concluded(p_spouse_home_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_spouse_home_links_stated_count
+-- Field: SpouseHomeLinks.StatedCount
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_spouse_home_links_stated_count(p_spouse_home_links_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (NULLIF((CASE WHEN calc_spouse_home_links_spouse_home_is_stated_and_in(p_spouse_home_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_is_grandparent_of_links_is_grandparent_of_is_in
@@ -4064,6 +4064,180 @@ RETURNS INTEGER AS $$
   SELECT (NULLIF((CASE WHEN calc_teaches_at_links_teaches_at_is_stated_and_in(p_teaches_at_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
+-- calc_home_with_links_home_with_is_in
+-- Field: HomeWithLinks.HomeWithIsIn
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: HomeWithIsIn from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_home_with_links_home_with_is_in(p_home_with_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT home_with_is_in::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM home_with_links WHERE home_with_links_id = p_home_with_links_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_home_with_links_transitive_is_on
+-- Field: HomeWithLinks.TransitiveIsOn
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: TransitiveIsOn from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_home_with_links_transitive_is_on(p_home_with_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT transitive_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM home_with_links WHERE home_with_links_id = p_home_with_links_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_home_with_links_subject_label
+-- Field: HomeWithLinks.SubjectLabel
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: Name from related Individuals
+
+
+CREATE OR REPLACE FUNCTION calc_home_with_links_subject_label(p_home_with_links_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT calc_individuals_name(individual_id) FROM individuals WHERE individual_id = (SELECT subject FROM home_with_links WHERE home_with_links_id = p_home_with_links_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_home_with_links_object_label
+-- Field: HomeWithLinks.ObjectLabel
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: Name from related Individuals
+
+
+CREATE OR REPLACE FUNCTION calc_home_with_links_object_label(p_home_with_links_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT calc_individuals_name(individual_id) FROM individuals WHERE individual_id = (SELECT object FROM home_with_links WHERE home_with_links_id = p_home_with_links_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_home_with_links_name
+-- Field: HomeWithLinks.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_home_with_links_name(p_home_with_links_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (CONCAT(calc_home_with_links_subject_label(p_home_with_links_id), ' makes their home with ', calc_home_with_links_object_label(p_home_with_links_id)))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_home_with_links_home_with_stated_here
+-- Field: HomeWithLinks.HomeWithStatedHere
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_home_with_links_home_with_stated_here(p_home_with_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM home_with_links WHERE home_with_links_id = p_home_with_links_id), FALSE), FALSE) AND COALESCE(calc_home_with_links_home_with_is_in(p_home_with_links_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_home_with_links_home_with_from_parent_home_links_count
+-- Field: HomeWithLinks.HomeWithFromParentHomeLinksCount
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_home_with_links_home_with_from_parent_home_links_count(p_home_with_links_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM parent_home_links erb_r1 WHERE subject = (SELECT (SELECT NULLIF(subject, '') FROM home_with_links WHERE home_with_links_id = p_home_with_links_id)) AND object = (SELECT (SELECT NULLIF(object, '') FROM home_with_links WHERE home_with_links_id = p_home_with_links_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE(calc_parent_home_links_home_with_is_in(erb_r1.parent_home_links_id), FALSE) AND COALESCE(calc_parent_home_links_parent_home_is_in(erb_r1.parent_home_links_id), FALSE) AND COALESCE(calc_parent_home_links_subproperty_is_on(erb_r1.parent_home_links_id), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.subject, ''), '') <> COALESCE(NULLIF(erb_r1.object, ''), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_home_with_links_home_with_from_parent_home_paths_count
+-- Field: HomeWithLinks.HomeWithFromParentHomePathsCount
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_home_with_links_home_with_from_parent_home_paths_count(p_home_with_links_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM parent_home_paths erb_r3 WHERE calc_parent_home_paths_path_start(parent_home_paths_id) = (SELECT (SELECT NULLIF(subject, '') FROM home_with_links WHERE home_with_links_id = p_home_with_links_id)) AND calc_parent_home_paths_path_end(parent_home_paths_id) = (SELECT (SELECT NULLIF(object, '') FROM home_with_links WHERE home_with_links_id = p_home_with_links_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_parent_home_paths_holds(erb_r3.parent_home_paths_id), FALSE) AND COALESCE(calc_parent_home_paths_home_with_is_in(erb_r3.parent_home_paths_id), FALSE) AND COALESCE(calc_parent_home_paths_parent_home_is_in(erb_r3.parent_home_paths_id), FALSE) AND COALESCE(calc_parent_home_paths_subproperty_is_on(erb_r3.parent_home_paths_id), FALSE) AND COALESCE(COALESCE(calc_parent_home_paths_path_start(erb_r3.parent_home_paths_id), '') <> COALESCE(calc_parent_home_paths_path_end(erb_r3.parent_home_paths_id), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_home_with_links_home_with_from_spouse_home_links_count
+-- Field: HomeWithLinks.HomeWithFromSpouseHomeLinksCount
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_home_with_links_home_with_from_spouse_home_links_count(p_home_with_links_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM spouse_home_links erb_r1 WHERE subject = (SELECT (SELECT NULLIF(subject, '') FROM home_with_links WHERE home_with_links_id = p_home_with_links_id)) AND object = (SELECT (SELECT NULLIF(object, '') FROM home_with_links WHERE home_with_links_id = p_home_with_links_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE(calc_spouse_home_links_home_with_is_in(erb_r1.spouse_home_links_id), FALSE) AND COALESCE(calc_spouse_home_links_spouse_home_is_in(erb_r1.spouse_home_links_id), FALSE) AND COALESCE(calc_spouse_home_links_subproperty_is_on(erb_r1.spouse_home_links_id), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.subject, ''), '') <> COALESCE(NULLIF(erb_r1.object, ''), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_home_with_links_home_with_from_spouse_home_paths_count
+-- Field: HomeWithLinks.HomeWithFromSpouseHomePathsCount
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_home_with_links_home_with_from_spouse_home_paths_count(p_home_with_links_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM spouse_home_paths erb_r3 WHERE calc_spouse_home_paths_path_start(spouse_home_paths_id) = (SELECT (SELECT NULLIF(subject, '') FROM home_with_links WHERE home_with_links_id = p_home_with_links_id)) AND calc_spouse_home_paths_path_end(spouse_home_paths_id) = (SELECT (SELECT NULLIF(object, '') FROM home_with_links WHERE home_with_links_id = p_home_with_links_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_spouse_home_paths_holds(erb_r3.spouse_home_paths_id), FALSE) AND COALESCE(calc_spouse_home_paths_home_with_is_in(erb_r3.spouse_home_paths_id), FALSE) AND COALESCE(calc_spouse_home_paths_spouse_home_is_in(erb_r3.spouse_home_paths_id), FALSE) AND COALESCE(calc_spouse_home_paths_subproperty_is_on(erb_r3.spouse_home_paths_id), FALSE) AND COALESCE(COALESCE(calc_spouse_home_paths_path_start(erb_r3.spouse_home_paths_id), '') <> COALESCE(calc_spouse_home_paths_path_end(erb_r3.spouse_home_paths_id), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_home_with_links_holds_directly
+-- Field: HomeWithLinks.HoldsDirectly
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_home_with_links_holds_directly(p_home_with_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(calc_home_with_links_home_with_stated_here(p_home_with_links_id), FALSE) OR COALESCE(COALESCE((calc_home_with_links_home_with_from_parent_home_links_count(p_home_with_links_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_home_with_links_home_with_from_parent_home_paths_count(p_home_with_links_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_home_with_links_home_with_from_spouse_home_links_count(p_home_with_links_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_home_with_links_home_with_from_spouse_home_paths_count(p_home_with_links_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_home_with_links_home_with_reach_count
+-- Field: HomeWithLinks.HomeWithReachCount
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_home_with_links_home_with_reach_count(p_home_with_links_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COUNT(*) FROM vw_home_with_links_closure_where_holds_directly WHERE from_id = (SELECT NULLIF(subject, '') FROM home_with_links WHERE home_with_links_id = p_home_with_links_id) AND to_id = (SELECT NULLIF(object, '') FROM home_with_links WHERE home_with_links_id = p_home_with_links_id)))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_home_with_links_home_with_holds
+-- Field: HomeWithLinks.HomeWithHolds
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_home_with_links_home_with_holds(p_home_with_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(calc_home_with_links_holds_directly(p_home_with_links_id), FALSE) OR COALESCE((COALESCE(calc_home_with_links_transitive_is_on(p_home_with_links_id), FALSE) AND COALESCE(COALESCE((calc_home_with_links_home_with_reach_count(p_home_with_links_id))::NUMERIC, 0) > 0, FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_home_with_links_home_with_is_concluded
+-- Field: HomeWithLinks.HomeWithIsConcluded
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_home_with_links_home_with_is_concluded(p_home_with_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(calc_home_with_links_home_with_holds(p_home_with_links_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated FROM home_with_links WHERE home_with_links_id = p_home_with_links_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_home_with_links_home_with_is_stated_and_in
+-- Field: HomeWithLinks.HomeWithIsStatedAndIn
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_home_with_links_home_with_is_stated_and_in(p_home_with_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT ((COALESCE(COALESCE((SELECT is_stated FROM home_with_links WHERE home_with_links_id = p_home_with_links_id), FALSE), FALSE) AND COALESCE(calc_home_with_links_home_with_is_in(p_home_with_links_id), FALSE)))::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_home_with_links_conclusion_count
+-- Field: HomeWithLinks.ConclusionCount
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_home_with_links_conclusion_count(p_home_with_links_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (NULLIF((CASE WHEN calc_home_with_links_home_with_is_concluded(p_home_with_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_home_with_links_stated_count
+-- Field: HomeWithLinks.StatedCount
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_home_with_links_stated_count(p_home_with_links_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (NULLIF((CASE WHEN calc_home_with_links_home_with_is_stated_and_in(p_home_with_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
+$$ LANGUAGE sql STABLE;
+
 -- calc_is_classmate_of_links_is_classmate_of_is_in
 -- Field: IsClassmateOfLinks.IsClassmateOfIsIn
 -- Type: lookup | DataType: boolean | Returns: BOOLEAN
@@ -4196,180 +4370,6 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_is_classmate_of_links_stated_count(p_is_classmate_of_links_id TEXT)
 RETURNS INTEGER AS $$
   SELECT (NULLIF((CASE WHEN calc_is_classmate_of_links_is_classmate_of_is_stated_and_in(p_is_classmate_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_makes_home_with_links_makes_home_with_is_in
--- Field: MakesHomeWithLinks.MakesHomeWithIsIn
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: MakesHomeWithIsIn from related Reasoning
-
-
-CREATE OR REPLACE FUNCTION calc_makes_home_with_links_makes_home_with_is_in(p_makes_home_with_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT makes_home_with_is_in::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM makes_home_with_links WHERE makes_home_with_links_id = p_makes_home_with_links_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_makes_home_with_links_transitive_is_on
--- Field: MakesHomeWithLinks.TransitiveIsOn
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: TransitiveIsOn from related Reasoning
-
-
-CREATE OR REPLACE FUNCTION calc_makes_home_with_links_transitive_is_on(p_makes_home_with_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT transitive_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM makes_home_with_links WHERE makes_home_with_links_id = p_makes_home_with_links_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_makes_home_with_links_subject_label
--- Field: MakesHomeWithLinks.SubjectLabel
--- Type: lookup | DataType: string | Returns: TEXT
--- Lookup: Name from related Individuals
-
-
-CREATE OR REPLACE FUNCTION calc_makes_home_with_links_subject_label(p_makes_home_with_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (SELECT calc_individuals_name(individual_id) FROM individuals WHERE individual_id = (SELECT subject FROM makes_home_with_links WHERE makes_home_with_links_id = p_makes_home_with_links_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_makes_home_with_links_object_label
--- Field: MakesHomeWithLinks.ObjectLabel
--- Type: lookup | DataType: string | Returns: TEXT
--- Lookup: Name from related Individuals
-
-
-CREATE OR REPLACE FUNCTION calc_makes_home_with_links_object_label(p_makes_home_with_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (SELECT calc_individuals_name(individual_id) FROM individuals WHERE individual_id = (SELECT object FROM makes_home_with_links WHERE makes_home_with_links_id = p_makes_home_with_links_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_makes_home_with_links_name
--- Field: MakesHomeWithLinks.Name
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_makes_home_with_links_name(p_makes_home_with_links_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT(calc_makes_home_with_links_subject_label(p_makes_home_with_links_id), ' makes their home with ', calc_makes_home_with_links_object_label(p_makes_home_with_links_id)))::text;
-$$ LANGUAGE sql STABLE;
-
--- calc_makes_home_with_links_makes_home_with_stated_here
--- Field: MakesHomeWithLinks.MakesHomeWithStatedHere
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_makes_home_with_links_makes_home_with_stated_here(p_makes_home_with_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(COALESCE((SELECT is_stated FROM makes_home_with_links WHERE makes_home_with_links_id = p_makes_home_with_links_id), FALSE), FALSE) AND COALESCE(calc_makes_home_with_links_makes_home_with_is_in(p_makes_home_with_links_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_makes_home_with_links_makes_home_with_from_is_chi_880b4273
--- Field: MakesHomeWithLinks.MakesHomeWithFromIsChildAtHomeOfLinksCount
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_makes_home_with_links_makes_home_with_from_is_chi_880b4273(p_makes_home_with_links_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM is_child_at_home_of_links erb_r1 WHERE subject = (SELECT (SELECT NULLIF(subject, '') FROM makes_home_with_links WHERE makes_home_with_links_id = p_makes_home_with_links_id)) AND object = (SELECT (SELECT NULLIF(object, '') FROM makes_home_with_links WHERE makes_home_with_links_id = p_makes_home_with_links_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE(calc_is_child_at_home_of_links_is_child_at_home_of_is_in(erb_r1.is_child_at_home_of_links_id), FALSE) AND COALESCE(calc_is_child_at_home_of_links_makes_home_with_is_in(erb_r1.is_child_at_home_of_links_id), FALSE) AND COALESCE(calc_is_child_at_home_of_links_subproperty_is_on(erb_r1.is_child_at_home_of_links_id), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.subject, ''), '') <> COALESCE(NULLIF(erb_r1.object, ''), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_makes_home_with_links_makes_home_with_from_is_chi_9e54a634
--- Field: MakesHomeWithLinks.MakesHomeWithFromIsChildAtHomeOfPathsCount
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_makes_home_with_links_makes_home_with_from_is_chi_9e54a634(p_makes_home_with_links_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM is_child_at_home_of_paths erb_r3 WHERE calc_is_child_at_home_of_paths_path_start(is_child_at_home_of_paths_id) = (SELECT (SELECT NULLIF(subject, '') FROM makes_home_with_links WHERE makes_home_with_links_id = p_makes_home_with_links_id)) AND calc_is_child_at_home_of_paths_path_end(is_child_at_home_of_paths_id) = (SELECT (SELECT NULLIF(object, '') FROM makes_home_with_links WHERE makes_home_with_links_id = p_makes_home_with_links_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_is_child_at_home_of_paths_holds(erb_r3.is_child_at_home_of_paths_id), FALSE) AND COALESCE(calc_is_child_at_home_of_paths_is_child_at_home_of_is_in(erb_r3.is_child_at_home_of_paths_id), FALSE) AND COALESCE(calc_is_child_at_home_of_paths_makes_home_with_is_in(erb_r3.is_child_at_home_of_paths_id), FALSE) AND COALESCE(calc_is_child_at_home_of_paths_subproperty_is_on(erb_r3.is_child_at_home_of_paths_id), FALSE) AND COALESCE(COALESCE(calc_is_child_at_home_of_paths_path_start(erb_r3.is_child_at_home_of_paths_id), '') <> COALESCE(calc_is_child_at_home_of_paths_path_end(erb_r3.is_child_at_home_of_paths_id), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_makes_home_with_links_makes_home_with_from_is_spo_46268206
--- Field: MakesHomeWithLinks.MakesHomeWithFromIsSpouseAtHomeOfLinksCount
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_makes_home_with_links_makes_home_with_from_is_spo_46268206(p_makes_home_with_links_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM is_spouse_at_home_of_links erb_r1 WHERE subject = (SELECT (SELECT NULLIF(subject, '') FROM makes_home_with_links WHERE makes_home_with_links_id = p_makes_home_with_links_id)) AND object = (SELECT (SELECT NULLIF(object, '') FROM makes_home_with_links WHERE makes_home_with_links_id = p_makes_home_with_links_id)) AND ((SELECT (CASE WHEN (COALESCE(COALESCE(erb_r1.is_stated, FALSE), FALSE) AND COALESCE(calc_is_spouse_at_home_of_links_is_spouse_at_home_of_is_in(erb_r1.is_spouse_at_home_of_links_id), FALSE) AND COALESCE(calc_is_spouse_at_home_of_links_makes_home_with_is_in(erb_r1.is_spouse_at_home_of_links_id), FALSE) AND COALESCE(calc_is_spouse_at_home_of_links_subproperty_is_on(erb_r1.is_spouse_at_home_of_links_id), FALSE) AND COALESCE(COALESCE(NULLIF(erb_r1.subject, ''), '') <> COALESCE(NULLIF(erb_r1.object, ''), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_makes_home_with_links_makes_home_with_from_is_spo_f27b1f89
--- Field: MakesHomeWithLinks.MakesHomeWithFromIsSpouseAtHomeOfPathsCount
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_makes_home_with_links_makes_home_with_from_is_spo_f27b1f89(p_makes_home_with_links_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM is_spouse_at_home_of_paths erb_r3 WHERE calc_is_spouse_at_home_of_paths_path_start(is_spouse_at_home_of_paths_id) = (SELECT (SELECT NULLIF(subject, '') FROM makes_home_with_links WHERE makes_home_with_links_id = p_makes_home_with_links_id)) AND calc_is_spouse_at_home_of_paths_path_end(is_spouse_at_home_of_paths_id) = (SELECT (SELECT NULLIF(object, '') FROM makes_home_with_links WHERE makes_home_with_links_id = p_makes_home_with_links_id)) AND ((SELECT (CASE WHEN (COALESCE(calc_is_spouse_at_home_of_paths_holds(erb_r3.is_spouse_at_home_of_paths_id), FALSE) AND COALESCE(calc_is_spouse_at_home_of_paths_is_spouse_at_home_of_is_in(erb_r3.is_spouse_at_home_of_paths_id), FALSE) AND COALESCE(calc_is_spouse_at_home_of_paths_makes_home_with_is_in(erb_r3.is_spouse_at_home_of_paths_id), FALSE) AND COALESCE(calc_is_spouse_at_home_of_paths_subproperty_is_on(erb_r3.is_spouse_at_home_of_paths_id), FALSE) AND COALESCE(COALESCE(calc_is_spouse_at_home_of_paths_path_start(erb_r3.is_spouse_at_home_of_paths_id), '') <> COALESCE(calc_is_spouse_at_home_of_paths_path_end(erb_r3.is_spouse_at_home_of_paths_id), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean))::boolean = TRUE))::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_makes_home_with_links_holds_directly
--- Field: MakesHomeWithLinks.HoldsDirectly
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_makes_home_with_links_holds_directly(p_makes_home_with_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_makes_home_with_links_makes_home_with_stated_here(p_makes_home_with_links_id), FALSE) OR COALESCE(COALESCE((calc_makes_home_with_links_makes_home_with_from_is_chi_880b4273(p_makes_home_with_links_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_makes_home_with_links_makes_home_with_from_is_chi_9e54a634(p_makes_home_with_links_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_makes_home_with_links_makes_home_with_from_is_spo_46268206(p_makes_home_with_links_id))::NUMERIC, 0) > 0, FALSE) OR COALESCE(COALESCE((calc_makes_home_with_links_makes_home_with_from_is_spo_f27b1f89(p_makes_home_with_links_id))::NUMERIC, 0) > 0, FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_makes_home_with_links_makes_home_with_reach_count
--- Field: MakesHomeWithLinks.MakesHomeWithReachCount
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_makes_home_with_links_makes_home_with_reach_count(p_makes_home_with_links_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COUNT(*) FROM vw_makes_home_with_links_closure_where_holds_directly WHERE from_id = (SELECT NULLIF(subject, '') FROM makes_home_with_links WHERE makes_home_with_links_id = p_makes_home_with_links_id) AND to_id = (SELECT NULLIF(object, '') FROM makes_home_with_links WHERE makes_home_with_links_id = p_makes_home_with_links_id)))::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_makes_home_with_links_makes_home_with_holds
--- Field: MakesHomeWithLinks.MakesHomeWithHolds
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_makes_home_with_links_makes_home_with_holds(p_makes_home_with_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_makes_home_with_links_holds_directly(p_makes_home_with_links_id), FALSE) OR COALESCE((COALESCE(calc_makes_home_with_links_transitive_is_on(p_makes_home_with_links_id), FALSE) AND COALESCE(COALESCE((calc_makes_home_with_links_makes_home_with_reach_count(p_makes_home_with_links_id))::NUMERIC, 0) > 0, FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_makes_home_with_links_makes_home_with_is_concluded
--- Field: MakesHomeWithLinks.MakesHomeWithIsConcluded
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_makes_home_with_links_makes_home_with_is_concluded(p_makes_home_with_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_makes_home_with_links_makes_home_with_holds(p_makes_home_with_links_id), FALSE) AND COALESCE(NOT (COALESCE(COALESCE((SELECT is_stated FROM makes_home_with_links WHERE makes_home_with_links_id = p_makes_home_with_links_id), FALSE), FALSE)), FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_makes_home_with_links_makes_home_with_is_stated_and_in
--- Field: MakesHomeWithLinks.MakesHomeWithIsStatedAndIn
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_makes_home_with_links_makes_home_with_is_stated_and_in(p_makes_home_with_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT ((COALESCE(COALESCE((SELECT is_stated FROM makes_home_with_links WHERE makes_home_with_links_id = p_makes_home_with_links_id), FALSE), FALSE) AND COALESCE(calc_makes_home_with_links_makes_home_with_is_in(p_makes_home_with_links_id), FALSE)))::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_makes_home_with_links_conclusion_count
--- Field: MakesHomeWithLinks.ConclusionCount
--- Type: calculated | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_makes_home_with_links_conclusion_count(p_makes_home_with_links_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT (NULLIF((CASE WHEN calc_makes_home_with_links_makes_home_with_is_concluded(p_makes_home_with_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_makes_home_with_links_stated_count
--- Field: MakesHomeWithLinks.StatedCount
--- Type: calculated | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_makes_home_with_links_stated_count(p_makes_home_with_links_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT (NULLIF((CASE WHEN calc_makes_home_with_links_makes_home_with_is_stated_and_in(p_makes_home_with_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_plays_at_links_plays_at_is_in
@@ -4608,6 +4608,26 @@ RETURNS INTEGER AS $$
   SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_has_home_links_has_home_is_stated_and_in(erb_r1.has_home_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM has_home_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
 $$ LANGUAGE sql STABLE;
 
+-- calc_reasoning_home_with_links_conclusion_count
+-- Field: Reasoning.HomeWithLinksConclusionCount
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_reasoning_home_with_links_conclusion_count(p_reasoning_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_home_with_links_home_with_is_concluded(erb_r1.home_with_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM home_with_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_reasoning_home_with_links_stated_count
+-- Field: Reasoning.HomeWithLinksStatedCount
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_reasoning_home_with_links_stated_count(p_reasoning_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_home_with_links_home_with_is_stated_and_in(erb_r1.home_with_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM home_with_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+$$ LANGUAGE sql STABLE;
+
 -- calc_reasoning_individuals_conclusion_count
 -- Field: Reasoning.IndividualsConclusionCount
 -- Type: aggregation | DataType: integer | Returns: INTEGER
@@ -4656,26 +4676,6 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_reasoning_is_ancestor_of_links_stated_count(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
   SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_is_ancestor_of_links_is_ancestor_of_is_stated_and_in(erb_r1.is_ancestor_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM is_ancestor_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_reasoning_is_child_at_home_of_links_conclusion_count
--- Field: Reasoning.IsChildAtHomeOfLinksConclusionCount
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_reasoning_is_child_at_home_of_links_conclusion_count(p_reasoning_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_is_child_at_home_of_links_is_child_at_home_of_is_concluded(erb_r1.is_child_at_home_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM is_child_at_home_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_reasoning_is_child_at_home_of_links_stated_count
--- Field: Reasoning.IsChildAtHomeOfLinksStatedCount
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_reasoning_is_child_at_home_of_links_stated_count(p_reasoning_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN (calc_is_child_at_home_of_links_is_child_at_home_of_is_stated_an(erb_r1.is_child_at_home_of_links_id) = 'true') THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM is_child_at_home_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_is_classmate_of_links_conclusion_count
@@ -4788,26 +4788,6 @@ RETURNS INTEGER AS $$
   SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_is_sibling_of_links_is_sibling_of_is_stated_and_in(erb_r1.is_sibling_of_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM is_sibling_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
 $$ LANGUAGE sql STABLE;
 
--- calc_reasoning_is_spouse_at_home_of_links_conclusion_count
--- Field: Reasoning.IsSpouseAtHomeOfLinksConclusionCount
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_reasoning_is_spouse_at_home_of_links_conclusion_count(p_reasoning_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN (calc_is_spouse_at_home_of_links_is_spouse_at_home_of_is_conclud(erb_r1.is_spouse_at_home_of_links_id) = 'true') THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM is_spouse_at_home_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
-$$ LANGUAGE sql STABLE;
-
--- calc_reasoning_is_spouse_at_home_of_links_stated_count
--- Field: Reasoning.IsSpouseAtHomeOfLinksStatedCount
--- Type: aggregation | DataType: integer | Returns: INTEGER
-
-
-CREATE OR REPLACE FUNCTION calc_reasoning_is_spouse_at_home_of_links_stated_count(p_reasoning_id TEXT)
-RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN (calc_is_spouse_at_home_of_links_is_spouse_at_home_of_is_stated_(erb_r1.is_spouse_at_home_of_links_id) = 'true') THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM is_spouse_at_home_of_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
-$$ LANGUAGE sql STABLE;
-
 -- calc_reasoning_is_spouse_of_links_conclusion_count
 -- Field: Reasoning.IsSpouseOfLinksConclusionCount
 -- Type: aggregation | DataType: integer | Returns: INTEGER
@@ -4848,24 +4828,24 @@ RETURNS INTEGER AS $$
   SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_lives_at_links_lives_at_is_stated_and_in(erb_r1.lives_at_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM lives_at_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
 $$ LANGUAGE sql STABLE;
 
--- calc_reasoning_makes_home_with_links_conclusion_count
--- Field: Reasoning.MakesHomeWithLinksConclusionCount
+-- calc_reasoning_parent_home_links_conclusion_count
+-- Field: Reasoning.ParentHomeLinksConclusionCount
 -- Type: aggregation | DataType: integer | Returns: INTEGER
 
 
-CREATE OR REPLACE FUNCTION calc_reasoning_makes_home_with_links_conclusion_count(p_reasoning_id TEXT)
+CREATE OR REPLACE FUNCTION calc_reasoning_parent_home_links_conclusion_count(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_makes_home_with_links_makes_home_with_is_concluded(erb_r1.makes_home_with_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM makes_home_with_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_parent_home_links_parent_home_is_concluded(erb_r1.parent_home_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM parent_home_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
 $$ LANGUAGE sql STABLE;
 
--- calc_reasoning_makes_home_with_links_stated_count
--- Field: Reasoning.MakesHomeWithLinksStatedCount
+-- calc_reasoning_parent_home_links_stated_count
+-- Field: Reasoning.ParentHomeLinksStatedCount
 -- Type: aggregation | DataType: integer | Returns: INTEGER
 
 
-CREATE OR REPLACE FUNCTION calc_reasoning_makes_home_with_links_stated_count(p_reasoning_id TEXT)
+CREATE OR REPLACE FUNCTION calc_reasoning_parent_home_links_stated_count(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_makes_home_with_links_makes_home_with_is_stated_and_in(erb_r1.makes_home_with_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM makes_home_with_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_parent_home_links_parent_home_is_stated_and_in(erb_r1.parent_home_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM parent_home_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_plays_at_links_conclusion_count
@@ -4886,6 +4866,26 @@ $$ LANGUAGE sql STABLE;
 CREATE OR REPLACE FUNCTION calc_reasoning_plays_at_links_stated_count(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
   SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_plays_at_links_plays_at_is_stated_and_in(erb_r1.plays_at_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM plays_at_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_reasoning_spouse_home_links_conclusion_count
+-- Field: Reasoning.SpouseHomeLinksConclusionCount
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_reasoning_spouse_home_links_conclusion_count(p_reasoning_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_spouse_home_links_spouse_home_is_concluded(erb_r1.spouse_home_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM spouse_home_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
+$$ LANGUAGE sql STABLE;
+
+-- calc_reasoning_spouse_home_links_stated_count
+-- Field: Reasoning.SpouseHomeLinksStatedCount
+-- Type: aggregation | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_reasoning_spouse_home_links_stated_count(p_reasoning_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT ((SELECT COALESCE(SUM((((SELECT (NULLIF((CASE WHEN calc_spouse_home_links_spouse_home_is_stated_and_in(erb_r1.spouse_home_links_id) THEN (1)::text ELSE (0)::text END)::text, '')::numeric)::integer))::integer)::numeric), 0) FROM spouse_home_links erb_r1 WHERE reasoning = p_reasoning_id))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_teaches_at_links_conclusion_count
@@ -5075,7 +5075,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_count_of_stated_facts(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_attends_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_has_home_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_individuals_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_ancestor_of_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_child_at_home_of_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_classmate_of_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_friend_of_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_grandparent_of_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_parent_of_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_sibling_of_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_spouse_at_home_of_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_spouse_of_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_lives_at_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_makes_home_with_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_plays_at_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_teaches_at_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_teaches_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0)))::integer;
+  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_attends_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_has_home_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_home_with_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_individuals_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_ancestor_of_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_classmate_of_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_friend_of_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_grandparent_of_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_parent_of_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_sibling_of_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_spouse_of_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_lives_at_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_parent_home_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_plays_at_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_spouse_home_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_teaches_at_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_teaches_links_stated_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0)))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_count_of_conclusions
@@ -5085,7 +5085,7 @@ $$ LANGUAGE sql STABLE;
 
 CREATE OR REPLACE FUNCTION calc_reasoning_count_of_conclusions(p_reasoning_id TEXT)
 RETURNS INTEGER AS $$
-  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_attends_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_has_home_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_individuals_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_ancestor_of_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_child_at_home_of_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_classmate_of_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_friend_of_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_grandparent_of_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_parent_of_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_sibling_of_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_spouse_at_home_of_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_spouse_of_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_lives_at_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_makes_home_with_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_plays_at_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_teaches_at_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_teaches_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0)))::integer;
+  SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_attends_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_has_home_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_home_with_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_individuals_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_ancestor_of_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_classmate_of_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_friend_of_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_grandparent_of_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_parent_of_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_sibling_of_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_is_spouse_of_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_lives_at_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_parent_home_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_plays_at_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_spouse_home_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT ((COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_teaches_at_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0) + COALESCE((SELECT CASE WHEN v::text ~ '^-?[0-9]*\.?[0-9]+$' THEN v::numeric ELSE NULL END FROM (SELECT (calc_reasoning_teaches_links_conclusion_count(p_reasoning_id)) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0))) AS v OFFSET 0) __safe_numeric), 0)))::integer;
 $$ LANGUAGE sql STABLE;
 
 -- calc_reasoning_count_of_contradictions
@@ -5118,114 +5118,114 @@ RETURNS BOOLEAN AS $$
   SELECT ((COALESCE(COALESCE((calc_reasoning_count_of_contradictions(p_reasoning_id))::NUMERIC, 0) = 0, FALSE) AND COALESCE(COALESCE((calc_reasoning_count_of_violations(p_reasoning_id))::NUMERIC, 0) = 0, FALSE)));
 $$ LANGUAGE sql STABLE;
 
--- calc_is_spouse_at_home_of_paths_path_start
--- Field: IsSpouseAtHomeOfPaths.PathStart
+-- calc_spouse_home_paths_path_start
+-- Field: SpouseHomePaths.PathStart
 -- Type: lookup | DataType: string | Returns: TEXT
 -- Lookup: Subject from related IsSpouseOfLinks
 
 
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_paths_path_start(p_is_spouse_at_home_of_paths_id TEXT)
+CREATE OR REPLACE FUNCTION calc_spouse_home_paths_path_start(p_spouse_home_paths_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT subject::text FROM is_spouse_of_links WHERE is_spouse_of_links_id = (SELECT upper FROM is_spouse_at_home_of_paths WHERE is_spouse_at_home_of_paths_id = p_is_spouse_at_home_of_paths_id));
+  SELECT (SELECT subject::text FROM is_spouse_of_links WHERE is_spouse_of_links_id = (SELECT upper FROM spouse_home_paths WHERE spouse_home_paths_id = p_spouse_home_paths_id));
 $$ LANGUAGE sql STABLE;
 
--- calc_is_spouse_at_home_of_paths_path_end
--- Field: IsSpouseAtHomeOfPaths.PathEnd
+-- calc_spouse_home_paths_path_end
+-- Field: SpouseHomePaths.PathEnd
 -- Type: lookup | DataType: string | Returns: TEXT
 -- Lookup: Object from related IsSpouseOfLinks
 
 
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_paths_path_end(p_is_spouse_at_home_of_paths_id TEXT)
+CREATE OR REPLACE FUNCTION calc_spouse_home_paths_path_end(p_spouse_home_paths_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT object::text FROM is_spouse_of_links WHERE is_spouse_of_links_id = (SELECT upper FROM is_spouse_at_home_of_paths WHERE is_spouse_at_home_of_paths_id = p_is_spouse_at_home_of_paths_id));
+  SELECT (SELECT object::text FROM is_spouse_of_links WHERE is_spouse_of_links_id = (SELECT upper FROM spouse_home_paths WHERE spouse_home_paths_id = p_spouse_home_paths_id));
 $$ LANGUAGE sql STABLE;
 
--- calc_is_spouse_at_home_of_paths_upper_holds
--- Field: IsSpouseAtHomeOfPaths.UpperHolds
+-- calc_spouse_home_paths_upper_holds
+-- Field: SpouseHomePaths.UpperHolds
 -- Type: lookup | DataType: boolean | Returns: BOOLEAN
 -- Lookup: IsSpouseOfHolds from related IsSpouseOfLinks
 
 
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_paths_upper_holds(p_is_spouse_at_home_of_paths_id TEXT)
+CREATE OR REPLACE FUNCTION calc_spouse_home_paths_upper_holds(p_spouse_home_paths_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (SELECT calc_is_spouse_of_links_is_spouse_of_holds(is_spouse_of_links_id) FROM is_spouse_of_links WHERE is_spouse_of_links_id = (SELECT upper FROM is_spouse_at_home_of_paths WHERE is_spouse_at_home_of_paths_id = p_is_spouse_at_home_of_paths_id));
+  SELECT (SELECT calc_is_spouse_of_links_is_spouse_of_holds(is_spouse_of_links_id) FROM is_spouse_of_links WHERE is_spouse_of_links_id = (SELECT upper FROM spouse_home_paths WHERE spouse_home_paths_id = p_spouse_home_paths_id));
 $$ LANGUAGE sql STABLE;
 
--- calc_is_spouse_at_home_of_paths_chain_is_on
--- Field: IsSpouseAtHomeOfPaths.ChainIsOn
+-- calc_spouse_home_paths_chain_is_on
+-- Field: SpouseHomePaths.ChainIsOn
 -- Type: lookup | DataType: boolean | Returns: BOOLEAN
 -- Lookup: ChainIsOn from related Reasoning
 
 
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_paths_chain_is_on(p_is_spouse_at_home_of_paths_id TEXT)
+CREATE OR REPLACE FUNCTION calc_spouse_home_paths_chain_is_on(p_spouse_home_paths_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (SELECT chain_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM is_spouse_at_home_of_paths WHERE is_spouse_at_home_of_paths_id = p_is_spouse_at_home_of_paths_id));
+  SELECT (SELECT chain_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM spouse_home_paths WHERE spouse_home_paths_id = p_spouse_home_paths_id));
 $$ LANGUAGE sql STABLE;
 
--- calc_is_spouse_at_home_of_paths_start_is_has_no_home_stated
--- Field: IsSpouseAtHomeOfPaths.StartIsHasNoHomeStated
+-- calc_spouse_home_paths_start_is_has_no_home_stated
+-- Field: SpouseHomePaths.StartIsHasNoHomeStated
 -- Type: lookup | DataType: boolean | Returns: BOOLEAN
 -- Lookup: IsHasNoHomeStated from related Individuals
 
 
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_paths_start_is_has_no_home_stated(p_is_spouse_at_home_of_paths_id TEXT)
+CREATE OR REPLACE FUNCTION calc_spouse_home_paths_start_is_has_no_home_stated(p_spouse_home_paths_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (SELECT calc_individuals_is_has_no_home_stated(individual_id) FROM individuals WHERE individual_id = calc_is_spouse_at_home_of_paths_path_start(p_is_spouse_at_home_of_paths_id));
+  SELECT (SELECT calc_individuals_is_has_no_home_stated(individual_id) FROM individuals WHERE individual_id = calc_spouse_home_paths_path_start(p_spouse_home_paths_id));
 $$ LANGUAGE sql STABLE;
 
--- calc_is_spouse_at_home_of_paths_is_spouse_at_home_of_is_in
--- Field: IsSpouseAtHomeOfPaths.IsSpouseAtHomeOfIsIn
+-- calc_spouse_home_paths_spouse_home_is_in
+-- Field: SpouseHomePaths.SpouseHomeIsIn
 -- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: IsSpouseAtHomeOfIsIn from related Reasoning
+-- Lookup: SpouseHomeIsIn from related Reasoning
 
 
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_paths_is_spouse_at_home_of_is_in(p_is_spouse_at_home_of_paths_id TEXT)
+CREATE OR REPLACE FUNCTION calc_spouse_home_paths_spouse_home_is_in(p_spouse_home_paths_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (SELECT is_spouse_at_home_of_is_in::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM is_spouse_at_home_of_paths WHERE is_spouse_at_home_of_paths_id = p_is_spouse_at_home_of_paths_id));
+  SELECT (SELECT spouse_home_is_in::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM spouse_home_paths WHERE spouse_home_paths_id = p_spouse_home_paths_id));
 $$ LANGUAGE sql STABLE;
 
--- calc_is_spouse_at_home_of_paths_makes_home_with_is_in
--- Field: IsSpouseAtHomeOfPaths.MakesHomeWithIsIn
+-- calc_spouse_home_paths_home_with_is_in
+-- Field: SpouseHomePaths.HomeWithIsIn
 -- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: MakesHomeWithIsIn from related Reasoning
+-- Lookup: HomeWithIsIn from related Reasoning
 
 
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_paths_makes_home_with_is_in(p_is_spouse_at_home_of_paths_id TEXT)
+CREATE OR REPLACE FUNCTION calc_spouse_home_paths_home_with_is_in(p_spouse_home_paths_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (SELECT makes_home_with_is_in::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM is_spouse_at_home_of_paths WHERE is_spouse_at_home_of_paths_id = p_is_spouse_at_home_of_paths_id));
+  SELECT (SELECT home_with_is_in::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM spouse_home_paths WHERE spouse_home_paths_id = p_spouse_home_paths_id));
 $$ LANGUAGE sql STABLE;
 
--- calc_is_spouse_at_home_of_paths_subproperty_is_on
--- Field: IsSpouseAtHomeOfPaths.SubpropertyIsOn
+-- calc_spouse_home_paths_subproperty_is_on
+-- Field: SpouseHomePaths.SubpropertyIsOn
 -- Type: lookup | DataType: boolean | Returns: BOOLEAN
 -- Lookup: SubpropertyIsOn from related Reasoning
 
 
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_paths_subproperty_is_on(p_is_spouse_at_home_of_paths_id TEXT)
+CREATE OR REPLACE FUNCTION calc_spouse_home_paths_subproperty_is_on(p_spouse_home_paths_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (SELECT subproperty_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM is_spouse_at_home_of_paths WHERE is_spouse_at_home_of_paths_id = p_is_spouse_at_home_of_paths_id));
+  SELECT (SELECT subproperty_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM spouse_home_paths WHERE spouse_home_paths_id = p_spouse_home_paths_id));
 $$ LANGUAGE sql STABLE;
 
--- calc_is_spouse_at_home_of_paths_path_start_label
--- Field: IsSpouseAtHomeOfPaths.PathStartLabel
+-- calc_spouse_home_paths_path_start_label
+-- Field: SpouseHomePaths.PathStartLabel
 -- Type: lookup | DataType: string | Returns: TEXT
 -- Lookup: SubjectLabel from related IsSpouseOfLinks
 
 
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_paths_path_start_label(p_is_spouse_at_home_of_paths_id TEXT)
+CREATE OR REPLACE FUNCTION calc_spouse_home_paths_path_start_label(p_spouse_home_paths_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT calc_is_spouse_of_links_subject_label(is_spouse_of_links_id) FROM is_spouse_of_links WHERE is_spouse_of_links_id = (SELECT upper FROM is_spouse_at_home_of_paths WHERE is_spouse_at_home_of_paths_id = p_is_spouse_at_home_of_paths_id));
+  SELECT (SELECT calc_is_spouse_of_links_subject_label(is_spouse_of_links_id) FROM is_spouse_of_links WHERE is_spouse_of_links_id = (SELECT upper FROM spouse_home_paths WHERE spouse_home_paths_id = p_spouse_home_paths_id));
 $$ LANGUAGE sql STABLE;
 
--- calc_is_spouse_at_home_of_paths_path_end_label
--- Field: IsSpouseAtHomeOfPaths.PathEndLabel
+-- calc_spouse_home_paths_path_end_label
+-- Field: SpouseHomePaths.PathEndLabel
 -- Type: lookup | DataType: string | Returns: TEXT
 -- Lookup: ObjectLabel from related IsSpouseOfLinks
 
 
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_paths_path_end_label(p_is_spouse_at_home_of_paths_id TEXT)
+CREATE OR REPLACE FUNCTION calc_spouse_home_paths_path_end_label(p_spouse_home_paths_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT calc_is_spouse_of_links_object_label(is_spouse_of_links_id) FROM is_spouse_of_links WHERE is_spouse_of_links_id = (SELECT upper FROM is_spouse_at_home_of_paths WHERE is_spouse_at_home_of_paths_id = p_is_spouse_at_home_of_paths_id));
+  SELECT (SELECT calc_is_spouse_of_links_object_label(is_spouse_of_links_id) FROM is_spouse_of_links WHERE is_spouse_of_links_id = (SELECT upper FROM spouse_home_paths WHERE spouse_home_paths_id = p_spouse_home_paths_id));
 $$ LANGUAGE sql STABLE;
 
 -- get_is_spouse_of_links_is_stated
@@ -5236,54 +5236,230 @@ RETURNS BOOLEAN AS $$
   SELECT (SELECT is_stated FROM is_spouse_of_links WHERE is_spouse_of_links_id = p_is_spouse_of_links_id);
 $$ LANGUAGE sql STABLE;
 
--- calc_is_spouse_at_home_of_paths_name
--- Field: IsSpouseAtHomeOfPaths.Name
+-- calc_spouse_home_paths_name
+-- Field: SpouseHomePaths.Name
 -- Type: calculated | DataType: string | Returns: TEXT
 
 
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_paths_name(p_is_spouse_at_home_of_paths_id TEXT)
+CREATE OR REPLACE FUNCTION calc_spouse_home_paths_name(p_spouse_home_paths_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (CONCAT(calc_is_spouse_at_home_of_paths_path_start_label(p_is_spouse_at_home_of_paths_id), ' is a spouse at home of ', calc_is_spouse_at_home_of_paths_path_end_label(p_is_spouse_at_home_of_paths_id)))::text;
+  SELECT (CONCAT(calc_spouse_home_paths_path_start_label(p_spouse_home_paths_id), ' makes their home with their spouse ', calc_spouse_home_paths_path_end_label(p_spouse_home_paths_id)))::text;
 $$ LANGUAGE sql STABLE;
 
--- calc_is_spouse_at_home_of_paths_meets
--- Field: IsSpouseAtHomeOfPaths.Meets
+-- calc_spouse_home_paths_meets
+-- Field: SpouseHomePaths.Meets
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_paths_meets(p_is_spouse_at_home_of_paths_id TEXT)
+CREATE OR REPLACE FUNCTION calc_spouse_home_paths_meets(p_spouse_home_paths_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (COALESCE(calc_is_spouse_at_home_of_paths_path_start(p_is_spouse_at_home_of_paths_id), '') <> COALESCE(calc_is_spouse_at_home_of_paths_path_end(p_is_spouse_at_home_of_paths_id), ''))::boolean;
+  SELECT (COALESCE(calc_spouse_home_paths_path_start(p_spouse_home_paths_id), '') <> COALESCE(calc_spouse_home_paths_path_end(p_spouse_home_paths_id), ''))::boolean;
 $$ LANGUAGE sql STABLE;
 
--- calc_is_spouse_at_home_of_paths_holds
--- Field: IsSpouseAtHomeOfPaths.Holds
+-- calc_spouse_home_paths_holds
+-- Field: SpouseHomePaths.Holds
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_paths_holds(p_is_spouse_at_home_of_paths_id TEXT)
+CREATE OR REPLACE FUNCTION calc_spouse_home_paths_holds(p_spouse_home_paths_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_is_spouse_at_home_of_paths_meets(p_is_spouse_at_home_of_paths_id), FALSE) AND COALESCE(calc_is_spouse_at_home_of_paths_chain_is_on(p_is_spouse_at_home_of_paths_id), FALSE) AND COALESCE(calc_is_spouse_at_home_of_paths_upper_holds(p_is_spouse_at_home_of_paths_id), FALSE) AND COALESCE(calc_is_spouse_at_home_of_paths_start_is_has_no_home_stated(p_is_spouse_at_home_of_paths_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+  SELECT (CASE WHEN (COALESCE(calc_spouse_home_paths_meets(p_spouse_home_paths_id), FALSE) AND COALESCE(calc_spouse_home_paths_chain_is_on(p_spouse_home_paths_id), FALSE) AND COALESCE(calc_spouse_home_paths_upper_holds(p_spouse_home_paths_id), FALSE) AND COALESCE(calc_spouse_home_paths_start_is_has_no_home_stated(p_spouse_home_paths_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
--- calc_is_spouse_at_home_of_paths_is_spouse_at_home_of_holds
--- Field: IsSpouseAtHomeOfPaths.IsSpouseAtHomeOfHolds
+-- calc_spouse_home_paths_spouse_home_holds
+-- Field: SpouseHomePaths.SpouseHomeHolds
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_paths_is_spouse_at_home_of_holds(p_is_spouse_at_home_of_paths_id TEXT)
+CREATE OR REPLACE FUNCTION calc_spouse_home_paths_spouse_home_holds(p_spouse_home_paths_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_is_spouse_at_home_of_paths_holds(p_is_spouse_at_home_of_paths_id), FALSE) AND COALESCE(calc_is_spouse_at_home_of_paths_is_spouse_at_home_of_is_in(p_is_spouse_at_home_of_paths_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+  SELECT (CASE WHEN (COALESCE(calc_spouse_home_paths_holds(p_spouse_home_paths_id), FALSE) AND COALESCE(calc_spouse_home_paths_spouse_home_is_in(p_spouse_home_paths_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
--- calc_is_spouse_at_home_of_paths_makes_home_with_holds
--- Field: IsSpouseAtHomeOfPaths.MakesHomeWithHolds
+-- calc_spouse_home_paths_home_with_holds
+-- Field: SpouseHomePaths.HomeWithHolds
 -- Type: calculated | DataType: boolean | Returns: BOOLEAN
 
 
-CREATE OR REPLACE FUNCTION calc_is_spouse_at_home_of_paths_makes_home_with_holds(p_is_spouse_at_home_of_paths_id TEXT)
+CREATE OR REPLACE FUNCTION calc_spouse_home_paths_home_with_holds(p_spouse_home_paths_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_is_spouse_at_home_of_paths_holds(p_is_spouse_at_home_of_paths_id), FALSE) AND COALESCE(calc_is_spouse_at_home_of_paths_is_spouse_at_home_of_is_in(p_is_spouse_at_home_of_paths_id), FALSE) AND COALESCE(calc_is_spouse_at_home_of_paths_makes_home_with_is_in(p_is_spouse_at_home_of_paths_id), FALSE) AND COALESCE(calc_is_spouse_at_home_of_paths_subproperty_is_on(p_is_spouse_at_home_of_paths_id), FALSE) AND COALESCE(COALESCE(calc_is_spouse_at_home_of_paths_path_start(p_is_spouse_at_home_of_paths_id), '') <> COALESCE(calc_is_spouse_at_home_of_paths_path_end(p_is_spouse_at_home_of_paths_id), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+  SELECT (CASE WHEN (COALESCE(calc_spouse_home_paths_holds(p_spouse_home_paths_id), FALSE) AND COALESCE(calc_spouse_home_paths_home_with_is_in(p_spouse_home_paths_id), FALSE) AND COALESCE(calc_spouse_home_paths_spouse_home_is_in(p_spouse_home_paths_id), FALSE) AND COALESCE(calc_spouse_home_paths_subproperty_is_on(p_spouse_home_paths_id), FALSE) AND COALESCE(COALESCE(calc_spouse_home_paths_path_start(p_spouse_home_paths_id), '') <> COALESCE(calc_spouse_home_paths_path_end(p_spouse_home_paths_id), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_paths_path_start
+-- Field: ParentHomePaths.PathStart
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: Object from related IsParentOfLinks
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_paths_path_start(p_parent_home_paths_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT object::text FROM is_parent_of_links WHERE is_parent_of_links_id = (SELECT upper FROM parent_home_paths WHERE parent_home_paths_id = p_parent_home_paths_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_paths_path_end
+-- Field: ParentHomePaths.PathEnd
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: Subject from related IsParentOfLinks
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_paths_path_end(p_parent_home_paths_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT subject::text FROM is_parent_of_links WHERE is_parent_of_links_id = (SELECT upper FROM parent_home_paths WHERE parent_home_paths_id = p_parent_home_paths_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_paths_upper_holds
+-- Field: ParentHomePaths.UpperHolds
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: IsChildOfHoldsReversed from related IsParentOfLinks
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_paths_upper_holds(p_parent_home_paths_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT calc_is_parent_of_links_is_child_of_holds_reversed(is_parent_of_links_id) FROM is_parent_of_links WHERE is_parent_of_links_id = (SELECT upper FROM parent_home_paths WHERE parent_home_paths_id = p_parent_home_paths_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_paths_chain_is_on
+-- Field: ParentHomePaths.ChainIsOn
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: ChainIsOn from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_paths_chain_is_on(p_parent_home_paths_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT chain_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM parent_home_paths WHERE parent_home_paths_id = p_parent_home_paths_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_paths_start_is_child_at_home
+-- Field: ParentHomePaths.StartIsChildAtHome
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: IsChildAtHome from related Individuals
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_paths_start_is_child_at_home(p_parent_home_paths_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT calc_individuals_is_child_at_home(individual_id) FROM individuals WHERE individual_id = calc_parent_home_paths_path_start(p_parent_home_paths_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_paths_parent_home_is_in
+-- Field: ParentHomePaths.ParentHomeIsIn
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: ParentHomeIsIn from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_paths_parent_home_is_in(p_parent_home_paths_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT parent_home_is_in::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM parent_home_paths WHERE parent_home_paths_id = p_parent_home_paths_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_paths_home_with_is_in
+-- Field: ParentHomePaths.HomeWithIsIn
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: HomeWithIsIn from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_paths_home_with_is_in(p_parent_home_paths_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT home_with_is_in::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM parent_home_paths WHERE parent_home_paths_id = p_parent_home_paths_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_paths_subproperty_is_on
+-- Field: ParentHomePaths.SubpropertyIsOn
+-- Type: lookup | DataType: boolean | Returns: BOOLEAN
+-- Lookup: SubpropertyIsOn from related Reasoning
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_paths_subproperty_is_on(p_parent_home_paths_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT subproperty_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM parent_home_paths WHERE parent_home_paths_id = p_parent_home_paths_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_paths_path_start_label
+-- Field: ParentHomePaths.PathStartLabel
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: ObjectLabel from related IsParentOfLinks
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_paths_path_start_label(p_parent_home_paths_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT calc_is_parent_of_links_object_label(is_parent_of_links_id) FROM is_parent_of_links WHERE is_parent_of_links_id = (SELECT upper FROM parent_home_paths WHERE parent_home_paths_id = p_parent_home_paths_id));
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_paths_path_end_label
+-- Field: ParentHomePaths.PathEndLabel
+-- Type: lookup | DataType: string | Returns: TEXT
+-- Lookup: SubjectLabel from related IsParentOfLinks
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_paths_path_end_label(p_parent_home_paths_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT calc_is_parent_of_links_subject_label(is_parent_of_links_id) FROM is_parent_of_links WHERE is_parent_of_links_id = (SELECT upper FROM parent_home_paths WHERE parent_home_paths_id = p_parent_home_paths_id));
+$$ LANGUAGE sql STABLE;
+
+-- get_is_parent_of_links_is_stated
+-- Helper function: Get IsStated from IsParentOfLinks by IsParentOfLinksId
+-- Used for join-free cross-table references in aggregations
+CREATE OR REPLACE FUNCTION get_is_parent_of_links_is_stated(p_is_parent_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_stated FROM is_parent_of_links WHERE is_parent_of_links_id = p_is_parent_of_links_id);
+$$ LANGUAGE sql STABLE;
+
+-- get_is_parent_of_links_is_stated_as_inverse
+-- Helper function: Get IsStatedAsInverse from IsParentOfLinks by IsParentOfLinksId
+-- Used for join-free cross-table references in aggregations
+CREATE OR REPLACE FUNCTION get_is_parent_of_links_is_stated_as_inverse(p_is_parent_of_links_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (SELECT is_stated_as_inverse FROM is_parent_of_links WHERE is_parent_of_links_id = p_is_parent_of_links_id);
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_paths_name
+-- Field: ParentHomePaths.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_paths_name(p_parent_home_paths_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (CONCAT(calc_parent_home_paths_path_start_label(p_parent_home_paths_id), ' makes their home with their parent ', calc_parent_home_paths_path_end_label(p_parent_home_paths_id)))::text;
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_paths_meets
+-- Field: ParentHomePaths.Meets
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_paths_meets(p_parent_home_paths_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (COALESCE(calc_parent_home_paths_path_start(p_parent_home_paths_id), '') <> COALESCE(calc_parent_home_paths_path_end(p_parent_home_paths_id), ''))::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_paths_holds
+-- Field: ParentHomePaths.Holds
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_paths_holds(p_parent_home_paths_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(calc_parent_home_paths_meets(p_parent_home_paths_id), FALSE) AND COALESCE(calc_parent_home_paths_chain_is_on(p_parent_home_paths_id), FALSE) AND COALESCE(calc_parent_home_paths_upper_holds(p_parent_home_paths_id), FALSE) AND COALESCE(calc_parent_home_paths_start_is_child_at_home(p_parent_home_paths_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_paths_parent_home_holds
+-- Field: ParentHomePaths.ParentHomeHolds
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_paths_parent_home_holds(p_parent_home_paths_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(calc_parent_home_paths_holds(p_parent_home_paths_id), FALSE) AND COALESCE(calc_parent_home_paths_parent_home_is_in(p_parent_home_paths_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
+$$ LANGUAGE sql STABLE;
+
+-- calc_parent_home_paths_home_with_holds
+-- Field: ParentHomePaths.HomeWithHolds
+-- Type: calculated | DataType: boolean | Returns: BOOLEAN
+
+
+CREATE OR REPLACE FUNCTION calc_parent_home_paths_home_with_holds(p_parent_home_paths_id TEXT)
+RETURNS BOOLEAN AS $$
+  SELECT (CASE WHEN (COALESCE(calc_parent_home_paths_holds(p_parent_home_paths_id), FALSE) AND COALESCE(calc_parent_home_paths_home_with_is_in(p_parent_home_paths_id), FALSE) AND COALESCE(calc_parent_home_paths_parent_home_is_in(p_parent_home_paths_id), FALSE) AND COALESCE(calc_parent_home_paths_subproperty_is_on(p_parent_home_paths_id), FALSE) AND COALESCE(COALESCE(calc_parent_home_paths_path_start(p_parent_home_paths_id), '') <> COALESCE(calc_parent_home_paths_path_end(p_parent_home_paths_id), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
 -- calc_is_grandparent_of_paths_path_start
@@ -5407,22 +5583,6 @@ RETURNS TEXT AS $$
   SELECT (SELECT calc_is_parent_of_links_object_label(is_parent_of_links_id) FROM is_parent_of_links WHERE is_parent_of_links_id = (SELECT lower FROM is_grandparent_of_paths WHERE is_grandparent_of_paths_id = p_is_grandparent_of_paths_id));
 $$ LANGUAGE sql STABLE;
 
--- get_is_parent_of_links_is_stated
--- Helper function: Get IsStated from IsParentOfLinks by IsParentOfLinksId
--- Used for join-free cross-table references in aggregations
-CREATE OR REPLACE FUNCTION get_is_parent_of_links_is_stated(p_is_parent_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT is_stated FROM is_parent_of_links WHERE is_parent_of_links_id = p_is_parent_of_links_id);
-$$ LANGUAGE sql STABLE;
-
--- get_is_parent_of_links_is_stated_as_inverse
--- Helper function: Get IsStatedAsInverse from IsParentOfLinks by IsParentOfLinksId
--- Used for join-free cross-table references in aggregations
-CREATE OR REPLACE FUNCTION get_is_parent_of_links_is_stated_as_inverse(p_is_parent_of_links_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT is_stated_as_inverse FROM is_parent_of_links WHERE is_parent_of_links_id = p_is_parent_of_links_id);
-$$ LANGUAGE sql STABLE;
-
 -- calc_is_grandparent_of_paths_name
 -- Field: IsGrandparentOfPaths.Name
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -5463,186 +5623,26 @@ RETURNS BOOLEAN AS $$
   SELECT (CASE WHEN (COALESCE(calc_is_grandparent_of_paths_holds(p_is_grandparent_of_paths_id), FALSE) AND COALESCE(calc_is_grandparent_of_paths_is_grandparent_of_is_in(p_is_grandparent_of_paths_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
 $$ LANGUAGE sql STABLE;
 
--- calc_is_child_at_home_of_paths_path_start
--- Field: IsChildAtHomeOfPaths.PathStart
--- Type: lookup | DataType: string | Returns: TEXT
--- Lookup: Object from related IsParentOfLinks
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_paths_path_start(p_is_child_at_home_of_paths_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (SELECT object::text FROM is_parent_of_links WHERE is_parent_of_links_id = (SELECT upper FROM is_child_at_home_of_paths WHERE is_child_at_home_of_paths_id = p_is_child_at_home_of_paths_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_child_at_home_of_paths_path_end
--- Field: IsChildAtHomeOfPaths.PathEnd
--- Type: lookup | DataType: string | Returns: TEXT
--- Lookup: Subject from related IsParentOfLinks
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_paths_path_end(p_is_child_at_home_of_paths_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (SELECT subject::text FROM is_parent_of_links WHERE is_parent_of_links_id = (SELECT upper FROM is_child_at_home_of_paths WHERE is_child_at_home_of_paths_id = p_is_child_at_home_of_paths_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_child_at_home_of_paths_upper_holds
--- Field: IsChildAtHomeOfPaths.UpperHolds
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: IsChildOfHoldsReversed from related IsParentOfLinks
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_paths_upper_holds(p_is_child_at_home_of_paths_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT calc_is_parent_of_links_is_child_of_holds_reversed(is_parent_of_links_id) FROM is_parent_of_links WHERE is_parent_of_links_id = (SELECT upper FROM is_child_at_home_of_paths WHERE is_child_at_home_of_paths_id = p_is_child_at_home_of_paths_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_child_at_home_of_paths_chain_is_on
--- Field: IsChildAtHomeOfPaths.ChainIsOn
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: ChainIsOn from related Reasoning
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_paths_chain_is_on(p_is_child_at_home_of_paths_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT chain_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM is_child_at_home_of_paths WHERE is_child_at_home_of_paths_id = p_is_child_at_home_of_paths_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_child_at_home_of_paths_start_is_child_at_home
--- Field: IsChildAtHomeOfPaths.StartIsChildAtHome
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: IsChildAtHome from related Individuals
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_paths_start_is_child_at_home(p_is_child_at_home_of_paths_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT calc_individuals_is_child_at_home(individual_id) FROM individuals WHERE individual_id = calc_is_child_at_home_of_paths_path_start(p_is_child_at_home_of_paths_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_child_at_home_of_paths_is_child_at_home_of_is_in
--- Field: IsChildAtHomeOfPaths.IsChildAtHomeOfIsIn
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: IsChildAtHomeOfIsIn from related Reasoning
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_paths_is_child_at_home_of_is_in(p_is_child_at_home_of_paths_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT is_child_at_home_of_is_in::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM is_child_at_home_of_paths WHERE is_child_at_home_of_paths_id = p_is_child_at_home_of_paths_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_child_at_home_of_paths_makes_home_with_is_in
--- Field: IsChildAtHomeOfPaths.MakesHomeWithIsIn
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: MakesHomeWithIsIn from related Reasoning
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_paths_makes_home_with_is_in(p_is_child_at_home_of_paths_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT makes_home_with_is_in::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM is_child_at_home_of_paths WHERE is_child_at_home_of_paths_id = p_is_child_at_home_of_paths_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_child_at_home_of_paths_subproperty_is_on
--- Field: IsChildAtHomeOfPaths.SubpropertyIsOn
--- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: SubpropertyIsOn from related Reasoning
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_paths_subproperty_is_on(p_is_child_at_home_of_paths_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (SELECT subproperty_is_on::boolean FROM reasoning WHERE reasoning_id = (SELECT reasoning FROM is_child_at_home_of_paths WHERE is_child_at_home_of_paths_id = p_is_child_at_home_of_paths_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_child_at_home_of_paths_path_start_label
--- Field: IsChildAtHomeOfPaths.PathStartLabel
--- Type: lookup | DataType: string | Returns: TEXT
--- Lookup: ObjectLabel from related IsParentOfLinks
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_paths_path_start_label(p_is_child_at_home_of_paths_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (SELECT calc_is_parent_of_links_object_label(is_parent_of_links_id) FROM is_parent_of_links WHERE is_parent_of_links_id = (SELECT upper FROM is_child_at_home_of_paths WHERE is_child_at_home_of_paths_id = p_is_child_at_home_of_paths_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_child_at_home_of_paths_path_end_label
--- Field: IsChildAtHomeOfPaths.PathEndLabel
--- Type: lookup | DataType: string | Returns: TEXT
--- Lookup: SubjectLabel from related IsParentOfLinks
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_paths_path_end_label(p_is_child_at_home_of_paths_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (SELECT calc_is_parent_of_links_subject_label(is_parent_of_links_id) FROM is_parent_of_links WHERE is_parent_of_links_id = (SELECT upper FROM is_child_at_home_of_paths WHERE is_child_at_home_of_paths_id = p_is_child_at_home_of_paths_id));
-$$ LANGUAGE sql STABLE;
-
--- calc_is_child_at_home_of_paths_name
--- Field: IsChildAtHomeOfPaths.Name
--- Type: calculated | DataType: string | Returns: TEXT
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_paths_name(p_is_child_at_home_of_paths_id TEXT)
-RETURNS TEXT AS $$
-  SELECT (CONCAT(calc_is_child_at_home_of_paths_path_start_label(p_is_child_at_home_of_paths_id), ' is a child at home of ', calc_is_child_at_home_of_paths_path_end_label(p_is_child_at_home_of_paths_id)))::text;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_child_at_home_of_paths_meets
--- Field: IsChildAtHomeOfPaths.Meets
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_paths_meets(p_is_child_at_home_of_paths_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (COALESCE(calc_is_child_at_home_of_paths_path_start(p_is_child_at_home_of_paths_id), '') <> COALESCE(calc_is_child_at_home_of_paths_path_end(p_is_child_at_home_of_paths_id), ''))::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_child_at_home_of_paths_holds
--- Field: IsChildAtHomeOfPaths.Holds
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_paths_holds(p_is_child_at_home_of_paths_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_is_child_at_home_of_paths_meets(p_is_child_at_home_of_paths_id), FALSE) AND COALESCE(calc_is_child_at_home_of_paths_chain_is_on(p_is_child_at_home_of_paths_id), FALSE) AND COALESCE(calc_is_child_at_home_of_paths_upper_holds(p_is_child_at_home_of_paths_id), FALSE) AND COALESCE(calc_is_child_at_home_of_paths_start_is_child_at_home(p_is_child_at_home_of_paths_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_child_at_home_of_paths_is_child_at_home_of_holds
--- Field: IsChildAtHomeOfPaths.IsChildAtHomeOfHolds
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_paths_is_child_at_home_of_holds(p_is_child_at_home_of_paths_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_is_child_at_home_of_paths_holds(p_is_child_at_home_of_paths_id), FALSE) AND COALESCE(calc_is_child_at_home_of_paths_is_child_at_home_of_is_in(p_is_child_at_home_of_paths_id), FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
--- calc_is_child_at_home_of_paths_makes_home_with_holds
--- Field: IsChildAtHomeOfPaths.MakesHomeWithHolds
--- Type: calculated | DataType: boolean | Returns: BOOLEAN
-
-
-CREATE OR REPLACE FUNCTION calc_is_child_at_home_of_paths_makes_home_with_holds(p_is_child_at_home_of_paths_id TEXT)
-RETURNS BOOLEAN AS $$
-  SELECT (CASE WHEN (COALESCE(calc_is_child_at_home_of_paths_holds(p_is_child_at_home_of_paths_id), FALSE) AND COALESCE(calc_is_child_at_home_of_paths_is_child_at_home_of_is_in(p_is_child_at_home_of_paths_id), FALSE) AND COALESCE(calc_is_child_at_home_of_paths_makes_home_with_is_in(p_is_child_at_home_of_paths_id), FALSE) AND COALESCE(calc_is_child_at_home_of_paths_subproperty_is_on(p_is_child_at_home_of_paths_id), FALSE) AND COALESCE(COALESCE(calc_is_child_at_home_of_paths_path_start(p_is_child_at_home_of_paths_id), '') <> COALESCE(calc_is_child_at_home_of_paths_path_end(p_is_child_at_home_of_paths_id), ''), FALSE)) THEN TRUE ELSE NULL END)::boolean;
-$$ LANGUAGE sql STABLE;
-
 -- calc_lives_at_paths_path_start
 -- Field: LivesAtPaths.PathStart
 -- Type: lookup | DataType: string | Returns: TEXT
--- Lookup: Subject from related MakesHomeWithLinks
+-- Lookup: Subject from related HomeWithLinks
 
 
 CREATE OR REPLACE FUNCTION calc_lives_at_paths_path_start(p_lives_at_paths_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT subject::text FROM makes_home_with_links WHERE makes_home_with_links_id = (SELECT upper FROM lives_at_paths WHERE lives_at_paths_id = p_lives_at_paths_id));
+  SELECT (SELECT subject::text FROM home_with_links WHERE home_with_links_id = (SELECT upper FROM lives_at_paths WHERE lives_at_paths_id = p_lives_at_paths_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_lives_at_paths_middle
 -- Field: LivesAtPaths.Middle
 -- Type: lookup | DataType: string | Returns: TEXT
--- Lookup: Object from related MakesHomeWithLinks
+-- Lookup: Object from related HomeWithLinks
 
 
 CREATE OR REPLACE FUNCTION calc_lives_at_paths_middle(p_lives_at_paths_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT object::text FROM makes_home_with_links WHERE makes_home_with_links_id = (SELECT upper FROM lives_at_paths WHERE lives_at_paths_id = p_lives_at_paths_id));
+  SELECT (SELECT object::text FROM home_with_links WHERE home_with_links_id = (SELECT upper FROM lives_at_paths WHERE lives_at_paths_id = p_lives_at_paths_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_lives_at_paths_lower_start
@@ -5670,12 +5670,12 @@ $$ LANGUAGE sql STABLE;
 -- calc_lives_at_paths_upper_holds
 -- Field: LivesAtPaths.UpperHolds
 -- Type: lookup | DataType: boolean | Returns: BOOLEAN
--- Lookup: MakesHomeWithHolds from related MakesHomeWithLinks
+-- Lookup: HomeWithHolds from related HomeWithLinks
 
 
 CREATE OR REPLACE FUNCTION calc_lives_at_paths_upper_holds(p_lives_at_paths_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (SELECT calc_makes_home_with_links_makes_home_with_holds(makes_home_with_links_id) FROM makes_home_with_links WHERE makes_home_with_links_id = (SELECT upper FROM lives_at_paths WHERE lives_at_paths_id = p_lives_at_paths_id));
+  SELECT (SELECT calc_home_with_links_home_with_holds(home_with_links_id) FROM home_with_links WHERE home_with_links_id = (SELECT upper FROM lives_at_paths WHERE lives_at_paths_id = p_lives_at_paths_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_lives_at_paths_lower_holds
@@ -5714,23 +5714,23 @@ $$ LANGUAGE sql STABLE;
 -- calc_lives_at_paths_path_start_label
 -- Field: LivesAtPaths.PathStartLabel
 -- Type: lookup | DataType: string | Returns: TEXT
--- Lookup: SubjectLabel from related MakesHomeWithLinks
+-- Lookup: SubjectLabel from related HomeWithLinks
 
 
 CREATE OR REPLACE FUNCTION calc_lives_at_paths_path_start_label(p_lives_at_paths_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT calc_makes_home_with_links_subject_label(makes_home_with_links_id) FROM makes_home_with_links WHERE makes_home_with_links_id = (SELECT upper FROM lives_at_paths WHERE lives_at_paths_id = p_lives_at_paths_id));
+  SELECT (SELECT calc_home_with_links_subject_label(home_with_links_id) FROM home_with_links WHERE home_with_links_id = (SELECT upper FROM lives_at_paths WHERE lives_at_paths_id = p_lives_at_paths_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_lives_at_paths_middle_label
 -- Field: LivesAtPaths.MiddleLabel
 -- Type: lookup | DataType: string | Returns: TEXT
--- Lookup: ObjectLabel from related MakesHomeWithLinks
+-- Lookup: ObjectLabel from related HomeWithLinks
 
 
 CREATE OR REPLACE FUNCTION calc_lives_at_paths_middle_label(p_lives_at_paths_id TEXT)
 RETURNS TEXT AS $$
-  SELECT (SELECT calc_makes_home_with_links_object_label(makes_home_with_links_id) FROM makes_home_with_links WHERE makes_home_with_links_id = (SELECT upper FROM lives_at_paths WHERE lives_at_paths_id = p_lives_at_paths_id));
+  SELECT (SELECT calc_home_with_links_object_label(home_with_links_id) FROM home_with_links WHERE home_with_links_id = (SELECT upper FROM lives_at_paths WHERE lives_at_paths_id = p_lives_at_paths_id));
 $$ LANGUAGE sql STABLE;
 
 -- calc_lives_at_paths_path_end_label
@@ -5744,12 +5744,12 @@ RETURNS TEXT AS $$
   SELECT (SELECT calc_has_home_links_object_label(has_home_links_id) FROM has_home_links WHERE has_home_links_id = (SELECT lower FROM lives_at_paths WHERE lives_at_paths_id = p_lives_at_paths_id));
 $$ LANGUAGE sql STABLE;
 
--- get_makes_home_with_links_is_stated
--- Helper function: Get IsStated from MakesHomeWithLinks by MakesHomeWithLinksId
+-- get_home_with_links_is_stated
+-- Helper function: Get IsStated from HomeWithLinks by HomeWithLinksId
 -- Used for join-free cross-table references in aggregations
-CREATE OR REPLACE FUNCTION get_makes_home_with_links_is_stated(p_makes_home_with_links_id TEXT)
+CREATE OR REPLACE FUNCTION get_home_with_links_is_stated(p_home_with_links_id TEXT)
 RETURNS BOOLEAN AS $$
-  SELECT (SELECT is_stated FROM makes_home_with_links WHERE makes_home_with_links_id = p_makes_home_with_links_id);
+  SELECT (SELECT is_stated FROM home_with_links WHERE home_with_links_id = p_home_with_links_id);
 $$ LANGUAGE sql STABLE;
 
 -- get_has_home_links_is_stated
@@ -6011,9 +6011,9 @@ DROP VIEW IF EXISTS vw_erb_check_sources CASCADE;
 DROP VIEW IF EXISTS vw_erb_fact_sources CASCADE;
 DROP VIEW IF EXISTS vw_teaches_at_paths CASCADE;
 DROP VIEW IF EXISTS vw_lives_at_paths CASCADE;
-DROP VIEW IF EXISTS vw_is_child_at_home_of_paths CASCADE;
 DROP VIEW IF EXISTS vw_is_grandparent_of_paths CASCADE;
-DROP VIEW IF EXISTS vw_is_spouse_at_home_of_paths CASCADE;
+DROP VIEW IF EXISTS vw_parent_home_paths CASCADE;
+DROP VIEW IF EXISTS vw_spouse_home_paths CASCADE;
 DROP VIEW IF EXISTS vw_reasoning CASCADE;
 DROP VIEW IF EXISTS vw_vocabulary_links CASCADE;
 DROP VIEW IF EXISTS vw_vocabularies CASCADE;
@@ -6022,14 +6022,14 @@ DROP VIEW IF EXISTS vw_erb_fields CASCADE;
 DROP VIEW IF EXISTS vw_erb_tables CASCADE;
 DROP VIEW IF EXISTS vw_teaches_links CASCADE;
 DROP VIEW IF EXISTS vw_plays_at_links CASCADE;
-DROP VIEW IF EXISTS vw_makes_home_with_links CASCADE;
 DROP VIEW IF EXISTS vw_is_classmate_of_links CASCADE;
+DROP VIEW IF EXISTS vw_home_with_links CASCADE;
 DROP VIEW IF EXISTS vw_teaches_at_links CASCADE;
 DROP VIEW IF EXISTS vw_is_sibling_of_links CASCADE;
 DROP VIEW IF EXISTS vw_is_grandparent_of_links CASCADE;
+DROP VIEW IF EXISTS vw_spouse_home_links CASCADE;
+DROP VIEW IF EXISTS vw_parent_home_links CASCADE;
 DROP VIEW IF EXISTS vw_lives_at_links CASCADE;
-DROP VIEW IF EXISTS vw_is_spouse_at_home_of_links CASCADE;
-DROP VIEW IF EXISTS vw_is_child_at_home_of_links CASCADE;
 DROP VIEW IF EXISTS vw_is_ancestor_of_links CASCADE;
 DROP VIEW IF EXISTS vw_attends_links CASCADE;
 DROP VIEW IF EXISTS vw_is_spouse_of_links CASCADE;
@@ -6323,62 +6323,6 @@ SELECT
 FROM is_ancestor_of_links t;
 
 -- ----------------------------------------------------------------------------
--- vw_is_child_at_home_of_links: isChildAtHomeOf: one row per pair it links.
--- Combines base table columns with calculated/lookup/aggregation fields.
--- ----------------------------------------------------------------------------
-DROP VIEW IF EXISTS vw_is_child_at_home_of_links CASCADE;
-CREATE VIEW vw_is_child_at_home_of_links WITH (security_invoker = ON) AS
-SELECT
-  t.is_child_at_home_of_links_id,
-  calc_is_child_at_home_of_links_name(t.is_child_at_home_of_links_id) AS name,  -- The row in words.
-  t.subject,
-  t.object,
-  t.is_stated,
-  t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
-  calc_is_child_at_home_of_links_is_child_at_home_of_is_in(t.is_child_at_home_of_links_id) AS is_child_at_home_of_is_in,-- Whether isChildAtHomeOf is part of the ontology.
-  calc_is_child_at_home_of_links_is_child_at_home_of_stated_here(t.is_child_at_home_of_links_id) AS is_child_at_home_of_stated_here,-- TRUE when this row states isChildAtHomeOf from Subject to Object.
-  calc_is_child_at_home_of_links_is_child_at_home_of_from_is_chil(t.is_child_at_home_of_links_id) AS is_child_at_home_of_from_is_child_at_home_of_paths_count,-- How many rows of IsChildAtHomeOfPaths make isChildAtHomeOf true between this row's two ends.
-  calc_is_child_at_home_of_links_is_child_at_home_of_holds(t.is_child_at_home_of_links_id) AS is_child_at_home_of_holds,-- TRUE when isChildAtHomeOf holds from Subject to Object: stated here, or made true by a row of another table.
-  calc_is_child_at_home_of_links_makes_home_with_is_in(t.is_child_at_home_of_links_id) AS makes_home_with_is_in,-- Whether makesHomeWith is part of the ontology.
-  calc_is_child_at_home_of_links_subproperty_is_on(t.is_child_at_home_of_links_id) AS subproperty_is_on,-- Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of.
-  calc_is_child_at_home_of_links_makes_home_with_holds(t.is_child_at_home_of_links_id) AS makes_home_with_holds,-- TRUE when this row makes makesHomeWith true from Subject to Object: stated, or concluded by the rules subproperty.
-  calc_is_child_at_home_of_links_is_child_at_home_of_is_concluded(t.is_child_at_home_of_links_id) AS is_child_at_home_of_is_concluded,-- TRUE when isChildAtHomeOf holds on this row and nobody stated it: a conclusion.
-  calc_is_child_at_home_of_links_subject_label(t.is_child_at_home_of_links_id) AS subject_label,-- The name of the individual the row begins at.
-  calc_is_child_at_home_of_links_object_label(t.is_child_at_home_of_links_id) AS object_label,-- The name of the individual the row ends at.
-  calc_is_child_at_home_of_links_is_child_at_home_of_is_stated_an(t.is_child_at_home_of_links_id) AS is_child_at_home_of_is_stated_and_in,-- TRUE when this row states isChildAtHomeOf and isChildAtHomeOf is part of the ontology.
-  calc_is_child_at_home_of_links_conclusion_count(t.is_child_at_home_of_links_id) AS conclusion_count,-- How many conclusions are counted on this row.
-  calc_is_child_at_home_of_links_stated_count(t.is_child_at_home_of_links_id) AS stated_count-- How many facts this row states.
-FROM is_child_at_home_of_links t;
-
--- ----------------------------------------------------------------------------
--- vw_is_spouse_at_home_of_links: isSpouseAtHomeOf: one row per pair it links.
--- Combines base table columns with calculated/lookup/aggregation fields.
--- ----------------------------------------------------------------------------
-DROP VIEW IF EXISTS vw_is_spouse_at_home_of_links CASCADE;
-CREATE VIEW vw_is_spouse_at_home_of_links WITH (security_invoker = ON) AS
-SELECT
-  t.is_spouse_at_home_of_links_id,
-  calc_is_spouse_at_home_of_links_name(t.is_spouse_at_home_of_links_id) AS name,-- The row in words.
-  t.subject,
-  t.object,
-  t.is_stated,
-  t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
-  calc_is_spouse_at_home_of_links_is_spouse_at_home_of_is_in(t.is_spouse_at_home_of_links_id) AS is_spouse_at_home_of_is_in,-- Whether isSpouseAtHomeOf is part of the ontology.
-  calc_is_spouse_at_home_of_links_is_spouse_at_home_of_stated_her(t.is_spouse_at_home_of_links_id) AS is_spouse_at_home_of_stated_here,-- TRUE when this row states isSpouseAtHomeOf from Subject to Object.
-  calc_is_spouse_at_home_of_links_is_spouse_at_home_of_from_is_sp(t.is_spouse_at_home_of_links_id) AS is_spouse_at_home_of_from_is_spouse_at_home_of_paths_count,-- How many rows of IsSpouseAtHomeOfPaths make isSpouseAtHomeOf true between this row's two ends.
-  calc_is_spouse_at_home_of_links_is_spouse_at_home_of_holds(t.is_spouse_at_home_of_links_id) AS is_spouse_at_home_of_holds,-- TRUE when isSpouseAtHomeOf holds from Subject to Object: stated here, or made true by a row of another table.
-  calc_is_spouse_at_home_of_links_makes_home_with_is_in(t.is_spouse_at_home_of_links_id) AS makes_home_with_is_in,-- Whether makesHomeWith is part of the ontology.
-  calc_is_spouse_at_home_of_links_subproperty_is_on(t.is_spouse_at_home_of_links_id) AS subproperty_is_on,-- Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of.
-  calc_is_spouse_at_home_of_links_makes_home_with_holds(t.is_spouse_at_home_of_links_id) AS makes_home_with_holds,-- TRUE when this row makes makesHomeWith true from Subject to Object: stated, or concluded by the rules subproperty.
-  calc_is_spouse_at_home_of_links_is_spouse_at_home_of_is_conclud(t.is_spouse_at_home_of_links_id) AS is_spouse_at_home_of_is_concluded,-- TRUE when isSpouseAtHomeOf holds on this row and nobody stated it: a conclusion.
-  calc_is_spouse_at_home_of_links_subject_label(t.is_spouse_at_home_of_links_id) AS subject_label,-- The name of the individual the row begins at.
-  calc_is_spouse_at_home_of_links_object_label(t.is_spouse_at_home_of_links_id) AS object_label,-- The name of the individual the row ends at.
-  calc_is_spouse_at_home_of_links_is_spouse_at_home_of_is_stated_(t.is_spouse_at_home_of_links_id) AS is_spouse_at_home_of_is_stated_and_in,-- TRUE when this row states isSpouseAtHomeOf and isSpouseAtHomeOf is part of the ontology.
-  calc_is_spouse_at_home_of_links_conclusion_count(t.is_spouse_at_home_of_links_id) AS conclusion_count,-- How many conclusions are counted on this row.
-  calc_is_spouse_at_home_of_links_stated_count(t.is_spouse_at_home_of_links_id) AS stated_count-- How many facts this row states.
-FROM is_spouse_at_home_of_links t;
-
--- ----------------------------------------------------------------------------
 -- vw_lives_at_links: livesAt: one row per pair it links.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
@@ -6403,6 +6347,62 @@ SELECT
   calc_lives_at_links_conclusion_count(t.lives_at_links_id) AS conclusion_count,-- How many conclusions are counted on this row.
   calc_lives_at_links_stated_count(t.lives_at_links_id) AS stated_count         -- How many facts this row states.
 FROM lives_at_links t;
+
+-- ----------------------------------------------------------------------------
+-- vw_parent_home_links: parentHome: one row per pair it links.
+-- Combines base table columns with calculated/lookup/aggregation fields.
+-- ----------------------------------------------------------------------------
+DROP VIEW IF EXISTS vw_parent_home_links CASCADE;
+CREATE VIEW vw_parent_home_links WITH (security_invoker = ON) AS
+SELECT
+  t.parent_home_links_id,
+  calc_parent_home_links_name(t.parent_home_links_id) AS name,                  -- The row in words.
+  t.subject,
+  t.object,
+  t.is_stated,
+  t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
+  calc_parent_home_links_parent_home_is_in(t.parent_home_links_id) AS parent_home_is_in,-- Whether parentHome is part of the ontology.
+  calc_parent_home_links_parent_home_stated_here(t.parent_home_links_id) AS parent_home_stated_here,-- TRUE when this row states parentHome from Subject to Object.
+  calc_parent_home_links_parent_home_from_parent_home_paths_count(t.parent_home_links_id) AS parent_home_from_parent_home_paths_count,-- How many rows of ParentHomePaths make parentHome true between this row's two ends.
+  calc_parent_home_links_parent_home_holds(t.parent_home_links_id) AS parent_home_holds,-- TRUE when parentHome holds from Subject to Object: stated here, or made true by a row of another table.
+  calc_parent_home_links_home_with_is_in(t.parent_home_links_id) AS home_with_is_in,-- Whether homeWith is part of the ontology.
+  calc_parent_home_links_subproperty_is_on(t.parent_home_links_id) AS subproperty_is_on,-- Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of.
+  calc_parent_home_links_home_with_holds(t.parent_home_links_id) AS home_with_holds,-- TRUE when this row makes homeWith true from Subject to Object: stated, or concluded by the rules subproperty.
+  calc_parent_home_links_parent_home_is_concluded(t.parent_home_links_id) AS parent_home_is_concluded,-- TRUE when parentHome holds on this row and nobody stated it: a conclusion.
+  calc_parent_home_links_subject_label(t.parent_home_links_id) AS subject_label,-- The name of the individual the row begins at.
+  calc_parent_home_links_object_label(t.parent_home_links_id) AS object_label,  -- The name of the individual the row ends at.
+  calc_parent_home_links_parent_home_is_stated_and_in(t.parent_home_links_id) AS parent_home_is_stated_and_in,-- TRUE when this row states parentHome and parentHome is part of the ontology.
+  calc_parent_home_links_conclusion_count(t.parent_home_links_id) AS conclusion_count,-- How many conclusions are counted on this row.
+  calc_parent_home_links_stated_count(t.parent_home_links_id) AS stated_count   -- How many facts this row states.
+FROM parent_home_links t;
+
+-- ----------------------------------------------------------------------------
+-- vw_spouse_home_links: spouseHome: one row per pair it links.
+-- Combines base table columns with calculated/lookup/aggregation fields.
+-- ----------------------------------------------------------------------------
+DROP VIEW IF EXISTS vw_spouse_home_links CASCADE;
+CREATE VIEW vw_spouse_home_links WITH (security_invoker = ON) AS
+SELECT
+  t.spouse_home_links_id,
+  calc_spouse_home_links_name(t.spouse_home_links_id) AS name,                  -- The row in words.
+  t.subject,
+  t.object,
+  t.is_stated,
+  t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
+  calc_spouse_home_links_spouse_home_is_in(t.spouse_home_links_id) AS spouse_home_is_in,-- Whether spouseHome is part of the ontology.
+  calc_spouse_home_links_spouse_home_stated_here(t.spouse_home_links_id) AS spouse_home_stated_here,-- TRUE when this row states spouseHome from Subject to Object.
+  calc_spouse_home_links_spouse_home_from_spouse_home_paths_count(t.spouse_home_links_id) AS spouse_home_from_spouse_home_paths_count,-- How many rows of SpouseHomePaths make spouseHome true between this row's two ends.
+  calc_spouse_home_links_spouse_home_holds(t.spouse_home_links_id) AS spouse_home_holds,-- TRUE when spouseHome holds from Subject to Object: stated here, or made true by a row of another table.
+  calc_spouse_home_links_home_with_is_in(t.spouse_home_links_id) AS home_with_is_in,-- Whether homeWith is part of the ontology.
+  calc_spouse_home_links_subproperty_is_on(t.spouse_home_links_id) AS subproperty_is_on,-- Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of.
+  calc_spouse_home_links_home_with_holds(t.spouse_home_links_id) AS home_with_holds,-- TRUE when this row makes homeWith true from Subject to Object: stated, or concluded by the rules subproperty.
+  calc_spouse_home_links_spouse_home_is_concluded(t.spouse_home_links_id) AS spouse_home_is_concluded,-- TRUE when spouseHome holds on this row and nobody stated it: a conclusion.
+  calc_spouse_home_links_subject_label(t.spouse_home_links_id) AS subject_label,-- The name of the individual the row begins at.
+  calc_spouse_home_links_object_label(t.spouse_home_links_id) AS object_label,  -- The name of the individual the row ends at.
+  calc_spouse_home_links_spouse_home_is_stated_and_in(t.spouse_home_links_id) AS spouse_home_is_stated_and_in,-- TRUE when this row states spouseHome and spouseHome is part of the ontology.
+  calc_spouse_home_links_conclusion_count(t.spouse_home_links_id) AS conclusion_count,-- How many conclusions are counted on this row.
+  calc_spouse_home_links_stated_count(t.spouse_home_links_id) AS stated_count   -- How many facts this row states.
+FROM spouse_home_links t;
 
 -- ----------------------------------------------------------------------------
 -- vw_is_grandparent_of_links: isGrandparentOf: one row per pair it links.
@@ -6482,6 +6482,37 @@ SELECT
 FROM teaches_at_links t;
 
 -- ----------------------------------------------------------------------------
+-- vw_home_with_links: homeWith: one row per pair it links.
+-- Combines base table columns with calculated/lookup/aggregation fields.
+-- ----------------------------------------------------------------------------
+DROP VIEW IF EXISTS vw_home_with_links CASCADE;
+CREATE VIEW vw_home_with_links WITH (security_invoker = ON) AS
+SELECT
+  t.home_with_links_id,
+  calc_home_with_links_name(t.home_with_links_id) AS name,                      -- The row in words.
+  t.subject,
+  t.object,
+  t.is_stated,
+  t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
+  calc_home_with_links_home_with_is_in(t.home_with_links_id) AS home_with_is_in,-- Whether homeWith is part of the ontology.
+  calc_home_with_links_home_with_stated_here(t.home_with_links_id) AS home_with_stated_here,-- TRUE when this row states homeWith from Subject to Object.
+  calc_home_with_links_home_with_from_parent_home_links_count(t.home_with_links_id) AS home_with_from_parent_home_links_count,-- How many rows of ParentHomeLinks make homeWith true between this row's two ends.
+  calc_home_with_links_home_with_from_parent_home_paths_count(t.home_with_links_id) AS home_with_from_parent_home_paths_count,-- How many rows of ParentHomePaths make homeWith true between this row's two ends.
+  calc_home_with_links_home_with_from_spouse_home_links_count(t.home_with_links_id) AS home_with_from_spouse_home_links_count,-- How many rows of SpouseHomeLinks make homeWith true between this row's two ends.
+  calc_home_with_links_home_with_from_spouse_home_paths_count(t.home_with_links_id) AS home_with_from_spouse_home_paths_count,-- How many rows of SpouseHomePaths make homeWith true between this row's two ends.
+  calc_home_with_links_holds_directly(t.home_with_links_id) AS holds_directly,  -- TRUE when homeWith holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over.
+  calc_home_with_links_home_with_reach_count(t.home_with_links_id) AS home_with_reach_count,-- 1 when the closure of homeWith joins this row's two ends, by any number of links.
+  calc_home_with_links_transitive_is_on(t.home_with_links_id) AS transitive_is_on,-- Whether the rule is switched on. Transitive: a transitive property holds over any number of its links.
+  calc_home_with_links_home_with_holds(t.home_with_links_id) AS home_with_holds,-- TRUE when homeWith holds between this row's two ends: directly, or over any number of links when the Transitive rule is on.
+  calc_home_with_links_home_with_is_concluded(t.home_with_links_id) AS home_with_is_concluded,-- TRUE when homeWith holds on this row and nobody stated it: a conclusion.
+  calc_home_with_links_subject_label(t.home_with_links_id) AS subject_label,    -- The name of the individual the row begins at.
+  calc_home_with_links_object_label(t.home_with_links_id) AS object_label,      -- The name of the individual the row ends at.
+  calc_home_with_links_home_with_is_stated_and_in(t.home_with_links_id) AS home_with_is_stated_and_in,-- TRUE when this row states homeWith and homeWith is part of the ontology.
+  calc_home_with_links_conclusion_count(t.home_with_links_id) AS conclusion_count,-- How many conclusions are counted on this row.
+  calc_home_with_links_stated_count(t.home_with_links_id) AS stated_count       -- How many facts this row states.
+FROM home_with_links t;
+
+-- ----------------------------------------------------------------------------
 -- vw_is_classmate_of_links: isClassmateOf: one row per pair it links.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
@@ -6507,37 +6538,6 @@ SELECT
   calc_is_classmate_of_links_conclusion_count(t.is_classmate_of_links_id) AS conclusion_count,-- How many conclusions are counted on this row.
   calc_is_classmate_of_links_stated_count(t.is_classmate_of_links_id) AS stated_count-- How many facts this row states.
 FROM is_classmate_of_links t;
-
--- ----------------------------------------------------------------------------
--- vw_makes_home_with_links: makesHomeWith: one row per pair it links.
--- Combines base table columns with calculated/lookup/aggregation fields.
--- ----------------------------------------------------------------------------
-DROP VIEW IF EXISTS vw_makes_home_with_links CASCADE;
-CREATE VIEW vw_makes_home_with_links WITH (security_invoker = ON) AS
-SELECT
-  t.makes_home_with_links_id,
-  calc_makes_home_with_links_name(t.makes_home_with_links_id) AS name,          -- The row in words.
-  t.subject,
-  t.object,
-  t.is_stated,
-  t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
-  calc_makes_home_with_links_makes_home_with_is_in(t.makes_home_with_links_id) AS makes_home_with_is_in,-- Whether makesHomeWith is part of the ontology.
-  calc_makes_home_with_links_makes_home_with_stated_here(t.makes_home_with_links_id) AS makes_home_with_stated_here,-- TRUE when this row states makesHomeWith from Subject to Object.
-  calc_makes_home_with_links_makes_home_with_from_is_chi_880b4273(t.makes_home_with_links_id) AS makes_home_with_from_is_child_at_home_of_links_count,-- How many rows of IsChildAtHomeOfLinks make makesHomeWith true between this row's two ends.
-  calc_makes_home_with_links_makes_home_with_from_is_chi_9e54a634(t.makes_home_with_links_id) AS makes_home_with_from_is_child_at_home_of_paths_count,-- How many rows of IsChildAtHomeOfPaths make makesHomeWith true between this row's two ends.
-  calc_makes_home_with_links_makes_home_with_from_is_spo_46268206(t.makes_home_with_links_id) AS makes_home_with_from_is_spouse_at_home_of_links_count,-- How many rows of IsSpouseAtHomeOfLinks make makesHomeWith true between this row's two ends.
-  calc_makes_home_with_links_makes_home_with_from_is_spo_f27b1f89(t.makes_home_with_links_id) AS makes_home_with_from_is_spouse_at_home_of_paths_count,-- How many rows of IsSpouseAtHomeOfPaths make makesHomeWith true between this row's two ends.
-  calc_makes_home_with_links_holds_directly(t.makes_home_with_links_id) AS holds_directly,-- TRUE when makesHomeWith holds between this row's two ends without the Transitive rule: stated, or concluded by the other rules. These are the links the closure runs over.
-  calc_makes_home_with_links_makes_home_with_reach_count(t.makes_home_with_links_id) AS makes_home_with_reach_count,-- 1 when the closure of makesHomeWith joins this row's two ends, by any number of links.
-  calc_makes_home_with_links_transitive_is_on(t.makes_home_with_links_id) AS transitive_is_on,-- Whether the rule is switched on. Transitive: a transitive property holds over any number of its links.
-  calc_makes_home_with_links_makes_home_with_holds(t.makes_home_with_links_id) AS makes_home_with_holds,-- TRUE when makesHomeWith holds between this row's two ends: directly, or over any number of links when the Transitive rule is on.
-  calc_makes_home_with_links_makes_home_with_is_concluded(t.makes_home_with_links_id) AS makes_home_with_is_concluded,-- TRUE when makesHomeWith holds on this row and nobody stated it: a conclusion.
-  calc_makes_home_with_links_subject_label(t.makes_home_with_links_id) AS subject_label,-- The name of the individual the row begins at.
-  calc_makes_home_with_links_object_label(t.makes_home_with_links_id) AS object_label,-- The name of the individual the row ends at.
-  calc_makes_home_with_links_makes_home_with_is_stated_and_in(t.makes_home_with_links_id) AS makes_home_with_is_stated_and_in,-- TRUE when this row states makesHomeWith and makesHomeWith is part of the ontology.
-  calc_makes_home_with_links_conclusion_count(t.makes_home_with_links_id) AS conclusion_count,-- How many conclusions are counted on this row.
-  calc_makes_home_with_links_stated_count(t.makes_home_with_links_id) AS stated_count-- How many facts this row states.
-FROM makes_home_with_links t;
 
 -- ----------------------------------------------------------------------------
 -- vw_plays_at_links: playsAt: one row per pair it links.
@@ -6713,19 +6713,19 @@ SELECT
   t.disjoint_is_on,                                                             -- Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction.
   t.attends_is_in,                                                              -- Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.has_home_is_in,                                                             -- Whether hasHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
+  t.home_with_is_in,                                                            -- Whether homeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.is_ancestor_of_is_in,                                                       -- Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
-  t.is_child_at_home_of_is_in,                                                  -- Whether isChildAtHomeOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.is_child_of_is_in,                                                          -- Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.is_classmate_of_is_in,                                                      -- Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.is_friend_of_is_in,                                                         -- Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.is_grandparent_of_is_in,                                                    -- Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.is_parent_of_is_in,                                                         -- Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.is_sibling_of_is_in,                                                        -- Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
-  t.is_spouse_at_home_of_is_in,                                                 -- Whether isSpouseAtHomeOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.is_spouse_of_is_in,                                                         -- Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.lives_at_is_in,                                                             -- Whether livesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
-  t.makes_home_with_is_in,                                                      -- Whether makesHomeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
+  t.parent_home_is_in,                                                          -- Whether parentHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.plays_at_is_in,                                                             -- Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
+  t.spouse_home_is_in,                                                          -- Whether spouseHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.teaches_is_in,                                                              -- Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.teaches_at_is_in,                                                           -- Whether teachesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
   t.bandstand_class_is_in,                                                      -- Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded.
@@ -6752,13 +6752,13 @@ SELECT
   calc_reasoning_attends_links_stated_count(t.reasoning_id) AS attends_links_stated_count,-- How many facts this row states, over every row of AttendsLinks.
   calc_reasoning_has_home_links_conclusion_count(t.reasoning_id) AS has_home_links_conclusion_count,-- How many conclusions are counted on this row, over every row of HasHomeLinks.
   calc_reasoning_has_home_links_stated_count(t.reasoning_id) AS has_home_links_stated_count,-- How many facts this row states, over every row of HasHomeLinks.
+  calc_reasoning_home_with_links_conclusion_count(t.reasoning_id) AS home_with_links_conclusion_count,-- How many conclusions are counted on this row, over every row of HomeWithLinks.
+  calc_reasoning_home_with_links_stated_count(t.reasoning_id) AS home_with_links_stated_count,-- How many facts this row states, over every row of HomeWithLinks.
   calc_reasoning_individuals_conclusion_count(t.reasoning_id) AS individuals_conclusion_count,-- How many conclusions are counted on this row, over every row of Individuals.
   calc_reasoning_individuals_contradiction_count(t.reasoning_id) AS individuals_contradiction_count,-- How many contradictions this row shows, over every row of Individuals.
   calc_reasoning_individuals_stated_count(t.reasoning_id) AS individuals_stated_count,-- How many facts this row states, over every row of Individuals.
   calc_reasoning_is_ancestor_of_links_conclusion_count(t.reasoning_id) AS is_ancestor_of_links_conclusion_count,-- How many conclusions are counted on this row, over every row of IsAncestorOfLinks.
   calc_reasoning_is_ancestor_of_links_stated_count(t.reasoning_id) AS is_ancestor_of_links_stated_count,-- How many facts this row states, over every row of IsAncestorOfLinks.
-  calc_reasoning_is_child_at_home_of_links_conclusion_count(t.reasoning_id) AS is_child_at_home_of_links_conclusion_count,-- How many conclusions are counted on this row, over every row of IsChildAtHomeOfLinks.
-  calc_reasoning_is_child_at_home_of_links_stated_count(t.reasoning_id) AS is_child_at_home_of_links_stated_count,-- How many facts this row states, over every row of IsChildAtHomeOfLinks.
   calc_reasoning_is_classmate_of_links_conclusion_count(t.reasoning_id) AS is_classmate_of_links_conclusion_count,-- How many conclusions are counted on this row, over every row of IsClassmateOfLinks.
   calc_reasoning_is_classmate_of_links_stated_count(t.reasoning_id) AS is_classmate_of_links_stated_count,-- How many facts this row states, over every row of IsClassmateOfLinks.
   calc_reasoning_is_friend_of_links_conclusion_count(t.reasoning_id) AS is_friend_of_links_conclusion_count,-- How many conclusions are counted on this row, over every row of IsFriendOfLinks.
@@ -6770,16 +6770,16 @@ SELECT
   calc_reasoning_is_parent_of_links_stated_count(t.reasoning_id) AS is_parent_of_links_stated_count,-- How many facts this row states, over every row of IsParentOfLinks.
   calc_reasoning_is_sibling_of_links_conclusion_count(t.reasoning_id) AS is_sibling_of_links_conclusion_count,-- How many conclusions are counted on this row, over every row of IsSiblingOfLinks.
   calc_reasoning_is_sibling_of_links_stated_count(t.reasoning_id) AS is_sibling_of_links_stated_count,-- How many facts this row states, over every row of IsSiblingOfLinks.
-  calc_reasoning_is_spouse_at_home_of_links_conclusion_count(t.reasoning_id) AS is_spouse_at_home_of_links_conclusion_count,-- How many conclusions are counted on this row, over every row of IsSpouseAtHomeOfLinks.
-  calc_reasoning_is_spouse_at_home_of_links_stated_count(t.reasoning_id) AS is_spouse_at_home_of_links_stated_count,-- How many facts this row states, over every row of IsSpouseAtHomeOfLinks.
   calc_reasoning_is_spouse_of_links_conclusion_count(t.reasoning_id) AS is_spouse_of_links_conclusion_count,-- How many conclusions are counted on this row, over every row of IsSpouseOfLinks.
   calc_reasoning_is_spouse_of_links_stated_count(t.reasoning_id) AS is_spouse_of_links_stated_count,-- How many facts this row states, over every row of IsSpouseOfLinks.
   calc_reasoning_lives_at_links_conclusion_count(t.reasoning_id) AS lives_at_links_conclusion_count,-- How many conclusions are counted on this row, over every row of LivesAtLinks.
   calc_reasoning_lives_at_links_stated_count(t.reasoning_id) AS lives_at_links_stated_count,-- How many facts this row states, over every row of LivesAtLinks.
-  calc_reasoning_makes_home_with_links_conclusion_count(t.reasoning_id) AS makes_home_with_links_conclusion_count,-- How many conclusions are counted on this row, over every row of MakesHomeWithLinks.
-  calc_reasoning_makes_home_with_links_stated_count(t.reasoning_id) AS makes_home_with_links_stated_count,-- How many facts this row states, over every row of MakesHomeWithLinks.
+  calc_reasoning_parent_home_links_conclusion_count(t.reasoning_id) AS parent_home_links_conclusion_count,-- How many conclusions are counted on this row, over every row of ParentHomeLinks.
+  calc_reasoning_parent_home_links_stated_count(t.reasoning_id) AS parent_home_links_stated_count,-- How many facts this row states, over every row of ParentHomeLinks.
   calc_reasoning_plays_at_links_conclusion_count(t.reasoning_id) AS plays_at_links_conclusion_count,-- How many conclusions are counted on this row, over every row of PlaysAtLinks.
   calc_reasoning_plays_at_links_stated_count(t.reasoning_id) AS plays_at_links_stated_count,-- How many facts this row states, over every row of PlaysAtLinks.
+  calc_reasoning_spouse_home_links_conclusion_count(t.reasoning_id) AS spouse_home_links_conclusion_count,-- How many conclusions are counted on this row, over every row of SpouseHomeLinks.
+  calc_reasoning_spouse_home_links_stated_count(t.reasoning_id) AS spouse_home_links_stated_count,-- How many facts this row states, over every row of SpouseHomeLinks.
   calc_reasoning_teaches_at_links_conclusion_count(t.reasoning_id) AS teaches_at_links_conclusion_count,-- How many conclusions are counted on this row, over every row of TeachesAtLinks.
   calc_reasoning_teaches_at_links_stated_count(t.reasoning_id) AS teaches_at_links_stated_count,-- How many facts this row states, over every row of TeachesAtLinks.
   calc_reasoning_teaches_links_conclusion_count(t.reasoning_id) AS teaches_links_conclusion_count,-- How many conclusions are counted on this row, over every row of TeachesLinks.
@@ -6806,31 +6806,58 @@ SELECT
 FROM reasoning t;
 
 -- ----------------------------------------------------------------------------
--- vw_is_spouse_at_home_of_paths: isSpouseAtHomeOf: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated.
+-- vw_spouse_home_paths: spouseHome: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
-DROP VIEW IF EXISTS vw_is_spouse_at_home_of_paths CASCADE;
-CREATE VIEW vw_is_spouse_at_home_of_paths WITH (security_invoker = ON) AS
+DROP VIEW IF EXISTS vw_spouse_home_paths CASCADE;
+CREATE VIEW vw_spouse_home_paths WITH (security_invoker = ON) AS
 SELECT
-  t.is_spouse_at_home_of_paths_id,                                              -- One way isSpouseAtHomeOf could follow: a row that makes isSpouseOf true, from a HasNoHomeStated.
-  calc_is_spouse_at_home_of_paths_name(t.is_spouse_at_home_of_paths_id) AS name,-- The row in words.
+  t.spouse_home_paths_id,                                                       -- One way spouseHome could follow: a row that makes isSpouseOf true, from a HasNoHomeStated.
+  calc_spouse_home_paths_name(t.spouse_home_paths_id) AS name,                  -- The row in words.
   t.upper,                                                                      -- The row that makes isSpouseOf true.
-  calc_is_spouse_at_home_of_paths_path_start(t.is_spouse_at_home_of_paths_id) AS path_start,-- Where the path begins: who the isSpouseOf fact is said of.
-  calc_is_spouse_at_home_of_paths_path_end(t.is_spouse_at_home_of_paths_id) AS path_end,-- Where the path ends: what the isSpouseOf fact links to.
-  calc_is_spouse_at_home_of_paths_upper_holds(t.is_spouse_at_home_of_paths_id) AS upper_holds,-- Whether the isSpouseOf fact holds.
+  calc_spouse_home_paths_path_start(t.spouse_home_paths_id) AS path_start,      -- Where the path begins: who the isSpouseOf fact is said of.
+  calc_spouse_home_paths_path_end(t.spouse_home_paths_id) AS path_end,          -- Where the path ends: what the isSpouseOf fact links to.
+  calc_spouse_home_paths_upper_holds(t.spouse_home_paths_id) AS upper_holds,    -- Whether the isSpouseOf fact holds.
   t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
-  calc_is_spouse_at_home_of_paths_meets(t.is_spouse_at_home_of_paths_id) AS meets,-- Whether the path does not come back to where it began.
-  calc_is_spouse_at_home_of_paths_chain_is_on(t.is_spouse_at_home_of_paths_id) AS chain_is_on,-- Whether the rule is switched on. Property chain: a property follows from one link then another.
-  calc_is_spouse_at_home_of_paths_start_is_has_no_home_stated(t.is_spouse_at_home_of_paths_id) AS start_is_has_no_home_stated,-- Whether the individual the path begins at (PathStart) is a HasNoHomeStated: the chain is from it.
-  calc_is_spouse_at_home_of_paths_holds(t.is_spouse_at_home_of_paths_id) AS holds,-- TRUE when this path makes isSpouseAtHomeOf true from PathStart to PathEnd: the isSpouseOf fact holds, it begins at a HasNoHomeStated, and the Property chain rule is on.
-  calc_is_spouse_at_home_of_paths_is_spouse_at_home_of_is_in(t.is_spouse_at_home_of_paths_id) AS is_spouse_at_home_of_is_in,-- Whether isSpouseAtHomeOf is part of the ontology.
-  calc_is_spouse_at_home_of_paths_is_spouse_at_home_of_holds(t.is_spouse_at_home_of_paths_id) AS is_spouse_at_home_of_holds,-- TRUE when this row states isSpouseAtHomeOf from PathStart to PathEnd.
-  calc_is_spouse_at_home_of_paths_makes_home_with_is_in(t.is_spouse_at_home_of_paths_id) AS makes_home_with_is_in,-- Whether makesHomeWith is part of the ontology.
-  calc_is_spouse_at_home_of_paths_subproperty_is_on(t.is_spouse_at_home_of_paths_id) AS subproperty_is_on,-- Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of.
-  calc_is_spouse_at_home_of_paths_makes_home_with_holds(t.is_spouse_at_home_of_paths_id) AS makes_home_with_holds,-- TRUE when this row makes makesHomeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty.
-  calc_is_spouse_at_home_of_paths_path_start_label(t.is_spouse_at_home_of_paths_id) AS path_start_label,-- The name of the individual the path begins at.
-  calc_is_spouse_at_home_of_paths_path_end_label(t.is_spouse_at_home_of_paths_id) AS path_end_label-- The name of the individual the path ends at.
-FROM is_spouse_at_home_of_paths t;
+  calc_spouse_home_paths_meets(t.spouse_home_paths_id) AS meets,                -- Whether the path does not come back to where it began.
+  calc_spouse_home_paths_chain_is_on(t.spouse_home_paths_id) AS chain_is_on,    -- Whether the rule is switched on. Property chain: a property follows from one link then another.
+  calc_spouse_home_paths_start_is_has_no_home_stated(t.spouse_home_paths_id) AS start_is_has_no_home_stated,-- Whether the individual the path begins at (PathStart) is a HasNoHomeStated: the chain is from it.
+  calc_spouse_home_paths_holds(t.spouse_home_paths_id) AS holds,                -- TRUE when this path makes spouseHome true from PathStart to PathEnd: the isSpouseOf fact holds, it begins at a HasNoHomeStated, and the Property chain rule is on.
+  calc_spouse_home_paths_spouse_home_is_in(t.spouse_home_paths_id) AS spouse_home_is_in,-- Whether spouseHome is part of the ontology.
+  calc_spouse_home_paths_spouse_home_holds(t.spouse_home_paths_id) AS spouse_home_holds,-- TRUE when this row states spouseHome from PathStart to PathEnd.
+  calc_spouse_home_paths_home_with_is_in(t.spouse_home_paths_id) AS home_with_is_in,-- Whether homeWith is part of the ontology.
+  calc_spouse_home_paths_subproperty_is_on(t.spouse_home_paths_id) AS subproperty_is_on,-- Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of.
+  calc_spouse_home_paths_home_with_holds(t.spouse_home_paths_id) AS home_with_holds,-- TRUE when this row makes homeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty.
+  calc_spouse_home_paths_path_start_label(t.spouse_home_paths_id) AS path_start_label,-- The name of the individual the path begins at.
+  calc_spouse_home_paths_path_end_label(t.spouse_home_paths_id) AS path_end_label-- The name of the individual the path ends at.
+FROM spouse_home_paths t;
+
+-- ----------------------------------------------------------------------------
+-- vw_parent_home_paths: parentHome: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome.
+-- Combines base table columns with calculated/lookup/aggregation fields.
+-- ----------------------------------------------------------------------------
+DROP VIEW IF EXISTS vw_parent_home_paths CASCADE;
+CREATE VIEW vw_parent_home_paths WITH (security_invoker = ON) AS
+SELECT
+  t.parent_home_paths_id,                                                       -- One way parentHome could follow: a row that makes isChildOf true, from a ChildAtHome.
+  calc_parent_home_paths_name(t.parent_home_paths_id) AS name,                  -- The row in words.
+  t.upper,                                                                      -- The row that makes isChildOf true.
+  calc_parent_home_paths_path_start(t.parent_home_paths_id) AS path_start,      -- Where the path begins: who the isChildOf fact is said of.
+  calc_parent_home_paths_path_end(t.parent_home_paths_id) AS path_end,          -- Where the path ends: what the isChildOf fact links to.
+  calc_parent_home_paths_upper_holds(t.parent_home_paths_id) AS upper_holds,    -- Whether the isChildOf fact holds.
+  t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
+  calc_parent_home_paths_meets(t.parent_home_paths_id) AS meets,                -- Whether the path does not come back to where it began.
+  calc_parent_home_paths_chain_is_on(t.parent_home_paths_id) AS chain_is_on,    -- Whether the rule is switched on. Property chain: a property follows from one link then another.
+  calc_parent_home_paths_start_is_child_at_home(t.parent_home_paths_id) AS start_is_child_at_home,-- Whether the individual the path begins at (PathStart) is a ChildAtHome: the chain is from it.
+  calc_parent_home_paths_holds(t.parent_home_paths_id) AS holds,                -- TRUE when this path makes parentHome true from PathStart to PathEnd: the isChildOf fact holds, it begins at a ChildAtHome, and the Property chain rule is on.
+  calc_parent_home_paths_parent_home_is_in(t.parent_home_paths_id) AS parent_home_is_in,-- Whether parentHome is part of the ontology.
+  calc_parent_home_paths_parent_home_holds(t.parent_home_paths_id) AS parent_home_holds,-- TRUE when this row states parentHome from PathStart to PathEnd.
+  calc_parent_home_paths_home_with_is_in(t.parent_home_paths_id) AS home_with_is_in,-- Whether homeWith is part of the ontology.
+  calc_parent_home_paths_subproperty_is_on(t.parent_home_paths_id) AS subproperty_is_on,-- Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of.
+  calc_parent_home_paths_home_with_holds(t.parent_home_paths_id) AS home_with_holds,-- TRUE when this row makes homeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty.
+  calc_parent_home_paths_path_start_label(t.parent_home_paths_id) AS path_start_label,-- The name of the individual the path begins at.
+  calc_parent_home_paths_path_end_label(t.parent_home_paths_id) AS path_end_label-- The name of the individual the path ends at.
+FROM parent_home_paths t;
 
 -- ----------------------------------------------------------------------------
 -- vw_is_grandparent_of_paths: isGrandparentOf: every pair of rows that meet, a isParentOf fact then a isParentOf fact. A path holds when both do.
@@ -6861,48 +6888,21 @@ SELECT
 FROM is_grandparent_of_paths t;
 
 -- ----------------------------------------------------------------------------
--- vw_is_child_at_home_of_paths: isChildAtHomeOf: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome.
--- Combines base table columns with calculated/lookup/aggregation fields.
--- ----------------------------------------------------------------------------
-DROP VIEW IF EXISTS vw_is_child_at_home_of_paths CASCADE;
-CREATE VIEW vw_is_child_at_home_of_paths WITH (security_invoker = ON) AS
-SELECT
-  t.is_child_at_home_of_paths_id,                                               -- One way isChildAtHomeOf could follow: a row that makes isChildOf true, from a ChildAtHome.
-  calc_is_child_at_home_of_paths_name(t.is_child_at_home_of_paths_id) AS name,  -- The row in words.
-  t.upper,                                                                      -- The row that makes isChildOf true.
-  calc_is_child_at_home_of_paths_path_start(t.is_child_at_home_of_paths_id) AS path_start,-- Where the path begins: who the isChildOf fact is said of.
-  calc_is_child_at_home_of_paths_path_end(t.is_child_at_home_of_paths_id) AS path_end,-- Where the path ends: what the isChildOf fact links to.
-  calc_is_child_at_home_of_paths_upper_holds(t.is_child_at_home_of_paths_id) AS upper_holds,-- Whether the isChildOf fact holds.
-  t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
-  calc_is_child_at_home_of_paths_meets(t.is_child_at_home_of_paths_id) AS meets,-- Whether the path does not come back to where it began.
-  calc_is_child_at_home_of_paths_chain_is_on(t.is_child_at_home_of_paths_id) AS chain_is_on,-- Whether the rule is switched on. Property chain: a property follows from one link then another.
-  calc_is_child_at_home_of_paths_start_is_child_at_home(t.is_child_at_home_of_paths_id) AS start_is_child_at_home,-- Whether the individual the path begins at (PathStart) is a ChildAtHome: the chain is from it.
-  calc_is_child_at_home_of_paths_holds(t.is_child_at_home_of_paths_id) AS holds,-- TRUE when this path makes isChildAtHomeOf true from PathStart to PathEnd: the isChildOf fact holds, it begins at a ChildAtHome, and the Property chain rule is on.
-  calc_is_child_at_home_of_paths_is_child_at_home_of_is_in(t.is_child_at_home_of_paths_id) AS is_child_at_home_of_is_in,-- Whether isChildAtHomeOf is part of the ontology.
-  calc_is_child_at_home_of_paths_is_child_at_home_of_holds(t.is_child_at_home_of_paths_id) AS is_child_at_home_of_holds,-- TRUE when this row states isChildAtHomeOf from PathStart to PathEnd.
-  calc_is_child_at_home_of_paths_makes_home_with_is_in(t.is_child_at_home_of_paths_id) AS makes_home_with_is_in,-- Whether makesHomeWith is part of the ontology.
-  calc_is_child_at_home_of_paths_subproperty_is_on(t.is_child_at_home_of_paths_id) AS subproperty_is_on,-- Whether the rule is switched on. Subproperty: a fact of a property is a fact of each property it is a subproperty of.
-  calc_is_child_at_home_of_paths_makes_home_with_holds(t.is_child_at_home_of_paths_id) AS makes_home_with_holds,-- TRUE when this row makes makesHomeWith true from PathStart to PathEnd: stated, or concluded by the rules subproperty.
-  calc_is_child_at_home_of_paths_path_start_label(t.is_child_at_home_of_paths_id) AS path_start_label,-- The name of the individual the path begins at.
-  calc_is_child_at_home_of_paths_path_end_label(t.is_child_at_home_of_paths_id) AS path_end_label-- The name of the individual the path ends at.
-FROM is_child_at_home_of_paths t;
-
--- ----------------------------------------------------------------------------
--- vw_lives_at_paths: livesAt: every pair of rows that meet, a makesHomeWith fact then a hasHome fact. A path holds when both do.
+-- vw_lives_at_paths: livesAt: every pair of rows that meet, a homeWith fact then a hasHome fact. A path holds when both do.
 -- Combines base table columns with calculated/lookup/aggregation fields.
 -- ----------------------------------------------------------------------------
 DROP VIEW IF EXISTS vw_lives_at_paths CASCADE;
 CREATE VIEW vw_lives_at_paths WITH (security_invoker = ON) AS
 SELECT
-  t.lives_at_paths_id,                                                          -- One way livesAt could follow: a row that makes makesHomeWith true, then a row that makes hasHome true.
+  t.lives_at_paths_id,                                                          -- One way livesAt could follow: a row that makes homeWith true, then a row that makes hasHome true.
   calc_lives_at_paths_name(t.lives_at_paths_id) AS name,                        -- The row in words.
-  t.upper,                                                                      -- The row that makes makesHomeWith true.
+  t.upper,                                                                      -- The row that makes homeWith true.
   t.lower,                                                                      -- The row that makes hasHome true.
-  calc_lives_at_paths_path_start(t.lives_at_paths_id) AS path_start,            -- Where the path begins: who the makesHomeWith fact is said of.
-  calc_lives_at_paths_middle(t.lives_at_paths_id) AS middle,                    -- Where the makesHomeWith fact ends.
+  calc_lives_at_paths_path_start(t.lives_at_paths_id) AS path_start,            -- Where the path begins: who the homeWith fact is said of.
+  calc_lives_at_paths_middle(t.lives_at_paths_id) AS middle,                    -- Where the homeWith fact ends.
   calc_lives_at_paths_lower_start(t.lives_at_paths_id) AS lower_start,          -- Where the hasHome fact begins.
   calc_lives_at_paths_path_end(t.lives_at_paths_id) AS path_end,                -- Where the path ends: what the hasHome fact links to.
-  calc_lives_at_paths_upper_holds(t.lives_at_paths_id) AS upper_holds,          -- Whether the makesHomeWith fact holds.
+  calc_lives_at_paths_upper_holds(t.lives_at_paths_id) AS upper_holds,          -- Whether the homeWith fact holds.
   calc_lives_at_paths_lower_holds(t.lives_at_paths_id) AS lower_holds,          -- Whether the hasHome fact holds.
   t.reasoning,                                                                  -- The row of Reasoning this row reads its switches from.
   calc_lives_at_paths_meets(t.lives_at_paths_id) AS meets,                      -- Whether the first fact ends where the second begins, and the path does not come back to where it began.
@@ -7078,17 +7078,17 @@ SELECT from_id, to_id, hop_distance, is_inferred FROM vw_is_ancestor_of_links_cl
 
 
 -- ----------------------------------------------------------------------------
--- vw_makes_home_with_links_closure_where_holds_directly: The transitive closure of makesHomeWith: every pair joined by one or more direct links.
--- Cycle-safe transitive closure of makes_home_with_links(subject -> object) [junction edge table].
+-- vw_home_with_links_closure_where_holds_directly: The transitive closure of homeWith: every pair joined by one or more direct links.
+-- Cycle-safe transitive closure of home_with_links(subject -> object) [junction edge table].
 -- Columns: from_id, to_id, hop_distance (shortest derivation), is_inferred
 --          (TRUE iff no direct hop-1 edge asserts the pair).
 -- ----------------------------------------------------------------------------
-DROP VIEW IF EXISTS vw_makes_home_with_links_closure_where_holds_directly CASCADE;
-DROP VIEW IF EXISTS vw_makes_home_with_links_closure_where_holds_directly__compute CASCADE;
-CREATE VIEW vw_makes_home_with_links_closure_where_holds_directly__compute WITH (security_invoker = ON) AS
+DROP VIEW IF EXISTS vw_home_with_links_closure_where_holds_directly CASCADE;
+DROP VIEW IF EXISTS vw_home_with_links_closure_where_holds_directly__compute CASCADE;
+CREATE VIEW vw_home_with_links_closure_where_holds_directly__compute WITH (security_invoker = ON) AS
 WITH RECURSIVE edges AS (
     SELECT subject AS from_id, object AS to_id
-    FROM vw_makes_home_with_links
+    FROM vw_home_with_links
     -- Treat NULL and empty-string FKs as 'no edge' (the transpiler stores absent
     -- relationship values as '' rather than NULL, so both must be excluded).
     WHERE subject IS NOT NULL AND subject <> '' AND object IS NOT NULL AND object <> '' AND holds_directly IS TRUE
@@ -7128,14 +7128,14 @@ SELECT
 FROM closure cl
 GROUP BY cl.from_id, cl.to_id;
 
--- memo_closures: vw_makes_home_with_links_closure_where_holds_directly answers from erb_closure_makes_home_with_links_closure_where_holds_directly once erb_refresh_memos() has filled it (erb_memo_filled
+-- memo_closures: vw_home_with_links_closure_where_holds_directly answers from erb_closure_home_with_links_closure_where_holds_directly once erb_refresh_memos() has filled it (erb_memo_filled
 -- names it), and walks the edges itself until then. A write to a table the edges reach empties both.
 CREATE UNLOGGED TABLE IF NOT EXISTS erb_memo_filled (name TEXT PRIMARY KEY);
-CREATE UNLOGGED TABLE IF NOT EXISTS erb_closure_makes_home_with_links_closure_where_holds_directly (from_id TEXT NOT NULL, to_id TEXT NOT NULL, hop_distance INTEGER, is_inferred BOOLEAN, PRIMARY KEY (from_id, to_id));
-CREATE VIEW vw_makes_home_with_links_closure_where_holds_directly WITH (security_invoker = ON) AS
-SELECT from_id, to_id, hop_distance, is_inferred FROM erb_closure_makes_home_with_links_closure_where_holds_directly WHERE EXISTS (SELECT 1 FROM erb_memo_filled WHERE name = 'vw_makes_home_with_links_closure_where_holds_directly')
+CREATE UNLOGGED TABLE IF NOT EXISTS erb_closure_home_with_links_closure_where_holds_directly (from_id TEXT NOT NULL, to_id TEXT NOT NULL, hop_distance INTEGER, is_inferred BOOLEAN, PRIMARY KEY (from_id, to_id));
+CREATE VIEW vw_home_with_links_closure_where_holds_directly WITH (security_invoker = ON) AS
+SELECT from_id, to_id, hop_distance, is_inferred FROM erb_closure_home_with_links_closure_where_holds_directly WHERE EXISTS (SELECT 1 FROM erb_memo_filled WHERE name = 'vw_home_with_links_closure_where_holds_directly')
 UNION ALL
-SELECT from_id, to_id, hop_distance, is_inferred FROM vw_makes_home_with_links_closure_where_holds_directly__compute WHERE NOT EXISTS (SELECT 1 FROM erb_memo_filled WHERE name = 'vw_makes_home_with_links_closure_where_holds_directly');
+SELECT from_id, to_id, hop_distance, is_inferred FROM vw_home_with_links_closure_where_holds_directly__compute WHERE NOT EXISTS (SELECT 1 FROM erb_memo_filled WHERE name = 'vw_home_with_links_closure_where_holds_directly');
 
 
 -- ----------------------------------------------------------------------------

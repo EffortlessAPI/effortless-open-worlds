@@ -83,28 +83,6 @@ ALTER TABLE is_ancestor_of_links DROP CONSTRAINT IF EXISTS fk_is_ancestor_of_lin
 ALTER TABLE is_ancestor_of_links ADD CONSTRAINT fk_is_ancestor_of_links_reasoning
   FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
 
--- IsChildAtHomeOfLinks
-ALTER TABLE is_child_at_home_of_links DROP CONSTRAINT IF EXISTS fk_is_child_at_home_of_links_subject;
-ALTER TABLE is_child_at_home_of_links ADD CONSTRAINT fk_is_child_at_home_of_links_subject
-  FOREIGN KEY (subject) REFERENCES individuals (individual_id);
-ALTER TABLE is_child_at_home_of_links DROP CONSTRAINT IF EXISTS fk_is_child_at_home_of_links_object;
-ALTER TABLE is_child_at_home_of_links ADD CONSTRAINT fk_is_child_at_home_of_links_object
-  FOREIGN KEY (object) REFERENCES individuals (individual_id);
-ALTER TABLE is_child_at_home_of_links DROP CONSTRAINT IF EXISTS fk_is_child_at_home_of_links_reasoning;
-ALTER TABLE is_child_at_home_of_links ADD CONSTRAINT fk_is_child_at_home_of_links_reasoning
-  FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
-
--- IsSpouseAtHomeOfLinks
-ALTER TABLE is_spouse_at_home_of_links DROP CONSTRAINT IF EXISTS fk_is_spouse_at_home_of_links_subject;
-ALTER TABLE is_spouse_at_home_of_links ADD CONSTRAINT fk_is_spouse_at_home_of_links_subject
-  FOREIGN KEY (subject) REFERENCES individuals (individual_id);
-ALTER TABLE is_spouse_at_home_of_links DROP CONSTRAINT IF EXISTS fk_is_spouse_at_home_of_links_object;
-ALTER TABLE is_spouse_at_home_of_links ADD CONSTRAINT fk_is_spouse_at_home_of_links_object
-  FOREIGN KEY (object) REFERENCES individuals (individual_id);
-ALTER TABLE is_spouse_at_home_of_links DROP CONSTRAINT IF EXISTS fk_is_spouse_at_home_of_links_reasoning;
-ALTER TABLE is_spouse_at_home_of_links ADD CONSTRAINT fk_is_spouse_at_home_of_links_reasoning
-  FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
-
 -- LivesAtLinks
 ALTER TABLE lives_at_links DROP CONSTRAINT IF EXISTS fk_lives_at_links_subject;
 ALTER TABLE lives_at_links ADD CONSTRAINT fk_lives_at_links_subject
@@ -114,6 +92,28 @@ ALTER TABLE lives_at_links ADD CONSTRAINT fk_lives_at_links_object
   FOREIGN KEY (object) REFERENCES individuals (individual_id);
 ALTER TABLE lives_at_links DROP CONSTRAINT IF EXISTS fk_lives_at_links_reasoning;
 ALTER TABLE lives_at_links ADD CONSTRAINT fk_lives_at_links_reasoning
+  FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
+
+-- ParentHomeLinks
+ALTER TABLE parent_home_links DROP CONSTRAINT IF EXISTS fk_parent_home_links_subject;
+ALTER TABLE parent_home_links ADD CONSTRAINT fk_parent_home_links_subject
+  FOREIGN KEY (subject) REFERENCES individuals (individual_id);
+ALTER TABLE parent_home_links DROP CONSTRAINT IF EXISTS fk_parent_home_links_object;
+ALTER TABLE parent_home_links ADD CONSTRAINT fk_parent_home_links_object
+  FOREIGN KEY (object) REFERENCES individuals (individual_id);
+ALTER TABLE parent_home_links DROP CONSTRAINT IF EXISTS fk_parent_home_links_reasoning;
+ALTER TABLE parent_home_links ADD CONSTRAINT fk_parent_home_links_reasoning
+  FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
+
+-- SpouseHomeLinks
+ALTER TABLE spouse_home_links DROP CONSTRAINT IF EXISTS fk_spouse_home_links_subject;
+ALTER TABLE spouse_home_links ADD CONSTRAINT fk_spouse_home_links_subject
+  FOREIGN KEY (subject) REFERENCES individuals (individual_id);
+ALTER TABLE spouse_home_links DROP CONSTRAINT IF EXISTS fk_spouse_home_links_object;
+ALTER TABLE spouse_home_links ADD CONSTRAINT fk_spouse_home_links_object
+  FOREIGN KEY (object) REFERENCES individuals (individual_id);
+ALTER TABLE spouse_home_links DROP CONSTRAINT IF EXISTS fk_spouse_home_links_reasoning;
+ALTER TABLE spouse_home_links ADD CONSTRAINT fk_spouse_home_links_reasoning
   FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
 
 -- IsGrandparentOfLinks
@@ -149,6 +149,17 @@ ALTER TABLE teaches_at_links DROP CONSTRAINT IF EXISTS fk_teaches_at_links_reaso
 ALTER TABLE teaches_at_links ADD CONSTRAINT fk_teaches_at_links_reasoning
   FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
 
+-- HomeWithLinks
+ALTER TABLE home_with_links DROP CONSTRAINT IF EXISTS fk_home_with_links_subject;
+ALTER TABLE home_with_links ADD CONSTRAINT fk_home_with_links_subject
+  FOREIGN KEY (subject) REFERENCES individuals (individual_id);
+ALTER TABLE home_with_links DROP CONSTRAINT IF EXISTS fk_home_with_links_object;
+ALTER TABLE home_with_links ADD CONSTRAINT fk_home_with_links_object
+  FOREIGN KEY (object) REFERENCES individuals (individual_id);
+ALTER TABLE home_with_links DROP CONSTRAINT IF EXISTS fk_home_with_links_reasoning;
+ALTER TABLE home_with_links ADD CONSTRAINT fk_home_with_links_reasoning
+  FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
+
 -- IsClassmateOfLinks
 ALTER TABLE is_classmate_of_links DROP CONSTRAINT IF EXISTS fk_is_classmate_of_links_subject;
 ALTER TABLE is_classmate_of_links ADD CONSTRAINT fk_is_classmate_of_links_subject
@@ -158,17 +169,6 @@ ALTER TABLE is_classmate_of_links ADD CONSTRAINT fk_is_classmate_of_links_object
   FOREIGN KEY (object) REFERENCES individuals (individual_id);
 ALTER TABLE is_classmate_of_links DROP CONSTRAINT IF EXISTS fk_is_classmate_of_links_reasoning;
 ALTER TABLE is_classmate_of_links ADD CONSTRAINT fk_is_classmate_of_links_reasoning
-  FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
-
--- MakesHomeWithLinks
-ALTER TABLE makes_home_with_links DROP CONSTRAINT IF EXISTS fk_makes_home_with_links_subject;
-ALTER TABLE makes_home_with_links ADD CONSTRAINT fk_makes_home_with_links_subject
-  FOREIGN KEY (subject) REFERENCES individuals (individual_id);
-ALTER TABLE makes_home_with_links DROP CONSTRAINT IF EXISTS fk_makes_home_with_links_object;
-ALTER TABLE makes_home_with_links ADD CONSTRAINT fk_makes_home_with_links_object
-  FOREIGN KEY (object) REFERENCES individuals (individual_id);
-ALTER TABLE makes_home_with_links DROP CONSTRAINT IF EXISTS fk_makes_home_with_links_reasoning;
-ALTER TABLE makes_home_with_links ADD CONSTRAINT fk_makes_home_with_links_reasoning
   FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
 
 -- PlaysAtLinks
@@ -193,12 +193,20 @@ ALTER TABLE teaches_links DROP CONSTRAINT IF EXISTS fk_teaches_links_reasoning;
 ALTER TABLE teaches_links ADD CONSTRAINT fk_teaches_links_reasoning
   FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
 
--- IsSpouseAtHomeOfPaths
-ALTER TABLE is_spouse_at_home_of_paths DROP CONSTRAINT IF EXISTS fk_is_spouse_at_home_of_paths_upper;
-ALTER TABLE is_spouse_at_home_of_paths ADD CONSTRAINT fk_is_spouse_at_home_of_paths_upper
+-- SpouseHomePaths
+ALTER TABLE spouse_home_paths DROP CONSTRAINT IF EXISTS fk_spouse_home_paths_upper;
+ALTER TABLE spouse_home_paths ADD CONSTRAINT fk_spouse_home_paths_upper
   FOREIGN KEY (upper) REFERENCES is_spouse_of_links (is_spouse_of_links_id);
-ALTER TABLE is_spouse_at_home_of_paths DROP CONSTRAINT IF EXISTS fk_is_spouse_at_home_of_paths_reasoning;
-ALTER TABLE is_spouse_at_home_of_paths ADD CONSTRAINT fk_is_spouse_at_home_of_paths_reasoning
+ALTER TABLE spouse_home_paths DROP CONSTRAINT IF EXISTS fk_spouse_home_paths_reasoning;
+ALTER TABLE spouse_home_paths ADD CONSTRAINT fk_spouse_home_paths_reasoning
+  FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
+
+-- ParentHomePaths
+ALTER TABLE parent_home_paths DROP CONSTRAINT IF EXISTS fk_parent_home_paths_upper;
+ALTER TABLE parent_home_paths ADD CONSTRAINT fk_parent_home_paths_upper
+  FOREIGN KEY (upper) REFERENCES is_parent_of_links (is_parent_of_links_id);
+ALTER TABLE parent_home_paths DROP CONSTRAINT IF EXISTS fk_parent_home_paths_reasoning;
+ALTER TABLE parent_home_paths ADD CONSTRAINT fk_parent_home_paths_reasoning
   FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
 
 -- IsGrandparentOfPaths
@@ -212,18 +220,10 @@ ALTER TABLE is_grandparent_of_paths DROP CONSTRAINT IF EXISTS fk_is_grandparent_
 ALTER TABLE is_grandparent_of_paths ADD CONSTRAINT fk_is_grandparent_of_paths_reasoning
   FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
 
--- IsChildAtHomeOfPaths
-ALTER TABLE is_child_at_home_of_paths DROP CONSTRAINT IF EXISTS fk_is_child_at_home_of_paths_upper;
-ALTER TABLE is_child_at_home_of_paths ADD CONSTRAINT fk_is_child_at_home_of_paths_upper
-  FOREIGN KEY (upper) REFERENCES is_parent_of_links (is_parent_of_links_id);
-ALTER TABLE is_child_at_home_of_paths DROP CONSTRAINT IF EXISTS fk_is_child_at_home_of_paths_reasoning;
-ALTER TABLE is_child_at_home_of_paths ADD CONSTRAINT fk_is_child_at_home_of_paths_reasoning
-  FOREIGN KEY (reasoning) REFERENCES reasoning (reasoning_id);
-
 -- LivesAtPaths
 ALTER TABLE lives_at_paths DROP CONSTRAINT IF EXISTS fk_lives_at_paths_upper;
 ALTER TABLE lives_at_paths ADD CONSTRAINT fk_lives_at_paths_upper
-  FOREIGN KEY (upper) REFERENCES makes_home_with_links (makes_home_with_links_id);
+  FOREIGN KEY (upper) REFERENCES home_with_links (home_with_links_id);
 ALTER TABLE lives_at_paths DROP CONSTRAINT IF EXISTS fk_lives_at_paths_lower;
 ALTER TABLE lives_at_paths ADD CONSTRAINT fk_lives_at_paths_lower
   FOREIGN KEY (lower) REFERENCES has_home_links (has_home_links_id);

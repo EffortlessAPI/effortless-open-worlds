@@ -37388,34 +37388,6 @@ effortless-open-worlds:livesAt a effortless-open-worlds:Properties ;
     effortless-open-worlds:rangeClass effortless-open-worlds:House ;
     effortless-open-worlds:sortOrder 20 .
 
-effortless-open-worlds:makesHomeWith a effortless-open-worlds:Properties ;
-    erb:key "makesHomeWith" ;
-    effortless-open-worlds:propertyId "makesHomeWith" ;
-    effortless-open-worlds:label "makes their home with" ;
-    effortless-open-worlds:propertyKind "object" ;
-    effortless-open-worlds:isUserAddable false ;
-    effortless-open-worlds:hasOneCurrentValue false ;
-    effortless-open-worlds:isSymmetric false ;
-    effortless-open-worlds:isTransitive true ;
-    effortless-open-worlds:isOutOfOntology false ;
-    effortless-open-worlds:isCarried false ;
-    effortless-open-worlds:pickGroup "home" ;
-    effortless-open-worlds:sortOrder 21 .
-
-effortless-open-worlds:isChildAtHomeOf a effortless-open-worlds:Properties ;
-    erb:key "isChildAtHomeOf" ;
-    effortless-open-worlds:propertyId "isChildAtHomeOf" ;
-    effortless-open-worlds:label "is a child at home of" ;
-    effortless-open-worlds:propertyKind "object" ;
-    effortless-open-worlds:isUserAddable false ;
-    effortless-open-worlds:hasOneCurrentValue false ;
-    effortless-open-worlds:isSymmetric false ;
-    effortless-open-worlds:isTransitive false ;
-    effortless-open-worlds:isOutOfOntology false ;
-    effortless-open-worlds:isCarried false ;
-    effortless-open-worlds:pickGroup "home" ;
-    effortless-open-worlds:sortOrder 22 .
-
 effortless-open-worlds:houseNumber a effortless-open-worlds:Properties ;
     erb:key "houseNumber" ;
     effortless-open-worlds:propertyId "houseNumber" ;
@@ -37504,10 +37476,24 @@ effortless-open-worlds:teachesAt a effortless-open-worlds:Properties ;
     effortless-open-worlds:sortOrder 28 ;
     effortless-open-worlds:isAWorking false .
 
-effortless-open-worlds:isSpouseAtHomeOf a effortless-open-worlds:Properties ;
-    erb:key "isSpouseAtHomeOf" ;
-    effortless-open-worlds:propertyId "isSpouseAtHomeOf" ;
-    effortless-open-worlds:label "is a spouse at home of" ;
+effortless-open-worlds:homeWith a effortless-open-worlds:Properties ;
+    erb:key "homeWith" ;
+    effortless-open-worlds:propertyId "homeWith" ;
+    effortless-open-worlds:label "makes their home with" ;
+    effortless-open-worlds:propertyKind "object" ;
+    effortless-open-worlds:isUserAddable false ;
+    effortless-open-worlds:hasOneCurrentValue false ;
+    effortless-open-worlds:isSymmetric false ;
+    effortless-open-worlds:isTransitive true ;
+    effortless-open-worlds:isOutOfOntology false ;
+    effortless-open-worlds:isCarried false ;
+    effortless-open-worlds:pickGroup "home" ;
+    effortless-open-worlds:sortOrder 21 .
+
+effortless-open-worlds:spouseHome a effortless-open-worlds:Properties ;
+    erb:key "spouseHome" ;
+    effortless-open-worlds:propertyId "spouseHome" ;
+    effortless-open-worlds:label "makes their home with their spouse" ;
     effortless-open-worlds:propertyKind "object" ;
     effortless-open-worlds:isUserAddable false ;
     effortless-open-worlds:hasOneCurrentValue false ;
@@ -37517,6 +37503,20 @@ effortless-open-worlds:isSpouseAtHomeOf a effortless-open-worlds:Properties ;
     effortless-open-worlds:isCarried false ;
     effortless-open-worlds:pickGroup "home" ;
     effortless-open-worlds:sortOrder 29 .
+
+effortless-open-worlds:parentHome a effortless-open-worlds:Properties ;
+    erb:key "parentHome" ;
+    effortless-open-worlds:propertyId "parentHome" ;
+    effortless-open-worlds:label "makes their home with their parent" ;
+    effortless-open-worlds:propertyKind "object" ;
+    effortless-open-worlds:isUserAddable false ;
+    effortless-open-worlds:hasOneCurrentValue false ;
+    effortless-open-worlds:isSymmetric false ;
+    effortless-open-worlds:isTransitive false ;
+    effortless-open-worlds:isOutOfOntology false ;
+    effortless-open-worlds:isCarried false ;
+    effortless-open-worlds:pickGroup "home" ;
+    effortless-open-worlds:sortOrder 22 .
 
 # === Individuals: PropertyAxioms ===
 
@@ -37563,29 +37563,6 @@ effortless-open-worlds:subproperty-hasHome-livesAt a effortless-open-worlds:Prop
     effortless-open-worlds:property effortless-open-worlds:hasHome ;
     effortless-open-worlds:first effortless-open-worlds:livesAt .
 
-effortless-open-worlds:subproperty-isChildAtHomeOf-makesHomeWith a effortless-open-worlds:PropertyAxioms ;
-    erb:key "subproperty:isChildAtHomeOf~makesHomeWith" ;
-    effortless-open-worlds:propertyAxiomId "subproperty:isChildAtHomeOf~makesHomeWith" ;
-    effortless-open-worlds:kind effortless-open-worlds:FiringKinds-subproperty ;
-    effortless-open-worlds:property effortless-open-worlds:isChildAtHomeOf ;
-    effortless-open-worlds:first effortless-open-worlds:makesHomeWith .
-
-effortless-open-worlds:chain-isChildAtHomeOf a effortless-open-worlds:PropertyAxioms ;
-    erb:key "chain:isChildAtHomeOf" ;
-    effortless-open-worlds:propertyAxiomId "chain:isChildAtHomeOf" ;
-    effortless-open-worlds:kind effortless-open-worlds:FiringKinds-chain ;
-    effortless-open-worlds:property effortless-open-worlds:isChildAtHomeOf ;
-    effortless-open-worlds:first effortless-open-worlds:isChildOf ;
-    effortless-open-worlds:from "ChildAtHome" .
-
-effortless-open-worlds:chain-livesAt a effortless-open-worlds:PropertyAxioms ;
-    erb:key "chain:livesAt" ;
-    effortless-open-worlds:propertyAxiomId "chain:livesAt" ;
-    effortless-open-worlds:kind effortless-open-worlds:FiringKinds-chain ;
-    effortless-open-worlds:property effortless-open-worlds:livesAt ;
-    effortless-open-worlds:first effortless-open-worlds:makesHomeWith ;
-    effortless-open-worlds:second effortless-open-worlds:hasHome .
-
 effortless-open-worlds:chain-teachesAt a effortless-open-worlds:PropertyAxioms ;
     erb:key "chain:teachesAt" ;
     effortless-open-worlds:propertyAxiomId "chain:teachesAt" ;
@@ -37595,20 +37572,43 @@ effortless-open-worlds:chain-teachesAt a effortless-open-worlds:PropertyAxioms ;
     effortless-open-worlds:second effortless-open-worlds:attends ;
     effortless-open-worlds:isCarried true .
 
-effortless-open-worlds:chain-isSpouseAtHomeOf a effortless-open-worlds:PropertyAxioms ;
-    erb:key "chain:isSpouseAtHomeOf" ;
-    effortless-open-worlds:propertyAxiomId "chain:isSpouseAtHomeOf" ;
+effortless-open-worlds:subproperty-parentHome-homeWith a effortless-open-worlds:PropertyAxioms ;
+    erb:key "subproperty:parentHome~homeWith" ;
+    effortless-open-worlds:propertyAxiomId "subproperty:parentHome~homeWith" ;
+    effortless-open-worlds:kind effortless-open-worlds:FiringKinds-subproperty ;
+    effortless-open-worlds:property effortless-open-worlds:parentHome ;
+    effortless-open-worlds:first effortless-open-worlds:homeWith .
+
+effortless-open-worlds:chain-parentHome a effortless-open-worlds:PropertyAxioms ;
+    erb:key "chain:parentHome" ;
+    effortless-open-worlds:propertyAxiomId "chain:parentHome" ;
     effortless-open-worlds:kind effortless-open-worlds:FiringKinds-chain ;
-    effortless-open-worlds:property effortless-open-worlds:isSpouseAtHomeOf ;
+    effortless-open-worlds:property effortless-open-worlds:parentHome ;
+    effortless-open-worlds:first effortless-open-worlds:isChildOf ;
+    effortless-open-worlds:from "ChildAtHome" .
+
+effortless-open-worlds:chain-livesAt a effortless-open-worlds:PropertyAxioms ;
+    erb:key "chain:livesAt" ;
+    effortless-open-worlds:propertyAxiomId "chain:livesAt" ;
+    effortless-open-worlds:kind effortless-open-worlds:FiringKinds-chain ;
+    effortless-open-worlds:property effortless-open-worlds:livesAt ;
+    effortless-open-worlds:first effortless-open-worlds:homeWith ;
+    effortless-open-worlds:second effortless-open-worlds:hasHome .
+
+effortless-open-worlds:chain-spouseHome a effortless-open-worlds:PropertyAxioms ;
+    erb:key "chain:spouseHome" ;
+    effortless-open-worlds:propertyAxiomId "chain:spouseHome" ;
+    effortless-open-worlds:kind effortless-open-worlds:FiringKinds-chain ;
+    effortless-open-worlds:property effortless-open-worlds:spouseHome ;
     effortless-open-worlds:first effortless-open-worlds:isSpouseOf ;
     effortless-open-worlds:from "HasNoHomeStated" .
 
-effortless-open-worlds:subproperty-isSpouseAtHomeOf-makesHomeWith a effortless-open-worlds:PropertyAxioms ;
-    erb:key "subproperty:isSpouseAtHomeOf~makesHomeWith" ;
-    effortless-open-worlds:propertyAxiomId "subproperty:isSpouseAtHomeOf~makesHomeWith" ;
+effortless-open-worlds:subproperty-spouseHome-homeWith a effortless-open-worlds:PropertyAxioms ;
+    erb:key "subproperty:spouseHome~homeWith" ;
+    effortless-open-worlds:propertyAxiomId "subproperty:spouseHome~homeWith" ;
     effortless-open-worlds:kind effortless-open-worlds:FiringKinds-subproperty ;
-    effortless-open-worlds:property effortless-open-worlds:isSpouseAtHomeOf ;
-    effortless-open-worlds:first effortless-open-worlds:makesHomeWith .
+    effortless-open-worlds:property effortless-open-worlds:spouseHome ;
+    effortless-open-worlds:first effortless-open-worlds:homeWith .
 
 # === Individuals: RulebookTools ===
 

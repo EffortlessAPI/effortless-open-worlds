@@ -147,6 +147,20 @@ effortless-open-worlds-with-a-rulebook-underneath:link-hasHome a effortless-open
     effortless-open-worlds-with-a-rulebook-underneath:statedField "IsStated" ;
     effortless-open-worlds-with-a-rulebook-underneath:concludedField "HasHomeIsConcluded" .
 
+effortless-open-worlds-with-a-rulebook-underneath:link-homeWith a effortless-open-worlds-with-a-rulebook-underneath:ERBFactSources ;
+    erb:key "link:homeWith" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFactSourceId "link:homeWith" ;
+    effortless-open-worlds-with-a-rulebook-underneath:kind "link" ;
+    effortless-open-worlds-with-a-rulebook-underneath:term "homeWith" ;
+    effortless-open-worlds-with-a-rulebook-underneath:words "makes their home with" ;
+    effortless-open-worlds-with-a-rulebook-underneath:tableName "HomeWithLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subjectField "Subject" ;
+    effortless-open-worlds-with-a-rulebook-underneath:objectField "Object" ;
+    effortless-open-worlds-with-a-rulebook-underneath:holdsField "HomeWithHolds" ;
+    effortless-open-worlds-with-a-rulebook-underneath:statedField "IsStated" ;
+    effortless-open-worlds-with-a-rulebook-underneath:concludedField "HomeWithIsConcluded" ;
+    effortless-open-worlds-with-a-rulebook-underneath:rules "chain, subproperty, transitive" .
+
 effortless-open-worlds-with-a-rulebook-underneath:link-isAncestorOf a effortless-open-worlds-with-a-rulebook-underneath:ERBFactSources ;
     erb:key "link:isAncestorOf" ;
     effortless-open-worlds-with-a-rulebook-underneath:eRBFactSourceId "link:isAncestorOf" ;
@@ -160,20 +174,6 @@ effortless-open-worlds-with-a-rulebook-underneath:link-isAncestorOf a effortless
     effortless-open-worlds-with-a-rulebook-underneath:statedField "IsStated" ;
     effortless-open-worlds-with-a-rulebook-underneath:concludedField "IsAncestorOfIsConcluded" ;
     effortless-open-worlds-with-a-rulebook-underneath:rules "inverse, subproperty, transitive" .
-
-effortless-open-worlds-with-a-rulebook-underneath:link-isChildAtHomeOf a effortless-open-worlds-with-a-rulebook-underneath:ERBFactSources ;
-    erb:key "link:isChildAtHomeOf" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFactSourceId "link:isChildAtHomeOf" ;
-    effortless-open-worlds-with-a-rulebook-underneath:kind "link" ;
-    effortless-open-worlds-with-a-rulebook-underneath:term "isChildAtHomeOf" ;
-    effortless-open-worlds-with-a-rulebook-underneath:words "is a child at home of" ;
-    effortless-open-worlds-with-a-rulebook-underneath:tableName "IsChildAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:subjectField "Subject" ;
-    effortless-open-worlds-with-a-rulebook-underneath:objectField "Object" ;
-    effortless-open-worlds-with-a-rulebook-underneath:holdsField "IsChildAtHomeOfHolds" ;
-    effortless-open-worlds-with-a-rulebook-underneath:statedField "IsStated" ;
-    effortless-open-worlds-with-a-rulebook-underneath:concludedField "IsChildAtHomeOfIsConcluded" ;
-    effortless-open-worlds-with-a-rulebook-underneath:rules "chain" .
 
 effortless-open-worlds-with-a-rulebook-underneath:link-isChildOf a effortless-open-worlds-with-a-rulebook-underneath:ERBFactSources ;
     erb:key "link:isChildOf" ;
@@ -259,20 +259,6 @@ effortless-open-worlds-with-a-rulebook-underneath:link-isSiblingOf a effortless-
     effortless-open-worlds-with-a-rulebook-underneath:concludedField "IsSiblingOfIsConcluded" ;
     effortless-open-worlds-with-a-rulebook-underneath:rules "symmetric" .
 
-effortless-open-worlds-with-a-rulebook-underneath:link-isSpouseAtHomeOf a effortless-open-worlds-with-a-rulebook-underneath:ERBFactSources ;
-    erb:key "link:isSpouseAtHomeOf" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFactSourceId "link:isSpouseAtHomeOf" ;
-    effortless-open-worlds-with-a-rulebook-underneath:kind "link" ;
-    effortless-open-worlds-with-a-rulebook-underneath:term "isSpouseAtHomeOf" ;
-    effortless-open-worlds-with-a-rulebook-underneath:words "is a spouse at home of" ;
-    effortless-open-worlds-with-a-rulebook-underneath:tableName "IsSpouseAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:subjectField "Subject" ;
-    effortless-open-worlds-with-a-rulebook-underneath:objectField "Object" ;
-    effortless-open-worlds-with-a-rulebook-underneath:holdsField "IsSpouseAtHomeOfHolds" ;
-    effortless-open-worlds-with-a-rulebook-underneath:statedField "IsStated" ;
-    effortless-open-worlds-with-a-rulebook-underneath:concludedField "IsSpouseAtHomeOfIsConcluded" ;
-    effortless-open-worlds-with-a-rulebook-underneath:rules "chain" .
-
 effortless-open-worlds-with-a-rulebook-underneath:link-isSpouseOf a effortless-open-worlds-with-a-rulebook-underneath:ERBFactSources ;
     erb:key "link:isSpouseOf" ;
     effortless-open-worlds-with-a-rulebook-underneath:eRBFactSourceId "link:isSpouseOf" ;
@@ -301,19 +287,19 @@ effortless-open-worlds-with-a-rulebook-underneath:link-livesAt a effortless-open
     effortless-open-worlds-with-a-rulebook-underneath:concludedField "LivesAtIsConcluded" ;
     effortless-open-worlds-with-a-rulebook-underneath:rules "chain, subproperty" .
 
-effortless-open-worlds-with-a-rulebook-underneath:link-makesHomeWith a effortless-open-worlds-with-a-rulebook-underneath:ERBFactSources ;
-    erb:key "link:makesHomeWith" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFactSourceId "link:makesHomeWith" ;
+effortless-open-worlds-with-a-rulebook-underneath:link-parentHome a effortless-open-worlds-with-a-rulebook-underneath:ERBFactSources ;
+    erb:key "link:parentHome" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFactSourceId "link:parentHome" ;
     effortless-open-worlds-with-a-rulebook-underneath:kind "link" ;
-    effortless-open-worlds-with-a-rulebook-underneath:term "makesHomeWith" ;
-    effortless-open-worlds-with-a-rulebook-underneath:words "makes their home with" ;
-    effortless-open-worlds-with-a-rulebook-underneath:tableName "MakesHomeWithLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:term "parentHome" ;
+    effortless-open-worlds-with-a-rulebook-underneath:words "makes their home with their parent" ;
+    effortless-open-worlds-with-a-rulebook-underneath:tableName "ParentHomeLinks" ;
     effortless-open-worlds-with-a-rulebook-underneath:subjectField "Subject" ;
     effortless-open-worlds-with-a-rulebook-underneath:objectField "Object" ;
-    effortless-open-worlds-with-a-rulebook-underneath:holdsField "MakesHomeWithHolds" ;
+    effortless-open-worlds-with-a-rulebook-underneath:holdsField "ParentHomeHolds" ;
     effortless-open-worlds-with-a-rulebook-underneath:statedField "IsStated" ;
-    effortless-open-worlds-with-a-rulebook-underneath:concludedField "MakesHomeWithIsConcluded" ;
-    effortless-open-worlds-with-a-rulebook-underneath:rules "chain, subproperty, transitive" .
+    effortless-open-worlds-with-a-rulebook-underneath:concludedField "ParentHomeIsConcluded" ;
+    effortless-open-worlds-with-a-rulebook-underneath:rules "chain" .
 
 effortless-open-worlds-with-a-rulebook-underneath:link-playsAt a effortless-open-worlds-with-a-rulebook-underneath:ERBFactSources ;
     erb:key "link:playsAt" ;
@@ -327,6 +313,20 @@ effortless-open-worlds-with-a-rulebook-underneath:link-playsAt a effortless-open
     effortless-open-worlds-with-a-rulebook-underneath:holdsField "PlaysAtHolds" ;
     effortless-open-worlds-with-a-rulebook-underneath:statedField "IsStated" ;
     effortless-open-worlds-with-a-rulebook-underneath:concludedField "PlaysAtIsConcluded" .
+
+effortless-open-worlds-with-a-rulebook-underneath:link-spouseHome a effortless-open-worlds-with-a-rulebook-underneath:ERBFactSources ;
+    erb:key "link:spouseHome" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFactSourceId "link:spouseHome" ;
+    effortless-open-worlds-with-a-rulebook-underneath:kind "link" ;
+    effortless-open-worlds-with-a-rulebook-underneath:term "spouseHome" ;
+    effortless-open-worlds-with-a-rulebook-underneath:words "makes their home with their spouse" ;
+    effortless-open-worlds-with-a-rulebook-underneath:tableName "SpouseHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subjectField "Subject" ;
+    effortless-open-worlds-with-a-rulebook-underneath:objectField "Object" ;
+    effortless-open-worlds-with-a-rulebook-underneath:holdsField "SpouseHomeHolds" ;
+    effortless-open-worlds-with-a-rulebook-underneath:statedField "IsStated" ;
+    effortless-open-worlds-with-a-rulebook-underneath:concludedField "SpouseHomeIsConcluded" ;
+    effortless-open-worlds-with-a-rulebook-underneath:rules "chain" .
 
 effortless-open-worlds-with-a-rulebook-underneath:link-teaches a effortless-open-worlds-with-a-rulebook-underneath:ERBFactSources ;
     erb:key "link:teaches" ;
@@ -785,39 +785,39 @@ effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.IsSpouseOfHold
     effortless-open-worlds-with-a-rulebook-underneath:fieldName "IsSpouseOfHolds" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
-effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.Reasoning a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsSpouseAtHomeOfLinks.Reasoning" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsSpouseAtHomeOfLinks.Reasoning" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsSpouseAtHomeOfLinks" ;
+effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks.Reasoning a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "SpouseHomeLinks.Reasoning" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "SpouseHomeLinks.Reasoning" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "SpouseHomeLinks" ;
     effortless-open-worlds-with-a-rulebook-underneath:fieldName "Reasoning" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
-effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsIn a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsIn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsIn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsSpouseAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "IsSpouseAtHomeOfIsIn" ;
+effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks.SpouseHomeIsIn a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "SpouseHomeLinks.SpouseHomeIsIn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "SpouseHomeLinks.SpouseHomeIsIn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "SpouseHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "SpouseHomeIsIn" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
-effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfStatedHere a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfStatedHere" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfStatedHere" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsSpouseAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "IsSpouseAtHomeOfStatedHere" ;
+effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks.SpouseHomeStatedHere a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "SpouseHomeLinks.SpouseHomeStatedHere" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "SpouseHomeLinks.SpouseHomeStatedHere" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "SpouseHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "SpouseHomeStatedHere" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
-effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfFromIsSpouseAtHomeOfPathsCount a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfFromIsSpouseAtHomeOfPathsCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfFromIsSpouseAtHomeOfPathsCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsSpouseAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "IsSpouseAtHomeOfFromIsSpouseAtHomeOfPathsCount" ;
+effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks.SpouseHomeFromSpouseHomePathsCount a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "SpouseHomeLinks.SpouseHomeFromSpouseHomePathsCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "SpouseHomeLinks.SpouseHomeFromSpouseHomePathsCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "SpouseHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "SpouseHomeFromSpouseHomePathsCount" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
-effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfHolds a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfHolds" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfHolds" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsSpouseAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "IsSpouseAtHomeOfHolds" ;
+effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks.SpouseHomeHolds a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "SpouseHomeLinks.SpouseHomeHolds" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "SpouseHomeLinks.SpouseHomeHolds" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "SpouseHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "SpouseHomeHolds" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
 effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.Reasoning a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
@@ -1009,6 +1009,41 @@ effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.IsParentOfHold
     effortless-open-worlds-with-a-rulebook-underneath:fieldName "IsParentOfHolds" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
+effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks.Reasoning a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "ParentHomeLinks.Reasoning" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "ParentHomeLinks.Reasoning" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "ParentHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "Reasoning" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks.ParentHomeIsIn a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "ParentHomeLinks.ParentHomeIsIn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "ParentHomeLinks.ParentHomeIsIn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "ParentHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "ParentHomeIsIn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks.ParentHomeStatedHere a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "ParentHomeLinks.ParentHomeStatedHere" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "ParentHomeLinks.ParentHomeStatedHere" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "ParentHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "ParentHomeStatedHere" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks.ParentHomeFromParentHomePathsCount a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "ParentHomeLinks.ParentHomeFromParentHomePathsCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "ParentHomeLinks.ParentHomeFromParentHomePathsCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "ParentHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "ParentHomeFromParentHomePathsCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks.ParentHomeHolds a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "ParentHomeLinks.ParentHomeHolds" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "ParentHomeLinks.ParentHomeHolds" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "ParentHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "ParentHomeHolds" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
 effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks.Reasoning a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
     erb:key "IsGrandparentOfLinks.Reasoning" ;
     effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsGrandparentOfLinks.Reasoning" ;
@@ -1042,167 +1077,6 @@ effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks.IsGrandpa
     effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsGrandparentOfLinks.IsGrandparentOfHolds" ;
     effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsGrandparentOfLinks" ;
     effortless-open-worlds-with-a-rulebook-underneath:fieldName "IsGrandparentOfHolds" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.Reasoning a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsChildAtHomeOfLinks.Reasoning" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsChildAtHomeOfLinks.Reasoning" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsChildAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "Reasoning" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.IsChildAtHomeOfIsIn a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsChildAtHomeOfLinks.IsChildAtHomeOfIsIn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsChildAtHomeOfLinks.IsChildAtHomeOfIsIn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsChildAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "IsChildAtHomeOfIsIn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.IsChildAtHomeOfStatedHere a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsChildAtHomeOfLinks.IsChildAtHomeOfStatedHere" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsChildAtHomeOfLinks.IsChildAtHomeOfStatedHere" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsChildAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "IsChildAtHomeOfStatedHere" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.IsChildAtHomeOfFromIsChildAtHomeOfPathsCount a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsChildAtHomeOfLinks.IsChildAtHomeOfFromIsChildAtHomeOfPathsCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsChildAtHomeOfLinks.IsChildAtHomeOfFromIsChildAtHomeOfPathsCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsChildAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "IsChildAtHomeOfFromIsChildAtHomeOfPathsCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.IsChildAtHomeOfHolds a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsChildAtHomeOfLinks.IsChildAtHomeOfHolds" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsChildAtHomeOfLinks.IsChildAtHomeOfHolds" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsChildAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "IsChildAtHomeOfHolds" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.MakesHomeWithIsIn a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsChildAtHomeOfLinks.MakesHomeWithIsIn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsChildAtHomeOfLinks.MakesHomeWithIsIn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsChildAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "MakesHomeWithIsIn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.SubpropertyIsOn a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsChildAtHomeOfLinks.SubpropertyIsOn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsChildAtHomeOfLinks.SubpropertyIsOn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsChildAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "SubpropertyIsOn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.MakesHomeWithHolds a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsChildAtHomeOfLinks.MakesHomeWithHolds" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsChildAtHomeOfLinks.MakesHomeWithHolds" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsChildAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "MakesHomeWithHolds" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.MakesHomeWithIsIn a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsSpouseAtHomeOfLinks.MakesHomeWithIsIn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsSpouseAtHomeOfLinks.MakesHomeWithIsIn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsSpouseAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "MakesHomeWithIsIn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.SubpropertyIsOn a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsSpouseAtHomeOfLinks.SubpropertyIsOn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsSpouseAtHomeOfLinks.SubpropertyIsOn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsSpouseAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "SubpropertyIsOn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.MakesHomeWithHolds a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsSpouseAtHomeOfLinks.MakesHomeWithHolds" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsSpouseAtHomeOfLinks.MakesHomeWithHolds" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsSpouseAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "MakesHomeWithHolds" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.Reasoning a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "MakesHomeWithLinks.Reasoning" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "MakesHomeWithLinks.Reasoning" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "MakesHomeWithLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "Reasoning" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.MakesHomeWithIsIn a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "MakesHomeWithLinks.MakesHomeWithIsIn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "MakesHomeWithLinks.MakesHomeWithIsIn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "MakesHomeWithLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "MakesHomeWithIsIn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.MakesHomeWithStatedHere a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "MakesHomeWithLinks.MakesHomeWithStatedHere" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "MakesHomeWithLinks.MakesHomeWithStatedHere" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "MakesHomeWithLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "MakesHomeWithStatedHere" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.MakesHomeWithFromIsChildAtHomeOfLinksCount a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "MakesHomeWithLinks.MakesHomeWithFromIsChildAtHomeOfLinksCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "MakesHomeWithLinks.MakesHomeWithFromIsChildAtHomeOfLinksCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "MakesHomeWithLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "MakesHomeWithFromIsChildAtHomeOfLinksCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.MakesHomeWithFromIsChildAtHomeOfPathsCount a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "MakesHomeWithLinks.MakesHomeWithFromIsChildAtHomeOfPathsCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "MakesHomeWithLinks.MakesHomeWithFromIsChildAtHomeOfPathsCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "MakesHomeWithLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "MakesHomeWithFromIsChildAtHomeOfPathsCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.MakesHomeWithFromIsSpouseAtHomeOfLinksCount a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "MakesHomeWithLinks.MakesHomeWithFromIsSpouseAtHomeOfLinksCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "MakesHomeWithLinks.MakesHomeWithFromIsSpouseAtHomeOfLinksCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "MakesHomeWithLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "MakesHomeWithFromIsSpouseAtHomeOfLinksCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.MakesHomeWithFromIsSpouseAtHomeOfPathsCount a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "MakesHomeWithLinks.MakesHomeWithFromIsSpouseAtHomeOfPathsCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "MakesHomeWithLinks.MakesHomeWithFromIsSpouseAtHomeOfPathsCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "MakesHomeWithLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "MakesHomeWithFromIsSpouseAtHomeOfPathsCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.HoldsDirectly a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "MakesHomeWithLinks.HoldsDirectly" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "MakesHomeWithLinks.HoldsDirectly" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "MakesHomeWithLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "HoldsDirectly" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.MakesHomeWithClosure a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "MakesHomeWithLinks.MakesHomeWithClosure" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "MakesHomeWithLinks.MakesHomeWithClosure" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "MakesHomeWithLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "MakesHomeWithClosure" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.MakesHomeWithReachCount a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "MakesHomeWithLinks.MakesHomeWithReachCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "MakesHomeWithLinks.MakesHomeWithReachCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "MakesHomeWithLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "MakesHomeWithReachCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.TransitiveIsOn a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "MakesHomeWithLinks.TransitiveIsOn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "MakesHomeWithLinks.TransitiveIsOn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "MakesHomeWithLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "TransitiveIsOn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.MakesHomeWithHolds a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "MakesHomeWithLinks.MakesHomeWithHolds" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "MakesHomeWithLinks.MakesHomeWithHolds" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "MakesHomeWithLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "MakesHomeWithHolds" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
 effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.Reasoning a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
@@ -1287,6 +1161,132 @@ effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.IsAncestorOf
     effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsAncestorOfLinks.IsAncestorOfHolds" ;
     effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsAncestorOfLinks" ;
     effortless-open-worlds-with-a-rulebook-underneath:fieldName "IsAncestorOfHolds" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks.Reasoning a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "HomeWithLinks.Reasoning" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "HomeWithLinks.Reasoning" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "HomeWithLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "Reasoning" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks.HomeWithIsIn a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "HomeWithLinks.HomeWithIsIn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "HomeWithLinks.HomeWithIsIn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "HomeWithLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "HomeWithIsIn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks.HomeWithStatedHere a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "HomeWithLinks.HomeWithStatedHere" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "HomeWithLinks.HomeWithStatedHere" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "HomeWithLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "HomeWithStatedHere" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks.HomeWithIsIn a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "ParentHomeLinks.HomeWithIsIn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "ParentHomeLinks.HomeWithIsIn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "ParentHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "HomeWithIsIn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks.SubpropertyIsOn a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "ParentHomeLinks.SubpropertyIsOn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "ParentHomeLinks.SubpropertyIsOn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "ParentHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "SubpropertyIsOn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks.HomeWithHolds a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "ParentHomeLinks.HomeWithHolds" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "ParentHomeLinks.HomeWithHolds" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "ParentHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "HomeWithHolds" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks.HomeWithIsIn a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "SpouseHomeLinks.HomeWithIsIn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "SpouseHomeLinks.HomeWithIsIn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "SpouseHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "HomeWithIsIn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks.SubpropertyIsOn a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "SpouseHomeLinks.SubpropertyIsOn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "SpouseHomeLinks.SubpropertyIsOn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "SpouseHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "SubpropertyIsOn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks.HomeWithHolds a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "SpouseHomeLinks.HomeWithHolds" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "SpouseHomeLinks.HomeWithHolds" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "SpouseHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "HomeWithHolds" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks.HomeWithFromParentHomeLinksCount a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "HomeWithLinks.HomeWithFromParentHomeLinksCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "HomeWithLinks.HomeWithFromParentHomeLinksCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "HomeWithLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "HomeWithFromParentHomeLinksCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks.HomeWithFromParentHomePathsCount a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "HomeWithLinks.HomeWithFromParentHomePathsCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "HomeWithLinks.HomeWithFromParentHomePathsCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "HomeWithLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "HomeWithFromParentHomePathsCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks.HomeWithFromSpouseHomeLinksCount a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "HomeWithLinks.HomeWithFromSpouseHomeLinksCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "HomeWithLinks.HomeWithFromSpouseHomeLinksCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "HomeWithLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "HomeWithFromSpouseHomeLinksCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks.HomeWithFromSpouseHomePathsCount a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "HomeWithLinks.HomeWithFromSpouseHomePathsCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "HomeWithLinks.HomeWithFromSpouseHomePathsCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "HomeWithLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "HomeWithFromSpouseHomePathsCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks.HoldsDirectly a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "HomeWithLinks.HoldsDirectly" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "HomeWithLinks.HoldsDirectly" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "HomeWithLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "HoldsDirectly" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks.HomeWithClosure a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "HomeWithLinks.HomeWithClosure" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "HomeWithLinks.HomeWithClosure" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "HomeWithLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "HomeWithClosure" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks.HomeWithReachCount a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "HomeWithLinks.HomeWithReachCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "HomeWithLinks.HomeWithReachCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "HomeWithLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "HomeWithReachCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks.TransitiveIsOn a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "HomeWithLinks.TransitiveIsOn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "HomeWithLinks.TransitiveIsOn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "HomeWithLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "TransitiveIsOn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks.HomeWithHolds a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "HomeWithLinks.HomeWithHolds" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "HomeWithLinks.HomeWithHolds" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "HomeWithLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "HomeWithHolds" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
 effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks.Reasoning a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
@@ -1968,18 +1968,18 @@ effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks.HasHomeIsConclude
     effortless-open-worlds-with-a-rulebook-underneath:fieldName "HasHomeIsConcluded" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
+effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks.HomeWithIsConcluded a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "HomeWithLinks.HomeWithIsConcluded" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "HomeWithLinks.HomeWithIsConcluded" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "HomeWithLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "HomeWithIsConcluded" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
 effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.IsAncestorOfIsConcluded a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
     erb:key "IsAncestorOfLinks.IsAncestorOfIsConcluded" ;
     effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsAncestorOfLinks.IsAncestorOfIsConcluded" ;
     effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsAncestorOfLinks" ;
     effortless-open-worlds-with-a-rulebook-underneath:fieldName "IsAncestorOfIsConcluded" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.IsChildAtHomeOfIsConcluded a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsChildAtHomeOfLinks.IsChildAtHomeOfIsConcluded" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsChildAtHomeOfLinks.IsChildAtHomeOfIsConcluded" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsChildAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "IsChildAtHomeOfIsConcluded" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
 effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.IsChildOfIsConcludedReversed a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
@@ -2024,13 +2024,6 @@ effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.IsSiblingOfIs
     effortless-open-worlds-with-a-rulebook-underneath:fieldName "IsSiblingOfIsConcluded" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
-effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsConcluded a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsConcluded" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsConcluded" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsSpouseAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "IsSpouseAtHomeOfIsConcluded" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
 effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.IsSpouseOfIsConcluded a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
     erb:key "IsSpouseOfLinks.IsSpouseOfIsConcluded" ;
     effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsSpouseOfLinks.IsSpouseOfIsConcluded" ;
@@ -2045,11 +2038,11 @@ effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks.LivesAtIsConclude
     effortless-open-worlds-with-a-rulebook-underneath:fieldName "LivesAtIsConcluded" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
-effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.MakesHomeWithIsConcluded a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "MakesHomeWithLinks.MakesHomeWithIsConcluded" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "MakesHomeWithLinks.MakesHomeWithIsConcluded" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "MakesHomeWithLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "MakesHomeWithIsConcluded" ;
+effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks.ParentHomeIsConcluded a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "ParentHomeLinks.ParentHomeIsConcluded" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "ParentHomeLinks.ParentHomeIsConcluded" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "ParentHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "ParentHomeIsConcluded" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
 effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks.PlaysAtIsConcluded a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
@@ -2057,6 +2050,13 @@ effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks.PlaysAtIsConclude
     effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "PlaysAtLinks.PlaysAtIsConcluded" ;
     effortless-open-worlds-with-a-rulebook-underneath:eRBTable "PlaysAtLinks" ;
     effortless-open-worlds-with-a-rulebook-underneath:fieldName "PlaysAtIsConcluded" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks.SpouseHomeIsConcluded a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "SpouseHomeLinks.SpouseHomeIsConcluded" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "SpouseHomeLinks.SpouseHomeIsConcluded" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "SpouseHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "SpouseHomeIsConcluded" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
 effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks.TeachesIsConcluded a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
@@ -2241,48 +2241,6 @@ effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.Name a effor
     effortless-open-worlds-with-a-rulebook-underneath:fieldName "Name" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
-effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.SubjectLabel a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsChildAtHomeOfLinks.SubjectLabel" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsChildAtHomeOfLinks.SubjectLabel" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsChildAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "SubjectLabel" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.ObjectLabel a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsChildAtHomeOfLinks.ObjectLabel" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsChildAtHomeOfLinks.ObjectLabel" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsChildAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "ObjectLabel" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.Name a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsChildAtHomeOfLinks.Name" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsChildAtHomeOfLinks.Name" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsChildAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "Name" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.SubjectLabel a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsSpouseAtHomeOfLinks.SubjectLabel" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsSpouseAtHomeOfLinks.SubjectLabel" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsSpouseAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "SubjectLabel" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.ObjectLabel a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsSpouseAtHomeOfLinks.ObjectLabel" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsSpouseAtHomeOfLinks.ObjectLabel" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsSpouseAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "ObjectLabel" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.Name a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsSpouseAtHomeOfLinks.Name" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsSpouseAtHomeOfLinks.Name" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsSpouseAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "Name" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
 effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks.SubjectLabel a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
     erb:key "LivesAtLinks.SubjectLabel" ;
     effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "LivesAtLinks.SubjectLabel" ;
@@ -2301,6 +2259,48 @@ effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks.Name a effortless
     erb:key "LivesAtLinks.Name" ;
     effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "LivesAtLinks.Name" ;
     effortless-open-worlds-with-a-rulebook-underneath:eRBTable "LivesAtLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "Name" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks.SubjectLabel a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "ParentHomeLinks.SubjectLabel" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "ParentHomeLinks.SubjectLabel" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "ParentHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "SubjectLabel" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks.ObjectLabel a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "ParentHomeLinks.ObjectLabel" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "ParentHomeLinks.ObjectLabel" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "ParentHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "ObjectLabel" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks.Name a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "ParentHomeLinks.Name" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "ParentHomeLinks.Name" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "ParentHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "Name" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks.SubjectLabel a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "SpouseHomeLinks.SubjectLabel" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "SpouseHomeLinks.SubjectLabel" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "SpouseHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "SubjectLabel" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks.ObjectLabel a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "SpouseHomeLinks.ObjectLabel" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "SpouseHomeLinks.ObjectLabel" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "SpouseHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "ObjectLabel" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks.Name a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "SpouseHomeLinks.Name" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "SpouseHomeLinks.Name" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "SpouseHomeLinks" ;
     effortless-open-worlds-with-a-rulebook-underneath:fieldName "Name" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
@@ -2367,6 +2367,27 @@ effortless-open-worlds-with-a-rulebook-underneath:TeachesAtLinks.Name a effortle
     effortless-open-worlds-with-a-rulebook-underneath:fieldName "Name" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
+effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks.SubjectLabel a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "HomeWithLinks.SubjectLabel" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "HomeWithLinks.SubjectLabel" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "HomeWithLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "SubjectLabel" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks.ObjectLabel a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "HomeWithLinks.ObjectLabel" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "HomeWithLinks.ObjectLabel" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "HomeWithLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "ObjectLabel" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks.Name a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "HomeWithLinks.Name" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "HomeWithLinks.Name" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "HomeWithLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "Name" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
 effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.SubjectLabel a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
     erb:key "IsClassmateOfLinks.SubjectLabel" ;
     effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsClassmateOfLinks.SubjectLabel" ;
@@ -2385,27 +2406,6 @@ effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks.Name a effo
     erb:key "IsClassmateOfLinks.Name" ;
     effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsClassmateOfLinks.Name" ;
     effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsClassmateOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "Name" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.SubjectLabel a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "MakesHomeWithLinks.SubjectLabel" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "MakesHomeWithLinks.SubjectLabel" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "MakesHomeWithLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "SubjectLabel" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.ObjectLabel a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "MakesHomeWithLinks.ObjectLabel" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "MakesHomeWithLinks.ObjectLabel" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "MakesHomeWithLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "ObjectLabel" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.Name a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "MakesHomeWithLinks.Name" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "MakesHomeWithLinks.Name" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "MakesHomeWithLinks" ;
     effortless-open-worlds-with-a-rulebook-underneath:fieldName "Name" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
@@ -2465,18 +2465,18 @@ effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks.HasHomeIsStatedAn
     effortless-open-worlds-with-a-rulebook-underneath:fieldName "HasHomeIsStatedAndIn" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
+effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks.HomeWithIsStatedAndIn a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "HomeWithLinks.HomeWithIsStatedAndIn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "HomeWithLinks.HomeWithIsStatedAndIn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "HomeWithLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "HomeWithIsStatedAndIn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
 effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.IsAncestorOfIsStatedAndIn a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
     erb:key "IsAncestorOfLinks.IsAncestorOfIsStatedAndIn" ;
     effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsAncestorOfLinks.IsAncestorOfIsStatedAndIn" ;
     effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsAncestorOfLinks" ;
     effortless-open-worlds-with-a-rulebook-underneath:fieldName "IsAncestorOfIsStatedAndIn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.IsChildAtHomeOfIsStatedAndIn a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsChildAtHomeOfLinks.IsChildAtHomeOfIsStatedAndIn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsChildAtHomeOfLinks.IsChildAtHomeOfIsStatedAndIn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsChildAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "IsChildAtHomeOfIsStatedAndIn" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
 effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks.IsChildOfIsStatedAndIn a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
@@ -2521,13 +2521,6 @@ effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.IsSiblingOfIs
     effortless-open-worlds-with-a-rulebook-underneath:fieldName "IsSiblingOfIsStatedAndIn" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
-effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsStatedAndIn a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsStatedAndIn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsSpouseAtHomeOfLinks.IsSpouseAtHomeOfIsStatedAndIn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsSpouseAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "IsSpouseAtHomeOfIsStatedAndIn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
 effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.IsSpouseOfIsStatedAndIn a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
     erb:key "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn" ;
     effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsSpouseOfLinks.IsSpouseOfIsStatedAndIn" ;
@@ -2542,11 +2535,11 @@ effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks.LivesAtIsStatedAn
     effortless-open-worlds-with-a-rulebook-underneath:fieldName "LivesAtIsStatedAndIn" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
-effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.MakesHomeWithIsStatedAndIn a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "MakesHomeWithLinks.MakesHomeWithIsStatedAndIn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "MakesHomeWithLinks.MakesHomeWithIsStatedAndIn" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "MakesHomeWithLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "MakesHomeWithIsStatedAndIn" ;
+effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks.ParentHomeIsStatedAndIn a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "ParentHomeLinks.ParentHomeIsStatedAndIn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "ParentHomeLinks.ParentHomeIsStatedAndIn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "ParentHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "ParentHomeIsStatedAndIn" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
 effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks.PlaysAtIsStatedAndIn a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
@@ -2554,6 +2547,13 @@ effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks.PlaysAtIsStatedAn
     effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "PlaysAtLinks.PlaysAtIsStatedAndIn" ;
     effortless-open-worlds-with-a-rulebook-underneath:eRBTable "PlaysAtLinks" ;
     effortless-open-worlds-with-a-rulebook-underneath:fieldName "PlaysAtIsStatedAndIn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks.SpouseHomeIsStatedAndIn a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "SpouseHomeLinks.SpouseHomeIsStatedAndIn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "SpouseHomeLinks.SpouseHomeIsStatedAndIn" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "SpouseHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "SpouseHomeIsStatedAndIn" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
 effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks.TeachesIsStatedAndIn a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
@@ -2661,6 +2661,20 @@ effortless-open-worlds-with-a-rulebook-underneath:HasHomeLinks.StatedCount a eff
     effortless-open-worlds-with-a-rulebook-underneath:fieldName "StatedCount" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
+effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks.ConclusionCount a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "HomeWithLinks.ConclusionCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "HomeWithLinks.ConclusionCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "HomeWithLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "ConclusionCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks.StatedCount a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "HomeWithLinks.StatedCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "HomeWithLinks.StatedCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "HomeWithLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "StatedCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
 effortless-open-worlds-with-a-rulebook-underneath:Individuals.ConclusionCount a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
     erb:key "Individuals.ConclusionCount" ;
     effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "Individuals.ConclusionCount" ;
@@ -2693,20 +2707,6 @@ effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks.StatedCount 
     erb:key "IsAncestorOfLinks.StatedCount" ;
     effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsAncestorOfLinks.StatedCount" ;
     effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsAncestorOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "StatedCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.ConclusionCount a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsChildAtHomeOfLinks.ConclusionCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsChildAtHomeOfLinks.ConclusionCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsChildAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "ConclusionCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks.StatedCount a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsChildAtHomeOfLinks.StatedCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsChildAtHomeOfLinks.StatedCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsChildAtHomeOfLinks" ;
     effortless-open-worlds-with-a-rulebook-underneath:fieldName "StatedCount" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
@@ -2787,20 +2787,6 @@ effortless-open-worlds-with-a-rulebook-underneath:IsSiblingOfLinks.StatedCount a
     effortless-open-worlds-with-a-rulebook-underneath:fieldName "StatedCount" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
-effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.ConclusionCount a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsSpouseAtHomeOfLinks.ConclusionCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsSpouseAtHomeOfLinks.ConclusionCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsSpouseAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "ConclusionCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks.StatedCount a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "IsSpouseAtHomeOfLinks.StatedCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsSpouseAtHomeOfLinks.StatedCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "IsSpouseAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:fieldName "StatedCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
 effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks.ConclusionCount a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
     erb:key "IsSpouseOfLinks.ConclusionCount" ;
     effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "IsSpouseOfLinks.ConclusionCount" ;
@@ -2829,17 +2815,17 @@ effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks.StatedCount a eff
     effortless-open-worlds-with-a-rulebook-underneath:fieldName "StatedCount" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
-effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.ConclusionCount a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "MakesHomeWithLinks.ConclusionCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "MakesHomeWithLinks.ConclusionCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "MakesHomeWithLinks" ;
+effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks.ConclusionCount a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "ParentHomeLinks.ConclusionCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "ParentHomeLinks.ConclusionCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "ParentHomeLinks" ;
     effortless-open-worlds-with-a-rulebook-underneath:fieldName "ConclusionCount" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
-effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks.StatedCount a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
-    erb:key "MakesHomeWithLinks.StatedCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "MakesHomeWithLinks.StatedCount" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "MakesHomeWithLinks" ;
+effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks.StatedCount a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "ParentHomeLinks.StatedCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "ParentHomeLinks.StatedCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "ParentHomeLinks" ;
     effortless-open-worlds-with-a-rulebook-underneath:fieldName "StatedCount" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
@@ -2854,6 +2840,20 @@ effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks.StatedCount a eff
     erb:key "PlaysAtLinks.StatedCount" ;
     effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "PlaysAtLinks.StatedCount" ;
     effortless-open-worlds-with-a-rulebook-underneath:eRBTable "PlaysAtLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "StatedCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks.ConclusionCount a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "SpouseHomeLinks.ConclusionCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "SpouseHomeLinks.ConclusionCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "SpouseHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:fieldName "ConclusionCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks.StatedCount a effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
+    erb:key "SpouseHomeLinks.StatedCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBFieldId "SpouseHomeLinks.StatedCount" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTable "SpouseHomeLinks" ;
     effortless-open-worlds-with-a-rulebook-underneath:fieldName "StatedCount" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
@@ -2995,34 +2995,6 @@ effortless-open-worlds-with-a-rulebook-underneath:IsAncestorOfLinks a effortless
     effortless-open-worlds-with-a-rulebook-underneath:domainClass "Person" ;
     effortless-open-worlds-with-a-rulebook-underneath:rangeClass "Person" .
 
-effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks a effortless-open-worlds-with-a-rulebook-underneath:ERBTables ;
-    erb:key "IsChildAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTableId "IsChildAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:tableName "IsChildAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "property" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyLabel "isChildAtHomeOf" ;
-    effortless-open-worlds-with-a-rulebook-underneath:rdfsLabel "is a child at home of" ;
-    effortless-open-worlds-with-a-rulebook-underneath:subjectField "Subject" ;
-    effortless-open-worlds-with-a-rulebook-underneath:objectField "Object" ;
-    effortless-open-worlds-with-a-rulebook-underneath:statedField "IsStated" ;
-    effortless-open-worlds-with-a-rulebook-underneath:subPropertyOf "makesHomeWith" ;
-    effortless-open-worlds-with-a-rulebook-underneath:chainOf "isChildOf" ;
-    effortless-open-worlds-with-a-rulebook-underneath:chainFrom "ChildAtHome" .
-
-effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks a effortless-open-worlds-with-a-rulebook-underneath:ERBTables ;
-    erb:key "IsSpouseAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTableId "IsSpouseAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:tableName "IsSpouseAtHomeOfLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "property" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyLabel "isSpouseAtHomeOf" ;
-    effortless-open-worlds-with-a-rulebook-underneath:rdfsLabel "is a spouse at home of" ;
-    effortless-open-worlds-with-a-rulebook-underneath:subjectField "Subject" ;
-    effortless-open-worlds-with-a-rulebook-underneath:objectField "Object" ;
-    effortless-open-worlds-with-a-rulebook-underneath:statedField "IsStated" ;
-    effortless-open-worlds-with-a-rulebook-underneath:subPropertyOf "makesHomeWith" ;
-    effortless-open-worlds-with-a-rulebook-underneath:chainOf "isSpouseOf" ;
-    effortless-open-worlds-with-a-rulebook-underneath:chainFrom "HasNoHomeStated" .
-
 effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks a effortless-open-worlds-with-a-rulebook-underneath:ERBTables ;
     erb:key "LivesAtLinks" ;
     effortless-open-worlds-with-a-rulebook-underneath:eRBTableId "LivesAtLinks" ;
@@ -3033,8 +3005,36 @@ effortless-open-worlds-with-a-rulebook-underneath:LivesAtLinks a effortless-open
     effortless-open-worlds-with-a-rulebook-underneath:subjectField "Subject" ;
     effortless-open-worlds-with-a-rulebook-underneath:objectField "Object" ;
     effortless-open-worlds-with-a-rulebook-underneath:statedField "IsStated" ;
-    effortless-open-worlds-with-a-rulebook-underneath:chainOf "makesHomeWith, hasHome" ;
+    effortless-open-worlds-with-a-rulebook-underneath:chainOf "homeWith, hasHome" ;
     effortless-open-worlds-with-a-rulebook-underneath:rangeClass "House" .
+
+effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks a effortless-open-worlds-with-a-rulebook-underneath:ERBTables ;
+    erb:key "ParentHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTableId "ParentHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:tableName "ParentHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "property" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyLabel "parentHome" ;
+    effortless-open-worlds-with-a-rulebook-underneath:rdfsLabel "makes their home with their parent" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subjectField "Subject" ;
+    effortless-open-worlds-with-a-rulebook-underneath:objectField "Object" ;
+    effortless-open-worlds-with-a-rulebook-underneath:statedField "IsStated" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subPropertyOf "homeWith" ;
+    effortless-open-worlds-with-a-rulebook-underneath:chainOf "isChildOf" ;
+    effortless-open-worlds-with-a-rulebook-underneath:chainFrom "ChildAtHome" .
+
+effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks a effortless-open-worlds-with-a-rulebook-underneath:ERBTables ;
+    erb:key "SpouseHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTableId "SpouseHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:tableName "SpouseHomeLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "property" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyLabel "spouseHome" ;
+    effortless-open-worlds-with-a-rulebook-underneath:rdfsLabel "makes their home with their spouse" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subjectField "Subject" ;
+    effortless-open-worlds-with-a-rulebook-underneath:objectField "Object" ;
+    effortless-open-worlds-with-a-rulebook-underneath:statedField "IsStated" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subPropertyOf "homeWith" ;
+    effortless-open-worlds-with-a-rulebook-underneath:chainOf "isSpouseOf" ;
+    effortless-open-worlds-with-a-rulebook-underneath:chainFrom "HasNoHomeStated" .
 
 effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfLinks a effortless-open-worlds-with-a-rulebook-underneath:ERBTables ;
     erb:key "IsGrandparentOfLinks" ;
@@ -3073,6 +3073,18 @@ effortless-open-worlds-with-a-rulebook-underneath:TeachesAtLinks a effortless-op
     effortless-open-worlds-with-a-rulebook-underneath:statedField "IsStated" ;
     effortless-open-worlds-with-a-rulebook-underneath:chainOf "teaches, attends" .
 
+effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks a effortless-open-worlds-with-a-rulebook-underneath:ERBTables ;
+    erb:key "HomeWithLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTableId "HomeWithLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:tableName "HomeWithLinks" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "relationship" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyLabel "homeWith" ;
+    effortless-open-worlds-with-a-rulebook-underneath:rdfsLabel "makes their home with" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subjectField "Subject" ;
+    effortless-open-worlds-with-a-rulebook-underneath:objectField "Object" ;
+    effortless-open-worlds-with-a-rulebook-underneath:statedField "IsStated" ;
+    effortless-open-worlds-with-a-rulebook-underneath:isTransitive true .
+
 effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks a effortless-open-worlds-with-a-rulebook-underneath:ERBTables ;
     erb:key "IsClassmateOfLinks" ;
     effortless-open-worlds-with-a-rulebook-underneath:eRBTableId "IsClassmateOfLinks" ;
@@ -3084,18 +3096,6 @@ effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks a effortles
     effortless-open-worlds-with-a-rulebook-underneath:objectField "Object" ;
     effortless-open-worlds-with-a-rulebook-underneath:statedField "IsStated" ;
     effortless-open-worlds-with-a-rulebook-underneath:isSymmetric true .
-
-effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks a effortless-open-worlds-with-a-rulebook-underneath:ERBTables ;
-    erb:key "MakesHomeWithLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTableId "MakesHomeWithLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:tableName "MakesHomeWithLinks" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "relationship" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyLabel "makesHomeWith" ;
-    effortless-open-worlds-with-a-rulebook-underneath:rdfsLabel "makes their home with" ;
-    effortless-open-worlds-with-a-rulebook-underneath:subjectField "Subject" ;
-    effortless-open-worlds-with-a-rulebook-underneath:objectField "Object" ;
-    effortless-open-worlds-with-a-rulebook-underneath:statedField "IsStated" ;
-    effortless-open-worlds-with-a-rulebook-underneath:isTransitive true .
 
 effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks a effortless-open-worlds-with-a-rulebook-underneath:ERBTables ;
     erb:key "PlaysAtLinks" ;
@@ -3125,22 +3125,22 @@ effortless-open-worlds-with-a-rulebook-underneath:Reasoning a effortless-open-wo
     effortless-open-worlds-with-a-rulebook-underneath:tableName "Reasoning" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
-effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfPaths a effortless-open-worlds-with-a-rulebook-underneath:ERBTables ;
-    erb:key "IsSpouseAtHomeOfPaths" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTableId "IsSpouseAtHomeOfPaths" ;
-    effortless-open-worlds-with-a-rulebook-underneath:tableName "IsSpouseAtHomeOfPaths" ;
+effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths a effortless-open-worlds-with-a-rulebook-underneath:ERBTables ;
+    erb:key "SpouseHomePaths" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTableId "SpouseHomePaths" ;
+    effortless-open-worlds-with-a-rulebook-underneath:tableName "SpouseHomePaths" ;
+    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
+
+effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths a effortless-open-worlds-with-a-rulebook-underneath:ERBTables ;
+    erb:key "ParentHomePaths" ;
+    effortless-open-worlds-with-a-rulebook-underneath:eRBTableId "ParentHomePaths" ;
+    effortless-open-worlds-with-a-rulebook-underneath:tableName "ParentHomePaths" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
 effortless-open-worlds-with-a-rulebook-underneath:IsGrandparentOfPaths a effortless-open-worlds-with-a-rulebook-underneath:ERBTables ;
     erb:key "IsGrandparentOfPaths" ;
     effortless-open-worlds-with-a-rulebook-underneath:eRBTableId "IsGrandparentOfPaths" ;
     effortless-open-worlds-with-a-rulebook-underneath:tableName "IsGrandparentOfPaths" ;
-    effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
-
-effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfPaths a effortless-open-worlds-with-a-rulebook-underneath:ERBTables ;
-    erb:key "IsChildAtHomeOfPaths" ;
-    effortless-open-worlds-with-a-rulebook-underneath:eRBTableId "IsChildAtHomeOfPaths" ;
-    effortless-open-worlds-with-a-rulebook-underneath:tableName "IsChildAtHomeOfPaths" ;
     effortless-open-worlds-with-a-rulebook-underneath:ontologyRole "none" .
 
 effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths a effortless-open-worlds-with-a-rulebook-underneath:ERBTables ;
@@ -3225,6 +3225,80 @@ effortless-open-worlds-with-a-rulebook-underneath:Rory-hasHome-Home3MarketSq a e
     effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Rory ;
     effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Home3MarketSq ;
     effortless-open-worlds-with-a-rulebook-underneath:isStated true ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+# === Individuals: HomeWithLinks ===
+
+effortless-open-worlds-with-a-rulebook-underneath:Clara-homeWith-Martin a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks ;
+    erb:key "Clara|homeWith|Martin" ;
+    effortless-open-worlds-with-a-rulebook-underneath:homeWithLinksId "Clara|homeWith|Martin" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Clara ;
+    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Martin ;
+    effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+effortless-open-worlds-with-a-rulebook-underneath:Clara-homeWith-Otto a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks ;
+    erb:key "Clara|homeWith|Otto" ;
+    effortless-open-worlds-with-a-rulebook-underneath:homeWithLinksId "Clara|homeWith|Otto" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Clara ;
+    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Otto ;
+    effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+effortless-open-worlds-with-a-rulebook-underneath:Cleo-homeWith-MsCarter a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks ;
+    erb:key "Cleo|homeWith|MsCarter" ;
+    effortless-open-worlds-with-a-rulebook-underneath:homeWithLinksId "Cleo|homeWith|MsCarter" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Cleo ;
+    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:MsCarter ;
+    effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+effortless-open-worlds-with-a-rulebook-underneath:Donny-homeWith-Clara a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks ;
+    erb:key "Donny|homeWith|Clara" ;
+    effortless-open-worlds-with-a-rulebook-underneath:homeWithLinksId "Donny|homeWith|Clara" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Donny ;
+    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Clara ;
+    effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+effortless-open-worlds-with-a-rulebook-underneath:Donny-homeWith-Martin a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks ;
+    erb:key "Donny|homeWith|Martin" ;
+    effortless-open-worlds-with-a-rulebook-underneath:homeWithLinksId "Donny|homeWith|Martin" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Donny ;
+    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Martin ;
+    effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+effortless-open-worlds-with-a-rulebook-underneath:Donny-homeWith-Otto a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks ;
+    erb:key "Donny|homeWith|Otto" ;
+    effortless-open-worlds-with-a-rulebook-underneath:homeWithLinksId "Donny|homeWith|Otto" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Donny ;
+    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Otto ;
+    effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+effortless-open-worlds-with-a-rulebook-underneath:Martin-homeWith-Clara a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks ;
+    erb:key "Martin|homeWith|Clara" ;
+    effortless-open-worlds-with-a-rulebook-underneath:homeWithLinksId "Martin|homeWith|Clara" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Martin ;
+    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Clara ;
+    effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+effortless-open-worlds-with-a-rulebook-underneath:Martin-homeWith-Otto a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks ;
+    erb:key "Martin|homeWith|Otto" ;
+    effortless-open-worlds-with-a-rulebook-underneath:homeWithLinksId "Martin|homeWith|Otto" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Martin ;
+    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Otto ;
+    effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+effortless-open-worlds-with-a-rulebook-underneath:Rory-homeWith-MsCarter a effortless-open-worlds-with-a-rulebook-underneath:HomeWithLinks ;
+    erb:key "Rory|homeWith|MsCarter" ;
+    effortless-open-worlds-with-a-rulebook-underneath:homeWithLinksId "Rory|homeWith|MsCarter" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Rory ;
+    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:MsCarter ;
+    effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
     effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
 
 # === Individuals: Individuals ===
@@ -3388,66 +3462,6 @@ effortless-open-worlds-with-a-rulebook-underneath:Otto-isAncestorOf-Martin a eff
     effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
     effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
 
-# === Individuals: IsChildAtHomeOfLinks ===
-
-effortless-open-worlds-with-a-rulebook-underneath:Cleo-isChildAtHomeOf-MsCarter a effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks ;
-    erb:key "Cleo|isChildAtHomeOf|MsCarter" ;
-    effortless-open-worlds-with-a-rulebook-underneath:isChildAtHomeOfLinksId "Cleo|isChildAtHomeOf|MsCarter" ;
-    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Cleo ;
-    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:MsCarter ;
-    effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
-    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
-
-effortless-open-worlds-with-a-rulebook-underneath:Donny-isChildAtHomeOf-Martin a effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks ;
-    erb:key "Donny|isChildAtHomeOf|Martin" ;
-    effortless-open-worlds-with-a-rulebook-underneath:isChildAtHomeOfLinksId "Donny|isChildAtHomeOf|Martin" ;
-    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Donny ;
-    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Martin ;
-    effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
-    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
-
-effortless-open-worlds-with-a-rulebook-underneath:Martin-isChildAtHomeOf-Otto a effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks ;
-    erb:key "Martin|isChildAtHomeOf|Otto" ;
-    effortless-open-worlds-with-a-rulebook-underneath:isChildAtHomeOfLinksId "Martin|isChildAtHomeOf|Otto" ;
-    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Martin ;
-    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Otto ;
-    effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
-    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
-
-effortless-open-worlds-with-a-rulebook-underneath:Rory-isChildAtHomeOf-MsCarter a effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfLinks ;
-    erb:key "Rory|isChildAtHomeOf|MsCarter" ;
-    effortless-open-worlds-with-a-rulebook-underneath:isChildAtHomeOfLinksId "Rory|isChildAtHomeOf|MsCarter" ;
-    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Rory ;
-    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:MsCarter ;
-    effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
-    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
-
-# === Individuals: IsChildAtHomeOfPaths ===
-
-effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfPaths-Martin-isParentOf-Donny a effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfPaths ;
-    erb:key "Martin|isParentOf|Donny" ;
-    effortless-open-worlds-with-a-rulebook-underneath:isChildAtHomeOfPathsId "Martin|isParentOf|Donny" ;
-    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks-Martin-isParentOf-Donny ;
-    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
-
-effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfPaths-MsCarter-isParentOf-Cleo a effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfPaths ;
-    erb:key "MsCarter|isParentOf|Cleo" ;
-    effortless-open-worlds-with-a-rulebook-underneath:isChildAtHomeOfPathsId "MsCarter|isParentOf|Cleo" ;
-    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks-MsCarter-isParentOf-Cleo ;
-    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
-
-effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfPaths-MsCarter-isParentOf-Rory a effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfPaths ;
-    erb:key "MsCarter|isParentOf|Rory" ;
-    effortless-open-worlds-with-a-rulebook-underneath:isChildAtHomeOfPathsId "MsCarter|isParentOf|Rory" ;
-    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks-MsCarter-isParentOf-Rory ;
-    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
-
-effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfPaths-Otto-isParentOf-Martin a effortless-open-worlds-with-a-rulebook-underneath:IsChildAtHomeOfPaths ;
-    erb:key "Otto|isParentOf|Martin" ;
-    effortless-open-worlds-with-a-rulebook-underneath:isChildAtHomeOfPathsId "Otto|isParentOf|Martin" ;
-    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks-Otto-isParentOf-Martin ;
-    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
-
 # === Individuals: IsFriendOfLinks ===
 
 effortless-open-worlds-with-a-rulebook-underneath:Cleo-isFriendOf-Rory a effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks ;
@@ -3573,38 +3587,6 @@ effortless-open-worlds-with-a-rulebook-underneath:Rory-isSiblingOf-Cleo a effort
     effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
     effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
 
-# === Individuals: IsSpouseAtHomeOfLinks ===
-
-effortless-open-worlds-with-a-rulebook-underneath:Clara-isSpouseAtHomeOf-Martin a effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks ;
-    erb:key "Clara|isSpouseAtHomeOf|Martin" ;
-    effortless-open-worlds-with-a-rulebook-underneath:isSpouseAtHomeOfLinksId "Clara|isSpouseAtHomeOf|Martin" ;
-    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Clara ;
-    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Martin ;
-    effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
-    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
-
-effortless-open-worlds-with-a-rulebook-underneath:Martin-isSpouseAtHomeOf-Clara a effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfLinks ;
-    erb:key "Martin|isSpouseAtHomeOf|Clara" ;
-    effortless-open-worlds-with-a-rulebook-underneath:isSpouseAtHomeOfLinksId "Martin|isSpouseAtHomeOf|Clara" ;
-    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Martin ;
-    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Clara ;
-    effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
-    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
-
-# === Individuals: IsSpouseAtHomeOfPaths ===
-
-effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfPaths-Clara-isSpouseOf-Martin a effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfPaths ;
-    erb:key "Clara|isSpouseOf|Martin" ;
-    effortless-open-worlds-with-a-rulebook-underneath:isSpouseAtHomeOfPathsId "Clara|isSpouseOf|Martin" ;
-    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks-Clara-isSpouseOf-Martin ;
-    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
-
-effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfPaths-Martin-isSpouseOf-Clara a effortless-open-worlds-with-a-rulebook-underneath:IsSpouseAtHomeOfPaths ;
-    erb:key "Martin|isSpouseOf|Clara" ;
-    effortless-open-worlds-with-a-rulebook-underneath:isSpouseAtHomeOfPathsId "Martin|isSpouseOf|Clara" ;
-    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks-Martin-isSpouseOf-Clara ;
-    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
-
 # === Individuals: IsSpouseOfLinks ===
 
 effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks-Martin-isSpouseOf-Clara a effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks ;
@@ -3715,141 +3697,127 @@ effortless-open-worlds-with-a-rulebook-underneath:Rory-livesAt-Home3MarketSq a e
 
 # === Individuals: LivesAtPaths ===
 
-effortless-open-worlds-with-a-rulebook-underneath:Clara-makesHomeWith-Martin-Martin-hasHome-Home12OldMillRd a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
-    erb:key "Clara|makesHomeWith|Martin~Martin|hasHome|Home12OldMillRd" ;
-    effortless-open-worlds-with-a-rulebook-underneath:livesAtPathsId "Clara|makesHomeWith|Martin~Martin|hasHome|Home12OldMillRd" ;
-    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:Clara-makesHomeWith-Martin ;
+effortless-open-worlds-with-a-rulebook-underneath:Clara-homeWith-Martin-Martin-hasHome-Home12OldMillRd a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
+    erb:key "Clara|homeWith|Martin~Martin|hasHome|Home12OldMillRd" ;
+    effortless-open-worlds-with-a-rulebook-underneath:livesAtPathsId "Clara|homeWith|Martin~Martin|hasHome|Home12OldMillRd" ;
+    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:Clara-homeWith-Martin ;
     effortless-open-worlds-with-a-rulebook-underneath:lower effortless-open-worlds-with-a-rulebook-underneath:Martin-hasHome-Home12OldMillRd ;
     effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
 
-effortless-open-worlds-with-a-rulebook-underneath:Clara-makesHomeWith-Otto-Otto-hasHome-Home14OldMillRd a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
-    erb:key "Clara|makesHomeWith|Otto~Otto|hasHome|Home14OldMillRd" ;
-    effortless-open-worlds-with-a-rulebook-underneath:livesAtPathsId "Clara|makesHomeWith|Otto~Otto|hasHome|Home14OldMillRd" ;
-    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:Clara-makesHomeWith-Otto ;
+effortless-open-worlds-with-a-rulebook-underneath:Clara-homeWith-Otto-Otto-hasHome-Home14OldMillRd a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
+    erb:key "Clara|homeWith|Otto~Otto|hasHome|Home14OldMillRd" ;
+    effortless-open-worlds-with-a-rulebook-underneath:livesAtPathsId "Clara|homeWith|Otto~Otto|hasHome|Home14OldMillRd" ;
+    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:Clara-homeWith-Otto ;
     effortless-open-worlds-with-a-rulebook-underneath:lower effortless-open-worlds-with-a-rulebook-underneath:Otto-hasHome-Home14OldMillRd ;
     effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
 
-effortless-open-worlds-with-a-rulebook-underneath:Cleo-makesHomeWith-MsCarter-MsCarter-hasHome-Home3MarketSq a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
-    erb:key "Cleo|makesHomeWith|MsCarter~MsCarter|hasHome|Home3MarketSq" ;
-    effortless-open-worlds-with-a-rulebook-underneath:livesAtPathsId "Cleo|makesHomeWith|MsCarter~MsCarter|hasHome|Home3MarketSq" ;
-    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:Cleo-makesHomeWith-MsCarter ;
+effortless-open-worlds-with-a-rulebook-underneath:Cleo-homeWith-MsCarter-MsCarter-hasHome-Home3MarketSq a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
+    erb:key "Cleo|homeWith|MsCarter~MsCarter|hasHome|Home3MarketSq" ;
+    effortless-open-worlds-with-a-rulebook-underneath:livesAtPathsId "Cleo|homeWith|MsCarter~MsCarter|hasHome|Home3MarketSq" ;
+    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:Cleo-homeWith-MsCarter ;
     effortless-open-worlds-with-a-rulebook-underneath:lower effortless-open-worlds-with-a-rulebook-underneath:MsCarter-hasHome-Home3MarketSq ;
     effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
 
-effortless-open-worlds-with-a-rulebook-underneath:Donny-makesHomeWith-Clara-Clara-hasHome-Home12OldMillRd a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
-    erb:key "Donny|makesHomeWith|Clara~Clara|hasHome|Home12OldMillRd" ;
-    effortless-open-worlds-with-a-rulebook-underneath:livesAtPathsId "Donny|makesHomeWith|Clara~Clara|hasHome|Home12OldMillRd" ;
-    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:Donny-makesHomeWith-Clara ;
+effortless-open-worlds-with-a-rulebook-underneath:Donny-homeWith-Clara-Clara-hasHome-Home12OldMillRd a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
+    erb:key "Donny|homeWith|Clara~Clara|hasHome|Home12OldMillRd" ;
+    effortless-open-worlds-with-a-rulebook-underneath:livesAtPathsId "Donny|homeWith|Clara~Clara|hasHome|Home12OldMillRd" ;
+    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:Donny-homeWith-Clara ;
     effortless-open-worlds-with-a-rulebook-underneath:lower effortless-open-worlds-with-a-rulebook-underneath:Clara-hasHome-Home12OldMillRd ;
     effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
 
-effortless-open-worlds-with-a-rulebook-underneath:Donny-makesHomeWith-Martin-Martin-hasHome-Home12OldMillRd a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
-    erb:key "Donny|makesHomeWith|Martin~Martin|hasHome|Home12OldMillRd" ;
-    effortless-open-worlds-with-a-rulebook-underneath:livesAtPathsId "Donny|makesHomeWith|Martin~Martin|hasHome|Home12OldMillRd" ;
-    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:Donny-makesHomeWith-Martin ;
+effortless-open-worlds-with-a-rulebook-underneath:Donny-homeWith-Martin-Martin-hasHome-Home12OldMillRd a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
+    erb:key "Donny|homeWith|Martin~Martin|hasHome|Home12OldMillRd" ;
+    effortless-open-worlds-with-a-rulebook-underneath:livesAtPathsId "Donny|homeWith|Martin~Martin|hasHome|Home12OldMillRd" ;
+    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:Donny-homeWith-Martin ;
     effortless-open-worlds-with-a-rulebook-underneath:lower effortless-open-worlds-with-a-rulebook-underneath:Martin-hasHome-Home12OldMillRd ;
     effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
 
-effortless-open-worlds-with-a-rulebook-underneath:Donny-makesHomeWith-Otto-Otto-hasHome-Home14OldMillRd a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
-    erb:key "Donny|makesHomeWith|Otto~Otto|hasHome|Home14OldMillRd" ;
-    effortless-open-worlds-with-a-rulebook-underneath:livesAtPathsId "Donny|makesHomeWith|Otto~Otto|hasHome|Home14OldMillRd" ;
-    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:Donny-makesHomeWith-Otto ;
+effortless-open-worlds-with-a-rulebook-underneath:Donny-homeWith-Otto-Otto-hasHome-Home14OldMillRd a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
+    erb:key "Donny|homeWith|Otto~Otto|hasHome|Home14OldMillRd" ;
+    effortless-open-worlds-with-a-rulebook-underneath:livesAtPathsId "Donny|homeWith|Otto~Otto|hasHome|Home14OldMillRd" ;
+    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:Donny-homeWith-Otto ;
     effortless-open-worlds-with-a-rulebook-underneath:lower effortless-open-worlds-with-a-rulebook-underneath:Otto-hasHome-Home14OldMillRd ;
     effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
 
-effortless-open-worlds-with-a-rulebook-underneath:Martin-makesHomeWith-Clara-Clara-hasHome-Home12OldMillRd a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
-    erb:key "Martin|makesHomeWith|Clara~Clara|hasHome|Home12OldMillRd" ;
-    effortless-open-worlds-with-a-rulebook-underneath:livesAtPathsId "Martin|makesHomeWith|Clara~Clara|hasHome|Home12OldMillRd" ;
-    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:Martin-makesHomeWith-Clara ;
+effortless-open-worlds-with-a-rulebook-underneath:Martin-homeWith-Clara-Clara-hasHome-Home12OldMillRd a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
+    erb:key "Martin|homeWith|Clara~Clara|hasHome|Home12OldMillRd" ;
+    effortless-open-worlds-with-a-rulebook-underneath:livesAtPathsId "Martin|homeWith|Clara~Clara|hasHome|Home12OldMillRd" ;
+    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:Martin-homeWith-Clara ;
     effortless-open-worlds-with-a-rulebook-underneath:lower effortless-open-worlds-with-a-rulebook-underneath:Clara-hasHome-Home12OldMillRd ;
     effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
 
-effortless-open-worlds-with-a-rulebook-underneath:Martin-makesHomeWith-Otto-Otto-hasHome-Home14OldMillRd a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
-    erb:key "Martin|makesHomeWith|Otto~Otto|hasHome|Home14OldMillRd" ;
-    effortless-open-worlds-with-a-rulebook-underneath:livesAtPathsId "Martin|makesHomeWith|Otto~Otto|hasHome|Home14OldMillRd" ;
-    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:Martin-makesHomeWith-Otto ;
+effortless-open-worlds-with-a-rulebook-underneath:Martin-homeWith-Otto-Otto-hasHome-Home14OldMillRd a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
+    erb:key "Martin|homeWith|Otto~Otto|hasHome|Home14OldMillRd" ;
+    effortless-open-worlds-with-a-rulebook-underneath:livesAtPathsId "Martin|homeWith|Otto~Otto|hasHome|Home14OldMillRd" ;
+    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:Martin-homeWith-Otto ;
     effortless-open-worlds-with-a-rulebook-underneath:lower effortless-open-worlds-with-a-rulebook-underneath:Otto-hasHome-Home14OldMillRd ;
     effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
 
-effortless-open-worlds-with-a-rulebook-underneath:Rory-makesHomeWith-MsCarter-MsCarter-hasHome-Home3MarketSq a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
-    erb:key "Rory|makesHomeWith|MsCarter~MsCarter|hasHome|Home3MarketSq" ;
-    effortless-open-worlds-with-a-rulebook-underneath:livesAtPathsId "Rory|makesHomeWith|MsCarter~MsCarter|hasHome|Home3MarketSq" ;
-    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:Rory-makesHomeWith-MsCarter ;
+effortless-open-worlds-with-a-rulebook-underneath:Rory-homeWith-MsCarter-MsCarter-hasHome-Home3MarketSq a effortless-open-worlds-with-a-rulebook-underneath:LivesAtPaths ;
+    erb:key "Rory|homeWith|MsCarter~MsCarter|hasHome|Home3MarketSq" ;
+    effortless-open-worlds-with-a-rulebook-underneath:livesAtPathsId "Rory|homeWith|MsCarter~MsCarter|hasHome|Home3MarketSq" ;
+    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:Rory-homeWith-MsCarter ;
     effortless-open-worlds-with-a-rulebook-underneath:lower effortless-open-worlds-with-a-rulebook-underneath:MsCarter-hasHome-Home3MarketSq ;
     effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
 
-# === Individuals: MakesHomeWithLinks ===
+# === Individuals: ParentHomeLinks ===
 
-effortless-open-worlds-with-a-rulebook-underneath:Clara-makesHomeWith-Martin a effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks ;
-    erb:key "Clara|makesHomeWith|Martin" ;
-    effortless-open-worlds-with-a-rulebook-underneath:makesHomeWithLinksId "Clara|makesHomeWith|Martin" ;
-    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Clara ;
-    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Martin ;
-    effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
-    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
-
-effortless-open-worlds-with-a-rulebook-underneath:Clara-makesHomeWith-Otto a effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks ;
-    erb:key "Clara|makesHomeWith|Otto" ;
-    effortless-open-worlds-with-a-rulebook-underneath:makesHomeWithLinksId "Clara|makesHomeWith|Otto" ;
-    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Clara ;
-    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Otto ;
-    effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
-    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
-
-effortless-open-worlds-with-a-rulebook-underneath:Cleo-makesHomeWith-MsCarter a effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks ;
-    erb:key "Cleo|makesHomeWith|MsCarter" ;
-    effortless-open-worlds-with-a-rulebook-underneath:makesHomeWithLinksId "Cleo|makesHomeWith|MsCarter" ;
+effortless-open-worlds-with-a-rulebook-underneath:Cleo-parentHome-MsCarter a effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks ;
+    erb:key "Cleo|parentHome|MsCarter" ;
+    effortless-open-worlds-with-a-rulebook-underneath:parentHomeLinksId "Cleo|parentHome|MsCarter" ;
     effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Cleo ;
     effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:MsCarter ;
     effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
     effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
 
-effortless-open-worlds-with-a-rulebook-underneath:Donny-makesHomeWith-Clara a effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks ;
-    erb:key "Donny|makesHomeWith|Clara" ;
-    effortless-open-worlds-with-a-rulebook-underneath:makesHomeWithLinksId "Donny|makesHomeWith|Clara" ;
-    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Donny ;
-    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Clara ;
-    effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
-    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
-
-effortless-open-worlds-with-a-rulebook-underneath:Donny-makesHomeWith-Martin a effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks ;
-    erb:key "Donny|makesHomeWith|Martin" ;
-    effortless-open-worlds-with-a-rulebook-underneath:makesHomeWithLinksId "Donny|makesHomeWith|Martin" ;
+effortless-open-worlds-with-a-rulebook-underneath:Donny-parentHome-Martin a effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks ;
+    erb:key "Donny|parentHome|Martin" ;
+    effortless-open-worlds-with-a-rulebook-underneath:parentHomeLinksId "Donny|parentHome|Martin" ;
     effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Donny ;
     effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Martin ;
     effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
     effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
 
-effortless-open-worlds-with-a-rulebook-underneath:Donny-makesHomeWith-Otto a effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks ;
-    erb:key "Donny|makesHomeWith|Otto" ;
-    effortless-open-worlds-with-a-rulebook-underneath:makesHomeWithLinksId "Donny|makesHomeWith|Otto" ;
-    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Donny ;
-    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Otto ;
-    effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
-    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
-
-effortless-open-worlds-with-a-rulebook-underneath:Martin-makesHomeWith-Clara a effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks ;
-    erb:key "Martin|makesHomeWith|Clara" ;
-    effortless-open-worlds-with-a-rulebook-underneath:makesHomeWithLinksId "Martin|makesHomeWith|Clara" ;
-    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Martin ;
-    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Clara ;
-    effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
-    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
-
-effortless-open-worlds-with-a-rulebook-underneath:Martin-makesHomeWith-Otto a effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks ;
-    erb:key "Martin|makesHomeWith|Otto" ;
-    effortless-open-worlds-with-a-rulebook-underneath:makesHomeWithLinksId "Martin|makesHomeWith|Otto" ;
+effortless-open-worlds-with-a-rulebook-underneath:Martin-parentHome-Otto a effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks ;
+    erb:key "Martin|parentHome|Otto" ;
+    effortless-open-worlds-with-a-rulebook-underneath:parentHomeLinksId "Martin|parentHome|Otto" ;
     effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Martin ;
     effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Otto ;
     effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
     effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
 
-effortless-open-worlds-with-a-rulebook-underneath:Rory-makesHomeWith-MsCarter a effortless-open-worlds-with-a-rulebook-underneath:MakesHomeWithLinks ;
-    erb:key "Rory|makesHomeWith|MsCarter" ;
-    effortless-open-worlds-with-a-rulebook-underneath:makesHomeWithLinksId "Rory|makesHomeWith|MsCarter" ;
+effortless-open-worlds-with-a-rulebook-underneath:Rory-parentHome-MsCarter a effortless-open-worlds-with-a-rulebook-underneath:ParentHomeLinks ;
+    erb:key "Rory|parentHome|MsCarter" ;
+    effortless-open-worlds-with-a-rulebook-underneath:parentHomeLinksId "Rory|parentHome|MsCarter" ;
     effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Rory ;
     effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:MsCarter ;
     effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+# === Individuals: ParentHomePaths ===
+
+effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths-Martin-isParentOf-Donny a effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths ;
+    erb:key "Martin|isParentOf|Donny" ;
+    effortless-open-worlds-with-a-rulebook-underneath:parentHomePathsId "Martin|isParentOf|Donny" ;
+    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks-Martin-isParentOf-Donny ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths-MsCarter-isParentOf-Cleo a effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths ;
+    erb:key "MsCarter|isParentOf|Cleo" ;
+    effortless-open-worlds-with-a-rulebook-underneath:parentHomePathsId "MsCarter|isParentOf|Cleo" ;
+    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks-MsCarter-isParentOf-Cleo ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths-MsCarter-isParentOf-Rory a effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths ;
+    erb:key "MsCarter|isParentOf|Rory" ;
+    effortless-open-worlds-with-a-rulebook-underneath:parentHomePathsId "MsCarter|isParentOf|Rory" ;
+    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks-MsCarter-isParentOf-Rory ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths-Otto-isParentOf-Martin a effortless-open-worlds-with-a-rulebook-underneath:ParentHomePaths ;
+    erb:key "Otto|isParentOf|Martin" ;
+    effortless-open-worlds-with-a-rulebook-underneath:parentHomePathsId "Otto|isParentOf|Martin" ;
+    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:IsParentOfLinks-Otto-isParentOf-Martin ;
     effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
 
 # === Individuals: Reasoning ===
@@ -3867,19 +3835,19 @@ effortless-open-worlds-with-a-rulebook-underneath:world a effortless-open-worlds
     effortless-open-worlds-with-a-rulebook-underneath:disjointIsOn true ;
     effortless-open-worlds-with-a-rulebook-underneath:attendsIsIn true ;
     effortless-open-worlds-with-a-rulebook-underneath:hasHomeIsIn true ;
+    effortless-open-worlds-with-a-rulebook-underneath:homeWithIsIn true ;
     effortless-open-worlds-with-a-rulebook-underneath:isAncestorOfIsIn false ;
-    effortless-open-worlds-with-a-rulebook-underneath:isChildAtHomeOfIsIn true ;
     effortless-open-worlds-with-a-rulebook-underneath:isChildOfIsIn true ;
     effortless-open-worlds-with-a-rulebook-underneath:isClassmateOfIsIn false ;
     effortless-open-worlds-with-a-rulebook-underneath:isFriendOfIsIn true ;
     effortless-open-worlds-with-a-rulebook-underneath:isGrandparentOfIsIn false ;
     effortless-open-worlds-with-a-rulebook-underneath:isParentOfIsIn true ;
     effortless-open-worlds-with-a-rulebook-underneath:isSiblingOfIsIn true ;
-    effortless-open-worlds-with-a-rulebook-underneath:isSpouseAtHomeOfIsIn true ;
     effortless-open-worlds-with-a-rulebook-underneath:isSpouseOfIsIn true ;
     effortless-open-worlds-with-a-rulebook-underneath:livesAtIsIn true ;
-    effortless-open-worlds-with-a-rulebook-underneath:makesHomeWithIsIn true ;
+    effortless-open-worlds-with-a-rulebook-underneath:parentHomeIsIn true ;
     effortless-open-worlds-with-a-rulebook-underneath:playsAtIsIn false ;
+    effortless-open-worlds-with-a-rulebook-underneath:spouseHomeIsIn true ;
     effortless-open-worlds-with-a-rulebook-underneath:teachesIsIn false ;
     effortless-open-worlds-with-a-rulebook-underneath:teachesAtIsIn false ;
     effortless-open-worlds-with-a-rulebook-underneath:bandstandClassIsIn true ;
@@ -3901,6 +3869,38 @@ effortless-open-worlds-with-a-rulebook-underneath:world a effortless-open-worlds
     effortless-open-worlds-with-a-rulebook-underneath:clockIsRunning true ;
     effortless-open-worlds-with-a-rulebook-underneath:clockSpeed 1 ;
     effortless-open-worlds-with-a-rulebook-underneath:bigSchoolMinSize 3 .
+
+# === Individuals: SpouseHomeLinks ===
+
+effortless-open-worlds-with-a-rulebook-underneath:Clara-spouseHome-Martin a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks ;
+    erb:key "Clara|spouseHome|Martin" ;
+    effortless-open-worlds-with-a-rulebook-underneath:spouseHomeLinksId "Clara|spouseHome|Martin" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Clara ;
+    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Martin ;
+    effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+effortless-open-worlds-with-a-rulebook-underneath:Martin-spouseHome-Clara a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomeLinks ;
+    erb:key "Martin|spouseHome|Clara" ;
+    effortless-open-worlds-with-a-rulebook-underneath:spouseHomeLinksId "Martin|spouseHome|Clara" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Martin ;
+    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Clara ;
+    effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+# === Individuals: SpouseHomePaths ===
+
+effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths-Clara-isSpouseOf-Martin a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths ;
+    erb:key "Clara|isSpouseOf|Martin" ;
+    effortless-open-worlds-with-a-rulebook-underneath:spouseHomePathsId "Clara|isSpouseOf|Martin" ;
+    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks-Clara-isSpouseOf-Martin ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths-Martin-isSpouseOf-Clara a effortless-open-worlds-with-a-rulebook-underneath:SpouseHomePaths ;
+    erb:key "Martin|isSpouseOf|Clara" ;
+    effortless-open-worlds-with-a-rulebook-underneath:spouseHomePathsId "Martin|isSpouseOf|Clara" ;
+    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:IsSpouseOfLinks-Martin-isSpouseOf-Clara ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
 
 # === Individuals: Vocabularies ===
 

@@ -201,13 +201,13 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | 术语 | 描述 | 补充说明 |
 |------|-------------|-------------------|
-| **makes Home With** | makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **home With** | makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | 一个已定义的属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | 一个已定义的属性。 | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
 | 术语 | 描述 | 补充说明 |
 |------|-------------|-------------------|
-| **is Child At Home of** | is a child at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **parent Home** | makes their home with their parent: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | 一个已定义的属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | 一个已定义的属性。 | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -237,7 +237,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | 术语 | 描述 | 补充说明 |
 |------|-------------|-------------------|
-| **is Spouse At Home of** | is a spouse at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **spouse Home** | makes their home with their spouse: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | 一个已定义的属性。 | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | 一个已定义的属性。 | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -379,13 +379,13 @@ _ƒ 表示计算列。_
 - **has home**恰好引用一个**house**
 - **lives at**恰好引用一个**thing**
 - **lives at**恰好引用一个**house**
-- **makes home with**恰好引用一个**thing**
-- **is child at home of**恰好引用一个**thing**
+- **home with**恰好引用一个**thing**
+- **parent home**恰好引用一个**thing**
 - **teach**恰好引用一个**thing**
 - **is classmate of**恰好引用一个**thing**
 - **plays at**恰好引用一个**thing**
 - **teaches at**恰好引用一个**thing**
-- **is spouse at home of**恰好引用一个**thing**
+- **spouse home**恰好引用一个**thing**
 - **ERB table**可引用一个**ERB table**
 - **ERB table**可引用一个**portrait**
 - **ERB field**可引用一个**ERB table**
@@ -433,10 +433,10 @@ _操作性规则陈述业务**强制**、**禁止**或**建议**的内容。结�
 - has home**必须**恰好引用一个“house”作为其object。
 - lives at**必须**恰好引用一个“thing”作为其subject。
 - lives at**必须**恰好引用一个“house”作为其object。
-- makes home with**必须**恰好引用一个“thing”作为其subject。
-- makes home with**必须**恰好引用一个“thing”作为其object。
-- is child at home of**必须**恰好引用一个“thing”作为其subject。
-- is child at home of**必须**恰好引用一个“thing”作为其object。
+- home with**必须**恰好引用一个“thing”作为其subject。
+- home with**必须**恰好引用一个“thing”作为其object。
+- parent home**必须**恰好引用一个“thing”作为其subject。
+- parent home**必须**恰好引用一个“thing”作为其object。
 - teach**必须**恰好引用一个“thing”作为其subject。
 - teach**必须**恰好引用一个“thing”作为其object。
 - is classmate of**必须**恰好引用一个“thing”作为其subject。
@@ -445,8 +445,8 @@ _操作性规则陈述业务**强制**、**禁止**或**建议**的内容。结�
 - plays at**必须**恰好引用一个“thing”作为其object。
 - teaches at**必须**恰好引用一个“thing”作为其subject。
 - teaches at**必须**恰好引用一个“thing”作为其object。
-- is spouse at home of**必须**恰好引用一个“thing”作为其subject。
-- is spouse at home of**必须**恰好引用一个“thing”作为其object。
+- spouse home**必须**恰好引用一个“thing”作为其subject。
+- spouse home**必须**恰好引用一个“thing”作为其object。
 - portrait**必须**具有display name、page、image,且sort order。
 
 ## 4 定义性规则

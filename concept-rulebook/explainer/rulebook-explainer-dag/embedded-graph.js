@@ -278,19 +278,19 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     ],
     "data": []
   },
-  "makesHomeWith": {
+  "homeWith": {
     "Description": "makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
     "schema": [
-      {"name": "makesHomeWithId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The fact: subject|property|object."},
+      {"name": "homeWithId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The fact: subject|property|object."},
       {"name": "Subject", "datatype": "string", "type": "relationship", "nullable": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "RelatedTo": "Things"},
       {"name": "Object", "datatype": "string", "type": "relationship", "nullable": false, "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.", "RelatedTo": "Things"}
     ],
     "data": []
   },
-  "isChildAtHomeOf": {
-    "Description": "is a child at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
+  "parentHome": {
+    "Description": "makes their home with their parent: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
     "schema": [
-      {"name": "isChildAtHomeOfId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The fact: subject|property|object."},
+      {"name": "parentHomeId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The fact: subject|property|object."},
       {"name": "Subject", "datatype": "string", "type": "relationship", "nullable": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "RelatedTo": "Things"},
       {"name": "Object", "datatype": "string", "type": "relationship", "nullable": false, "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.", "RelatedTo": "Things"}
     ],
@@ -332,10 +332,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     ],
     "data": []
   },
-  "isSpouseAtHomeOf": {
-    "Description": "is a spouse at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
+  "spouseHome": {
+    "Description": "makes their home with their spouse: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
     "schema": [
-      {"name": "isSpouseAtHomeOfId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The fact: subject|property|object."},
+      {"name": "spouseHomeId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The fact: subject|property|object."},
       {"name": "Subject", "datatype": "string", "type": "relationship", "nullable": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "RelatedTo": "Things"},
       {"name": "Object", "datatype": "string", "type": "relationship", "nullable": false, "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.", "RelatedTo": "Things"}
     ],
@@ -431,14 +431,14 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ERBTableId": "isAncestorOf", "TableName": "isAncestorOf", "Description": "is ancestor of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 11, "Label": "is ancestor of", "Portrait": null, "SubClassOf": null, "DisjointWith": null, "IsCarried": false, "IsOutOfOntology": true, "Badge": null, "IsUserAddable": false, "IsSymmetric": false, "IsTransitive": true, "PickGroup": "family", "InverseWording": "is descendant of", "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "ChainFrom": null},
       {"ERBTableId": "isSiblingOf", "TableName": "isSiblingOf", "Description": "is sibling of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 15, "Label": "is sibling of", "Portrait": null, "SubClassOf": null, "DisjointWith": null, "IsCarried": false, "IsOutOfOntology": false, "Badge": null, "IsUserAddable": true, "IsSymmetric": true, "IsTransitive": false, "PickGroup": "friends", "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "ChainFrom": null},
       {"ERBTableId": "hasHome", "TableName": "hasHome", "Description": "has home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 19, "Label": "has home", "Portrait": null, "SubClassOf": null, "DisjointWith": null, "IsCarried": false, "IsOutOfOntology": false, "Badge": null, "IsUserAddable": true, "IsSymmetric": false, "IsTransitive": false, "PickGroup": "home", "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": "livesAt", "ChainFirst": null, "ChainSecond": null, "ChainFrom": null},
-      {"ERBTableId": "livesAt", "TableName": "livesAt", "Description": "lives at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 20, "Label": "lives at", "Portrait": null, "SubClassOf": null, "DisjointWith": null, "IsCarried": false, "IsOutOfOntology": false, "Badge": null, "IsUserAddable": false, "IsSymmetric": false, "IsTransitive": false, "PickGroup": "home", "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": "makesHomeWith", "ChainSecond": "hasHome", "ChainFrom": null},
-      {"ERBTableId": "makesHomeWith", "TableName": "makesHomeWith", "Description": "makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 21, "Label": "makes their home with", "Portrait": null, "SubClassOf": null, "DisjointWith": null, "IsCarried": false, "IsOutOfOntology": false, "Badge": null, "IsUserAddable": false, "IsSymmetric": false, "IsTransitive": true, "PickGroup": "home", "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "ChainFrom": null},
-      {"ERBTableId": "isChildAtHomeOf", "TableName": "isChildAtHomeOf", "Description": "is a child at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 22, "Label": "is a child at home of", "Portrait": null, "SubClassOf": null, "DisjointWith": null, "IsCarried": false, "IsOutOfOntology": false, "Badge": null, "IsUserAddable": false, "IsSymmetric": false, "IsTransitive": false, "PickGroup": "home", "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": "makesHomeWith", "ChainFirst": "isChildOf", "ChainSecond": null, "ChainFrom": "ChildAtHome"},
+      {"ERBTableId": "livesAt", "TableName": "livesAt", "Description": "lives at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 20, "Label": "lives at", "Portrait": null, "SubClassOf": null, "DisjointWith": null, "IsCarried": false, "IsOutOfOntology": false, "Badge": null, "IsUserAddable": false, "IsSymmetric": false, "IsTransitive": false, "PickGroup": "home", "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": "homeWith", "ChainSecond": "hasHome", "ChainFrom": null},
+      {"ERBTableId": "homeWith", "TableName": "homeWith", "Description": "makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 21, "Label": "makes their home with", "Portrait": null, "SubClassOf": null, "DisjointWith": null, "IsCarried": false, "IsOutOfOntology": false, "Badge": null, "IsUserAddable": false, "IsSymmetric": false, "IsTransitive": true, "PickGroup": "home", "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "ChainFrom": null},
+      {"ERBTableId": "parentHome", "TableName": "parentHome", "Description": "makes their home with their parent: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 22, "Label": "makes their home with their parent", "Portrait": null, "SubClassOf": null, "DisjointWith": null, "IsCarried": false, "IsOutOfOntology": false, "Badge": null, "IsUserAddable": false, "IsSymmetric": false, "IsTransitive": false, "PickGroup": "home", "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": "homeWith", "ChainFirst": "isChildOf", "ChainSecond": null, "ChainFrom": "ChildAtHome"},
       {"ERBTableId": "teaches", "TableName": "teaches", "Description": "teaches: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 25, "Label": "teaches", "Portrait": null, "SubClassOf": null, "DisjointWith": null, "IsCarried": true, "IsOutOfOntology": true, "Badge": null, "IsUserAddable": true, "IsSymmetric": false, "IsTransitive": false, "PickGroup": null, "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": false, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "ChainFrom": null},
       {"ERBTableId": "isClassmateOf", "TableName": "isClassmateOf", "Description": "is classmate of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 26, "Label": "is classmate of", "Portrait": null, "SubClassOf": null, "DisjointWith": null, "IsCarried": true, "IsOutOfOntology": true, "Badge": null, "IsUserAddable": true, "IsSymmetric": true, "IsTransitive": false, "PickGroup": null, "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": false, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "ChainFrom": null},
       {"ERBTableId": "playsAt", "TableName": "playsAt", "Description": "plays at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 27, "Label": "plays at", "Portrait": null, "SubClassOf": null, "DisjointWith": null, "IsCarried": true, "IsOutOfOntology": true, "Badge": null, "IsUserAddable": true, "IsSymmetric": false, "IsTransitive": false, "PickGroup": null, "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": false, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "ChainFrom": null},
       {"ERBTableId": "teachesAt", "TableName": "teachesAt", "Description": "teaches at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 28, "Label": "teaches at", "Portrait": null, "SubClassOf": null, "DisjointWith": null, "IsCarried": true, "IsOutOfOntology": true, "Badge": null, "IsUserAddable": true, "IsSymmetric": false, "IsTransitive": false, "PickGroup": null, "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": false, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": "teaches", "ChainSecond": "attends", "ChainFrom": null},
-      {"ERBTableId": "isSpouseAtHomeOf", "TableName": "isSpouseAtHomeOf", "Description": "is a spouse at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 29, "Label": "is a spouse at home of", "Portrait": null, "SubClassOf": null, "DisjointWith": null, "IsCarried": false, "IsOutOfOntology": false, "Badge": null, "IsUserAddable": false, "IsSymmetric": false, "IsTransitive": false, "PickGroup": "home", "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": "makesHomeWith", "ChainFirst": "isSpouseOf", "ChainSecond": null, "ChainFrom": "HasNoHomeStated"},
+      {"ERBTableId": "spouseHome", "TableName": "spouseHome", "Description": "makes their home with their spouse: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": 29, "Label": "makes their home with their spouse", "Portrait": null, "SubClassOf": null, "DisjointWith": null, "IsCarried": false, "IsOutOfOntology": false, "Badge": null, "IsUserAddable": false, "IsSymmetric": false, "IsTransitive": false, "PickGroup": "home", "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": "homeWith", "ChainFirst": "isSpouseOf", "ChainSecond": null, "ChainFrom": "HasNoHomeStated"},
       {"ERBTableId": "Portraits", "TableName": "Portraits", "Description": "The pictures of the town's people and places, including those of people a reader may add.", "IsMetaTable": false, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": null, "Label": null, "Portrait": null, "SubClassOf": null, "DisjointWith": null, "IsCarried": null, "IsOutOfOntology": null, "Badge": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "ChainFrom": null},
       {"ERBTableId": "ERBTables", "TableName": "ERBTables", "Description": "One row per table of this rulebook (the platform's Schema module), and on it what the table's structure does not say. A class: its label and its place in the cast. A property that is a table: its label, its wording on the page, whether it is symmetric or transitive, and its inverse, subproperty, chain and disjoint axioms. What a table IS is read from its fields: Thing and IsAsserted make a class; Subject with Object or Value make a property, whose domain and range are the tables they link to.", "IsMetaTable": true, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": null, "Label": null, "Portrait": null, "SubClassOf": null, "DisjointWith": null, "IsCarried": null, "IsOutOfOntology": null, "Badge": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "ChainFrom": null},
       {"ERBTableId": "ERBFields", "TableName": "ERBFields", "Description": "One row per field of every table (the platform's Schema module), and on it the same attributes for a property that is a column: a property with one current value, on its domain's class table (on Things when it has no domain class).", "IsMetaTable": true, "IsTenantScoped": null, "TenantParentTable": null, "TenantParentField": null, "SortOrder": null, "Label": null, "Portrait": null, "SubClassOf": null, "DisjointWith": null, "IsCarried": null, "IsOutOfOntology": null, "Badge": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "ChainFrom": null}
@@ -545,12 +545,12 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ERBFieldId": "livesAt.livesAtId", "ERBTable": "livesAt", "FieldName": "livesAtId", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": true, "Description": "The fact: subject|property|object.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
       {"ERBFieldId": "livesAt.Subject", "ERBTable": "livesAt", "FieldName": "Subject", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
       {"ERBFieldId": "livesAt.Object", "ERBTable": "livesAt", "FieldName": "Object", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
-      {"ERBFieldId": "makesHomeWith.makesHomeWithId", "ERBTable": "makesHomeWith", "FieldName": "makesHomeWithId", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": true, "Description": "The fact: subject|property|object.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
-      {"ERBFieldId": "makesHomeWith.Subject", "ERBTable": "makesHomeWith", "FieldName": "Subject", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
-      {"ERBFieldId": "makesHomeWith.Object", "ERBTable": "makesHomeWith", "FieldName": "Object", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
-      {"ERBFieldId": "isChildAtHomeOf.isChildAtHomeOfId", "ERBTable": "isChildAtHomeOf", "FieldName": "isChildAtHomeOfId", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": true, "Description": "The fact: subject|property|object.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
-      {"ERBFieldId": "isChildAtHomeOf.Subject", "ERBTable": "isChildAtHomeOf", "FieldName": "Subject", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
-      {"ERBFieldId": "isChildAtHomeOf.Object", "ERBTable": "isChildAtHomeOf", "FieldName": "Object", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
+      {"ERBFieldId": "homeWith.homeWithId", "ERBTable": "homeWith", "FieldName": "homeWithId", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": true, "Description": "The fact: subject|property|object.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
+      {"ERBFieldId": "homeWith.Subject", "ERBTable": "homeWith", "FieldName": "Subject", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
+      {"ERBFieldId": "homeWith.Object", "ERBTable": "homeWith", "FieldName": "Object", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
+      {"ERBFieldId": "parentHome.parentHomeId", "ERBTable": "parentHome", "FieldName": "parentHomeId", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": true, "Description": "The fact: subject|property|object.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
+      {"ERBFieldId": "parentHome.Subject", "ERBTable": "parentHome", "FieldName": "Subject", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
+      {"ERBFieldId": "parentHome.Object", "ERBTable": "parentHome", "FieldName": "Object", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
       {"ERBFieldId": "teaches.teachesId", "ERBTable": "teaches", "FieldName": "teachesId", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": true, "Description": "The fact: subject|property|object.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
       {"ERBFieldId": "teaches.Subject", "ERBTable": "teaches", "FieldName": "Subject", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
       {"ERBFieldId": "teaches.Object", "ERBTable": "teaches", "FieldName": "Object", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
@@ -563,9 +563,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ERBFieldId": "teachesAt.teachesAtId", "ERBTable": "teachesAt", "FieldName": "teachesAtId", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": true, "Description": "The fact: subject|property|object.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
       {"ERBFieldId": "teachesAt.Subject", "ERBTable": "teachesAt", "FieldName": "Subject", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
       {"ERBFieldId": "teachesAt.Object", "ERBTable": "teachesAt", "FieldName": "Object", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
-      {"ERBFieldId": "isSpouseAtHomeOf.isSpouseAtHomeOfId", "ERBTable": "isSpouseAtHomeOf", "FieldName": "isSpouseAtHomeOfId", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": true, "Description": "The fact: subject|property|object.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
-      {"ERBFieldId": "isSpouseAtHomeOf.Subject", "ERBTable": "isSpouseAtHomeOf", "FieldName": "Subject", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
-      {"ERBFieldId": "isSpouseAtHomeOf.Object", "ERBTable": "isSpouseAtHomeOf", "FieldName": "Object", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
+      {"ERBFieldId": "spouseHome.spouseHomeId", "ERBTable": "spouseHome", "FieldName": "spouseHomeId", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": true, "Description": "The fact: subject|property|object.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
+      {"ERBFieldId": "spouseHome.Subject", "ERBTable": "spouseHome", "FieldName": "Subject", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
+      {"ERBFieldId": "spouseHome.Object", "ERBTable": "spouseHome", "FieldName": "Object", "FieldType": "relationship", "Datatype": "string", "IsPrimaryKey": false, "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
       {"ERBFieldId": "Portraits.PortraitId", "ERBTable": "Portraits", "FieldName": "PortraitId", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": true, "Description": "Key of the portrait: the short name the page files it under.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
       {"ERBFieldId": "Portraits.DisplayName", "ERBTable": "Portraits", "FieldName": "DisplayName", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": false, "Description": "The name the portrait goes by.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
       {"ERBFieldId": "Portraits.Page", "ERBTable": "Portraits", "FieldName": "Page", "FieldType": "raw", "Datatype": "string", "IsPrimaryKey": false, "Description": "Where the portrait comes from: the town it was drawn for (town:<id>), or a page credited for it.", "Label": null, "IsUserAddable": null, "IsSymmetric": null, "IsTransitive": null, "IsOutOfOntology": null, "IsCarried": null, "PickGroup": null, "InverseWording": null, "Lineage": null, "SortOrder": null, "ValueNodeLabel": null, "CurrentValueWording": null, "InputName": null, "RecordKind": null, "RecordOrder": null, "ValueFormula": null, "IsAWorking": null, "InverseOf": null, "SubPropertyOf": null, "ChainFirst": null, "ChainSecond": null, "DisjointWith": null, "ChainFrom": null},
@@ -746,13 +746,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "A lives at **must** reference exactly one thing as its subject.",
         "A lives at **must** reference exactly one house as its object."
       ],
-      "makesHomeWith": [
-        "A makes home with **must** reference exactly one thing as its subject.",
-        "A makes home with **must** reference exactly one thing as its object."
+      "homeWith": [
+        "A home with **must** reference exactly one thing as its subject.",
+        "A home with **must** reference exactly one thing as its object."
       ],
-      "isChildAtHomeOf": [
-        "An is child at home of **must** reference exactly one thing as its subject.",
-        "An is child at home of **must** reference exactly one thing as its object."
+      "parentHome": [
+        "A parent home **must** reference exactly one thing as its subject.",
+        "A parent home **must** reference exactly one thing as its object."
       ],
       "teaches": [
         "A teach **must** reference exactly one thing as its subject.",
@@ -770,9 +770,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "A teaches at **must** reference exactly one thing as its subject.",
         "A teaches at **must** reference exactly one thing as its object."
       ],
-      "isSpouseAtHomeOf": [
-        "An is spouse at home of **must** reference exactly one thing as its subject.",
-        "An is spouse at home of **must** reference exactly one thing as its object."
+      "spouseHome": [
+        "A spouse home **must** reference exactly one thing as its subject.",
+        "A spouse home **must** reference exactly one thing as its object."
       ],
       "Portraits": [
         "A portrait **must** have a display name; a page; an image; and a sort order."
@@ -804,13 +804,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSiblingOf": "is sibling of",
       "hasHome": "has home",
       "livesAt": "lives at",
-      "makesHomeWith": "makes home with",
-      "isChildAtHomeOf": "is child at home of",
+      "homeWith": "home with",
+      "parentHome": "parent home",
       "teaches": "teach",
       "isClassmateOf": "is classmate of",
       "playsAt": "plays at",
       "teachesAt": "teaches at",
-      "isSpouseAtHomeOf": "is spouse at home of",
+      "spouseHome": "spouse home",
       "Portraits": "portrait",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field"
@@ -908,13 +908,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "**يجب أن** يشير كل سجل «lives at» إلى سجل «thing» واحد فقط عبر حقل «subject».",
         "**يجب أن** يشير كل سجل «lives at» إلى سجل «house» واحد فقط عبر حقل «object»."
       ],
-      "makesHomeWith": [
-        "**يجب أن** يشير كل سجل «makes home with» إلى سجل «thing» واحد فقط عبر حقل «subject».",
-        "**يجب أن** يشير كل سجل «makes home with» إلى سجل «thing» واحد فقط عبر حقل «object»."
+      "homeWith": [
+        "**يجب أن** يشير كل سجل «home with» إلى سجل «thing» واحد فقط عبر حقل «subject».",
+        "**يجب أن** يشير كل سجل «home with» إلى سجل «thing» واحد فقط عبر حقل «object»."
       ],
-      "isChildAtHomeOf": [
-        "**يجب أن** يشير كل سجل «is child at home of» إلى سجل «thing» واحد فقط عبر حقل «subject».",
-        "**يجب أن** يشير كل سجل «is child at home of» إلى سجل «thing» واحد فقط عبر حقل «object»."
+      "parentHome": [
+        "**يجب أن** يشير كل سجل «parent home» إلى سجل «thing» واحد فقط عبر حقل «subject».",
+        "**يجب أن** يشير كل سجل «parent home» إلى سجل «thing» واحد فقط عبر حقل «object»."
       ],
       "teaches": [
         "**يجب أن** يشير كل سجل «teach» إلى سجل «thing» واحد فقط عبر حقل «subject».",
@@ -932,9 +932,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "**يجب أن** يشير كل سجل «teaches at» إلى سجل «thing» واحد فقط عبر حقل «subject».",
         "**يجب أن** يشير كل سجل «teaches at» إلى سجل «thing» واحد فقط عبر حقل «object»."
       ],
-      "isSpouseAtHomeOf": [
-        "**يجب أن** يشير كل سجل «is spouse at home of» إلى سجل «thing» واحد فقط عبر حقل «subject».",
-        "**يجب أن** يشير كل سجل «is spouse at home of» إلى سجل «thing» واحد فقط عبر حقل «object»."
+      "spouseHome": [
+        "**يجب أن** يشير كل سجل «spouse home» إلى سجل «thing» واحد فقط عبر حقل «subject».",
+        "**يجب أن** يشير كل سجل «spouse home» إلى سجل «thing» واحد فقط عبر حقل «object»."
       ],
       "Portraits": [
         "في كل سجل «portrait»، **يجب أن** تُحدّد قيمة حقل «display name»، وحقل «page»، وحقل «image»، وحقل «sort order»."
@@ -966,13 +966,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSiblingOf": "is sibling of",
       "hasHome": "has home",
       "livesAt": "lives at",
-      "makesHomeWith": "makes home with",
-      "isChildAtHomeOf": "is child at home of",
+      "homeWith": "home with",
+      "parentHome": "parent home",
       "teaches": "teach",
       "isClassmateOf": "is classmate of",
       "playsAt": "plays at",
       "teachesAt": "teaches at",
-      "isSpouseAtHomeOf": "is spouse at home of",
+      "spouseHome": "spouse home",
       "Portraits": "portrait",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field"
@@ -1070,13 +1070,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Ein lives At **muss** auf genau einen Thing als seinen Subject verweisen.",
         "Ein lives At **muss** auf genau einen House als seinen Object verweisen."
       ],
-      "makesHomeWith": [
-        "Ein makes Home With **muss** auf genau einen Thing als seinen Subject verweisen.",
-        "Ein makes Home With **muss** auf genau einen Thing als seinen Object verweisen."
+      "homeWith": [
+        "Ein home With **muss** auf genau einen Thing als seinen Subject verweisen.",
+        "Ein home With **muss** auf genau einen Thing als seinen Object verweisen."
       ],
-      "isChildAtHomeOf": [
-        "Ein is Child At Home of **muss** auf genau einen Thing als seinen Subject verweisen.",
-        "Ein is Child At Home of **muss** auf genau einen Thing als seinen Object verweisen."
+      "parentHome": [
+        "Eine parent Home **muss** auf genau einen Thing als seinen Subject verweisen.",
+        "Eine parent Home **muss** auf genau einen Thing als seinen Object verweisen."
       ],
       "teaches": [
         "Ein teach **muss** auf genau einen Thing als seinen Subject verweisen.",
@@ -1094,9 +1094,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Ein teaches At **muss** auf genau einen Thing als seinen Subject verweisen.",
         "Ein teaches At **muss** auf genau einen Thing als seinen Object verweisen."
       ],
-      "isSpouseAtHomeOf": [
-        "Ein is Spouse At Home of **muss** auf genau einen Thing als seinen Subject verweisen.",
-        "Ein is Spouse At Home of **muss** auf genau einen Thing als seinen Object verweisen."
+      "spouseHome": [
+        "Eine spouse Home **muss** auf genau einen Thing als seinen Subject verweisen.",
+        "Eine spouse Home **muss** auf genau einen Thing als seinen Object verweisen."
       ],
       "Portraits": [
         "Ein Portrait **muss** eine Display Name; eine Page; eine Image; und ein Sort Order haben."
@@ -1128,13 +1128,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSiblingOf": "is Sibling of",
       "hasHome": "has Home",
       "livesAt": "lives At",
-      "makesHomeWith": "makes Home With",
-      "isChildAtHomeOf": "is Child At Home of",
+      "homeWith": "home With",
+      "parentHome": "parent Home",
       "teaches": "teach",
       "isClassmateOf": "is Classmate of",
       "playsAt": "plays At",
       "teachesAt": "teaches At",
-      "isSpouseAtHomeOf": "is Spouse At Home of",
+      "spouseHome": "spouse Home",
       "Portraits": "Portrait",
       "ERBTables": "ERB Table",
       "ERBFields": "ERB Field"
@@ -1232,13 +1232,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un lives at **debe** referenciar exactamente un thing como su subject.",
         "Un lives at **debe** referenciar exactamente un house como su object."
       ],
-      "makesHomeWith": [
-        "Un makes home with **debe** referenciar exactamente un thing como su subject.",
-        "Un makes home with **debe** referenciar exactamente un thing como su object."
+      "homeWith": [
+        "Un home with **debe** referenciar exactamente un thing como su subject.",
+        "Un home with **debe** referenciar exactamente un thing como su object."
       ],
-      "isChildAtHomeOf": [
-        "Un is child at home of **debe** referenciar exactamente un thing como su subject.",
-        "Un is child at home of **debe** referenciar exactamente un thing como su object."
+      "parentHome": [
+        "Un parent home **debe** referenciar exactamente un thing como su subject.",
+        "Un parent home **debe** referenciar exactamente un thing como su object."
       ],
       "teaches": [
         "Un teach **debe** referenciar exactamente un thing como su subject.",
@@ -1256,9 +1256,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un teaches at **debe** referenciar exactamente un thing como su subject.",
         "Un teaches at **debe** referenciar exactamente un thing como su object."
       ],
-      "isSpouseAtHomeOf": [
-        "Un is spouse at home of **debe** referenciar exactamente un thing como su subject.",
-        "Un is spouse at home of **debe** referenciar exactamente un thing como su object."
+      "spouseHome": [
+        "Un spouse home **debe** referenciar exactamente un thing como su subject.",
+        "Un spouse home **debe** referenciar exactamente un thing como su object."
       ],
       "Portraits": [
         "Un portrait **debe** tener un display name; un page; un image; y un sort order."
@@ -1290,13 +1290,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSiblingOf": "is sibling of",
       "hasHome": "has home",
       "livesAt": "lives at",
-      "makesHomeWith": "makes home with",
-      "isChildAtHomeOf": "is child at home of",
+      "homeWith": "home with",
+      "parentHome": "parent home",
       "teaches": "teach",
       "isClassmateOf": "is classmate of",
       "playsAt": "plays at",
       "teachesAt": "teaches at",
-      "isSpouseAtHomeOf": "is spouse at home of",
+      "spouseHome": "spouse home",
       "Portraits": "portrait",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field"
@@ -1394,13 +1394,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un lives at **doit** référencer exactement un thing comme son subject.",
         "Un lives at **doit** référencer exactement un house comme son object."
       ],
-      "makesHomeWith": [
-        "Un makes home with **doit** référencer exactement un thing comme son subject.",
-        "Un makes home with **doit** référencer exactement un thing comme son object."
+      "homeWith": [
+        "Un home with **doit** référencer exactement un thing comme son subject.",
+        "Un home with **doit** référencer exactement un thing comme son object."
       ],
-      "isChildAtHomeOf": [
-        "Un is child at home of **doit** référencer exactement un thing comme son subject.",
-        "Un is child at home of **doit** référencer exactement un thing comme son object."
+      "parentHome": [
+        "Un parent home **doit** référencer exactement un thing comme son subject.",
+        "Un parent home **doit** référencer exactement un thing comme son object."
       ],
       "teaches": [
         "Un teach **doit** référencer exactement un thing comme son subject.",
@@ -1418,9 +1418,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un teaches at **doit** référencer exactement un thing comme son subject.",
         "Un teaches at **doit** référencer exactement un thing comme son object."
       ],
-      "isSpouseAtHomeOf": [
-        "Un is spouse at home of **doit** référencer exactement un thing comme son subject.",
-        "Un is spouse at home of **doit** référencer exactement un thing comme son object."
+      "spouseHome": [
+        "Un spouse home **doit** référencer exactement un thing comme son subject.",
+        "Un spouse home **doit** référencer exactement un thing comme son object."
       ],
       "Portraits": [
         "Un portrait **doit** avoir un display name; un page; un image; et un sort order."
@@ -1452,13 +1452,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSiblingOf": "is sibling of",
       "hasHome": "has home",
       "livesAt": "lives at",
-      "makesHomeWith": "makes home with",
-      "isChildAtHomeOf": "is child at home of",
+      "homeWith": "home with",
+      "parentHome": "parent home",
       "teaches": "teach",
       "isClassmateOf": "is classmate of",
       "playsAt": "plays at",
       "teachesAt": "teaches at",
-      "isSpouseAtHomeOf": "is spouse at home of",
+      "spouseHome": "spouse home",
       "Portraits": "portrait",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field"
@@ -1556,13 +1556,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "lives at को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।",
         "lives at को अपने “object” के रूप में ठीक एक “house” का संदर्भ देना **अनिवार्य** है।"
       ],
-      "makesHomeWith": [
-        "makes home with को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।",
-        "makes home with को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।"
+      "homeWith": [
+        "home with को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।",
+        "home with को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।"
       ],
-      "isChildAtHomeOf": [
-        "is child at home of को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।",
-        "is child at home of को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।"
+      "parentHome": [
+        "parent home को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।",
+        "parent home को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।"
       ],
       "teaches": [
         "teach को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।",
@@ -1580,9 +1580,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "teaches at को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।",
         "teaches at को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।"
       ],
-      "isSpouseAtHomeOf": [
-        "is spouse at home of को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।",
-        "is spouse at home of को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।"
+      "spouseHome": [
+        "spouse home को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।",
+        "spouse home को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।"
       ],
       "Portraits": [
         "portrait को display name, page, image और sort order रखना **अनिवार्य** है।"
@@ -1614,13 +1614,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSiblingOf": "is sibling of",
       "hasHome": "has home",
       "livesAt": "lives at",
-      "makesHomeWith": "makes home with",
-      "isChildAtHomeOf": "is child at home of",
+      "homeWith": "home with",
+      "parentHome": "parent home",
       "teaches": "teach",
       "isClassmateOf": "is classmate of",
       "playsAt": "plays at",
       "teachesAt": "teaches at",
-      "isSpouseAtHomeOf": "is spouse at home of",
+      "spouseHome": "spouse home",
       "Portraits": "portrait",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field"
@@ -1718,13 +1718,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Setiap lives at **harus** merujuk pada tepat satu thing sebagai subject.",
         "Setiap lives at **harus** merujuk pada tepat satu house sebagai object."
       ],
-      "makesHomeWith": [
-        "Setiap makes home with **harus** merujuk pada tepat satu thing sebagai subject.",
-        "Setiap makes home with **harus** merujuk pada tepat satu thing sebagai object."
+      "homeWith": [
+        "Setiap home with **harus** merujuk pada tepat satu thing sebagai subject.",
+        "Setiap home with **harus** merujuk pada tepat satu thing sebagai object."
       ],
-      "isChildAtHomeOf": [
-        "Setiap is child at home of **harus** merujuk pada tepat satu thing sebagai subject.",
-        "Setiap is child at home of **harus** merujuk pada tepat satu thing sebagai object."
+      "parentHome": [
+        "Setiap parent home **harus** merujuk pada tepat satu thing sebagai subject.",
+        "Setiap parent home **harus** merujuk pada tepat satu thing sebagai object."
       ],
       "teaches": [
         "Setiap teach **harus** merujuk pada tepat satu thing sebagai subject.",
@@ -1742,9 +1742,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Setiap teaches at **harus** merujuk pada tepat satu thing sebagai subject.",
         "Setiap teaches at **harus** merujuk pada tepat satu thing sebagai object."
       ],
-      "isSpouseAtHomeOf": [
-        "Setiap is spouse at home of **harus** merujuk pada tepat satu thing sebagai subject.",
-        "Setiap is spouse at home of **harus** merujuk pada tepat satu thing sebagai object."
+      "spouseHome": [
+        "Setiap spouse home **harus** merujuk pada tepat satu thing sebagai subject.",
+        "Setiap spouse home **harus** merujuk pada tepat satu thing sebagai object."
       ],
       "Portraits": [
         "Setiap portrait **harus** memiliki display name, page, image, dan sort order."
@@ -1776,13 +1776,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSiblingOf": "is sibling of",
       "hasHome": "has home",
       "livesAt": "lives at",
-      "makesHomeWith": "makes home with",
-      "isChildAtHomeOf": "is child at home of",
+      "homeWith": "home with",
+      "parentHome": "parent home",
       "teaches": "teach",
       "isClassmateOf": "is classmate of",
       "playsAt": "plays at",
       "teachesAt": "teaches at",
-      "isSpouseAtHomeOf": "is spouse at home of",
+      "spouseHome": "spouse home",
       "Portraits": "portrait",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field"
@@ -1880,13 +1880,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un lives at **deve** referenziare esattamente un thing come suo subject.",
         "Un lives at **deve** referenziare esattamente un house come suo object."
       ],
-      "makesHomeWith": [
-        "Un makes home with **deve** referenziare esattamente un thing come suo subject.",
-        "Un makes home with **deve** referenziare esattamente un thing come suo object."
+      "homeWith": [
+        "Un home with **deve** referenziare esattamente un thing come suo subject.",
+        "Un home with **deve** referenziare esattamente un thing come suo object."
       ],
-      "isChildAtHomeOf": [
-        "Un is child at home of **deve** referenziare esattamente un thing come suo subject.",
-        "Un is child at home of **deve** referenziare esattamente un thing come suo object."
+      "parentHome": [
+        "Un parent home **deve** referenziare esattamente un thing come suo subject.",
+        "Un parent home **deve** referenziare esattamente un thing come suo object."
       ],
       "teaches": [
         "Un teach **deve** referenziare esattamente un thing come suo subject.",
@@ -1904,9 +1904,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Un teaches at **deve** referenziare esattamente un thing come suo subject.",
         "Un teaches at **deve** referenziare esattamente un thing come suo object."
       ],
-      "isSpouseAtHomeOf": [
-        "Un is spouse at home of **deve** referenziare esattamente un thing come suo subject.",
-        "Un is spouse at home of **deve** referenziare esattamente un thing come suo object."
+      "spouseHome": [
+        "Un spouse home **deve** referenziare esattamente un thing come suo subject.",
+        "Un spouse home **deve** referenziare esattamente un thing come suo object."
       ],
       "Portraits": [
         "Un portrait **deve** avere un display name; un page; un image; e un sort order."
@@ -1938,13 +1938,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSiblingOf": "is sibling of",
       "hasHome": "has home",
       "livesAt": "lives at",
-      "makesHomeWith": "makes home with",
-      "isChildAtHomeOf": "is child at home of",
+      "homeWith": "home with",
+      "parentHome": "parent home",
       "teaches": "teach",
       "isClassmateOf": "is classmate of",
       "playsAt": "plays at",
       "teachesAt": "teaches at",
-      "isSpouseAtHomeOf": "is spouse at home of",
+      "spouseHome": "spouse home",
       "Portraits": "portrait",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field"
@@ -2042,13 +2042,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "lives atは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。",
         "lives atは、objectとして「house」をちょうど 1 件参照し**なければなりません**。"
       ],
-      "makesHomeWith": [
-        "makes home withは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。",
-        "makes home withは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。"
+      "homeWith": [
+        "home withは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。",
+        "home withは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。"
       ],
-      "isChildAtHomeOf": [
-        "is child at home ofは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。",
-        "is child at home ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。"
+      "parentHome": [
+        "parent homeは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。",
+        "parent homeは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。"
       ],
       "teaches": [
         "teachは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。",
@@ -2066,9 +2066,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "teaches atは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。",
         "teaches atは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。"
       ],
-      "isSpouseAtHomeOf": [
-        "is spouse at home ofは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。",
-        "is spouse at home ofは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。"
+      "spouseHome": [
+        "spouse homeは、subjectとして「thing」をちょうど 1 件参照し**なければなりません**。",
+        "spouse homeは、objectとして「thing」をちょうど 1 件参照し**なければなりません**。"
       ],
       "Portraits": [
         "portraitは display name、page、image、およびsort order を持た**なければなりません**。"
@@ -2100,13 +2100,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSiblingOf": "is sibling of",
       "hasHome": "has home",
       "livesAt": "lives at",
-      "makesHomeWith": "makes home with",
-      "isChildAtHomeOf": "is child at home of",
+      "homeWith": "home with",
+      "parentHome": "parent home",
       "teaches": "teach",
       "isClassmateOf": "is classmate of",
       "playsAt": "plays at",
       "teachesAt": "teaches at",
-      "isSpouseAtHomeOf": "is spouse at home of",
+      "spouseHome": "spouse home",
       "Portraits": "portrait",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field"
@@ -2204,13 +2204,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "‘lives at’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.",
         "‘lives at’ 레코드는 ‘object’ 필드를 통해 ‘house’ 레코드를 정확히 하나 참조**해야 합니다**."
       ],
-      "makesHomeWith": [
-        "‘makes home with’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.",
-        "‘makes home with’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**."
+      "homeWith": [
+        "‘home with’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.",
+        "‘home with’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**."
       ],
-      "isChildAtHomeOf": [
-        "‘is child at home of’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.",
-        "‘is child at home of’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**."
+      "parentHome": [
+        "‘parent home’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.",
+        "‘parent home’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**."
       ],
       "teaches": [
         "‘teach’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.",
@@ -2228,9 +2228,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "‘teaches at’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.",
         "‘teaches at’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**."
       ],
-      "isSpouseAtHomeOf": [
-        "‘is spouse at home of’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.",
-        "‘is spouse at home of’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**."
+      "spouseHome": [
+        "‘spouse home’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.",
+        "‘spouse home’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**."
       ],
       "Portraits": [
         "‘portrait’ 레코드는 ‘display name’, ‘page’, ‘image’ 및 ‘sort order’ 값을 포함**해야 합니다**."
@@ -2262,13 +2262,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSiblingOf": "is sibling of",
       "hasHome": "has home",
       "livesAt": "lives at",
-      "makesHomeWith": "makes home with",
-      "isChildAtHomeOf": "is child at home of",
+      "homeWith": "home with",
+      "parentHome": "parent home",
       "teaches": "teach",
       "isClassmateOf": "is classmate of",
       "playsAt": "plays at",
       "teachesAt": "teaches at",
-      "isSpouseAtHomeOf": "is spouse at home of",
+      "spouseHome": "spouse home",
       "Portraits": "portrait",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field"
@@ -2366,13 +2366,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Een lives at **moet** naar precies één thing verwijzen als zijn subject.",
         "Een lives at **moet** naar precies één house verwijzen als zijn object."
       ],
-      "makesHomeWith": [
-        "Een makes home with **moet** naar precies één thing verwijzen als zijn subject.",
-        "Een makes home with **moet** naar precies één thing verwijzen als zijn object."
+      "homeWith": [
+        "Een home with **moet** naar precies één thing verwijzen als zijn subject.",
+        "Een home with **moet** naar precies één thing verwijzen als zijn object."
       ],
-      "isChildAtHomeOf": [
-        "Een is child at home of **moet** naar precies één thing verwijzen als zijn subject.",
-        "Een is child at home of **moet** naar precies één thing verwijzen als zijn object."
+      "parentHome": [
+        "Een parent home **moet** naar precies één thing verwijzen als zijn subject.",
+        "Een parent home **moet** naar precies één thing verwijzen als zijn object."
       ],
       "teaches": [
         "Een teach **moet** naar precies één thing verwijzen als zijn subject.",
@@ -2390,9 +2390,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Een teaches at **moet** naar precies één thing verwijzen als zijn subject.",
         "Een teaches at **moet** naar precies één thing verwijzen als zijn object."
       ],
-      "isSpouseAtHomeOf": [
-        "Een is spouse at home of **moet** naar precies één thing verwijzen als zijn subject.",
-        "Een is spouse at home of **moet** naar precies één thing verwijzen als zijn object."
+      "spouseHome": [
+        "Een spouse home **moet** naar precies één thing verwijzen als zijn subject.",
+        "Een spouse home **moet** naar precies één thing verwijzen als zijn object."
       ],
       "Portraits": [
         "Een portrait **moet** een display name; een page; een image; en een sort order hebben."
@@ -2424,13 +2424,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSiblingOf": "is sibling of",
       "hasHome": "has home",
       "livesAt": "lives at",
-      "makesHomeWith": "makes home with",
-      "isChildAtHomeOf": "is child at home of",
+      "homeWith": "home with",
+      "parentHome": "parent home",
       "teaches": "teach",
       "isClassmateOf": "is classmate of",
       "playsAt": "plays at",
       "teachesAt": "teaches at",
-      "isSpouseAtHomeOf": "is spouse at home of",
+      "spouseHome": "spouse home",
       "Portraits": "portrait",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field"
@@ -2528,13 +2528,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Um lives at **deve** referenciar exatamente um thing como seu subject.",
         "Um lives at **deve** referenciar exatamente um house como seu object."
       ],
-      "makesHomeWith": [
-        "Um makes home with **deve** referenciar exatamente um thing como seu subject.",
-        "Um makes home with **deve** referenciar exatamente um thing como seu object."
+      "homeWith": [
+        "Um home with **deve** referenciar exatamente um thing como seu subject.",
+        "Um home with **deve** referenciar exatamente um thing como seu object."
       ],
-      "isChildAtHomeOf": [
-        "Um is child at home of **deve** referenciar exatamente um thing como seu subject.",
-        "Um is child at home of **deve** referenciar exatamente um thing como seu object."
+      "parentHome": [
+        "Um parent home **deve** referenciar exatamente um thing como seu subject.",
+        "Um parent home **deve** referenciar exatamente um thing como seu object."
       ],
       "teaches": [
         "Um teach **deve** referenciar exatamente um thing como seu subject.",
@@ -2552,9 +2552,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Um teaches at **deve** referenciar exatamente um thing como seu subject.",
         "Um teaches at **deve** referenciar exatamente um thing como seu object."
       ],
-      "isSpouseAtHomeOf": [
-        "Um is spouse at home of **deve** referenciar exatamente um thing como seu subject.",
-        "Um is spouse at home of **deve** referenciar exatamente um thing como seu object."
+      "spouseHome": [
+        "Um spouse home **deve** referenciar exatamente um thing como seu subject.",
+        "Um spouse home **deve** referenciar exatamente um thing como seu object."
       ],
       "Portraits": [
         "Um portrait **deve** ter um display name; um page; um image; e um sort order."
@@ -2586,13 +2586,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSiblingOf": "is sibling of",
       "hasHome": "has home",
       "livesAt": "lives at",
-      "makesHomeWith": "makes home with",
-      "isChildAtHomeOf": "is child at home of",
+      "homeWith": "home with",
+      "parentHome": "parent home",
       "teaches": "teach",
       "isClassmateOf": "is classmate of",
       "playsAt": "plays at",
       "teachesAt": "teaches at",
-      "isSpouseAtHomeOf": "is spouse at home of",
+      "spouseHome": "spouse home",
       "Portraits": "portrait",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field"
@@ -2690,13 +2690,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Lives at **обязан** ссылаться ровно на один «thing» в роли «subject».",
         "Lives at **обязан** ссылаться ровно на один «house» в роли «object»."
       ],
-      "makesHomeWith": [
-        "Makes home with **обязан** ссылаться ровно на один «thing» в роли «subject».",
-        "Makes home with **обязан** ссылаться ровно на один «thing» в роли «object»."
+      "homeWith": [
+        "Home with **обязан** ссылаться ровно на один «thing» в роли «subject».",
+        "Home with **обязан** ссылаться ровно на один «thing» в роли «object»."
       ],
-      "isChildAtHomeOf": [
-        "Is child at home of **обязан** ссылаться ровно на один «thing» в роли «subject».",
-        "Is child at home of **обязан** ссылаться ровно на один «thing» в роли «object»."
+      "parentHome": [
+        "Parent home **обязан** ссылаться ровно на один «thing» в роли «subject».",
+        "Parent home **обязан** ссылаться ровно на один «thing» в роли «object»."
       ],
       "teaches": [
         "Teach **обязан** ссылаться ровно на один «thing» в роли «subject».",
@@ -2714,9 +2714,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Teaches at **обязан** ссылаться ровно на один «thing» в роли «subject».",
         "Teaches at **обязан** ссылаться ровно на один «thing» в роли «object»."
       ],
-      "isSpouseAtHomeOf": [
-        "Is spouse at home of **обязан** ссылаться ровно на один «thing» в роли «subject».",
-        "Is spouse at home of **обязан** ссылаться ровно на один «thing» в роли «object»."
+      "spouseHome": [
+        "Spouse home **обязан** ссылаться ровно на один «thing» в роли «subject».",
+        "Spouse home **обязан** ссылаться ровно на один «thing» в роли «object»."
       ],
       "Portraits": [
         "Portrait **обязан** иметь display name; page; image; и sort order."
@@ -2748,13 +2748,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSiblingOf": "is sibling of",
       "hasHome": "has home",
       "livesAt": "lives at",
-      "makesHomeWith": "makes home with",
-      "isChildAtHomeOf": "is child at home of",
+      "homeWith": "home with",
+      "parentHome": "parent home",
       "teaches": "teach",
       "isClassmateOf": "is classmate of",
       "playsAt": "plays at",
       "teachesAt": "teaches at",
-      "isSpouseAtHomeOf": "is spouse at home of",
+      "spouseHome": "spouse home",
       "Portraits": "portrait",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field"
@@ -2852,13 +2852,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "“lives at” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.",
         "“lives at” kaydı, “object” alanı aracılığıyla tam olarak bir “house” kaydına referans vermek **zorundadır**."
       ],
-      "makesHomeWith": [
-        "“makes home with” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.",
-        "“makes home with” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**."
+      "homeWith": [
+        "“home with” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.",
+        "“home with” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**."
       ],
-      "isChildAtHomeOf": [
-        "“is child at home of” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.",
-        "“is child at home of” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**."
+      "parentHome": [
+        "“parent home” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.",
+        "“parent home” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**."
       ],
       "teaches": [
         "“teach” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.",
@@ -2876,9 +2876,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "“teaches at” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.",
         "“teaches at” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**."
       ],
-      "isSpouseAtHomeOf": [
-        "“is spouse at home of” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.",
-        "“is spouse at home of” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**."
+      "spouseHome": [
+        "“spouse home” kaydı, “subject” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**.",
+        "“spouse home” kaydı, “object” alanı aracılığıyla tam olarak bir “thing” kaydına referans vermek **zorundadır**."
       ],
       "Portraits": [
         "“portrait” kaydı, “display name” alanı, “page” alanı, “image” alanı ve “sort order” alanı dolu olmak **zorundadır**."
@@ -2910,13 +2910,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSiblingOf": "is sibling of",
       "hasHome": "has home",
       "livesAt": "lives at",
-      "makesHomeWith": "makes home with",
-      "isChildAtHomeOf": "is child at home of",
+      "homeWith": "home with",
+      "parentHome": "parent home",
       "teaches": "teach",
       "isClassmateOf": "is classmate of",
       "playsAt": "plays at",
       "teachesAt": "teaches at",
-      "isSpouseAtHomeOf": "is spouse at home of",
+      "spouseHome": "spouse home",
       "Portraits": "portrait",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field"
@@ -3014,13 +3014,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Mỗi lives at **phải** tham chiếu đến đúng một thing với vai trò subject.",
         "Mỗi lives at **phải** tham chiếu đến đúng một house với vai trò object."
       ],
-      "makesHomeWith": [
-        "Mỗi makes home with **phải** tham chiếu đến đúng một thing với vai trò subject.",
-        "Mỗi makes home with **phải** tham chiếu đến đúng một thing với vai trò object."
+      "homeWith": [
+        "Mỗi home with **phải** tham chiếu đến đúng một thing với vai trò subject.",
+        "Mỗi home with **phải** tham chiếu đến đúng một thing với vai trò object."
       ],
-      "isChildAtHomeOf": [
-        "Mỗi is child at home of **phải** tham chiếu đến đúng một thing với vai trò subject.",
-        "Mỗi is child at home of **phải** tham chiếu đến đúng một thing với vai trò object."
+      "parentHome": [
+        "Mỗi parent home **phải** tham chiếu đến đúng một thing với vai trò subject.",
+        "Mỗi parent home **phải** tham chiếu đến đúng một thing với vai trò object."
       ],
       "teaches": [
         "Mỗi teach **phải** tham chiếu đến đúng một thing với vai trò subject.",
@@ -3038,9 +3038,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "Mỗi teaches at **phải** tham chiếu đến đúng một thing với vai trò subject.",
         "Mỗi teaches at **phải** tham chiếu đến đúng một thing với vai trò object."
       ],
-      "isSpouseAtHomeOf": [
-        "Mỗi is spouse at home of **phải** tham chiếu đến đúng một thing với vai trò subject.",
-        "Mỗi is spouse at home of **phải** tham chiếu đến đúng một thing với vai trò object."
+      "spouseHome": [
+        "Mỗi spouse home **phải** tham chiếu đến đúng một thing với vai trò subject.",
+        "Mỗi spouse home **phải** tham chiếu đến đúng một thing với vai trò object."
       ],
       "Portraits": [
         "Mỗi portrait **phải** có display name, page, image và sort order."
@@ -3072,13 +3072,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSiblingOf": "is sibling of",
       "hasHome": "has home",
       "livesAt": "lives at",
-      "makesHomeWith": "makes home with",
-      "isChildAtHomeOf": "is child at home of",
+      "homeWith": "home with",
+      "parentHome": "parent home",
       "teaches": "teach",
       "isClassmateOf": "is classmate of",
       "playsAt": "plays at",
       "teachesAt": "teaches at",
-      "isSpouseAtHomeOf": "is spouse at home of",
+      "spouseHome": "spouse home",
       "Portraits": "portrait",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field"
@@ -3176,13 +3176,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "lives at**必须**恰好引用一个“thing”作为其subject。",
         "lives at**必须**恰好引用一个“house”作为其object。"
       ],
-      "makesHomeWith": [
-        "makes home with**必须**恰好引用一个“thing”作为其subject。",
-        "makes home with**必须**恰好引用一个“thing”作为其object。"
+      "homeWith": [
+        "home with**必须**恰好引用一个“thing”作为其subject。",
+        "home with**必须**恰好引用一个“thing”作为其object。"
       ],
-      "isChildAtHomeOf": [
-        "is child at home of**必须**恰好引用一个“thing”作为其subject。",
-        "is child at home of**必须**恰好引用一个“thing”作为其object。"
+      "parentHome": [
+        "parent home**必须**恰好引用一个“thing”作为其subject。",
+        "parent home**必须**恰好引用一个“thing”作为其object。"
       ],
       "teaches": [
         "teach**必须**恰好引用一个“thing”作为其subject。",
@@ -3200,9 +3200,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "teaches at**必须**恰好引用一个“thing”作为其subject。",
         "teaches at**必须**恰好引用一个“thing”作为其object。"
       ],
-      "isSpouseAtHomeOf": [
-        "is spouse at home of**必须**恰好引用一个“thing”作为其subject。",
-        "is spouse at home of**必须**恰好引用一个“thing”作为其object。"
+      "spouseHome": [
+        "spouse home**必须**恰好引用一个“thing”作为其subject。",
+        "spouse home**必须**恰好引用一个“thing”作为其object。"
       ],
       "Portraits": [
         "portrait**必须**具有display name、page、image,且sort order。"
@@ -3234,16 +3234,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "isSiblingOf": "is sibling of",
       "hasHome": "has home",
       "livesAt": "lives at",
-      "makesHomeWith": "makes home with",
-      "isChildAtHomeOf": "is child at home of",
+      "homeWith": "home with",
+      "parentHome": "parent home",
       "teaches": "teach",
       "isClassmateOf": "is classmate of",
       "playsAt": "plays at",
       "teachesAt": "teaches at",
-      "isSpouseAtHomeOf": "is spouse at home of",
+      "spouseHome": "spouse home",
       "Portraits": "portrait",
       "ERBTables": "ERB table",
       "ERBFields": "ERB field"
     }
   }
-}, stamp: "2e2e4fb23ad13068" };
+}, stamp: "5e25f9d30c31a3e3" };

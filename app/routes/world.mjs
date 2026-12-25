@@ -218,7 +218,7 @@ async function changeWorld(req, ops) {
       const [g] = await engine.read('Graphs', ['NextHouseNumber']);
       const number = Number(g?.NextHouseNumber);
       if (!Number.isInteger(number)) throw new Error('The world worked out no next house number (Graphs.NextHouseNumber)');
-      const { thing, created } = explainer.thingNamed(`${number} ${street}`);
+      const { thing, created } = explainer.thingNamed(`${number} ${street}`, 'Home');
       if (!created) throw new Error(`There is something called ${number} ${street} in the world already`);
       next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
       const prop = (id) => ws.need('Properties', id), type = ws.rows('Properties').find((p) => p.PropertyKind === 'type');

@@ -146,32 +146,6 @@ COMMENT ON TABLE is_ancestor_of_links IS 'isAncestorOf: one row per pair it link
 COMMENT ON COLUMN is_ancestor_of_links.reasoning IS 'The row of Reasoning this row reads its switches from.';
 
 -- ----------------------------------------------------------------------------
--- IsChildAtHomeOfLinks: isChildAtHomeOf: one row per pair it links.
--- ----------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS is_child_at_home_of_links (
-  is_child_at_home_of_links_id        TEXT                 PRIMARY KEY
-);
-ALTER TABLE is_child_at_home_of_links ADD COLUMN IF NOT EXISTS subject TEXT;
-ALTER TABLE is_child_at_home_of_links ADD COLUMN IF NOT EXISTS object TEXT;
-ALTER TABLE is_child_at_home_of_links ADD COLUMN IF NOT EXISTS is_stated BOOLEAN;
-ALTER TABLE is_child_at_home_of_links ADD COLUMN IF NOT EXISTS reasoning TEXT;                      -- The row of Reasoning this row reads its switches from.
-COMMENT ON TABLE is_child_at_home_of_links IS 'isChildAtHomeOf: one row per pair it links.';
-COMMENT ON COLUMN is_child_at_home_of_links.reasoning IS 'The row of Reasoning this row reads its switches from.';
-
--- ----------------------------------------------------------------------------
--- IsSpouseAtHomeOfLinks: isSpouseAtHomeOf: one row per pair it links.
--- ----------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS is_spouse_at_home_of_links (
-  is_spouse_at_home_of_links_id       TEXT                 PRIMARY KEY
-);
-ALTER TABLE is_spouse_at_home_of_links ADD COLUMN IF NOT EXISTS subject TEXT;
-ALTER TABLE is_spouse_at_home_of_links ADD COLUMN IF NOT EXISTS object TEXT;
-ALTER TABLE is_spouse_at_home_of_links ADD COLUMN IF NOT EXISTS is_stated BOOLEAN;
-ALTER TABLE is_spouse_at_home_of_links ADD COLUMN IF NOT EXISTS reasoning TEXT;                     -- The row of Reasoning this row reads its switches from.
-COMMENT ON TABLE is_spouse_at_home_of_links IS 'isSpouseAtHomeOf: one row per pair it links.';
-COMMENT ON COLUMN is_spouse_at_home_of_links.reasoning IS 'The row of Reasoning this row reads its switches from.';
-
--- ----------------------------------------------------------------------------
 -- LivesAtLinks: livesAt: one row per pair it links.
 -- ----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS lives_at_links (
@@ -183,6 +157,32 @@ ALTER TABLE lives_at_links ADD COLUMN IF NOT EXISTS is_stated BOOLEAN;
 ALTER TABLE lives_at_links ADD COLUMN IF NOT EXISTS reasoning TEXT;                                 -- The row of Reasoning this row reads its switches from.
 COMMENT ON TABLE lives_at_links IS 'livesAt: one row per pair it links.';
 COMMENT ON COLUMN lives_at_links.reasoning IS 'The row of Reasoning this row reads its switches from.';
+
+-- ----------------------------------------------------------------------------
+-- ParentHomeLinks: parentHome: one row per pair it links.
+-- ----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS parent_home_links (
+  parent_home_links_id                TEXT                 PRIMARY KEY
+);
+ALTER TABLE parent_home_links ADD COLUMN IF NOT EXISTS subject TEXT;
+ALTER TABLE parent_home_links ADD COLUMN IF NOT EXISTS object TEXT;
+ALTER TABLE parent_home_links ADD COLUMN IF NOT EXISTS is_stated BOOLEAN;
+ALTER TABLE parent_home_links ADD COLUMN IF NOT EXISTS reasoning TEXT;                              -- The row of Reasoning this row reads its switches from.
+COMMENT ON TABLE parent_home_links IS 'parentHome: one row per pair it links.';
+COMMENT ON COLUMN parent_home_links.reasoning IS 'The row of Reasoning this row reads its switches from.';
+
+-- ----------------------------------------------------------------------------
+-- SpouseHomeLinks: spouseHome: one row per pair it links.
+-- ----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS spouse_home_links (
+  spouse_home_links_id                TEXT                 PRIMARY KEY
+);
+ALTER TABLE spouse_home_links ADD COLUMN IF NOT EXISTS subject TEXT;
+ALTER TABLE spouse_home_links ADD COLUMN IF NOT EXISTS object TEXT;
+ALTER TABLE spouse_home_links ADD COLUMN IF NOT EXISTS is_stated BOOLEAN;
+ALTER TABLE spouse_home_links ADD COLUMN IF NOT EXISTS reasoning TEXT;                              -- The row of Reasoning this row reads its switches from.
+COMMENT ON TABLE spouse_home_links IS 'spouseHome: one row per pair it links.';
+COMMENT ON COLUMN spouse_home_links.reasoning IS 'The row of Reasoning this row reads its switches from.';
 
 -- ----------------------------------------------------------------------------
 -- IsGrandparentOfLinks: isGrandparentOf: one row per pair it links.
@@ -224,6 +224,19 @@ COMMENT ON TABLE teaches_at_links IS 'teachesAt: one row per pair it links.';
 COMMENT ON COLUMN teaches_at_links.reasoning IS 'The row of Reasoning this row reads its switches from.';
 
 -- ----------------------------------------------------------------------------
+-- HomeWithLinks: homeWith: one row per pair it links.
+-- ----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS home_with_links (
+  home_with_links_id                  TEXT                 PRIMARY KEY
+);
+ALTER TABLE home_with_links ADD COLUMN IF NOT EXISTS subject TEXT;
+ALTER TABLE home_with_links ADD COLUMN IF NOT EXISTS object TEXT;
+ALTER TABLE home_with_links ADD COLUMN IF NOT EXISTS is_stated BOOLEAN;
+ALTER TABLE home_with_links ADD COLUMN IF NOT EXISTS reasoning TEXT;                                -- The row of Reasoning this row reads its switches from.
+COMMENT ON TABLE home_with_links IS 'homeWith: one row per pair it links.';
+COMMENT ON COLUMN home_with_links.reasoning IS 'The row of Reasoning this row reads its switches from.';
+
+-- ----------------------------------------------------------------------------
 -- IsClassmateOfLinks: isClassmateOf: one row per pair it links.
 -- ----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS is_classmate_of_links (
@@ -235,19 +248,6 @@ ALTER TABLE is_classmate_of_links ADD COLUMN IF NOT EXISTS is_stated BOOLEAN;
 ALTER TABLE is_classmate_of_links ADD COLUMN IF NOT EXISTS reasoning TEXT;                          -- The row of Reasoning this row reads its switches from.
 COMMENT ON TABLE is_classmate_of_links IS 'isClassmateOf: one row per pair it links.';
 COMMENT ON COLUMN is_classmate_of_links.reasoning IS 'The row of Reasoning this row reads its switches from.';
-
--- ----------------------------------------------------------------------------
--- MakesHomeWithLinks: makesHomeWith: one row per pair it links.
--- ----------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS makes_home_with_links (
-  makes_home_with_links_id            TEXT                 PRIMARY KEY
-);
-ALTER TABLE makes_home_with_links ADD COLUMN IF NOT EXISTS subject TEXT;
-ALTER TABLE makes_home_with_links ADD COLUMN IF NOT EXISTS object TEXT;
-ALTER TABLE makes_home_with_links ADD COLUMN IF NOT EXISTS is_stated BOOLEAN;
-ALTER TABLE makes_home_with_links ADD COLUMN IF NOT EXISTS reasoning TEXT;                          -- The row of Reasoning this row reads its switches from.
-COMMENT ON TABLE makes_home_with_links IS 'makesHomeWith: one row per pair it links.';
-COMMENT ON COLUMN makes_home_with_links.reasoning IS 'The row of Reasoning this row reads its switches from.';
 
 -- ----------------------------------------------------------------------------
 -- PlaysAtLinks: playsAt: one row per pair it links.
@@ -387,19 +387,19 @@ ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS subclass_is_on BOOLEAN;          
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS disjoint_is_on BOOLEAN;                              -- Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS attends_is_in BOOLEAN;                               -- Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS has_home_is_in BOOLEAN;                              -- Whether hasHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
+ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS home_with_is_in BOOLEAN;                             -- Whether homeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS is_ancestor_of_is_in BOOLEAN;                        -- Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
-ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS is_child_at_home_of_is_in BOOLEAN;                   -- Whether isChildAtHomeOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS is_child_of_is_in BOOLEAN;                           -- Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS is_classmate_of_is_in BOOLEAN;                       -- Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS is_friend_of_is_in BOOLEAN;                          -- Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS is_grandparent_of_is_in BOOLEAN;                     -- Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS is_parent_of_is_in BOOLEAN;                          -- Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS is_sibling_of_is_in BOOLEAN;                         -- Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
-ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS is_spouse_at_home_of_is_in BOOLEAN;                  -- Whether isSpouseAtHomeOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS is_spouse_of_is_in BOOLEAN;                          -- Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS lives_at_is_in BOOLEAN;                              -- Whether livesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
-ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS makes_home_with_is_in BOOLEAN;                       -- Whether makesHomeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
+ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS parent_home_is_in BOOLEAN;                           -- Whether parentHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS plays_at_is_in BOOLEAN;                              -- Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
+ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS spouse_home_is_in BOOLEAN;                           -- Whether spouseHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS teaches_is_in BOOLEAN;                               -- Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS teaches_at_is_in BOOLEAN;                            -- Whether teachesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.
 ALTER TABLE reasoning ADD COLUMN IF NOT EXISTS bandstand_class_is_in BOOLEAN;                       -- Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded.
@@ -433,19 +433,19 @@ COMMENT ON COLUMN reasoning.subclass_is_on IS 'Subclass: a member of a class is 
 COMMENT ON COLUMN reasoning.disjoint_is_on IS 'Disjoint: two properties, or two classes, that are disjoint and both hold are a contradiction.';
 COMMENT ON COLUMN reasoning.attends_is_in IS 'Whether attends is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
 COMMENT ON COLUMN reasoning.has_home_is_in IS 'Whether hasHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
+COMMENT ON COLUMN reasoning.home_with_is_in IS 'Whether homeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
 COMMENT ON COLUMN reasoning.is_ancestor_of_is_in IS 'Whether isAncestorOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
-COMMENT ON COLUMN reasoning.is_child_at_home_of_is_in IS 'Whether isChildAtHomeOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
 COMMENT ON COLUMN reasoning.is_child_of_is_in IS 'Whether isChildOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
 COMMENT ON COLUMN reasoning.is_classmate_of_is_in IS 'Whether isClassmateOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
 COMMENT ON COLUMN reasoning.is_friend_of_is_in IS 'Whether isFriendOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
 COMMENT ON COLUMN reasoning.is_grandparent_of_is_in IS 'Whether isGrandparentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
 COMMENT ON COLUMN reasoning.is_parent_of_is_in IS 'Whether isParentOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
 COMMENT ON COLUMN reasoning.is_sibling_of_is_in IS 'Whether isSiblingOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
-COMMENT ON COLUMN reasoning.is_spouse_at_home_of_is_in IS 'Whether isSpouseAtHomeOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
 COMMENT ON COLUMN reasoning.is_spouse_of_is_in IS 'Whether isSpouseOf is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
 COMMENT ON COLUMN reasoning.lives_at_is_in IS 'Whether livesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
-COMMENT ON COLUMN reasoning.makes_home_with_is_in IS 'Whether makesHomeWith is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
+COMMENT ON COLUMN reasoning.parent_home_is_in IS 'Whether parentHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
 COMMENT ON COLUMN reasoning.plays_at_is_in IS 'Whether playsAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
+COMMENT ON COLUMN reasoning.spouse_home_is_in IS 'Whether spouseHome is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
 COMMENT ON COLUMN reasoning.teaches_is_in IS 'Whether teaches is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
 COMMENT ON COLUMN reasoning.teaches_at_is_in IS 'Whether teachesAt is part of the ontology. Switched off, its facts are not in effect and nothing concludes it.';
 COMMENT ON COLUMN reasoning.bandstand_class_is_in IS 'Whether the class Bandstand is part of the ontology. Switched off, nobody is a Bandstand, stated or concluded.';
@@ -469,17 +469,30 @@ COMMENT ON COLUMN reasoning.clock_speed IS 'How many of the world''s seconds pas
 COMMENT ON COLUMN reasoning.big_school_min_size IS 'A setting: the least number that makes a BigSchool.';
 
 -- ----------------------------------------------------------------------------
--- IsSpouseAtHomeOfPaths: isSpouseAtHomeOf: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated.
+-- SpouseHomePaths: spouseHome: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated.
 -- ----------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS is_spouse_at_home_of_paths (
-  is_spouse_at_home_of_paths_id       TEXT                 PRIMARY KEY          -- One way isSpouseAtHomeOf could follow: a row that makes isSpouseOf true, from a HasNoHomeStated.
+CREATE TABLE IF NOT EXISTS spouse_home_paths (
+  spouse_home_paths_id                TEXT                 PRIMARY KEY          -- One way spouseHome could follow: a row that makes isSpouseOf true, from a HasNoHomeStated.
 );
-ALTER TABLE is_spouse_at_home_of_paths ADD COLUMN IF NOT EXISTS upper TEXT;                         -- The row that makes isSpouseOf true.
-ALTER TABLE is_spouse_at_home_of_paths ADD COLUMN IF NOT EXISTS reasoning TEXT;                     -- The row of Reasoning this row reads its switches from.
-COMMENT ON TABLE is_spouse_at_home_of_paths IS 'isSpouseAtHomeOf: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated.';
-COMMENT ON COLUMN is_spouse_at_home_of_paths.is_spouse_at_home_of_paths_id IS 'One way isSpouseAtHomeOf could follow: a row that makes isSpouseOf true, from a HasNoHomeStated.';
-COMMENT ON COLUMN is_spouse_at_home_of_paths.upper IS 'The row that makes isSpouseOf true.';
-COMMENT ON COLUMN is_spouse_at_home_of_paths.reasoning IS 'The row of Reasoning this row reads its switches from.';
+ALTER TABLE spouse_home_paths ADD COLUMN IF NOT EXISTS upper TEXT;                                  -- The row that makes isSpouseOf true.
+ALTER TABLE spouse_home_paths ADD COLUMN IF NOT EXISTS reasoning TEXT;                              -- The row of Reasoning this row reads its switches from.
+COMMENT ON TABLE spouse_home_paths IS 'spouseHome: every row that makes isSpouseOf true. A path holds when it does and it begins at a HasNoHomeStated.';
+COMMENT ON COLUMN spouse_home_paths.spouse_home_paths_id IS 'One way spouseHome could follow: a row that makes isSpouseOf true, from a HasNoHomeStated.';
+COMMENT ON COLUMN spouse_home_paths.upper IS 'The row that makes isSpouseOf true.';
+COMMENT ON COLUMN spouse_home_paths.reasoning IS 'The row of Reasoning this row reads its switches from.';
+
+-- ----------------------------------------------------------------------------
+-- ParentHomePaths: parentHome: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome.
+-- ----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS parent_home_paths (
+  parent_home_paths_id                TEXT                 PRIMARY KEY          -- One way parentHome could follow: a row that makes isChildOf true, from a ChildAtHome.
+);
+ALTER TABLE parent_home_paths ADD COLUMN IF NOT EXISTS upper TEXT;                                  -- The row that makes isChildOf true.
+ALTER TABLE parent_home_paths ADD COLUMN IF NOT EXISTS reasoning TEXT;                              -- The row of Reasoning this row reads its switches from.
+COMMENT ON TABLE parent_home_paths IS 'parentHome: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome.';
+COMMENT ON COLUMN parent_home_paths.parent_home_paths_id IS 'One way parentHome could follow: a row that makes isChildOf true, from a ChildAtHome.';
+COMMENT ON COLUMN parent_home_paths.upper IS 'The row that makes isChildOf true.';
+COMMENT ON COLUMN parent_home_paths.reasoning IS 'The row of Reasoning this row reads its switches from.';
 
 -- ----------------------------------------------------------------------------
 -- IsGrandparentOfPaths: isGrandparentOf: every pair of rows that meet, a isParentOf fact then a isParentOf fact. A path holds when both do.
@@ -497,30 +510,17 @@ COMMENT ON COLUMN is_grandparent_of_paths.lower IS 'The row that makes isParentO
 COMMENT ON COLUMN is_grandparent_of_paths.reasoning IS 'The row of Reasoning this row reads its switches from.';
 
 -- ----------------------------------------------------------------------------
--- IsChildAtHomeOfPaths: isChildAtHomeOf: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome.
--- ----------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS is_child_at_home_of_paths (
-  is_child_at_home_of_paths_id        TEXT                 PRIMARY KEY          -- One way isChildAtHomeOf could follow: a row that makes isChildOf true, from a ChildAtHome.
-);
-ALTER TABLE is_child_at_home_of_paths ADD COLUMN IF NOT EXISTS upper TEXT;                          -- The row that makes isChildOf true.
-ALTER TABLE is_child_at_home_of_paths ADD COLUMN IF NOT EXISTS reasoning TEXT;                      -- The row of Reasoning this row reads its switches from.
-COMMENT ON TABLE is_child_at_home_of_paths IS 'isChildAtHomeOf: every row that makes isChildOf true. A path holds when it does and it begins at a ChildAtHome.';
-COMMENT ON COLUMN is_child_at_home_of_paths.is_child_at_home_of_paths_id IS 'One way isChildAtHomeOf could follow: a row that makes isChildOf true, from a ChildAtHome.';
-COMMENT ON COLUMN is_child_at_home_of_paths.upper IS 'The row that makes isChildOf true.';
-COMMENT ON COLUMN is_child_at_home_of_paths.reasoning IS 'The row of Reasoning this row reads its switches from.';
-
--- ----------------------------------------------------------------------------
--- LivesAtPaths: livesAt: every pair of rows that meet, a makesHomeWith fact then a hasHome fact. A path holds when both do.
+-- LivesAtPaths: livesAt: every pair of rows that meet, a homeWith fact then a hasHome fact. A path holds when both do.
 -- ----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS lives_at_paths (
-  lives_at_paths_id                   TEXT                 PRIMARY KEY          -- One way livesAt could follow: a row that makes makesHomeWith true, then a row that makes hasHome true.
+  lives_at_paths_id                   TEXT                 PRIMARY KEY          -- One way livesAt could follow: a row that makes homeWith true, then a row that makes hasHome true.
 );
-ALTER TABLE lives_at_paths ADD COLUMN IF NOT EXISTS upper TEXT;                                     -- The row that makes makesHomeWith true.
+ALTER TABLE lives_at_paths ADD COLUMN IF NOT EXISTS upper TEXT;                                     -- The row that makes homeWith true.
 ALTER TABLE lives_at_paths ADD COLUMN IF NOT EXISTS lower TEXT;                                     -- The row that makes hasHome true.
 ALTER TABLE lives_at_paths ADD COLUMN IF NOT EXISTS reasoning TEXT;                                 -- The row of Reasoning this row reads its switches from.
-COMMENT ON TABLE lives_at_paths IS 'livesAt: every pair of rows that meet, a makesHomeWith fact then a hasHome fact. A path holds when both do.';
-COMMENT ON COLUMN lives_at_paths.lives_at_paths_id IS 'One way livesAt could follow: a row that makes makesHomeWith true, then a row that makes hasHome true.';
-COMMENT ON COLUMN lives_at_paths.upper IS 'The row that makes makesHomeWith true.';
+COMMENT ON TABLE lives_at_paths IS 'livesAt: every pair of rows that meet, a homeWith fact then a hasHome fact. A path holds when both do.';
+COMMENT ON COLUMN lives_at_paths.lives_at_paths_id IS 'One way livesAt could follow: a row that makes homeWith true, then a row that makes hasHome true.';
+COMMENT ON COLUMN lives_at_paths.upper IS 'The row that makes homeWith true.';
 COMMENT ON COLUMN lives_at_paths.lower IS 'The row that makes hasHome true.';
 COMMENT ON COLUMN lives_at_paths.reasoning IS 'The row of Reasoning this row reads its switches from.';
 
@@ -678,20 +678,20 @@ CREATE INDEX IF NOT EXISTS idx_is_ancestor_of_links_subject ON is_ancestor_of_li
 CREATE INDEX IF NOT EXISTS idx_is_ancestor_of_links_object ON is_ancestor_of_links (object);
 CREATE INDEX IF NOT EXISTS idx_is_ancestor_of_links_reasoning ON is_ancestor_of_links (reasoning);
 
--- IsChildAtHomeOfLinks
-CREATE INDEX IF NOT EXISTS idx_is_child_at_home_of_links_subject ON is_child_at_home_of_links (subject);
-CREATE INDEX IF NOT EXISTS idx_is_child_at_home_of_links_object ON is_child_at_home_of_links (object);
-CREATE INDEX IF NOT EXISTS idx_is_child_at_home_of_links_reasoning ON is_child_at_home_of_links (reasoning);
-
--- IsSpouseAtHomeOfLinks
-CREATE INDEX IF NOT EXISTS idx_is_spouse_at_home_of_links_subject ON is_spouse_at_home_of_links (subject);
-CREATE INDEX IF NOT EXISTS idx_is_spouse_at_home_of_links_object ON is_spouse_at_home_of_links (object);
-CREATE INDEX IF NOT EXISTS idx_is_spouse_at_home_of_links_reasoning ON is_spouse_at_home_of_links (reasoning);
-
 -- LivesAtLinks
 CREATE INDEX IF NOT EXISTS idx_lives_at_links_subject ON lives_at_links (subject);
 CREATE INDEX IF NOT EXISTS idx_lives_at_links_object ON lives_at_links (object);
 CREATE INDEX IF NOT EXISTS idx_lives_at_links_reasoning ON lives_at_links (reasoning);
+
+-- ParentHomeLinks
+CREATE INDEX IF NOT EXISTS idx_parent_home_links_subject ON parent_home_links (subject);
+CREATE INDEX IF NOT EXISTS idx_parent_home_links_object ON parent_home_links (object);
+CREATE INDEX IF NOT EXISTS idx_parent_home_links_reasoning ON parent_home_links (reasoning);
+
+-- SpouseHomeLinks
+CREATE INDEX IF NOT EXISTS idx_spouse_home_links_subject ON spouse_home_links (subject);
+CREATE INDEX IF NOT EXISTS idx_spouse_home_links_object ON spouse_home_links (object);
+CREATE INDEX IF NOT EXISTS idx_spouse_home_links_reasoning ON spouse_home_links (reasoning);
 
 -- IsGrandparentOfLinks
 CREATE INDEX IF NOT EXISTS idx_is_grandparent_of_links_subject ON is_grandparent_of_links (subject);
@@ -708,15 +708,15 @@ CREATE INDEX IF NOT EXISTS idx_teaches_at_links_subject ON teaches_at_links (sub
 CREATE INDEX IF NOT EXISTS idx_teaches_at_links_object ON teaches_at_links (object);
 CREATE INDEX IF NOT EXISTS idx_teaches_at_links_reasoning ON teaches_at_links (reasoning);
 
+-- HomeWithLinks
+CREATE INDEX IF NOT EXISTS idx_home_with_links_subject ON home_with_links (subject);
+CREATE INDEX IF NOT EXISTS idx_home_with_links_object ON home_with_links (object);
+CREATE INDEX IF NOT EXISTS idx_home_with_links_reasoning ON home_with_links (reasoning);
+
 -- IsClassmateOfLinks
 CREATE INDEX IF NOT EXISTS idx_is_classmate_of_links_subject ON is_classmate_of_links (subject);
 CREATE INDEX IF NOT EXISTS idx_is_classmate_of_links_object ON is_classmate_of_links (object);
 CREATE INDEX IF NOT EXISTS idx_is_classmate_of_links_reasoning ON is_classmate_of_links (reasoning);
-
--- MakesHomeWithLinks
-CREATE INDEX IF NOT EXISTS idx_makes_home_with_links_subject ON makes_home_with_links (subject);
-CREATE INDEX IF NOT EXISTS idx_makes_home_with_links_object ON makes_home_with_links (object);
-CREATE INDEX IF NOT EXISTS idx_makes_home_with_links_reasoning ON makes_home_with_links (reasoning);
 
 -- PlaysAtLinks
 CREATE INDEX IF NOT EXISTS idx_plays_at_links_subject ON plays_at_links (subject);
@@ -728,18 +728,18 @@ CREATE INDEX IF NOT EXISTS idx_teaches_links_subject ON teaches_links (subject);
 CREATE INDEX IF NOT EXISTS idx_teaches_links_object ON teaches_links (object);
 CREATE INDEX IF NOT EXISTS idx_teaches_links_reasoning ON teaches_links (reasoning);
 
--- IsSpouseAtHomeOfPaths
-CREATE INDEX IF NOT EXISTS idx_is_spouse_at_home_of_paths_upper ON is_spouse_at_home_of_paths (upper);
-CREATE INDEX IF NOT EXISTS idx_is_spouse_at_home_of_paths_reasoning ON is_spouse_at_home_of_paths (reasoning);
+-- SpouseHomePaths
+CREATE INDEX IF NOT EXISTS idx_spouse_home_paths_upper ON spouse_home_paths (upper);
+CREATE INDEX IF NOT EXISTS idx_spouse_home_paths_reasoning ON spouse_home_paths (reasoning);
+
+-- ParentHomePaths
+CREATE INDEX IF NOT EXISTS idx_parent_home_paths_upper ON parent_home_paths (upper);
+CREATE INDEX IF NOT EXISTS idx_parent_home_paths_reasoning ON parent_home_paths (reasoning);
 
 -- IsGrandparentOfPaths
 CREATE INDEX IF NOT EXISTS idx_is_grandparent_of_paths_upper ON is_grandparent_of_paths (upper);
 CREATE INDEX IF NOT EXISTS idx_is_grandparent_of_paths_lower ON is_grandparent_of_paths (lower);
 CREATE INDEX IF NOT EXISTS idx_is_grandparent_of_paths_reasoning ON is_grandparent_of_paths (reasoning);
-
--- IsChildAtHomeOfPaths
-CREATE INDEX IF NOT EXISTS idx_is_child_at_home_of_paths_upper ON is_child_at_home_of_paths (upper);
-CREATE INDEX IF NOT EXISTS idx_is_child_at_home_of_paths_reasoning ON is_child_at_home_of_paths (reasoning);
 
 -- LivesAtPaths
 CREATE INDEX IF NOT EXISTS idx_lives_at_paths_upper ON lives_at_paths (upper);

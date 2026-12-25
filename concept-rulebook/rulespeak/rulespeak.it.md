@@ -202,13 +202,13 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Termine | Descrizione | Commento narrativo |
 |------|-------------|-------------------|
-| **makes Home With** | makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **home With** | makes their home with: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Un attributo definito. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Un attributo definito. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
 | Termine | Descrizione | Commento narrativo |
 |------|-------------|-------------------|
-| **is Child At Home of** | is a child at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **parent Home** | makes their home with their parent: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Un attributo definito. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Un attributo definito. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -238,7 +238,7 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Termine | Descrizione | Commento narrativo |
 |------|-------------|-------------------|
-| **is Spouse At Home of** | is a spouse at home of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| **spouse Home** | makes their home with their spouse: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Un attributo definito. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Un attributo definito. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -380,13 +380,13 @@ _ƒ indica una colonna calcolata._
 - un **has home** referenzia esattamente un **house**
 - un **lives at** referenzia esattamente un **thing**
 - un **lives at** referenzia esattamente un **house**
-- un **makes home with** referenzia esattamente un **thing**
-- un **is child at home of** referenzia esattamente un **thing**
+- un **home with** referenzia esattamente un **thing**
+- un **parent home** referenzia esattamente un **thing**
 - un **teach** referenzia esattamente un **thing**
 - un **is classmate of** referenzia esattamente un **thing**
 - un **plays at** referenzia esattamente un **thing**
 - un **teaches at** referenzia esattamente un **thing**
-- un **is spouse at home of** referenzia esattamente un **thing**
+- un **spouse home** referenzia esattamente un **thing**
 - un **ERB table** può referenziare un **ERB table**
 - un **ERB table** può referenziare un **portrait**
 - un **ERB field** può referenziare un **ERB table**
@@ -435,10 +435,10 @@ il libro delle regole già calcola (referenziato come DR-N nelle regole definito
 - Un has home **deve** referenziare esattamente un house come suo object.
 - Un lives at **deve** referenziare esattamente un thing come suo subject.
 - Un lives at **deve** referenziare esattamente un house come suo object.
-- Un makes home with **deve** referenziare esattamente un thing come suo subject.
-- Un makes home with **deve** referenziare esattamente un thing come suo object.
-- Un is child at home of **deve** referenziare esattamente un thing come suo subject.
-- Un is child at home of **deve** referenziare esattamente un thing come suo object.
+- Un home with **deve** referenziare esattamente un thing come suo subject.
+- Un home with **deve** referenziare esattamente un thing come suo object.
+- Un parent home **deve** referenziare esattamente un thing come suo subject.
+- Un parent home **deve** referenziare esattamente un thing come suo object.
 - Un teach **deve** referenziare esattamente un thing come suo subject.
 - Un teach **deve** referenziare esattamente un thing come suo object.
 - Un is classmate of **deve** referenziare esattamente un thing come suo subject.
@@ -447,8 +447,8 @@ il libro delle regole già calcola (referenziato come DR-N nelle regole definito
 - Un plays at **deve** referenziare esattamente un thing come suo object.
 - Un teaches at **deve** referenziare esattamente un thing come suo subject.
 - Un teaches at **deve** referenziare esattamente un thing come suo object.
-- Un is spouse at home of **deve** referenziare esattamente un thing come suo subject.
-- Un is spouse at home of **deve** referenziare esattamente un thing come suo object.
+- Un spouse home **deve** referenziare esattamente un thing come suo subject.
+- Un spouse home **deve** referenziare esattamente un thing come suo object.
 - Un portrait **deve** avere un display name; un page; un image; e un sort order.
 
 ## 4 Regole definitorie
