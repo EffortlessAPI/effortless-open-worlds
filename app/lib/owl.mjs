@@ -22,7 +22,11 @@ export function createOwl({ ws, concepts, worldFacts }) {
   // for a kind of fact a world brings, so in a small world of such kinds it holds less than the pages do).
   async function live(engine, { conclusions = false, id, tables = false } = {}) {
     const { doc, nextCandidate } = await concepts.ontology(engine);
-    if (conclusions && (tables || !isStepByStep(ws))) {
+    // (a kind of link a world brought that the platform does not model has no candidate rows, so the stored rulebook's own engine concludes nothing of it
+    // (candidates.mjs, Properties.IsCarried): a small world that brings one is read from its tables too, which is what its pages show. Until 2026-12-24
+    // the check of such a world said HermiT and the page differ on every fact of those kinds: the Corner Kitchen, 18.)
+    const bringsKinds = () => ws.rows('Properties').some((p) => p.PropertyKind === 'object' && p.IsCarried === true && p.IsOutOfOntology !== true);
+    if (conclusions && (tables || !isStepByStep(ws) || bringsKinds())) {
       // A world past the step-by-step size has no candidate rows: the stored rulebook holds what was stated, and what this app concludes is
       // what holds in the world's tables (candidates.mjs, stepByStepUpTo). So the facts handed to the reasoner's comparison are those: a row for
       // each link and each class membership the tables hold, stated or concluded. A class the rulebook DEFINES is left out, as it is for a
