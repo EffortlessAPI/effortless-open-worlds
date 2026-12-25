@@ -11,9 +11,10 @@ Built and committed: the server's answer (`app/lib/validator.mjs`, `app/routes/v
 `owl.reading`), the page (`app/public/validator/`), the catalog rows, the words, the header's Ask HermiT as a window (`askReasoner` in
 `admin-shared.js`), the docs, and the three tests (`validator-answer`, `validator-page`, `hermit-anywhere`).
 
-Next, in this order: each test green on this machine and recorded (`node testing/run-all.mjs --unrecorded --record`); the quick suite
-(`--under 30`); the pictures at 1920 by 1080 looked at (Ella; Ella with the wrong marriage; Mara and Hill Farm of the Kitchen; Odile; Ashford;
-Millbrook on day one with the rules on; Clara; the window over the Kitchen), and what reads badly put right; "Measured" below filled in.
+Green and recorded: `validator-answer` (7 tests, 55 s), `validator-page` (2, 24 s), `hermit-anywhere`. The pictures at 1920 by 1080 were
+looked at (Ella; Ella with the wrong marriage; Mara and Hill Farm of the Kitchen; Odile; Ashford; Millbrook on day one with the rules on;
+Clara; the window over the Kitchen; Marlow Primary's 27 doors; a phone) and what read badly was put right (below, "What the pictures
+showed"). Next: the quick suite (`node testing/run-all.mjs --under 30`) with whatever this turned red put right.
 
 Not done, and known: HermiT could vouch for a class whose definition OWL can say (Big school) and today the engines do; a door is not
 dragged onto another to state a link (the State a fact popup does it); `POST /api/owl/check` still answers as before for a small world.
@@ -85,11 +86,30 @@ Kept, with the engines' own contract (an answer stands while the rows stand, `ws
 same way): ONE reading of HermiT and ONE comparison of the engines (which is also for the instant the world's clock was pinned to).
 A write to any row lets both go. Nothing is kept across a restart, and nothing is written anywhere.
 
-What it costs (measured on this machine, 2026-12-24; see "Measured" below once built): HermiT about a second for a built-in world
-(ROBOT's start is most of it), twice that where it is asked a second time; the engines' comparison about a second once each engine has
-made its tables for the world's fields. So the first look at a world takes two to three seconds, a walk to the next thing nothing
-(both answers are kept), and an edit the same two to three seconds again. The point of view itself is `/api/world`'s cost on the
-engine picked, and is drawn first, its marks filled in when the check comes back.
+What it costs is under "Measured" below: about a second for a check asked afresh, a few milliseconds for a walk to the next thing
+(both answers are kept). The point of view itself is `/api/world`'s cost on the engine picked, and is drawn first, its marks filled
+in when the check comes back.
+
+### Measured (this machine, 2026-12-24, the quick suite running beside it)
+
+HermiT and the engines' comparison are asked side by side, so a check takes the longer of the two. `fresh=1` asks both again though
+the rows stand, which is what was timed; "the next thing" is a walk, answered from what is kept.
+
+| World | Things | A check asked afresh, on TypeScript / Postgres / the OWL rules | Of which HermiT | Of which the engines' comparison | The next thing |
+|---|---|---|---|---|---|
+| The Linden Family | 14 | 1.1 s / 0.9 s / 0.9 s | 0.9 to 1.1 s | 0.1 to 0.3 s | 5 to 7 ms |
+| The Corner Kitchen | 12 | 0.8 s / 0.8 s / 0.8 s | 0.8 s | 0.1 to 0.3 s | 14 to 18 ms |
+| The Valley Line (its clock runs) | 10 | 1.0 s / 0.8 s / 0.7 s | 0.7 to 1.0 s | 0.1 to 0.6 s | 19 ms / 67 ms / 0.3 s |
+| The Valley Line, day one, every rule on | 4 | 1.2 s / 1.3 s / 1.4 s | 1.2 to 1.4 s (asked twice) | 0.1 to 0.2 s | 5 to 7 ms |
+| Bremen Musician Town | 10 | 0.8 s / 0.7 s / 0.7 s | 0.7 s | 0.1 to 0.4 s | 16 ms / 40 ms / 0.3 s |
+| Town Hall | 11 | 0.8 s / 0.8 s / 0.9 s | 0.8 s | 0.1 to 0.3 s | 12 to 16 ms |
+| Four Generations | 54 | 0.7 s / 0.7 s / 0.7 s | 0.7 s | 0.2 to 0.5 s | 16 ms / 87 ms / 0.2 s |
+
+The point of view alone (no check) answered in 4 to 30 ms on every engine once the engine had the world (0.3 s on the OWL rules
+where the clock runs). After a change each engine works the world out again first: a check then took 1 to 3 s in the tests. The
+very first check of a world on a machine also waits for each engine to make its part for the world's fields (5 to 15 s, once: the
+catalog writes it under `.run/tables-engine/`). The competency questions cost one more asking of HermiT, and one for each question
+it does not already entail (Clara's two: 1.4 s).
 
 ## Why the check reads the tables (found on the way)
 
@@ -116,3 +136,16 @@ them. The old route is left as it is for the test that holds the rounds (`owl-re
 links; a formula value and a closed-world class the engines vouch for; a blank; the questions), `validator-page.test.mjs` (a real
 browser: the walk and the trail, the marks, the header's count, an edit followed by its check, the engine control) and
 `validator-ask-hermit.test.mjs` (the header's button opens it over another view, on the thing picked there).
+
+## What the pictures showed, and what changed (2026-12-24)
+
+- Check again stood under the world's bar (+ ⚙ ?) in the top right corner: the top bar keeps that corner free.
+- A contradiction had a green seal over it: the verdict is red with "!" while the thing is in one, and the header counts it first.
+- The lines from the middle ran under the doors of a second column: there is one line to each ROW of doors, to the door nearest the middle.
+- A stated yes was a text box reading "true": a value says its shape (yes or no, a number, an instant, text) and a yes is a ticked box.
+- Past the window's foot the last part lay under the cast: only the stage grows, the page scrolls, and the cast stays at the foot.
+- On a phone the top bar was squeezed under the verdict, and an engine's milliseconds wrapped under its name.
+- A school with 27 pupils stood all on the left: a group that is most of the doors is shared between the two sides.
+- As a tab of a world the cast was under the window's foot (the stop's frame reaches below it): it stays at the foot of what is seen.
+- The catalog's own world concluded that the validator's six widgets were "widgets no story uses": the story Points of view uses them.
+
