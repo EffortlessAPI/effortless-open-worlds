@@ -4224,7 +4224,7 @@ export const calculatedFieldCount = 97;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
-  { name: "__meta__", file: "__meta__", rulebookRows: 21, fields: __meta__FieldTypes,
+  { name: "__meta__", file: "__meta__", rulebookRows: 22, fields: __meta__FieldTypes,
     columns: { meta_key: "MetaKey", name: "Name", value_type: "ValueType", string_value: "StringValue", json_value: "JsonValue" },
     stored: ["meta_key", "value_type", "string_value", "json_value"],
     compute: (row: any) => compute__meta__(row as __meta__Row),
@@ -4569,7 +4569,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["layout_slot_id"], run: (tc: any) => calcGuard(tc, layoutSlotsFieldTypes, "name", () => { tc.name = calcLayoutSlotsName(tc as LayoutSlotsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "PageTexts", file: "page_texts", rulebookRows: 730, fields: pageTextsFieldTypes,
+  { name: "PageTexts", file: "page_texts", rulebookRows: 732, fields: pageTextsFieldTypes,
     columns: { page_text_id: "PageTextId", text: "Text", name: "Name" },
     stored: ["page_text_id", "text"],
     compute: (row: any) => computePageTexts(row as PageTextsRow),
@@ -4577,7 +4577,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["page_text_id"], run: (tc: any) => calcGuard(tc, pageTextsFieldTypes, "name", () => { tc.name = calcPageTextsName(tc as PageTextsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "WorldTexts", file: "world_texts", rulebookRows: 992, fields: worldTextsFieldTypes,
+  { name: "WorldTexts", file: "world_texts", rulebookRows: 1022, fields: worldTextsFieldTypes,
     columns: { world_text_id: "WorldTextId", text: "Text", name: "Name" },
     stored: ["world_text_id", "text"],
     compute: (row: any) => computeWorldTexts(row as WorldTextsRow),
@@ -4625,7 +4625,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, streetFeaturesFieldTypes, "name", () => { tc.name = calcStreetFeaturesName(tc as StreetFeaturesRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "WorldTemplates", file: "world_templates", rulebookRows: 19, fields: worldTemplatesFieldTypes,
+  { name: "WorldTemplates", file: "world_templates", rulebookRows: 21, fields: worldTemplatesFieldTypes,
     columns: { world_template_id: "WorldTemplateId", label: "Label", description: "Description", file: "File", is_default: "IsDefault", is_random: "IsRandom", sort_order: "SortOrder", world_type: "WorldType", name: "Name" },
     stored: ["world_template_id", "label", "description", "file", "is_default", "is_random", "sort_order", "world_type"],
     compute: (row: any) => computeWorldTemplates(row as WorldTemplatesRow),

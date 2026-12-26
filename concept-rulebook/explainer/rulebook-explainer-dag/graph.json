@@ -138,7 +138,7 @@
         "MetaKey": "version-view-meta",
         "ValueType": "array",
         "StringValue": null,
-        "JsonValue": "[\"world-views\", \"world-picture\"]",
+        "JsonValue": "[\"world-views\", \"world-picture\", \"world-grows-into\"]",
         "Name": "version-view-meta"
       },
       {
@@ -154,6 +154,13 @@
         "StringValue": null,
         "JsonValue": null,
         "Name": "world-picture"
+      },
+      {
+        "MetaKey": "world-grows-into",
+        "ValueType": "array",
+        "StringValue": null,
+        "JsonValue": null,
+        "Name": "world-grows-into"
       },
       {
         "MetaKey": "rulebook-version",

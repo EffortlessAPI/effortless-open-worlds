@@ -35825,7 +35825,7 @@ effortless-open-worlds:PageTexts-engine-label a effortless-open-worlds:PageTexts
 effortless-open-worlds:engine-timing a effortless-open-worlds:PageTexts ;
     erb:key "engine-timing" ;
     effortless-open-worlds:pageTextId "engine-timing" ;
-    effortless-open-worlds:text "{ms} ms" .
+    effortless-open-worlds:text "answered in {ms} ms" .
 
 effortless-open-worlds:engine-short-postgres a effortless-open-worlds:PageTexts ;
     erb:key "engine-short-postgres" ;
@@ -39035,7 +39035,7 @@ effortless-open-worlds:home-in-engine-unsaved a effortless-open-worlds:PageTexts
 effortless-open-worlds:stop-graph-engine a effortless-open-worlds:PageTexts ;
     erb:key "stop-graph-engine" ;
     effortless-open-worlds:pageTextId "stop-graph-engine" ;
-    effortless-open-worlds:text "{engine} · {ms} ms" .
+    effortless-open-worlds:text "{engine} answered in {ms} ms" .
 
 effortless-open-worlds:account-title a effortless-open-worlds:PageTexts ;
     erb:key "account-title" ;
@@ -39366,6 +39366,16 @@ effortless-open-worlds:owl-check-followed a effortless-open-worlds:PageTexts ;
     erb:key "owl-check-followed" ;
     effortless-open-worlds:pageTextId "owl-check-followed" ;
     effortless-open-worlds:text "Once those links are stated, the {count} facts HermiT drew from them hold here too ({facts})." .
+
+effortless-open-worlds:grow-missing a effortless-open-worlds:PageTexts ;
+    erb:key "grow-missing" ;
+    effortless-open-worlds:pageTextId "grow-missing" ;
+    effortless-open-worlds:text "This build has no world {world} to grow into." .
+
+effortless-open-worlds:grow-nothing a effortless-open-worlds:PageTexts ;
+    erb:key "grow-nothing" ;
+    effortless-open-worlds:pageTextId "grow-nothing" ;
+    effortless-open-worlds:text "{world} has nothing this world lacks." .
 
 # === Individuals: PickGroups ===
 
@@ -60733,6 +60743,28 @@ effortless-open-worlds:open-crust-menu a effortless-open-worlds:WorldTemplates ;
     effortless-open-worlds:sortOrder -1 ;
     effortless-open-worlds:worldType "Pizza" .
 
+effortless-open-worlds:pizza-bites a effortless-open-worlds:WorldTemplates ;
+    erb:key "pizza-bites" ;
+    effortless-open-worlds:worldTemplateId "pizza-bites" ;
+    effortless-open-worlds:label "Pizza Bites" ;
+    effortless-open-worlds:description "Rocco's kitchen at home, half an hour before lunch: a pizza each for Leo, Grandpa Sal and Priya, all promised for noon, four toppings and two bases. Priya's is not called vegetarian until its rope crust is tied shut, and whether each pizza makes noon is worked out on the world's clock. 12 individuals, reasoned step by step. It can grow into Rocco's Rope Crust. Shown on the Pizzeria, and on every other visualizer with what it cannot draw carried." ;
+    effortless-open-worlds:file "pizza-bites.world.json" ;
+    effortless-open-worlds:isDefault false ;
+    effortless-open-worlds:isRandom false ;
+    effortless-open-worlds:sortOrder -4 ;
+    effortless-open-worlds:worldType "Pizza" .
+
+effortless-open-worlds:roccos-rope-crust a effortless-open-worlds:WorldTemplates ;
+    erb:key "roccos-rope-crust" ;
+    effortless-open-worlds:worldTemplateId "roccos-rope-crust" ;
+    effortless-open-worlds:label "Rocco's Rope Crust" ;
+    effortless-open-worlds:description "Rocco's own shop on the morning it opens: eight pizzas, each with his rope crust, eighteen toppings in their classes, two bases, a deck oven that holds four, and the whole ontology with spiciness, countries, prices, ingredients and orders. 35 individuals, so the world is reasoned from its tables. Pizza Bites grows into it. Shown on the Pizzeria, and on every other visualizer with what it cannot draw carried." ;
+    effortless-open-worlds:file "roccos-rope-crust.world.json" ;
+    effortless-open-worlds:isDefault false ;
+    effortless-open-worlds:isRandom false ;
+    effortless-open-worlds:sortOrder -3 ;
+    effortless-open-worlds:worldType "Pizza" .
+
 # === Individuals: WorldTexts ===
 
 effortless-open-worlds:WorldTexts-title a effortless-open-worlds:WorldTexts ;
@@ -62705,6 +62737,11 @@ effortless-open-worlds:manager-ok a effortless-open-worlds:WorldTexts ;
     effortless-open-worlds:worldTextId "manager-ok" ;
     effortless-open-worlds:text "On track" .
 
+effortless-open-worlds:manager-not-known a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-not-known" ;
+    effortless-open-worlds:worldTextId "manager-not-known" ;
+    effortless-open-worlds:text "Not known" .
+
 effortless-open-worlds:manager-asked a effortless-open-worlds:WorldTexts ;
     erb:key "manager-asked" ;
     effortless-open-worlds:worldTextId "manager-asked" ;
@@ -62860,15 +62897,15 @@ effortless-open-worlds:kitchen-call-ring a effortless-open-worlds:WorldTexts ;
     effortless-open-worlds:worldTextId "kitchen-call-ring" ;
     effortless-open-worlds:text "Calling the driver" .
 
-effortless-open-worlds:kitchen-call-reply a effortless-open-worlds:WorldTexts ;
-    erb:key "kitchen-call-reply" ;
-    effortless-open-worlds:worldTextId "kitchen-call-reply" ;
-    effortless-open-worlds:text "Right around the corner" .
+effortless-open-worlds:kitchen-call-asked a effortless-open-worlds:WorldTexts ;
+    erb:key "kitchen-call-asked" ;
+    effortless-open-worlds:worldTextId "kitchen-call-asked" ;
+    effortless-open-worlds:text "Manager asked" .
 
-effortless-open-worlds:kitchen-call-late a effortless-open-worlds:WorldTexts ;
-    erb:key "kitchen-call-late" ;
-    effortless-open-worlds:worldTextId "kitchen-call-late" ;
-    effortless-open-worlds:text "just a few minutes late" .
+effortless-open-worlds:kitchen-call-called a effortless-open-worlds:WorldTexts ;
+    erb:key "kitchen-call-called" ;
+    effortless-open-worlds:worldTextId "kitchen-call-called" ;
+    effortless-open-worlds:text "Driver called" .
 
 effortless-open-worlds:railway-title a effortless-open-worlds:WorldTexts ;
     erb:key "railway-title" ;
@@ -65353,7 +65390,7 @@ effortless-open-worlds:pizzeria-ingredients a effortless-open-worlds:WorldTexts 
 effortless-open-worlds:pizzeria-price a effortless-open-worlds:WorldTexts ;
     erb:key "pizzeria-price" ;
     effortless-open-worlds:worldTextId "pizzeria-price" ;
-    effortless-open-worlds:text "{price}" .
+    effortless-open-worlds:text "€{price}" .
 
 effortless-open-worlds:pizzeria-crust-open a effortless-open-worlds:WorldTexts ;
     erb:key "pizzeria-crust-open" ;
@@ -65570,6 +65607,111 @@ effortless-open-worlds:pizzeria-carried-kinds-title a effortless-open-worlds:Wor
     effortless-open-worlds:worldTextId "pizzeria-carried-kinds-title" ;
     effortless-open-worlds:text "Kinds of fact the world holds that the Pizzeria has no drawing for, with how many of each" .
 
+effortless-open-worlds:pizzeria-twist a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-twist" ;
+    effortless-open-worlds:worldTextId "pizzeria-twist" ;
+    effortless-open-worlds:text "Twist the crust" .
+
+effortless-open-worlds:pizzeria-twist-title a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-twist-title" ;
+    effortless-open-worlds:worldTextId "pizzeria-twist-title" ;
+    effortless-open-worlds:text "Say that {fact}" .
+
+effortless-open-worlds:pizzeria-untwist a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-untwist" ;
+    effortless-open-worlds:worldTextId "pizzeria-untwist" ;
+    effortless-open-worlds:text "Untwist the crust" .
+
+effortless-open-worlds:pizzeria-untwist-title a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-untwist-title" ;
+    effortless-open-worlds:worldTextId "pizzeria-untwist-title" ;
+    effortless-open-worlds:text "Take back that {fact}" .
+
+effortless-open-worlds:pizzeria-table a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-table" ;
+    effortless-open-worlds:worldTextId "pizzeria-table" ;
+    effortless-open-worlds:text "At the table" .
+
+effortless-open-worlds:pizzeria-table-hint a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-table-hint" ;
+    effortless-open-worlds:worldTextId "pizzeria-table-hint" ;
+    effortless-open-worlds:text "Drag a guest onto a pizza to say whose it is." .
+
+effortless-open-worlds:pizzeria-guest-no-pizza a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-guest-no-pizza" ;
+    effortless-open-worlds:worldTextId "pizzeria-guest-no-pizza" ;
+    effortless-open-worlds:text "no pizza yet" .
+
+effortless-open-worlds:pizzeria-set-guest a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-set-guest" ;
+    effortless-open-worlds:worldTextId "pizzeria-set-guest" ;
+    effortless-open-worlds:text "For" .
+
+effortless-open-worlds:pizzeria-choose-guest a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-choose-guest" ;
+    effortless-open-worlds:worldTextId "pizzeria-choose-guest" ;
+    effortless-open-worlds:text "Who is {pizza} for?" .
+
+effortless-open-worlds:pizzeria-ticket-for a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-ticket-for" ;
+    effortless-open-worlds:worldTextId "pizzeria-ticket-for" ;
+    effortless-open-worlds:text "For {guest}" .
+
+effortless-open-worlds:pizzeria-ticket-promised a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-ticket-promised" ;
+    effortless-open-worlds:worldTextId "pizzeria-ticket-promised" ;
+    effortless-open-worlds:text "Promised for {time}" .
+
+effortless-open-worlds:pizzeria-ticket-on-time a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-ticket-on-time" ;
+    effortless-open-worlds:worldTextId "pizzeria-ticket-on-time" ;
+    effortless-open-worlds:text "Ready at {ready}, {spare} to spare" .
+
+effortless-open-worlds:pizzeria-ticket-late a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-ticket-late" ;
+    effortless-open-worlds:worldTextId "pizzeria-ticket-late" ;
+    effortless-open-worlds:text "Ready at {ready}, {late} late for {time}" .
+
+effortless-open-worlds:pizzeria-ticket-go-in a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-ticket-go-in" ;
+    effortless-open-worlds:worldTextId "pizzeria-ticket-go-in" ;
+    effortless-open-worlds:text "Must go in by {start}, {left} left" .
+
+effortless-open-worlds:pizzeria-ticket-too-late a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-ticket-too-late" ;
+    effortless-open-worlds:worldTextId "pizzeria-ticket-too-late" ;
+    effortless-open-worlds:text "Cannot make {time}: it had to go in by {start}" .
+
+effortless-open-worlds:pizzeria-oven-room a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-oven-room" ;
+    effortless-open-worlds:worldTextId "pizzeria-oven-room" ;
+    effortless-open-worlds:text "{count} of {holds} baking" .
+
+effortless-open-worlds:pizzeria-oven-full-button a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-oven-full-button" ;
+    effortless-open-worlds:worldTextId "pizzeria-oven-full-button" ;
+    effortless-open-worlds:text "Oven full" .
+
+effortless-open-worlds:pizzeria-oven-full-title a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-oven-full-title" ;
+    effortless-open-worlds:worldTextId "pizzeria-oven-full-title" ;
+    effortless-open-worlds:text "{oven} holds {holds} at once and {count} are baking. Wait for one to be ready, or make room for one more." .
+
+effortless-open-worlds:pizzeria-oven-more a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-oven-more" ;
+    effortless-open-worlds:worldTextId "pizzeria-oven-more" ;
+    effortless-open-worlds:text "{oven} holds {holds} pizzas at once" .
+
+effortless-open-worlds:pizzeria-oven-fewer a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-oven-fewer" ;
+    effortless-open-worlds:worldTextId "pizzeria-oven-fewer" ;
+    effortless-open-worlds:text "{oven} holds {holds} pizzas at once" .
+
+effortless-open-worlds:pizzeria-choose-oven a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-choose-oven" ;
+    effortless-open-worlds:worldTextId "pizzeria-choose-oven" ;
+    effortless-open-worlds:text "Which oven does {pizza} go into?" .
+
 effortless-open-worlds:class-tree-title a effortless-open-worlds:WorldTexts ;
     erb:key "class-tree-title" ;
     effortless-open-worlds:worldTextId "class-tree-title" ;
@@ -65694,3 +65836,43 @@ effortless-open-worlds:class-tree-carried-item a effortless-open-worlds:WorldTex
     erb:key "class-tree-carried-item" ;
     effortless-open-worlds:worldTextId "class-tree-carried-item" ;
     effortless-open-worlds:text "{name}: open the card, or drag onto a class" .
+
+effortless-open-worlds:grow-title a effortless-open-worlds:WorldTexts ;
+    erb:key "grow-title" ;
+    effortless-open-worlds:worldTextId "grow-title" ;
+    effortless-open-worlds:text "This world can grow" .
+
+effortless-open-worlds:grow-about a effortless-open-worlds:WorldTexts ;
+    erb:key "grow-about" ;
+    effortless-open-worlds:worldTextId "grow-about" ;
+    effortless-open-worlds:text "{world} has the same terms and more of them. Growing brings in what it has that this world lacks. Everything here stays as it is." .
+
+effortless-open-worlds:grow-brings a effortless-open-worlds:WorldTexts ;
+    erb:key "grow-brings" ;
+    effortless-open-worlds:worldTextId "grow-brings" ;
+    effortless-open-worlds:text "Classes {classes} · kinds of fact {properties} · axioms {axioms} · classes worked out {definitions} · individuals {individuals} · facts {facts}" .
+
+effortless-open-worlds:grow-into a effortless-open-worlds:WorldTexts ;
+    erb:key "grow-into" ;
+    effortless-open-worlds:worldTextId "grow-into" ;
+    effortless-open-worlds:text "Grow into {world}" .
+
+effortless-open-worlds:grow-into-title a effortless-open-worlds:WorldTexts ;
+    erb:key "grow-into-title" ;
+    effortless-open-worlds:worldTextId "grow-into-title" ;
+    effortless-open-worlds:text "Bring in everything {world} has that this world lacks, as one change. Undo takes it back." .
+
+effortless-open-worlds:grow-done a effortless-open-worlds:WorldTexts ;
+    erb:key "grow-done" ;
+    effortless-open-worlds:worldTextId "grow-done" ;
+    effortless-open-worlds:text "Grown into {world}. Brought in: classes {classes}, kinds of fact {properties}, axioms {axioms}, classes worked out {definitions}, individuals {individuals}, facts {facts}. Undo takes it back." .
+
+effortless-open-worlds:grow-nothing-left a effortless-open-worlds:WorldTexts ;
+    erb:key "grow-nothing-left" ;
+    effortless-open-worlds:worldTextId "grow-nothing-left" ;
+    effortless-open-worlds:text "{world} has nothing this world lacks." .
+
+effortless-open-worlds:grow-refused a effortless-open-worlds:WorldTexts ;
+    erb:key "grow-refused" ;
+    effortless-open-worlds:worldTextId "grow-refused" ;
+    effortless-open-worlds:text "It cannot grow into {world} as it is." .

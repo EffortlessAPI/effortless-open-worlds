@@ -16903,7 +16903,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('engine-label', 'Computed by') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('engine-timing', '{ms} ms') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('engine-timing', 'answered in {ms} ms') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('engine-short-postgres', 'Postgres') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -18829,7 +18829,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-in-engine-unsaved', 'Has changes you have not saved') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('stop-graph-engine', '{engine} · {ms} ms') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('stop-graph-engine', '{engine} answered in {ms} ms') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('account-title', '{name}: your account') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -19028,6 +19028,12 @@ VALUES ('validator-window-open', 'Open it as a view of this world') ON CONFLICT 
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('owl-check-followed', 'Once those links are stated, the {count} facts HermiT drew from them hold here too ({facts}).') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('grow-missing', 'This build has no world {world} to grow into.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('grow-nothing', '{world} has nothing this world lacks.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 -- ----------------------------------------------------------------------------
 -- WorldTexts: The words of the pages that show the world (the street, the graph beside a stop, the world's panel, the cards): a key and its string. They are apart from PageTexts, the words of her page and of the header, because the two name different things with the same keys.
@@ -20215,6 +20221,9 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('manager-ok', 'On track') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-not-known', 'Not known') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
 VALUES ('manager-asked', 'Mara asked') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
@@ -20308,10 +20317,10 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('kitchen-call-ring', 'Calling the driver') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('kitchen-call-reply', 'Right around the corner') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('kitchen-call-asked', 'Manager asked') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('kitchen-call-late', 'just a few minutes late') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('kitchen-call-called', 'Driver called') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('railway-title', 'Railway') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -21802,7 +21811,7 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('pizzeria-ingredients', 'Everything in it:') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('pizzeria-price', '{price}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('pizzeria-price', '€{price}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('pizzeria-crust-open', 'Crust open') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -21934,6 +21943,69 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('pizzeria-carried-kinds-title', 'Kinds of fact the world holds that the Pizzeria has no drawing for, with how many of each') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-twist', 'Twist the crust') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-twist-title', 'Say that {fact}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-untwist', 'Untwist the crust') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-untwist-title', 'Take back that {fact}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-table', 'At the table') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-table-hint', 'Drag a guest onto a pizza to say whose it is.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-guest-no-pizza', 'no pizza yet') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-set-guest', 'For') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-choose-guest', 'Who is {pizza} for?') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-ticket-for', 'For {guest}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-ticket-promised', 'Promised for {time}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-ticket-on-time', 'Ready at {ready}, {spare} to spare') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-ticket-late', 'Ready at {ready}, {late} late for {time}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-ticket-go-in', 'Must go in by {start}, {left} left') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-ticket-too-late', 'Cannot make {time}: it had to go in by {start}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-oven-room', '{count} of {holds} baking') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-oven-full-button', 'Oven full') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-oven-full-title', '{oven} holds {holds} at once and {count} are baking. Wait for one to be ready, or make room for one more.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-oven-more', '{oven} holds {holds} pizzas at once') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-oven-fewer', '{oven} holds {holds} pizzas at once') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-choose-oven', 'Which oven does {pizza} go into?') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
 VALUES ('class-tree-title', 'Class tree') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
@@ -22007,6 +22079,30 @@ VALUES ('class-tree-carried-title', 'In the world, and of no class the world kno
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('class-tree-carried-item', '{name}: open the card, or drag onto a class') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('grow-title', 'This world can grow') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('grow-about', '{world} has the same terms and more of them. Growing brings in what it has that this world lacks. Everything here stays as it is.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('grow-brings', 'Classes {classes} · kinds of fact {properties} · axioms {axioms} · classes worked out {definitions} · individuals {individuals} · facts {facts}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('grow-into', 'Grow into {world}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('grow-into-title', 'Bring in everything {world} has that this world lacks, as one change. Undo takes it back.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('grow-done', 'Grown into {world}. Brought in: classes {classes}, kinds of fact {properties}, axioms {axioms}, classes worked out {definitions}, individuals {individuals}, facts {facts}. Undo takes it back.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('grow-nothing-left', '{world} has nothing this world lacks.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('grow-refused', 'It cannot grow into {world} as it is.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 -- ----------------------------------------------------------------------------
 -- Engines: The execution engines the page can be computed by. Each is a build output of this rulebook.
@@ -22244,6 +22340,12 @@ VALUES ('open-crust', 'The Open Crust', 'A small pizzeria: two pizzas, four topp
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
 VALUES ('open-crust-menu', 'The Open Crust, the whole menu', 'The same pizzeria on a full evening: eight pizzas, eighteen toppings in their classes, two countries, and a plain crust that is vegetarian with nothing on it. 34 individuals, so the world is reasoned from its tables. Shown on the Pizzeria, and on every other visualizer with what it cannot draw carried.', 'open-crust-menu.world.json', FALSE, FALSE, -1, 'Pizza') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+
+INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
+VALUES ('pizza-bites', 'Pizza Bites', 'Rocco''s kitchen at home, half an hour before lunch: a pizza each for Leo, Grandpa Sal and Priya, all promised for noon, four toppings and two bases. Priya''s is not called vegetarian until its rope crust is tied shut, and whether each pizza makes noon is worked out on the world''s clock. 12 individuals, reasoned step by step. It can grow into Rocco''s Rope Crust. Shown on the Pizzeria, and on every other visualizer with what it cannot draw carried.', 'pizza-bites.world.json', FALSE, FALSE, -4, 'Pizza') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+
+INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
+VALUES ('roccos-rope-crust', 'Rocco''s Rope Crust', 'Rocco''s own shop on the morning it opens: eight pizzas, each with his rope crust, eighteen toppings in their classes, two bases, a deck oven that holds four, and the whole ontology with spiciness, countries, prices, ingredients and orders. 35 individuals, so the world is reasoned from its tables. Pizza Bites grows into it. Shown on the Pizzeria, and on every other visualizer with what it cannot draw carried.', 'roccos-rope-crust.world.json', FALSE, FALSE, -3, 'Pizza') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 -- ----------------------------------------------------------------------------
 -- ERBRoles: A named role that users hold. Its default CRUD and default row filter apply to every table unless an ERBRoleTablePermissions row overrides them. Each role becomes a database role and gets its own schema of permitted views.

@@ -57,8 +57,8 @@
       "RelativePath": "/world-tables",
       "CommandLine": "rulebook-to-ontology -i ../effortless-rulebook/effortless-rulebook.json -p direction=to-rulebook -p reasoning=true -p self_links=false -p property_switches=true",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.25.1737",
-      "LastUrl": "https://effortless-rulebook-to-ontology-v2026-12-25-1737-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.25.1928",
+      "LastUrl": "https://effortless-rulebook-to-ontology-v2026-12-25-1928-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The world as ordinary tables, written from the stored rulebook by the platform (world-tables/effortless-rulebook.rulebook.json): Individuals, a table for each property, and formulas that conclude what the ontology's axioms state (ontology-to-rulebook with reasoning; the transitive rule is a closure field). No rule is written here by hand: an axiom is its row of the stored rulebook, and a formula is what the tool makes of it. testing/tables/ holds its answers to the stored rulebook's own and to a reasoner's."
     },
     {
@@ -85,8 +85,8 @@
       "RelativePath": "/world-tables/postgres-bootstrap",
       "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook.rulebook.json -p stage=dev -p database=erb_world_tables -p memo_closures=true",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.25.1515",
-      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-25-1515-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.25.2119",
+      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-25-2119-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "The generated tables as a Postgres database: its tables, the vw_* views that compute every formula, and the script that loads them. The running app loads it into a database of its own when the world's tables are asked of Postgres (lib/tables-engine.mjs); no build step loads one."
     },
     {
@@ -155,8 +155,8 @@
       "RelativePath": "/postgres-bootstrap",
       "CommandLine": "rulebook-to-postgres -i ../effortless-rulebook/effortless-rulebook.json -p stage=dev -p database=erb_effortless_open_worlds -p memo_fields=Firings.RuleEnabled,Statements.IsInEffect,Statements.CountOfFiringsInRound1,Statements.CountOfFiringsInRound2,Statements.CountOfFiringsInRound3,Statements.CountOfPendingFirings,Statements.FirstRoundOneOrderKey,Statements.FirstFiredOrderKey,Things.CountAsPlace,Things.CountOfChildren,Things.CountOfGrandchildren,Things.CountOfDescendants,Things.CountAsSubject,Things.CountAsObject,Graphs.CountOfStatedFacts,Graphs.CountOfConclusions,Graphs.CountOfViolations,Graphs.CountOfPendingConclusions,Graphs.CountOfFactsToAdd,Graphs.NextFactSortOrder,Graphs.MaxActivationSeq,Graphs.MaxListedSortOrder,Graphs.MaxSortOrder",
       "IsDisabled": false,
-      "LastVersionUsed": "v2026.12.25.1515",
-      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-25-1515-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
+      "LastVersionUsed": "v2026.12.25.2119",
+      "LastUrl": "https://effortless-rulebook-to-postgres-v2026-12-25-2119-cmvbd4phczmeg.7pktzg2z971j0.cpln.app",
       "Description": "Postgres schema, vw_* views and seed data from the rulebook."
     },
     {
@@ -308,6 +308,6 @@
   ],
   "ShowHidden": false,
   "ShowAllFiles": false,
-  "CurrentPath": "/.run/44135/tables-editor",
+  "CurrentPath": "/.run/43894/tables-editor",
   "SSoTmeProjectFiles": null
 }

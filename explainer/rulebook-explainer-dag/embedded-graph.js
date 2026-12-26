@@ -26,9 +26,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"MetaKey": "version-fact-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Things\", \"Portraits\", \"PortraitAliases\", \"Statements\", \"CompetencyQuestions\"]", "Name": "version-fact-tables"},
       {"MetaKey": "version-rule-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Rules\", \"Properties\", \"PropertyAxioms\", \"Vocabularies\", \"VocabularyLinks\", \"Graphs\"]", "Name": "version-rule-tables"},
       {"MetaKey": "version-view-fields", "ValueType": "array", "StringValue": null, "JsonValue": "[\"StreetFriendsPlayIsOn\", \"StreetJugglerIsOn\", \"StreetSiblingFightsIsOn\", \"StreetFavoriteColorIsOn\", \"StreetAddressIsOn\", \"StreetStudentCapIsOn\", \"StreetGoToSchoolIsOn\", \"StreetBigSchoolIsOn\", \"StreetSchoolBusIsOn\", \"StreetEmptySchoolIsOn\", \"StreetSpeed\", \"StreetNoteIsClosed\"]", "Name": "version-view-fields"},
-      {"MetaKey": "version-view-meta", "ValueType": "array", "StringValue": null, "JsonValue": "[\"world-views\", \"world-picture\"]", "Name": "version-view-meta"},
+      {"MetaKey": "version-view-meta", "ValueType": "array", "StringValue": null, "JsonValue": "[\"world-views\", \"world-picture\", \"world-grows-into\"]", "Name": "version-view-meta"},
       {"MetaKey": "world-views", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Street\",\"Graph\",\"OntologyEditor\",\"OwlAndShacl\",\"PostgresTables\",\"Docs\",\"Excel\"]", "Name": "world-views"},
       {"MetaKey": "world-picture", "ValueType": "object", "StringValue": null, "JsonValue": null, "Name": "world-picture"},
+      {"MetaKey": "world-grows-into", "ValueType": "array", "StringValue": null, "JsonValue": null, "Name": "world-grows-into"},
       {"MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "1", "JsonValue": null, "Name": "rulebook-version"},
       {"MetaKey": "version-name", "ValueType": "string", "StringValue": "new default", "JsonValue": null, "Name": "version-name"},
       {"MetaKey": "street-settings", "ValueType": "array", "StringValue": null, "JsonValue": "[\"StreetSpeed\", \"StreetNoteIsClosed\"]", "Name": "street-settings"},
@@ -6204,7 +6205,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "record-value", "Text": "His recorded {kind} is {values}.", "Name": "record-value"},
       {"PageTextId": "record-none", "Text": "No current {kind} is recorded.", "Name": "record-none"},
       {"PageTextId": "engine-label", "Text": "Computed by", "Name": "engine-label"},
-      {"PageTextId": "engine-timing", "Text": "{ms} ms", "Name": "engine-timing"},
+      {"PageTextId": "engine-timing", "Text": "answered in {ms} ms", "Name": "engine-timing"},
       {"PageTextId": "engine-short-postgres", "Text": "Postgres", "Name": "engine-short-postgres"},
       {"PageTextId": "engine-short-typescript", "Text": "TypeScript", "Name": "engine-short-typescript"},
       {"PageTextId": "engine-short-owl", "Text": "OWL & SHACL", "Name": "engine-short-owl"},
@@ -6846,7 +6847,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "boot-part-street", "Text": "the world’s views", "Name": "boot-part-street"},
       {"PageTextId": "home-in-engine", "Text": "Open in your editor now", "Name": "home-in-engine"},
       {"PageTextId": "home-in-engine-unsaved", "Text": "Has changes you have not saved", "Name": "home-in-engine-unsaved"},
-      {"PageTextId": "stop-graph-engine", "Text": "{engine} · {ms} ms", "Name": "stop-graph-engine"},
+      {"PageTextId": "stop-graph-engine", "Text": "{engine} answered in {ms} ms", "Name": "stop-graph-engine"},
       {"PageTextId": "account-title", "Text": "{name}: your account", "Name": "account-title"},
       {"PageTextId": "account-sign-out", "Text": "Sign out", "Name": "account-sign-out"},
       {"PageTextId": "account-switch", "Text": "Switch person", "Name": "account-switch"},
@@ -6912,7 +6913,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"PageTextId": "validator-window-title", "Text": "HermiT validator", "Name": "validator-window-title"},
       {"PageTextId": "validator-window-close", "Text": "Close the validator", "Name": "validator-window-close"},
       {"PageTextId": "validator-window-open", "Text": "Open it as a view of this world", "Name": "validator-window-open"},
-      {"PageTextId": "owl-check-followed", "Text": "Once those links are stated, the {count} facts HermiT drew from them hold here too ({facts}).", "Name": "owl-check-followed"}
+      {"PageTextId": "owl-check-followed", "Text": "Once those links are stated, the {count} facts HermiT drew from them hold here too ({facts}).", "Name": "owl-check-followed"},
+      {"PageTextId": "grow-missing", "Text": "This build has no world {world} to grow into.", "Name": "grow-missing"},
+      {"PageTextId": "grow-nothing", "Text": "{world} has nothing this world lacks.", "Name": "grow-nothing"}
     ]
   },
   "WorldTexts": {
@@ -7317,6 +7320,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "manager-col-cook", "Text": "Cook", "Name": "manager-col-cook"},
       {"WorldTextId": "manager-col-status", "Text": "Status", "Name": "manager-col-status"},
       {"WorldTextId": "manager-ok", "Text": "On track", "Name": "manager-ok"},
+      {"WorldTextId": "manager-not-known", "Text": "Not known", "Name": "manager-not-known"},
       {"WorldTextId": "manager-asked", "Text": "Mara asked", "Name": "manager-asked"},
       {"WorldTextId": "manager-risk", "Text": "At risk", "Name": "manager-risk"},
       {"WorldTextId": "manager-late-dish", "Text": "Late", "Name": "manager-late-dish"},
@@ -7348,8 +7352,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "manager-served", "Text": "Served", "Name": "manager-served"},
       {"WorldTextId": "kitchen-ask-manager", "Text": "Ask the manager", "Name": "kitchen-ask-manager"},
       {"WorldTextId": "kitchen-call-ring", "Text": "Calling the driver", "Name": "kitchen-call-ring"},
-      {"WorldTextId": "kitchen-call-reply", "Text": "Right around the corner", "Name": "kitchen-call-reply"},
-      {"WorldTextId": "kitchen-call-late", "Text": "just a few minutes late", "Name": "kitchen-call-late"},
+      {"WorldTextId": "kitchen-call-asked", "Text": "Manager asked", "Name": "kitchen-call-asked"},
+      {"WorldTextId": "kitchen-call-called", "Text": "Driver called", "Name": "kitchen-call-called"},
       {"WorldTextId": "railway-title", "Text": "Railway", "Name": "railway-title"},
       {"WorldTextId": "railway-lede", "Text": "A railway drawn from the world's facts: each station on its platform, the track between them, and each train at its station, heading for another. Which station can be reached from which is the world's conclusion, never the page's: click a station and every station it can reach lights up. The picture is the editor, one fact a gesture: click a piece of track to take it up; drag from one station to another to join them, from a station onto open ground for a new stop, a train onto a station to put it there, or something from the list at the side onto a station.", "Name": "railway-lede"},
       {"WorldTextId": "railway-none", "Text": "{world} has no railway: nothing in it is stated or concluded to be a {station}. Everything it holds is carried, and listed at the side.", "Name": "railway-none"},
@@ -7846,7 +7850,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "pizzeria-take-off", "Text": "Take {topping} off {pizza}", "Name": "pizzeria-take-off"},
       {"WorldTextId": "pizzeria-concluded", "Text": "Nobody stated this. The world works it out.", "Name": "pizzeria-concluded"},
       {"WorldTextId": "pizzeria-ingredients", "Text": "Everything in it:", "Name": "pizzeria-ingredients"},
-      {"WorldTextId": "pizzeria-price", "Text": "{price}", "Name": "pizzeria-price"},
+      {"WorldTextId": "pizzeria-price", "Text": "€{price}", "Name": "pizzeria-price"},
       {"WorldTextId": "pizzeria-crust-open", "Text": "Crust open", "Name": "pizzeria-crust-open"},
       {"WorldTextId": "pizzeria-crust-closed", "Text": "Crust closed", "Name": "pizzeria-crust-closed"},
       {"WorldTextId": "pizzeria-crust-open-why", "Text": "Nobody has said these are all the toppings of {pizza}. It may have one the world has not been told about.", "Name": "pizzeria-crust-open-why"},
@@ -7890,6 +7894,27 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "pizzeria-carried-item", "Text": "{name}: open the card", "Name": "pizzeria-carried-item"},
       {"WorldTextId": "pizzeria-carried-kinds", "Text": "Kinds of fact not drawn", "Name": "pizzeria-carried-kinds"},
       {"WorldTextId": "pizzeria-carried-kinds-title", "Text": "Kinds of fact the world holds that the Pizzeria has no drawing for, with how many of each", "Name": "pizzeria-carried-kinds-title"},
+      {"WorldTextId": "pizzeria-twist", "Text": "Twist the crust", "Name": "pizzeria-twist"},
+      {"WorldTextId": "pizzeria-twist-title", "Text": "Say that {fact}", "Name": "pizzeria-twist-title"},
+      {"WorldTextId": "pizzeria-untwist", "Text": "Untwist the crust", "Name": "pizzeria-untwist"},
+      {"WorldTextId": "pizzeria-untwist-title", "Text": "Take back that {fact}", "Name": "pizzeria-untwist-title"},
+      {"WorldTextId": "pizzeria-table", "Text": "At the table", "Name": "pizzeria-table"},
+      {"WorldTextId": "pizzeria-table-hint", "Text": "Drag a guest onto a pizza to say whose it is.", "Name": "pizzeria-table-hint"},
+      {"WorldTextId": "pizzeria-guest-no-pizza", "Text": "no pizza yet", "Name": "pizzeria-guest-no-pizza"},
+      {"WorldTextId": "pizzeria-set-guest", "Text": "For", "Name": "pizzeria-set-guest"},
+      {"WorldTextId": "pizzeria-choose-guest", "Text": "Who is {pizza} for?", "Name": "pizzeria-choose-guest"},
+      {"WorldTextId": "pizzeria-ticket-for", "Text": "For {guest}", "Name": "pizzeria-ticket-for"},
+      {"WorldTextId": "pizzeria-ticket-promised", "Text": "Promised for {time}", "Name": "pizzeria-ticket-promised"},
+      {"WorldTextId": "pizzeria-ticket-on-time", "Text": "Ready at {ready}, {spare} to spare", "Name": "pizzeria-ticket-on-time"},
+      {"WorldTextId": "pizzeria-ticket-late", "Text": "Ready at {ready}, {late} late for {time}", "Name": "pizzeria-ticket-late"},
+      {"WorldTextId": "pizzeria-ticket-go-in", "Text": "Must go in by {start}, {left} left", "Name": "pizzeria-ticket-go-in"},
+      {"WorldTextId": "pizzeria-ticket-too-late", "Text": "Cannot make {time}: it had to go in by {start}", "Name": "pizzeria-ticket-too-late"},
+      {"WorldTextId": "pizzeria-oven-room", "Text": "{count} of {holds} baking", "Name": "pizzeria-oven-room"},
+      {"WorldTextId": "pizzeria-oven-full-button", "Text": "Oven full", "Name": "pizzeria-oven-full-button"},
+      {"WorldTextId": "pizzeria-oven-full-title", "Text": "{oven} holds {holds} at once and {count} are baking. Wait for one to be ready, or make room for one more.", "Name": "pizzeria-oven-full-title"},
+      {"WorldTextId": "pizzeria-oven-more", "Text": "{oven} holds {holds} pizzas at once", "Name": "pizzeria-oven-more"},
+      {"WorldTextId": "pizzeria-oven-fewer", "Text": "{oven} holds {holds} pizzas at once", "Name": "pizzeria-oven-fewer"},
+      {"WorldTextId": "pizzeria-choose-oven", "Text": "Which oven does {pizza} go into?", "Name": "pizzeria-choose-oven"},
       {"WorldTextId": "class-tree-title", "Text": "Class tree", "Name": "class-tree-title"},
       {"WorldTextId": "class-tree-lede", "Text": "Every class under the class it is a kind of. A solid name was stated to be in the class; a dashed one the world worked out. Drag somebody onto a class to say they are of it.", "Name": "class-tree-lede"},
       {"WorldTextId": "class-tree-none", "Text": "{world} has no classes for the Class tree to draw.", "Name": "class-tree-none"},
@@ -7914,7 +7939,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "class-tree-drop-already", "Text": "{fact} is stated already", "Name": "class-tree-drop-already"},
       {"WorldTextId": "class-tree-carried", "Text": "In no class", "Name": "class-tree-carried"},
       {"WorldTextId": "class-tree-carried-title", "Text": "In the world, and of no class the world knows of", "Name": "class-tree-carried-title"},
-      {"WorldTextId": "class-tree-carried-item", "Text": "{name}: open the card, or drag onto a class", "Name": "class-tree-carried-item"}
+      {"WorldTextId": "class-tree-carried-item", "Text": "{name}: open the card, or drag onto a class", "Name": "class-tree-carried-item"},
+      {"WorldTextId": "grow-title", "Text": "This world can grow", "Name": "grow-title"},
+      {"WorldTextId": "grow-about", "Text": "{world} has the same terms and more of them. Growing brings in what it has that this world lacks. Everything here stays as it is.", "Name": "grow-about"},
+      {"WorldTextId": "grow-brings", "Text": "Classes {classes} · kinds of fact {properties} · axioms {axioms} · classes worked out {definitions} · individuals {individuals} · facts {facts}", "Name": "grow-brings"},
+      {"WorldTextId": "grow-into", "Text": "Grow into {world}", "Name": "grow-into"},
+      {"WorldTextId": "grow-into-title", "Text": "Bring in everything {world} has that this world lacks, as one change. Undo takes it back.", "Name": "grow-into-title"},
+      {"WorldTextId": "grow-done", "Text": "Grown into {world}. Brought in: classes {classes}, kinds of fact {properties}, axioms {axioms}, classes worked out {definitions}, individuals {individuals}, facts {facts}. Undo takes it back.", "Name": "grow-done"},
+      {"WorldTextId": "grow-nothing-left", "Text": "{world} has nothing this world lacks.", "Name": "grow-nothing-left"},
+      {"WorldTextId": "grow-refused", "Text": "It cannot grow into {world} as it is.", "Name": "grow-refused"}
     ]
   },
   "Engines": {
@@ -8077,7 +8110,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTemplateId": "anns-brakes", "Label": "Ann's Brakes", "Description": "Rosa's Garage at a quarter to twelve: Ann was quoted fifteen minutes for her brakes and her car is still up on the lift, and the brake job is four steps on a board, the invoice last. How late the job is, who is fuming, a test drive ticked too early and a car ready to go are the world's own conclusions, on its own clock. Shown on the Garage and the Workflow, and on every other visualizer with what it cannot draw carried.", "File": "anns-brakes.world.json", "IsDefault": false, "IsRandom": false, "SortOrder": 8, "WorldType": "Garages", "Name": "Ann's Brakes"},
       {"WorldTemplateId": "four-generations", "Label": "Four Generations", "Description": "One family over four generations: 53 people and their school. Only who is whose parent, who is married and who goes to school is stated; bring grandparent and ancestor in and every one is the world's conclusion, on every engine. The built-in world that shows the platform at a size no small example reaches: 54 individuals, with no row kept for a fact that might be concluded. Shown on the Family Tree, the Graph and the Board.", "File": "four-generations.world.json", "IsDefault": false, "IsRandom": false, "SortOrder": 0, "WorldType": "Town", "Name": "Four Generations"},
       {"WorldTemplateId": "open-crust", "Label": "The Open Crust", "Description": "A small pizzeria: two pizzas, four toppings, two bases and a sundae. What is on each pizza is stated; that one is cheesy, meaty, spicy or interesting is worked out, and the margherita is not called vegetarian until its crust is closed. Shown on the Pizzeria, and on every other visualizer with what it cannot draw carried.", "File": "open-crust.world.json", "IsDefault": false, "IsRandom": false, "SortOrder": -2, "WorldType": "Pizza", "Name": "The Open Crust"},
-      {"WorldTemplateId": "open-crust-menu", "Label": "The Open Crust, the whole menu", "Description": "The same pizzeria on a full evening: eight pizzas, eighteen toppings in their classes, two countries, and a plain crust that is vegetarian with nothing on it. 34 individuals, so the world is reasoned from its tables. Shown on the Pizzeria, and on every other visualizer with what it cannot draw carried.", "File": "open-crust-menu.world.json", "IsDefault": false, "IsRandom": false, "SortOrder": -1, "WorldType": "Pizza", "Name": "The Open Crust, the whole menu"}
+      {"WorldTemplateId": "open-crust-menu", "Label": "The Open Crust, the whole menu", "Description": "The same pizzeria on a full evening: eight pizzas, eighteen toppings in their classes, two countries, and a plain crust that is vegetarian with nothing on it. 34 individuals, so the world is reasoned from its tables. Shown on the Pizzeria, and on every other visualizer with what it cannot draw carried.", "File": "open-crust-menu.world.json", "IsDefault": false, "IsRandom": false, "SortOrder": -1, "WorldType": "Pizza", "Name": "The Open Crust, the whole menu"},
+      {"WorldTemplateId": "pizza-bites", "Label": "Pizza Bites", "Description": "Rocco's kitchen at home, half an hour before lunch: a pizza each for Leo, Grandpa Sal and Priya, all promised for noon, four toppings and two bases. Priya's is not called vegetarian until its rope crust is tied shut, and whether each pizza makes noon is worked out on the world's clock. 12 individuals, reasoned step by step. It can grow into Rocco's Rope Crust. Shown on the Pizzeria, and on every other visualizer with what it cannot draw carried.", "File": "pizza-bites.world.json", "IsDefault": false, "IsRandom": false, "SortOrder": -4, "WorldType": "Pizza", "Name": "Pizza Bites"},
+      {"WorldTemplateId": "roccos-rope-crust", "Label": "Rocco's Rope Crust", "Description": "Rocco's own shop on the morning it opens: eight pizzas, each with his rope crust, eighteen toppings in their classes, two bases, a deck oven that holds four, and the whole ontology with spiciness, countries, prices, ingredients and orders. 35 individuals, so the world is reasoned from its tables. Pizza Bites grows into it. Shown on the Pizzeria, and on every other visualizer with what it cannot draw carried.", "File": "roccos-rope-crust.world.json", "IsDefault": false, "IsRandom": false, "SortOrder": -3, "WorldType": "Pizza", "Name": "Rocco's Rope Crust"}
     ]
   },
   "RulebookVersions": {
@@ -96434,4 +96469,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "bdec1d1ae9c1afe7" };
+}, stamp: "15f410d526481b45" };

@@ -138,7 +138,7 @@
         "MetaKey": "version-view-meta",
         "ValueType": "array",
         "StringValue": null,
-        "JsonValue": "[\"world-views\", \"world-picture\"]",
+        "JsonValue": "[\"world-views\", \"world-picture\", \"world-grows-into\"]",
         "Name": "version-view-meta"
       },
       {
@@ -154,6 +154,13 @@
         "StringValue": null,
         "JsonValue": null,
         "Name": "world-picture"
+      },
+      {
+        "MetaKey": "world-grows-into",
+        "ValueType": "array",
+        "StringValue": null,
+        "JsonValue": null,
+        "Name": "world-grows-into"
       },
       {
         "MetaKey": "rulebook-version",
@@ -295756,7 +295763,7 @@
       },
       {
         "PageTextId": "engine-timing",
-        "Text": "{ms} ms",
+        "Text": "answered in {ms} ms",
         "Name": "engine-timing"
       },
       {
@@ -298966,7 +298973,7 @@
       },
       {
         "PageTextId": "stop-graph-engine",
-        "Text": "{engine} · {ms} ms",
+        "Text": "{engine} answered in {ms} ms",
         "Name": "stop-graph-engine"
       },
       {
@@ -299298,6 +299305,16 @@
         "PageTextId": "owl-check-followed",
         "Text": "Once those links are stated, the {count} facts HermiT drew from them hold here too ({facts}).",
         "Name": "owl-check-followed"
+      },
+      {
+        "PageTextId": "grow-missing",
+        "Text": "This build has no world {world} to grow into.",
+        "Name": "grow-missing"
+      },
+      {
+        "PageTextId": "grow-nothing",
+        "Text": "{world} has nothing this world lacks.",
+        "Name": "grow-nothing"
       }
     ]
   },
@@ -301299,6 +301316,11 @@
         "Name": "manager-ok"
       },
       {
+        "WorldTextId": "manager-not-known",
+        "Text": "Not known",
+        "Name": "manager-not-known"
+      },
+      {
         "WorldTextId": "manager-asked",
         "Text": "Mara asked",
         "Name": "manager-asked"
@@ -301454,14 +301476,14 @@
         "Name": "kitchen-call-ring"
       },
       {
-        "WorldTextId": "kitchen-call-reply",
-        "Text": "Right around the corner",
-        "Name": "kitchen-call-reply"
+        "WorldTextId": "kitchen-call-asked",
+        "Text": "Manager asked",
+        "Name": "kitchen-call-asked"
       },
       {
-        "WorldTextId": "kitchen-call-late",
-        "Text": "just a few minutes late",
-        "Name": "kitchen-call-late"
+        "WorldTextId": "kitchen-call-called",
+        "Text": "Driver called",
+        "Name": "kitchen-call-called"
       },
       {
         "WorldTextId": "railway-title",
@@ -303945,7 +303967,7 @@
       },
       {
         "WorldTextId": "pizzeria-price",
-        "Text": "{price}",
+        "Text": "€{price}",
         "Name": "pizzeria-price"
       },
       {
@@ -304164,6 +304186,111 @@
         "Name": "pizzeria-carried-kinds-title"
       },
       {
+        "WorldTextId": "pizzeria-twist",
+        "Text": "Twist the crust",
+        "Name": "pizzeria-twist"
+      },
+      {
+        "WorldTextId": "pizzeria-twist-title",
+        "Text": "Say that {fact}",
+        "Name": "pizzeria-twist-title"
+      },
+      {
+        "WorldTextId": "pizzeria-untwist",
+        "Text": "Untwist the crust",
+        "Name": "pizzeria-untwist"
+      },
+      {
+        "WorldTextId": "pizzeria-untwist-title",
+        "Text": "Take back that {fact}",
+        "Name": "pizzeria-untwist-title"
+      },
+      {
+        "WorldTextId": "pizzeria-table",
+        "Text": "At the table",
+        "Name": "pizzeria-table"
+      },
+      {
+        "WorldTextId": "pizzeria-table-hint",
+        "Text": "Drag a guest onto a pizza to say whose it is.",
+        "Name": "pizzeria-table-hint"
+      },
+      {
+        "WorldTextId": "pizzeria-guest-no-pizza",
+        "Text": "no pizza yet",
+        "Name": "pizzeria-guest-no-pizza"
+      },
+      {
+        "WorldTextId": "pizzeria-set-guest",
+        "Text": "For",
+        "Name": "pizzeria-set-guest"
+      },
+      {
+        "WorldTextId": "pizzeria-choose-guest",
+        "Text": "Who is {pizza} for?",
+        "Name": "pizzeria-choose-guest"
+      },
+      {
+        "WorldTextId": "pizzeria-ticket-for",
+        "Text": "For {guest}",
+        "Name": "pizzeria-ticket-for"
+      },
+      {
+        "WorldTextId": "pizzeria-ticket-promised",
+        "Text": "Promised for {time}",
+        "Name": "pizzeria-ticket-promised"
+      },
+      {
+        "WorldTextId": "pizzeria-ticket-on-time",
+        "Text": "Ready at {ready}, {spare} to spare",
+        "Name": "pizzeria-ticket-on-time"
+      },
+      {
+        "WorldTextId": "pizzeria-ticket-late",
+        "Text": "Ready at {ready}, {late} late for {time}",
+        "Name": "pizzeria-ticket-late"
+      },
+      {
+        "WorldTextId": "pizzeria-ticket-go-in",
+        "Text": "Must go in by {start}, {left} left",
+        "Name": "pizzeria-ticket-go-in"
+      },
+      {
+        "WorldTextId": "pizzeria-ticket-too-late",
+        "Text": "Cannot make {time}: it had to go in by {start}",
+        "Name": "pizzeria-ticket-too-late"
+      },
+      {
+        "WorldTextId": "pizzeria-oven-room",
+        "Text": "{count} of {holds} baking",
+        "Name": "pizzeria-oven-room"
+      },
+      {
+        "WorldTextId": "pizzeria-oven-full-button",
+        "Text": "Oven full",
+        "Name": "pizzeria-oven-full-button"
+      },
+      {
+        "WorldTextId": "pizzeria-oven-full-title",
+        "Text": "{oven} holds {holds} at once and {count} are baking. Wait for one to be ready, or make room for one more.",
+        "Name": "pizzeria-oven-full-title"
+      },
+      {
+        "WorldTextId": "pizzeria-oven-more",
+        "Text": "{oven} holds {holds} pizzas at once",
+        "Name": "pizzeria-oven-more"
+      },
+      {
+        "WorldTextId": "pizzeria-oven-fewer",
+        "Text": "{oven} holds {holds} pizzas at once",
+        "Name": "pizzeria-oven-fewer"
+      },
+      {
+        "WorldTextId": "pizzeria-choose-oven",
+        "Text": "Which oven does {pizza} go into?",
+        "Name": "pizzeria-choose-oven"
+      },
+      {
         "WorldTextId": "class-tree-title",
         "Text": "Class tree",
         "Name": "class-tree-title"
@@ -304287,6 +304414,46 @@
         "WorldTextId": "class-tree-carried-item",
         "Text": "{name}: open the card, or drag onto a class",
         "Name": "class-tree-carried-item"
+      },
+      {
+        "WorldTextId": "grow-title",
+        "Text": "This world can grow",
+        "Name": "grow-title"
+      },
+      {
+        "WorldTextId": "grow-about",
+        "Text": "{world} has the same terms and more of them. Growing brings in what it has that this world lacks. Everything here stays as it is.",
+        "Name": "grow-about"
+      },
+      {
+        "WorldTextId": "grow-brings",
+        "Text": "Classes {classes} · kinds of fact {properties} · axioms {axioms} · classes worked out {definitions} · individuals {individuals} · facts {facts}",
+        "Name": "grow-brings"
+      },
+      {
+        "WorldTextId": "grow-into",
+        "Text": "Grow into {world}",
+        "Name": "grow-into"
+      },
+      {
+        "WorldTextId": "grow-into-title",
+        "Text": "Bring in everything {world} has that this world lacks, as one change. Undo takes it back.",
+        "Name": "grow-into-title"
+      },
+      {
+        "WorldTextId": "grow-done",
+        "Text": "Grown into {world}. Brought in: classes {classes}, kinds of fact {properties}, axioms {axioms}, classes worked out {definitions}, individuals {individuals}, facts {facts}. Undo takes it back.",
+        "Name": "grow-done"
+      },
+      {
+        "WorldTextId": "grow-nothing-left",
+        "Text": "{world} has nothing this world lacks.",
+        "Name": "grow-nothing-left"
+      },
+      {
+        "WorldTextId": "grow-refused",
+        "Text": "It cannot grow into {world} as it is.",
+        "Name": "grow-refused"
       }
     ]
   },
@@ -305439,6 +305606,28 @@
         "SortOrder": -1,
         "WorldType": "Pizza",
         "Name": "The Open Crust, the whole menu"
+      },
+      {
+        "WorldTemplateId": "pizza-bites",
+        "Label": "Pizza Bites",
+        "Description": "Rocco's kitchen at home, half an hour before lunch: a pizza each for Leo, Grandpa Sal and Priya, all promised for noon, four toppings and two bases. Priya's is not called vegetarian until its rope crust is tied shut, and whether each pizza makes noon is worked out on the world's clock. 12 individuals, reasoned step by step. It can grow into Rocco's Rope Crust. Shown on the Pizzeria, and on every other visualizer with what it cannot draw carried.",
+        "File": "pizza-bites.world.json",
+        "IsDefault": false,
+        "IsRandom": false,
+        "SortOrder": -4,
+        "WorldType": "Pizza",
+        "Name": "Pizza Bites"
+      },
+      {
+        "WorldTemplateId": "roccos-rope-crust",
+        "Label": "Rocco's Rope Crust",
+        "Description": "Rocco's own shop on the morning it opens: eight pizzas, each with his rope crust, eighteen toppings in their classes, two bases, a deck oven that holds four, and the whole ontology with spiciness, countries, prices, ingredients and orders. 35 individuals, so the world is reasoned from its tables. Pizza Bites grows into it. Shown on the Pizzeria, and on every other visualizer with what it cannot draw carried.",
+        "File": "roccos-rope-crust.world.json",
+        "IsDefault": false,
+        "IsRandom": false,
+        "SortOrder": -3,
+        "WorldType": "Pizza",
+        "Name": "Rocco's Rope Crust"
       }
     ]
   },
