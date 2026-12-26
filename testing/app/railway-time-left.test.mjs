@@ -24,6 +24,15 @@ function dayOne(prefix) {
   layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }
+// The picture given the whole page: the button on its side, pressed once the page has made it a button. The view's own page is put in its frame first
+// and draws while the page around it is still reading its words; the button is in the page from the start and does nothing until the page's script
+// reaches it, which is when it gets its title. Until 2026-12-25 the tests pressed it as soon as the stations (or the depot) were drawn: on a busy
+// machine and on GitHub's runner that was before the button worked, and the picture never had the whole page.
+async function wholePage(page) {
+  await page.until(`!!document.querySelector('#stop-left .max')?.title`, 'the button that gives a side the whole page, working');
+  await page.run(`if (document.body.dataset.max !== 'left') document.querySelector('#stop-left .max').click(); true`);
+  await page.until(`document.body.dataset.max === 'left'`, 'the picture given the whole page');
+}
 const RULES = ['subclass', 'symmetric', 'domain', 'subproperty', 'transitive', 'chain', 'inverse'];
 // "55:08" or "1:02:03" -> seconds
 const seconds = (text) => String(text).split(':').reduce((a, b) => a * 60 + Number(b), 0);
@@ -86,8 +95,7 @@ test('the whole frame is the picture, the line laid across all of it, and every 
     await page.size(1800, 979);
     await edit(...RULES.map((rule) => ({ op: 'rule', rule, on: true })), { op: 'unstate', subject: 'Millbrook', property: 'isTrackTo', object: 'HollowEnd' });
     await stations(2);
-    await page.run(`if (document.body.dataset.max !== 'left') document.querySelector('#stop-left .max').click(); true`);
-    await page.until(`document.body.dataset.max === 'left'`, 'the picture given the whole page');
+    await wholePage(page);
     // grown as the film grows it, a station at a time, the map looking in between
     for (const ops of [
       [{ op: 'join', label: 'Ashford', portrait: 'Ashford' }], [{ op: 'state', subject: 'Millbrook', property: 'isTrackTo', object: 'Ashford' }],
@@ -129,8 +137,7 @@ test('the depot stands in the meadow clear of every station and the river, and t
     await page.size(1800, 979);
     await app.api('POST', '/api/world/edit', { ops: [...RULES.map((rule) => ({ op: 'rule', rule, on: true })), { op: 'unstate', subject: 'Millbrook', property: 'isTrackTo', object: 'HollowEnd' }] });
     await page.until(`document.getElementById('stop-editor')?.contentDocument?.querySelector('.depot .depot-shed')`, 'the depot drawn', 30000);
-    await page.run(`if (document.body.dataset.max !== 'left') document.querySelector('#stop-left .max').click(); true`);
-    await page.until(`document.body.dataset.max === 'left'`, 'the picture given the whole page');
+    await wholePage(page);
     await new Promise((r) => setTimeout(r, 2500));
     // (measured in the drawing's own units: a station's house, lamp and platform stand within 70 of it either way, from 140 above it to 30 below)
     const at = await page.run(`(() => {

@@ -234,6 +234,8 @@ test('given the whole page in a stop, the picture fits the frame: nothing of it 
     await page.size(1800, 979);
     const inside = () => page.run(`(() => { const f = document.getElementById('stop-editor'), d = f.contentDocument, s = d?.getElementById('railway'); if (!s || !d.querySelector('.station')) return null; const r = s.getBoundingClientRect(); return { bottom: Math.round(r.bottom), height: f.clientHeight, width: Math.round(r.width) }; })()`);
     await page.until(`(${inside.toString().length} && (() => { const d = document.getElementById('stop-editor').contentDocument; return !!d?.querySelector('.station'); })())`, 'the Railway drawn in the stop');
+    // (pressed once the page has made it a button, which is when it gets its title: railway-time-left.test.mjs wholePage says why)
+    await page.until(`!!document.querySelector('#stop-left .max')?.title`, 'the button that gives a side the whole page, working');
     await page.run(`document.querySelector('#stop-left .max').click(); true`);
     await page.until(`document.body.dataset.max === 'left'`, 'the picture given the whole page');
     await new Promise((r) => setTimeout(r, 800));
