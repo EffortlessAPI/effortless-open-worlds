@@ -1421,6 +1421,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/tables-cell-shows-its-value.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/take-versions.test.mjs": {
    "green": true,
    "seconds": 5,

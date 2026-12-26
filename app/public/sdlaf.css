@@ -217,7 +217,8 @@ table.rows th { position: sticky; top: 0; z-index: 1; background: var(--panel); 
 table.rows th.computed { color: var(--fx); }
 table.rows th .kind { display: block; font-weight: 400; font-size: 0.7rem; color: var(--quiet); text-transform: uppercase; letter-spacing: 0.04em; }
 table.rows td.computed { color: var(--fx); background: color-mix(in srgb, var(--fx-soft) 40%, var(--panel)); }
-table.rows td input[type="text"], table.rows td input[type="number"] { width: 9em; padding: 2px 5px; font: inherit; font-size: 0.84rem; border-radius: 6px; border: 1px solid var(--line); background: var(--snow); color: var(--ink); }
+/* a box is as wide as what it says (--chars: the value's length, set by the page that draws the grid), and never narrower than nine letters */
+table.rows td input[type="text"], table.rows td input[type="number"] { width: max(9em, calc(var(--chars, 0) * 1ch + 1.6em)); padding: 2px 5px; font: inherit; font-size: 0.84rem; border-radius: 6px; border: 1px solid var(--line); background: var(--snow); color: var(--ink); }
 table.rows td select { width: auto; padding: 2px 5px; font-size: 0.84rem; border-radius: 6px; }
 table.rows input[type="checkbox"] { accent-color: var(--fx); }
 
