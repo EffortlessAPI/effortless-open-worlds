@@ -62,7 +62,9 @@ test('beside the graph\'s title: the engine it is computed by and how long it to
   const page = await openPage(`${BASE}/?stop=street`);
   try {
     await page.size(1400, 900);
-    await page.until(`/^TypeScript · \\d+ ms$/.test(document.getElementById('graph-engine')?.textContent ?? '')`, 'TypeScript and its time, beside the title');
+    // (a time says what took it: the engine's answer. Until 2026-12-25 the header read "Postgres 2995 ms" and the graph's title "TypeScript · 12 ms", a number with no word.)
+    await page.until(`/^TypeScript answered in \\d+ ms$/.test(document.getElementById('graph-engine')?.textContent ?? '')`, 'TypeScript and how long its answer took, beside the title');
+    await page.until(`/^TypeScript answered in \\d+ ms$/.test(document.querySelector('#engines button[aria-pressed="true"]')?.textContent.trim() ?? '')`, 'the header\'s engine says how long its answer took');
   } finally { await page.close(); app.stop(); }
 });
 
