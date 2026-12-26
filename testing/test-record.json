@@ -1806,6 +1806,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/tables/postgres-part-is-shared.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/tables/tables-engine.test.mjs": {
    "green": true,
    "seconds": 3,

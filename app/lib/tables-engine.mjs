@@ -42,6 +42,8 @@ const nameOf = (url) => decodeURIComponent(new URL(url).pathname.replace(/^\//, 
 // statement finds (what the URL asked of its connections already, a role, is kept). Written with %20, which psql reads too.
 // (the live world's tables are in world_tables; a second tables engine of the same app, the comparison of two versions, names a schema of its own)
 const LIVE_SCHEMA = 'world_tables';
+// The database the tables' generated reset script names when nobody tells it one: the build's (its step worldtablespostgres says the same).
+const TABLES_DATABASE = 'erb_world_tables';
 const inSchema = (url, SCHEMA) => {
   const u = new URL(url), had = u.searchParams.get('options');
   const rest = [...u.searchParams].filter(([k]) => k !== 'options').map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`);
@@ -186,7 +188,12 @@ export function createTablesEngine({ tables, ws, projectDir, workDir, effortless
         if (id === 'owl') return generate(h, 'effortless-owl', ['ontology.owl', 'rules.shacl.ttl', 'manifest.json'].map((f) => path.join('src', f)), ['rulebook-to-owl']);
         // (memo_closures: a transitive property's closure is walked once per write, not once for every row that asks about it: 257 individuals
         // took minutes to read one table without it, and a tenth of a second with it; testing/scale/scale.test.mjs)
-        return generate(h, 'postgres-bootstrap', ['reset-rulebook-db.sh', '01-drop-and-create-tables.sql', '02-create-functions.sql', '03-create-views.sql'], ['rulebook-to-postgres', '-p', 'stage=dev', '-p', `database=${nameOf(databaseUrl)}`, '-p', 'memo_closures=true']);
+        // (database: the name the build's own step gives the tables' SQL (effortless.json, worldtablespostgres), never this app's database. The part is
+        // SQL for these fields and is shared by every app started from this project; the script it holds is always told which database to load
+        // (schemaFor). Until 2026-12-25 the command named the app's own database, so every app with another database (every test file has its own)
+        // took the part for somebody else's, deleted it and had the catalog make it again, under whoever was loading it at that moment:
+        // "the world's tables could not be loaded ... spawn bash ENOENT". testing/tables/postgres-part-is-shared.test.mjs)
+        return generate(h, 'postgres-bootstrap', ['reset-rulebook-db.sh', '01-drop-and-create-tables.sql', '02-create-functions.sql', '03-create-views.sql'], ['rulebook-to-postgres', '-p', 'stage=dev', '-p', `database=${TABLES_DATABASE}`, '-p', 'memo_closures=true']);
       })();
       h.parts.set(id, part);
       part.catch(() => h.parts.delete(id));            // a making that failed is tried again by the next asker
