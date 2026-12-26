@@ -22006,6 +22006,12 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('pizzeria-choose-oven', 'Which oven does {pizza} go into?') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-oven-none', 'In no oven the world names') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-oven-none-title', 'These went into the oven, and nothing says which oven bakes them. Drag one onto an oven to say which.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
 VALUES ('class-tree-title', 'Class tree') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)

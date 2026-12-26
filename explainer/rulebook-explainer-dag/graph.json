@@ -304291,6 +304291,16 @@
         "Name": "pizzeria-choose-oven"
       },
       {
+        "WorldTextId": "pizzeria-oven-none",
+        "Text": "In no oven the world names",
+        "Name": "pizzeria-oven-none"
+      },
+      {
+        "WorldTextId": "pizzeria-oven-none-title",
+        "Text": "These went into the oven, and nothing says which oven bakes them. Drag one onto an oven to say which.",
+        "Name": "pizzeria-oven-none-title"
+      },
+      {
         "WorldTextId": "class-tree-title",
         "Text": "Class tree",
         "Name": "class-tree-title"

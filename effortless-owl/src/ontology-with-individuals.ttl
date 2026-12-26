@@ -68918,6 +68918,16 @@ effortless-open-worlds:pizzeria-choose-oven a owl:NamedIndividual , effortless-o
     effortless-open-worlds:worldTextId "pizzeria-choose-oven" ;
     effortless-open-worlds:text "Which oven does {pizza} go into?" .
 
+effortless-open-worlds:pizzeria-oven-none a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-oven-none" ;
+    effortless-open-worlds:worldTextId "pizzeria-oven-none" ;
+    effortless-open-worlds:text "In no oven the world names" .
+
+effortless-open-worlds:pizzeria-oven-none-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-oven-none-title" ;
+    effortless-open-worlds:worldTextId "pizzeria-oven-none-title" ;
+    effortless-open-worlds:text "These went into the oven, and nothing says which oven bakes them. Drag one onto an oven to say which." .
+
 effortless-open-worlds:class-tree-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "class-tree-title" ;
     effortless-open-worlds:worldTextId "class-tree-title" ;
