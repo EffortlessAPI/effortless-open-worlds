@@ -17,7 +17,7 @@ import { worldBar } from '../street/scene/worldbar.js';
 import { factsBar, loadTools } from '../street/scene/factsbar.js';
 import { picking, pencils } from '../street/scene/pick.js';
 import { unknownsInto } from '../street/widgets/unknowns.js';
-import { dropFact, ask, explainMarks } from '../street/scene/dropfact.js';
+import { dropFact, ask, explainMarks, whyIcon } from '../street/scene/dropfact.js';
 import { classTreePlan } from './plan.js';
 
 const $ = (id) => document.getElementById(id);
@@ -45,7 +45,8 @@ const labelOf = (id) => view.individuals.find((i) => i.id === id)?.label ?? id;
 const classLabel = (id) => plan?.nodes.find((n) => n.id === id)?.label ?? view.classes?.find((c) => c.id === id)?.label ?? id;
 const typeProperty = () => view.properties.find((p) => p.PropertyKind === 'type');
 const isA = (individual, cls) => `${labelOf(individual)} ${Tools.isWording(typeProperty().Label, classLabel(cls))} ${classLabel(cls)}`;
-const why = (at) => (at ? ` data-er-dag="${esc(at.table)}.${esc(at.field)}" data-er-row="${esc(at.key)}"` : '');
+// (the explainer's mark: a small i of its own after what the world worked out, never part of the words or the count: dropfact.js whyIcon)
+const why = (at) => whyIcon(at, words('explain-icon'));
 const face = (image, label) => (image ? `<img src="${esc(image)}" alt="" draggable="false">` : `<span class="face">${esc(String(label).slice(0, 1))}</span>`);
 const a = (text, ...names) => names.reduce((t, n) => Tools.articled(t, n), text);
 // The mark of each rule that put somebody in a class, as the world's own rows draw it (a rule's glyph); a class's own definition is the sign for "is defined as".
@@ -54,8 +55,8 @@ const ruleNames = (rules) => rules.map((r) => (r === 'definition' ? words('class
 
 function member(m, node) {
   const title = m.stated ? a(words('class-tree-stated', { name: m.label, class: node.label }), node.label) : a(words('class-tree-concluded', { name: m.label, class: node.label, rules: ruleNames(m.rules) }), node.label);
-  return `<span class="chip thing ${m.stated ? 'stated' : 'concluded'}${m.clash ? ' clash' : ''}" data-thing="${esc(m.id)}" data-member="${esc(m.id)}" data-in="${esc(node.id)}" data-drag="member" title="${esc(title)}"${m.stated ? '' : why(m.at)}>`
-    + `${face(m.image, m.label)}<b>${esc(m.label)}</b>${m.stated ? '' : `<i class="by" aria-hidden="true">${esc(glyphs(m.rules))}</i>`}`
+  return `<span class="chip thing ${m.stated ? 'stated' : 'concluded'}${m.clash ? ' clash' : ''}" data-thing="${esc(m.id)}" data-member="${esc(m.id)}" data-in="${esc(node.id)}" data-drag="member" title="${esc(title)}">`
+    + `${face(m.image, m.label)}<b>${esc(m.label)}</b>${m.stated ? '' : `<i class="by" aria-hidden="true">${esc(glyphs(m.rules))}</i>${why(m.at)}`}`
     + (m.stated ? `<button type="button" class="off" data-take-back="${esc(m.id)}" data-of="${esc(node.id)}" title="${esc(a(words('class-tree-take-back', { name: m.label, class: node.label }), node.label))}" aria-label="${esc(a(words('class-tree-take-back', { name: m.label, class: node.label }), node.label))}">×</button>` : '') + '</span>';
 }
 function nodeHtml(n) {
@@ -64,7 +65,7 @@ function nodeHtml(n) {
   const here = n.members.filter((m) => m.stated || m.narrowest).filter((m) => show === 'all' || m.stated);
   const apart = n.disjointWith.length ? `<span class="apart" title="${esc(words('class-tree-disjoint', { classes: n.disjointWith.map((c) => c.label).join(', ') }))}">⊥ ${n.disjointWith.length}</span>` : '';
   const tag = n.defined ? `<span class="defined" title="${esc(n.defined.meaning)}">≡ ${esc(words(n.defined.closedWorld ? 'class-tree-closed-world' : 'class-tree-defined'))}</span>` : '';
-  const never = n.impossible ? `<span class="never"${why(n.impossible.at)}>${esc(a(words('class-tree-impossible', { class: n.label }), n.label))}</span>` : '';
+  const never = n.impossible ? `<span class="never">${esc(a(words('class-tree-impossible', { class: n.label }), n.label))}</span>${why(n.impossible.at)}` : '';
   const count = BINDINGS.ClassMembers ? `<span class="count" title="${esc(words('class-tree-count-title', { count: n.count, stated: n.statedCount }))}">${n.count}</span>` : '';
   const add = n.defined ? '' : `<button type="button" class="new" data-new-member="${esc(n.id)}" title="${esc(a(words('class-tree-new-member', { class: n.label }), n.label))}">+</button>`
     + `<button type="button" class="new kind" data-new-kind="${esc(n.id)}" title="${esc(words('class-tree-new-kind', { class: n.label }))}">⊑+</button>`;
@@ -79,7 +80,7 @@ function clashList() {
   box.hidden = !plan.clashes.length;
   if (box.hidden) return;
   box.innerHTML = `<h2>${esc(words(plan.clashes.length === 1 ? 'class-tree-clash-one' : 'class-tree-clash-many', { count: plan.clashes.length }))}</h2><ul>`
-    + plan.clashes.map((c) => `<li data-clash="${esc(c.subject)}"><span${why(c.at)}>${esc(a(words('class-tree-clash', { name: labelOf(c.subject), a: c.labels[0] ?? '', b: c.labels[1] ?? '' }), c.labels[0] ?? '', c.labels[1] ?? ''))}</span></li>`).join('')
+    + plan.clashes.map((c) => `<li data-clash="${esc(c.subject)}"><span>${esc(a(words('class-tree-clash', { name: labelOf(c.subject), a: c.labels[0] ?? '', b: c.labels[1] ?? '' }), c.labels[0] ?? '', c.labels[1] ?? ''))}</span>${why(c.at)}</li>`).join('')
     + `</ul><p class="hint">${esc(words('class-tree-clash-how'))}</p>`;
 }
 

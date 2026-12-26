@@ -42,7 +42,10 @@ main { position: relative; }
 .pizza.picked, .pizza.lit { border-color: var(--tomato); box-shadow: 0 0 0 2px rgb(200 64 42 / .25), 0 6px 16px -12px rgb(60 30 0 / .5); }
 .pizza > header { display: flex; align-items: center; gap: 8px; min-height: 28px; padding-right: 26px; }
 .pizza > header h3 { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
-.price { font-weight: 700; padding: 2px 9px; border-radius: 99px; background: #2b2118; color: #ffe9b8; font-size: .85rem; font-variant-numeric: tabular-nums; cursor: help; }
+.price { font-weight: 700; padding: 2px 9px; border-radius: 99px; background: #2b2118; color: #ffe9b8; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.price-tag { display: inline-flex; align-items: center; white-space: nowrap; }
+.earned { display: inline-flex; align-items: center; white-space: nowrap; }
+.earned .why-icon, .chip .why-icon { margin-left: 3px; }
 .flag img, .flag .face { width: 24px; height: 24px; border-radius: 6px; display: block; }
 .plate { position: relative; width: min(100%, 250px); margin: 0 auto; cursor: grab; }
 .pie { display: block; width: 100%; height: auto; overflow: visible; user-select: none; }
@@ -78,7 +81,7 @@ main { position: relative; }
 @keyframes arrive { from { scale: .2; opacity: 0; } to { scale: 1; opacity: 1; } }
 
 .badges { display: flex; flex-wrap: wrap; gap: 5px; min-height: 24px; }
-.badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 99px; font-size: .78rem; font-weight: 600; border: 1.5px dashed var(--follows); color: #0a5c50; background: #e8f6f3; cursor: help; white-space: nowrap; }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 99px; font-size: .78rem; font-weight: 600; border: 1.5px dashed var(--follows); color: #0a5c50; background: #e8f6f3; white-space: nowrap; }
 .badge i { font-style: normal; }
 .badge.veg { border: 1.5px solid var(--basil); background: var(--basil); color: #fff; }
 .badge.nonveg { border-color: #9a5b2c; color: #6d3d17; background: #f8ead9; }
@@ -185,4 +188,4 @@ html.dragging, html.dragging * { cursor: grabbing !important; }
 .pizzeria-carried { position: static; width: auto; max-height: none; }
 .pizzeria-carried .carried-kind { display: flex; justify-content: space-between; gap: 6px; padding: 2px 4px; font-size: 11.5px; color: #3c4a58; }
 .pizzeria-carried .carried-kind b { color: #8a96a3; font-weight: 600; }
-.price .dag-cell-fx, .badge.veg .dag-cell-fx { color: #ffe9b8; }
+

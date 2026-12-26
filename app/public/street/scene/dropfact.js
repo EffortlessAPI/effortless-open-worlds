@@ -111,6 +111,20 @@ export function ask(anchor, question) {
 // The explainer every page of the world opens, for a page that marks what the world worked out (`data-er-dag="Table.Field" data-er-row="key"`): the rule
 // behind a mark and the values it came from, down to what was stated, computed from the rows of the world's tables as they are now. The page loads the
 // explainer's scripts (the four of /world-tables/explainer/rulebook-explainer-dag/) and calls this after each drawing; `api(method, url)` is the page's own asking.
+// A value the world worked out is marked for the explainer by a small i of its own AFTER it (whyIcon), never by marking the value itself: the explainer
+// puts its ƒ inside whatever is marked, and a ƒ against a number reads as part of the number (2026-12-25: a price read "7.50ƒ", as though ƒ were its
+// currency). The i is the mark the graph's cards and the validator wear (.why-icon); the explainer's own badge lies over it, unseen, so a press on the i
+// opens the rule. Its looks are why-icon.css beside this file, linked the first time a page asks for its marks; the page also links the explainer's own
+// stylesheet (/world-tables/explainer/rulebook-explainer-dag/dag.css).
+//   whyIcon(at, words)     at: { table, field, key }, the cell of the world's tables that says the value (null: no mark); words: what the mark says ("Why this holds")
+const escAttr = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const whyIcon = (at, words) => (at ? `<span class="why-icon" role="img" aria-label="${escAttr(words)}" title="${escAttr(words)}" data-er-dag="${escAttr(at.table)}.${escAttr(at.field)}" data-er-row="${escAttr(at.key)}">i</span>` : '');
+const WHY_STYLE = 'why-icon-style';
+if (typeof document !== 'undefined' && !document.getElementById(WHY_STYLE)) {
+  const link = document.createElement('link');
+  link.id = WHY_STYLE; link.rel = 'stylesheet'; link.href = new URL('./why-icon.css', import.meta.url).href;
+  document.head.append(link);
+}
 let explainerReady = false, handed = null;
 const pageWindow = () => { let w = window; for (;;) { let up = null; try { up = w.parent !== w && w.parent.document ? w.parent : null; } catch { up = null; } if (!up) return w; w = up; } };
 export async function explainMarks(api) {

@@ -7845,7 +7845,7 @@
       {"WorldTextId": "pizzeria-take-off", "Text": "Take {topping} off {pizza}", "Name": "pizzeria-take-off"},
       {"WorldTextId": "pizzeria-concluded", "Text": "Nobody stated this. The world works it out.", "Name": "pizzeria-concluded"},
       {"WorldTextId": "pizzeria-ingredients", "Text": "Everything in it:", "Name": "pizzeria-ingredients"},
-      {"WorldTextId": "pizzeria-price", "Text": "{price}", "Name": "pizzeria-price"},
+      {"WorldTextId": "pizzeria-price", "Text": "€{price}", "Name": "pizzeria-price"},
       {"WorldTextId": "pizzeria-crust-open", "Text": "Crust open", "Name": "pizzeria-crust-open"},
       {"WorldTextId": "pizzeria-crust-closed", "Text": "Crust closed", "Name": "pizzeria-crust-closed"},
       {"WorldTextId": "pizzeria-crust-open-why", "Text": "Nobody has said these are all the toppings of {pizza}. It may have one the world has not been told about.", "Name": "pizzeria-crust-open-why"},

@@ -30,7 +30,7 @@ import { unknownsInto } from '../street/widgets/unknowns.js';
 import { worldNowOf, steadyReadAt } from '../street/scene/clock.js';
 import { passed, clockText, countAt } from '../street/scene/countdown.js';
 import { clockTime } from '../time-words.js';
-import { dropFact, choose, ask, explainMarks } from '../street/scene/dropfact.js';
+import { dropFact, choose, ask, explainMarks, whyIcon } from '../street/scene/dropfact.js';
 import { pizzeriaPlan, scatter, seedOf, seeded } from './plan.js';
 
 const $ = (id) => document.getElementById(id);
@@ -69,8 +69,9 @@ const factWords = (subject, property, object) => (property === typeProperty()
 const holdsStated = (subject, property, object) => (property === typeProperty()
   ? view.isA.some((m) => m.individual === subject && m.class === object && m.stated)
   : view.links.some((l) => l.subject === subject && l.property === property && l.object === object && l.stated));
-// The explainer's mark on what the world worked out: the cell of the world's tables that says it (plan.js cellOf).
-const why = (at) => (at ? ` data-er-dag="${esc(at.table)}.${esc(at.field)}" data-er-row="${esc(at.key)}"` : '');
+// The explainer's mark beside what the world worked out (dropfact.js whyIcon): a small i of its own after the value, never part of it, on the cell of the
+// world's tables that says the value (plan.js cellOf). A price is a number and its currency; the mark stands apart from both.
+const why = (at) => whyIcon(at, words('explain-icon'));
 const face = (image, label) => (image ? `<img src="${esc(image)}" alt="" draggable="false">` : `<span class="face">${esc(String(label).slice(0, 1))}</span>`);
 const money = (n) => words('pizzeria-price', { price: Number(n).toFixed(2) });
 const worldNow = () => worldNowOf(view?.clock, readAt);
@@ -120,7 +121,7 @@ function pie(p) {
 }
 
 function badge(b, cls = '') {
-  return `<span class="badge ${cls}${b.mark ? ` mark-${b.mark}` : ''}" title="${esc(b.meaning)}"${why(b.at)}>${b.mark ? `<i aria-hidden="true">${MARKS[b.mark]}</i>` : ''}${esc(b.label)}</span>`;
+  return `<span class="earned"><span class="badge ${cls}${b.mark ? ` mark-${b.mark}` : ''}" title="${esc(b.meaning)}">${b.mark ? `<i aria-hidden="true">${MARKS[b.mark]}</i>` : ''}${esc(b.label)}</span>${why(b.at)}</span>`;
 }
 function pizzaCard(p) {
   const t = T(), clash = p.clashes.length ? ' clash' : '';
@@ -134,8 +135,8 @@ function pizzaCard(p) {
   // The closure, and the class that waits for it: a pizza the world calls vegetarian wears the leaf; one it calls neither is "not known", and says why.
   let closure = '';
   if (t.closure.closes) {
-    const veg = p.vegetarian ? `<span class="badge veg" title="${esc(p.vegetarian.meaning)}"${why(p.vegetarian.at)}><i aria-hidden="true">🌿</i>${esc(p.vegetarian.label)}</span>`
-      : p.nonVegetarian ? `<span class="badge nonveg" title="${esc(p.nonVegetarian.meaning)}"${why(p.nonVegetarian.at)}>${esc(p.nonVegetarian.label)}</span>`
+    const veg = p.vegetarian ? `<span class="earned"><span class="badge veg" title="${esc(p.vegetarian.meaning)}"><i aria-hidden="true">🌿</i>${esc(p.vegetarian.label)}</span>${why(p.vegetarian.at)}</span>`
+      : p.nonVegetarian ? `<span class="earned"><span class="badge nonveg" title="${esc(p.nonVegetarian.meaning)}">${esc(p.nonVegetarian.label)}</span>${why(p.nonVegetarian.at)}</span>`
         : `<span class="badge unknown-veg" title="${esc(words('pizzeria-veg-unknown-why', { pizza: p.label }))}">${esc(words('pizzeria-veg-unknown'))}</span>`;
     closure = `<div class="closure ${p.closed ? 'is-closed' : 'is-open'}">${veg}`
       + `<span class="crust-says" title="${esc(words(p.closed ? 'pizzeria-crust-closed-why' : 'pizzeria-crust-open-why', { pizza: p.label }))}">${esc(words(p.closed ? 'pizzeria-crust-closed' : 'pizzeria-crust-open'))}</span>`
@@ -150,9 +151,9 @@ function pizzaCard(p) {
   }
   const ingredients = p.ingredients.length ? `<p class="ingredients" title="${esc(propertyWords(t.ingredients.ingredient))}"><span>${esc(words('pizzeria-ingredients'))}</span> ${p.ingredients.map((i) => `<em class="${i.stated ? 'stated' : 'concluded'}">${esc(i.label)}</em>`).join(', ')}</p>` : '';
   return `<article class="pizza thing${clash}${p.oven?.baking ? ' baking' : ''}${p.oven?.baked ? ' baked' : ''}" data-thing="${esc(p.id)}" data-pizza="${esc(p.id)}" data-drop="pizza" data-drag="pizza">`
-    + `<header><h3>${esc(p.label)}</h3>${from}${p.price != null ? `<span class="price"${why(p.priceAt)}>${esc(money(p.price))}</span>` : ''}</header>`
+    + `<header><h3>${esc(p.label)}</h3>${from}${p.price != null ? `<span class="price-tag"><span class="price">${esc(money(p.price))}</span>${why(p.priceAt)}</span>` : ''}</header>`
     + `<div class="plate">${pie(p)}${p.base ? '' : `<span class="no-base-says">${esc(words('pizzeria-no-base'))}</span>`}</div>`
-    + (p.clashes.length ? `<p class="clash-says">${p.clashes.map((c) => `<span${why(c.at)}>${esc(clashWords(c))}</span>`).join(' ')}</p>` : '')
+    + (p.clashes.length ? `<p class="clash-says">${p.clashes.map((c) => `<span>${esc(clashWords(c))}</span>${why(c.at)}`).join(' ')}</p>` : '')
     + `<div class="badges">${p.badges.map((b) => badge(b)).join('')}</div>${closure}`
     + `<div class="toppings">${baseChips}${chips || `<span class="none-yet">${esc(words('pizzeria-no-toppings'))}</span>`}</div>${ingredients}`
     + `<footer><button type="button" class="add" data-add-topping="${esc(p.id)}">+ ${esc(words('pizzeria-add-topping'))}</button>`
@@ -184,9 +185,9 @@ const usedBy = (id, pizzas, property) => (pizzas.length ? `<span class="used" ti
 const chilies = (heat) => (heat ? `<span class="heat" aria-hidden="true">${'🌶️'.repeat(Math.max(0, Math.min(3, Math.round(heat))))}</span>` : '');
 function toppingChip(t, kind) {
   const title = kind ? words(kind.stated ? 'pizzeria-stated-member' : 'pizzeria-concluded-member', { name: t.label, class: kind.label }) : t.label;
-  return `<span class="chip topping thing ${kind?.stated === false ? 'concluded' : 'stated'}${t.spicy ? ' spicy' : ''}${t.clashes.length ? ' clash' : ''}" data-thing="${esc(t.id)}" data-topping="${esc(t.id)}" data-drag="topping" data-drop="topping" title="${esc(Tools.articled(title, kind?.label ?? ''))}"${kind && !kind.stated ? why(kind.at) : ''}>`
-    + `${face(t.image, t.label)}<b>${esc(t.label)}</b>${t.level ? `<span class="level" title="${esc(factWords(t.id, T().spice.spiciness, t.level.id))}">${chilies(t.level.heat) || esc(t.level.label)}</span>` : ''}`
-    + `${t.spicy ? `<span class="spicy-mark" title="${esc(classLabel(T().spice.spicy))}"${why(t.spicyAt)}>🔥</span>` : ''}${t.vegetarian ? `<span class="veg-mark" title="${esc(classLabel(T().closure.vegetarianTopping))}"${why(t.vegetarianAt)}>🌿</span>` : ''}${usedBy(t.id, t.on, T().tray.toppingOf)}</span>`;
+  return `<span class="chip topping thing ${kind?.stated === false ? 'concluded' : 'stated'}${t.spicy ? ' spicy' : ''}${t.clashes.length ? ' clash' : ''}" data-thing="${esc(t.id)}" data-topping="${esc(t.id)}" data-drag="topping" data-drop="topping" title="${esc(Tools.articled(title, kind?.label ?? ''))}">`
+    + `${face(t.image, t.label)}<b>${esc(t.label)}</b>${kind && !kind.stated ? why(kind.at) : ''}${t.level ? `<span class="level" title="${esc(factWords(t.id, T().spice.spiciness, t.level.id))}">${chilies(t.level.heat) || esc(t.level.label)}</span>` : ''}`
+    + `${t.spicy ? `<span class="spicy-mark" title="${esc(classLabel(T().spice.spicy))}">🔥</span>${why(t.spicyAt)}` : ''}${t.vegetarian ? `<span class="veg-mark" title="${esc(classLabel(T().closure.vegetarianTopping))}">🌿</span>${why(t.vegetarianAt)}` : ''}${usedBy(t.id, t.on, T().tray.toppingOf)}</span>`;
 }
 const impossibleWords = (u) => { const [a, b] = u.because[0] ?? [{ label: '' }, { label: '' }]; return [u.label, a.label, b.label].reduce((text, name) => Tools.articled(text, name), words('pizzeria-impossible', { class: u.label, a: a.label, b: b.label })); };
 function tray() {
@@ -202,7 +203,7 @@ function tray() {
       + `<div class="members">${members.map((m) => toppingChip(m, m.kinds.find((k) => k.class === tub.class))).join('') || (tub.depth ? `<span class="none-yet">${esc(words('pizzeria-tub-empty'))}</span>` : '')}</div></div>`;
   }).join('') + '</div>'
     // (a class nothing can be, a kind of two classes that share no member: the world's own finding, said under the tubs it is about)
-    + plan.impossible.map((u) => `<p class="impossible" data-impossible="${esc(u.class)}"><b>${esc(u.label)}</b> <span${why(u.at)}>${esc(impossibleWords(u))}</span></p>`).join('');
+    + plan.impossible.map((u) => `<p class="impossible" data-impossible="${esc(u.class)}"><b>${esc(u.label)}</b> <span>${esc(impossibleWords(u))}</span>${why(u.at)}</p>`).join('');
 }
 function shelf(id, title, hint, items, html) {
   const box = $(id);
@@ -233,7 +234,7 @@ function clashList() {
   box.hidden = !plan.clashes.length;
   if (box.hidden) return;
   box.innerHTML = `<h2>${esc(words(plan.clashes.length === 1 ? 'pizzeria-clash-one' : 'pizzeria-clash-many', { count: plan.clashes.length }))}</h2>`
-    + `<ul>${plan.clashes.map((c) => `<li data-clash="${esc(c.subject)}"><span${why(c.at)}>${esc(clashWords(c))}</span></li>`).join('')}</ul><p class="hint">${esc(words('pizzeria-clash-how'))}</p>`;
+    + `<ul>${plan.clashes.map((c) => `<li data-clash="${esc(c.subject)}"><span>${esc(clashWords(c))}</span>${why(c.at)}</li>`).join('')}</ul><p class="hint">${esc(words('pizzeria-clash-how'))}</p>`;
 }
 function carriedList() {
   const aside = $('carried'), kinds = $('carried-kinds');

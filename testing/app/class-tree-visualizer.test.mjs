@@ -61,7 +61,7 @@ test('on the page: somebody dragged onto a class is stated to be of it, the worl
     assert.deepEqual(await page.errors(), []);
     // A stated member is solid with a cross; a concluded one is dashed, wears the mark of the rule that put it there and is marked for the explainer.
     assert.equal(await page.run('document.querySelector("[data-class=PepperTopping] > .members [data-member=Jalapeno]").classList.contains("stated")'), true);
-    const pizza = await page.run('(() => { const c = document.querySelector("[data-class=Pizza] > .members [data-member=Margherita]"); return [c.classList.contains("concluded"), c.dataset.erDag, c.dataset.erRow, c.querySelector(".by").textContent, !!c.querySelector(".off")]; })()');
+    const pizza = await page.run('(() => { const c = document.querySelector("[data-class=Pizza] > .members [data-member=Margherita]"); const i = c.querySelector(".why-icon"); return [c.classList.contains("concluded"), i.dataset.erDag, i.dataset.erRow, c.querySelector(".by").textContent, !!c.querySelector(".off")]; })()');
     assert.deepEqual(pizza, [true, 'Individuals.IsPizza', 'Margherita', '⇥', false]);
     assert.match(await page.run('document.querySelector("[data-class=CheesyVegetableTopping] .never").textContent'), /Nothing can be a Cheesy vegetable topping/);
     await shot(page, 'class-tree.png');

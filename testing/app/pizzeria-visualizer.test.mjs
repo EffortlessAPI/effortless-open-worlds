@@ -155,9 +155,9 @@ test('on the page: a pizza wears what the world concludes, the crust is the clos
     const badges = (id) => page.run(`[...document.querySelectorAll('[data-pizza=${id}] .badges .badge')].map((b) => b.textContent.replace(/[^A-Za-z ]/g, '').trim())`);
     assert.deepEqual(await badges('Margherita'), ['Cheesy', 'Thin and crispy']);
     assert.deepEqual(await badges('Firecracker'), ['Cheesy', 'Meaty', 'Spicy', 'Interesting', 'Deep pan']);
-    // Every badge is marked for the explainer with the cell of the world's tables that says it.
-    assert.equal(await page.run('document.querySelector("[data-pizza=Firecracker] .badge.mark-spicy").dataset.erDag'), 'Individuals.IsSpicyPizza');
-    assert.equal(await page.run('document.querySelector("[data-pizza=Firecracker] .badge.mark-spicy").dataset.erRow'), 'Firecracker');
+    // Every badge has the explainer's mark beside it (a small i of its own), on the cell of the world's tables that says it.
+    const markOf = (selector) => page.run(`(() => { const i = document.querySelector(${JSON.stringify(selector)}).parentElement.querySelector('.why-icon'); return [i.dataset.erDag, i.dataset.erRow]; })()`);
+    assert.deepEqual(await markOf('[data-pizza=Firecracker] .badge.mark-spicy'), ['Individuals.IsSpicyPizza', 'Firecracker']);
     // The pieces on the pizza are its toppings': the sauce and the cheese spread, the pepperoni and the jalapeño lie in pieces.
     assert.deepEqual(await page.run('[...new Set([...document.querySelectorAll("[data-pizza=Firecracker] .pie [data-piece]")].map((g) => `${g.dataset.piece}:${g.classList.contains("spread") ? "spread" : "piece"}`))].sort()'),
       ['Jalapeno:piece', 'Mozzarella:spread', 'Pepperoni:piece', 'TomatoSauce:spread']);
@@ -179,7 +179,7 @@ test('on the page: a pizza wears what the world concludes, the crust is the clos
     assert.deepEqual(world.closed, [{ individual: 'Margherita', property: 'hasTopping' }], 'closing the crust is the one closure, of has topping');
     assert.equal(world.totals.CountOfStatedFacts, before, 'and states no fact about a topping');
     assert.deepEqual(membersOf(world, 'VegetarianPizza'), ['Margherita']);
-    assert.match(await page.run('document.querySelector("[data-pizza=Margherita] .badge.veg").dataset.erDag'), /^Individuals\.IsVegetarianPizza$/);
+    assert.deepEqual(await markOf('[data-pizza=Margherita] .badge.veg'), ['Individuals.IsVegetarianPizza', 'Margherita']);
     await new Promise((r) => setTimeout(r, 1000));
     await shot(page, 'pizzeria-closed.png');
 
@@ -204,7 +204,7 @@ test('on the page: a pizza wears what the world concludes, the crust is the clos
     assert.equal(await drop(page, '[data-topping=Jalapeno]', '[data-dessert=Sundae]'), 'Sundae has topping Jalapeño');
     await page.until('document.querySelector("#clashes:not([hidden])") && document.querySelector("[data-pizza=Sundae].clash")', 'the clash');
     assert.match(await page.run('document.querySelector("#clashes li").textContent'), /Sundae cannot be a Pizza and an Ice cream at once/);
-    assert.equal(await page.run('document.querySelector("#clashes li span").dataset.erDag'), 'Individuals.IsPizzaAndIceCream');
+    assert.equal(await page.run('document.querySelector("#clashes li .why-icon").dataset.erDag'), 'Individuals.IsPizzaAndIceCream');
     await page.run('window.scrollTo(0, 0)');
     await new Promise((r) => setTimeout(r, 900));
     await shot(page, 'pizzeria-ice-cream.png');
@@ -270,6 +270,63 @@ test('what the page shows is what the world concludes: a rule switched off takes
     assert.deepEqual(await page.run('[...document.querySelectorAll("#carried .unknown")].map((b) => b.dataset.unknown)'), ['Jalapeno']);
     await change(app, { op: 'rule', rule: 'subclass', on: true });
     await page.until('document.querySelector("[data-tub=PepperTopping] [data-topping=Jalapeno]")', 'the jalapeño in its tub again');
+    assert.deepEqual(await page.errors(), []);
+  } finally { await page.close(); app.stop(); }
+});
+
+// 2026-12-25: a price read "7.50ƒ". The explainer puts its ƒ inside whatever is marked for it, the price was marked itself, and no currency was shown, so
+// the ƒ read as the price's currency. A value is now never marked itself: the mark is a small i of its own after it, and a price is said in the currency
+// the world's own words give (WorldTexts pizzeria-price). Held for every value either page marks, at a desk's width and at a phone's.
+test('a price is a number in the world\'s currency, and the explainer\'s mark stands apart from every value it explains', { timeout: 300000 }, async () => {
+  const app = await startApp({ port: 44716, engine: 'typescript', env: { RULEBOOK_PATH: pizzaHub() } });
+  const page = await openPage('http://127.0.0.1:44716/pizzeria/?backend=typescript');
+  // What the page marks for the explainer, as a reader sees it: every mark is an i of its own (never a value with a mark in it), the explainer's ƒ over it is
+  // not seen, and nothing a reader reads (a price, a time, a count, a name) holds a ƒ or stands closer than 3 px to a mark.
+  const marks = `(() => {
+    const seen = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+    const cells = [...document.querySelectorAll('[data-er-dag]')].filter(seen);
+    const glyphs = [...document.querySelectorAll('.dag-cell-fx')].filter(seen);
+    return { cells: cells.length, enhanced: cells.filter((c) => c.dataset.erEnhanced).length,
+      notAnIcon: cells.filter((c) => !c.classList.contains('why-icon') || c.firstChild.textContent !== 'i').map((c) => c.className + ':' + c.textContent),
+      shownGlyphs: glyphs.filter((g) => !g.closest('.why-icon') || getComputedStyle(g).opacity !== '0').length,
+      tooClose: cells.filter((c) => { const before = c.previousElementSibling; return before && seen(before) && c.getBoundingClientRect().top < before.getBoundingClientRect().bottom && c.getBoundingClientRect().bottom > before.getBoundingClientRect().top && c.getBoundingClientRect().left - before.getBoundingClientRect().right < 3 && c.getBoundingClientRect().left >= before.getBoundingClientRect().right - 1; }).map((c) => c.previousElementSibling.textContent),
+      readWithGlyph: [...document.querySelectorAll('.price, .bake-says, .used, .count, .chip small, .chip b, .badge, .oven-clock, h3')].filter((el) => seen(el) && (/ƒ/.test(el.textContent) || el.querySelector('[data-er-dag]'))).map((el) => el.textContent) };
+  })()`;
+  const held = async (what) => {
+    await page.until('document.querySelectorAll("[data-er-dag]").length > 0 && [...document.querySelectorAll("[data-er-dag]")].every((c) => c.dataset.erEnhanced)', `${what}: the explainer has its marks`);
+    const m = await page.run(marks);
+    assert.ok(m.cells > 0 && m.enhanced === m.cells, `${what}: every mark is the explainer's`);
+    assert.deepEqual([m.notAnIcon, m.shownGlyphs, m.tooClose, m.readWithGlyph], [[], 0, [], []], `${what}: no value carries the mark itself, no ƒ is seen, no mark stands against what it explains`);
+  };
+  try {
+    for (const [width, height, name] of [[1400, 1100, 'desk'], [360, 800, 'phone']]) {
+      await page.size(width, height);
+      await page.run('window.scrollTo(0, 0)');
+      await page.until('document.querySelectorAll(".pizza").length === 2', 'the two pizzas');
+      // The price: the currency and the number, and nothing else. Its mark is beside the tag, apart from it.
+      assert.deepEqual(await page.run('[...document.querySelectorAll(".pizza .price")].map((p) => p.textContent)'), ['€7.50', '€12.00'], `${name}: the price in the world's currency`);
+      const tag = await page.run('(() => { const t = document.querySelector("[data-pizza=Margherita] .price-tag"), p = t.querySelector(".price").getBoundingClientRect(), i = t.querySelector(".why-icon"); return { gap: i.getBoundingClientRect().left - p.right, dag: i.dataset.erDag, row: i.dataset.erRow, says: i.getAttribute("aria-label"), text: i.firstChild.textContent }; })()');
+      assert.deepEqual([tag.dag, tag.row, tag.says, tag.text], ['Individuals.MenuPrice', 'Margherita', 'Why this holds', 'i'], `${name}: the price's mark is its own element, on the cell that works the price out`);
+      assert.ok(tag.gap >= 5, `${name}: the mark stands ${tag.gap} px from the price (at least 5)`);
+      await held(`${name}, the Pizzeria`);
+      await shot(page, `pizzeria-price-${name}.png`, { width, height });
+    }
+    // With a crust closed (the vegetarian badge), a clash (its sentences) and a pizza baking (its times): the same holds.
+    await page.size(1400, 1100);
+    await change(app, { op: 'close', subject: 'Margherita', property: 'hasTopping', on: true }, { op: 'state', subject: 'Sundae', property: 'hasTopping', object: 'Jalapeno' });
+    await page.until('document.querySelector("[data-pizza=Margherita] .badge.veg") && document.querySelector("#clashes li .why-icon")', 'the badge and the clash');
+    assert.match(await page.run('document.querySelector("[data-pizza=Firecracker] .bake-says").textContent'), /^Ready at 6:12 PM, 7:00 to go$/);
+    assert.equal(await page.run('document.querySelector("[data-pizza=Sundae] .price").textContent'), '€1.00');
+    await held('with a closed crust and a clash, the Pizzeria');
+    // The Class tree marks who the world put in a class: the same i, after the name and the rule's mark; a count is never marked.
+    await page.goto('http://127.0.0.1:44716/class-tree/?backend=typescript');
+    for (const [width, height, name] of [[1100, 1300, 'desk'], [360, 800, 'phone']]) {
+      await page.size(width, height);
+      await page.until('document.querySelector("[data-class=Pizza] > .members [data-member=Margherita] .why-icon")', 'the tree');
+      await held(`${name}, the Class tree`);
+      assert.deepEqual(await page.run('[...document.querySelectorAll("[data-class=Pizza] > .row .count")].map((c) => c.textContent)'), ['3'], `${name}: a count is a number and nothing else`);
+      await shot(page, `class-tree-marks-${name}.png`, { width, height });
+    }
     assert.deepEqual(await page.errors(), []);
   } finally { await page.close(); app.stop(); }
 });
