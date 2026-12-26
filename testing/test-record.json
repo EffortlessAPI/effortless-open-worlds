@@ -1694,6 +1694,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/tables/class-expressions.test.mjs": {
+   "green": true,
+   "seconds": 160,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/tables/explainer-part-is-whole.test.mjs": {
    "green": true,
    "seconds": 2,
