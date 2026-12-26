@@ -220,8 +220,12 @@ test('going to somebody by a part of the name, a name nobody has, a class picked
     await go('mapl');
     await page.until(`window.validator.thing() === 'MapleCourt' && window.validator.checked()`, 'Maple Court, by a part of its name');
     assert.equal(await page.run(`document.getElementById('message').textContent`), '');
-    assert.equal(await page.run(`document.getElementById('headline').textContent`), '8 of 8 lines about Maple Court are vouched for');
-    assert.deepEqual(await page.run(`Object.fromEntries([...document.querySelectorAll('#tally li')].map((li) => [li.dataset.by, li.textContent.trim()]))`), { stated: '●5 on record', hermit: '✓1 HermiT agrees', engines: '≡2 by the engines alone' });
+    // (7 lines, one of them the engines' alone, since 2026-12-25; they were 8 and 2. The eighth said Maple Court is an Empty building, a building nobody
+    // attends as far as the facts say. The Linden Family keeps no "attends", and since 247d3e5 a class defined over a kind of fact the world does not hold
+    // is no part of the world on any page (core/state.mjs worldNow), so the validator has no such line to show or to check.)
+    assert.equal(await page.run(`document.getElementById('headline').textContent`), '7 of 7 lines about Maple Court are vouched for');
+    assert.deepEqual(await page.run(`Object.fromEntries([...document.querySelectorAll('#tally li')].map((li) => [li.dataset.by, li.textContent.trim()]))`), { stated: '●5 on record', hermit: '✓1 HermiT agrees', engines: '≡1 by the engines alone' });
+    assert.equal(await page.run(`document.querySelector('[data-line="is:MapleCourt|EmptyBuilding"]')`), null, 'no line calls Maple Court an Empty building');
     assert.match(await page.run(`document.getElementById('says').textContent`), /reaches the one conclusion about Maple Court that OWL 2 DL can state/);
     // a yes or no worked out as no is folded, as on a card, and is still a line that is checked and counted
     assert.equal(await page.run(`document.querySelector('#me [data-fold="noes"] summary').textContent`), '1 more, worked out as no');
@@ -235,7 +239,7 @@ test('going to somebody by a part of the name, a name nobody has, a class picked
     await page.run(`(() => { window.__during = null; const seen = () => { if (document.body.dataset.checked === '0' && !window.__during) window.__during = { stated: document.querySelector('[data-line="is:MapleCourt|RetirementHome"] .mark').dataset.by, concluded: document.querySelector('[data-line="is:MapleCourt|Building"] .mark').dataset.by, chips: [...document.querySelectorAll('#tally li')].map((li) => li.textContent.trim()), slow: [document.querySelector('#says .slow')?.hidden, document.querySelector('#says .slow')?.textContent] }; }; new MutationObserver(seen).observe(document.body, { attributes: true, subtree: true, childList: true }); return true; })()`);
     await page.run(`document.getElementById('again').click()`);
     await page.until(`window.validator.checked() && !!window.__during`, 'checked again');
-    assert.deepEqual(await page.run(`window.__during`), { stated: 'stated', concluded: 'pending', chips: ['●5 on record', '3 being checked'],
+    assert.deepEqual(await page.run(`window.__during`), { stated: 'stated', concluded: 'pending', chips: ['●5 on record', '2 being checked'],
       // (what a check that is still out after three seconds is doing waits there, hidden: the first check of a world makes each engine's part, up to a quarter of a minute)
       slow: [true, 'The first check of a world after the app starts makes each engine’s part for that world. It can take a quarter of a minute, once.'] });
     assert.deepEqual(page.errors().filter((e) => !/Person is a class/.test(e)), [], 'the page threw nothing else');
