@@ -5,7 +5,7 @@ import path from 'node:path';
 import { Workspace } from '../lib/workspace.mjs';
 import { builtInWorlds, worldRows as rowsOfWorldFile, worldFile, portraitsOf } from '../lib/worldfile.mjs';
 import { visualizers as catalogVisualizers, visualizersFor, viewsOf } from '../lib/catalog.mjs';
-import { CATALOG_TYPE } from '../lib/catalog.mjs';
+import { CATALOG_TYPE, catalogOverBuiltIn } from '../lib/catalog.mjs';
 import { PROJECT, HUB, AS_WORLD } from '../core/env.mjs';
 import { ws, explainer, worldRow } from '../core/rows.mjs';
 import { first, route } from '../core/state.mjs';
@@ -33,7 +33,13 @@ async function savedCatalog() {
   const from = `the world "${newest.worldLabel}" v${newest.number} saved by ${newest.by}`;
   if (!catalogFiles.has(newest.key)) {
     let file;
-    try { file = worldFileOf(await people.rowsOf(newest.key)); } catch (e) { throw new Error(`The platform's catalog is ${from}, and it could not be read: ${e.message}`); }
+    try {
+      file = worldFileOf(await people.rowsOf(newest.key));
+      // A world begun from the built-in catalog says what the admin changed in it: that, laid over the built-in catalog as it is today (catalog.mjs
+      // catalogOverBuiltIn). A world of type Administration begun from anything else (a file somebody brought) is the catalog as it was saved.
+      const [builtIn] = builtIns().filter((t) => t.worldType === CATALOG_TYPE);
+      if (builtIn && newest.startedFrom === builtIn.label) file = catalogOverBuiltIn(worldFileOf(builtInRows(builtIn)), worldFileOf(await people.firstOf(newest.world)), file);
+    } catch (e) { throw new Error(`The platform's catalog is ${from}, and it could not be read: ${e.message}`); }
     catalogFiles.clear(); catalogFiles.set(newest.key, file);
   }
   return { file: catalogFiles.get(newest.key), from };

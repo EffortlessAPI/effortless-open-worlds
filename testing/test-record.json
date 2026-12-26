@@ -189,6 +189,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/catalog-keeps-up-with-the-platform.test.mjs": {
+   "green": true,
+   "seconds": 7,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/catalog-undrawn-widget.test.mjs": {
    "green": true,
    "seconds": 2,
