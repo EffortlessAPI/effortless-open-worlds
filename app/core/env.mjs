@@ -69,7 +69,8 @@ if (!!LAUNCH.start !== !!LAUNCH.stop) throw new Error('WORLD_COPY_START and WORL
 if (AS_WORLD && LAUNCH.start) throw new Error('A copy of the site (RUN_AS=world) starts no copies of its own');
 const FRONT = !AS_WORLD && !ENGINE_ONLY;
 const WORLD_ADDRESS = /^\/worlds\/[^/]+\/v\d+(\/[^/]*)?\/?$/;       // /worlds/<slug>/v<number>, and the stop or page in it
+const NEW_WORLD_ADDRESS = /^\/new-world\/[a-z0-9-]+\/?$/;                  // /new-world/<a built-in world>?<what is said differently> (lib/asked-world.mjs)
 if (ENGINE_ONLY && LAUNCH.start) throw new Error('The tests\' one world (RUN_AS=engine) starts no copies');
 
 export { HERE, PROJECT, SLUG, HUB, RUN_DIR, PORT, DATABASE_URL, EDITOR_START_LIMIT_MS, EDITOR_UI_PORT, START_SCRIPT, CONCEPT_FILE, CONCEPT_EDITOR_UI_PORT,
-  TABLES_EDITOR_UI_PORT, TABLES_EDITOR_PG_PORT, TABLES_EDITOR_DIR, TABLES_EDITOR_FILE, AS_WORLD, ENGINE_ONLY, WORLD, LAUNCH, FRONT, WORLD_ADDRESS };
+  TABLES_EDITOR_UI_PORT, TABLES_EDITOR_PG_PORT, TABLES_EDITOR_DIR, TABLES_EDITOR_FILE, AS_WORLD, ENGINE_ONLY, WORLD, LAUNCH, FRONT, WORLD_ADDRESS, NEW_WORLD_ADDRESS };

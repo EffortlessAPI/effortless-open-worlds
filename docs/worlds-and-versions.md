@@ -23,6 +23,11 @@ These worlds come with the platform, listed by the rulebook's `WorldTemplates` t
 On the home page, "Design a new world" offers them. Any other world file can be dropped anywhere on that page, and
 every saved version downloads as a world file again.
 
+**An address can ask for one too.** `/new-world/family-fair?Max.heightCm=104&CometBoard.minHeight=120` starts a new
+world from a built-in one with those facts said differently, after the visitor signs in. The site at
+ontologies.effortlessapi.com hands a visitor's own changes over this way. What an address can say is written at the
+top of [`app/lib/asked-world.mjs`](../app/lib/asked-world.mjs); anything it cannot say is refused by name.
+
 **A world may say more than the platform knows.** Bremen's file says Ms. Carter is a Teacher and `teaches` Donny,
 that Donny and Dax are classmates (`isClassmateOf`), and that the four play at the bandstand (`playsAt`). The platform has no rule about teachers or bandstands. Those kinds are
 *carried*: kept as rows like any others, listed in the World panel under "Carried with this world", switched off

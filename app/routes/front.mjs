@@ -4,6 +4,7 @@ import { contentHash } from '../lib/versions.mjs';
 import { createCopies, inTurn } from '../lib/copies.mjs';
 import { rulebookWithRows, parseHub, storedRows } from '../lib/hub.mjs';
 import { worldRows as rowsOfWorldFile, readWorldFile } from '../lib/worldfile.mjs';
+import { askedWorld } from '../lib/asked-world.mjs';
 import { typePicture, CATALOG_TYPE } from '../lib/catalog.mjs';
 import { portraitImage } from '../lib/portraits.mjs';
 import { HUB, LAUNCH, FRONT } from '../core/env.mjs';
@@ -209,6 +210,16 @@ app.post('/api/worlds', route(async (req) => {
   }
   const t = await houseFor(who, from);
   return { world: await newWorld(who, { rows: await people.rowsOf(t.key), label, from: t.name, name: t.name, engine: t.engine }) };
+}));
+// A new world from an address (/new-world/<id>?<what is said differently>, lib/asked-world.mjs): a built-in world with the facts somebody chose on another
+// site. home.js asks this once they are signed in; what the address cannot say of that world is refused in words, and no world is made.
+app.post('/api/worlds/asked', route(async (req) => {
+  const who = whoIs(req), id = String(req.body?.id ?? '');
+  const t = builtIns().find((x) => x.id === id && !x.isRandom);
+  if (!t) throw new Error(`There is no built-in world ${JSON.stringify(id)}`);
+  const file = askedWorld(t.read(), String(req.body?.asked ?? ''));
+  const world = await newWorld(who, { rows: rowsOfWorldFile(file, HUB), label: file.name, from: t.label, name: file.name });
+  return { world, label: file.name };
 }));
 // Administration (owner, 2026-12-19: "in an admin area within the tool, we need an entire world builder model - which is itself an open world implementation of
 // this whole platform"; 2026-12-20: "I am logged in as an admin but I am not seeing ..."): an admin's own world of type Administration, begun from the built-in

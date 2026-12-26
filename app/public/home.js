@@ -71,6 +71,19 @@
     e.preventDefault();
     try { await api('POST', '/api/join', { email: $('join-email').value }); location.reload(); } catch (err) { $('join-said').textContent = err.message; }
   });
+  // A new world somebody asked for by an address (/new-world/<id>?<what is said differently>): kept over the sign-in, because the button in the code email
+  // comes back to home in another tab. It is what they asked for, not the world: taken once, and forgotten after an hour.
+  const ASKED = 'asked-world', asking = location.pathname.match(/^\/new-world\/([a-z0-9-]+)\/?$/);
+  if (asking) {
+    const kept = new URLSearchParams(location.search);
+    for (const k of ['ml', 'email']) kept.delete(k);
+    localStorage.setItem(ASKED, JSON.stringify({ id: asking[1], asked: kept.toString(), at: Date.now() }));
+  }
+  const takeAsked = () => {
+    const said = JSON.parse(localStorage.getItem(ASKED) ?? 'null');
+    localStorage.removeItem(ASKED);
+    return said && Date.now() - said.at < 60 * 60 * 1000 ? said : null;
+  };
   const signedIn = new Promise((resolve) => {
     document.addEventListener('ml-session', (e) => { const s = e.detail; $('join').hidden = s.signedIn || s.mode !== 'dev'; if (s.signedIn) resolve(s); });
   });
@@ -443,6 +456,16 @@
     $('account-pop').hidden = true;
   });
   await load();
+  const asked = takeAsked();
+  if (asked) {
+    history.replaceState(null, '', '/worlds');       // (so a reload is home, and never a second world)
+    try {
+      const { world } = await api('POST', '/api/worlds/asked', { id: asked.id, asked: asked.asked });
+      await load();
+      const first = HOME.worlds.find((x) => x.id === world).houses[0];
+      await open({ facts: first.key }, T('worlds-opening', { number: first.number }));
+    } catch (err) { console.error(err); say(err.message, true); await load().catch(() => {}); }
+  }
   lookAtEngine();
   setInterval(() => { if (!document.hidden && !document.querySelector('details.house-more[open]') && !document.activeElement?.matches('input')) render(); }, 30000);      // "42m ago" stays true
 })().catch((e) => { console.error(e); const el = document.getElementById('locked'); el.hidden = false; el.textContent = e.message; });

@@ -8,7 +8,7 @@ import http from 'node:http';
 import pg from 'pg';
 import express from 'express';
 import { createPeople } from '../lib/people.mjs';
-import { HERE, DATABASE_URL, AS_WORLD, WORLD, LAUNCH, FRONT, WORLD_ADDRESS } from '../core/env.mjs';
+import { HERE, DATABASE_URL, AS_WORLD, WORLD, LAUNCH, FRONT, WORLD_ADDRESS, NEW_WORLD_ADDRESS } from '../core/env.mjs';
 import { EDITORS } from '../core/editors.mjs';
 import { conceptFileSeen, firstLook, lookAgain } from '../core/state.mjs';
 
@@ -111,7 +111,7 @@ if (FRONT) {
   app.use((req, res, next) => {
     if (siteAsks(req)) return next();                   // whose worlds run in the site itself: every page and route is theirs
     if (req.path.startsWith('/api/')) return FRONT_API.some((re) => re.test(req.path)) ? next() : res.status(403).json({ error: 'This site keeps worlds for the people who sign in, and runs none itself: open a house to change a world.' });
-    if (req.method === 'GET' && WORLD_ADDRESS.test(req.path)) return next();
+    if (req.method === 'GET' && (WORLD_ADDRESS.test(req.path) || NEW_WORLD_ADDRESS.test(req.path))) return next();
     if (req.method === 'GET' && (req.path.endsWith('/') || req.path.endsWith('.html')) && !FRONT_PAGES.includes(req.path)) return res.redirect('/worlds');
     return next();
   });

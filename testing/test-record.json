@@ -1029,6 +1029,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/new-world-address.test.mjs": {
+   "green": true,
+   "seconds": 7,
+   "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/no-borrowed-names.test.mjs": {
    "green": true,
    "seconds": 1,
