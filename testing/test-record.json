@@ -126,6 +126,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/card-field-is-stated-on-enter.test.mjs": {
+   "green": true,
+   "seconds": 25,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/card-fits-whole.test.mjs": {
    "green": true,
    "seconds": 12,
@@ -912,8 +919,8 @@
   },
   "testing/app/kitchen-warning-and-call.test.mjs": {
    "green": true,
-   "seconds": 38,
-   "pass": 1,
+   "seconds": 61,
+   "pass": 4,
    "fail": 0,
    "skipped": 0
   },

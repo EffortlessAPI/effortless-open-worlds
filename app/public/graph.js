@@ -1646,13 +1646,26 @@
     if (el.dataset.setting) return edit([setWorld({ [el.dataset.setting]: Number(el.value) })]);
     const personCard = el.closest('.person');
     if (personCard && el.dataset.name !== undefined) return el.value.trim() ? edit([{ op: 'rename', id: personCard.dataset.id, label: el.value.trim() }]) : load();
-    if (personCard && el.dataset.value) {
-      const text = el.type === 'checkbox' ? (el.checked ? 'true' : '') : el.value.trim(), was = el.dataset.was;
-      if (text === was) return null;
-      return edit(text === '' ? [{ op: 'unstate', subject: personCard.dataset.id, property: el.dataset.value, value: was }] : [{ op: 'state', subject: personCard.dataset.id, property: el.dataset.value, value: text }]);
-    }
+    if (personCard && el.dataset.value) return stateValue(el);
     return null;
   });
+  // A value typed on a card is stated when the reader says so: Enter, or leaving the field. It is NOT stated because the card drew itself again under them.
+  // In a world whose clock runs an open card is drawn again at every look, the field being typed in is taken out of the page as that happens, and the browser
+  // sends that field's change as it goes: half a time ("17:4:00") was stated and refused, and the whole of it stated the moment its last key was typed, with no
+  // Enter (2026-12-26). While the card is drawn again (drawingPop, fillPop) nothing is stated; what was typed is put back in the new field with its caret. The
+  // browser does not count that new field as changed, so Enter and leaving the field are heard here too. card-field-is-stated-on-enter.test.mjs
+  let drawingPop = false;
+  function stateValue(el) {
+    const personCard = el.closest('.person');
+    if (drawingPop || !personCard || !el.dataset.value) return null;
+    const text = el.type === 'checkbox' ? (el.checked ? 'true' : '') : el.value.trim(), was = el.dataset.was;
+    if (text === was) return null;
+    el.dataset.was = text;      // (stated once: the browser's own change may follow the key or the leaving that stated it)
+    return edit(text === '' ? [{ op: 'unstate', subject: personCard.dataset.id, property: el.dataset.value, value: was }] : [{ op: 'state', subject: personCard.dataset.id, property: el.dataset.value, value: text }]);
+  }
+  const typedValue = (el) => (el.matches?.('.person input[data-value]:not([type="checkbox"])') ? el : null);
+  document.addEventListener('keydown', (e) => { const el = e.key === 'Enter' && !e.isComposing ? typedValue(e.target) : null; if (el) { e.preventDefault(); stateValue(el); } });
+  document.addEventListener('focusout', (e) => { const el = typedValue(e.target); if (el) stateValue(el); });
   document.addEventListener('submit', (e) => {
     if (e.target.method === 'dialog') return;
     e.preventDefault();
@@ -1691,7 +1704,7 @@
     const more = document.querySelector(`.person[data-id="${CSS.escape(id)}"] details.person-more`);
     if (more) more.open = false;
   }
-  document.addEventListener('change', (e) => { const form = e.target.closest?.('form[data-add]'); if (form && e.target.matches('input[type="text"]')) stateFromCard(form); });
+  document.addEventListener('change', (e) => { const form = e.target.closest?.('form[data-add]'); if (form && !drawingPop && e.target.matches('input[type="text"]')) stateFromCard(form); });
   // (a name picked from the list of names is entered at once: the browser says so as an input that replaces the text)
   document.addEventListener('input', (e) => {
     const form = e.target.closest?.('form[data-add]');
@@ -2035,7 +2048,8 @@
     const controls = () => [...pop.querySelectorAll('select, input:not([type=checkbox]):not([type=hidden]), textarea')];
     const kept = controls().map((el) => ({ value: el.value, checked: el.checked, focused: el === using, at: el === using && 'selectionStart' in el ? [el.selectionStart, el.selectionEnd] : null }));
     const sameCard = pop.firstElementChild?.nextElementSibling?.dataset?.id === String(popped);
-    pop.innerHTML = html;
+    drawingPop = true;      // (the field in use is taken out here, and the browser sends its change as it goes: nothing is stated by that, see stateValue)
+    try { pop.innerHTML = html; } finally { drawingPop = false; }
     popDrawn = html;
     paintSaid(pop.querySelector('.card-said'));
     if (sameCard) controls().forEach((el, i) => {
