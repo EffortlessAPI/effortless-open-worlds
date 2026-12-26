@@ -9,6 +9,7 @@ import { syncCandidates, isDerivedEntry } from '../lib/candidates.mjs';
 import { hiddenInRows } from '../lib/world-kinds.mjs';
 import { contentHash, NAME_KEY, VERSION_KEY } from '../lib/versions.mjs';
 import { layWorld, layWorldInto } from '../lib/layworld.mjs';
+import { closedProperties } from '../lib/worldfile.mjs';
 import { rulebookWithRows, storedRows, layOut, hashOnDisk } from '../lib/hub.mjs';
 import { PROJECT, HUB, CONCEPT_FILE, TABLES_EDITOR_PG_PORT, TABLES_EDITOR_DIR, TABLES_EDITOR_FILE, AS_WORLD } from './env.mjs';
 import { versions, edits, ws, engines, explainer, concepts, tables, tablesEngine, runningEngine, runOn, engineOf, engineIdOf, fill, saidByTables,
@@ -148,10 +149,16 @@ async function recordEdit(before) {
   const entries = ws.diffSince(before);
   return entries.length ? edits.record(ws.baseline, entries) : null;
 }
+// Which candidate rows there are depends on what is stated (candidates.mjs: none a stated fact rules out, a house as somebody's parent; and every row of an
+// individual of whom something is stated that leads to a class its classes rule out), so after every change, whatever made it (a scenario, a fact switched
+// on the explainer's page, an edit of the world, a file taken in), the rows are made level with the facts: one place, not each change's own. Until
+// 2026-12-25 only some paths did: Start blank kept the rows the seed's stated houses had ruled out, and the OWL file taken straight back in made 2,800 of
+// them (lap.test.mjs). A new candidate takes the sort order after the highest in use (Graphs.NextCandidateSortOrder says the same of the rows).
+const levelCandidates = () => syncCandidates(ws, Math.max(0, ...ws.rows('Statements').map((r) => Number(r.SortOrder) || 0)) + 1);
 function write(fn, { log = true } = {}) {
   const run = writing.catch(() => {}).then(async () => {
     const snapshot = ws.snapshot(), was = first, conceptWas = conceptFileVersion;
-    try { const result = await fn(); if (log) await recordEdit(snapshot); return result; } catch (e) { ws.restore(snapshot); first = was; conceptFileVersion = conceptWas; throw e; }
+    try { const result = await fn(); if (log) { levelCandidates(); await recordEdit(snapshot); } return result; } catch (e) { ws.restore(snapshot); first = was; conceptFileVersion = conceptWas; throw e; }
   });
   writing = run;
   return run;
@@ -166,6 +173,7 @@ const route = (fn) => async (req, res) => {
 const action = (fn) => route((req) => write(async () => {
   const engine = engineOf(req);
   const result = (await fn(req, engine)) || {};
+  levelCandidates();          // (before the page is computed: it shows the rows as they will stand)
   return { ...result, page: await explainer.page(engine) };
 }));
 
@@ -531,17 +539,29 @@ async function worldNow(req) {
   // The platform's kinds of fact and kinds of thing this world does not hold are not part of it (lib/world-kinds.mjs): no page lists them.
   const hidden = hiddenInRows(ws);
   things = things.filter((t) => !(t.Kind === 'class' && hidden.classes.has(t.ThingId)));
-  facts = { ...facts, kinds: facts.kinds.filter((k) => !hidden.properties.has(k.term) && !hidden.classes.has(k.term)) };
+  // (nor is membership of such a class, or of a class defined over such a kind: the Linden Family keeps no homes, so "has no home stated" says nothing there)
+  facts = { ...facts, kinds: facts.kinds.filter((k) => !hidden.properties.has(k.term) && !hidden.classes.has(k.term)),
+    classes: facts.classes.filter((m) => !hidden.classes.has(m.class) && !hidden.definitions.has(m.class)) };
+  // A fact names the rules it can come from that are switched on (the tables say which kinds of rule a fact of its kind can come from, whatever the
+  // switches say): a rule switched off concluded nothing, so it is not named; a source that is no switch of the Rules table (a definition) stays.
+  const off = new Set(ws.rows('Rules').filter((r) => r.IsEnabled !== true).map((r) => r.RuleId));
+  const onRules = (f) => (f.rules?.some((r) => off.has(r)) ? { ...f, rules: f.rules.filter((r) => !off.has(r)) } : f);
+  facts = { ...facts, links: facts.links.map(onRules), classes: facts.classes.map(onRules) };
   return {
     individuals: inOrder(things.filter((t) => t.Kind === 'individual')).map((t) => ({ id: t.ThingId, label: t.Label, sortOrder: t.SortOrder, portrait: t.Portrait ?? null, image: t.PortraitImage || null, portraitName: t.PortraitName ?? null, portraitPage: t.PortraitPage ?? null })),
     classes: inOrder(things.filter((t) => t.Kind === 'class')).map((t) => ({ id: t.ThingId, label: t.Label, badge: t.Badge ?? null, carried: t.IsCarried === true, subClassOf: t.SubClassOf ?? null, in: t.IsOutOfOntology !== true })),
-    links: facts.links, isA: facts.classes, values: facts.values, checks: facts.checks, totals: facts.totals, totalsAt: facts.totalsAt, kinds: facts.kinds, checkKinds: facts.checkKinds, gaps: facts.gaps, schema: facts.schema,
+    links: facts.links, isA: facts.classes, values: facts.values, checks: facts.checks,
+    // (closed: the closures stated, each { individual, property }: the links of that kind stated of the individual are all it has (Things.ClosedProperties).
+    // provenNot: who the tables PROVE is not of a class, for the classes some definition's open-world NotIn reads: what an open world keeps apart from "not
+    // known to be one". unsatisfiable: the classes nothing can be, each with the disjoint classes it is a kind of.)
+    closed: inOrder(ws.rows('Things').filter((t) => t.Kind === 'individual')).flatMap((t) => closedProperties(t).filter((p) => !hidden.properties.has(p)).map((property) => ({ individual: t.ThingId, property }))),
+    provenNot: facts.provenNot.filter((m) => !hidden.classes.has(m.class) && !hidden.definitions.has(m.class)), unsatisfiable: facts.unsatisfiable.filter((u) => !hidden.classes.has(u.class) && !hidden.definitions.has(u.class)), totals: facts.totals, totalsAt: facts.totalsAt, kinds: facts.kinds, checkKinds: facts.checkKinds, gaps: facts.gaps, schema: facts.schema,
     portraits: inOrder(ws.rows('Portraits')),
     world: { ...worldRow() },
     definitions: inOrder(ws.rows('ClassDefinitions').filter((d) => !hidden.definitions.has(d.ClassDefinitionId))), properties: inOrder(ws.rows('Properties').filter((p) => !hidden.properties.has(p.PropertyId))), rules: inOrder(ws.rows('Rules')),
-    // (how the kinds of fact relate: inverse, subproperty, chain (through a class or none) and disjoint, each the stored row; none that names a kind the world does not hold)
+    // (how the kinds of fact relate: inverse, subproperty, chain (through a class, from a class, or neither) and disjoint, each the stored row; none that names a kind the world does not hold)
     axioms: ws.rows('PropertyAxioms').filter((a) => ![a.Property, a.First, a.Second].some((p) => p != null && hidden.properties.has(p)))
-      .map((a) => ({ id: a.PropertyAxiomId, kind: a.Kind, property: a.Property, first: a.First, second: a.Second ?? null, through: a.Through ?? null, carried: a.IsCarried === true })),
+      .map((a) => ({ id: a.PropertyAxiomId, kind: a.Kind, property: a.Property, first: a.First, second: a.Second ?? null, through: a.Through ?? null, from: a.From ?? null, carried: a.IsCarried === true })),
     street: { features: inOrder(ws.rows('StreetFeatures')), groups: inOrder(ws.rows('StreetFeatureGroups')), settings: metaList('street-settings') },
     picks: { groups: inOrder(ws.rows('PickGroups')), links: ws.rows('PickLinks') },
     texts: worldTexts(),
@@ -550,6 +570,8 @@ async function worldNow(req) {
     engine: facts.by, ms: facts.ms,
     // (each engine's name as the pages show it: what a page says while one of them computes the world, computing.js)
     engineLabels: Object.fromEntries(ws.rows('Engines').map((e) => [e.EngineId, explainer.text(`engine-short-${e.EngineId}`)])),
+    // (the worlds this one says it can grow into, by id: its file's growsInto, __meta__ world-grows-into; what each would bring is GET /api/world/grows)
+    growsInto: JSON.parse(ws.get('__meta__', 'world-grows-into')?.JsonValue ?? '[]'),
     unsaved: ws.changes().total, conflict: conflict(), version: ws.rulebookVersion(), hash: contentHash(ws.hub, ws.saved),
     // (which rows this answer was computed from, and in which run of the app they were counted: a page that asks twice draws the later of the two answers, never one older than it drew)
     rowsAt, boot: BOOT,

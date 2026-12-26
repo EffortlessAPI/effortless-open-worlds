@@ -40,18 +40,23 @@ const fieldsHash = (model) => crypto.createHash('sha256')
 const nameOf = (url) => decodeURIComponent(new URL(url).pathname.replace(/^\//, ''));
 // The schema of the app's database that holds the world's tables, and the same database with that schema the only one a
 // statement finds (what the URL asked of its connections already, a role, is kept). Written with %20, which psql reads too.
-const SCHEMA = 'world_tables';
-const inSchema = (url) => {
+// (the live world's tables are in world_tables; a second tables engine of the same app, the comparison of two versions, names a schema of its own)
+const LIVE_SCHEMA = 'world_tables';
+// The database the tables' generated reset script names when nobody tells it one: the build's (its step worldtablespostgres says the same).
+const TABLES_DATABASE = 'erb_world_tables';
+const inSchema = (url, SCHEMA) => {
   const u = new URL(url), had = u.searchParams.get('options');
   const rest = [...u.searchParams].filter(([k]) => k !== 'options').map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`);
   u.search = [...rest, `options=${encodeURIComponent(`${had ? `${had} ` : ''}-c search_path=${SCHEMA}`)}`].join('&');
   return u.toString();
 };
 
-export function createTablesEngine({ tables, ws, projectDir, workDir, effortless, databaseUrl, engineRows }) {
+// schema: the schema of the app's database these tables live in on Postgres. instant: for whoever computes several worlds as of one moment (the comparison
+// of two versions: four worlds at one instant), the instant a running clock is read at, in place of the time of the look.
+export function createTablesEngine({ tables, ws, projectDir, workDir, effortless, databaseUrl, engineRows, schema: SCHEMA = LIVE_SCHEMA, instant = null }) {
   const built = path.join(projectDir, 'world-tables');
   const compilerHome = path.join(projectDir, 'effortless-typescript');
-  const myDatabase = inSchema(databaseUrl);
+  const myDatabase = inSchema(databaseUrl, SCHEMA);
   let own = null;                 // the app's own database, for making the schema: one pool, opened when Postgres is first asked
   let lookingAtSchema = null;     // the schema being looked at or made now
   let builtHash = null;
@@ -158,7 +163,7 @@ export function createTablesEngine({ tables, ws, projectDir, workDir, effortless
     if (await holds()) return;
     const one = await own.connect();
     try {
-      await one.query("SELECT pg_advisory_lock(hashtext('world_tables'))");
+      await one.query('SELECT pg_advisory_lock(hashtext($1::text))', [SCHEMA]);
       try {
         if (await holds()) return;
         await one.query(`DROP SCHEMA IF EXISTS ${SCHEMA} CASCADE`);
@@ -168,7 +173,7 @@ export function createTablesEngine({ tables, ws, projectDir, workDir, effortless
         try { await run('bash', [path.join(sql, 'reset-rulebook-db.sh'), myDatabase], { cwd: sql, env: { ...process.env, DATABASE_URL: myDatabase }, timeout: 240000, maxBuffer: 64 * 1024 * 1024 }); }
         catch (e) { throw new Error(`the world's tables could not be loaded into the schema ${SCHEMA} of ${nameOf(databaseUrl)}: ${String(e.stderr || e.message).trim().split('\n').slice(-4).join(' ')}`); }
         await one.query(`COMMENT ON SCHEMA ${SCHEMA} IS '${fields}'`);        // said last: a schema half loaded is never taken for a whole one
-      } finally { await one.query("SELECT pg_advisory_unlock(hashtext('world_tables'))").catch(() => {}); }
+      } finally { await one.query('SELECT pg_advisory_unlock(hashtext($1::text))', [SCHEMA]).catch(() => {}); }
     } catch (e) {
       if (e.code !== '42501') throw e;
       throw new Error(`The world's tables cannot be computed by Postgres here: this site's database does not let this app make the schema they live in (${SCHEMA} in ${nameOf(databaseUrl)}; it answered "${e.message}"). TypeScript and the rules compute the same tables.`);
@@ -183,7 +188,12 @@ export function createTablesEngine({ tables, ws, projectDir, workDir, effortless
         if (id === 'owl') return generate(h, 'effortless-owl', ['ontology.owl', 'rules.shacl.ttl', 'manifest.json'].map((f) => path.join('src', f)), ['rulebook-to-owl']);
         // (memo_closures: a transitive property's closure is walked once per write, not once for every row that asks about it: 257 individuals
         // took minutes to read one table without it, and a tenth of a second with it; testing/scale/scale.test.mjs)
-        return generate(h, 'postgres-bootstrap', ['reset-rulebook-db.sh', '01-drop-and-create-tables.sql', '02-create-functions.sql', '03-create-views.sql'], ['rulebook-to-postgres', '-p', 'stage=dev', '-p', `database=${nameOf(databaseUrl)}`, '-p', 'memo_closures=true']);
+        // (database: the name the build's own step gives the tables' SQL (effortless.json, worldtablespostgres), never this app's database. The part is
+        // SQL for these fields and is shared by every app started from this project; the script it holds is always told which database to load
+        // (schemaFor). Until 2026-12-25 the command named the app's own database, so every app with another database (every test file has its own)
+        // took the part for somebody else's, deleted it and had the catalog make it again, under whoever was loading it at that moment:
+        // "the world's tables could not be loaded ... spawn bash ENOENT". testing/tables/postgres-part-is-shared.test.mjs)
+        return generate(h, 'postgres-bootstrap', ['reset-rulebook-db.sh', '01-drop-and-create-tables.sql', '02-create-functions.sql', '03-create-views.sql'], ['rulebook-to-postgres', '-p', 'stage=dev', '-p', `database=${TABLES_DATABASE}`, '-p', 'memo_closures=true']);
       })();
       h.parts.set(id, part);
       part.catch(() => h.parts.delete(id));            // a making that failed is tried again by the next asker
@@ -237,7 +247,7 @@ export function createTablesEngine({ tables, ws, projectDir, workDir, effortless
   const instantOf = (model) => {
     const world = model.Reasoning?.data?.[0];
     if (!world || !model.Reasoning.schema.some((f) => f.name === 'WorldNow') || world.ClockIsRunning !== true) return null;
-    return new Date(Math.floor(Date.now() / 1000) * 1000).toISOString();
+    return instant ? instant() : new Date(Math.floor(Date.now() / 1000) * 1000).toISOString();
   };
 
   // The tables for the rows as they are, and every value the engine `id` computes for them. engine: the stored rulebook's
@@ -336,6 +346,13 @@ export function createTablesEngine({ tables, ws, projectDir, workDir, effortless
         for (const row of computed[c.TableName]) if (row[c.FlagField] === true) checks.push({ kind: c.Kind, terms: c.Terms, subject: row[c.SubjectField], object: c.ObjectField ? row[c.ObjectField] : null, at: { table: c.TableName, key: row[keyOf(c.TableName)], field: c.FlagField } });
       }
       const world = computed.Reasoning[0];
+      // What the tables say of a class beyond its members (their ERBClassChecks rows, rulebook-to-ontology's contract): who is PROVEN not to be one (an
+      // open world keeps that apart from not being known to be one), and that nothing can be one (a kind of two disjoint classes).
+      const provenNot = [], unsatisfiable = [];
+      for (const c of model.ERBClassChecks?.data ?? []) {
+        if (c.Kind === 'proven-not') { for (const row of computed[c.TableName]) if (row[c.FlagField] === true) provenNot.push({ class: c.Class, individual: row[keyOf(c.TableName)], at: { table: c.TableName, key: row[keyOf(c.TableName)], field: c.FlagField } }); }
+        else if (c.Kind === 'unsatisfiable' && world[c.FlagField] === true) unsatisfiable.push({ class: c.Class, because: String(c.Terms ?? '').split('; ').filter(Boolean).map((pair) => pair.split(', ')), at: { table: c.TableName, key: world[keyOf(c.TableName)], field: c.FlagField } });
+      }
       const totals = Object.fromEntries(['CountOfStatedFacts', 'CountOfConclusions', 'CountOfContradictions', 'CountOfViolations', 'IsConsistent'].map((f) => [f, world[f]]));
       // (how many members each class has, stated, concluded or defined: <Class>MemberCount of the one Reasoning row, rulebook-to-ontology's; the Fair's board)
       totals.members = Object.fromEntries(model.ERBFactSources.data.filter((s) => s.Kind === 'class').map((s) => [s.Term, `${s.Term[0].toUpperCase()}${s.Term.slice(1)}MemberCount`])
@@ -351,7 +368,7 @@ export function createTablesEngine({ tables, ws, projectDir, workDir, effortless
       // fields, so a page can show the time moving between looks; null in a world with no clock)
       const clock = 'WorldNow' in world ? { now: world.WorldNow ?? null, at: at ?? null, instant: world.ClockInstant ?? null, setAt: world.ClockSetAt ?? null,
         running: world.ClockIsRunning === true, speed: world.ClockSpeed ?? null, nowAt: { table: 'Reasoning', key: world[keyOf('Reasoning')], field: 'WorldNow' } } : null;
-      return { ms, by, fields, madeBy, rowsAt: version, links, classes, values, checks, totals, totalsAt, clock, kinds, checkKinds, schema, gaps: model.ERBReasoningGaps.data.map((g) => ({ axiom: g.Axiom, why: g.Why })) };
+      return { ms, by, fields, madeBy, rowsAt: version, links, classes, values, checks, provenNot, unsatisfiable, totals, totalsAt, clock, kinds, checkKinds, schema, gaps: model.ERBReasoningGaps.data.map((g) => ({ axiom: g.Axiom, why: g.Why })) };
     },
     // Every table of the tables with every computed value, for a page that lists them (rows), with its fields too (view).
     // (at: the instant the engine's NOW() was pinned to for these rows, null while the world's clock is stopped or it has none: the explainer's
@@ -364,6 +381,14 @@ export function createTablesEngine({ tables, ws, projectDir, workDir, effortless
     },
     // Every engine's answers for the tables as they are, compared by the conformance harness's own rule (as the stored rulebook's are).
     // An engine whose part cannot be made here is left out by the comparison itself, with why (its status).
-    async compare(engine) { const { h } = await ready(engine); for (const row of engineRows()) await prepare(h, row.EngineId).catch(() => {}); return h.engines.compare(); },
+    // (whole: every differing cell, not the first hundred; rowsAt: the rows the tables were written for)
+    // (at: the one instant every engine is asked at, the time of this comparison while the world's clock runs; a look made meanwhile does not move it)
+    async compare(engine, { whole = false } = {}) {
+      const version = ws.version;
+      const { model, h } = await ready(engine);
+      for (const row of engineRows()) await prepare(h, row.EngineId).catch(() => {});
+      const at = instantOf(model);
+      return { ...(await h.engines.compare({ whole, at })), rowsAt: version, at };
+    },
   };
 }

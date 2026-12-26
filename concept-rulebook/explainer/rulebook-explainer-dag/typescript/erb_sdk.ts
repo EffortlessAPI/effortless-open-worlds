@@ -45,6 +45,7 @@ import {
   erbMul,
   erbDiv,
   erbInteger,
+  erbValue,
   erbRound,
   erbRoundup,
   erbAbs,
@@ -175,6 +176,8 @@ export interface ThingsRow {
   is_out_of_ontology: boolean | null;
   /** For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals. */
   badge: string | null;
+  /** For an individual: the PropertyIds, separated by ', ', of the kinds of link whose facts stated of it are all it has (a closure: these are all of this pizza's toppings). An open world concludes "only" (a definition's AllValuesFrom) and "none" of an individual only where this is said; a link of such a kind that holds of it and that nobody stated is a contradiction. In OWL the individual is typed "the property only to these", the values stated. Blank: it may have more than is said. Blank for classes. */
+  closed_properties: string | null;
   _erb_errors?: Record<string, string>;
 }
 
@@ -188,6 +191,7 @@ const thingsFieldTypes: Record<string, FieldType> = {
   is_carried: "*bool",
   is_out_of_ontology: "*bool",
   badge: "*string",
+  closed_properties: "*string",
 };
 
 /** Computes every calculated field of the row in dependency order. */
@@ -215,8 +219,6 @@ export interface PersonRow {
   is_asserted: boolean;
   /** has favorite color: the one current value. A property of the ontology; its other attributes are its ERBFields row. */
   has_favorite_color: string | null;
-  /** has address: the one current value. A property of the ontology; its other attributes are its ERBFields row. */
-  has_address: string | null;
   /** is juggler: the one current value. A property of the ontology; its other attributes are its ERBFields row. */
   is_juggler: boolean | null;
   _erb_errors?: Record<string, string>;
@@ -227,7 +229,6 @@ const personFieldTypes: Record<string, FieldType> = {
   thing: "string",
   is_asserted: "bool",
   has_favorite_color: "*string",
-  has_address: "*string",
   is_juggler: "*bool",
 };
 
@@ -341,6 +342,44 @@ export function computeStudent(tc: StudentRow): StudentRow {
 /** Reads Student rows from a JSON array file. */
 export function loadStudentRows(file: string): StudentRow[] {
   return loadRows(file, { fields: studentFieldTypes }) as unknown as StudentRow[];
+}
+
+// =============================================================================
+// HOUSE TABLE
+// The class House: one row per individual that belongs to it. Its label and place are its ERBTables row.
+// =============================================================================
+
+/** A row in the House table. */
+export interface HouseRow {
+  /** The individual (its ThingId). */
+  house_id: string;
+  /** The individual's row in Things. */
+  thing: string;
+  /** True when a fact states it is a House. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand. */
+  is_asserted: boolean;
+  /** has house number: the one current value. A property of the ontology; its other attributes are its ERBFields row. */
+  house_number: number | null;
+  /** is on street: the one current value. A property of the ontology; its other attributes are its ERBFields row. */
+  on_street: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const houseFieldTypes: Record<string, FieldType> = {
+  house_id: "string",
+  thing: "string",
+  is_asserted: "bool",
+  house_number: "*int",
+  on_street: "*string",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeHouse(tc: HouseRow): HouseRow {
+  return tc;
+}
+
+/** Reads House rows from a JSON array file. */
+export function loadHouseRows(file: string): HouseRow[] {
+  return loadRows(file, { fields: houseFieldTypes }) as unknown as HouseRow[];
 }
 
 // =============================================================================
@@ -664,6 +703,134 @@ export function loadisSiblingOfRows(file: string): isSiblingOfRow[] {
 }
 
 // =============================================================================
+// HASHOME TABLE
+// has home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.
+// =============================================================================
+
+/** A row in the hasHome table. */
+export interface hasHomeRow {
+  /** The fact: subject|property|object. */
+  has_home_id: string;
+  /** Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing. */
+  subject: string;
+  /** What it links to. The table it links to is the property's range: a class's table, or Things for any thing. */
+  object: string;
+  _erb_errors?: Record<string, string>;
+}
+
+const hasHomeFieldTypes: Record<string, FieldType> = {
+  has_home_id: "string",
+  subject: "string",
+  object: "string",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computehasHome(tc: hasHomeRow): hasHomeRow {
+  return tc;
+}
+
+/** Reads hasHome rows from a JSON array file. */
+export function loadhasHomeRows(file: string): hasHomeRow[] {
+  return loadRows(file, { fields: hasHomeFieldTypes }) as unknown as hasHomeRow[];
+}
+
+// =============================================================================
+// LIVESAT TABLE
+// lives at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.
+// =============================================================================
+
+/** A row in the livesAt table. */
+export interface livesAtRow {
+  /** The fact: subject|property|object. */
+  lives_at_id: string;
+  /** Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing. */
+  subject: string;
+  /** What it links to. The table it links to is the property's range: a class's table, or Things for any thing. */
+  object: string;
+  _erb_errors?: Record<string, string>;
+}
+
+const livesAtFieldTypes: Record<string, FieldType> = {
+  lives_at_id: "string",
+  subject: "string",
+  object: "string",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computelivesAt(tc: livesAtRow): livesAtRow {
+  return tc;
+}
+
+/** Reads livesAt rows from a JSON array file. */
+export function loadlivesAtRows(file: string): livesAtRow[] {
+  return loadRows(file, { fields: livesAtFieldTypes }) as unknown as livesAtRow[];
+}
+
+// =============================================================================
+// KEEPSHOUSEAT TABLE
+// keeps house at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.
+// =============================================================================
+
+/** A row in the keepsHouseAt table. */
+export interface keepsHouseAtRow {
+  /** The fact: subject|property|object. */
+  keeps_house_at_id: string;
+  /** Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing. */
+  subject: string;
+  /** What it links to. The table it links to is the property's range: a class's table, or Things for any thing. */
+  object: string;
+  _erb_errors?: Record<string, string>;
+}
+
+const keepsHouseAtFieldTypes: Record<string, FieldType> = {
+  keeps_house_at_id: "string",
+  subject: "string",
+  object: "string",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computekeepsHouseAt(tc: keepsHouseAtRow): keepsHouseAtRow {
+  return tc;
+}
+
+/** Reads keepsHouseAt rows from a JSON array file. */
+export function loadkeepsHouseAtRows(file: string): keepsHouseAtRow[] {
+  return loadRows(file, { fields: keepsHouseAtFieldTypes }) as unknown as keepsHouseAtRow[];
+}
+
+// =============================================================================
+// PARENTHOME TABLE
+// lives at a parent's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.
+// =============================================================================
+
+/** A row in the parentHome table. */
+export interface parentHomeRow {
+  /** The fact: subject|property|object. */
+  parent_home_id: string;
+  /** Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing. */
+  subject: string;
+  /** What it links to. The table it links to is the property's range: a class's table, or Things for any thing. */
+  object: string;
+  _erb_errors?: Record<string, string>;
+}
+
+const parentHomeFieldTypes: Record<string, FieldType> = {
+  parent_home_id: "string",
+  subject: "string",
+  object: "string",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeparentHome(tc: parentHomeRow): parentHomeRow {
+  return tc;
+}
+
+/** Reads parentHome rows from a JSON array file. */
+export function loadparentHomeRows(file: string): parentHomeRow[] {
+  return loadRows(file, { fields: parentHomeFieldTypes }) as unknown as parentHomeRow[];
+}
+
+// =============================================================================
 // TEACHES TABLE
 // teaches: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.
 // =============================================================================
@@ -760,6 +927,70 @@ export function loadplaysAtRows(file: string): playsAtRow[] {
 }
 
 // =============================================================================
+// TEACHESAT TABLE
+// teaches at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.
+// =============================================================================
+
+/** A row in the teachesAt table. */
+export interface teachesAtRow {
+  /** The fact: subject|property|object. */
+  teaches_at_id: string;
+  /** Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing. */
+  subject: string;
+  /** What it links to. The table it links to is the property's range: a class's table, or Things for any thing. */
+  object: string;
+  _erb_errors?: Record<string, string>;
+}
+
+const teachesAtFieldTypes: Record<string, FieldType> = {
+  teaches_at_id: "string",
+  subject: "string",
+  object: "string",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeteachesAt(tc: teachesAtRow): teachesAtRow {
+  return tc;
+}
+
+/** Reads teachesAt rows from a JSON array file. */
+export function loadteachesAtRows(file: string): teachesAtRow[] {
+  return loadRows(file, { fields: teachesAtFieldTypes }) as unknown as teachesAtRow[];
+}
+
+// =============================================================================
+// SPOUSEHOME TABLE
+// lives at their spouse's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.
+// =============================================================================
+
+/** A row in the spouseHome table. */
+export interface spouseHomeRow {
+  /** The fact: subject|property|object. */
+  spouse_home_id: string;
+  /** Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing. */
+  subject: string;
+  /** What it links to. The table it links to is the property's range: a class's table, or Things for any thing. */
+  object: string;
+  _erb_errors?: Record<string, string>;
+}
+
+const spouseHomeFieldTypes: Record<string, FieldType> = {
+  spouse_home_id: "string",
+  subject: "string",
+  object: "string",
+};
+
+/** Computes every calculated field of the row in dependency order. */
+export function computespouseHome(tc: spouseHomeRow): spouseHomeRow {
+  return tc;
+}
+
+/** Reads spouseHome rows from a JSON array file. */
+export function loadspouseHomeRows(file: string): spouseHomeRow[] {
+  return loadRows(file, { fields: spouseHomeFieldTypes }) as unknown as spouseHomeRow[];
+}
+
+// =============================================================================
 // PORTRAITS TABLE
 // The pictures of the town's people and places, including those of people a reader may add.
 // =============================================================================
@@ -846,6 +1077,8 @@ export interface ERBTablesRow {
   is_out_of_ontology: boolean | null;
   /** For a class: For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals. */
   badge: string | null;
+  /** For a class: For an individual: the PropertyIds, separated by ', ', of the kinds of link whose facts stated of it are all it has (a closure: these are all of this pizza's toppings). An open world concludes "only" (a definition's AllValuesFrom) and "none" of an individual only where this is said; a link of such a kind that holds of it and that nobody stated is a contradiction. In OWL the individual is typed "the property only to these", the values stated. Blank: it may have more than is said. Blank for classes. */
+  closed_properties: string | null;
   /** For a property: Offered in the page's Add fact form. */
   is_user_addable: boolean | null;
   /** For a property: The symmetric rule makes this link true in both directions. */
@@ -880,6 +1113,8 @@ export interface ERBTablesRow {
   chain_first: string | null;
   /** The chain's second link. Set together with ChainFirst. */
   chain_second: string | null;
+  /** With ChainFirst (and ChainSecond, or alone for a chain of one link), the class the chain is from: the chain holds only where the individual it begins at is a member of this class (OWL: the chain's first link is the class's own property of being itself, owl:hasSelf). */
+  chain_from: string | null;
   _erb_errors?: Record<string, string>;
 }
 
@@ -899,6 +1134,7 @@ const eRBTablesFieldTypes: Record<string, FieldType> = {
   is_carried: "*bool",
   is_out_of_ontology: "*bool",
   badge: "*string",
+  closed_properties: "*string",
   is_user_addable: "*bool",
   is_symmetric: "*bool",
   is_transitive: "*bool",
@@ -916,6 +1152,7 @@ const eRBTablesFieldTypes: Record<string, FieldType> = {
   sub_property_of: "*string",
   chain_first: "*string",
   chain_second: "*string",
+  chain_from: "*string",
 };
 
 /** Computes every calculated field of the row in dependency order. */
@@ -993,6 +1230,8 @@ export interface ERBFieldsRow {
   chain_second: string | null;
   /** Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '. */
   disjoint_with: string | null;
+  /** With ChainFirst (and ChainSecond, or alone for a chain of one link), the class the chain is from: the chain holds only where the individual it begins at is a member of this class (OWL: the chain's first link is the class's own property of being itself, owl:hasSelf). */
+  chain_from: string | null;
   _erb_errors?: Record<string, string>;
 }
 
@@ -1026,6 +1265,7 @@ const eRBFieldsFieldTypes: Record<string, FieldType> = {
   chain_first: "*string",
   chain_second: "*string",
   disjoint_with: "*string",
+  chain_from: "*string",
 };
 
 /** Computes every calculated field of the row in dependency order. */
@@ -1043,7 +1283,7 @@ export const calculatedFieldCount = 2;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
-  { name: "__meta__", file: "__meta__", rulebookRows: 22, fields: __meta__FieldTypes,
+  { name: "__meta__", file: "__meta__", rulebookRows: 23, fields: __meta__FieldTypes,
     columns: { meta_key: "MetaKey", name: "Name", value_type: "ValueType", string_value: "StringValue", json_value: "JsonValue" },
     stored: ["meta_key", "value_type", "string_value", "json_value"],
     compute: (row: any) => compute__meta__(row as __meta__Row),
@@ -1051,16 +1291,16 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["meta_key"], run: (tc: any) => calcGuard(tc, __meta__FieldTypes, "name", () => { tc.name = calc__meta__Name(tc as __meta__Row); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "Things", file: "things", rulebookRows: 10, fields: thingsFieldTypes,
-    columns: { thing_id: "ThingId", label: "Label", sort_order: "SortOrder", portrait: "Portrait", sub_class_of: "SubClassOf", disjoint_with: "DisjointWith", is_carried: "IsCarried", is_out_of_ontology: "IsOutOfOntology", badge: "Badge" },
-    stored: ["thing_id", "label", "sort_order", "portrait", "sub_class_of", "disjoint_with", "is_carried", "is_out_of_ontology", "badge"],
+  { name: "Things", file: "things", rulebookRows: 14, fields: thingsFieldTypes,
+    columns: { thing_id: "ThingId", label: "Label", sort_order: "SortOrder", portrait: "Portrait", sub_class_of: "SubClassOf", disjoint_with: "DisjointWith", is_carried: "IsCarried", is_out_of_ontology: "IsOutOfOntology", badge: "Badge", closed_properties: "ClosedProperties" },
+    stored: ["thing_id", "label", "sort_order", "portrait", "sub_class_of", "disjoint_with", "is_carried", "is_out_of_ontology", "badge", "closed_properties"],
     compute: (row: any) => computeThings(row as ThingsRow),
     calcs: [],
     lookups: [],
     aggregations: [] },
   { name: "Person", file: "person", rulebookRows: 8, fields: personFieldTypes,
-    columns: { person_id: "PersonId", thing: "Thing", is_asserted: "IsAsserted", has_favorite_color: "hasFavoriteColor", has_address: "hasAddress", is_juggler: "isJuggler" },
-    stored: ["person_id", "thing", "is_asserted", "has_favorite_color", "has_address", "is_juggler"],
+    columns: { person_id: "PersonId", thing: "Thing", is_asserted: "IsAsserted", has_favorite_color: "hasFavoriteColor", is_juggler: "isJuggler" },
+    stored: ["person_id", "thing", "is_asserted", "has_favorite_color", "is_juggler"],
     compute: (row: any) => computePerson(row as PersonRow),
     calcs: [],
     lookups: [],
@@ -1083,6 +1323,13 @@ export const erbTables: TableSpec[] = [
     columns: { student_id: "StudentId", thing: "Thing", is_asserted: "IsAsserted", has_grade_level: "hasGradeLevel", has_role: "hasRole" },
     stored: ["student_id", "thing", "is_asserted", "has_grade_level", "has_role"],
     compute: (row: any) => computeStudent(row as StudentRow),
+    calcs: [],
+    lookups: [],
+    aggregations: [] },
+  { name: "House", file: "house", rulebookRows: 4, fields: houseFieldTypes,
+    columns: { house_id: "HouseId", thing: "Thing", is_asserted: "IsAsserted", house_number: "houseNumber", on_street: "onStreet" },
+    stored: ["house_id", "thing", "is_asserted", "house_number", "on_street"],
+    compute: (row: any) => computeHouse(row as HouseRow),
     calcs: [],
     lookups: [],
     aggregations: [] },
@@ -1156,6 +1403,34 @@ export const erbTables: TableSpec[] = [
     calcs: [],
     lookups: [],
     aggregations: [] },
+  { name: "hasHome", file: "has_home", rulebookRows: 8, fields: hasHomeFieldTypes,
+    columns: { has_home_id: "hasHomeId", subject: "Subject", object: "Object" },
+    stored: ["has_home_id", "subject", "object"],
+    compute: (row: any) => computehasHome(row as hasHomeRow),
+    calcs: [],
+    lookups: [],
+    aggregations: [] },
+  { name: "livesAt", file: "lives_at", rulebookRows: 0, fields: livesAtFieldTypes,
+    columns: { lives_at_id: "livesAtId", subject: "Subject", object: "Object" },
+    stored: ["lives_at_id", "subject", "object"],
+    compute: (row: any) => computelivesAt(row as livesAtRow),
+    calcs: [],
+    lookups: [],
+    aggregations: [] },
+  { name: "keepsHouseAt", file: "keeps_house_at", rulebookRows: 0, fields: keepsHouseAtFieldTypes,
+    columns: { keeps_house_at_id: "keepsHouseAtId", subject: "Subject", object: "Object" },
+    stored: ["keeps_house_at_id", "subject", "object"],
+    compute: (row: any) => computekeepsHouseAt(row as keepsHouseAtRow),
+    calcs: [],
+    lookups: [],
+    aggregations: [] },
+  { name: "parentHome", file: "parent_home", rulebookRows: 0, fields: parentHomeFieldTypes,
+    columns: { parent_home_id: "parentHomeId", subject: "Subject", object: "Object" },
+    stored: ["parent_home_id", "subject", "object"],
+    compute: (row: any) => computeparentHome(row as parentHomeRow),
+    calcs: [],
+    lookups: [],
+    aggregations: [] },
   { name: "teaches", file: "teaches", rulebookRows: 0, fields: teachesFieldTypes,
     columns: { teaches_id: "teachesId", subject: "Subject", object: "Object" },
     stored: ["teaches_id", "subject", "object"],
@@ -1177,7 +1452,21 @@ export const erbTables: TableSpec[] = [
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "Portraits", file: "portraits", rulebookRows: 18, fields: portraitsFieldTypes,
+  { name: "teachesAt", file: "teaches_at", rulebookRows: 0, fields: teachesAtFieldTypes,
+    columns: { teaches_at_id: "teachesAtId", subject: "Subject", object: "Object" },
+    stored: ["teaches_at_id", "subject", "object"],
+    compute: (row: any) => computeteachesAt(row as teachesAtRow),
+    calcs: [],
+    lookups: [],
+    aggregations: [] },
+  { name: "spouseHome", file: "spouse_home", rulebookRows: 0, fields: spouseHomeFieldTypes,
+    columns: { spouse_home_id: "spouseHomeId", subject: "Subject", object: "Object" },
+    stored: ["spouse_home_id", "subject", "object"],
+    compute: (row: any) => computespouseHome(row as spouseHomeRow),
+    calcs: [],
+    lookups: [],
+    aggregations: [] },
+  { name: "Portraits", file: "portraits", rulebookRows: 22, fields: portraitsFieldTypes,
     columns: { portrait_id: "PortraitId", display_name: "DisplayName", page: "Page", image: "Image", sort_order: "SortOrder", name: "Name" },
     stored: ["portrait_id", "display_name", "page", "image", "sort_order"],
     compute: (row: any) => computePortraits(row as PortraitsRow),
@@ -1185,16 +1474,16 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["display_name"], run: (tc: any) => calcGuard(tc, portraitsFieldTypes, "name", () => { tc.name = calcPortraitsName(tc as PortraitsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "ERBTables", file: "erb_tables", rulebookRows: 21, fields: eRBTablesFieldTypes,
-    columns: { erb_table_id: "ERBTableId", table_name: "TableName", description: "Description", is_meta_table: "IsMetaTable", is_tenant_scoped: "IsTenantScoped", tenant_parent_table: "TenantParentTable", tenant_parent_field: "TenantParentField", sort_order: "SortOrder", label: "Label", portrait: "Portrait", sub_class_of: "SubClassOf", disjoint_with: "DisjointWith", is_carried: "IsCarried", is_out_of_ontology: "IsOutOfOntology", badge: "Badge", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", pick_group: "PickGroup", inverse_wording: "InverseWording", lineage: "Lineage", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", value_formula: "ValueFormula", is_a_working: "IsAWorking", inverse_of: "InverseOf", sub_property_of: "SubPropertyOf", chain_first: "ChainFirst", chain_second: "ChainSecond" },
-    stored: ["erb_table_id", "table_name", "description", "is_meta_table", "is_tenant_scoped", "tenant_parent_table", "tenant_parent_field", "sort_order", "label", "portrait", "sub_class_of", "disjoint_with", "is_carried", "is_out_of_ontology", "badge", "is_user_addable", "is_symmetric", "is_transitive", "pick_group", "inverse_wording", "lineage", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "value_formula", "is_a_working", "inverse_of", "sub_property_of", "chain_first", "chain_second"],
+  { name: "ERBTables", file: "erb_tables", rulebookRows: 28, fields: eRBTablesFieldTypes,
+    columns: { erb_table_id: "ERBTableId", table_name: "TableName", description: "Description", is_meta_table: "IsMetaTable", is_tenant_scoped: "IsTenantScoped", tenant_parent_table: "TenantParentTable", tenant_parent_field: "TenantParentField", sort_order: "SortOrder", label: "Label", portrait: "Portrait", sub_class_of: "SubClassOf", disjoint_with: "DisjointWith", is_carried: "IsCarried", is_out_of_ontology: "IsOutOfOntology", badge: "Badge", closed_properties: "ClosedProperties", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", pick_group: "PickGroup", inverse_wording: "InverseWording", lineage: "Lineage", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", value_formula: "ValueFormula", is_a_working: "IsAWorking", inverse_of: "InverseOf", sub_property_of: "SubPropertyOf", chain_first: "ChainFirst", chain_second: "ChainSecond", chain_from: "ChainFrom" },
+    stored: ["erb_table_id", "table_name", "description", "is_meta_table", "is_tenant_scoped", "tenant_parent_table", "tenant_parent_field", "sort_order", "label", "portrait", "sub_class_of", "disjoint_with", "is_carried", "is_out_of_ontology", "badge", "closed_properties", "is_user_addable", "is_symmetric", "is_transitive", "pick_group", "inverse_wording", "lineage", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "value_formula", "is_a_working", "inverse_of", "sub_property_of", "chain_first", "chain_second", "chain_from"],
     compute: (row: any) => computeERBTables(row as ERBTablesRow),
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "ERBFields", file: "erb_fields", rulebookRows: 132, fields: eRBFieldsFieldTypes,
-    columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", field_type: "FieldType", datatype: "Datatype", is_primary_key: "IsPrimaryKey", description: "Description", label: "Label", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_out_of_ontology: "IsOutOfOntology", is_carried: "IsCarried", pick_group: "PickGroup", inverse_wording: "InverseWording", lineage: "Lineage", sort_order: "SortOrder", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", value_formula: "ValueFormula", is_a_working: "IsAWorking", inverse_of: "InverseOf", sub_property_of: "SubPropertyOf", chain_first: "ChainFirst", chain_second: "ChainSecond", disjoint_with: "DisjointWith" },
-    stored: ["erb_field_id", "erb_table", "field_name", "field_type", "datatype", "is_primary_key", "description", "label", "is_user_addable", "is_symmetric", "is_transitive", "is_out_of_ontology", "is_carried", "pick_group", "inverse_wording", "lineage", "sort_order", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "value_formula", "is_a_working", "inverse_of", "sub_property_of", "chain_first", "chain_second", "disjoint_with"],
+  { name: "ERBFields", file: "erb_fields", rulebookRows: 158, fields: eRBFieldsFieldTypes,
+    columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", field_type: "FieldType", datatype: "Datatype", is_primary_key: "IsPrimaryKey", description: "Description", label: "Label", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_out_of_ontology: "IsOutOfOntology", is_carried: "IsCarried", pick_group: "PickGroup", inverse_wording: "InverseWording", lineage: "Lineage", sort_order: "SortOrder", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", value_formula: "ValueFormula", is_a_working: "IsAWorking", inverse_of: "InverseOf", sub_property_of: "SubPropertyOf", chain_first: "ChainFirst", chain_second: "ChainSecond", disjoint_with: "DisjointWith", chain_from: "ChainFrom" },
+    stored: ["erb_field_id", "erb_table", "field_name", "field_type", "datatype", "is_primary_key", "description", "label", "is_user_addable", "is_symmetric", "is_transitive", "is_out_of_ontology", "is_carried", "pick_group", "inverse_wording", "lineage", "sort_order", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "value_formula", "is_a_working", "inverse_of", "sub_property_of", "chain_first", "chain_second", "disjoint_with", "chain_from"],
     compute: (row: any) => computeERBFields(row as ERBFieldsRow),
     calcs: [],
     lookups: [],

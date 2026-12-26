@@ -20,15 +20,16 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Is Carried | Thuộc tính đã được định nghĩa. | _For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals._ |
 | Is Out of Ontology | Thuộc tính đã được định nghĩa. | _For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals._ |
 | Badge | Thuộc tính đã được định nghĩa. | _For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals._ |
+| Closed Properties | Thuộc tính đã được định nghĩa. | _For an individual: the PropertyIds, separated by ', ', of the kinds of link whose facts stated of it are all it has (a closure: these are all of this pizza's toppings). An open world concludes "only" (a definition's AllValuesFrom) and "none" of an individual only where this is said; a link of such a kind that holds of it and that nobody stated is a contradiction. In OWL the individual is typed "the property only to these", the values stated. Blank: it may have more than is said. Blank for classes._ |
 
 <details open>
 <summary>Dữ liệu mẫu</summary>
 
-| Label | Sort Order | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge |
-|---|---|---|---|---|---|---|
-| Otto | 1 | — | — | false | — | — |
-| Martin | 2 | — | — | false | — | — |
-| Clara | 3 | — | — | false | — | — |
+| Label | Sort Order | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge | Closed Properties |
+|---|---|---|---|---|---|---|---|
+| Otto | 1 | — | — | false | — | — | — |
+| Martin | 2 | — | — | false | — | — | — |
+| Clara | 3 | — | — | false | — | — | — |
 
 </details>
 
@@ -38,17 +39,16 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Thing | Thuộc tính đã được định nghĩa. | _The individual's row in Things._ |
 | Is Asserted | Thuộc tính đã được định nghĩa. | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
 | has Favorite Color | Thuộc tính đã được định nghĩa. | _has favorite color: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
-| has Address | Thuộc tính đã được định nghĩa. | _has address: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 | is Juggler | Thuộc tính đã được định nghĩa. | _is juggler: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>Dữ liệu mẫu</summary>
 
-| Is Asserted | has Favorite Color | has Address | is Juggler |
-|---|---|---|---|
-| false | — | 14 Old Mill Rd | — |
-| false | — | 12 Old Mill Rd | — |
-| false | — | 12 Old Mill Rd | — |
+| Is Asserted | has Favorite Color | is Juggler |
+|---|---|---|
+| false | — | — |
+| false | — | — |
+| false | — | — |
 
 </details>
 
@@ -89,6 +89,25 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | false | 3 | — |
 | false | 3 | — |
 | false | 3 | — |
+
+</details>
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **House** | The class House: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | Thuộc tính đã được định nghĩa. | _The individual's row in Things._ |
+| Is Asserted | Thuộc tính đã được định nghĩa. | _True when a fact states it is a House. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| house Number | Thuộc tính đã được định nghĩa. | _has house number: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| on Street | Thuộc tính đã được định nghĩa. | _is on street: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+
+<details open>
+<summary>Dữ liệu mẫu</summary>
+
+| Is Asserted | house Number | on Street |
+|---|---|---|
+| true | 14 | Old Mill Rd |
+| true | 12 | Old Mill Rd |
+| true | 16 | Old Mill Rd |
 
 </details>
 
@@ -172,6 +191,30 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Thuật ngữ | Mô tả | Ghi chú diễn giải |
 |------|-------------|-------------------|
+| **has Home** | has home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Thuộc tính đã được định nghĩa. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Thuộc tính đã được định nghĩa. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **lives At** | lives at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Thuộc tính đã được định nghĩa. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Thuộc tính đã được định nghĩa. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **keeps House At** | keeps house at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Thuộc tính đã được định nghĩa. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Thuộc tính đã được định nghĩa. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **parent Home** | lives at a parent's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Thuộc tính đã được định nghĩa. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Thuộc tính đã được định nghĩa. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
 | **teach** | teaches: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Thuộc tính đã được định nghĩa. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Thuộc tính đã được định nghĩa. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -185,6 +228,18 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Thuật ngữ | Mô tả | Ghi chú diễn giải |
 |------|-------------|-------------------|
 | **plays At** | plays at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Thuộc tính đã được định nghĩa. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Thuộc tính đã được định nghĩa. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **teaches At** | teaches at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Thuộc tính đã được định nghĩa. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Thuộc tính đã được định nghĩa. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **spouse Home** | lives at their spouse's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Thuộc tính đã được định nghĩa. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Thuộc tính đã được định nghĩa. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -227,6 +282,7 @@ _ƒ đánh dấu cột được tính._
 | Is Carried | Thuộc tính đã được định nghĩa. | _For a class: For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. For a property: A kind of fact a world brought with it that the platform does not model: no rule, no table of the world model and no drawing of the street is about it. It arrives out of the world's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the world when the world is exported. Blank or false for a kind of fact the platform has._ |
 | Is Out of Ontology | Thuộc tính đã được định nghĩa. | _For a class: For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals. For a property: The property has been taken out of this world's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
 | Badge | Thuộc tính đã được định nghĩa. | _For a class: For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals._ |
+| Closed Properties | Thuộc tính đã được định nghĩa. | _For a class: For an individual: the PropertyIds, separated by ', ', of the kinds of link whose facts stated of it are all it has (a closure: these are all of this pizza's toppings). An open world concludes "only" (a definition's AllValuesFrom) and "none" of an individual only where this is said; a link of such a kind that holds of it and that nobody stated is a contradiction. In OWL the individual is typed "the property only to these", the values stated. Blank: it may have more than is said. Blank for classes._ |
 | Is User Addable | Thuộc tính đã được định nghĩa. | _For a property: Offered in the page's Add fact form._ |
 | Is Symmetric | Thuộc tính đã được định nghĩa. | _For a property: The symmetric rule makes this link true in both directions._ |
 | Is Transitive | Thuộc tính đã được định nghĩa. | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
@@ -244,15 +300,16 @@ _ƒ đánh dấu cột được tính._
 | Sub Property of | Thuộc tính đã được định nghĩa. | _The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '._ |
 | Chain First | Thuộc tính đã được định nghĩa. | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | Thuộc tính đã được định nghĩa. | _The chain's second link. Set together with ChainFirst._ |
+| Chain From | Thuộc tính đã được định nghĩa. | _With ChainFirst (and ChainSecond, or alone for a chain of one link), the class the chain is from: the chain holds only where the individual it begins at is a member of this class (OWL: the chain's first link is the class's own property of being itself, owl:hasSelf)._ |
 
 <details open>
 <summary>Dữ liệu mẫu</summary>
 
-| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge | Is User Addable | Is Symmetric | Is Transitive | Pick Group | Inverse Wording | Lineage | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge | Closed Properties | Is User Addable | Is Symmetric | Is Transitive | Pick Group | Inverse Wording | Lineage | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Chain From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -287,15 +344,16 @@ _ƒ đánh dấu cột được tính._
 | Chain First | Thuộc tính đã được định nghĩa. | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | Thuộc tính đã được định nghĩa. | _The chain's second link. Set together with ChainFirst._ |
 | Disjoint With | Thuộc tính đã được định nghĩa. | _Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '._ |
+| Chain From | Thuộc tính đã được định nghĩa. | _With ChainFirst (and ChainSecond, or alone for a chain of one link), the class the chain is from: the chain holds only where the individual it begins at is a member of this class (OWL: the chain's first link is the class's own property of being itself, owl:hasSelf)._ |
 
 <details open>
 <summary>Dữ liệu mẫu</summary>
 
-| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With | Chain From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -306,6 +364,7 @@ _ƒ đánh dấu cột được tính._
 - Mỗi **building** tham chiếu đến đúng một **thing**
 - Mỗi **school** tham chiếu đến đúng một **thing**
 - Mỗi **student** tham chiếu đến đúng một **thing**
+- Mỗi **house** tham chiếu đến đúng một **thing**
 - Mỗi **teacher** tham chiếu đến đúng một **thing**
 - Mỗi **bandstand** tham chiếu đến đúng một **thing**
 - Mỗi **is parent of** tham chiếu đến đúng một **person**
@@ -316,12 +375,23 @@ _ƒ đánh dấu cột được tính._
 - Mỗi **attend** tham chiếu đến đúng một **student**
 - Mỗi **attend** tham chiếu đến đúng một **school**
 - Mỗi **is grandparent of** tham chiếu đến đúng một **thing**
-- Mỗi **is ancestor of** tham chiếu đến đúng một **thing**
+- Mỗi **is ancestor of** tham chiếu đến đúng một **person**
 - Mỗi **is sibling of** tham chiếu đến đúng một **person**
 - Mỗi **is sibling of** tham chiếu đến đúng một **thing**
+- Mỗi **has home** tham chiếu đến đúng một **person**
+- Mỗi **has home** tham chiếu đến đúng một **house**
+- Mỗi **lives at** tham chiếu đến đúng một **thing**
+- Mỗi **lives at** tham chiếu đến đúng một **house**
+- Mỗi **keeps house at** tham chiếu đến đúng một **thing**
+- Mỗi **keeps house at** tham chiếu đến đúng một **house**
+- Mỗi **parent home** tham chiếu đến đúng một **thing**
+- Mỗi **parent home** tham chiếu đến đúng một **house**
 - Mỗi **teach** tham chiếu đến đúng một **thing**
 - Mỗi **is classmate of** tham chiếu đến đúng một **thing**
 - Mỗi **plays at** tham chiếu đến đúng một **thing**
+- Mỗi **teaches at** tham chiếu đến đúng một **thing**
+- Mỗi **spouse home** tham chiếu đến đúng một **thing**
+- Mỗi **spouse home** tham chiếu đến đúng một **house**
 - Mỗi **ERB table** có thể tham chiếu đến một **ERB table**
 - Mỗi **ERB table** có thể tham chiếu đến một **portrait**
 - Mỗi **ERB field** có thể tham chiếu đến một **ERB table**
@@ -344,6 +414,8 @@ quy tắc ngữ nghĩa bắt nguồn từ bảng Constraints, mỗi quy tắc c�
 - Mỗi school **phải** được ghi nhận rõ là “asserted” hay không.
 - Mỗi student **phải** tham chiếu đến đúng một thing.
 - Mỗi student **phải** được ghi nhận rõ là “asserted” hay không.
+- Mỗi house **phải** tham chiếu đến đúng một thing.
+- Mỗi house **phải** được ghi nhận rõ là “asserted” hay không.
 - Mỗi teacher **phải** tham chiếu đến đúng một thing.
 - Mỗi teacher **phải** được ghi nhận rõ là “asserted” hay không.
 - Mỗi bandstand **phải** tham chiếu đến đúng một thing.
@@ -360,16 +432,28 @@ quy tắc ngữ nghĩa bắt nguồn từ bảng Constraints, mỗi quy tắc c�
 - Mỗi attend **phải** tham chiếu đến đúng một school với vai trò object.
 - Mỗi is grandparent of **phải** tham chiếu đến đúng một thing với vai trò subject.
 - Mỗi is grandparent of **phải** tham chiếu đến đúng một thing với vai trò object.
-- Mỗi is ancestor of **phải** tham chiếu đến đúng một thing với vai trò subject.
-- Mỗi is ancestor of **phải** tham chiếu đến đúng một thing với vai trò object.
+- Mỗi is ancestor of **phải** tham chiếu đến đúng một person với vai trò subject.
+- Mỗi is ancestor of **phải** tham chiếu đến đúng một person với vai trò object.
 - Mỗi is sibling of **phải** tham chiếu đến đúng một person với vai trò subject.
 - Mỗi is sibling of **phải** tham chiếu đến đúng một thing với vai trò object.
+- Mỗi has home **phải** tham chiếu đến đúng một person với vai trò subject.
+- Mỗi has home **phải** tham chiếu đến đúng một house với vai trò object.
+- Mỗi lives at **phải** tham chiếu đến đúng một thing với vai trò subject.
+- Mỗi lives at **phải** tham chiếu đến đúng một house với vai trò object.
+- Mỗi keeps house at **phải** tham chiếu đến đúng một thing với vai trò subject.
+- Mỗi keeps house at **phải** tham chiếu đến đúng một house với vai trò object.
+- Mỗi parent home **phải** tham chiếu đến đúng một thing với vai trò subject.
+- Mỗi parent home **phải** tham chiếu đến đúng một house với vai trò object.
 - Mỗi teach **phải** tham chiếu đến đúng một thing với vai trò subject.
 - Mỗi teach **phải** tham chiếu đến đúng một thing với vai trò object.
 - Mỗi is classmate of **phải** tham chiếu đến đúng một thing với vai trò subject.
 - Mỗi is classmate of **phải** tham chiếu đến đúng một thing với vai trò object.
 - Mỗi plays at **phải** tham chiếu đến đúng một thing với vai trò subject.
 - Mỗi plays at **phải** tham chiếu đến đúng một thing với vai trò object.
+- Mỗi teaches at **phải** tham chiếu đến đúng một thing với vai trò subject.
+- Mỗi teaches at **phải** tham chiếu đến đúng một thing với vai trò object.
+- Mỗi spouse home **phải** tham chiếu đến đúng một thing với vai trò subject.
+- Mỗi spouse home **phải** tham chiếu đến đúng một house với vai trò object.
 - Mỗi portrait **phải** có display name, page, image và sort order.
 
 ## 4 Quy tắc định nghĩa

@@ -15,8 +15,20 @@ import { pathToFileURL } from 'node:url';
 import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { DATABASE_TABLES } from './hub.mjs';
+// A Postgres identifier, quoted (a column called "from" is no keyword then).
+const ident = (c) => `"${String(c).replace(/"/g, '""')}"`;
 
 const norm = (name) => name.toLowerCase().replace(/_/g, '');
+// Postgres keeps the first 63 bytes of a name and drops the rest without a word, so a field whose column would be longer is in the database under
+// the name cut short (the tables of a world with a long kind of fact: IsOutOfServiceToFromIsOutOfServiceToLinksReversedCount, 67 bytes as a column;
+// the Valley Line's day one could not be read on Postgres at all, 2026-12-24). The column of such a field is the one of exactly that length that its
+// name begins with, when it is the only field of the table that does: read from the database, as every other column is.
+const PG_NAME_BYTES = 63;
+const cutShort = (columns, field, fields) => {
+  const begins = (f, c) => Buffer.byteLength(c) === PG_NAME_BYTES && norm(f).startsWith(norm(c)) && norm(f) !== norm(c);
+  const found = columns.filter((c) => begins(field, c));
+  return found.length === 1 && fields.filter((f) => begins(f, found[0])).length === 1 ? found[0] : null;
+};
 
 // One value in the shape the page expects, whatever the engine's own spelling of it.
 // A blank yes/no field stays blank (null): the model is open world, so a fact that
@@ -108,6 +120,15 @@ function select(table, rows, fields, where) {
   for (const f of wanted) if (!table.byName[f]) throw new Error(`${table.name} has no field ${f}`);
   return out.map((row) => Object.fromEntries(wanted.map((f) => [f, normalize(row[f], table.byName[f].datatype)])));
 }
+
+// The tables an engine computed for rows that are not the live ones (its evaluateRows), read as an engine is read: each value in its
+// datatype's one spelling. ws: whatever holds those rows' tables (a scratch workspace).
+export const readerOfRows = (ws, tables) => ({
+  async read(tableName, fields, where) {
+    if (!tables[tableName]) throw new Error(`The engine computed no table ${tableName}`);
+    return select(ws.table(tableName), tables[tableName], fields, where);
+  },
+});
 
 // ---------------------------------------------------------------------------
 // TypeScript: the generated SDK, imported into this process. A click is one
@@ -254,34 +275,38 @@ class LiveSubstrateEngine {
   evaluate() {
     const version = this.ws.version, now = nowOf(this.ws);
     if (this.cache && this.cache.version === version && this.cache.now === now) return this.cache.promise;
-    const promise = (async () => {
-      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'worlds-live-'));
-      try {
-        const rowsFile = path.join(dir, 'rows.json'), outFile = path.join(dir, 'out.json');
-        // The runner wants exactly the tables the rulebook declares; the app's own database tables
-        // (the versions) hold no part of the world, so they go over empty where this rulebook
-        // declares them (the ontology's does, the model's does not) and are left out where not.
-        const declared = this.declaredTables();
-        const rows = { ...this.ws.data };
-        for (const name of DATABASE_TABLES) {
-          if (declared.has(name)) rows[name] = rows[name] || [];
-          else delete rows[name];
-        }
-        fs.writeFileSync(rowsFile, JSON.stringify(rows));
-        await ensurePythonPackages();
-        await runPython([LIVE, 'evaluate',
-          '--project-dir', this.projectDir, '--substrate', this.substrate, '--rows', rowsFile, '--out', outFile, ...(this.rulebookFile ? ['--rulebook', this.rulebookFile] : [])],
-          now == null ? undefined : { env: { ...pythonEnv(), FORMULA_NOW: now } });
-        const result = JSON.parse(fs.readFileSync(outFile, 'utf8'));
-        this.lastMs = result.elapsedMs;
-        return result.tables;
-      } finally {
-        fs.rmSync(dir, { recursive: true, force: true });
-      }
-    })();
+    const promise = this.run(this.ws.data, now).then((result) => { this.lastMs = result.elapsedMs; return result.tables; });
     this.cache = { version, now, promise };
     promise.catch(() => { if (this.cache && this.cache.promise === promise) this.cache = null; });
     return promise;
+  }
+
+  // Rows that are not the live ones (HermiT's self links stated on a scratch copy, lib/owl.mjs), computed by the same runner. Nothing is
+  // kept: the live answer and its time are not touched.
+  async evaluateRows(data) { return (await this.run(data, nowOf(this.ws))).tables; }
+
+  async run(data, now) {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'worlds-live-'));
+    try {
+      const rowsFile = path.join(dir, 'rows.json'), outFile = path.join(dir, 'out.json');
+      // The runner wants exactly the tables the rulebook declares; the app's own database tables
+      // (the versions) hold no part of the world, so they go over empty where this rulebook
+      // declares them (the ontology's does, the model's does not) and are left out where not.
+      const declared = this.declaredTables();
+      const rows = { ...data };
+      for (const name of DATABASE_TABLES) {
+        if (declared.has(name)) rows[name] = rows[name] || [];
+        else delete rows[name];
+      }
+      fs.writeFileSync(rowsFile, JSON.stringify(rows));
+      await ensurePythonPackages();
+      await runPython([LIVE, 'evaluate',
+        '--project-dir', this.projectDir, '--substrate', this.substrate, '--rows', rowsFile, '--out', outFile, ...(this.rulebookFile ? ['--rulebook', this.rulebookFile] : [])],
+        now == null ? undefined : { env: { ...pythonEnv(), FORMULA_NOW: now } });
+      return JSON.parse(fs.readFileSync(outFile, 'utf8'));
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   }
 
   async read(tableName, fields, where) {
@@ -351,7 +376,7 @@ class PostgresEngine {
       const view = relations.find((r) => r.startsWith('vw_') && norm(r.slice(3)) === norm(name));
       if (!base || !view) { names[name] = null; continue; }   // a table the database build leaves out (__meta__)
       const pick = (relation, fields) => Object.fromEntries(fields.map((f) => {
-        const col = byRelation[relation].find((c) => norm(c) === norm(f));
+        const col = byRelation[relation].find((c) => norm(c) === norm(f)) ?? cutShort(byRelation[relation], f, fields);
         if (!col) throw new Error(`${relation} has no column for ${name}.${f}: the database is from another build; reload it`);
         return [f, col];
       }));
@@ -369,68 +394,17 @@ class PostgresEngine {
   // there, everything is mirrored again and the names are read again.
   sync() {
     this.queue = this.queue.catch(() => {}).then(async () => {
-      const there = await this.pool.query("SELECT relname, oid::text AS id FROM pg_class WHERE relkind = 'r' AND relnamespace = current_schema()::regnamespace");
-      const ids = Object.fromEntries(there.rows.map((r) => [r.relname, r.id]));
-      if (Object.entries(this.filled).some(([base, id]) => ids[base] !== id)) this.forget();
-      const names = await this.mapping();
+      const { ids, names } = await this.current();
       const changed = Object.keys(this.ws.tables).filter((t) => names[t] && this.synced[t] !== this.ws.tableVersion[t]);
       if (!changed.length) return;
-      // The database has foreign keys (a stage's, and Dev's now). Replacing a table drops the rows that
-      // point at it, so every table that points at a replaced one is replaced with it, and the whole is
-      // done in the keys' own order: rows of the tables pointed at are removed last and put back first.
-      // This is the cascade, made here because the rows are all this engine's: it can never fail on a key.
-      const fks = (await this.pool.query(`SELECT c.relname AS child, p.relname AS parent FROM pg_constraint k
-        JOIN pg_class c ON c.oid = k.conrelid JOIN pg_class p ON p.oid = k.confrelid
-        WHERE k.contype = 'f' AND c.relnamespace = current_schema()::regnamespace AND c.oid <> p.oid`)).rows;
-      const tableOf = Object.fromEntries(Object.entries(names).filter(([, n]) => n).map(([t, n]) => [n.base, t]));
-      const inSet = new Set(changed);
-      for (let grew = true; grew;) {
-        grew = false;
-        for (const { child, parent } of fks) {
-          const c = tableOf[child], p = tableOf[parent];
-          if (c && p && inSet.has(p) && !inSet.has(c)) { inSet.add(c); grew = true; }
-        }
-      }
-      const stale = [];                                  // parents before children
-      for (const pending = new Set(inSet); pending.size;) {
-        const ready = [...pending].filter((t) => !fks.some(({ child, parent }) => tableOf[child] === t && tableOf[parent] && tableOf[parent] !== t && pending.has(tableOf[parent])));
-        const next = ready.length ? ready : [...pending].slice(0, 1);   // a cycle of keys: in the order given
-        for (const t of next) { stale.push(t); pending.delete(t); }
-      }
-      // Only the rows that differ are written: new rows inserted (tables pointed at first), changed rows updated, rows that are gone
-      // deleted (tables that point first), each found by the base table's primary key against what the database holds now. A write
-      // then touches only those rows, so the generated caches refill only what they reach (rulebook-to-postgres's narrowed refill).
-      // Until 2026-12-20 every table was emptied and filled again on every change: each change was a whole load of the database, every
-      // cache emptied and refilled, 45 s over a world of 1,025 (testing/scale/scale.test.mjs, testing/app/postgres-writes-what-changed.test.mjs).
-      // A table with no primary key (none is generated so, but the database is not ours to assume) is replaced whole, as before.
-      const ident = (c) => `"${c.replace(/"/g, '""')}"`;
-      const plan = stale.map((t) => {
-        const { base, baseCols, key, columns } = names[t];
-        const rows = this.ws.rows(t).map((row) => Object.fromEntries(Object.entries(baseCols).map(([f, c]) => [c, row[f] ?? null])));
-        const keyed = key && key.every((k) => Object.values(baseCols).includes(k));
-        return { t, base, rows, json: JSON.stringify(rows), key: keyed ? key : null, rest: keyed ? columns.filter((c) => !key.includes(c.name)) : null };
-      });
+      const stale = await this.inKeyOrder(changed, names);
+      const plan = this.planFor(stale, names, (t) => this.ws.rows(t));
       const client = await this.pool.connect();
       try {
         await client.query('BEGIN');
         const versions = {};
         for (const p of plan) versions[p.t] = this.ws.tableVersion[p.t];
-        const rowsOf = (p) => `json_populate_recordset(null::${p.base}, $1::json)`;
-        const same = (p, a, b) => p.key.map((k) => `${a}.${ident(k)} = ${b}.${ident(k)}`).join(' AND ');
-        for (const p of plan.filter((x) => x.key && x.rows.length)) {
-          await client.query(`INSERT INTO ${p.base} SELECT n.* FROM ${rowsOf(p)} n WHERE NOT EXISTS (SELECT 1 FROM ${p.base} b WHERE ${same(p, 'b', 'n')})`, [p.json]);
-          // (a column of a type with no equality, json, is compared as its text)
-          const cmp = (a) => p.rest.map((c) => `${a}.${ident(c.name)}${['json', 'xml', 'point'].includes(c.type) ? '::text' : ''}`).join(', ');
-          if (p.rest.length) await client.query(`UPDATE ${p.base} b SET (${p.rest.map((c) => ident(c.name)).join(', ')}) = ROW(${p.rest.map((c) => `n.${ident(c.name)}`).join(', ')})
-            FROM ${rowsOf(p)} n WHERE ${same(p, 'b', 'n')} AND ROW(${cmp('b')}) IS DISTINCT FROM ROW(${cmp('n')})`, [p.json]);
-        }
-        for (const p of [...plan].reverse()) {
-          // not TRUNCATE: a stage's app role may delete rows but is refused TRUNCATE ("permission denied for table")
-          if (!p.key) await client.query(`DELETE FROM ${p.base}`);
-          else await client.query(`DELETE FROM ${p.base} b WHERE NOT EXISTS (SELECT 1 FROM ${rowsOf(p)} n WHERE ${same(p, 'b', 'n')})`,
-            [JSON.stringify(p.rows.map((r) => Object.fromEntries(p.key.map((k) => [k, r[k]]))))]);
-        }
-        for (const p of plan.filter((x) => !x.key && x.rows.length)) await client.query(`INSERT INTO ${p.base} SELECT * FROM ${rowsOf(p)}`, [p.json]);
+        await this.writePlan(client, plan);
         await client.query('COMMIT');
         Object.assign(this.synced, versions);
         for (const t of stale) this.filled[names[t].base] = ids[names[t].base];
@@ -444,6 +418,110 @@ class PostgresEngine {
     return this.queue;
   }
 
+  // Rows that are not the live ones (HermiT's self links stated on a scratch copy, lib/owl.mjs): written into the base tables inside a
+  // transaction, every view read in it, and the transaction rolled back. Nobody else ever sees those rows (a transaction's writes are its
+  // own until it commits, and this one never does), the live rows' mirror is as it was, and nothing is kept. In this engine's turn, so no
+  // write of the live rows meets it half way. Only the tables whose rows are not the mirror's are written (a write to a table empties the
+  // generated caches that read it, and reading every view after writing every table took two minutes for her ten people), and only the
+  // views of `only` are read when it names them (the tables the caller reads; every view otherwise).
+  evaluateRows(data, { only = null } = {}) {
+    this.queue = this.queue.catch(() => {}).then(async () => {
+      const { names } = await this.current();
+      const tables = Object.keys(this.ws.tables).filter((t) => names[t]);
+      const differ = tables.filter((t) => this.synced[t] !== this.ws.tableVersion[t] || JSON.stringify(data[t] ?? []) !== JSON.stringify(this.ws.rows(t)));
+      const plan = this.planFor(await this.inKeyOrder(differ, names), names, (t) => data[t] ?? []);
+      const client = await this.pool.connect();
+      try {
+        await client.query('BEGIN');
+        await this.writePlan(client, plan);
+        // The generated caches refill when a transaction commits (a deferred trigger), and this one never does: the refill is run now, or every
+        // view read below computes without them (a minute and a half for her ten people, where the committed rows read in a quarter of a second).
+        await client.query('SET CONSTRAINTS ALL IMMEDIATE');
+        const now = nowOf(this.ws);
+        if (now != null) await client.query("SELECT set_config('erb.now', $1, true)", [now]);
+        const out = {};
+        for (const t of only ? tables.filter((x) => only.includes(x)) : tables) {
+          const cols = this.ws.table(t).fields.filter(inView).map((f) => `${ident(names[t].viewCols[f.name])} AS "${f.name}"`).join(', ');
+          out[t] = (await client.query(`SELECT ${cols} FROM ${names[t].view}`)).rows;
+        }
+        return out;
+      } finally {
+        await client.query('ROLLBACK').catch(() => {});
+        client.release();
+      }
+    });
+    return this.queue;
+  }
+
+  // The tables' names, read again when a build's database step or a reset made the tables anew (new ids): everything is then mirrored again.
+  async current() {
+    const there = await this.pool.query("SELECT relname, oid::text AS id FROM pg_class WHERE relkind = 'r' AND relnamespace = current_schema()::regnamespace");
+    const ids = Object.fromEntries(there.rows.map((r) => [r.relname, r.id]));
+    if (Object.entries(this.filled).some(([base, id]) => ids[base] !== id)) this.forget();
+    return { ids, names: await this.mapping() };
+  }
+
+  // The tables to write, in the keys' order.
+  // The database has foreign keys (a stage's, and Dev's now). Replacing a table drops the rows that
+  // point at it, so every table that points at a replaced one is replaced with it, and the whole is
+  // done in the keys' own order: rows of the tables pointed at are removed last and put back first.
+  // This is the cascade, made here because the rows are all this engine's: it can never fail on a key.
+  async inKeyOrder(changed, names) {
+    const fks = (await this.pool.query(`SELECT c.relname AS child, p.relname AS parent FROM pg_constraint k
+      JOIN pg_class c ON c.oid = k.conrelid JOIN pg_class p ON p.oid = k.confrelid
+      WHERE k.contype = 'f' AND c.relnamespace = current_schema()::regnamespace AND c.oid <> p.oid`)).rows;
+    const tableOf = Object.fromEntries(Object.entries(names).filter(([, n]) => n).map(([t, n]) => [n.base, t]));
+    const inSet = new Set(changed);
+    for (let grew = true; grew;) {
+      grew = false;
+      for (const { child, parent } of fks) {
+        const c = tableOf[child], p = tableOf[parent];
+        if (c && p && inSet.has(p) && !inSet.has(c)) { inSet.add(c); grew = true; }
+      }
+    }
+    const stale = [];                                  // parents before children
+    for (const pending = new Set(inSet); pending.size;) {
+      const ready = [...pending].filter((t) => !fks.some(({ child, parent }) => tableOf[child] === t && tableOf[parent] && tableOf[parent] !== t && pending.has(tableOf[parent])));
+      const next = ready.length ? ready : [...pending].slice(0, 1);   // a cycle of keys: in the order given
+      for (const t of next) { stale.push(t); pending.delete(t); }
+    }
+    return stale;
+  }
+
+  // Only the rows that differ are written: new rows inserted (tables pointed at first), changed rows updated, rows that are gone
+  // deleted (tables that point first), each found by the base table's primary key against what the database holds now. A write
+  // then touches only those rows, so the generated caches refill only what they reach (rulebook-to-postgres's narrowed refill).
+  // Until 2026-12-20 every table was emptied and filled again on every change: each change was a whole load of the database, every
+  // cache emptied and refilled, 45 s over a world of 1,025 (testing/scale/scale.test.mjs, testing/app/postgres-writes-what-changed.test.mjs).
+  // A table with no primary key (none is generated so, but the database is not ours to assume) is replaced whole, as before.
+  planFor(stale, names, rowsOfTable) {
+    return stale.map((t) => {
+      const { base, baseCols, key, columns } = names[t];
+      const rows = rowsOfTable(t).map((row) => Object.fromEntries(Object.entries(baseCols).map(([f, c]) => [c, row[f] ?? null])));
+      const keyed = key && key.every((k) => Object.values(baseCols).includes(k));
+      return { t, base, rows, json: JSON.stringify(rows), key: keyed ? key : null, rest: keyed ? columns.filter((c) => !key.includes(c.name)) : null };
+    });
+  }
+
+  async writePlan(client, plan) {
+    const rowsOf = (p) => `json_populate_recordset(null::${p.base}, $1::json)`;
+    const same = (p, a, b) => p.key.map((k) => `${a}.${ident(k)} = ${b}.${ident(k)}`).join(' AND ');
+    for (const p of plan.filter((x) => x.key && x.rows.length)) {
+      await client.query(`INSERT INTO ${p.base} SELECT n.* FROM ${rowsOf(p)} n WHERE NOT EXISTS (SELECT 1 FROM ${p.base} b WHERE ${same(p, 'b', 'n')})`, [p.json]);
+      // (a column of a type with no equality, json, is compared as its text)
+      const cmp = (a) => p.rest.map((c) => `${a}.${ident(c.name)}${['json', 'xml', 'point'].includes(c.type) ? '::text' : ''}`).join(', ');
+      if (p.rest.length) await client.query(`UPDATE ${p.base} b SET (${p.rest.map((c) => ident(c.name)).join(', ')}) = ROW(${p.rest.map((c) => `n.${ident(c.name)}`).join(', ')})
+        FROM ${rowsOf(p)} n WHERE ${same(p, 'b', 'n')} AND ROW(${cmp('b')}) IS DISTINCT FROM ROW(${cmp('n')})`, [p.json]);
+    }
+    for (const p of [...plan].reverse()) {
+      // not TRUNCATE: a stage's app role may delete rows but is refused TRUNCATE ("permission denied for table")
+      if (!p.key) await client.query(`DELETE FROM ${p.base}`);
+      else await client.query(`DELETE FROM ${p.base} b WHERE NOT EXISTS (SELECT 1 FROM ${rowsOf(p)} n WHERE ${same(p, 'b', 'n')})`,
+        [JSON.stringify(p.rows.map((r) => Object.fromEntries(p.key.map((k) => [k, r[k]]))))]);
+    }
+    for (const p of plan.filter((x) => !x.key && x.rows.length)) await client.query(`INSERT INTO ${p.base} SELECT * FROM ${rowsOf(p)}`, [p.json]);
+  }
+
   async read(tableName, fields, where) {
     const table = this.ws.table(tableName);
     await this.sync();
@@ -451,7 +529,8 @@ class PostgresEngine {
     if (!names) throw new Error(`The Postgres build has no view for ${tableName}`);
     const wanted = fields || table.fields.map((f) => f.name);
     for (const f of wanted) if (!table.byName[f]) throw new Error(`${tableName} has no field ${f}`);
-    const col = (f) => { if (!names.viewCols[f]) throw new Error(`${tableName}.${f} is no column of ${names.view}`); return names.viewCols[f]; };
+    // (a column is named as an identifier: a field called From is the column "from", which Postgres reads as a keyword when it is bare)
+    const col = (f) => { if (!names.viewCols[f]) throw new Error(`${tableName}.${f} is no column of ${names.view}`); return ident(names.viewCols[f]); };
     const params = [];
     const conditions = Object.entries(where || {}).map(([f, v]) => { params.push(v); return `${col(f)} = $${params.length}`; });
     // A closure field is asked of no column: its cell comes back blank (see inView).
@@ -482,7 +561,7 @@ class PostgresEngine {
     const read = async (query) => {
       for (const [name, table] of Object.entries(this.ws.tables)) {
         if (!names[name]) { out[name] = null; continue; }
-        const cols = table.fields.filter(inView).map((f) => `${names[name].viewCols[f.name]} AS "${f.name}"`).join(', ');
+        const cols = table.fields.filter(inView).map((f) => `${ident(names[name].viewCols[f.name])} AS "${f.name}"`).join(', ');
         out[name] = (await query(`SELECT ${cols} FROM ${names[name].view}`)).rows;
       }
     };
@@ -551,7 +630,11 @@ export function createEngines({ ws, projectDir, databaseUrl, engineRows = () => 
 
     // Every available engine's answers for the live rows, compared by the
     // conformance harness's own rule (orchestration/live_substrates.py compare).
-    async compare() {
+    // whole: every differing cell and every missing row, for whoever reads the answer cell by cell (the validator); a page's message shows the first of them.
+    // at: the instant the comparison is for, when the rows' holder pins one (a world whose clock runs: tables-engine.mjs). Each engine reads the pinned
+    // instant as it starts (ws.now), so it is set right before each is asked: a look at the world made meanwhile pins an instant of its own, and without
+    // this the engines asked after it answered for another second than the ones asked before (cells that read the clock "differed", 2026-12-24).
+    async compare({ whole = false, at = undefined } = {}) {
       const started = Date.now();
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'worlds-compare-'));
       try {
@@ -562,7 +645,9 @@ export function createEngines({ ws, projectDir, databaseUrl, engineRows = () => 
           const status = await engine.status();
           if (!status.ok) { skipped.push({ id: row.EngineId, label: row.Label, reason: status.reason }); continue; }
           const file = path.join(dir, `${row.EngineId}.json`);
-          fs.writeFileSync(file, JSON.stringify(await engine.answers()));
+          if (at !== undefined) ws.now = at;
+          const answering = engine.answers();          // (asked in the same breath as the instant is set: the engine reads it before it first waits)
+          fs.writeFileSync(file, JSON.stringify(await answering));
           // The engine's own time to compute these rows. answers() is often a cache read
           // (the page already computed them), so timing the call here would show that read.
           used.push({ id: row.EngineId, label: row.Label, ms: engine.lastMs });
@@ -574,7 +659,7 @@ export function createEngines({ ws, projectDir, databaseUrl, engineRows = () => 
         const result = JSON.parse(fs.readFileSync(outFile, 'utf8'));
         return {
           engines: used, skipped, cells: result.cells, differingCount: result.differing.length, missingRowCount: result.missingRows.length,
-          differing: result.differing.slice(0, 100), missingRows: result.missingRows.slice(0, 50), elapsedMs: Date.now() - started,
+          differing: whole ? result.differing : result.differing.slice(0, 100), missingRows: whole ? result.missingRows : result.missingRows.slice(0, 50), elapsedMs: Date.now() - started,
         };
       } finally {
         fs.rmSync(dir, { recursive: true, force: true });

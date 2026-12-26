@@ -393,6 +393,18 @@ export function erbRoundup(v, digits) {
     return vF(decimalRound(n.n, roundDigits(digits), true));
 }
 /** The oracle's ::integer cast on a field declared integer. */
+// VALUE(text): (text)::NUMERIC, as the Python oracle (erb_value) and Postgres read it: a blank is blank, a number is its value, and
+// text that is no number is an error.
+export function erbValue(v) {
+    if (v.k === KNull)
+        return v;
+    if (v.k === KStr && v.s.trim() === "")
+        return Null;
+    const n = toNumber(v);
+    if (n === null)
+        fail(`VALUE: ${pyStr(v)} is not a number`);
+    return n;
+}
 export function erbInteger(v) {
     if (v.k === KNull || v.k === KBool)
         return v;

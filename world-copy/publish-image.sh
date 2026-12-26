@@ -13,5 +13,12 @@ command -v docker >/dev/null 2>&1 || { echo "docker was not found on PATH" >&2; 
 command -v cpln >/dev/null 2>&1 || { echo "cpln was not found on PATH" >&2; exit 1; }
 cpln image docker-login --org "$ORG" >/dev/null
 cd "$PROJECT"
-docker buildx build --platform linux/amd64 -f world-copy/Dockerfile -t "$ORG.registry.cpln.io/southpark-town-copy:$TAG" --push .
+IMAGE="$ORG.registry.cpln.io/southpark-town-copy:$TAG"
+docker buildx build --platform linux/amd64 -f world-copy/Dockerfile -t "$IMAGE" --push .
+# The registry has the image now: give the disk back (owner, 2026-12-25, when the disk filled). Only this image, if the
+# build kept a copy (another session's may not be pushed yet), and Docker's build cache. Never fails the publish.
+if docker image inspect "$IMAGE" >/dev/null 2>&1; then
+  docker image rm "$IMAGE" >/dev/null 2>&1 && echo "removed this machine's copy of $IMAGE" >&2 || echo "could not remove the local copy of $IMAGE" >&2
+fi
+docker builder prune -af >/dev/null 2>&1 && echo "cleared Docker's build cache" >&2 || echo "docker builder prune failed; the cache stays" >&2
 echo "//image/southpark-town-copy:$TAG"

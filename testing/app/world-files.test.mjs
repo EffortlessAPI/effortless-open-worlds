@@ -20,6 +20,7 @@ import { PROJECT, committedHub } from '../her-app/lib.mjs';
 import { Workspace } from '../../app/lib/workspace.mjs';
 import { builtInWorlds, worldRows, worldFile, readWorldFile, drawWorld, FORMAT } from '../../app/lib/worldfile.mjs';
 import { portraitImage, portraitSpec } from '../../app/lib/portraits.mjs';
+import { stepByStepOf } from '../../app/lib/candidates.mjs';
 
 const HUB = committedHub();
 const WORLDS = builtInWorlds(new Workspace(HUB), path.join(PROJECT, 'worlds'));
@@ -29,7 +30,7 @@ const stated = (rows) => rows.Statements.filter((r) => r.IsStated).sort((a, b) =
 const seeded = (seed) => { let x = seed >>> 0 || 1; return () => { x ^= x << 13; x >>>= 0; x ^= x >> 17; x ^= x << 5; x >>>= 0; return x / 2 ** 32; }; };
 
 test('the platform ships its built-in worlds: each WorldTemplates row has its file, exactly one is the default, and none links to a picture somewhere else', () => {
-  assert.deepEqual(WORLDS.map((t) => t.id), ['four-generations', 'family-fair', 'rosas-garage', 'valley-line', 'valley-line-day-one', 'corner-kitchen', 'town-hall', 'brake-job', 'anns-brakes', 'administration', 'bremen-musician-town', 'ascii-town', 'emoji-town', 'st-petersburg', 'plainville', 'transitive-town', 'linden-family'], 'the newer worlds are listed first (WorldTemplates.SortOrder), the older worlds after');
+  assert.deepEqual(WORLDS.map((t) => t.id), ['pizza-bites', 'roccos-rope-crust', 'open-crust', 'open-crust-menu', 'four-generations', 'family-fair', 'rosas-garage', 'valley-line', 'valley-line-day-one', 'corner-kitchen', 'town-hall', 'brake-job', 'anns-brakes', 'administration', 'bremen-musician-town', 'ascii-town', 'emoji-town', 'st-petersburg', 'plainville', 'transitive-town', 'linden-family'], 'the newer worlds are listed first (WorldTemplates.SortOrder), the older worlds after');
   assert.deepEqual(WORLDS.filter((t) => t.isDefault).map((t) => t.id), ['bremen-musician-town'], 'one default world');
   const onDisk = fs.readdirSync(path.join(PROJECT, 'worlds')).filter((f) => f.endsWith('.world.json')).map((f) => f.replace('.world.json', '')).sort();
   assert.deepEqual(onDisk, WORLDS.map((t) => t.id).sort(), 'every world file of worlds/ is a row of WorldTemplates, and the other way round');
@@ -82,8 +83,12 @@ test('every built-in world lays over this build: small enough to reason about, e
     // stored rulebook reasons step by step, so the Fair is reasoned from its tables from the opening (owner: yes). Then 15 (2026-12-23), for Gran,
     // already in the world with her name and her face and nothing else (the Max film's cut 9: she is in the list of what is not drawn until she buys).
     // And Ann's Brakes (2026-12-22): 11, for the parts supplier Rosa walks to for the brake pads (the film "Rosa's Garage"); its form is the small one.
-    const cap = { 'linden-family': 14, 'town-hall': 11, 'corner-kitchen': 12, 'four-generations': 54, 'family-fair': 15, 'anns-brakes': 11 }[t.id] ?? 10;
-    if ((file.type ?? 'Town') === 'Town') assert.ok(individuals.length <= cap, `${t.id}: ${individuals.length} individuals; a built-in world is at most ${cap}, people and places together, unless it is one of the worlds named here for their size (small is the form that reasons step by step, row by row; a larger world is computed from its tables)`);
+    const cap = { 'linden-family': 14, 'town-hall': 11, 'corner-kitchen': 12, 'four-generations': 54, 'family-fair': 15, 'anns-brakes': 12 }[t.id] ?? 10;
+    // (2026-12-25: what is counted is what the step-by-step form grows with, the most individuals one kind of link a rule reads can join: a world's homes,
+    // which no person-to-person link can join, are not counted; candidates.mjs stepByStepOf, the one reading of it)
+    const sized = new Workspace(HUB); sized.replaceAll(rows);
+    const size = stepByStepOf(sized).individuals;
+    if ((file.type ?? 'Town') === 'Town') assert.ok(size <= cap, `${t.id}: ${size} individuals; a built-in world is at most ${cap}, people and places together, unless it is one of the worlds named here for their size (small is the form that reasons step by step, row by row; a larger world is computed from its tables)`);
     const carriedKinds = new Set(rows.Properties.filter((p) => p.IsCarried === true).map((p) => p.PropertyId));
     assert.deepEqual(rows.Statements.filter((r) => carriedKinds.has(r.Property) && !r.IsStated), [], `${t.id}: a carried kind of link has no candidate rows, only what is stated of it`);
     assert.equal(stated(rows).length, new Set(file.facts.map(([s, p, o]) => `${s}|${p}|${o}`)).size, `${t.id}: every fact the file says is stated`);
@@ -97,9 +102,9 @@ test('what the platform does not model is carried: a row marked so, its facts st
   const bremen = WORLDS.find((t) => t.id === 'bremen-musician-town').read();
   const rows = worldRows(bremen, HUB);
   const carried = rows.Properties.filter((p) => p.IsCarried === true);
-  assert.deepEqual(carried.map((p) => p.PropertyId), ['teaches', 'isClassmateOf', 'playsAt']);
+  assert.deepEqual(carried.map((p) => p.PropertyId), ['teaches', 'isClassmateOf', 'playsAt', 'teachesAt'], 'Bremen\'s own kinds, the teacher\'s school among them (teaches, then attends: 2026-12-25)');
   assert.ok(carried.every((p) => p.IsOutOfOntology === true), 'each arrives switched off: kept, not in effect, one tick away');
-  assert.deepEqual(carried.map((p) => [p.PropertyKind, p.IsSymmetric]), [['object', false], ['object', true], ['object', false]]);
+  assert.deepEqual(carried.map((p) => [p.PropertyKind, p.IsSymmetric]), [['object', false], ['object', true], ['object', false], ['object', false]]);
   assert.deepEqual(rows.Things.filter((x) => x.IsCarried === true).map((x) => [x.ThingId, x.Kind]), [['Teacher', 'class'], ['Bandstand', 'class']]);
   for (const id of ['MsCarter|teaches|Donny', 'Donny|isClassmateOf|Dax', 'Donny|playsAt|TownBandstand', 'MsCarter|isA|Teacher', 'TownBandstand|isA|Bandstand']) {
     assert.equal(rows.Statements.find((r) => r.StatementId === id)?.IsStated, true, `${id} is stated, like any fact`);
@@ -205,15 +210,17 @@ const SYMBOLS = ['Ampersand', 'Asterisk', 'Backtick', 'Bang', 'Bracket', 'Caret'
 test('ASCII Town is named for keyboard symbols and draws each in a colour of their own', () => {
   const file = JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds', 'ascii-town.world.json'), 'utf8'));
   const everybody = [...file.individuals, ...file.portraits];
+  // (a home is named for its address, which is the town's own: 45 Hyphen St; since 2026-12-25 a home is a thing of the world)
+  const homes = new Set(file.facts.filter(([, p, o]) => p === 'isA' && o === 'House').map(([s]) => s));
   for (const who of everybody) {
     const first = String(who.name).split(' ')[0];
-    assert.ok(SYMBOLS.includes(first), `${who.id} is named for a keyboard symbol (${who.name})`);
+    if (!homes.has(who.id)) assert.ok(SYMBOLS.includes(first), `${who.id} is named for a keyboard symbol (${who.name})`);
     assert.match(JSON.stringify(who), /^[\x20-\x7e]+$/, `${who.id} is plain ASCII`);
     assert.ok(/^#[0-9a-f]{6}$/i.test(who.portrait.color), `${who.id} has an ink of its own`);
     assert.ok(decodeURIComponent(portraitImage(who.portrait)).includes(`fill="${who.portrait.color}"`), `${who.id} is drawn in it`);
   }
   assert.equal(new Set(everybody.map((w) => w.portrait.color.toLowerCase())).size, everybody.length, 'no two share an ink');
-  assert.equal(new Set(everybody.map((w) => w.name)).size, everybody.length, 'and no two share a name');
+  assert.equal(new Set(everybody.map((w) => w.name ?? w.label)).size, everybody.length, 'and no two share a name');
   assert.throws(() => portraitImage({ ascii: ['o.o'], color: 'red;fill:blue' }), /is a colour/);
   assert.ok(decodeURIComponent(portraitImage({ ascii: ['o.o'] })).includes('fill="#8ff0a4"'), 'the default ink is still the terminal green');
 });

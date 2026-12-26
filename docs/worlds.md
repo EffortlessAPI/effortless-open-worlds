@@ -18,6 +18,7 @@ views it starts with. A type is declared in four places, and `testing/app/namesp
 | **Town** | People, families, schools, buildings, a street. The first type, and what the project was first built around. | `towns:` |
 | **Administration** | The platform itself as a world: which visualizers there are, which kinds of world each shows, the widgets and engines. An admin edits it like any other world, and the newest saved version is the catalog every page reads. | `admin:` |
 | **Process** | No street and no people as such: steps, the skills they need, what leads to what. | `process:` |
+| **Pizza** | Pizzas, their bases and their toppings, the topping classes as a tree, and the classes a pizza is worked out to be in. Made for people who know the pizza exercise from an OWL course. | `pizza:` |
 
 ## The worlds that come with it
 
@@ -37,9 +38,13 @@ idea; Four Generations is the one made to be large ([Worlds and versions](worlds
 | Rosa's Garage | Town | Two bays, two cars, their owners: who waits by which bay is a chain of two links, concluded. |
 | Family Fair | Town | Rides and stalls. Who is too short to ride alone (a child rides with a parent who goes through the height check with them), who is still riding, and when a ride ends are all concluded from formulas over the world's clock. |
 | The Valley Line | Town | Six stations and five pieces of track, each stated once: where a train can get is a transitive reach over symmetric track, and which station is a junction or the end of a line is a defined class. |
-| The Valley Line, day one | Town | The same railway on its opening morning, still to be built: two stations, one stretch, every rule off, and a train due out at 9:40 by the world's own clock. Grown one rule and one station at a time. |
+| The Valley Line, day one | Town | The same railway on its opening morning, still to be built: two stations, one stretch, every rule off, and a train due out at 9:00 by the world's own clock. Grown one rule and one station at a time. |
 | The Corner Kitchen | Town | Dishes, ingredients and suppliers: three chains, one over another. |
 | Town Hall | Town | An election day: wards, a council, a tied race, polls that close at three, and a sidewalk rule that passes only if its champion is elected. |
+| The Open Crust | Pizza | Two pizzas, four toppings, two bases and a sundae. Cheesy, meaty, spicy and interesting are worked out from what is on each pizza, and the margherita is not called vegetarian until somebody says those are all its toppings. |
+| The Open Crust, the whole menu | Pizza | The same pizzeria with eight pizzas and eighteen toppings: 34 individuals, reasoned from the world's tables. |
+| Pizza Bites | Pizza | Rocco's kitchen half an hour before lunch: three pizzas, each for somebody and promised for noon, four toppings, two bases. Vegetarian waits for a crust tied shut, and whether a pizza makes noon is worked out on the world's clock. 12 individuals. It grows into Rocco's Rope Crust. |
+| Rocco's Rope Crust | Pizza | Rocco's shop: eight pizzas with his rope crust, eighteen toppings, a deck oven that holds four, and the whole Pizza ontology. 35 individuals. |
 | A Brake Job | Process | Six steps of one repair and the skills each needs: "comes before" is concluded from "leads to". |
 | The Platform | Administration | The catalog of visualizers, widgets, stories and engines. |
 
@@ -49,7 +54,7 @@ such names out.
 
 ## A visualizer is a row of the catalog
 
-The twenty visualizers are individuals of class Visualizer in the Administration world. Each one states:
+The visualizers (twenty-six today) are individuals of class Visualizer in the Administration world. Each one states:
 
 - its page and where it is hosted (in the platform, or on another site);
 - what it reads (the facts, the tables, a form, a file);
@@ -61,14 +66,20 @@ in the world's file). The **+** after the last tab offers every view the world d
 added to any world. A view that cannot draw something lists it beside the picture as carried.
 
 **Pictures made for a kind of world:** Street, Board (any world, as lanes by class), Garage, Workflow, Fair,
-Railway, Kitchen, Family tree, Family map, Town hall, and one example hosted on another site.
+Railway, Kitchen, Family tree, Family map, Town hall, Pizzeria, and one example hosted on another site.
 
 The Workflow draws a step as done, ready or waiting because the world says so: Ready and Waiting are classes the world's own
 rules conclude (a step is ready when it is not done and no step before it is not done), on every engine, and the picture only
 shows the class a step is in. A world that defines neither shows no such state.
 
 **Standard views, on every world:** Graph, OWL and SHACL, LinkML, the Ontology editor, the Concept editor, the
-Postgres tables, the rulebook editor, Excel, Docs and Discuss.
+Postgres tables, the rulebook editor, Excel, Docs, Discuss and the HermiT validator.
+
+**The HermiT validator** is the one view that walks a world in the first person: one thing in the middle, the things
+it is linked to round it as doors, and on every line a mark for who vouches for it (stated; HermiT agrees; by
+the engines alone). It names no class and no property, so it shows any world of any type, and it is what the header's
+Ask HermiT opens on every page ([The tour](tour.md#the-hermit-validator)). Its parts (the point of view, the doors,
+the vouchers, the blanks, the questions, the cast) are widgets of the catalog like any picture's.
 
 Every picture reads one call, `GET /api/world`, which returns what holds, stated or concluded, and by which kind of
 rule. A picture changes the world with `POST /api/world/edit`, as an operation such as "state this fact". The terms
@@ -79,6 +90,49 @@ the facts: the Garage's customer waits by a bay because a rule concludes it, not
 page (`bridge.js`): it is handed the same answer as `GET /api/world` after every change, and its edits are the
 same operations, which the platform applies or refuses. `testing/app/hosted-visualizer.test.mjs` serves one from
 another site.
+
+## The Pizza worlds
+
+The Open Crust is for people who have taught or taken the pizza exercise of an OWL course. It is an invented pizzeria: its own menu,
+its own drawings, the same ideas. Each idea is a row of the world, and the **Pizzeria** draws what the world concludes from the rows.
+
+| The idea | Here |
+|---|---|
+| A class tree with disjoint siblings | Pizza topping, with sauce, cheese, vegetable (pepper under it), meat, fish, herb and fruit toppings. Siblings share no member. The tray is that tree. |
+| Inverse, sub-property, transitive | `hasTopping` and `hasBase` are kinds of `hasIngredient`, which is transitive. Each has its inverse. "Everything in it" under a pizza is concluded. |
+| Domain and range | Nobody states that anything is a pizza. `hasTopping` is said of a Pizza, and its other end is a Pizza topping. |
+| A value partition | Spiciness is Mild, Medium or Hot, and a topping has one. |
+| Some values from | A cheesy pizza has some cheese topping. A spicy pizza has some spicy topping, and a topping is spicy when its spiciness is Hot. |
+| A number restriction | An interesting pizza has at least three toppings. |
+| Has value | A real Italian pizza comes from Italy. |
+| A union | A vegetarian topping is a sauce, a cheese, a vegetable, a herb or a fruit topping. |
+| Only, and the closure axiom | A vegetarian pizza has only vegetarian toppings. The world says so of a pizza only once its crust is closed: the toppings stated are then all it has. |
+| A complement | A pizza that is not vegetarian is one the world can prove is not: it has a meat or a fish topping. A pizza with an open crust and no meat is neither. |
+| An unsatisfiable class | A cheesy vegetable topping would be a cheese topping and a vegetable topping at once. The world says nothing can be one. |
+| The domain trap | Drop a topping on the sundae. `hasTopping` makes it a Pizza, Pizza shares no member with Ice cream, and the world says it contradicts itself. |
+
+Three things are not in the exercise. A pizza's price is worked out from its base and its toppings. The oven runs on the world's
+clock: a pizza goes in at a moment, its base says how long it bakes, and the world works out when it is ready. And every class a pizza
+is in opens the explainer, which shows the rule and the values behind it down to what was stated.
+
+The small world has 12 individuals, which is the most the stored rulebook reasons step by step. The whole menu has 34 and is reasoned
+from its tables. They are one ontology in two sizes. **Class tree** shows either of them, or any other world, as its classes: who was
+stated to be in each, and who the rules put there.
+
+### Rocco's two worlds, and a world that grows
+
+Pizza Bites and Rocco's Rope Crust are one ontology at two sizes, made for a series about Rocco Greco, who makes pizza for his family and then opens a
+shop. Every pizza he makes has the edge of its crust twisted like a rope. That is a fact of the world (`crustEdge` is `rope`), and "Rocco's" is a class
+the world works out from it. The Pizzeria draws the rope on a pizza the world puts in that class. The rope's two ends are the closure: loose, with a gap
+between them, while the crust is open; tied in a knot once it is closed. Pressing the gap closes the crust.
+
+Pizza Bites adds a guest for each pizza and a time it is promised for. A pizza in the oven is on time or late by when it is ready. A pizza still on the
+counter cannot make its time once the last moment it could go in has passed, and the world says so when its clock gets there, with nothing touched. A
+pizza for a vegetarian guest that is proven not vegetarian is wrong for its guest.
+
+A person can build on Pizza Bites and then grow it into the shop from the gear: every class, kind of fact, axiom, definition and individual the shop has
+and the kitchen lacks comes in as one change, and everything the kitchen had stays as it was. `worlds/README.md`, "Growing a world", says what has to
+agree for a world to grow, and it works for any two worlds of one type.
 
 ## Values worked out by a formula, and the world's clock
 

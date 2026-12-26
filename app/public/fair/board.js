@@ -9,7 +9,8 @@
 // and how many are of each, the rules, the kinds of fact).
 //
 // It adds nothing up and works nothing out: every value is one the world gives (a derived value of a ride, a person, a turn, a stand or the fairground; a
-// class's member count on the world's one row), marked for the explainer with where it is held and titled with its formula. It only writes them for a
+// class's member count on the world's one row), titled with its formula, and a worked-out one wears the explainer's i after it (`why`, the page's: the mark
+// of dropfact.js whyIcon on the cell of the world's tables that holds the value; never a mark on the value itself, into which the explainer would write its glyph). It only writes them for a
 // person: a moment as a 12-hour time ("3:00:05 PM"), a length as "15 s" or "1 min 30 s", a moment against the world's now as "2 min ago" (the world's own
 // seconds since, where it has them), a blank as a dash (never 0 for not known), all by the app's one time-words module. Which of a turn's stages are behind
 // it, the one it is in and the ones ahead is the stage the world says, in the order the stages run. A row or a name clicked is picked, the same pick as the
@@ -42,7 +43,7 @@ export function valueText({ property, datatype, label, value, now, words }) {
 // A label without the unit the value now carries ("average wait (seconds)" beside "6 s" reads "average wait").
 const short = (text) => String(text ?? '').replace(/\s*\((seconds|cm)\)\s*$/, '').replace(/, 0 where it states none$/, '');
 
-export function makeBoard({ root, words, onPick, heldBy = () => [] }) {
+export function makeBoard({ root, words, onPick, heldBy = () => [], why = () => '' }) {
   let view = null, plan = null, lookedAt = 0, html = '';
   root.addEventListener('click', (e) => {
     const el = e.target.closest?.('[data-pick]');
@@ -59,13 +60,14 @@ export function makeBoard({ root, words, onPick, heldBy = () => [] }) {
   const raw = (id, property) => view.values.filter((v) => v.individual === id && v.property === property).pop() ?? null;
   const now = () => view.clock?.now ?? null;
   const shown = (property, value) => valueText({ property, datatype: prop(property)?.Datatype, label: label(property), value, now: now(), words });
-  // A value of the world, marked for the explainer (where it is held) and titled with its name and formula; a dash when the world says none.
+  // A value of the world, titled with its name and formula; a dash when the world says none. One the world worked out has the explainer's i after it (where
+  // it is held): a press on the i opens the rule and this row's values, down to what was stated.
   const cell = (id, property, { cls = '', text = null } = {}) => {
     const v = raw(id, property);
     const formula = prop(property)?.ValueFormula;
     const title = `${label(property)}${formula ? ` ${formula}` : ''}`;
-    const mark = v?.at ? ` data-er-dag="${esc(v.at.table)}.${esc(v.at.field)}" data-er-row="${esc(v.at.key)}"` : '';
-    return `<span class="v${cls ? ` ${cls}` : ''}${v && v.value !== '' && v.value != null ? '' : ' none'}" data-value="${esc(id)}|${esc(property)}"${mark} title="${esc(title)}">${esc(text ?? shown(property, v?.value))}</span>`;
+    const value = `<span class="v${cls ? ` ${cls}` : ''}${v && v.value !== '' && v.value != null ? '' : ' none'}" data-value="${esc(id)}|${esc(property)}" title="${esc(title)}">${esc(text ?? shown(property, v?.value))}</span>`;
+    return v?.at ? `<span class="marked">${value}${why(v.at)}</span>` : value;      // (the value and its i stay on one line, wherever the value stands)
   };
   const has = (id, property) => { const v = raw(id, property); return v != null && v.value != null && v.value !== ''; };
   const num = (id, property) => { const v = Number(raw(id, property)?.value); return Number.isFinite(v) ? v : null; };

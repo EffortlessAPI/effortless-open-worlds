@@ -45,6 +45,31 @@ function catalogFile(ws, worldsDir) {
   return worlds[0].read();
 }
 
+// The catalog an admin saved, as it reads on today's platform (owner, 2026-12-25: "the pizza ontology doesn't load": the catalog was the admin's The Platform
+// as begun on 2026-12-21, and a type of world shipped after that day was in no catalog). The catalog is the built-in one as it is TODAY with what the admin
+// CHANGED laid over it: what their saved version says that the version their world was begun from (its version 1, the built-in catalog of that day) does
+// not, and what it no longer says. So a type, a visualizer or a widget the platform ships later is in the catalog, and a fact the admin took away stays away
+// though the built-in catalog states it. Each part of the file is merged by its items: a fact by what it says, an individual or a row by its id; a part that
+// is no list (rules, settings, picture) is the saved one when the admin changed it, else today's.
+const itemKey = (x) => (x && typeof x === 'object' && !Array.isArray(x) && ('id' in x || 'ClassDefinitionId' in x) ? `id:${x.id ?? x.ClassDefinitionId}` : JSON.stringify(x));
+export function catalogOverBuiltIn(builtIn, began, saved) {
+  const out = { ...builtIn };
+  for (const part of new Set([...Object.keys(builtIn), ...Object.keys(saved), ...Object.keys(began)])) {
+    const today = builtIn[part], then = began[part], now = saved[part];
+    if (!Array.isArray(today) && !Array.isArray(then) && !Array.isArray(now)) {
+      if (JSON.stringify(now) !== JSON.stringify(then)) { if (now === undefined) delete out[part]; else out[part] = now; }
+      continue;
+    }
+    const was = new Map((then ?? []).map((x) => [itemKey(x), x])), is = new Map((now ?? []).map((x) => [itemKey(x), x]));
+    const gone = new Set([...was.keys()].filter((k) => !is.has(k)));
+    const changed = new Map([...is].filter(([k, x]) => !was.has(k) || JSON.stringify(was.get(k)) !== JSON.stringify(x)));
+    const kept = (today ?? []).filter((x) => !gone.has(itemKey(x))).map((x) => changed.get(itemKey(x)) ?? x);
+    const there = new Set(kept.map(itemKey));
+    out[part] = [...kept, ...[...changed].filter(([k]) => !there.has(k)).map(([, x]) => x)];
+  }
+  return out;
+}
+
 // The visualizers a world of one type is shown in (each states `shows <type>`), the one the type opens in first: the catalog states
 // `<type> opensIn <visualizer>` of every type of world (a Process opens in the Workflow, a Town in the Street). Stop 1 has a tab for each, in this order.
 export function visualizersFor(ws, worldsDir, type, { file: given } = {}) {

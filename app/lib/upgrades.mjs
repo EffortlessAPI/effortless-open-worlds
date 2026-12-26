@@ -53,6 +53,104 @@ export const UPGRADES = [
   },
 ];
 
+// A person's address of before, as the home it is now: one House a text names, whatever its case and spacing (the same words were one house), with the
+// number it begins with and the street that follows (an address that begins with no number is a house with none, on the street it names).
+export function homeOfAddress(text) {
+  const label = String(text).trim().replace(/\s+/g, ' ');
+  const found = /^(\d+)\s+(.+)$/.exec(label), number = found ? Number(found[1]) : null, street = found ? found[2] : label;
+  const id = `Home${number ?? ''}${street.replace(/[^A-Za-z0-9]+/g, ' ').trim().split(' ').map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join('')}`;
+  return { key: label.toLowerCase(), id: /^[A-Za-z]/.test(id) ? id : `Home${id}`, label, number, street };
+}
+// The kinds of fact a world with homes holds (a world that had addresses keeps them in its ontology): its homes, and the rules that conclude where people live.
+export const HOME_KINDS = ['hasHome', 'livesAt', 'keepsHouseAt', 'spouseHome', 'parentHome', 'houseNumber', 'onStreet'];
+
+UPGRADES.push({
+  since: '2026-12-25',
+  what: 'a home is a thing of the world: a person\'s address (has address, a text of the person) is a House they have home, with its number and street (has house number, is on street); people who said the same words have one home',
+  // A saved world's rows: each address a House individual (after the world's last individual), its facts stated, and each person's has home in place of their address.
+  apply(rows) {
+    const statements = rows.Statements ?? [], said = statements.filter((s) => s.Property === 'hasAddress');
+    if (!said.length && !(rows.Properties ?? []).some((p) => p.PropertyId === 'hasAddress')) return rows;
+    const current = new Map();
+    for (const s of said) if (s.IsStated === true && s.ObjectValue != null && String(s.ObjectValue).trim() && (!current.has(s.Subject) || (s.ActivationSeq ?? 0) > (current.get(s.Subject).ActivationSeq ?? 0))) current.set(s.Subject, s);
+    const homes = new Map();
+    for (const s of current.values()) { const h = homeOfAddress(s.ObjectValue); if (!homes.has(h.key)) homes.set(h.key, h); }
+    const things = rows.Things ?? [], fields = Object.keys(things[0] ?? { ThingId: null, Label: null, Kind: null, SortOrder: null });
+    let order = Math.max(0, ...things.map((t) => Number(t.SortOrder) || 0));
+    for (const h of homes.values()) if (!things.some((t) => t.ThingId === h.id)) things.push({ ...Object.fromEntries(fields.map((f) => [f, null])), ThingId: h.id, Label: h.label, Kind: 'individual', SortOrder: ++order, IsCarried: false });
+    const graph = statements[0]?.Graph ?? 'world', template = Object.fromEntries(Object.keys(statements[0] ?? {}).map((f) => [f, null]));
+    let seq = Math.max(0, ...statements.map((s) => Number(s.ActivationSeq) || 0)), sort = Math.max(0, ...statements.map((s) => Number(s.SortOrder) || 0));
+    const fact = (subject, property, object, value, like = null) => {
+      const s = { ...template, Graph: graph, Subject: subject, Property: property, ObjectThing: object, ObjectValue: value == null ? null : String(value), IsListed: true, IsBuiltIn: like?.IsBuiltIn ?? false, IsDetail: false, IsStated: true,
+        ActivationSeq: like?.ActivationSeq ?? ++seq, SortOrder: like?.SortOrder ?? ++sort };
+      s.StatementId = statementId(s);
+      return s;
+    };
+    const kept = statements.filter((s) => s.Property !== 'hasAddress');
+    for (const h of homes.values()) kept.push(fact(h.id, 'isA', 'House'), ...(h.number != null ? [fact(h.id, 'houseNumber', null, h.number)] : []), fact(h.id, 'onStreet', null, h.street));
+    for (const [who, s] of current) kept.push(fact(who, 'hasHome', homeOfAddress(s.ObjectValue).id, null, s));
+    rows.Statements = kept;
+    if (rows.Properties) {
+      rows.Properties = rows.Properties.filter((p) => p.PropertyId !== 'hasAddress');
+      for (const p of rows.Properties) if (HOME_KINDS.includes(p.PropertyId)) p.IsOutOfOntology = false;
+    }
+    return rows;
+  },
+  // A world file of before (its facts say has address): the same, said as a file's individuals and facts, with its homes' kinds in the world.
+  file(file) {
+    const facts = Array.isArray(file.facts) ? file.facts : [];
+    if (!facts.some((f) => Array.isArray(f) && f[1] === 'hasAddress')) return file;
+    const current = new Map();
+    for (const f of facts) if (f[1] === 'hasAddress' && f[2] != null && String(f[2]).trim()) current.set(f[0], f[2]);
+    const homes = new Map();
+    for (const text of current.values()) { const h = homeOfAddress(text); if (!homes.has(h.key)) homes.set(h.key, h); }
+    const individuals = [...(file.individuals ?? [])], ids = new Set(individuals.map((i) => i.id));
+    for (const h of homes.values()) if (!ids.has(h.id)) individuals.push({ id: h.id, label: h.label });
+    const out = [];
+    let placed = false;
+    for (const f of facts) {
+      if (f[1] !== 'hasAddress') { out.push(f); continue; }
+      if (placed) continue;
+      placed = true;
+      for (const h of homes.values()) out.push([h.id, 'isA', 'House'], ...(h.number != null ? [[h.id, 'houseNumber', h.number]] : []), [h.id, 'onStreet', h.street]);
+      for (const [who, text] of current) out.push([who, 'hasHome', homeOfAddress(text).id]);
+    }
+    const uses = { ...(file.uses ?? {}) };
+    for (const k of ['livesAt', 'keepsHouseAt', 'spouseHome', 'parentHome']) if (uses[k] !== false) uses[k] = true;
+    return { ...file, individuals, facts: out, uses };
+  },
+});
+
+// The garage worlds' terms are in the garages namespace (2026-12-25; owner: a domain's terms are minted in a namespace of the domain, never in towns). A garage is a
+// world of type Garages; one saved before says it is a Town (its terms were towns:<term>). The ids of a term never changed, only the namespace the world's type gives them, so
+// a saved world's rows are brought level by the type its world row says (and the namespace rows of its __meta__, when it kept them).
+export const GARAGE_WORLDS = ['rosas-garage', 'anns-brakes'];
+const GARAGES_NS = 'https://effortlessapi.github.io/effortless-open-worlds/ns/garages#';
+UPGRADES.push({
+  since: '2026-12-25',
+  what: 'a garage is a world of type Garages and its terms are garages:<term> (they were towns:<term>, the world a Town)',
+  apply(rows) {
+    for (const g of rows.Graphs ?? []) {
+      if (GARAGE_WORLDS.includes(g.WorldId) && (!g.WorldType || g.WorldType === 'Town')) {
+        g.WorldType = 'Garages';
+        for (const m of rows.__meta__ ?? []) {
+          if (m.MetaKey === 'model_namespace') m.StringValue = GARAGES_NS;
+          if (m.MetaKey === 'model_iri') m.StringValue = GARAGES_NS.replace(/#$/, '');
+          if (m.MetaKey === 'model_prefix') m.StringValue = 'garages';
+        }
+      }
+    }
+    return rows;
+  },
+  file(file) {
+    return GARAGE_WORLDS.includes(file.id) && (!file.type || file.type === 'Town') ? { ...file, type: 'Garages' } : file;
+  },
+});
+
 export function upgraded(rows) {
   return UPGRADES.reduce((r, u) => u.apply(r), rows);
+}
+// A world file of before, in today's words: the upgrades that say how a file of their time says what they upgrade (an entry's `file`), in order.
+export function upgradedFile(file) {
+  return UPGRADES.reduce((f, u) => (u.file ? u.file(f) : f), file);
 }

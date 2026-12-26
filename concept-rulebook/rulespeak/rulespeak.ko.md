@@ -19,15 +19,16 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Is Carried | 정의된 속성입니다. | _For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals._ |
 | Is Out of Ontology | 정의된 속성입니다. | _For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals._ |
 | Badge | 정의된 속성입니다. | _For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals._ |
+| Closed Properties | 정의된 속성입니다. | _For an individual: the PropertyIds, separated by ', ', of the kinds of link whose facts stated of it are all it has (a closure: these are all of this pizza's toppings). An open world concludes "only" (a definition's AllValuesFrom) and "none" of an individual only where this is said; a link of such a kind that holds of it and that nobody stated is a contradiction. In OWL the individual is typed "the property only to these", the values stated. Blank: it may have more than is said. Blank for classes._ |
 
 <details open>
 <summary>예시 데이터</summary>
 
-| Label | Sort Order | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge |
-|---|---|---|---|---|---|---|
-| Otto | 1 | — | — | false | — | — |
-| Martin | 2 | — | — | false | — | — |
-| Clara | 3 | — | — | false | — | — |
+| Label | Sort Order | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge | Closed Properties |
+|---|---|---|---|---|---|---|---|
+| Otto | 1 | — | — | false | — | — | — |
+| Martin | 2 | — | — | false | — | — | — |
+| Clara | 3 | — | — | false | — | — | — |
 
 </details>
 
@@ -37,17 +38,16 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Thing | 정의된 속성입니다. | _The individual's row in Things._ |
 | Is Asserted | 정의된 속성입니다. | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
 | has Favorite Color | 정의된 속성입니다. | _has favorite color: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
-| has Address | 정의된 속성입니다. | _has address: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 | is Juggler | 정의된 속성입니다. | _is juggler: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>예시 데이터</summary>
 
-| Is Asserted | has Favorite Color | has Address | is Juggler |
-|---|---|---|---|
-| false | — | 14 Old Mill Rd | — |
-| false | — | 12 Old Mill Rd | — |
-| false | — | 12 Old Mill Rd | — |
+| Is Asserted | has Favorite Color | is Juggler |
+|---|---|---|
+| false | — | — |
+| false | — | — |
+| false | — | — |
 
 </details>
 
@@ -88,6 +88,25 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | false | 3 | — |
 | false | 3 | — |
 | false | 3 | — |
+
+</details>
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **House** | The class House: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | 정의된 속성입니다. | _The individual's row in Things._ |
+| Is Asserted | 정의된 속성입니다. | _True when a fact states it is a House. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| house Number | 정의된 속성입니다. | _has house number: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| on Street | 정의된 속성입니다. | _is on street: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+
+<details open>
+<summary>예시 데이터</summary>
+
+| Is Asserted | house Number | on Street |
+|---|---|---|
+| true | 14 | Old Mill Rd |
+| true | 12 | Old Mill Rd |
+| true | 16 | Old Mill Rd |
 
 </details>
 
@@ -171,6 +190,30 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | 용어 | 설명 | 부연 설명 |
 |------|-------------|-------------------|
+| **has Home** | has home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | 정의된 속성입니다. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | 정의된 속성입니다. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **lives At** | lives at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | 정의된 속성입니다. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | 정의된 속성입니다. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **keeps House At** | keeps house at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | 정의된 속성입니다. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | 정의된 속성입니다. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **parent Home** | lives at a parent's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | 정의된 속성입니다. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | 정의된 속성입니다. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
 | **teach** | teaches: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | 정의된 속성입니다. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | 정의된 속성입니다. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -184,6 +227,18 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | 용어 | 설명 | 부연 설명 |
 |------|-------------|-------------------|
 | **plays At** | plays at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | 정의된 속성입니다. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | 정의된 속성입니다. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **teaches At** | teaches at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | 정의된 속성입니다. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | 정의된 속성입니다. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **spouse Home** | lives at their spouse's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | 정의된 속성입니다. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | 정의된 속성입니다. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -226,6 +281,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Is Carried | 정의된 속성입니다. | _For a class: For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. For a property: A kind of fact a world brought with it that the platform does not model: no rule, no table of the world model and no drawing of the street is about it. It arrives out of the world's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the world when the world is exported. Blank or false for a kind of fact the platform has._ |
 | Is Out of Ontology | 정의된 속성입니다. | _For a class: For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals. For a property: The property has been taken out of this world's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
 | Badge | 정의된 속성입니다. | _For a class: For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals._ |
+| Closed Properties | 정의된 속성입니다. | _For a class: For an individual: the PropertyIds, separated by ', ', of the kinds of link whose facts stated of it are all it has (a closure: these are all of this pizza's toppings). An open world concludes "only" (a definition's AllValuesFrom) and "none" of an individual only where this is said; a link of such a kind that holds of it and that nobody stated is a contradiction. In OWL the individual is typed "the property only to these", the values stated. Blank: it may have more than is said. Blank for classes._ |
 | Is User Addable | 정의된 속성입니다. | _For a property: Offered in the page's Add fact form._ |
 | Is Symmetric | 정의된 속성입니다. | _For a property: The symmetric rule makes this link true in both directions._ |
 | Is Transitive | 정의된 속성입니다. | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
@@ -243,15 +299,16 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Sub Property of | 정의된 속성입니다. | _The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '._ |
 | Chain First | 정의된 속성입니다. | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | 정의된 속성입니다. | _The chain's second link. Set together with ChainFirst._ |
+| Chain From | 정의된 속성입니다. | _With ChainFirst (and ChainSecond, or alone for a chain of one link), the class the chain is from: the chain holds only where the individual it begins at is a member of this class (OWL: the chain's first link is the class's own property of being itself, owl:hasSelf)._ |
 
 <details open>
 <summary>예시 데이터</summary>
 
-| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge | Is User Addable | Is Symmetric | Is Transitive | Pick Group | Inverse Wording | Lineage | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge | Closed Properties | Is User Addable | Is Symmetric | Is Transitive | Pick Group | Inverse Wording | Lineage | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Chain From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -286,15 +343,16 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Chain First | 정의된 속성입니다. | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | 정의된 속성입니다. | _The chain's second link. Set together with ChainFirst._ |
 | Disjoint With | 정의된 속성입니다. | _Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '._ |
+| Chain From | 정의된 속성입니다. | _With ChainFirst (and ChainSecond, or alone for a chain of one link), the class the chain is from: the chain holds only where the individual it begins at is a member of this class (OWL: the chain's first link is the class's own property of being itself, owl:hasSelf)._ |
 
 <details open>
 <summary>예시 데이터</summary>
 
-| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With | Chain From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -305,6 +363,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 - **building** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **school** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **student** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
+- **house** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **teacher** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **bandstand** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **is parent of** 레코드는 **person** 레코드를 정확히 하나 참조합니다
@@ -315,12 +374,23 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 - **attend** 레코드는 **student** 레코드를 정확히 하나 참조합니다
 - **attend** 레코드는 **school** 레코드를 정확히 하나 참조합니다
 - **is grandparent of** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
-- **is ancestor of** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
+- **is ancestor of** 레코드는 **person** 레코드를 정확히 하나 참조합니다
 - **is sibling of** 레코드는 **person** 레코드를 정확히 하나 참조합니다
 - **is sibling of** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
+- **has home** 레코드는 **person** 레코드를 정확히 하나 참조합니다
+- **has home** 레코드는 **house** 레코드를 정확히 하나 참조합니다
+- **lives at** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
+- **lives at** 레코드는 **house** 레코드를 정확히 하나 참조합니다
+- **keeps house at** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
+- **keeps house at** 레코드는 **house** 레코드를 정확히 하나 참조합니다
+- **parent home** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
+- **parent home** 레코드는 **house** 레코드를 정확히 하나 참조합니다
 - **teach** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **is classmate of** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
 - **plays at** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
+- **teaches at** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
+- **spouse home** 레코드는 **thing** 레코드를 정확히 하나 참조합니다
+- **spouse home** 레코드는 **house** 레코드를 정확히 하나 참조합니다
 - **ERB table** 레코드는 **ERB table** 레코드를 하나 참조할 수 있습니다
 - **ERB table** 레코드는 **portrait** 레코드를 하나 참조할 수 있습니다
 - **ERB field** 레코드는 **ERB table** 레코드를 하나 참조할 수 있습니다
@@ -343,6 +413,8 @@ Constraints 테이블에서 도출되며, 각 의미적 규칙은 룰북이 이�
 - ‘school’ 레코드는 해당 레코드가 ‘asserted’에 해당하는지 여부를 기록**해야 합니다**.
 - ‘student’ 레코드는 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘student’ 레코드는 해당 레코드가 ‘asserted’에 해당하는지 여부를 기록**해야 합니다**.
+- ‘house’ 레코드는 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘house’ 레코드는 해당 레코드가 ‘asserted’에 해당하는지 여부를 기록**해야 합니다**.
 - ‘teacher’ 레코드는 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘teacher’ 레코드는 해당 레코드가 ‘asserted’에 해당하는지 여부를 기록**해야 합니다**.
 - ‘bandstand’ 레코드는 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
@@ -359,16 +431,28 @@ Constraints 테이블에서 도출되며, 각 의미적 규칙은 룰북이 이�
 - ‘attend’ 레코드는 ‘object’ 필드를 통해 ‘school’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘is grandparent of’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘is grandparent of’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
-- ‘is ancestor of’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
-- ‘is ancestor of’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘is ancestor of’ 레코드는 ‘subject’ 필드를 통해 ‘person’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘is ancestor of’ 레코드는 ‘object’ 필드를 통해 ‘person’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘is sibling of’ 레코드는 ‘subject’ 필드를 통해 ‘person’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘is sibling of’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘has home’ 레코드는 ‘subject’ 필드를 통해 ‘person’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘has home’ 레코드는 ‘object’ 필드를 통해 ‘house’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘lives at’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘lives at’ 레코드는 ‘object’ 필드를 통해 ‘house’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘keeps house at’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘keeps house at’ 레코드는 ‘object’ 필드를 통해 ‘house’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘parent home’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘parent home’ 레코드는 ‘object’ 필드를 통해 ‘house’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘teach’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘teach’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘is classmate of’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘is classmate of’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘plays at’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘plays at’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘teaches at’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘teaches at’ 레코드는 ‘object’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘spouse home’ 레코드는 ‘subject’ 필드를 통해 ‘thing’ 레코드를 정확히 하나 참조**해야 합니다**.
+- ‘spouse home’ 레코드는 ‘object’ 필드를 통해 ‘house’ 레코드를 정확히 하나 참조**해야 합니다**.
 - ‘portrait’ 레코드는 ‘display name’, ‘page’, ‘image’ 및 ‘sort order’ 값을 포함**해야 합니다**.
 
 ## 4 정의 규칙

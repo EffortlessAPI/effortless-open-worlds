@@ -1,0 +1,112 @@
+# The Pizza worlds, the Pizzeria and the Class tree
+
+> Written 2026-12-25, the day they were built. Owner, 2026-12-25: "do it up right ... this visualizer can be kind of a flagship visualizer. Really
+> target it directly at people who have either taught, or learned through exploring this ontology. We can really push it. We don't need lots of
+> different time based rules - there can be some (obviously) - like cook times - but we can have the viewer have detailed widgets for anything
+> related to the ontology, and each time we add a new thing, the ontology will grow. It will hopefully be a VERY sophisticated ontology - with
+> potentially multiple visualizers - and it should be able to start small, but knock the socks off of any existing pizza ontology type of framework."
+
+## What was decided, and why
+
+- **Its own type of world, `Pizza`, in its own namespace** (`ns/pizza#`, prefix `pizza`): a domain's terms live in a namespace of the domain
+  (`CLAUDE.md`). The type is declared in the four places `docs/worlds.md` lists, and `testing/app/namespaces.test.mjs` holds them level.
+- **An invented pizzeria, The Open Crust.** The names of pizzas and toppings are ordinary food words, the house pizzas are its own (the Firecracker,
+  the Garden Party, the Cheeseboard, Harbour Lights, the Butcher's Block, the Postcard, the Plain Crust), and every picture is a drawing made for the
+  world (`{ "svg": ... }` portraits: a slice of pepperoni, a ring of jalapeño, a leaf of basil). Nothing is copied from the pizza ontology people know
+  from OWL courses: no class list, no comment, no prose. The world covers the same ideas, in this platform's own terms.
+- **Toppings are individuals.** In the tutorial a topping is a class and a pizza is a class with restrictions. Here a world is individuals and facts:
+  Mozzarella is one individual, stated to be a cheese topping, and every pizza that has it links to it (as the Kitchen's dishes share an ingredient).
+  The topping classes are still a tree with disjoint siblings, and that is where the lessons are.
+- **Two worlds.** The Open Crust (`worlds/open-crust.world.json`) has 12 individuals, the most the stored rulebook reasons step by step
+  (`__meta__` `step-by-step-reasoning-up-to`), so it has candidate rows and rounds for every class a rule could put somebody in. That is where the
+  ice cream trap lives: has topping's domain makes the sundae a Pizza, and Pizza shares no member with Ice cream. The whole menu
+  (`open-crust-menu.world.json`, 34 individuals) is past that size and is reasoned from its tables. One ontology, two sizes: the classes, the kinds of
+  fact, the axioms and the definitions are the same in both files.
+- **The open-world lesson is the centre.** A pizza with no meat stated is not vegetarian. It is vegetarian once its toppings are closed (the
+  platform's closure, `closed: [[pizza, "hasTopping"]]` in a world file, `{ op: 'close' }` as a change) and every topping is a vegetarian topping.
+  `VegetarianTopping` is a union, `VegetarianPizza` is "has topping only vegetarian toppings", `NonVegetarianPizza` is the open world's complement
+  of it (proven not vegetarian: one meat or fish topping is enough, crust open or not). The Plain Crust has no topping and a closed crust, and is
+  vegetarian. The Garden Party has only vegetables and an open crust, and is neither.
+
+## The Pizzeria (`app/public/pizzeria/`)
+
+Laid out in HTML, phones first (one column at 360 px, two from 860 px), with an SVG for each pizza. `plan.js` is pure: the world's answer and the
+catalog's bindings in, the plan out. It names no class and no kind of fact.
+
+- **A pizza from above.** The base under it (thin, deep in its pan, or a dashed circle that says no base is stated), then what spreads (a value,
+  `spreadsAs`, gives the colour; a member of the sauce class covers the base, anything else lies in melted patches), then the pieces of each other
+  topping: the topping's own portrait, scattered by a seed of the pizza's and the topping's ids (`scatter` in `plan.js`), so a pizza looks the same
+  every time it is drawn. A topping that is new lands on the pizza.
+- **The crust is the closure.** Open, it is in pieces with gaps and a dashed edge. Closed, it is whole. The button under the pizza says which, and
+  changes it. Beside it stands the one badge that waits for it: Vegetarian (only when the world says so), Not vegetarian (only when the world says
+  so), or "Vegetarian? Not known", whose hover says why.
+- **Badges.** Every class the world works out that a pizza is in, in the definitions' own order, each marked for the explainer
+  (`data-er-dag`, the cell of the world's tables that says it). The catalog names five for a mark of their own; a class the world adds later gets a
+  plain badge with no change to the page.
+- **The topping tray** is the class tree under Pizza topping: a tub for each class, nested, each topping in the tub of its most specific class,
+  solid when stated and dashed when concluded. A tub says which classes it shares no member with (the world's own checks). Each topping shows its
+  spiciness, the flame when the world works out that it is spicy, the leaf when the world counts it as vegetarian, and how many pizzas it is a
+  topping of. That count is read from the topping's own end (is a topping of), so it is the Inverse rule's conclusion, and goes with the rule.
+- **The oven** runs on the world's clock: a pizza went in at a moment (one stated value), its base says how long it bakes, and when it is ready, the
+  seconds left and whether it is baking or baked are the world's. The page counts down between looks with the shared `countdown.js`.
+- **The cold case** stands on the counter beside the pizzas. A topping dropped on the sundae is the same fact as on a pizza. The world then says the
+  sundae is a Pizza and an Ice cream, and the page draws it as the pizza the world says it is, in red, with the sentence.
+- **Gestures.** A drag says the fact in the world's words before the drop, and a drop is one change (`street/scene/dropfact.js`, shared with the
+  Class tree). Every drag has a button that does the same from a list, for a phone.
+
+## The Class tree (`app/public/class-tree/`)
+
+Any world's classes as the tree the world states, for people who know Protégé's class hierarchy. It binds no term, so it shows a world of any type. A
+class the world works out stands under the first class its definition names. A stated member is solid with a cross; a concluded one is dashed, with
+the mark of the rule that put it there. "Stated only" takes what the world worked out off the tree. A class that can have no member is struck
+through, in the world's words.
+
+## Rocco's worlds, the rope crust, and a world that grows (2026-12-26)
+
+Owner, 2026-12-25: a series about the Pizza ontology. A dad, Rocco Greco, makes pizza for friends and family and later opens his own shop, Rocco's Rope
+Crust; the edge of the dough is twisted like a rope all the way round. "We should be able to start with the Pizza-Bites world that doesn't have everything,
+build a bunch of pizzas and facts, and then upgrade them to the bigger world"; the small world is "a much more scaled down version, for like a family dinner
+with each person ordering their own pizza ... more pedagogically consumable. But then the full pizza world can have the full ontology."
+
+- **Two more worlds, beside the Open Crust pair, which is unchanged.** Rebranding the 34-individual menu would have broken "one ontology, two sizes" for
+  The Open Crust and the tests that name its pizzas. `roccos-rope-crust.world.json` (35) is the menu's ontology with Rocco's own menu and the terms the
+  series adds: `Guest`, `VegetarianGuest`, `isFor`, `promisedBy` and the values worked out from it, `Oven`, `bakes`, `holds`, `crustEdge`.
+  `pizza-bites.world.json` (12) is a part of it: every term it has is the shop's term under the same id. The Pizza namespace is published from the shop
+  (`tools/publish-namespace.py`), which is the one world with every term the catalog binds.
+- **Pizza Bites is the first film's world**: Leo, Grandpa Sal and Priya from next door (Rocco is narrated, not an individual), a pizza each, promised for
+  noon; thin bakes 6 minutes and deep pan 12; the clock runs from 11:30; Sal's went in at 11:28. Twelve individuals is the most a world reasons step by
+  step, so there is no oven individual here: an oven that holds so many is the shop's (`DeckOven`, `FullOven`), and comes with growing.
+- **The rope is data, and its ends are the closure.** A pizza states `crustEdge` `rope`; `RoccosPizza` is defined over it; the catalog's widget
+  `RopeCrust` binds the class and the value. `plan.js` reads which fact makes a pizza one from the class's own definition (`ropeSays`), so the page holds
+  no "rope" of its own, and the twist button states that fact or takes it back. Open, the rope has a gap with two loose ends; closed, a knot
+  (`rope()` in `pizzeria.js`, `ropeStrands` in `plan.js`). Pressing the gap or the knot is `{ op: 'close' }`, the button's change.
+- **Late is the world's, in two ways.** In the oven: `secondsLate` is ready-at less the promise, and `OnTimePizza` / `LatePizza` follow. On the counter:
+  `mustGoInBy` is the promise less the base's bake time, `PastItsStart` reads the clock, and `TooLatePizza` is past its start and neither in the oven nor
+  baked (closed world, like the Kitchen's late supplier). A base stated on a pizza that has one takes its place (`hasBase` has one current value).
+- **A topping stated on a closed pizza leaves it closed.** The closure is over the toppings stated, so a new one contradicts nothing: the pizza is
+  proven not vegetarian, and `WrongForItsGuest` when it is for a vegetarian guest.
+- **Growing is the platform's** (`app/lib/grow.mjs`, `{ op: 'grow', into }`, the gear's top; `worlds/README.md`, "Growing a world"). It brings the
+  bigger world's individuals and facts as well as its terms, because the richer world is not visible without them: a base to swap to, a topping's
+  spiciness and price. The pizzas a person made come first on the counter.
+- Tests: `pizza-bites.test.mjs` (the film's story on the world's answer and on the page), `pizza-bites-engines-and-hermit.test.mjs`,
+  `grow-world.test.mjs`.
+
+## What the page may not do
+
+It never works out a class. Vegetarian, spicy, cheesy, a clash, a class nothing can be: each is read from `GET /api/world`. With the Domain and
+range rule off nobody is a pizza, and the page draws none and lists them as not drawn (`pizzeria-visualizer.test.mjs`).
+
+## Found on the way
+
+- A world file wrote `single` for a value and not for a link, so a pizza came back from its own file able to have two bases. Fixed in `worldFile`
+  (`world-files.test.mjs`).
+
+## What is open
+
+- `hasBase`, `hasSpiciness` and `hasCountryOfOrigin` keep one current value on the page and are not written as `owl:FunctionalProperty`. A teacher
+  would expect them to be.
+- The tutorial's "real Italian pizzas have only thin and crispy bases" is a rule about a class (a subclass axiom with "only"). The platform's
+  definitions say what makes somebody a member; they cannot yet say what follows from being one.
+- The OWL of a Pizza world still names the platform's first kinds (`pizza:Person`, `pizza:isParentOf`, `pizza:BigSchool`), which the world does not
+  hold and no page lists: the export writes every row of the rulebook, as the Garages export does. It is `PLAN.md`'s to move with the namespaces.
+- A third picture worth building: the menu as a printed card, each line a pizza with the classes it earns, for a projector.

@@ -89,7 +89,7 @@
         "MetaKey": "type-namespaces",
         "ValueType": "object",
         "StringValue": null,
-        "JsonValue": "{\"Town\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/towns#\", \"prefix\": \"towns\"}, \"Administration\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/administration#\", \"prefix\": \"admin\"}, \"Process\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/process#\", \"prefix\": \"process\"}}",
+        "JsonValue": "{\"Town\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/towns#\", \"prefix\": \"towns\"}, \"Administration\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/administration#\", \"prefix\": \"admin\"}, \"Process\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/process#\", \"prefix\": \"process\"}, \"Garages\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/garages#\", \"prefix\": \"garages\"}, \"Pizza\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#\", \"prefix\": \"pizza\"}}",
         "Name": "type-namespaces"
       },
       {
@@ -138,14 +138,14 @@
         "MetaKey": "version-view-meta",
         "ValueType": "array",
         "StringValue": null,
-        "JsonValue": "[\"world-views\", \"world-picture\"]",
+        "JsonValue": "[\"world-views\", \"world-picture\", \"world-grows-into\"]",
         "Name": "version-view-meta"
       },
       {
         "MetaKey": "world-views",
         "ValueType": "array",
         "StringValue": null,
-        "JsonValue": "[\"Street\", \"Graph\", \"OntologyEditor\", \"OwlAndShacl\", \"PostgresTables\", \"Docs\", \"Excel\"]",
+        "JsonValue": "[\"Street\",\"Graph\",\"OntologyEditor\",\"OwlAndShacl\",\"PostgresTables\",\"Docs\",\"Excel\"]",
         "Name": "world-views"
       },
       {
@@ -154,6 +154,13 @@
         "StringValue": null,
         "JsonValue": null,
         "Name": "world-picture"
+      },
+      {
+        "MetaKey": "world-grows-into",
+        "ValueType": "array",
+        "StringValue": null,
+        "JsonValue": null,
+        "Name": "world-grows-into"
       },
       {
         "MetaKey": "rulebook-version",
@@ -265,6 +272,13 @@
         "type": "raw",
         "nullable": true,
         "Description": "For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals."
+      },
+      {
+        "name": "ClosedProperties",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "For an individual: the PropertyIds, separated by ', ', of the kinds of link whose facts stated of it are all it has (a closure: these are all of this pizza's toppings). An open world concludes \"only\" (a definition's AllValuesFrom) and \"none\" of an individual only where this is said; a link of such a kind that holds of it and that nobody stated is a contradiction. In OWL the individual is typed \"the property only to these\", the values stated. Blank: it may have more than is said. Blank for classes."
       }
     ],
     "data": [
@@ -277,7 +291,8 @@
         "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
-        "Badge": null
+        "Badge": null,
+        "ClosedProperties": null
       },
       {
         "ThingId": "Martin",
@@ -288,7 +303,8 @@
         "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
-        "Badge": null
+        "Badge": null,
+        "ClosedProperties": null
       },
       {
         "ThingId": "Clara",
@@ -299,7 +315,8 @@
         "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
-        "Badge": null
+        "Badge": null,
+        "ClosedProperties": null
       },
       {
         "ThingId": "Donny",
@@ -310,7 +327,8 @@
         "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
-        "Badge": null
+        "Badge": null,
+        "ClosedProperties": null
       },
       {
         "ThingId": "Dax",
@@ -321,7 +339,8 @@
         "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
-        "Badge": null
+        "Badge": null,
+        "ClosedProperties": null
       },
       {
         "ThingId": "Cleo",
@@ -332,7 +351,8 @@
         "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
-        "Badge": null
+        "Badge": null,
+        "ClosedProperties": null
       },
       {
         "ThingId": "Rory",
@@ -343,7 +363,8 @@
         "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
-        "Badge": null
+        "Badge": null,
+        "ClosedProperties": null
       },
       {
         "ThingId": "MsCarter",
@@ -354,29 +375,80 @@
         "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
-        "Badge": null
+        "Badge": null,
+        "ClosedProperties": null
+      },
+      {
+        "ThingId": "Home14OldMillRd",
+        "Label": "14 Old Mill Rd",
+        "SortOrder": 9,
+        "Portrait": "Home14OldMillRd",
+        "SubClassOf": null,
+        "DisjointWith": null,
+        "IsCarried": false,
+        "IsOutOfOntology": null,
+        "Badge": null,
+        "ClosedProperties": null
+      },
+      {
+        "ThingId": "Home12OldMillRd",
+        "Label": "12 Old Mill Rd",
+        "SortOrder": 10,
+        "Portrait": "Home12OldMillRd",
+        "SubClassOf": null,
+        "DisjointWith": null,
+        "IsCarried": false,
+        "IsOutOfOntology": null,
+        "Badge": null,
+        "ClosedProperties": null
+      },
+      {
+        "ThingId": "Home16OldMillRd",
+        "Label": "16 Old Mill Rd",
+        "SortOrder": 11,
+        "Portrait": "Home16OldMillRd",
+        "SubClassOf": null,
+        "DisjointWith": null,
+        "IsCarried": false,
+        "IsOutOfOntology": null,
+        "Badge": null,
+        "ClosedProperties": null
+      },
+      {
+        "ThingId": "Home3MarketSq",
+        "Label": "3 Market Sq",
+        "SortOrder": 12,
+        "Portrait": "Home3MarketSq",
+        "SubClassOf": null,
+        "DisjointWith": null,
+        "IsCarried": false,
+        "IsOutOfOntology": null,
+        "Badge": null,
+        "ClosedProperties": null
       },
       {
         "ThingId": "BremenElementary",
         "Label": "Bremen Elementary",
-        "SortOrder": 9,
+        "SortOrder": 13,
         "Portrait": "BremenElementary",
         "SubClassOf": null,
         "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
-        "Badge": null
+        "Badge": null,
+        "ClosedProperties": null
       },
       {
         "ThingId": "TownBandstand",
         "Label": "Town Square Bandstand",
-        "SortOrder": 10,
+        "SortOrder": 14,
         "Portrait": "TownBandstand",
         "SubClassOf": null,
         "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
-        "Badge": null
+        "Badge": null,
+        "ClosedProperties": null
       }
     ]
   },
@@ -413,13 +485,6 @@
         "Description": "has favorite color: the one current value. A property of the ontology; its other attributes are its ERBFields row."
       },
       {
-        "name": "hasAddress",
-        "datatype": "string",
-        "type": "raw",
-        "nullable": true,
-        "Description": "has address: the one current value. A property of the ontology; its other attributes are its ERBFields row."
-      },
-      {
         "name": "isJuggler",
         "datatype": "boolean",
         "type": "raw",
@@ -433,7 +498,6 @@
         "Thing": "Otto",
         "IsAsserted": false,
         "hasFavoriteColor": null,
-        "hasAddress": "14 Old Mill Rd",
         "isJuggler": null
       },
       {
@@ -441,7 +505,6 @@
         "Thing": "Martin",
         "IsAsserted": false,
         "hasFavoriteColor": null,
-        "hasAddress": "12 Old Mill Rd",
         "isJuggler": null
       },
       {
@@ -449,7 +512,6 @@
         "Thing": "Clara",
         "IsAsserted": false,
         "hasFavoriteColor": null,
-        "hasAddress": "12 Old Mill Rd",
         "isJuggler": null
       },
       {
@@ -457,7 +519,6 @@
         "Thing": "Donny",
         "IsAsserted": false,
         "hasFavoriteColor": null,
-        "hasAddress": "12 Old Mill Rd",
         "isJuggler": null
       },
       {
@@ -465,7 +526,6 @@
         "Thing": "Dax",
         "IsAsserted": false,
         "hasFavoriteColor": null,
-        "hasAddress": "16 Old Mill Rd",
         "isJuggler": null
       },
       {
@@ -473,7 +533,6 @@
         "Thing": "Cleo",
         "IsAsserted": false,
         "hasFavoriteColor": null,
-        "hasAddress": "3 Market Sq",
         "isJuggler": null
       },
       {
@@ -481,7 +540,6 @@
         "Thing": "Rory",
         "IsAsserted": false,
         "hasFavoriteColor": null,
-        "hasAddress": "3 Market Sq",
         "isJuggler": null
       },
       {
@@ -489,7 +547,6 @@
         "Thing": "MsCarter",
         "IsAsserted": true,
         "hasFavoriteColor": null,
-        "hasAddress": "3 Market Sq",
         "isJuggler": null
       }
     ]
@@ -624,6 +681,77 @@
         "IsAsserted": false,
         "hasGradeLevel": 3,
         "hasRole": null
+      }
+    ]
+  },
+  "House": {
+    "Description": "The class House: one row per individual that belongs to it. Its label and place are its ERBTables row.",
+    "schema": [
+      {
+        "name": "HouseId",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "The individual (its ThingId)."
+      },
+      {
+        "name": "Thing",
+        "datatype": "string",
+        "type": "relationship",
+        "nullable": false,
+        "Description": "The individual's row in Things.",
+        "RelatedTo": "Things"
+      },
+      {
+        "name": "IsAsserted",
+        "datatype": "boolean",
+        "type": "raw",
+        "nullable": false,
+        "Description": "True when a fact states it is a House. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand."
+      },
+      {
+        "name": "houseNumber",
+        "datatype": "integer",
+        "type": "raw",
+        "nullable": true,
+        "Description": "has house number: the one current value. A property of the ontology; its other attributes are its ERBFields row."
+      },
+      {
+        "name": "onStreet",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "is on street: the one current value. A property of the ontology; its other attributes are its ERBFields row."
+      }
+    ],
+    "data": [
+      {
+        "HouseId": "Home14OldMillRd",
+        "Thing": "Home14OldMillRd",
+        "IsAsserted": true,
+        "houseNumber": 14,
+        "onStreet": "Old Mill Rd"
+      },
+      {
+        "HouseId": "Home12OldMillRd",
+        "Thing": "Home12OldMillRd",
+        "IsAsserted": true,
+        "houseNumber": 12,
+        "onStreet": "Old Mill Rd"
+      },
+      {
+        "HouseId": "Home16OldMillRd",
+        "Thing": "Home16OldMillRd",
+        "IsAsserted": true,
+        "houseNumber": 16,
+        "onStreet": "Old Mill Rd"
+      },
+      {
+        "HouseId": "Home3MarketSq",
+        "Thing": "Home3MarketSq",
+        "IsAsserted": true,
+        "houseNumber": 3,
+        "onStreet": "Market Sq"
       }
     ]
   },
@@ -949,7 +1077,7 @@
         "type": "relationship",
         "nullable": false,
         "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.",
-        "RelatedTo": "Things"
+        "RelatedTo": "Person"
       },
       {
         "name": "Object",
@@ -957,7 +1085,7 @@
         "type": "relationship",
         "nullable": false,
         "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.",
-        "RelatedTo": "Things"
+        "RelatedTo": "Person"
       }
     ],
     "data": []
@@ -996,6 +1124,163 @@
         "Object": "Rory"
       }
     ]
+  },
+  "hasHome": {
+    "Description": "has home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
+    "schema": [
+      {
+        "name": "hasHomeId",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "The fact: subject|property|object."
+      },
+      {
+        "name": "Subject",
+        "datatype": "string",
+        "type": "relationship",
+        "nullable": false,
+        "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.",
+        "RelatedTo": "Person"
+      },
+      {
+        "name": "Object",
+        "datatype": "string",
+        "type": "relationship",
+        "nullable": false,
+        "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.",
+        "RelatedTo": "House"
+      }
+    ],
+    "data": [
+      {
+        "hasHomeId": "Otto|hasHome|Home14OldMillRd",
+        "Subject": "Otto",
+        "Object": "Home14OldMillRd"
+      },
+      {
+        "hasHomeId": "Martin|hasHome|Home12OldMillRd",
+        "Subject": "Martin",
+        "Object": "Home12OldMillRd"
+      },
+      {
+        "hasHomeId": "Clara|hasHome|Home12OldMillRd",
+        "Subject": "Clara",
+        "Object": "Home12OldMillRd"
+      },
+      {
+        "hasHomeId": "Donny|hasHome|Home12OldMillRd",
+        "Subject": "Donny",
+        "Object": "Home12OldMillRd"
+      },
+      {
+        "hasHomeId": "Dax|hasHome|Home16OldMillRd",
+        "Subject": "Dax",
+        "Object": "Home16OldMillRd"
+      },
+      {
+        "hasHomeId": "Cleo|hasHome|Home3MarketSq",
+        "Subject": "Cleo",
+        "Object": "Home3MarketSq"
+      },
+      {
+        "hasHomeId": "Rory|hasHome|Home3MarketSq",
+        "Subject": "Rory",
+        "Object": "Home3MarketSq"
+      },
+      {
+        "hasHomeId": "MsCarter|hasHome|Home3MarketSq",
+        "Subject": "MsCarter",
+        "Object": "Home3MarketSq"
+      }
+    ]
+  },
+  "livesAt": {
+    "Description": "lives at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
+    "schema": [
+      {
+        "name": "livesAtId",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "The fact: subject|property|object."
+      },
+      {
+        "name": "Subject",
+        "datatype": "string",
+        "type": "relationship",
+        "nullable": false,
+        "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.",
+        "RelatedTo": "Things"
+      },
+      {
+        "name": "Object",
+        "datatype": "string",
+        "type": "relationship",
+        "nullable": false,
+        "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.",
+        "RelatedTo": "House"
+      }
+    ],
+    "data": []
+  },
+  "keepsHouseAt": {
+    "Description": "keeps house at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
+    "schema": [
+      {
+        "name": "keepsHouseAtId",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "The fact: subject|property|object."
+      },
+      {
+        "name": "Subject",
+        "datatype": "string",
+        "type": "relationship",
+        "nullable": false,
+        "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.",
+        "RelatedTo": "Things"
+      },
+      {
+        "name": "Object",
+        "datatype": "string",
+        "type": "relationship",
+        "nullable": false,
+        "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.",
+        "RelatedTo": "House"
+      }
+    ],
+    "data": []
+  },
+  "parentHome": {
+    "Description": "lives at a parent's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
+    "schema": [
+      {
+        "name": "parentHomeId",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "The fact: subject|property|object."
+      },
+      {
+        "name": "Subject",
+        "datatype": "string",
+        "type": "relationship",
+        "nullable": false,
+        "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.",
+        "RelatedTo": "Things"
+      },
+      {
+        "name": "Object",
+        "datatype": "string",
+        "type": "relationship",
+        "nullable": false,
+        "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.",
+        "RelatedTo": "House"
+      }
+    ],
+    "data": []
   },
   "teaches": {
     "Description": "teaches: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
@@ -1080,6 +1365,64 @@
         "nullable": false,
         "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.",
         "RelatedTo": "Things"
+      }
+    ],
+    "data": []
+  },
+  "teachesAt": {
+    "Description": "teaches at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
+    "schema": [
+      {
+        "name": "teachesAtId",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "The fact: subject|property|object."
+      },
+      {
+        "name": "Subject",
+        "datatype": "string",
+        "type": "relationship",
+        "nullable": false,
+        "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.",
+        "RelatedTo": "Things"
+      },
+      {
+        "name": "Object",
+        "datatype": "string",
+        "type": "relationship",
+        "nullable": false,
+        "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.",
+        "RelatedTo": "Things"
+      }
+    ],
+    "data": []
+  },
+  "spouseHome": {
+    "Description": "lives at their spouse's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
+    "schema": [
+      {
+        "name": "spouseHomeId",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "The fact: subject|property|object."
+      },
+      {
+        "name": "Subject",
+        "datatype": "string",
+        "type": "relationship",
+        "nullable": false,
+        "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.",
+        "RelatedTo": "Things"
+      },
+      {
+        "name": "Object",
+        "datatype": "string",
+        "type": "relationship",
+        "nullable": false,
+        "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.",
+        "RelatedTo": "House"
       }
     ],
     "data": []
@@ -1197,11 +1540,43 @@
         "Name": "Diane Carter"
       },
       {
+        "PortraitId": "Home14OldMillRd",
+        "DisplayName": "14 Old Mill Rd",
+        "Page": "world:bremen-musician-town",
+        "Image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8F%A0%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8F%A0%3C%2Ftext%3E%3C%2Fsvg%3E",
+        "SortOrder": 9,
+        "Name": "14 Old Mill Rd"
+      },
+      {
+        "PortraitId": "Home12OldMillRd",
+        "DisplayName": "12 Old Mill Rd",
+        "Page": "world:bremen-musician-town",
+        "Image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8F%A0%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8F%A0%3C%2Ftext%3E%3C%2Fsvg%3E",
+        "SortOrder": 10,
+        "Name": "12 Old Mill Rd"
+      },
+      {
+        "PortraitId": "Home16OldMillRd",
+        "DisplayName": "16 Old Mill Rd",
+        "Page": "world:bremen-musician-town",
+        "Image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8F%A0%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8F%A0%3C%2Ftext%3E%3C%2Fsvg%3E",
+        "SortOrder": 11,
+        "Name": "16 Old Mill Rd"
+      },
+      {
+        "PortraitId": "Home3MarketSq",
+        "DisplayName": "3 Market Sq",
+        "Page": "world:bremen-musician-town",
+        "Image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8F%A0%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8F%A0%3C%2Ftext%3E%3C%2Fsvg%3E",
+        "SortOrder": 12,
+        "Name": "3 Market Sq"
+      },
+      {
         "PortraitId": "BremenElementary",
         "DisplayName": "Bremen Elementary",
         "Page": "world:bremen-musician-town",
         "Image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bbuilding%26quot%3B%3A%26quot%3Bschool%26quot%3B%2C%26quot%3Bcolor%26quot%3B%3A%26quot%3B%23b5651d%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23dbe9f6%22%2F%3E%3Crect%20y%3D%2252%22%20width%3D%2264%22%20height%3D%2212%22%20fill%3D%22%23b9d3a8%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2222%22%20width%3D%2246%22%20height%3D%2231%22%20fill%3D%22%23b5651d%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2218%22%20width%3D%2250%22%20height%3D%225%22%20fill%3D%22%2300000033%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%228%22%20fill%3D%22%23e9f4ff%22%2F%3E%3Crect%20x%3D%2223%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%228%22%20fill%3D%22%23e9f4ff%22%2F%3E%3Crect%20x%3D%2237%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%228%22%20fill%3D%22%23e9f4ff%22%2F%3E%3Crect%20x%3D%2246%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%228%22%20fill%3D%22%23e9f4ff%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%2213%22%20fill%3D%22%235a3a22%22%2F%3E%3Cpath%20d%3D%22M32%2018%20V5%22%20stroke%3D%22%23555%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M32%205%20L42%208.5%20L32%2012%20Z%22%20fill%3D%22%23d83a2b%22%2F%3E%3C%2Fsvg%3E",
-        "SortOrder": 9,
+        "SortOrder": 13,
         "Name": "Bremen Elementary"
       },
       {
@@ -1209,7 +1584,7 @@
         "DisplayName": "Town Square Bandstand",
         "Page": "world:bremen-musician-town",
         "Image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bbuilding%26quot%3B%3A%26quot%3Bhall%26quot%3B%2C%26quot%3Bcolor%26quot%3B%3A%26quot%3B%23e8dcc0%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23dbe9f6%22%2F%3E%3Crect%20y%3D%2252%22%20width%3D%2264%22%20height%3D%2212%22%20fill%3D%22%23b9d3a8%22%2F%3E%3Cpath%20d%3D%22M8%2026%20L32%2010%20L56%2026%20Z%22%20fill%3D%22%23e8dcc0%22%20stroke%3D%22%2300000022%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%2226%22%20width%3D%2242%22%20height%3D%2227%22%20fill%3D%22%23e8dcc0%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%2228%22%20width%3D%223.4%22%20height%3D%2224%22%20fill%3D%22%23ffffffaa%22%2F%3E%3Crect%20x%3D%2226%22%20y%3D%2228%22%20width%3D%223.4%22%20height%3D%2224%22%20fill%3D%22%23ffffffaa%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2228%22%20width%3D%223.4%22%20height%3D%2224%22%20fill%3D%22%23ffffffaa%22%2F%3E%3Crect%20x%3D%2244%22%20y%3D%2228%22%20width%3D%223.4%22%20height%3D%2224%22%20fill%3D%22%23ffffffaa%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%2213%22%20fill%3D%22%235a3a22%22%2F%3E%3C%2Fsvg%3E",
-        "SortOrder": 10,
+        "SortOrder": 14,
         "Name": "Town Square Bandstand"
       },
       {
@@ -1217,7 +1592,7 @@
         "DisplayName": "Tessa Miller",
         "Page": "world:bremen-musician-town",
         "Image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Bchild%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbraids%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%238a5a2b%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f6d3b3%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%232f8f9b%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23dff0ee%22%2F%3E%3Cpath%20d%3D%22M13%2029%20Q11%2053%2018%2057%20L46%2057%20Q53%2053%2051%2029%20Z%22%20fill%3D%22%238a5a2b%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2053%2026%2050%20L38%2050%20Q56%2053%2058%2064%20Z%22%20fill%3D%22%232f8f9b%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2243%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2231%22%20r%3D%2217%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Cpath%20d%3D%22M15%2028%20Q15%2011%2032%2012%20Q49%2011%2049%2028%20Q45%2020%2032%2020%20Q19%2020%2015%2028%20Z%22%20fill%3D%22%238a5a2b%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2245%22%20r%3D%223.4%22%20fill%3D%22%238a5a2b%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2245%22%20r%3D%223.4%22%20fill%3D%22%238a5a2b%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M27%2040%20Q32%2044.5%2037%2040%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-        "SortOrder": 11,
+        "SortOrder": 15,
         "Name": "Tessa Miller"
       },
       {
@@ -1225,7 +1600,7 @@
         "DisplayName": "Hannah Bennett",
         "Page": "world:bremen-musician-town",
         "Image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bcurly%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%232b1d14%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23a56b43%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%233b9b6f%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23dff0ee%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%233b9b6f%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23a56b43%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23a56b43%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23a56b43%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23a56b43%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2216.5%22%20r%3D%226.5%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2214.5%22%20r%3D%226.5%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2216.5%22%20r%3D%226.5%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2214.5%22%20r%3D%226.5%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%2216.5%22%20r%3D%226.5%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2216.5%22%20cy%3D%2224%22%20r%3D%225%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2247.5%22%20cy%3D%2224%22%20r%3D%225%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-        "SortOrder": 12,
+        "SortOrder": 16,
         "Name": "Hannah Bennett"
       },
       {
@@ -1233,7 +1608,7 @@
         "DisplayName": "Milo Novak",
         "Page": "world:bremen-musician-town",
         "Image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Bchild%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bspiky%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%231b1b1f%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23e9b98f%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%23d8552b%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2053%2026%2050%20L38%2050%20Q56%2053%2058%2064%20Z%22%20fill%3D%22%23d8552b%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2243%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23e9b98f%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23e9b98f%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23e9b98f%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2231%22%20r%3D%2217%22%20fill%3D%22%23e9b98f%22%2F%3E%3Cpath%20d%3D%22M15%2027%20L17%208%20L24%2017%20L27%206%20L32%2016%20L37%206%20L40%2017%20L47%208%20L49%2027%20Q32%2023%2015%2027%20Z%22%20fill%3D%22%231b1b1f%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M27%2040%20Q32%2044.5%2037%2040%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-        "SortOrder": 13,
+        "SortOrder": 17,
         "Name": "Milo Novak"
       },
       {
@@ -1241,7 +1616,7 @@
         "DisplayName": "Elena Novak",
         "Page": "world:bremen-musician-town",
         "Image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Blong%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%231b1b1f%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23e9b98f%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%238a5bb6%26quot%3B%2C%26quot%3Bglasses%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23dbe9f6%22%2F%3E%3Cpath%20d%3D%22M13.5%2027%20Q11.5%2051%2018.5%2055%20L45.5%2055%20Q52.5%2051%2050.5%2027%20Z%22%20fill%3D%22%231b1b1f%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%238a5bb6%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23e9b98f%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23e9b98f%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23e9b98f%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23e9b98f%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%231b1b1f%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%232b2b33%22%20stroke-width%3D%221.3%22%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Cpath%20d%3D%22M30.1%2030%20h3.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E",
-        "SortOrder": 14,
+        "SortOrder": 18,
         "Name": "Elena Novak"
       },
       {
@@ -1249,7 +1624,7 @@
         "DisplayName": "Greg Bennett",
         "Page": "world:bremen-musician-town",
         "Image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bshort%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%232b1d14%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%237b4a2b%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%233b6fb6%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23dbe9f6%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%233b6fb6%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%237b4a2b%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%237b4a2b%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%237b4a2b%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%237b4a2b%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-        "SortOrder": 15,
+        "SortOrder": 19,
         "Name": "Greg Bennett"
       },
       {
@@ -1257,7 +1632,7 @@
         "DisplayName": "Liam Foster",
         "Page": "world:bremen-musician-town",
         "Image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Bchild%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bshort%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%23c9953c%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f6d3b3%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%233b9b6f%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2053%2026%2050%20L38%2050%20Q56%2053%2058%2064%20Z%22%20fill%3D%22%233b9b6f%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2243%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2231%22%20r%3D%2217%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Cpath%20d%3D%22M15%2028%20Q15%2011%2032%2012%20Q49%2011%2049%2028%20Q45%2020%2032%2020%20Q19%2020%2015%2028%20Z%22%20fill%3D%22%23c9953c%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M27%2040%20Q32%2044.5%2037%2040%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-        "SortOrder": 16,
+        "SortOrder": 20,
         "Name": "Liam Foster"
       },
       {
@@ -1265,7 +1640,7 @@
         "DisplayName": "Maya Lin",
         "Page": "world:bremen-musician-town",
         "Image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Bchild%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Blong%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%231b1b1f%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%23b65b8a%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23efe2f4%22%2F%3E%3Cpath%20d%3D%22M13%2029%20Q11%2053%2018%2057%20L46%2057%20Q53%2053%2051%2029%20Z%22%20fill%3D%22%231b1b1f%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2053%2026%2050%20L38%2050%20Q56%2053%2058%2064%20Z%22%20fill%3D%22%23b65b8a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2243%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2231%22%20r%3D%2217%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15%2028%20Q15%2011%2032%2012%20Q49%2011%2049%2028%20Q45%2020%2032%2020%20Q19%2020%2015%2028%20Z%22%20fill%3D%22%231b1b1f%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M27%2040%20Q32%2044.5%2037%2040%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E",
-        "SortOrder": 17,
+        "SortOrder": 21,
         "Name": "Maya Lin"
       },
       {
@@ -1273,7 +1648,7 @@
         "DisplayName": "Thomas Reid",
         "Page": "world:bremen-musician-town",
         "Image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Belder%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bshort%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23a56b43%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%234a4a55%26quot%3B%2C%26quot%3Bglasses%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f6e7db%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%234a4a55%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23a56b43%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23a56b43%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23a56b43%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23a56b43%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%23c9c9cf%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M21%2024.5%20h8%20M35%2024.5%20h8%22%20stroke%3D%22%23c9c9cf%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M22%2034.5%20q2%201.4%204%200%20M38%2034.5%20q2%201.4%204%200%22%20stroke%3D%22%2300000033%22%20stroke-width%3D%221%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%232b2b33%22%20stroke-width%3D%221.3%22%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Cpath%20d%3D%22M30.1%2030%20h3.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E",
-        "SortOrder": 18,
+        "SortOrder": 22,
         "Name": "Thomas Reid"
       }
     ]
@@ -1387,6 +1762,13 @@
         "type": "raw",
         "nullable": true,
         "Description": "For a class: For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals."
+      },
+      {
+        "name": "ClosedProperties",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "For a class: For an individual: the PropertyIds, separated by ', ', of the kinds of link whose facts stated of it are all it has (a closure: these are all of this pizza's toppings). An open world concludes \"only\" (a definition's AllValuesFrom) and \"none\" of an individual only where this is said; a link of such a kind that holds of it and that nobody stated is a contradiction. In OWL the individual is typed \"the property only to these\", the values stated. Blank: it may have more than is said. Blank for classes."
       },
       {
         "name": "IsUserAddable",
@@ -1506,6 +1888,13 @@
         "type": "raw",
         "nullable": true,
         "Description": "The chain's second link. Set together with ChainFirst."
+      },
+      {
+        "name": "ChainFrom",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "With ChainFirst (and ChainSecond, or alone for a chain of one link), the class the chain is from: the chain holds only where the individual it begins at is a member of this class (OWL: the chain's first link is the class's own property of being itself, owl:hasSelf)."
       }
     ],
     "data": [
@@ -1525,6 +1914,7 @@
         "IsCarried": null,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
         "IsTransitive": null,
@@ -1541,7 +1931,8 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null
+        "ChainSecond": null,
+        "ChainFrom": null
       },
       {
         "ERBTableId": "Person",
@@ -1559,6 +1950,7 @@
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
         "IsTransitive": null,
@@ -1575,7 +1967,8 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null
+        "ChainSecond": null,
+        "ChainFrom": null
       },
       {
         "ERBTableId": "Building",
@@ -1593,6 +1986,7 @@
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
         "IsTransitive": null,
@@ -1609,7 +2003,8 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null
+        "ChainSecond": null,
+        "ChainFrom": null
       },
       {
         "ERBTableId": "School",
@@ -1627,6 +2022,7 @@
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
         "IsTransitive": null,
@@ -1643,7 +2039,8 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null
+        "ChainSecond": null,
+        "ChainFrom": null
       },
       {
         "ERBTableId": "Student",
@@ -1661,6 +2058,7 @@
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": "student",
+        "ClosedProperties": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
         "IsTransitive": null,
@@ -1677,7 +2075,44 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null
+        "ChainSecond": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBTableId": "House",
+        "TableName": "House",
+        "Description": "The class House: one row per individual that belongs to it. Its label and place are its ERBTables row.",
+        "IsMetaTable": false,
+        "IsTenantScoped": null,
+        "TenantParentTable": null,
+        "TenantParentField": null,
+        "SortOrder": 24,
+        "Label": "House",
+        "Portrait": null,
+        "SubClassOf": null,
+        "DisjointWith": "Person",
+        "IsCarried": false,
+        "IsOutOfOntology": null,
+        "Badge": null,
+        "ClosedProperties": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "ChainFrom": null
       },
       {
         "ERBTableId": "Teacher",
@@ -1687,7 +2122,7 @@
         "IsTenantScoped": null,
         "TenantParentTable": null,
         "TenantParentField": null,
-        "SortOrder": 22,
+        "SortOrder": 39,
         "Label": "Teacher",
         "Portrait": null,
         "SubClassOf": null,
@@ -1695,6 +2130,7 @@
         "IsCarried": true,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
         "IsTransitive": null,
@@ -1711,7 +2147,8 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null
+        "ChainSecond": null,
+        "ChainFrom": null
       },
       {
         "ERBTableId": "Bandstand",
@@ -1721,7 +2158,7 @@
         "IsTenantScoped": null,
         "TenantParentTable": null,
         "TenantParentField": null,
-        "SortOrder": 23,
+        "SortOrder": 40,
         "Label": "Bandstand",
         "Portrait": null,
         "SubClassOf": null,
@@ -1729,6 +2166,7 @@
         "IsCarried": true,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
         "IsTransitive": null,
@@ -1745,7 +2183,8 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null
+        "ChainSecond": null,
+        "ChainFrom": null
       },
       {
         "ERBTableId": "isParentOf",
@@ -1763,6 +2202,7 @@
         "IsCarried": false,
         "IsOutOfOntology": false,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": true,
         "IsSymmetric": false,
         "IsTransitive": false,
@@ -1779,7 +2219,8 @@
         "InverseOf": "isChildOf",
         "SubPropertyOf": "isAncestorOf",
         "ChainFirst": null,
-        "ChainSecond": null
+        "ChainSecond": null,
+        "ChainFrom": null
       },
       {
         "ERBTableId": "isChildOf",
@@ -1797,6 +2238,7 @@
         "IsCarried": false,
         "IsOutOfOntology": false,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": true,
         "IsSymmetric": false,
         "IsTransitive": false,
@@ -1813,7 +2255,8 @@
         "InverseOf": "isParentOf",
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null
+        "ChainSecond": null,
+        "ChainFrom": null
       },
       {
         "ERBTableId": "isSpouseOf",
@@ -1831,6 +2274,7 @@
         "IsCarried": false,
         "IsOutOfOntology": false,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": true,
         "IsSymmetric": true,
         "IsTransitive": false,
@@ -1847,7 +2291,8 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null
+        "ChainSecond": null,
+        "ChainFrom": null
       },
       {
         "ERBTableId": "isFriendOf",
@@ -1865,6 +2310,7 @@
         "IsCarried": false,
         "IsOutOfOntology": false,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": true,
         "IsSymmetric": true,
         "IsTransitive": false,
@@ -1881,7 +2327,8 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null
+        "ChainSecond": null,
+        "ChainFrom": null
       },
       {
         "ERBTableId": "attends",
@@ -1899,6 +2346,7 @@
         "IsCarried": false,
         "IsOutOfOntology": false,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": true,
         "IsSymmetric": false,
         "IsTransitive": false,
@@ -1915,7 +2363,8 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null
+        "ChainSecond": null,
+        "ChainFrom": null
       },
       {
         "ERBTableId": "isGrandparentOf",
@@ -1933,6 +2382,7 @@
         "IsCarried": false,
         "IsOutOfOntology": true,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": false,
         "IsSymmetric": false,
         "IsTransitive": false,
@@ -1949,7 +2399,8 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": "isParentOf",
-        "ChainSecond": "isParentOf"
+        "ChainSecond": "isParentOf",
+        "ChainFrom": null
       },
       {
         "ERBTableId": "isAncestorOf",
@@ -1967,6 +2418,7 @@
         "IsCarried": false,
         "IsOutOfOntology": true,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": false,
         "IsSymmetric": false,
         "IsTransitive": true,
@@ -1983,7 +2435,8 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null
+        "ChainSecond": null,
+        "ChainFrom": null
       },
       {
         "ERBTableId": "isSiblingOf",
@@ -2001,6 +2454,7 @@
         "IsCarried": false,
         "IsOutOfOntology": false,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": true,
         "IsSymmetric": true,
         "IsTransitive": false,
@@ -2017,28 +2471,66 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null
+        "ChainSecond": null,
+        "ChainFrom": null
       },
       {
-        "ERBTableId": "teaches",
-        "TableName": "teaches",
-        "Description": "teaches: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
+        "ERBTableId": "hasHome",
+        "TableName": "hasHome",
+        "Description": "has home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
         "IsMetaTable": false,
         "IsTenantScoped": null,
         "TenantParentTable": null,
         "TenantParentField": null,
-        "SortOrder": 16,
-        "Label": "teaches",
+        "SortOrder": 19,
+        "Label": "has home",
         "Portrait": null,
         "SubClassOf": null,
         "DisjointWith": null,
-        "IsCarried": true,
-        "IsOutOfOntology": true,
+        "IsCarried": false,
+        "IsOutOfOntology": false,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": true,
         "IsSymmetric": false,
         "IsTransitive": false,
-        "PickGroup": null,
+        "PickGroup": "home",
+        "InverseWording": null,
+        "Lineage": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": "keepsHouseAt",
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBTableId": "livesAt",
+        "TableName": "livesAt",
+        "Description": "lives at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
+        "IsMetaTable": false,
+        "IsTenantScoped": null,
+        "TenantParentTable": null,
+        "TenantParentField": null,
+        "SortOrder": 20,
+        "Label": "lives at",
+        "Portrait": null,
+        "SubClassOf": null,
+        "DisjointWith": null,
+        "IsCarried": false,
+        "IsOutOfOntology": false,
+        "Badge": null,
+        "ClosedProperties": null,
+        "IsUserAddable": false,
+        "IsSymmetric": false,
+        "IsTransitive": false,
+        "PickGroup": "home",
         "InverseWording": null,
         "Lineage": null,
         "ValueNodeLabel": null,
@@ -2051,7 +2543,116 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null
+        "ChainSecond": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBTableId": "keepsHouseAt",
+        "TableName": "keepsHouseAt",
+        "Description": "keeps house at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
+        "IsMetaTable": false,
+        "IsTenantScoped": null,
+        "TenantParentTable": null,
+        "TenantParentField": null,
+        "SortOrder": 21,
+        "Label": "keeps house at",
+        "Portrait": null,
+        "SubClassOf": null,
+        "DisjointWith": null,
+        "IsCarried": false,
+        "IsOutOfOntology": false,
+        "Badge": null,
+        "ClosedProperties": null,
+        "IsUserAddable": false,
+        "IsSymmetric": false,
+        "IsTransitive": false,
+        "PickGroup": "home",
+        "InverseWording": null,
+        "Lineage": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": "livesAt",
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBTableId": "parentHome",
+        "TableName": "parentHome",
+        "Description": "lives at a parent's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
+        "IsMetaTable": false,
+        "IsTenantScoped": null,
+        "TenantParentTable": null,
+        "TenantParentField": null,
+        "SortOrder": 22,
+        "Label": "lives at a parent's home",
+        "Portrait": null,
+        "SubClassOf": null,
+        "DisjointWith": null,
+        "IsCarried": false,
+        "IsOutOfOntology": false,
+        "Badge": null,
+        "ClosedProperties": null,
+        "IsUserAddable": false,
+        "IsSymmetric": false,
+        "IsTransitive": false,
+        "PickGroup": "home",
+        "InverseWording": null,
+        "Lineage": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": "livesAt",
+        "ChainFirst": "isChildOf",
+        "ChainSecond": "keepsHouseAt",
+        "ChainFrom": "ChildAtHome"
+      },
+      {
+        "ERBTableId": "teaches",
+        "TableName": "teaches",
+        "Description": "teaches: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
+        "IsMetaTable": false,
+        "IsTenantScoped": null,
+        "TenantParentTable": null,
+        "TenantParentField": null,
+        "SortOrder": 25,
+        "Label": "teaches",
+        "Portrait": null,
+        "SubClassOf": null,
+        "DisjointWith": null,
+        "IsCarried": true,
+        "IsOutOfOntology": true,
+        "Badge": null,
+        "ClosedProperties": null,
+        "IsUserAddable": true,
+        "IsSymmetric": false,
+        "IsTransitive": false,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": false,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "ChainFrom": null
       },
       {
         "ERBTableId": "isClassmateOf",
@@ -2061,7 +2662,7 @@
         "IsTenantScoped": null,
         "TenantParentTable": null,
         "TenantParentField": null,
-        "SortOrder": 17,
+        "SortOrder": 26,
         "Label": "is classmate of",
         "Portrait": null,
         "SubClassOf": null,
@@ -2069,6 +2670,7 @@
         "IsCarried": true,
         "IsOutOfOntology": true,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": true,
         "IsSymmetric": true,
         "IsTransitive": false,
@@ -2081,11 +2683,12 @@
         "RecordKind": null,
         "RecordOrder": null,
         "ValueFormula": null,
-        "IsAWorking": null,
+        "IsAWorking": false,
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null
+        "ChainSecond": null,
+        "ChainFrom": null
       },
       {
         "ERBTableId": "playsAt",
@@ -2095,7 +2698,7 @@
         "IsTenantScoped": null,
         "TenantParentTable": null,
         "TenantParentField": null,
-        "SortOrder": 18,
+        "SortOrder": 27,
         "Label": "plays at",
         "Portrait": null,
         "SubClassOf": null,
@@ -2103,6 +2706,7 @@
         "IsCarried": true,
         "IsOutOfOntology": true,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": true,
         "IsSymmetric": false,
         "IsTransitive": false,
@@ -2115,11 +2719,84 @@
         "RecordKind": null,
         "RecordOrder": null,
         "ValueFormula": null,
-        "IsAWorking": null,
+        "IsAWorking": false,
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null
+        "ChainSecond": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBTableId": "teachesAt",
+        "TableName": "teachesAt",
+        "Description": "teaches at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
+        "IsMetaTable": false,
+        "IsTenantScoped": null,
+        "TenantParentTable": null,
+        "TenantParentField": null,
+        "SortOrder": 28,
+        "Label": "teaches at",
+        "Portrait": null,
+        "SubClassOf": null,
+        "DisjointWith": null,
+        "IsCarried": true,
+        "IsOutOfOntology": true,
+        "Badge": null,
+        "ClosedProperties": null,
+        "IsUserAddable": true,
+        "IsSymmetric": false,
+        "IsTransitive": false,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": false,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": "teaches",
+        "ChainSecond": "attends",
+        "ChainFrom": null
+      },
+      {
+        "ERBTableId": "spouseHome",
+        "TableName": "spouseHome",
+        "Description": "lives at their spouse's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
+        "IsMetaTable": false,
+        "IsTenantScoped": null,
+        "TenantParentTable": null,
+        "TenantParentField": null,
+        "SortOrder": 29,
+        "Label": "lives at their spouse's home",
+        "Portrait": null,
+        "SubClassOf": null,
+        "DisjointWith": null,
+        "IsCarried": false,
+        "IsOutOfOntology": false,
+        "Badge": null,
+        "ClosedProperties": null,
+        "IsUserAddable": false,
+        "IsSymmetric": false,
+        "IsTransitive": false,
+        "PickGroup": "home",
+        "InverseWording": null,
+        "Lineage": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": "keepsHouseAt",
+        "ChainFirst": "isSpouseOf",
+        "ChainSecond": "hasHome",
+        "ChainFrom": "HasNoHomeStated"
       },
       {
         "ERBTableId": "Portraits",
@@ -2137,6 +2814,7 @@
         "IsCarried": null,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
         "IsTransitive": null,
@@ -2153,7 +2831,8 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null
+        "ChainSecond": null,
+        "ChainFrom": null
       },
       {
         "ERBTableId": "ERBTables",
@@ -2171,6 +2850,7 @@
         "IsCarried": null,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
         "IsTransitive": null,
@@ -2187,7 +2867,8 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null
+        "ChainSecond": null,
+        "ChainFrom": null
       },
       {
         "ERBTableId": "ERBFields",
@@ -2205,6 +2886,7 @@
         "IsCarried": null,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
         "IsTransitive": null,
@@ -2221,7 +2903,8 @@
         "InverseOf": null,
         "SubPropertyOf": null,
         "ChainFirst": null,
-        "ChainSecond": null
+        "ChainSecond": null,
+        "ChainFrom": null
       }
     ]
   },
@@ -2431,6 +3114,13 @@
         "type": "raw",
         "nullable": true,
         "Description": "Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '."
+      },
+      {
+        "name": "ChainFrom",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "With ChainFirst (and ChainSecond, or alone for a chain of one link), the class the chain is from: the chain holds only where the individual it begins at is a member of this class (OWL: the chain's first link is the class's own property of being itself, owl:hasSelf)."
       }
     ],
     "data": [
@@ -2463,7 +3153,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Things.Label",
@@ -2494,7 +3185,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Things.SortOrder",
@@ -2525,7 +3217,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Things.Portrait",
@@ -2556,7 +3249,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Things.SubClassOf",
@@ -2587,7 +3281,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Things.DisjointWith",
@@ -2618,7 +3313,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Things.IsCarried",
@@ -2649,7 +3345,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Things.IsOutOfOntology",
@@ -2680,7 +3377,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Things.Badge",
@@ -2711,7 +3409,40 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "Things.ClosedProperties",
+        "ERBTable": "Things",
+        "FieldName": "ClosedProperties",
+        "FieldType": "raw",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "For an individual: the PropertyIds, separated by ', ', of the kinds of link whose facts stated of it are all it has (a closure: these are all of this pizza's toppings). An open world concludes \"only\" (a definition's AllValuesFrom) and \"none\" of an individual only where this is said; a link of such a kind that holds of it and that nobody stated is a contradiction. In OWL the individual is typed \"the property only to these\", the values stated. Blank: it may have more than is said. Blank for classes.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Person.PersonId",
@@ -2742,7 +3473,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Person.Thing",
@@ -2773,7 +3505,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Person.IsAsserted",
@@ -2804,7 +3537,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Person.hasFavoriteColor",
@@ -2835,38 +3569,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
-      },
-      {
-        "ERBFieldId": "Person.hasAddress",
-        "ERBTable": "Person",
-        "FieldName": "hasAddress",
-        "FieldType": "raw",
-        "Datatype": "string",
-        "IsPrimaryKey": false,
-        "Description": "has address: the one current value. A property of the ontology; its other attributes are its ERBFields row.",
-        "Label": "has address",
-        "IsUserAddable": true,
-        "IsSymmetric": false,
-        "IsTransitive": false,
-        "IsOutOfOntology": false,
-        "IsCarried": false,
-        "PickGroup": "person",
-        "InverseWording": null,
-        "Lineage": null,
-        "SortOrder": 13,
-        "ValueNodeLabel": null,
-        "CurrentValueWording": null,
-        "InputName": null,
-        "RecordKind": null,
-        "RecordOrder": null,
-        "ValueFormula": null,
-        "IsAWorking": null,
-        "InverseOf": null,
-        "SubPropertyOf": null,
-        "ChainFirst": null,
-        "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Person.isJuggler",
@@ -2897,7 +3601,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Building.BuildingId",
@@ -2928,7 +3633,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Building.Thing",
@@ -2959,7 +3665,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Building.IsAsserted",
@@ -2990,7 +3697,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "School.SchoolId",
@@ -3021,7 +3729,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "School.Thing",
@@ -3052,7 +3761,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "School.IsAsserted",
@@ -3083,7 +3793,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Student.StudentId",
@@ -3114,7 +3825,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Student.Thing",
@@ -3145,7 +3857,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Student.IsAsserted",
@@ -3176,7 +3889,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Student.hasGradeLevel",
@@ -3207,7 +3921,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Student.hasRole",
@@ -3238,7 +3953,168 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "House.HouseId",
+        "ERBTable": "House",
+        "FieldName": "HouseId",
+        "FieldType": "raw",
+        "Datatype": "string",
+        "IsPrimaryKey": true,
+        "Description": "The individual (its ThingId).",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "House.Thing",
+        "ERBTable": "House",
+        "FieldName": "Thing",
+        "FieldType": "relationship",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "The individual's row in Things.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "House.IsAsserted",
+        "ERBTable": "House",
+        "FieldName": "IsAsserted",
+        "FieldType": "raw",
+        "Datatype": "boolean",
+        "IsPrimaryKey": false,
+        "Description": "True when a fact states it is a House. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "House.houseNumber",
+        "ERBTable": "House",
+        "FieldName": "houseNumber",
+        "FieldType": "raw",
+        "Datatype": "integer",
+        "IsPrimaryKey": false,
+        "Description": "has house number: the one current value. A property of the ontology; its other attributes are its ERBFields row.",
+        "Label": "has house number",
+        "IsUserAddable": true,
+        "IsSymmetric": false,
+        "IsTransitive": false,
+        "IsOutOfOntology": false,
+        "IsCarried": false,
+        "PickGroup": "home",
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": 23,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "House.onStreet",
+        "ERBTable": "House",
+        "FieldName": "onStreet",
+        "FieldType": "raw",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "is on street: the one current value. A property of the ontology; its other attributes are its ERBFields row.",
+        "Label": "is on street",
+        "IsUserAddable": true,
+        "IsSymmetric": false,
+        "IsTransitive": false,
+        "IsOutOfOntology": false,
+        "IsCarried": false,
+        "PickGroup": "home",
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": 24,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Teacher.TeacherId",
@@ -3269,7 +4145,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Teacher.Thing",
@@ -3300,7 +4177,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Teacher.IsAsserted",
@@ -3331,7 +4209,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Bandstand.BandstandId",
@@ -3362,7 +4241,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Bandstand.Thing",
@@ -3393,7 +4273,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Bandstand.IsAsserted",
@@ -3424,7 +4305,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "isParentOf.isParentOfId",
@@ -3455,7 +4337,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "isParentOf.Subject",
@@ -3486,7 +4369,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "isParentOf.Object",
@@ -3517,7 +4401,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "isChildOf.isChildOfId",
@@ -3548,7 +4433,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "isChildOf.Subject",
@@ -3579,7 +4465,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "isChildOf.Object",
@@ -3610,7 +4497,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "isSpouseOf.isSpouseOfId",
@@ -3641,7 +4529,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "isSpouseOf.Subject",
@@ -3672,7 +4561,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "isSpouseOf.Object",
@@ -3703,7 +4593,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "isFriendOf.isFriendOfId",
@@ -3734,7 +4625,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "isFriendOf.Subject",
@@ -3765,7 +4657,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "isFriendOf.Object",
@@ -3796,7 +4689,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "attends.attendsId",
@@ -3827,7 +4721,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "attends.Subject",
@@ -3858,7 +4753,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "attends.Object",
@@ -3889,7 +4785,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "isGrandparentOf.isGrandparentOfId",
@@ -3920,7 +4817,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "isGrandparentOf.Subject",
@@ -3951,7 +4849,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "isGrandparentOf.Object",
@@ -3982,7 +4881,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "isAncestorOf.isAncestorOfId",
@@ -4013,7 +4913,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "isAncestorOf.Subject",
@@ -4044,7 +4945,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "isAncestorOf.Object",
@@ -4075,7 +4977,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "isSiblingOf.isSiblingOfId",
@@ -4106,7 +5009,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "isSiblingOf.Subject",
@@ -4137,7 +5041,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "isSiblingOf.Object",
@@ -4168,7 +5073,392 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "hasHome.hasHomeId",
+        "ERBTable": "hasHome",
+        "FieldName": "hasHomeId",
+        "FieldType": "raw",
+        "Datatype": "string",
+        "IsPrimaryKey": true,
+        "Description": "The fact: subject|property|object.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "hasHome.Subject",
+        "ERBTable": "hasHome",
+        "FieldName": "Subject",
+        "FieldType": "relationship",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "hasHome.Object",
+        "ERBTable": "hasHome",
+        "FieldName": "Object",
+        "FieldType": "relationship",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "livesAt.livesAtId",
+        "ERBTable": "livesAt",
+        "FieldName": "livesAtId",
+        "FieldType": "raw",
+        "Datatype": "string",
+        "IsPrimaryKey": true,
+        "Description": "The fact: subject|property|object.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "livesAt.Subject",
+        "ERBTable": "livesAt",
+        "FieldName": "Subject",
+        "FieldType": "relationship",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "livesAt.Object",
+        "ERBTable": "livesAt",
+        "FieldName": "Object",
+        "FieldType": "relationship",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "keepsHouseAt.keepsHouseAtId",
+        "ERBTable": "keepsHouseAt",
+        "FieldName": "keepsHouseAtId",
+        "FieldType": "raw",
+        "Datatype": "string",
+        "IsPrimaryKey": true,
+        "Description": "The fact: subject|property|object.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "keepsHouseAt.Subject",
+        "ERBTable": "keepsHouseAt",
+        "FieldName": "Subject",
+        "FieldType": "relationship",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "keepsHouseAt.Object",
+        "ERBTable": "keepsHouseAt",
+        "FieldName": "Object",
+        "FieldType": "relationship",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "parentHome.parentHomeId",
+        "ERBTable": "parentHome",
+        "FieldName": "parentHomeId",
+        "FieldType": "raw",
+        "Datatype": "string",
+        "IsPrimaryKey": true,
+        "Description": "The fact: subject|property|object.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "parentHome.Subject",
+        "ERBTable": "parentHome",
+        "FieldName": "Subject",
+        "FieldType": "relationship",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "parentHome.Object",
+        "ERBTable": "parentHome",
+        "FieldName": "Object",
+        "FieldType": "relationship",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "teaches.teachesId",
@@ -4199,7 +5489,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "teaches.Subject",
@@ -4230,7 +5521,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "teaches.Object",
@@ -4261,7 +5553,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "isClassmateOf.isClassmateOfId",
@@ -4292,7 +5585,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "isClassmateOf.Subject",
@@ -4323,7 +5617,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "isClassmateOf.Object",
@@ -4354,7 +5649,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "playsAt.playsAtId",
@@ -4385,7 +5681,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "playsAt.Subject",
@@ -4416,7 +5713,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "playsAt.Object",
@@ -4447,7 +5745,200 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "teachesAt.teachesAtId",
+        "ERBTable": "teachesAt",
+        "FieldName": "teachesAtId",
+        "FieldType": "raw",
+        "Datatype": "string",
+        "IsPrimaryKey": true,
+        "Description": "The fact: subject|property|object.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "teachesAt.Subject",
+        "ERBTable": "teachesAt",
+        "FieldName": "Subject",
+        "FieldType": "relationship",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "teachesAt.Object",
+        "ERBTable": "teachesAt",
+        "FieldName": "Object",
+        "FieldType": "relationship",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "spouseHome.spouseHomeId",
+        "ERBTable": "spouseHome",
+        "FieldName": "spouseHomeId",
+        "FieldType": "raw",
+        "Datatype": "string",
+        "IsPrimaryKey": true,
+        "Description": "The fact: subject|property|object.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "spouseHome.Subject",
+        "ERBTable": "spouseHome",
+        "FieldName": "Subject",
+        "FieldType": "relationship",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "spouseHome.Object",
+        "ERBTable": "spouseHome",
+        "FieldName": "Object",
+        "FieldType": "relationship",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "What it links to. The table it links to is the property's range: a class's table, or Things for any thing.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Portraits.PortraitId",
@@ -4478,7 +5969,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Portraits.DisplayName",
@@ -4509,7 +6001,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Portraits.Page",
@@ -4540,7 +6033,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Portraits.Image",
@@ -4571,7 +6065,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Portraits.SortOrder",
@@ -4602,7 +6097,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "Portraits.Name",
@@ -4633,7 +6129,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.ERBTableId",
@@ -4664,7 +6161,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.TableName",
@@ -4695,7 +6193,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.Description",
@@ -4726,7 +6225,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.IsMetaTable",
@@ -4757,7 +6257,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.IsTenantScoped",
@@ -4788,7 +6289,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.TenantParentTable",
@@ -4819,7 +6321,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.TenantParentField",
@@ -4850,7 +6353,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.SortOrder",
@@ -4881,7 +6385,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.Label",
@@ -4912,7 +6417,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.Portrait",
@@ -4943,7 +6449,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.SubClassOf",
@@ -4974,7 +6481,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.DisjointWith",
@@ -5005,7 +6513,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.IsCarried",
@@ -5036,7 +6545,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.IsOutOfOntology",
@@ -5067,7 +6577,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.Badge",
@@ -5098,7 +6609,40 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "ERBTables.ClosedProperties",
+        "ERBTable": "ERBTables",
+        "FieldName": "ClosedProperties",
+        "FieldType": "raw",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "For a class: For an individual: the PropertyIds, separated by ', ', of the kinds of link whose facts stated of it are all it has (a closure: these are all of this pizza's toppings). An open world concludes \"only\" (a definition's AllValuesFrom) and \"none\" of an individual only where this is said; a link of such a kind that holds of it and that nobody stated is a contradiction. In OWL the individual is typed \"the property only to these\", the values stated. Blank: it may have more than is said. Blank for classes.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.IsUserAddable",
@@ -5129,7 +6673,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.IsSymmetric",
@@ -5160,7 +6705,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.IsTransitive",
@@ -5191,7 +6737,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.PickGroup",
@@ -5222,7 +6769,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.InverseWording",
@@ -5253,7 +6801,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.Lineage",
@@ -5284,7 +6833,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.ValueNodeLabel",
@@ -5315,7 +6865,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.CurrentValueWording",
@@ -5346,7 +6897,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.InputName",
@@ -5377,7 +6929,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.RecordKind",
@@ -5408,7 +6961,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.RecordOrder",
@@ -5439,7 +6993,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.ValueFormula",
@@ -5470,7 +7025,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.IsAWorking",
@@ -5501,7 +7057,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.InverseOf",
@@ -5532,7 +7089,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.SubPropertyOf",
@@ -5563,7 +7121,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.ChainFirst",
@@ -5594,7 +7153,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBTables.ChainSecond",
@@ -5625,7 +7185,40 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "ERBTables.ChainFrom",
+        "ERBTable": "ERBTables",
+        "FieldName": "ChainFrom",
+        "FieldType": "raw",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "With ChainFirst (and ChainSecond, or alone for a chain of one link), the class the chain is from: the chain holds only where the individual it begins at is a member of this class (OWL: the chain's first link is the class's own property of being itself, owl:hasSelf).",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.ERBFieldId",
@@ -5656,7 +7249,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.ERBTable",
@@ -5687,7 +7281,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.FieldName",
@@ -5718,7 +7313,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.FieldType",
@@ -5749,7 +7345,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.Datatype",
@@ -5780,7 +7377,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.IsPrimaryKey",
@@ -5811,7 +7409,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.Description",
@@ -5842,7 +7441,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.Label",
@@ -5873,7 +7473,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.IsUserAddable",
@@ -5904,7 +7505,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.IsSymmetric",
@@ -5935,7 +7537,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.IsTransitive",
@@ -5966,7 +7569,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.IsOutOfOntology",
@@ -5997,7 +7601,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.IsCarried",
@@ -6028,7 +7633,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.PickGroup",
@@ -6059,7 +7665,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.InverseWording",
@@ -6090,7 +7697,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.Lineage",
@@ -6121,7 +7729,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.SortOrder",
@@ -6152,7 +7761,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.ValueNodeLabel",
@@ -6183,7 +7793,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.CurrentValueWording",
@@ -6214,7 +7825,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.InputName",
@@ -6245,7 +7857,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.RecordKind",
@@ -6276,7 +7889,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.RecordOrder",
@@ -6307,7 +7921,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.ValueFormula",
@@ -6338,7 +7953,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.IsAWorking",
@@ -6369,7 +7985,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.InverseOf",
@@ -6400,7 +8017,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.SubPropertyOf",
@@ -6431,7 +8049,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.ChainFirst",
@@ -6462,7 +8081,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.ChainSecond",
@@ -6493,7 +8113,8 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
       },
       {
         "ERBFieldId": "ERBFields.DisjointWith",
@@ -6524,7 +8145,40 @@
         "SubPropertyOf": null,
         "ChainFirst": null,
         "ChainSecond": null,
-        "DisjointWith": null
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "ERBFields.ChainFrom",
+        "ERBTable": "ERBFields",
+        "FieldName": "ChainFrom",
+        "FieldType": "raw",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "With ChainFirst (and ChainSecond, or alone for a chain of one link), the class the chain is from: the chain holds only where the individual it begins at is a member of this class (OWL: the chain's first link is the class's own property of being itself, owl:hasSelf).",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
       }
     ]
   }

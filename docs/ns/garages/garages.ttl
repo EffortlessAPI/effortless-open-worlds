@@ -1,0 +1,534 @@
+# Effortless Open Worlds, with a rulebook underneath
+# Generated from the rulebook by rulebook-to-ontology.
+# Change the rulebook, not this file.
+
+@prefix garages: <https://effortlessapi.github.io/effortless-open-worlds/ns/garages#> .
+@prefix schema: <https://schema.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rel: <http://purl.org/vocab/relationship/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix erb: <https://effortlessapi.com/ns/erb#> .
+
+<https://effortlessapi.github.io/effortless-open-worlds/ns/garages> a owl:Ontology ;
+    rdfs:label "Effortless Open Worlds, with a rulebook underneath" ;
+    rdfs:comment "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
+    dcterms:title "Effortless Open Worlds, with a rulebook underneath" ;
+    dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
+    dcterms:source <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
+    rdfs:comment "Outside OWL 2 RL (inside OWL 2 DL): the chain of parentHome from ChildAtHome (owl:hasSelf); the chain of spouseHome from HasNoHomeStated (owl:hasSelf); the definition of garages:BigSchool (a minimum cardinality); the definition of garages:BigSchoolStudent (an existential, owl:someValuesFrom, in an equivalence)." ;
+    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/garages/version/0671eb7b5030144c> ;
+    owl:versionInfo "0671eb7b5030144c" .
+
+dcterms:title a owl:AnnotationProperty .
+dcterms:description a owl:AnnotationProperty .
+dcterms:source a owl:AnnotationProperty .
+
+# Classes
+
+garages:Person a owl:Class ;
+    rdfs:label "Person" ;
+    rdfs:subClassOf schema:Person, foaf:Person .
+
+garages:Building a owl:Class ;
+    rdfs:label "Building" .
+
+garages:School a owl:Class ;
+    rdfs:label "School" ;
+    rdfs:subClassOf schema:School, garages:Building .
+
+garages:Student a owl:Class ;
+    rdfs:label "Student" ;
+    rdfs:subClassOf garages:Person .
+
+garages:House a owl:Class ;
+    rdfs:label "House" ;
+    owl:disjointWith garages:Person .
+
+garages:Garage a owl:Class ;
+    rdfs:label "Garage" ;
+    rdfs:subClassOf garages:Building .
+
+garages:Vendor a owl:Class ;
+    rdfs:label "Parts supplier" ;
+    rdfs:subClassOf garages:Building .
+
+garages:Bay a owl:Class ;
+    rdfs:label "Bay" .
+
+garages:Mechanic a owl:Class ;
+    rdfs:label "Mechanic" ;
+    rdfs:subClassOf garages:Person .
+
+garages:Customer a owl:Class ;
+    rdfs:label "Customer" ;
+    rdfs:subClassOf garages:Person .
+
+garages:Vehicle a owl:Class ;
+    rdfs:label "Vehicle" .
+
+garages:Car a owl:Class ;
+    rdfs:label "Car" ;
+    rdfs:subClassOf garages:Vehicle .
+
+garages:Tool a owl:Class ;
+    rdfs:label "Tool" .
+
+garages:CarLift a owl:Class ;
+    rdfs:label "Car lift" ;
+    rdfs:subClassOf garages:Tool .
+
+garages:Step a owl:Class ;
+    rdfs:label "Step" .
+
+garages:BillingStep a owl:Class ;
+    rdfs:label "Billing step" ;
+    rdfs:subClassOf garages:Step .
+
+garages:BigSchool a owl:Class ;
+    rdfs:label "Big school" .
+
+garages:BigSchoolStudent a owl:Class ;
+    rdfs:label "At a big school" .
+
+garages:DoneStep a owl:Class ;
+    rdfs:label "Done" .
+
+garages:Juggles a owl:Class ;
+    rdfs:label "Juggler" .
+
+# Properties
+
+garages:isParentOf a owl:ObjectProperty ;
+    rdfs:label "is parent of" ;
+    rdfs:domain garages:Person ;
+    rdfs:range garages:Person ;
+    owl:inverseOf garages:isChildOf ;
+    rdfs:subPropertyOf garages:isAncestorOf, schema:children ;
+    owl:propertyDisjointWith garages:isSpouseOf .
+
+garages:isChildOf a owl:ObjectProperty ;
+    rdfs:label "is child of" ;
+    owl:inverseOf garages:isParentOf ;
+    rdfs:subPropertyOf schema:parent .
+
+garages:isSpouseOf a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "is spouse of" ;
+    rdfs:domain garages:Person ;
+    rdfs:subPropertyOf schema:spouse, rel:spouseOf .
+
+garages:isFriendOf a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "is friend of" ;
+    rdfs:domain garages:Person ;
+    rdfs:range garages:Person ;
+    rdfs:subPropertyOf foaf:knows, rel:friendOf .
+
+garages:attends a owl:ObjectProperty ;
+    rdfs:label "attends" ;
+    rdfs:domain garages:Student ;
+    rdfs:range garages:School .
+
+garages:hasGradeLevel a owl:DatatypeProperty ;
+    rdfs:label "has grade level" ;
+    rdfs:domain garages:Student ;
+    rdfs:range xsd:integer .
+
+garages:hasRole a owl:DatatypeProperty ;
+    rdfs:label "has role" ;
+    rdfs:domain garages:Student ;
+    rdfs:range xsd:string .
+
+garages:isGrandparentOf a owl:ObjectProperty ;
+    rdfs:label "is grandparent of" ;
+    owl:propertyChainAxiom ( garages:isParentOf garages:isParentOf ) .
+
+garages:isAncestorOf a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "is ancestor of" ;
+    rdfs:domain garages:Person ;
+    rdfs:range garages:Person .
+
+garages:hasFavoriteColor a owl:DatatypeProperty ;
+    rdfs:label "has favorite color" ;
+    rdfs:domain garages:Person ;
+    rdfs:range xsd:string .
+
+garages:isJuggler a owl:DatatypeProperty ;
+    rdfs:label "is juggler" ;
+    rdfs:domain garages:Person ;
+    rdfs:range xsd:boolean .
+
+garages:isSiblingOf a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "is sibling of" ;
+    rdfs:domain garages:Person .
+
+garages:hasHome a owl:ObjectProperty ;
+    rdfs:label "has home" ;
+    rdfs:domain garages:Person ;
+    rdfs:range garages:House ;
+    rdfs:subPropertyOf garages:keepsHouseAt .
+
+garages:livesAt a owl:ObjectProperty ;
+    rdfs:label "lives at" ;
+    rdfs:range garages:House .
+
+garages:keepsHouseAt a owl:ObjectProperty ;
+    rdfs:label "keeps house at" ;
+    rdfs:range garages:House ;
+    rdfs:subPropertyOf garages:livesAt .
+
+garages:parentHome a owl:ObjectProperty ;
+    rdfs:label "lives at a parent's home" ;
+    rdfs:range garages:House ;
+    rdfs:subPropertyOf garages:livesAt ;
+    owl:propertyChainAxiom ( garages:ChildAtHomeSelf garages:isChildOf garages:keepsHouseAt ) .
+
+garages:houseNumber a owl:DatatypeProperty ;
+    rdfs:label "has house number" ;
+    rdfs:domain garages:House ;
+    rdfs:range xsd:integer .
+
+garages:onStreet a owl:DatatypeProperty ;
+    rdfs:label "is on street" ;
+    rdfs:domain garages:House ;
+    rdfs:range xsd:string .
+
+garages:spouseHome a owl:ObjectProperty ;
+    rdfs:label "lives at their spouse's home" ;
+    rdfs:range garages:House ;
+    rdfs:subPropertyOf garages:keepsHouseAt ;
+    owl:propertyChainAxiom ( garages:HasNoHomeStatedSelf garages:isSpouseOf garages:hasHome ) .
+
+garages:worksAt a owl:ObjectProperty ;
+    rdfs:label "is on shift at" ;
+    rdfs:domain garages:Mechanic ;
+    rdfs:range garages:Garage .
+
+garages:isFetchingFrom a owl:ObjectProperty ;
+    rdfs:label "is fetching parts from" ;
+    rdfs:domain garages:Mechanic ;
+    rdfs:range garages:Vendor .
+
+garages:hasBay a owl:ObjectProperty ;
+    rdfs:label "has bay" ;
+    rdfs:domain garages:Garage ;
+    rdfs:range garages:Bay .
+
+garages:owns a owl:ObjectProperty ;
+    rdfs:label "owns" ;
+    rdfs:domain garages:Customer ;
+    rdfs:range garages:Vehicle ;
+    owl:inverseOf garages:isOwnedBy .
+
+garages:isOwnedBy a owl:ObjectProperty ;
+    rdfs:label "is owned by" ;
+    rdfs:domain garages:Vehicle ;
+    rdfs:range garages:Customer ;
+    owl:inverseOf garages:owns .
+
+garages:isParkedIn a owl:ObjectProperty ;
+    rdfs:label "is parked in" ;
+    rdfs:domain garages:Vehicle ;
+    rdfs:range garages:Bay .
+
+garages:isOnLift a owl:ObjectProperty ;
+    rdfs:label "is up on" ;
+    rdfs:domain garages:Vehicle ;
+    rdfs:range garages:CarLift .
+
+garages:isRepairing a owl:ObjectProperty ;
+    rdfs:label "is repairing" ;
+    rdfs:domain garages:Mechanic ;
+    rdfs:range garages:Vehicle ;
+    owl:inverseOf garages:isRepairedBy .
+
+garages:isRepairedBy a owl:ObjectProperty ;
+    rdfs:label "is repaired by" ;
+    rdfs:domain garages:Vehicle ;
+    rdfs:range garages:Mechanic ;
+    owl:inverseOf garages:isRepairing .
+
+garages:usesTool a owl:ObjectProperty ;
+    rdfs:label "uses tool" ;
+    rdfs:domain garages:Mechanic ;
+    rdfs:range garages:Tool .
+
+garages:isServedBy a owl:ObjectProperty ;
+    rdfs:label "is served by" ;
+    rdfs:domain garages:Customer ;
+    rdfs:range garages:Mechanic ;
+    owl:propertyChainAxiom ( garages:owns garages:isRepairedBy ) .
+
+garages:waitsBy a owl:ObjectProperty ;
+    rdfs:label "waits by" ;
+    rdfs:domain garages:Customer ;
+    rdfs:range garages:Bay ;
+    owl:propertyChainAxiom ( garages:owns garages:isParkedIn ) .
+
+garages:hasStep a owl:ObjectProperty ;
+    rdfs:label "has step" ;
+    rdfs:domain garages:Vehicle ;
+    rdfs:range garages:Step .
+
+garages:leadsTo a owl:ObjectProperty ;
+    rdfs:label "leads to" ;
+    rdfs:domain garages:Step ;
+    rdfs:range garages:Step ;
+    rdfs:subPropertyOf garages:comesBefore .
+
+garages:comesBefore a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "comes before" ;
+    rdfs:domain garages:Step ;
+    rdfs:range garages:Step ;
+    owl:inverseOf garages:comesAfter .
+
+garages:hasProblem a owl:DatatypeProperty ;
+    rdfs:label "has problem" ;
+    rdfs:domain garages:Vehicle ;
+    rdfs:range xsd:string .
+
+garages:hasPlate a owl:DatatypeProperty ;
+    rdfs:label "has plate" ;
+    rdfs:domain garages:Vehicle ;
+    rdfs:range xsd:string .
+
+garages:quotedMinutes a owl:DatatypeProperty ;
+    rdfs:label "quoted (minutes)" ;
+    rdfs:domain garages:Vehicle ;
+    rdfs:range xsd:integer .
+
+garages:droppedOffAt a owl:DatatypeProperty ;
+    rdfs:label "dropped off at" ;
+    rdfs:domain garages:Vehicle ;
+    rdfs:range xsd:dateTime .
+
+garages:isDone a owl:DatatypeProperty ;
+    rdfs:label "is done" ;
+    rdfs:domain garages:Step ;
+    rdfs:range xsd:boolean .
+
+garages:takesMinutes a owl:DatatypeProperty ;
+    rdfs:label "takes minutes" ;
+    rdfs:domain garages:Step ;
+    rdfs:range xsd:integer .
+
+garages:promisedBy a owl:DatatypeProperty ;
+    erb:valueFormula "=DATEADD({{droppedOffAt}}, {{quotedMinutes}} * 60, \"seconds\")" ;
+    rdfs:label "promised by" ;
+    rdfs:range xsd:dateTime .
+
+garages:minutesPastPromise a owl:DatatypeProperty ;
+    erb:valueFormula "=DATETIME_DIFF(NOW(), {{promisedBy}}, \"minutes\")" ;
+    rdfs:label "minutes past the promise" ;
+    rdfs:range xsd:integer .
+
+garages:isLate a owl:DatatypeProperty ;
+    erb:valueFormula "=DATETIME_DIFF(NOW(), {{promisedBy}}, \"seconds\") > 0" ;
+    rdfs:label "is late" ;
+    rdfs:range xsd:boolean .
+
+garages:minutesOfWork a owl:DatatypeProperty ;
+    erb:valueFormula "=SUM({{hasStep.takesMinutes}})" ;
+    rdfs:label "work in its steps (minutes)" ;
+    rdfs:range xsd:integer .
+
+garages:comesAfter a owl:ObjectProperty ;
+    rdfs:label "comes after" ;
+    rdfs:domain garages:Step ;
+    rdfs:range garages:Step ;
+    owl:inverseOf garages:comesBefore .
+
+garages:scheduledFrom a owl:DatatypeProperty ;
+    rdfs:label "scheduled from" ;
+    rdfs:domain garages:Step ;
+    rdfs:range xsd:dateTime .
+
+garages:runningSince a owl:DatatypeProperty ;
+    rdfs:label "running since" ;
+    rdfs:domain garages:Step ;
+    rdfs:range xsd:dateTime .
+
+garages:startedAt a owl:DatatypeProperty ;
+    rdfs:label "started at" ;
+    rdfs:domain garages:Step ;
+    rdfs:range xsd:dateTime .
+
+garages:finishedAt a owl:DatatypeProperty ;
+    rdfs:label "finished at" ;
+    rdfs:domain garages:Step ;
+    rdfs:range xsd:dateTime .
+
+garages:actualMinutes a owl:DatatypeProperty ;
+    erb:valueFormula "=DATETIME_DIFF({{finishedAt}}, {{startedAt}}, \"minutes\")" ;
+    rdfs:label "actually took (minutes)" ;
+    rdfs:range xsd:integer .
+
+garages:overMinutes a owl:DatatypeProperty ;
+    erb:valueFormula "={{actualMinutes}} - {{takesMinutes}}" ;
+    rdfs:label "over its estimate (minutes)" ;
+    rdfs:range xsd:integer .
+
+garages:runningOverMinutes a owl:DatatypeProperty ;
+    erb:valueFormula "=MAX(0, DATETIME_DIFF(NOW(), {{runningSince}}, \"minutes\") - {{takesMinutes}})" ;
+    rdfs:label "running over its estimate (minutes)" ;
+    rdfs:range xsd:integer .
+
+garages:delayMinutes a owl:DatatypeProperty ;
+    erb:valueFormula "=SUM({{comesAfter.overMinutes}}) + SUM({{comesAfter.runningOverMinutes}})" ;
+    rdfs:label "behind its plan by (minutes)" ;
+    rdfs:range xsd:integer .
+
+garages:priorMinutes a owl:DatatypeProperty ;
+    erb:valueFormula "=SUM({{comesAfter.takesMinutes}}) + SUM({{comesAfter.overMinutes}}) + SUM({{comesAfter.runningOverMinutes}})" ;
+    rdfs:label "taken by the steps before it (minutes)" ;
+    rdfs:range xsd:integer .
+
+garages:expectedStartAt a owl:DatatypeProperty ;
+    erb:valueFormula "=DATEADD({{scheduledFrom}}, {{priorMinutes}} * 60, \"seconds\")" ;
+    rdfs:label "expected to start at" ;
+    rdfs:range xsd:dateTime .
+
+garages:expectedWorkMinutes a owl:DatatypeProperty ;
+    erb:valueFormula "=SUM({{hasStep.takesMinutes}}) + SUM({{hasStep.overMinutes}}) + SUM({{hasStep.runningOverMinutes}})" ;
+    rdfs:label "expected work in its steps (minutes)" ;
+    rdfs:range xsd:integer .
+
+garages:minutesBehindQuote a owl:DatatypeProperty ;
+    erb:valueFormula "={{expectedWorkMinutes}} - {{quotedMinutes}}" ;
+    rdfs:label "behind its quote (minutes)" ;
+    rdfs:range xsd:integer .
+
+garages:expectedReadyAt a owl:DatatypeProperty ;
+    erb:valueFormula "=DATEADD({{droppedOffAt}}, {{expectedWorkMinutes}} * 60, \"seconds\")" ;
+    rdfs:label "expected ready at" ;
+    rdfs:range xsd:dateTime .
+
+garages:ChildAtHome a owl:Class ;
+    rdfs:label "Child at home" .
+
+garages:ChildAtHomeSelf a owl:ObjectProperty ;
+    rdfs:label "is this Child at home itself" ;
+    rdfs:comment "Links a ChildAtHome to itself and nothing else: the first link of the chain of parentHome, which therefore holds only from a ChildAtHome." .
+
+garages:ChildAtHome owl:equivalentClass [ a owl:Restriction ; owl:onProperty garages:ChildAtHomeSelf ; owl:hasSelf true ] .
+
+garages:HasNoHomeStated a owl:Class ;
+    rdfs:label "Has no home stated" .
+
+garages:HasNoHomeStatedSelf a owl:ObjectProperty ;
+    rdfs:label "is this Has no home stated itself" ;
+    rdfs:comment "Links a HasNoHomeStated to itself and nothing else: the first link of the chain of spouseHome, which therefore holds only from a HasNoHomeStated." .
+
+garages:HasNoHomeStated owl:equivalentClass [ a owl:Restriction ; owl:onProperty garages:HasNoHomeStatedSelf ; owl:hasSelf true ] .
+
+# Said by the rulebook beyond the ontology form (class axioms, ERBOntologyAxioms)
+
+garages:BigSchool owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( garages:School [ a owl:Restriction ; owl:onProperty [ owl:inverseOf garages:attends ] ; owl:minQualifiedCardinality "3"^^xsd:nonNegativeInteger ; owl:onClass garages:Student ] ) ] .
+garages:BigSchool rdfs:comment "BigSchool is defined: a member is exactly something that is a School, and that is what at least 3 Student have attends to. Membership is concluded, never stated. The number 3 is pinned to the value of Graphs.BigSchoolMinSize when the ontology was built: a change to that setting is a new ontology." .
+garages:BigSchoolStudent owl:equivalentClass [ a owl:Restriction ; owl:onProperty garages:attends ; owl:someValuesFrom garages:BigSchool ] .
+garages:BigSchoolStudent rdfs:comment "BigSchoolStudent is defined: a member is exactly something that has attends to some BigSchool. Membership is concluded, never stated." .
+garages:Juggles owl:equivalentClass [ a owl:Restriction ; owl:onProperty garages:isJuggler ; owl:hasValue "true"^^xsd:boolean ] .
+garages:Juggles rdfs:comment "Juggles is defined: a member is exactly something that has isJuggler \"true\". Membership is concluded, never stated." .
+garages:DoneStep owl:equivalentClass [ a owl:Restriction ; owl:onProperty garages:isDone ; owl:hasValue "true"^^xsd:boolean ] .
+garages:DoneStep rdfs:comment "DoneStep is defined: a member is exactly something that has isDone \"true\". Membership is concluded, never stated." .
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( garages:Ann garages:AnnsCar garages:Bay1 garages:Bay2 garages:BrakeSupply garages:Estimate garages:Lift garages:Pay garages:PerformRepairs garages:Rosa garages:RosasGarage garages:SourceParts ) .
+
+# What the rulebook says that OWL has no word for
+
+erb:valueFormula a owl:AnnotationProperty ;
+    rdfs:label "derived value" ;
+    rdfs:comment "What an individual's value of this property is: a formula over its own values, the values at the other ends of its links and the world's clock (NOW()), in the ontology's own names. Computed by the rulebook's engines, never by an OWL reasoner, which cannot compute it." .
+
+# Terms of other vocabularies that the links above name
+
+foaf:Person a owl:Class .
+schema:Person a owl:Class .
+schema:School a owl:Class .
+rel:friendOf a owl:ObjectProperty .
+rel:spouseOf a owl:ObjectProperty .
+foaf:knows a owl:ObjectProperty .
+schema:children a owl:ObjectProperty .
+schema:parent a owl:ObjectProperty .
+schema:spouse a owl:ObjectProperty .
+
+# Individuals, and the facts stated about each
+
+garages:RosasGarage a owl:NamedIndividual, garages:Garage ;
+    rdfs:label "Rosa's Garage" ;
+    rdfs:seeAlso <world:anns-brakes> ;
+    garages:hasBay garages:Bay1, garages:Bay2 .
+
+garages:BrakeSupply a owl:NamedIndividual, garages:Vendor ;
+    rdfs:label "Brake Supply" ;
+    rdfs:seeAlso <world:anns-brakes> .
+
+garages:Bay1 a owl:NamedIndividual, garages:Bay ;
+    rdfs:label "Bay 1" ;
+    rdfs:seeAlso <world:anns-brakes> .
+
+garages:Bay2 a owl:NamedIndividual, garages:Bay ;
+    rdfs:label "Bay 2" ;
+    rdfs:seeAlso <world:anns-brakes> .
+
+garages:Rosa a owl:NamedIndividual, garages:Mechanic ;
+    rdfs:label "Rosa" ;
+    rdfs:seeAlso <world:anns-brakes> ;
+    garages:isFetchingFrom garages:BrakeSupply ;
+    garages:usesTool garages:Lift .
+
+garages:Ann a owl:NamedIndividual, garages:Customer ;
+    rdfs:label "Ann" ;
+    rdfs:seeAlso <world:anns-brakes> ;
+    garages:owns garages:AnnsCar .
+
+garages:AnnsCar a owl:NamedIndividual, garages:Car ;
+    rdfs:label "Ann's car" ;
+    rdfs:seeAlso <world:anns-brakes> ;
+    garages:hasProblem "Squealing brakes"^^xsd:string ;
+    garages:quotedMinutes "45"^^xsd:integer ;
+    garages:droppedOffAt "2026-12-21T11:00:00Z"^^xsd:dateTime ;
+    garages:isParkedIn garages:Bay1 ;
+    garages:isOnLift garages:Lift ;
+    garages:hasStep garages:Estimate, garages:SourceParts, garages:PerformRepairs, garages:Pay .
+
+garages:Lift a owl:NamedIndividual, garages:CarLift ;
+    rdfs:label "Lift" ;
+    rdfs:seeAlso <world:anns-brakes> .
+
+garages:Estimate a owl:NamedIndividual, garages:Step ;
+    rdfs:label "Estimate" ;
+    rdfs:seeAlso <world:anns-brakes> ;
+    garages:leadsTo garages:SourceParts ;
+    garages:scheduledFrom "2026-12-21T11:00:00Z"^^xsd:dateTime ;
+    garages:isDone "true"^^xsd:boolean ;
+    garages:takesMinutes "0"^^xsd:integer ;
+    garages:startedAt "2026-12-21T11:00:00Z"^^xsd:dateTime ;
+    garages:finishedAt "2026-12-21T11:00:00Z"^^xsd:dateTime .
+
+garages:SourceParts a owl:NamedIndividual, garages:Step ;
+    rdfs:label "Source parts" ;
+    rdfs:seeAlso <world:anns-brakes> ;
+    garages:leadsTo garages:PerformRepairs ;
+    garages:takesMinutes "5"^^xsd:integer ;
+    garages:scheduledFrom "2026-12-21T11:00:00Z"^^xsd:dateTime ;
+    garages:isDone "false"^^xsd:boolean ;
+    garages:startedAt "2026-12-21T11:00:00Z"^^xsd:dateTime ;
+    garages:runningSince "2026-12-21T11:00:00Z"^^xsd:dateTime .
+
+garages:PerformRepairs a owl:NamedIndividual, garages:Step ;
+    rdfs:label "Perform repairs" ;
+    rdfs:seeAlso <world:anns-brakes> ;
+    garages:leadsTo garages:Pay ;
+    garages:takesMinutes "35"^^xsd:integer ;
+    garages:scheduledFrom "2026-12-21T11:00:00Z"^^xsd:dateTime ;
+    garages:isDone "false"^^xsd:boolean .
+
+garages:Pay a owl:NamedIndividual, garages:BillingStep ;
+    rdfs:label "Pay" ;
+    rdfs:seeAlso <world:anns-brakes> ;
+    garages:takesMinutes "5"^^xsd:integer ;
+    garages:scheduledFrom "2026-12-21T11:00:00Z"^^xsd:dateTime ;
+    garages:isDone "false"^^xsd:boolean .

@@ -1,23 +1,30 @@
 """What the generated tables are held to, asked of the platform's own runtime (app/platform).
 
-    python3 platform.py tables <stored-rulebook.json> <out.json>
+    python3 platform_calls.py tables <stored-rulebook.json> <out.json>
         The world as tables with their reasoning, as the build step `worldtables` writes it: the same call, with the same
         options (no rule concludes a self link; a switch for each property).
 
-    python3 platform.py reasoner <stored-rulebook.json> <tables.json>
+    python3 platform_calls.py reasoner <stored-rulebook.json> <tables.json>
         Prints JSON: what an OWL 2 RL reasoner (owlrl, which knows nothing of rulebooks) concludes from the stored
         rulebook written as OWL, in the tables' names; and whether the tables, written back as OWL, are the ontology
         the stored rulebook is (graph for graph, the tool's own notes aside).
 
-    python3 platform.py defined <stored-rulebook.json> [--also-without-distinct]
+    python3 platform_calls.py defined <stored-rulebook.json> [--also-without-distinct]
         Prints JSON: who HermiT (through the platform's owl_reasoner) says is of each class the stored rulebook DEFINES
         as rows (ClassDefinitions), from the rulebook written as OWL with those definitions (the tool's to_owl
         ``definitions``: the number a definition takes from a setting pinned at its value, the individuals declared
         distinct); which definitions were left out (a closed-world count, which OWL cannot say); and, when asked, the
         same without the individuals declared distinct. ``ran`` is false, with the reason, when HermiT cannot be asked.
 
+    python3 platform_calls.py expressions <world.ttl> [--probe <Class>,<Class>...]
+        Prints JSON: HermiT's whole verdict on a world's OWL (the file the app gives, with its definitions and its
+        closures): ``consistent``; ``unsatisfiable``, the classes it says can have no member; ``classes``, who is of each
+        class (stated, defined or concluded); and, for each class named by --probe, ``provenNot``: who is of the class's
+        complement (asked by a class named for it, ProbeNot<Class>, which changes nothing else). ``ran`` is false, with
+        the reason, when HermiT cannot be asked.
+
 Nothing here decides what follows from what: the first is the platform's writer, the second a reasoner and a graph
-comparison, the third a reasoner.
+comparison, the third and the fourth a reasoner.
 """
 import json
 import sys
@@ -84,7 +91,10 @@ def reasoner(stored: Path, tables: Path) -> dict:
                     if isinstance(o, URIRef) and p != RDF.type and local(p) in props and local(s) in ids and local(o) in ids})
     members = sorted({(local(c), local(i)) for i, c in g.subject_objects(RDF.type) if local(c) in classes and local(i) in ids})
     # (how many classes the tables' file defines: the comparison above is of two files that say the definitions)
-    defined_in_the_tables = sorted({local(c) for c in b.subjects(OWL.equivalentClass, None) if isinstance(c, URIRef)})
+    # (a class a chain begins from or goes through is also the equivalent of "is this C itself", a hasSelf restriction: that says how the chain is
+    # written, and defines nothing)
+    rolified = lambda r: (r, OWL.hasSelf, None) in b
+    defined_in_the_tables = sorted({local(c) for c, r in b.subject_objects(OWL.equivalentClass) if isinstance(c, URIRef) and not rolified(r)})
     return {"links": links, "classes": members, "sameOntology": same, "differences": differences, "triples": len(a), "defined": defined_in_the_tables}
 
 
@@ -117,7 +127,42 @@ def defined(stored: Path, without_distinct: bool) -> dict:
     return out
 
 
+def expressions(world: Path, probes: list) -> dict:
+    from rdflib import Graph, OWL, RDF, URIRef
+    sys.path.insert(0, str(RUNTIME.parents[1]))
+    import owl_reasoner
+    turtle = world.read_text(encoding="utf-8")
+    g = Graph().parse(data=turtle, format="turtle")
+    iri = {local(c): str(c) for c in g.subjects(RDF.type, OWL.Class) if isinstance(c, URIRef)}
+    missing = [c for c in probes if c not in iri]
+    if missing:
+        raise SystemExit(f"the world's OWL has no class {', '.join(missing)} to ask the complement of")
+    owl = "http://www.w3.org/2002/07/owl#"
+    asked = turtle + "".join(f"\n<{iri[c][:-len(c)]}ProbeNot{c}> a <{owl}Class> ; <{owl}equivalentClass> [ a <{owl}Class> ; <{owl}complementOf> <{iri[c]}> ] .\n"
+                             for c in probes)
+    answer = owl_reasoner.reason(asked)
+    if not answer["ran"]:
+        return answer
+    out = {"ran": True, "consistent": answer["consistent"], "unsatisfiable": sorted(local(c) for c in answer.get("unsatisfiable", [])),
+           "classes": {}, "provenNot": {c: [] for c in probes}}
+    for s, p, o in answer["assertions"]:
+        if not p.endswith("#type"):
+            continue
+        name = local(o)
+        if name.startswith("ProbeNot") and name[len("ProbeNot"):] in out["provenNot"]:
+            out["provenNot"][name[len("ProbeNot"):]].append(local(s))
+        else:
+            out["classes"].setdefault(name, []).append(local(s))
+    for held in (out["classes"], out["provenNot"]):
+        for name in held:
+            held[name].sort()
+    return out
+
+
 def main(argv: list) -> int:
+    if len(argv) in (2, 4) and argv[0] == "expressions" and (len(argv) == 2 or argv[2] == "--probe"):
+        print(json.dumps(expressions(Path(argv[1]), [c for c in (argv[3].split(",") if len(argv) == 4 else []) if c])))
+        return 0
     if len(argv) in (2, 3) and argv[0] == "defined":
         print(json.dumps(defined(Path(argv[1]), "--also-without-distinct" in argv[2:])))
         return 0

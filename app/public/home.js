@@ -177,6 +177,9 @@
   const all = () => [...HOME.worlds.flatMap((t) => t.houses), ...HOME.templates];
   const find = (key) => all().find((h) => h.key === key);
   const mine = (key) => HOME.worlds.some((t) => t.houses.some((h) => h.key === key));
+  // The address of the comparison of two houses of the person's own (compare.html): /compare/<world>/v<a>/<world>/v<b>.
+  const placeOf = (key) => { const world = HOME.worlds.find((t) => t.houses.some((h) => h.key === key)); return `${encodeURIComponent(world.slug)}/v${world.houses.find((h) => h.key === key).number}`; };
+  const compareAt = (a, b) => `/compare/${placeOf(a)}/${placeOf(b)}`;
   function houseCard(h) {
     // A house is opened by a click on it, and dragged onto another to bring its facts into that house's rules (owner, 2026-12-15).
     // The world's name leads the card, large (owner, 2026-12-20: "move the name up to the top of the card, and maybe make it POP just a little bit more"),
@@ -187,7 +190,7 @@
       <div class="house-body">
         <p class="when" title="${esc(h.savedAt ? draw.exactly(h.savedAt) : '')}">${esc(draw.savedLine(h))}</p>
         ${inEngine(h) ? `<p class="engine-mark">${esc(T('home-in-engine'))}</p>` : ''}${parkedIn(h) ? `<p class="engine-mark parked">${esc(T('home-in-engine-unsaved'))}</p>` : ''}
-        ${draw.saysLines(h)}
+        ${draw.saysLines(h, { compare: h.since?.key ? compareAt(h.since.key, h.key) : null, follows: FOLLOWS.get(h.hash) ?? null })}
         ${draw.engineSwitch(HOME.engines, picked.get(h.key) ?? h.engine ?? HOME.defaultEngine, `data-of="${esc(h.key)}" data-run`)}
       </div>
     </article>`;
@@ -263,7 +266,9 @@
     const from = find(drop.from), into = find(drop.into), v = { from: from.number, into: into.number };
     const box = (attrs, on, label, title = '') => `<label class="drop-item"${title ? ` title="${esc(title)}"` : ''}><input type="checkbox" ${attrs}${on ? ' checked' : ''}> ${label}</label>`;
     const bulk = (group) => `<span class="pick-bulk"><button type="button" class="linkish" data-drop-all="${group}">${esc(T('home-drop-all'))}</button><button type="button" class="linkish" data-drop-none="${group}">${esc(T('home-drop-none'))}</button></span>`;
-    const setting = (h) => T('home-drop-settings-line', { number: h.number, rules: h.rules.all.filter((r) => r.on).map((r) => r.label).join(', ') || '–', properties: h.rules.properties.length, big: h.rules.bigSchoolMinSize ?? '–' });
+    // (each setting a class the house works out reads, as its card says them: a world with none, a Process for one, says none)
+    const setting = (h) => T('home-drop-settings-line', { number: h.number, rules: h.rules.all.filter((r) => r.on).map((r) => r.label).join(', ') || '–', properties: h.rules.properties.length })
+      + (h.rules.settings.length ? T('home-drop-settings-big', { settings: draw.settingsOf(h).join(', ') }) : '');
     // which parts of the street differ between the two houses, as each says it (the rows' own words; nothing is worked out beyond comparing the two)
     const differ = () => {
       const a = into.view, b = from.view, out = [];
@@ -275,13 +280,13 @@
     };
     pop.innerHTML = `<div class="drop-box"><h3>${esc(T('home-drop-title', v))}</h3>
       <p class="drop-intro">${esc(T('home-drop-intro', { from: `v${from.number} ${draw.nameOf(from)}`, into: `v${into.number} ${draw.nameOf(into)}` }))}</p>
-      <section data-group="people"><h4>${esc(T('home-drop-people', v))} ${bulk('people')}</h4><div class="drop-list">${from.data.people.map((p) => box(`data-person="${esc(p.id)}"`, drop.people.has(p.id), `${p.image ? `<img src="${esc(p.image)}" alt="" referrerpolicy="no-referrer">` : ''}${esc(p.label)}`)).join('')}</div></section>
+      <section data-group="people"><h4>${esc(T('home-drop-people', { ...v, in: T(`world-in-${from.data.type}`) }))} ${bulk('people')}</h4><div class="drop-list">${from.data.people.map((p) => box(`data-person="${esc(p.id)}"`, drop.people.has(p.id), `${p.image ? `<img src="${esc(p.image)}" alt="" referrerpolicy="no-referrer">` : ''}${esc(p.label)}`)).join('')}</div></section>
       <section data-group="kinds"><h4>${esc(T('home-drop-kinds', v))} ${bulk('kinds')}</h4><div class="drop-list">${from.data.kinds.map((k) => box(`data-kind="${esc(k.id)}"`, drop.kinds.has(k.id), esc(T('home-drop-kind', { label: k.label, count: k.count })))).join('')}</div></section>
       <section data-group="settings" class="drop-settings"><h4>${esc(T('home-drop-settings'))}</h4>${box('data-settings', drop.settings, esc(T('home-drop-settings-take', v)), T('home-drop-settings-hint', v))}
         <p class="drop-line${drop.settings ? '' : ' chosen'}">${esc(setting(into))}</p><p class="drop-line${drop.settings ? ' chosen' : ''}">${esc(setting(from))}</p></section>
       <section data-group="view" class="drop-settings"><h4>${esc(T('home-drop-view'))}</h4>${box('data-view', drop.view, esc(T('home-drop-view-take', v)), T('home-drop-view-hint', v))}
         <p class="drop-line">${esc(differ())}</p></section>
-      <div class="drop-actions"><button type="button" class="primary" id="drop-go">${esc(T('home-drop-go'))}</button><button type="button" id="drop-cancel">${esc(T('home-drop-cancel'))}</button></div></div>`;
+      <div class="drop-actions"><button type="button" class="primary" id="drop-go">${esc(T('home-drop-go'))}</button>${mine(drop.from) && mine(drop.into) ? `<button type="button" id="drop-compare" title="${esc(T('home-drop-compare-hint'))}">${esc(T('home-drop-compare'))}</button>` : ''}<button type="button" id="drop-cancel">${esc(T('home-drop-cancel'))}</button></div></div>`;
   }
   function offerDrop(fromKey, intoKey) {
     if (fromKey === intoKey) return say(T('home-drop-self'));
@@ -324,11 +329,31 @@
     else if (el.hasAttribute('data-view')) drop.view = el.checked;
     drawDrop();
   });
+  // What follows in each house: asked house by house once home is drawn (a world computed for each, so never part of home's own answer), and kept by the
+  // hash of the version's rows, which names what it says: a house saved again under another hash is asked again, and nothing kept here can go stale.
+  // The card of a house says nothing of what follows until its answer is there.
+  const FOLLOWS = new Map();
+  let askingFollows = false;
+  async function askFollows() {
+    if (askingFollows) return;
+    askingFollows = true;
+    try {
+      for (;;) {
+        const next = HOME.worlds.flatMap((t) => t.houses).find((h) => h.hash && !FOLLOWS.has(h.hash));
+        if (!next) break;
+        let said = null;
+        try { said = (await api('GET', `/api/houses/follows?house=${encodeURIComponent(next.key)}`)).concluded; } catch (e) { console.error(e); }
+        FOLLOWS.set(next.hash, said);          // (a house whose world could not be computed says nothing of what follows: it is not asked again until the page is)
+        if (said != null && !document.querySelector('details.house-more[open]') && !document.activeElement?.matches('input') && !dragged) render();
+      }
+    } finally { askingFollows = false; }
+  }
   async function load() {
     HOME = await api('GET', '/api/home');
     ENGINE = HOME.engine; drawEngine();
     if (drop && (!find(drop.from) || !find(drop.into))) drop = null;
     render();
+    askFollows();
   }
   // A house opened: the copy is started and handed its world, then world.html shows it.
   async function open(what, words) {
@@ -382,6 +407,8 @@
         return drawDrop();
       }
       if (t.closest('#drop-cancel')) { drop = null; return drawDrop(); }
+      // The other question the same gesture asks: not "open this house's facts under that one's rules" but "why do the two differ" (the dropped house first).
+      if (t.closest('#drop-compare') && drop) { location.href = compareAt(drop.from, drop.into); return undefined; }
       if (t.closest('#drop-go') && drop) {
         const d = drop, into = find(d.into);
         drop = null; drawDrop();

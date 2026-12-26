@@ -43,8 +43,9 @@ the tests reads outside this repository.
 
 ## Tests
 
-The tests use databases of their own (`erb_<folder>_test`, made on first use) and temporary copies of the rulebook,
-so they never touch a running app. Run the one that covers what you changed; the whole folder takes about 25 minutes.
+The tests use databases of their own (every name begins `erb_<folder>_test`; the build's SQL is loaded once into
+`erb_<folder>_test_build_<the build's stamp>` and copied for each app a test starts) and temporary copies of the rulebook,
+so they never touch a running app, or a copy of the project at another build. Run the one that covers what you changed; the whole folder takes about <!--r:minutes-app-->58<!--/r--> minutes (the record of <!--r:record-date-->2026-12-25<!--/r-->).
 
 ```bash
 node --test testing/app/open-world.test.mjs      # the three engines, open world
@@ -67,8 +68,9 @@ node --test testing/app/street.test.mjs          # needs Google Chrome
 
 `main` holds one commit per day up to 2026-12-16: the day's commits were squashed when this project was moved out,
 so the history says what changed each day and not why each line did. The reasons are in
-[`CLAUDE.md`](../CLAUDE.md), which is the working notes of the people and the assistants who built it, dated
-entry by entry. It is long, and it is not the way in: the front page is.
+[`notes/`](../notes/README.md), the working notes of the people and the assistants who built it, one page for each area
+and dated entry by entry; [`CLAUDE.md`](../CLAUDE.md) is only the short statement of how the project is now (since
+2026-12-22; the long dated history that was once in it moved there). They are not the way in: the front page is.
 
 ## Notes on the build
 

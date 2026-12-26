@@ -35,7 +35,7 @@ import { drawWorld, readWorldFile, worldRows } from '../../app/lib/worldfile.mjs
 import { stepByStepOf } from '../../app/lib/candidates.mjs';
 
 const TABLES = 'world-tables/effortless-rulebook.rulebook.json';
-const PLATFORM = path.join(PROJECT, 'testing', 'tables', 'platform.py');
+const PLATFORM = path.join(PROJECT, 'testing', 'tables', 'platform_calls.py');
 const HUB = committedHub();
 const ws = new Workspace(HUB);
 const hubEngine = createEngines({ ws, projectDir: PROJECT, databaseUrl: null }).get('typescript');
@@ -124,15 +124,30 @@ function throughSelfLinks(reasonerLinks, tablesLinks, chains) {
   }));
 }
 
-function sameExceptCarried(tables, hub, where, defs, carried, reasoner, chains = []) {
-  const isCarried = (l) => carried.has(l.split('|')[0]);
+// A chain FROM a class the world defines (where people live with no home stated: lives at their spouse's home, from Has no home stated) holds only from a
+// member of that class, which the stored rulebook's own engine does not work out (it concludes nothing of a defined class), so the step-by-step form holds
+// no candidates for it (candidates.mjs). Its links, and the links of every broader kind they make true, are the tables' alone for a member of the class:
+// for anybody else every link is compared as before (a stated home and what follows from it).
+function fromAClassOnly(tables, axioms) {
+  const from = axioms.filter((a) => a.Kind === 'chain' && !blank(a.From));
+  const kinds = new Set(from.map((a) => a.Property));
+  for (let grew = true; grew;) { grew = false; for (const a of axioms) if (a.Kind === 'subproperty' && kinds.has(a.Property) && !kinds.has(a.First)) { kinds.add(a.First); grew = true; } }
+  const members = new Set([...tables.classes].filter((c) => from.some((a) => c.startsWith(`${a.From}|`))).map((c) => c.split('|')[1]));
+  return (l) => { const [p, s] = l.split('|'); return kinds.has(p) && members.has(s); };
+}
+
+function sameExceptCarried(tables, hub, where, defs, carried, reasoner, chains = [], axioms = []) {
+  const fromClass = fromAClassOnly(tables, axioms);
+  const isCarried = (l) => carried.has(l.split('|')[0]) || fromClass(l);
   const keep = (set, want) => new Set([...set].filter((l) => isCarried(l) === want));
   const extra = keep(tables.links, true).size - keep(hub.links, true).size;
   same({ ...tables, links: keep(tables.links, false), conclusions: tables.conclusions - extra }, { ...hub, links: keep(hub.links, false) }, where, defs);
   if (!reasoner) return;
-  const fromSelf = throughSelfLinks(keep(reasoner.links, true), tables.links, chains);
-  const theirs = new Set([...keep(reasoner.links, true)].filter((l) => tables.links.has(l) || !fromSelf.has(l)));
-  assert.deepEqual(differ(keep(tables.links, true), theirs, 'link').map((d) => d.replace('the stored rulebook', 'the reasoner')), [], `${where}: a carried kind's links against the reasoner (${fromSelf.size} that follow from a self link set aside)`);
+  // (a carried kind's links are held to the reasoner; a chain from a defined class is not, since OWL cannot work out who is in that class)
+  const ofCarried = (set) => new Set([...set].filter((l) => carried.has(l.split('|')[0])));
+  const fromSelf = throughSelfLinks(ofCarried(reasoner.links), tables.links, chains);
+  const theirs = new Set([...ofCarried(reasoner.links)].filter((l) => tables.links.has(l) || !fromSelf.has(l)));
+  assert.deepEqual(differ(ofCarried(tables.links), theirs, 'link').map((d) => d.replace('the stored rulebook', 'the reasoner')), [], `${where}: a carried kind's links against the reasoner (${fromSelf.size} that follow from a self link set aside)`);
 }
 
 const committedSdk = () => import(pathToFileURL(path.join(PROJECT, 'world-tables', 'effortless-typescript', 'dist', 'erb_sdk.js')).href);
@@ -156,15 +171,21 @@ const withRules = (rows, change) => ({ ...rows, Rules: rows.Rules.map((r) => ({ 
 //   started): absence concludes nothing in an open world;
 // - compares two values (CompareValue, CompareOp, CompareToValue across OnProperty: Family Fair's Too short to ride): OWL cannot compare two
 //   individuals' values;
-// - says the classes a member is NOT of (NotIn, a closed-world complement, only with IsClosedWorld: Family Fair's On the ride): OWL concludes no absence;
+// - says the classes a member is NOT of over the facts in hand (NotIn with IsClosedWorld, a closed-world complement: Family Fair's On the ride): OWL
+//   concludes no absence. (NotIn WITHOUT IsClosedWorld is OWL's own complement, proven and never assumed: it is written, like a union (UnionOf) and
+//   "every value is of the class" (AllValuesFrom).)
 // - reads a derived value (OnProperty a value worked out by a formula, the stored rulebook's Properties.ValueFormula: Still riding, Finished the
 //   ride): a reasoner computes no derived value, so it would conclude no member;
-// - or reads (IntersectionOf, OnClass, SomeValuesFrom, NotIn) a definition that is left out, at any depth (a busy ride is one at least two are on
+// - names, as the value of a link (HasValue of a property between individuals), an individual the world does not have (it left, or has not joined:
+//   a real Italian pizza in a world with no Italy): nobody can be one, and the file has no such individual to name;
+// - or reads (IntersectionOf, UnionOf, OnClass, SomeValuesFrom, AllValuesFrom, NotIn) a definition that is left out, at any depth (a busy ride is one at least two are on
 //   the ride: OnClass ReadyToRide).
-function leftOutOfOwl(defs, properties) {
+function leftOutOfOwl(defs, properties, individuals) {
   const derived = new Set(properties.filter((p) => !blank(p.ValueFormula)).map((p) => p.PropertyId));
-  const reads = (d) => [...listOf(d.IntersectionOf), ...listOf(d.NotIn), d.OnClass, d.SomeValuesFrom].filter((c) => !blank(c));
-  const out = new Set(Object.keys(defs).filter((n) => { const d = defs[n]; return !blank(d.MaxCount) || !blank(d.CompareOp) || listOf(d.NotIn).length > 0 || derived.has(d.OnProperty); }));
+  const links = new Set(properties.filter((p) => p.PropertyKind === 'object').map((p) => p.PropertyId)), here = new Set(individuals);
+  const noSuchValue = (d) => !blank(d.HasValue) && links.has(d.OnProperty) && !here.has(d.HasValue);
+  const reads = (d) => [...listOf(d.IntersectionOf), ...listOf(d.UnionOf), ...listOf(d.NotIn), d.OnClass, d.SomeValuesFrom, d.AllValuesFrom].filter((c) => !blank(c));
+  const out = new Set(Object.keys(defs).filter((n) => { const d = defs[n]; return !blank(d.MaxCount) || !blank(d.CompareOp) || (listOf(d.NotIn).length > 0 && d.IsClosedWorld === true) || derived.has(d.OnProperty) || noSuchValue(d); }));
   for (let grew = true; grew;) {
     grew = false;
     for (const n of Object.keys(defs)) if (!out.has(n) && reads(defs[n]).some((c) => out.has(c))) { out.add(n); grew = true; }
@@ -179,12 +200,16 @@ function leftOutOfOwl(defs, properties) {
 // for it: the platform writes it as the tables' formulas; the value itself is held elsewhere: every engine alike, testing/app/world-clock.test.mjs and
 // tables-engines.test.mjs; against a direct computation on random worlds, rulebook-to-ontology's tests/test_reasoning.py).
 // A member of a defined class is an individual that is:
-//   of every class of IntersectionOf, and of none of NotIn (each a plain class as it holds, or a defined class read by this evaluator again);
+//   of every class of IntersectionOf, of at least one of UnionOf, and of none of NotIn (each a plain class as it holds, or a defined class read by this
+//   evaluator again);
 //   and, with OnProperty a property that holds VALUES: has a value said equal to HasValue (a blank is no value: "false" needs false said), or, with
 //     MaxCount (closed world), has at most that many values said;
 //   and, with OnProperty a LINK (OnInverse: read from the other end): has links that hold to others that are of SomeValuesFrom or OnClass, are
 //     HasValue, and (CompareOp) whose CompareToValue its own CompareValue stands in CompareOp to (both said numbers: an unknown height is not too
 //     short); of those, at least MinCount (or the setting MinCountFrom names, or one), or, with MaxCount (closed world), at most MaxCount.
+// A definition that says "every value is of the class" (AllValuesFrom, concluded where the property is closed of the individual) or what a member is
+// PROVEN not to be (NotIn without IsClosedWorld) is OWL's own, and is not worked out here: its members are the reasoner's (facts.hermit: the tables were
+// held to that answer class for class before this is asked), read here only where a definition left out of the OWL reads it.
 function definitionsSay(defs, facts) {
   const kinds = new Map(facts.properties.map((p) => [p.PropertyId, p]));
   const derived = facts.derived ?? new Map();
@@ -204,12 +229,18 @@ function definitionsSay(defs, facts) {
   const of = (name) => {
     if (memo.has(name)) return memo.get(name);
     assert.ok(!working.has(name), `${name} is defined over itself`);
-    working.add(name);
     const d = defs[name], on = d.OnProperty;
+    if (!blank(d.AllValuesFrom) || (listOf(d.NotIn).length && d.IsClosedWorld !== true)) {
+      assert.ok(facts.hermit && name in facts.hermit, `${name} says "only", or an open world's "not": its members are the reasoner's, which was not asked about it`);
+      memo.set(name, new Set(facts.hermit[name]));
+      return memo.get(name);
+    }
+    working.add(name);
     const closed = !blank(d.MaxCount);
-    if (closed || listOf(d.NotIn).length) assert.equal(d.IsClosedWorld, true, `${name} counts at most, or says what a member is not, and is not said to be closed-world`);
+    if (closed) assert.equal(d.IsClosedWorld, true, `${name} counts at most, and is not said to be closed-world`);
     const isMember = (x) => {
       if (!listOf(d.IntersectionOf).every((c) => member(c, x)) || listOf(d.NotIn).some((c) => member(c, x))) return false;
+      if (listOf(d.UnionOf).length && !listOf(d.UnionOf).some((c) => member(c, x))) return false;
       if (blank(on)) return true;
       assert.ok(kinds.has(on), `${name} names the property ${on}, which the stored rulebook does not have`);
       if (kinds.get(on).PropertyKind !== 'object') {
@@ -299,7 +330,7 @@ async function definedAsHermitSays(t, tables, holding, from, where, { alsoWithou
   if (!hermit.ran && outsideDlIsAnAnswer && /outside OWL 2 DL/.test(hermit.reason)) return { refused: hermit.reason };
   if (!hermit.ran) { t.skip(`HermiT could not be asked: ${hermit.reason}`); return null; }
   const properties = holding.doc.Properties.data;
-  const leftOut = leftOutOfOwl(defs, properties);
+  const leftOut = leftOutOfOwl(defs, properties, holding.doc.Things.data.filter((thing) => thing.Kind === 'individual').map((thing) => thing.ThingId));
   assert.deepEqual(hermit.leftOut.map((line) => line.split(':')[0]).sort(), [...leftOut].sort(), `${where}: what is left out of the OWL`);
   let members = 0;
   for (const name of Object.keys(defs).filter((n) => !leftOut.has(n))) {
@@ -309,6 +340,7 @@ async function definedAsHermitSays(t, tables, holding, from, where, { alsoWithou
   const says = definitionsSay(defs, {
     links: holding.links, classes: holding.classes, doc: holding.doc, properties, statements: holding.doc.Statements.data, derived: all.derived,
     individuals: holding.doc.Things.data.filter((thing) => thing.Kind === 'individual').map((thing) => thing.ThingId),
+    hermit: hermit.classes,
   });
   for (const name of leftOut) assert.deepEqual([...tables[name]].sort(), [...says(name)].sort(), `${where}: ${name} is what its definition says of the facts in hand`);
   return { members, hermit, leftOut: [...leftOut].reduce((n, name) => n + tables[name].size, 0) };
@@ -316,7 +348,7 @@ async function definedAsHermitSays(t, tables, holding, from, where, { alsoWithou
 
 test('the committed world: the classes the stored rulebook defines are what HermiT concludes from them, whatever the setting says', { timeout: 15 * 60 * 1000 }, async (t) => {
   const sdk = await committedSdk();
-  assert.deepEqual(CLOSED, ['EmptyBuilding'], 'the one closed-world definition');
+  assert.deepEqual(CLOSED, ['EmptyBuilding', 'HasNoHomeStated', 'NotAParent', 'ChildAtHome'], 'the closed-world definitions: a building nobody attends, and where people live with no home stated (2026-12-25)');
   let members = 0;
   for (const size of [1, 2, 3, 5]) {
     const hub = await stored(withSize(withRules(ws.data, () => true), size));
@@ -365,11 +397,11 @@ test('every built-in world: its tables, written and compiled for it, conclude wh
     const byReasoner = { links: new Set(reasoner.links.filter(([, a, b]) => a !== b).map((l) => l.join('|'))), classes: new Set(reasoner.classes.map((c) => c.join('|'))) };
     const carried = new Set(rows.Properties.filter((p) => p.IsCarried === true).map((p) => p.PropertyId));
     if (stepByStep) {
-      sameExceptCarried(tables, everyRule, `${id}, every rule on`, defs, carried, byReasoner, rows.PropertyAxioms.filter((x) => x.Kind === 'chain'));
+      sameExceptCarried(tables, everyRule, `${id}, every rule on`, defs, carried, byReasoner, rows.PropertyAxioms.filter((x) => x.Kind === 'chain'), rows.PropertyAxioms);
       // The world's own switches, and one rule off: the same engine, the tables' switches being rows.
       for (const [where, with_] of [[`${id}, the rules as its file has them`, rows], [`${id}, symmetric off`, withRules(rows, (r) => r.RuleId !== 'symmetric')]]) {
         const hub = await stored(with_);
-        sameExceptCarried(tablesSay(sdk, (await tablesOf(hub.doc, `${id}-switched`)).model), hub, where, defs, carried, null);
+        sameExceptCarried(tablesSay(sdk, (await tablesOf(hub.doc, `${id}-switched`)).model), hub, where, defs, carried, null, [], with_.PropertyAxioms);
       }
     } else {
       assert.deepEqual(differ(tables.links, byReasoner.links, 'link').map((d) => d.replace('the stored rulebook', 'the reasoner')), [], `${id}, every rule on: the tables against the reasoner`);

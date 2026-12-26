@@ -13,7 +13,7 @@ import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { Workspace } from '../../app/lib/workspace.mjs';
 import { expectedCandidates, syncCandidates } from '../../app/lib/candidates.mjs';
-import { PROJECT, SPEED_FACTOR, everyRuleOff, loadDatabase, startApp, tempDir, worldHub } from '../her-app/lib.mjs';
+import { PROJECT, SPEED_FACTOR, everyRuleOff, freshDatabase, loadDatabase, startApp, tempDir, worldHub } from '../her-app/lib.mjs';
 
 const HUB = worldHub();   // the tests' own world over the committed build (lib.mjs worldHub), never the project's own file
 function copyOfHub() {
@@ -41,14 +41,17 @@ test('a new individual gets its candidates, and loses them when it goes', () => 
   const before = { s: ws.rows('Statements').length, f: ws.rows('Firings').length, d: ws.rows('DisjointChecks').length };
   ws.insert('Things', { ThingId: 'Wendy', Label: 'Wendy', Kind: 'individual', SortOrder: 99, Portrait: null });
   const added = syncCandidates(ws, 500000);
-  // The tests' world has 8 individuals before, and 8 object properties (her six, isAncestorOf and isSiblingOf): each property in both
-  // directions with each of them, and membership of 4 classes (Person, Building, School and Student).
+  // The tests' world has 11 individuals before (8 and their 3 homes, since 2026-12-25), 13 object properties (her six, isAncestorOf, isSiblingOf and the five of a
+  // home) and 5 classes (Person, Building, School, Student, House). A new individual gets each person-to-person kind both ways with each of the eight people,
+  // never with a home (a house is nobody's parent or friend: House is disjoint with Person) = 7 kinds x 2 x 8; attends both ways where nothing rules it out (19); has
+  // home, keeps house at and lives at, which a house is the far end of (18, 21 and 21); the two chains from a class none (only such a chain makes them true); and
+  // the 5 classes.
   assert.deepEqual([ws.rows('Things').filter((t) => t.Kind === 'individual').length - 1, ws.rows('Properties').filter((p) => p.PropertyKind === 'object').length,
-    ws.rows('Things').filter((t) => t.Kind === 'class').length], [8, 8, 4], 'the world the test starts from');
-  assert.equal(ws.rows('Statements').length - before.s, 8 * 2 * 8 + 4);
+    ws.rows('Things').filter((t) => t.Kind === 'class').length], [11, 13, 5], 'the world the test starts from');
+  assert.equal(ws.rows('Statements').length - before.s, 7 * 2 * 8 + 19 + 18 + 21 + 21 + 5);
   assert.ok(ws.get('Firings', 'subproperty:Martin|isParentOf|Wendy>Martin|isAncestorOf|Wendy'), 'a parent is an ancestor');
   assert.ok(ws.get('Firings', 'transitive:Otto|isAncestorOf|Martin+Martin|isAncestorOf|Wendy>Otto|isAncestorOf|Wendy'), 'and an ancestor of an ancestor');
-  assert.equal(ws.rows('DisjointChecks').length - before.d, 2 * 8);
+  assert.equal(ws.rows('DisjointChecks').length - before.d, 2 * 8 + 1, 'parent and spouse with each of the eight, both ways, and House and Person of the new one (nothing says which it is)');
   assert.ok(ws.get('Firings', 'chain:Otto|isParentOf|Martin+Martin|isParentOf|Wendy>Otto|isGrandparentOf|Wendy'));
   assert.equal(ws.get('Statements', 'Wendy|isFriendOf|Donny').SortOrder >= 500000, true);
   assert.equal(added.removed, 0);
@@ -144,7 +147,8 @@ for (const engine of ['typescript', 'owl', 'postgres']) {
       // 1. A property the original page does not have, wired to the Symmetric rule by a row.
       const made = await api('POST', '/api/world-admin/tables/Properties/rows', { PropertyId: 'isCousinOf', Label: 'is cousin of', PropertyKind: 'object',
         IsUserAddable: true, HasOneCurrentValue: false, IsSymmetric: true, SortOrder: 11 });
-      assert.equal(made.candidates.added, 56 + 56, 'a candidate fact for every ordered pair of the eight, and a symmetric application for each');
+      // (a kind with no domain or range: nothing rules a home out of it, so every ordered pair of the eleven, the eight and their three homes, since 2026-12-25)
+      assert.equal(made.candidates.added, 110 + 110, 'a candidate fact for every ordered pair of the eleven, and a symmetric application for each');
       let page = await api('GET', '/api/page');
       assert.ok(page.properties.some((p) => p.label === 'is cousin of'), 'the Add fact form offers it');
       // 2. A fact with it, about a name the rulebook has never seen but a portrait answers to.
@@ -186,18 +190,20 @@ for (const engine of ['typescript', 'owl', 'postgres']) {
 
 // The TypeScript engine is the generated SDK called inside the app's own process:
 // a click is one evaluate() over the live rows. No Python, no second process, no
-// files. The server runs here with only node, npm and /bin (npm's shell) on its
+// files. The server runs here with only node, npm and sh on its
 // PATH (npm builds the SDK's dist/ if the build left it stale), and a ticked rule
 // must still reach the page, quickly. (Until 2026-11-26 every click went
 // python3 -> node -> temp files, about 0.5 s each.)
 test('the TypeScript engine computes in the app process, with no python3 on the PATH', async () => {
   const bin = tempDir('worlds-bin-');
-  for (const tool of ['node', 'npm']) {
+  // node, npm and sh (what npm runs its scripts with) only: not /bin, which holds python3 on a Linux machine whose python3 is /usr/bin's
+  // (a runner: nightly run 51668418444). `which` is asked by its full path.
+  for (const tool of ['node', 'npm', 'sh']) {
     const found = spawnSync('which', [tool], { encoding: 'utf8' }).stdout.trim();
     assert.ok(found, `${tool} is on this machine`);
     fs.symlinkSync(found, path.join(bin, tool));
   }
-  const PATH = `${bin}:/bin`;
+  const PATH = bin;
   assert.notEqual(spawnSync('/usr/bin/which', ['python3'], { env: { PATH } }).status, 0, 'python3 is not reachable on this PATH');
   const app = await startApp({ engine: 'typescript', port: 43294, env: { RULEBOOK_PATH: copyOfHub(), PATH } });
   try {
@@ -308,10 +314,36 @@ test('the Postgres engine mirrors the live rows again after its database is load
     const live = ['Donny is child of Martin', 'Martin is child of Otto', 'Tessa is child of Martin'];
     assert.deepEqual(await cards(), live, 'the rules switched in the app, not saved');
     loadDatabase(new URL(app.databaseUrl).pathname.slice(1));   // made again and loaded from the build, as reset_db does
-    assert.deepEqual(await cards(), live, 'the page still answers for the rows the app holds');
+    // (when the app does not answer at all, what it said on its way out is the finding: "fetch failed" alone said nothing on the runner)
+    assert.deepEqual(await cards().catch((e) => { throw new Error(`${e.message}\nThe app's last words:\n${app.log().slice(-2000)}`); }), live, 'the page still answers for the rows the app holds');
   } finally {
     app.stop();
   }
+});
+
+// Found on GitHub's runner (2026-12-25), where the test above failed every night with "fetch failed": the app was gone. A database dropped and loaded
+// again ends every connection to it. A connection the app is holding at that moment (in a transaction, between two statements) is told so as an 'error'
+// of the connection itself; the pool listens for that only while a connection is idle, and Node ends a process on an 'error' nobody hears. Here the app
+// is usually holding none when the test reloads its database; there it was. Held on the pool itself, in a process of its own (the one that would end):
+// a connection is taken, the database ends it from outside, and the process is still there to say what the next statement on it answered.
+test('a connection the app holds when the database ends it does not end the app: its next statement is refused in words, and the pool opens another', () => {
+  const url = freshDatabase('erb_effortless_open_worlds_test_43290');
+  const script = `
+    import { openPool } from ${JSON.stringify(path.join(PROJECT, 'app/lib/dbpool.mjs'))};
+    const pool = openPool({ connectionString: ${JSON.stringify(url)}, max: 2 });
+    const held = await pool.connect();
+    await held.query('BEGIN');
+    const pid = (await held.query('SELECT pg_backend_pid() AS pid')).rows[0].pid;
+    await pool.query('SELECT pg_terminate_backend($1)', [pid]);       // (what DROP DATABASE ... WITH (FORCE) does to every connection: FATAL 57P01)
+    await new Promise((r) => setTimeout(r, 1000));
+    let said; try { await held.query('SELECT 1'); said = 'answered'; } catch (e) { said = 'refused'; }
+    held.release();
+    const again = (await pool.query('SELECT 1 AS one')).rows[0].one;
+    console.log(JSON.stringify({ said, again }));
+    await pool.end();`;
+  const ran = spawnSync('node', ['--input-type=module', '-e', script], { cwd: path.join(PROJECT, 'app'), encoding: 'utf8', timeout: 60000 });
+  assert.equal(ran.status, 0, `the process that held the connection is still there at the end:\n${ran.stderr.slice(0, 1500)}`);
+  assert.deepEqual(JSON.parse(ran.stdout.trim().split('\n').at(-1)), { said: 'refused', again: 1 }, 'the ended connection refuses its next statement, and the next one asked of the pool answers');
 });
 
 // A stage's database has foreign keys (Dev's does now), and the mirror replaces a table by deleting its

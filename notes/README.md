@@ -16,6 +16,8 @@ and where a note and `CLAUDE.md` differ, `CLAUDE.md` is right.
 - [The front, sign-in, and a person's own engine](the-front-and-engines-of-ones-own.md) (12 KB)
 - [The street and the pages of a view, as they were built](the-street-and-the-stops.md) (46 KB)
 - [The Fair's turns, and the Fair's board (a design)](the-fair-turns-and-its-board.md) (34 KB)
+- [The Pizza worlds, the Pizzeria and the Class tree](the-pizzeria.md) (8 KB)
+- [The HermiT validator: the world walked in the first person (a design)](the-validator.md) (8 KB)
 - [Versions, home, and addresses](versions-home-and-addresses.md) (7 KB)
 - [Visualizers, and the one row of views](visualizers-and-views.md) (17 KB)
 - [A world is a file, and holds only its own kinds](worlds-are-files.md) (10 KB)

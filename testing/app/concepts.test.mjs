@@ -55,12 +55,12 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
       let view = await api('GET', '/api/concepts');
       assert.equal(view.changes.total, 0);
       assert.deepEqual(Object.keys(view.concepts).filter((k) => view.concepts[k].schema),
-        ['__meta__', 'Things', 'Person', 'School', 'Student', 'Building', 'isParentOf', 'isChildOf', 'isSpouseOf', 'isFriendOf', 'attends',
-          'isGrandparentOf', 'isAncestorOf', 'isSiblingOf', 'Portraits', 'ERBTables', 'ERBFields']);
+        ['__meta__', 'Things', 'Person', 'School', 'Student', 'Building', 'House', 'isParentOf', 'isChildOf', 'isSpouseOf', 'isFriendOf', 'attends',
+          'isGrandparentOf', 'isAncestorOf', 'isSiblingOf', 'hasHome', 'livesAt', 'keepsHouseAt', 'spouseHome', 'parentHome', 'Portraits', 'ERBTables', 'ERBFields']);   // (a home and its links: 2026-12-25)
       assert.deepEqual([role(view, 'Things'), role(view, 'Person'), role(view, 'isParentOf'), role(view, 'ERBTables')],
         ['individuals', 'class', 'relationship', 'attributes']);
       assert.deepEqual(rows(view, 'isParentOf').map((r) => `${r.Subject}>${r.Object}`), ['Otto>Martin', 'Martin>Donny', 'Martin>Tessa']);
-      assert.deepEqual(row(view, 'Person', 'Donny'), { PersonId: 'Donny', Thing: 'Donny', IsAsserted: true, hasFavoriteColor: 'royalblue', hasAddress: '102 Main St', isJuggler: null });   // the street's three: a color, a physical address and juggling (Tessa juggles)
+      assert.deepEqual(row(view, 'Person', 'Donny'), { PersonId: 'Donny', Thing: 'Donny', IsAsserted: true, hasFavoriteColor: 'royalblue', isJuggler: null });   // the street's two of a person: a color and juggling (Tessa juggles); a home is a link of its own table now
       // The domain of hasGradeLevel and hasRole is Student (this rebuild's swap; her page's is Person), so their columns are Student's.
       assert.deepEqual(row(view, 'Student', 'Donny'), { StudentId: 'Donny', Thing: 'Donny', IsAsserted: false, hasGradeLevel: 4, hasRole: 'Student' });
       const parent = row(view, 'ERBTables', 'isParentOf');
@@ -122,7 +122,9 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
       // 4b. The two axioms this rebuild added, made from the concept form like the others: a cousin is a kind of
       // relative, and being a relative carries along itself.
       r = await edit(
-        { op: 'addProperty', name: 'isRelativeOf', label: 'is relative of' },
+        // (of people, Subject and Object the class Person: the tests' world has three homes since 2026-12-25, and a kind any individual could have would join a
+        // home too, so the world would be past the size it is reasoned step by step at, and this page's conclusions would be the tables' alone)
+        { op: 'addProperty', name: 'isRelativeOf', label: 'is relative of', subject: 'Person', object: 'Person' },
         { op: 'patch', table: 'ERBTables', key: 'isCousinOf', values: { SubPropertyOf: 'isRelativeOf' } },
         { op: 'patch', table: 'ERBTables', key: 'isRelativeOf', values: { IsTransitive: true } },
         { op: 'insert', table: 'isRelativeOf', values: { Subject: 'Tessa', Object: 'Liam' } });

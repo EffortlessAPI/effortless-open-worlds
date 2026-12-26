@@ -75,48 +75,50 @@ the world what holds and draws the answer; it decides nothing. Formulas run on t
 - **Materialisation.** The rules forward-chain until a count proves nothing is left to conclude, on every engine.
 - **What it covers.** Property axioms (inverse, symmetric, transitive, subproperty, disjoint, domain and range,
   chains of two links) and defined classes. Like her reasoner, it never concludes that a thing is linked to itself;
-  OWL does, and that is the one place the two part ways ([For ontologists](docs/ontologists.md)).
+  OWL does. That and the other known differences are listed in [For ontologists](docs/ontologists.md#where-it-differs-from-owl).
 - **Beyond OWL.** A class defined by a closed-world count or by comparing two values is concluded by the rules and
   kept out of the OWL file, because OWL has no way to say it ([Formats and round trips](docs/formats.md)).
 - **Two checks, two questions.** The engines agreeing shows each compiler is faithful to the formulas. HermiT, which
-  knows nothing of this project, shows the formulas are right.
+  knows nothing of this project, shows the formulas are right. **Ask HermiT**, on every page, opens the HermiT
+  validator: the world from one thing's point of view, each line with who vouches for it.
 
 ## The receipts
 
 ### In this repository
 
-Dated figures: [How it is checked](docs/checks.md) has every test, [For ontologists](docs/ontologists.md) the
-HermiT numbers in full.
+HermiT, engine and scale figures: written by tests into [`testing/results/`](testing/results/), never typed ([every test](docs/checks.md)).
 
-- **Against HermiT.** HermiT is a reasoner that knows nothing of this project. On 2026-12-01 it read the exported
-  OWL of 128 random worlds, with axioms added at random and rules switched on and off. In 124 of the worlds HermiT
-  and the rulebook held exactly the same facts. In the other 4, HermiT also concluded links from a thing to
-  itself, which this rulebook never concludes. Once those links were stated, the two
-  agreed fact for fact. The defined classes are also held to HermiT, at every setting, on every built-in world.
-- **Across the engines.** On 2026-12-01 the platform's harness graded Postgres, TypeScript, Python, Excel and OWL
-  on 56,426 computed values each, and each scored 100%. HermiT found the generated OWL to be OWL 2 DL and
-  consistent.
-- **Round trips.** For OWL, LinkML and Excel, a file exported and imported unedited comes back as no change, and
-  one edited comes back as exactly that edit. The whole tour is run as one test, with every file sent out and back
+<!--results:begin hermit-->
+- **Against HermiT**, a reasoner that knows nothing of this project. On 2026-12-25 it read the OWL of 127 random small worlds (at most twelve
+  individuals, random axioms and rules). In 112 it and the rulebook held the same facts at once. In 2 it also
+  concluded links from a thing to itself, which this rulebook never does; stated, they left the two agreeing in 1.
+  5 were contradictions both found, 7 were refused by HermiT as outside OWL 2 DL, 0 differed: small worlds only
+  ([the limits](docs/ontologists.md#checked-against-hermit)). The defined classes are also held to HermiT, at every
+  setting, on every built-in world.
+<!--results:end hermit-->
+<!--results:begin engines-->
+- **Across the engines.** The harness last graded Postgres, TypeScript, Python, Excel and OWL on 140,304 computed values each (2026-12-18); every
+  value passed. The key is Postgres's own answer, so its 100% says nothing; the other 4 are the check
+  ([the run](docs/checks.md#conformance)).
+<!--results:end engines-->
+- **Round trips.** For OWL, LinkML and Excel, a file exported and imported unedited comes back as no change; one edited, as exactly that edit. One test runs the whole tour, sending every file out and back
   after every step ([`lap.test.mjs`](testing/app/lap.test.mjs)).
-- **Scale, and two ways to reason.** A world of up to 12 individuals also keeps every fact a rule could conclude
-  as a row, so its reasoning can be read row by row. A larger one keeps only what was stated and is computed from
-  tables the platform writes from it. The built-in **Four Generations** (54 individuals, 123 stated facts, 477
-  conclusions) is answered by each engine within a second of a change
-  ([`four-generations.test.mjs`](testing/app/four-generations.test.mjs)). On 2026-12-19 and 2026-12-20 the scale test
-  ran 1,025 individuals with 65,792 ancestor links: TypeScript, Postgres and the OWL rules each answered within ten
-  seconds of a change, and all 1,073,593 cells the OWL rules computed matched TypeScript
-  ([`scale.test.mjs`](testing/scale/scale.test.mjs)). Measured from 9 to 2,049 individuals on 2026-12-23, the
-  ten-second limit falls between 1,025 and 2,049 ([the curve](docs/checks.md#scale)).
+- **Two ways to reason.** A world of up to 12 individuals also keeps every fact a rule could conclude as a row; a larger one keeps what was stated and computes the rest from tables the platform writes. **Four
+  Generations** (54 individuals, 123 stated facts, 477 conclusions) is answered by each engine within a second
+  of a change ([`four-generations.test.mjs`](testing/app/four-generations.test.mjs)).
+<!--results:begin scale-->
+- **Scale.** Worlds of 9 to 2,049 individuals in one line of ancestors, on an Apple M4 Pro
+  (2026-12-23 to 2026-12-25): up to 1,025 every engine answers a change inside ten seconds; at 2,049, Postgres takes 26.7 s and the OWL rules
+  29.5 s. The engines agreed at every size; at 1,025 all 1,073,593 OWL-rule cells matched TypeScript
+  ([`scale.test.mjs`](testing/scale/scale.test.mjs); [each size](docs/checks.md#scale)).
+<!--results:end scale-->
 
 ### In the larger corpus
 
 This repository is one of more than 25 rulebooks of [effortless-rulebooks](https://github.com/effortlessapi/effortless-rulebooks),
-a hub-and-spoke framework where business rules are defined once as data, not code or prose: banking, state
-machines, medicine, Simpson's paradox, power laws and fractals, and more. Each is injected mechanically into 15+
-execution substrates (Postgres, Python, Go, TypeScript, English, OWL, Excel, ARM64, COBOL...), and every substrate
-is graded value by value against the same answer key. The generators that build this repository's engines are
-among the ones graded there.
+where business rules are defined once as data and injected mechanically into 15+ execution substrates (Postgres, Python,
+Go, TypeScript, OWL, Excel, COBOL...), each graded value by value against the same answer key. This repository's
+generators are among those graded.
 
 ## Run it
 

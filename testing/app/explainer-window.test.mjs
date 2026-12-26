@@ -29,7 +29,7 @@ test('the card of a value on a profile inside the Railway opens on the whole pag
   const CARD = `${RAIL}?.document.querySelector('#card-pop iframe')?.contentWindow`;
   try {
     await page.size(1800, 979);
-    // (the clock is after the Flyer's 9:40 departure, so its has left holds: since e1fc9a3 a card in a frame folds a yes/no the world works out as no behind the workings row, and at 8:45 the mark was not on the card)
+    // (the clock is after the Flyer's 9:00 departure, so its has left holds: since e1fc9a3 a card in a frame folds a yes/no the world works out as no behind the workings row, and at 8:45 the mark was not on the card)
     await app.api('POST', '/api/world/edit', { ops: [...['subclass', 'symmetric', 'domain', 'subproperty', 'transitive', 'chain', 'inverse'].map((rule) => ({ op: 'rule', rule, on: true })), { op: 'clock', at: '2026-12-21T09:45:00Z', running: false, speed: 10 }] });
     await page.until(`!!${RAIL}?.document.querySelector('.train[data-train="ValleyFlyer"] .pencil')`, 'the Flyer drawn, with its pencil');
     await page.run(`(() => { const p = ${RAIL}.document.querySelector('.train[data-train="ValleyFlyer"] .pencil'); p.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); p.dispatchEvent(new MouseEvent('click', { bubbles: true })); return true; })()`);

@@ -139,7 +139,11 @@ test('a person has one world engine, started when they are home: every house the
     assert.deepEqual((await wendy.ok('POST', `/api/copies/${id}/pull`)).kept, [2], 'kept as house 2 of her world');
     assert.deepEqual((await wendy.ok('POST', `/api/copies/${id}/pull`)).kept, [], 'asked again, there is nothing new');
     const second = housesOf(await wendy.ok('GET', '/api/home'), 'My first world').find((h) => h.number === 2);
-    assert.deepEqual([second.name, second.baseNumber, second.engine, second.since.came], ['Liam enrols', 1, 'typescript', ['Liam']]);
+    assert.deepEqual([second.name, second.baseNumber, second.engine, second.since.facts.filter((i) => i.kind === 'thing').map((i) => `${i.in}: ${i.label}`)], ['Liam enrols', 1, 'typescript', ['b: Liam']]);
+    // her two houses compared (notes/comparing-versions.md): the front itself works it out, for a member whose worlds run in an engine of their own; nobody else's houses are hers to compare
+    const compared = await wendy.ok('GET', `/api/houses/compare?a=${first.key}&b=${second.key}&backend=typescript`);
+    assert.deepEqual([compared.mode, compared.a.number, compared.b.number, compared.record.facts.filter((i) => i.kind === 'fact').map((i) => `${i.in}: ${i.subject.label} ${i.words} ${i.object.label}`)], ['houses', 1, 2, ['b: Liam attends Bremen Elementary']]);
+    assert.ok(compared.conclusions.lines.some((l) => l.subject.label === 'Liam' && l.words === 'Student' && l.cause === 'facts'), 'Liam is a Student in the second house, because of the fact');
     // a change she does not save, and she goes home: the engine stays, with the world in it
     await copy.ok('POST', '/api/rules/inverse/switch', { on: false });
     assert.deepEqual((await wendy.ok('POST', `/api/copies/${id}/pull`)).kept, [], 'going home keeps nothing more');
@@ -169,6 +173,7 @@ test('a person has one world engine, started when they are home: every house the
     const bebe = await signedIn(PORT + 1, 'bebe@example.org');
     assert.deepEqual(await bebe.ok('GET', `/api/copies/${id}`), { open: false });
     assert.match((await bebe.ask('POST', `/api/copies/${id}/pull`)).body.error, /not open any more/);
+    assert.match((await bebe.ask('GET', `/api/houses/compare?a=${first.key}&b=${second.key}`)).body.error, /not one of your houses/, 'nor compare her houses');
     assert.deepEqual(await bebe.ok('POST', `/api/copies/${id}/close`), { kept: [], closed: false });
     assert.notEqual((await bebe.ok('GET', '/api/home')).engine.id, id, 'she has an engine of her own');
     // switched off: what was not saved goes with it, and the copy answers no more
@@ -474,8 +479,8 @@ test('in a browser: pick who you are, see your world\'s houses, open one in its 
     assert.deepEqual(await page.run(`Object.keys(localStorage)`), [], 'nothing is kept in the browser but the session\'s cookie');
     // the last card: a new world from a template
     await page.run(`document.getElementById('add-world').click()`);
-    await page.until(`document.querySelectorAll('#model-list [data-start]').length === 17 && document.getElementById('world-file-card')`, 'the built-in worlds, and the card a world file is dropped on');
-    assert.equal(await page.run(`document.querySelectorAll('#model-list [data-start] .world-picture img[src^="data:image/svg"]').length`), 17, 'each with its world\'s own picture at the top');
+    await page.until(`document.querySelectorAll('#model-list [data-start]').length === 19 && document.getElementById('world-file-card')`, 'the built-in worlds, and the card a world file is dropped on');
+    assert.equal(await page.run(`document.querySelectorAll('#model-list [data-start] .world-picture img[src^="data:image/svg"]').length`), 19, 'each with its world\'s own picture at the top');
     assert.equal(await page.run(`document.querySelectorAll('#model-list [data-start] .world-picture svg').length`), 0, 'and no house for all');
     // a click anywhere on a template's card (here its picture) starts the world AND goes right into it, not back to home (owner, 2026-12-19)
     await page.run(`(() => { const c = document.querySelector('#model-list [data-start="world:bremen-musician-town"]'); c.querySelector('.new-world-name').value = 'Second world'; c.querySelector('.house-open').click(); })()`);      // (the default world by name: the templates last used come first since 2026-12-20)

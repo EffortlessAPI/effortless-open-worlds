@@ -68,6 +68,27 @@
       }
     },
     {
+      "id": "Home1MillLane",
+      "label": "1 Mill Lane",
+      "portrait": {
+        "emoji": "🏠"
+      }
+    },
+    {
+      "id": "Home3MillLane",
+      "label": "3 Mill Lane",
+      "portrait": {
+        "emoji": "🏠"
+      }
+    },
+    {
+      "id": "Home5MillLane",
+      "label": "5 Mill Lane",
+      "portrait": {
+        "emoji": "🏠"
+      }
+    },
+    {
       "id": "MillSchool",
       "label": "Mill School",
       "name": "Mill School",
@@ -133,24 +154,69 @@
       2
     ],
     [
+      "Home1MillLane",
+      "isA",
+      "House"
+    ],
+    [
+      "Home1MillLane",
+      "houseNumber",
+      1
+    ],
+    [
+      "Home1MillLane",
+      "onStreet",
+      "Mill Lane"
+    ],
+    [
+      "Home3MillLane",
+      "isA",
+      "House"
+    ],
+    [
+      "Home3MillLane",
+      "houseNumber",
+      3
+    ],
+    [
+      "Home3MillLane",
+      "onStreet",
+      "Mill Lane"
+    ],
+    [
+      "Home5MillLane",
+      "isA",
+      "House"
+    ],
+    [
+      "Home5MillLane",
+      "houseNumber",
+      5
+    ],
+    [
+      "Home5MillLane",
+      "onStreet",
+      "Mill Lane"
+    ],
+    [
       "Greta",
-      "hasAddress",
-      "1 Mill Lane"
+      "hasHome",
+      "Home1MillLane"
     ],
     [
       "Hanne",
-      "hasAddress",
-      "1 Mill Lane"
+      "hasHome",
+      "Home1MillLane"
     ],
     [
       "Otto",
-      "hasAddress",
-      "3 Mill Lane"
+      "hasHome",
+      "Home3MillLane"
     ],
     [
       "Lena",
-      "hasAddress",
-      "5 Mill Lane"
+      "hasHome",
+      "Home5MillLane"
     ],
     [
       "Greta",
@@ -183,7 +249,7 @@
     "transitive": true,
     "subclass": true
   },
-  "uses": { "isAncestorOf": true },
+  "uses": { "isAncestorOf": true, "livesAt": true, "keepsHouseAt": true, "spouseHome": true, "parentHome": true },
   "settings": {
     "BigSchoolMinSize": 3
   },

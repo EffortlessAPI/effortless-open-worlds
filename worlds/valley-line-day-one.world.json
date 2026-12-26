@@ -3,7 +3,7 @@
   "type": "Town",
   "id": "valley-line-day-one",
   "name": "The Valley Line, day one",
-  "description": "The morning the Valley Line opens, with the railway still to be built: two stations and one stretch of track between them, the Valley Flyer due to leave Millbrook at 9:40 by the valley's own clock (stopped at 9:12), an old freight engine with no platform, and every rule switched off. Turn the rules on one at a time, bring in Ashford, Pinecrest, a signal box and a cat from the plus, and grow the line around the train.",
+  "description": "The morning the Valley Line's route visualizer is first used, the railway itself decades old and the world not yet told of it: two stations and one stretch of track between them, the Valley Flyer due to leave Millbrook at 9:00 by the valley's own clock (stopped at 8:42), an old freight engine with no platform, and every rule switched off. Turn the rules on one at a time, bring in Ashford and Pinecrest from the plus, and grow the line around the train.",
   "source": "The railway, its stations, its trains, its cat and their pictures are invented for this project; nothing is taken from any other work. The pictures are standard Unicode emoji.",
   "classes": [
     {"id": "Station", "label": "Station"},
@@ -49,7 +49,6 @@
   "portraits": [
     {"id": "Ashford", "name": "Ashford", "portrait": {"emoji": "🌳"}},
     {"id": "Pinecrest", "name": "Pinecrest", "portrait": {"emoji": "🌲"}},
-    {"id": "AshfordBox", "name": "Ashford box", "portrait": {"emoji": "🚦"}},
     {"id": "Biscuit", "name": "Biscuit, the junction cat", "portrait": {"emoji": "🐈"}}
   ],
   "facts": [
@@ -59,7 +58,7 @@
     ["ValleyFlyer", "isA", "Express"],
     ["ValleyFlyer", "isAt", "Millbrook"],
     ["ValleyFlyer", "headsTo", "HollowEnd"],
-    ["ValleyFlyer", "departsAt", "2026-12-21T09:40:00Z"],
+    ["ValleyFlyer", "departsAt", "2026-12-21T09:00:00Z"],
     ["OldBess", "isA", "Freight"],
     ["OldBess", "headsTo", "HollowEnd"]
   ],
@@ -68,7 +67,7 @@
     "isTrackTo": true, "canReach": true, "isAt": true, "headsTo": true, "canGetTo": true, "controls": true, "isWorkedFrom": true, "isOutOfServiceTo": true, "isCutOffFrom": true,
     "napsAt": true, "departsAt": true, "timeLeft": true, "hasLeft": true
   },
-  "settings": {"BigSchoolMinSize": 3, "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false, "ClockInstant": "2026-12-21T09:12:00Z", "ClockSetAt": "2026-12-21T09:12:00Z", "ClockIsRunning": false, "ClockSpeed": 1},
+  "settings": {"BigSchoolMinSize": 3, "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false, "ClockInstant": "2026-12-21T08:42:00Z", "ClockSetAt": "2026-12-21T08:42:00Z", "ClockIsRunning": false, "ClockSpeed": 1},
   "views": ["Railway", "Graph", "OntologyEditor"],
   "picture": {"emoji": "🚂"}
 }

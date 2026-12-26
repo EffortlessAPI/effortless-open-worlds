@@ -32,3 +32,19 @@ platform"; "where is the admin functionality? I am logged in as an admin but I a
 - **A world's gear speaks its own words** (2026-12-21): a platform group (Family, School...) is listed only while a kind of fact in it is in the world, and a
   town file's `groups` (towns/README.md) are the world's own headings (The Platform's: Pictures, Stories, Engines, Parts of a picture, Kinds of world).
   `gear-is-the-worlds-own.test.mjs`.
+
+## The catalog keeps up with the platform (2026-12-25)
+
+Owner, 2026-12-25: "the pizza ontology doesn't load". The app said "The platform's catalog is the world "The Platform" v1 saved by EJ: The catalog (The
+Platform) states 0 visualizers a world of type Pizza opens in". Opening Administration makes the admin's own The Platform, begun from the built-in catalog,
+and its version 1 was the catalog for everyone from then on. The owner had opened it on 2026-12-21 and never changed it, so every type of world, visualizer and
+widget shipped after that day (Pizza, Garages, the Pizzeria, the Class tree) was in no catalog, and a world of those types could not be opened.
+
+- **The catalog is the built-in one as it is today, with what the admin CHANGED laid over it** (`catalogOverBuiltIn` in `app/lib/catalog.mjs`, called by
+  `savedCatalog` in `app/routes/views.mjs`): what their newest saved version says that their world's first version (the built-in catalog of the day they
+  began) does not, and what it no longer says. A fact by what it says, an individual or a definition by its id; a part that is no list is the saved one when
+  the admin changed it. A fact the admin took away stays away though the built-in catalog states it; an admin who changed nothing reads today's catalog.
+- Only a world of type Administration begun from the built-in catalog (`Worlds.StartedFrom` is its label) is read this way; one begun from a file somebody
+  brought is the catalog as it was saved. A saved catalog that cannot be read is still an error that names it.
+- `node --test testing/app/catalog-keeps-up-with-the-platform.test.mjs` (a catalog saved before Pizza and Garages, with an admin's change: both types open,
+  the change is kept, a fact taken away stays away). Red without the change, with the owner's error.

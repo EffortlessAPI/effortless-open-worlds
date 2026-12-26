@@ -130,7 +130,7 @@ test('the plan reads only the terms the catalog binds: other terms, other drawin
   const bindings = { Workshop: roles({ garage: 'Workshop', bay: 'Stall', hasBay: 'contains', worksAt: 'worksIn', closed: 'Shut' }),
     ParkedVehicle: roles({ vehicle: 'Auto', car: 'Saloon', truck: 'Lorry', parkedIn: 'standsIn', plate: 'plate', problem: 'fault', brandNew: 'shiny' }),
     Repair: roles({ mechanic: 'Fixer', repairs: 'fixes', uses: 'wields', tool: 'Spanner' }), Hoist: roles({ lift: 'Jack', uses: 'wields', repairs: 'fixes', raisedOn: 'restsOn' }),
-    WaitingRoom: roles({ customer: 'Client', waitsBy: 'sitsBy', fuming: 'Cross', furious: 'Livid' }),
+    WaitingRoom: roles({ customer: 'Client', waitsBy: 'sitsBy', stressed: 'Cross', fuming: 'Livid' }),
     JobClock: roles({ quoted: 'estimate', droppedOff: 'leftAt', promisedBy: 'dueAt', pastPromise: 'overBy', late: 'behind', work: 'labour', notSafe: 'Unsafe', readyToGo: 'Done' }) };
   const plan = garagePlan(view, bindings);
   assert.deepEqual(plan.garages.map((g) => [g.id, g.bays]), [['Shed', ['Slot']]]);

@@ -19,6 +19,7 @@ import { Workspace } from './workspace.mjs';
 import { layWorldInto, worldTables } from './layworld.mjs';
 import { portraitImage, portraitSpec } from './portraits.mjs';
 import { inWorld, modelOfRows } from './world-kinds.mjs';
+import { upgradedFile } from './upgrades.mjs';
 
 export const FORMAT = 'effortless-world/1';
 const ID = /^[A-Za-z][A-Za-z0-9]*$/, WORLD_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -28,8 +29,8 @@ const fromXsd = Object.fromEntries(Object.entries(XSD).map(([k, v]) => [v, k]));
 // world's name and file: every other stored field of it is a setting a world may say.
 const NOT_SETTINGS = ['Label', 'WorldId', 'WorldDescription', 'WorldSource', 'WorldType', 'LiteralQuote', 'LiteralTypeMarker', 'BuiltInSourceText', 'UserSourceText', 'NoConclusionsText', 'Rounds'];
 // The types of world (the rulebook's __meta__ type-namespaces gives each its namespace, and the catalog states each a WorldType: namespaces.test.mjs holds the three level).
-export const WORLD_TYPES = ['Town', 'Administration', 'Process'];
-const KNOWN = ['format', 'type', 'id', 'name', 'description', 'source', 'classes', 'properties', 'axioms', 'definitions', 'individuals', 'portraits', 'facts', 'rules', 'uses', 'settings', 'questions', 'random', 'views', 'picture', 'groups'];
+export const WORLD_TYPES = ['Town', 'Administration', 'Process', 'Garages', 'Pizza'];
+const KNOWN = ['format', 'type', 'id', 'name', 'description', 'source', 'classes', 'properties', 'axioms', 'definitions', 'individuals', 'portraits', 'facts', 'closed', 'rules', 'uses', 'settings', 'questions', 'random', 'views', 'picture', 'groups', 'growsInto'];
 
 const fail = (what) => { throw new Error(`The world file ${what}`); };
 const list = (v, name) => { if (v === undefined) return []; if (!Array.isArray(v)) fail(`says "${name}" is something other than a list`); return v; };
@@ -42,6 +43,8 @@ export function readWorldFile(given) {
   if (!file || typeof file !== 'object' || Array.isArray(file)) fail('is not a world: a world is one JSON object (worlds/README.md)');
   // (the format was named effortless-town/1 until 2026-12-22, when a town became one type of world: a file written before is the same format)
   if (file.format !== FORMAT && file.format !== 'effortless-town/1') fail(`says its format is ${JSON.stringify(file.format)}; this build reads ${JSON.stringify(FORMAT)}`);
+  // (a file of before says some things in the platform's old words, a person's address among them: they are read in today's, upgrades.mjs, the one place that says how)
+  file = upgradedFile(file);
   const extra = Object.keys(file).filter((k) => !KNOWN.includes(k));
   if (extra.length) fail(`has ${extra.map((k) => JSON.stringify(k)).join(', ')}, which a world file does not have (it has ${KNOWN.join(', ')})`);
   if (file.type !== undefined && !WORLD_TYPES.includes(file.type)) fail(`says its type is ${JSON.stringify(file.type)}: a world is of type ${WORLD_TYPES.slice(0, -1).join(', ')} or ${WORLD_TYPES.at(-1)} (none says World)`);
@@ -64,10 +67,14 @@ export function readWorldFile(given) {
   for (const i of list(file.individuals, 'individuals')) { once(i?.id, 'an individual'); if (typeof i.label !== 'string' || !i.label.trim()) fail(`has no "label" for ${i.id}`); }
   for (const p of list(file.portraits, 'portraits')) once(p?.id, 'a spare portrait');
   for (const f of list(file.facts, 'facts')) if (!Array.isArray(f) || f.length !== 3) fail(`has a fact that is not [subject, property, object]: ${JSON.stringify(f)}`);
+  // closed: [individual, property], a closure: the facts of that kind of link stated of the individual are all it has (Things.ClosedProperties)
+  for (const c of list(file.closed, 'closed')) if (!Array.isArray(c) || c.length !== 2 || !c.every((x) => typeof x === 'string' && ID.test(x))) fail(`has a closure that is not [individual, property]: ${JSON.stringify(c)}`);
   for (const a of list(file.axioms, 'axioms')) {
     if (!a || typeof a !== 'object' || typeof a.kind !== 'string' || typeof a.property !== 'string' || typeof a.first !== 'string') fail(`has an axiom that is not { kind, property, first }: ${JSON.stringify(a)}`);
     // (a chain may go through a class: it holds only where the individual between its two links is one; PropertyAxioms.Through)
     if (a.through !== undefined && (a.kind !== 'chain' || typeof a.through !== 'string' || !ID.test(a.through))) fail(`has an axiom that goes through ${JSON.stringify(a.through)}: only a chain goes through a class, named by its id`);
+    // (or begin from a class: it holds only where the individual it begins at is one, and then it may be of one link; PropertyAxioms.From)
+    if (a.from !== undefined && (a.kind !== 'chain' || typeof a.from !== 'string' || !ID.test(a.from))) fail(`has an axiom that begins from ${JSON.stringify(a.from)}: only a chain begins from a class, named by its id`);
   }
   for (const d of list(file.definitions, 'definitions')) if (!d || typeof d !== 'object' || !ID.test(String(d.ClassDefinitionId ?? ''))) fail(`has a definition with no ClassDefinitionId of letters and digits: ${JSON.stringify(d)}`);
   // views: the visualizers of the platform's catalog the world is shown in, in order (catalog.mjs viewsOf); none said: the ones its type suggests
@@ -76,6 +83,12 @@ export function readWorldFile(given) {
   if (new Set(views).size !== views.length) fail('names one view twice in "views"');
   // picture: the world's own picture, a portrait description (what home's card of it shows; none: its type's picture, from the catalog)
   if (file.picture !== undefined) { try { portraitImage(file.picture, file.id); } catch (e) { fail(`has a "picture" that cannot be drawn: ${e.message}`); } }
+  // growsInto: the built-in worlds this one can grow into (lib/grow.mjs), each by its id: a bigger world of the same terms, whose classes, kinds of fact,
+  // axioms, definitions and stock are brought in with one change while everything this world holds stays as it is
+  const grows = list(file.growsInto, 'growsInto');
+  for (const id of grows) if (!WORLD_ID.test(String(id ?? ''))) fail(`says it grows into ${JSON.stringify(id)}: a world it can grow into is named by its id, lower case words joined by hyphens`);
+  if (new Set(grows).size !== grows.length) fail('names one world twice in "growsInto"');
+  if (grows.includes(file.id)) fail('says it grows into itself');
   map(file.rules, 'rules'); map(file.uses, 'uses'); map(file.settings, 'settings'); list(file.questions, 'questions');
   return file;
 }
@@ -110,10 +123,13 @@ export function drawWorld(file, random = Math.random) {
   facts.push([shuffled(random, [...kids, other])[0].id, 'isJuggler', true]);
   const colors = shuffled(random, ['teal', 'tomato', 'goldenrod', 'orchid', 'seagreen', 'royalblue']);
   [...kids, other].slice(0, 2).forEach((k, i) => facts.push([k.id, 'hasFavoriteColor', colors[i]]));
+  // Three homes on one street, each a House of the world with its number and street; the grandparent, the parent and the neighbour say which is theirs, and
+  // the spouse and the children live where the world concludes they do (the home a spouse states; the home a parent keeps house at).
   const street = shuffled(random, ['Elm St', 'Oak St', 'Mill Rd', 'Park Ave'])[0];
-  [[gran], [a, b, ...kids], [c, other]].forEach((house, i) => house.forEach((p) => facts.push([p.id, 'hasAddress', `${11 + i * 2} ${street}`])));
+  const homes = [gran, a, c].map((head, i) => ({ head, id: `Home${11 + i * 2}${street.replace(/\W/g, '')}`, label: `${11 + i * 2} ${street}`, number: 11 + i * 2 }));
+  for (const h of homes) facts.push([h.id, 'isA', 'House'], [h.id, 'houseNumber', h.number], [h.id, 'onStreet', street], [h.head.id, 'hasHome', h.id]);
   const rest = list(file.portraits, 'portraits').filter((p) => !here.includes(p));
-  const drawn = { ...file, individuals: [...here.map((p) => ({ id: p.id, label: p.label ?? p.name, name: p.name, portrait: p.portrait })), ...places],
+  const drawn = { ...file, individuals: [...here.map((p) => ({ id: p.id, label: p.label ?? p.name, name: p.name, portrait: p.portrait })), ...homes.map((h) => ({ id: h.id, label: h.label, portrait: { emoji: '🏠' } })), ...places],
     portraits: rest, facts: [...facts, ...list(file.facts, 'facts')] };
   delete drawn.random;
   return drawn;
@@ -167,17 +183,28 @@ export function worldRows(given, hubPath, { random = Math.random } = {}) {
     properties: [...platformProperties.map((p) => ({ id: p.PropertyId, kind: p.PropertyKind, group: p.PickGroup ?? null, domain: p.DomainClass ?? null, range: p.RangeClass ?? null, formula: p.ValueFormula ?? null, platform: true })),
       ...their.properties.map((p) => ({ id: p.id, kind: p.kind === 'link' ? 'object' : 'datatype', group: null, domain: p.domain ?? null, range: p.range ?? null, formula: p.formula ?? null, platform: false }))],
     classes: [...platformClasses.map((t) => ({ id: t.ThingId, subClassOf: t.SubClassOf ?? null, platform: true })), ...their.classes.map((c) => ({ id: c.id, subClassOf: c.subClassOf ?? null, platform: false }))],
-    axioms: [...ws.rows('PropertyAxioms').filter((x) => x.IsCarried !== true), ...list(file.axioms).map((a) => ({ Kind: a.kind, Property: a.property, First: a.first, Second: a.second, Through: a.through }))].map((a) => ({ kind: a.Kind, property: a.Property, first: a.First, second: a.Second, through: a.Through ?? null })),
-    definitions: [...(ws.tables.ClassDefinitions ? ws.rows('ClassDefinitions').filter((d) => d.IsCarried !== true) : []).map((d) => ({ id: d.ClassDefinitionId, onProperty: d.OnProperty, intersectionOf: d.IntersectionOf, onClass: d.OnClass, someValuesFrom: d.SomeValuesFrom, own: false })),
-      ...list(file.definitions).map((d) => ({ id: d.ClassDefinitionId, onProperty: d.OnProperty, intersectionOf: d.IntersectionOf, onClass: d.OnClass, someValuesFrom: d.SomeValuesFrom, own: true }))],
+    axioms: [...ws.rows('PropertyAxioms').filter((x) => x.IsCarried !== true), ...list(file.axioms).map((a) => ({ Kind: a.kind, Property: a.property, First: a.first, Second: a.second, Through: a.through, From: a.from }))].map((a) => ({ kind: a.Kind, property: a.Property, first: a.First, second: a.Second, through: a.Through ?? null, from: a.From ?? null })),
+    definitions: [...(ws.tables.ClassDefinitions ? ws.rows('ClassDefinitions').filter((d) => d.IsCarried !== true) : []).map((d) => ({ id: d.ClassDefinitionId, onProperty: d.OnProperty, intersectionOf: d.IntersectionOf, onClass: d.OnClass, someValuesFrom: d.SomeValuesFrom, unionOf: d.UnionOf, allValuesFrom: d.AllValuesFrom, notIn: d.NotIn, own: false })),
+      ...list(file.definitions).map((d) => ({ id: d.ClassDefinitionId, onProperty: d.OnProperty, intersectionOf: d.IntersectionOf, onClass: d.OnClass, someValuesFrom: d.SomeValuesFrom, unionOf: d.UnionOf, allValuesFrom: d.AllValuesFrom, notIn: d.NotIn, own: true }))],
     groups: new Set(ws.rows('PickGroups').map((g) => g.PickGroupId)),
   }, Object.fromEntries(Object.entries(uses).filter(([, v]) => v === true || v === false)), {
     properties: new Set(list(file.facts).filter(([, p]) => p !== typeId).map(([, p]) => p)),
     classes: new Set(list(file.facts).filter(([, p]) => p === typeId).map(([, , o]) => o)),
   });
   const classIn = (id) => (heldHere.classes.has(id) ? {} : { IsOutOfOntology: true });
+  // closed: which kinds of link are closed of each individual (the ones stated of it are all it has), laid as its Things row's ClosedProperties.
+  const closures = new Map();
+  for (const [who, kind] of list(file.closed)) {
+    if (!their.individuals.some((i) => i.id === who)) fail(`says ${kind} is closed of ${who}, who is not one of its individuals`);
+    const link = their.properties.find((p) => p.id === kind) ?? platformProperties.find((p) => p.PropertyId === kind);
+    if (!link || (link.kind ?? (link.PropertyKind === 'object' ? 'link' : 'value')) !== 'link') fail(`says ${kind} is closed of ${who}, and ${kind} is no kind of link of the platform's or of the world's (a closure says the links stated are all there are)`);
+    if (!ws.table('Things').byName.ClosedProperties) fail(`says ${kind} is closed of ${who}, and this build's Things has no ClosedProperties to hold it`);
+    if ((closures.get(who) ?? []).includes(kind)) fail(`says twice that ${kind} is closed of ${who}`);
+    closures.set(who, [...(closures.get(who) ?? []), kind]);
+  }
+  const closedOf = (id) => (ws.table('Things').byName.ClosedProperties ? { ClosedProperties: closures.has(id) ? closures.get(id).join(', ') : null } : {});
   world.Things = [
-    ...their.individuals.map((i, n) => ({ ThingId: i.id, Label: i.label, Kind: 'individual', SortOrder: n + 1, Portrait: i.portrait ? i.id : null, SubClassOf: null, IsCarried: false })),
+    ...their.individuals.map((i, n) => ({ ThingId: i.id, Label: i.label, Kind: 'individual', SortOrder: n + 1, Portrait: i.portrait ? i.id : null, SubClassOf: null, IsCarried: false, ...closedOf(i.id) })),
     ...platformClasses.map((t) => ({ ...t, IsOutOfOntology: null, ...classIn(t.ThingId) })),
     ...their.classes.map((c, n) => ({ ThingId: c.id, Label: c.label ?? c.id, Kind: 'class', SortOrder: order + their.individuals.length + n + 1, Portrait: null, SubClassOf: c.subClassOf ?? null, ...(ws.table('Things').byName.DisjointWith ? { DisjointWith: disjointCells.get(c.id) } : {}), IsCarried: true, ...(uses[c.id] === false ? { IsOutOfOntology: true } : {}) })),
   ];
@@ -201,7 +228,9 @@ export function worldRows(given, hubPath, { random = Math.random } = {}) {
       ...('ValueFormula' in blankRow ? { ValueFormula: p.formula ?? null } : p.formula !== undefined ? fail(`gives ${p.id} a formula, and this build's Properties has no ValueFormula to hold it`) : {}) })),
   ];
   const property = new Map(world.Properties.map((p) => [p.PropertyId, p]));
-  // The axioms: the platform's own (this build's rows no world wrote) between kinds of fact the world has, and the world's own, each a row marked so.
+  // The axioms: the platform's own (this build's rows no world wrote) between kinds of fact the world has, and the world's own, each a row marked so. An
+  // axiom the file gives no id has the id the ontology form gives it (inverse:P, chain:P, subproperty:P~Q, disjoint:P~Q): any other is refused when the
+  // world's tables are written ("would come back as chain:P").
   const axiomKinds = new Set(ws.rows('PropertyAxioms').map((x) => x.Kind));
   const axiomRow = Object.fromEntries(ws.table('PropertyAxioms').stored.map((f) => [f, null]));
   // (the class a chain goes through: a class of the platform's or of the world's, or one a definition of either works out)
@@ -215,8 +244,12 @@ export function worldRows(given, hubPath, { random = Math.random } = {}) {
         if (!('Through' in axiomRow)) fail(`has a chain of ${a.property} through ${a.through}, and this build's PropertyAxioms has no Through to hold it`);
         if (!classIds.has(a.through) && !definedIds.has(a.through)) fail(`has a chain of ${a.property} through ${a.through}, which is no class of the platform's or of the world's, and no class either works out`);
       }
-      return { ...axiomRow, PropertyAxiomId: a.id ?? `${a.kind}:${a.property}~${a.first}${a.second != null ? `~${a.second}` : ''}`, Kind: a.kind, Property: a.property, First: a.first, Second: a.second ?? null,
-        ...(a.through !== undefined ? { Through: a.through } : {}), IsCarried: true };
+      if (a.from !== undefined) {
+        if (!('From' in axiomRow)) fail(`has a chain of ${a.property} from ${a.from}, and this build's PropertyAxioms has no From to hold it`);
+        if (!classIds.has(a.from) && !definedIds.has(a.from)) fail(`has a chain of ${a.property} from ${a.from}, which is no class of the platform's or of the world's, and no class either works out`);
+      }
+      return { ...axiomRow, PropertyAxiomId: a.id ?? (['inverse', 'chain'].includes(a.kind) ? `${a.kind}:${a.property}` : `${a.kind}:${a.property}~${a.first}`), Kind: a.kind, Property: a.property, First: a.first, Second: a.second ?? null,
+        ...(a.through !== undefined ? { Through: a.through } : {}), ...(a.from !== undefined ? { From: a.from } : {}), IsCarried: true };
     }),
   ];
   // The classes the world works out for itself (its own definitions, or its own wording of one of the platform's): rows as the rulebook holds them.
@@ -291,12 +324,17 @@ export function worldRows(given, hubPath, { random = Math.random } = {}) {
   // (how the world is shown: the views it names, in this build's __meta__ row world-views)
   if (!ws.get('__meta__', 'world-views') && list(file.views).length) fail('names views, and this build has no __meta__ row world-views to hold them');
   if (!ws.get('__meta__', 'world-picture') && file.picture !== undefined) fail('has a picture, and this build has no __meta__ row world-picture to hold it');
+  if (!ws.get('__meta__', 'world-grows-into') && list(file.growsInto).length) fail('names worlds it grows into, and this build has no __meta__ row world-grows-into to hold them');
   const shown = [...(list(file.views).length ? [{ MetaKey: 'world-views', JsonValue: JSON.stringify(list(file.views)) }] : []),
-    ...(file.picture !== undefined ? [{ MetaKey: 'world-picture', JsonValue: JSON.stringify(file.picture) }] : [])];
+    ...(file.picture !== undefined ? [{ MetaKey: 'world-picture', JsonValue: JSON.stringify(file.picture) }] : []),
+    ...(list(file.growsInto).length ? [{ MetaKey: 'world-grows-into', JsonValue: JSON.stringify(list(file.growsInto)) }] : [])];
   const shownIn = shown.length ? { __meta__: { data: shown } } : {};
   layWorldInto(ws, { ...Object.fromEntries(tables.map((name) => [name, { data: world[name] }])), ClassDefinitions: { data: world.ClassDefinitions }, ...shownIn });
   return structuredClone(ws.data);
 }
+
+// The kinds of link that are closed of an individual (its Things row's ClosedProperties, a list separated by ', '): the ones stated of it are all it has.
+export const closedProperties = (thing) => String(thing?.ClosedProperties ?? '').split(',').map((x) => x.trim()).filter(Boolean);
 
 // The world a workspace holds, as its file. `as`: a type (a world of type Town says none), an id, name, description or source to say in place of the world's own.
 export function worldFile(ws, as = {}) {
@@ -329,10 +367,10 @@ export function worldFile(ws, as = {}) {
     source: as.source ?? world.WorldSource ?? undefined,
     classes: things.filter((t) => t.Kind === 'class' && t.IsCarried === true).sort(bySort).map((t) => ({ id: t.ThingId, label: t.Label, ...(t.SubClassOf ? { subClassOf: t.SubClassOf } : {}), ...(t.DisjointWith ? { disjointWith: String(t.DisjointWith).split(',').map((x) => x.trim()).filter(Boolean) } : {}) })),
     properties: properties.filter(own).sort(bySort).map((p) => ({ ...(p.PropertyKind === 'object'
-      ? { id: p.PropertyId, label: p.Label, kind: 'link', ...(p.IsSymmetric ? { symmetric: true } : {}), ...(p.IsTransitive ? { transitive: true } : {}) }
+      ? { id: p.PropertyId, label: p.Label, kind: 'link', ...(p.HasOneCurrentValue ? { single: true } : {}), ...(p.IsSymmetric ? { symmetric: true } : {}), ...(p.IsTransitive ? { transitive: true } : {}) }      // (single: a link with one current value, a pizza's base: said of a link as of a value)
       : { id: p.PropertyId, label: p.Label, kind: 'value', datatype: fromXsd[p.Datatype] ?? 'string', ...(p.HasOneCurrentValue ? { single: true } : {}), ...(p.ValueFormula ? { formula: p.ValueFormula } : {}), ...(p.IsAWorking ? { working: true } : {}) }),
       ...(p.DomainClass ? { domain: p.DomainClass } : {}), ...(p.RangeClass ? { range: p.RangeClass } : {}) })),
-    axioms: ws.rows('PropertyAxioms').filter((x) => x.IsCarried === true).map((x) => ({ id: x.PropertyAxiomId, kind: x.Kind, property: x.Property, first: x.First, ...(x.Second != null ? { second: x.Second } : {}), ...(x.Through ? { through: x.Through } : {}) })),
+    axioms: ws.rows('PropertyAxioms').filter((x) => x.IsCarried === true).map((x) => ({ id: x.PropertyAxiomId, kind: x.Kind, property: x.Property, first: x.First, ...(x.Second != null ? { second: x.Second } : {}), ...(x.Through ? { through: x.Through } : {}), ...(x.From ? { from: x.From } : {}) })),
     definitions: (ws.tables.ClassDefinitions ? ws.rows('ClassDefinitions') : []).filter((d) => d.IsCarried === true).sort(bySort)
       .map((d) => Object.fromEntries(ws.table('ClassDefinitions').stored.filter((f) => f !== 'IsCarried' && d[f] !== null && d[f] !== undefined).map((f) => [f, d[f]]))),
     individuals: individuals.map((t) => {
@@ -341,6 +379,7 @@ export function worldFile(ws, as = {}) {
     }),
     portraits: [...portraits.values()].filter((p) => !worn.has(p.PortraitId)).sort(bySort).map((p) => ({ id: p.PortraitId, name: p.DisplayName, portrait: pictureOf(p) })),
     facts: ws.rows('Statements').filter((r) => r.IsStated).sort((a, b) => (a.ActivationSeq - b.ActivationSeq) || bySort(a, b)).map((r) => [r.Subject, r.Property, valueOf(r)]),
+    closed: individuals.flatMap((t) => closedProperties(t).map((kind) => [t.ThingId, kind])),
     rules: Object.fromEntries(ws.rows('Rules').sort(bySort).map((r) => [r.RuleId, !!r.IsEnabled])),
     uses: (() => {
       // What the file says of the platform's kinds is only where the world differs from what its facts and its own kinds already give (world-kinds.mjs inWorld):
@@ -363,6 +402,7 @@ export function worldFile(ws, as = {}) {
     settings: Object.fromEntries(fields.stored.filter((f) => f !== fields.key && !NOT_SETTINGS.includes(f) && world[f] !== null && world[f] !== undefined).map((f) => [f, world[f]])),
     views: JSON.parse(ws.get('__meta__', 'world-views')?.JsonValue ?? '[]'),
     picture: JSON.parse(ws.get('__meta__', 'world-picture')?.JsonValue ?? 'null') ?? undefined,
+    growsInto: JSON.parse(ws.get('__meta__', 'world-grows-into')?.JsonValue ?? '[]'),
     groups: (() => {
       const platformGroups = new Set(ws.rows('PickGroups').map((g) => g.PickGroupId)), out = new Map();
       for (const [id, g] of [...properties.slice().sort(bySort).map((p) => [p.PropertyId, p.PickGroup]), ...ws.rows('Rules').slice().sort(bySort).map((r) => [`rule:${r.RuleId}`, r.PickGroup])]) {
@@ -375,7 +415,7 @@ export function worldFile(ws, as = {}) {
     questions: ws.rows('CompetencyQuestions').sort(bySort).map((q) => ({ question: q.Question, subject: q.Subject, property: q.Property, object: q.Object, expected: q.Expected, ...(q.RulesOn ? { rulesOn: q.RulesOn } : {}), ...(q.Source ? { source: q.Source } : {}) })),
   };
   for (const k of ['description', 'source', 'picture']) if (file[k] === undefined) delete file[k];
-  for (const k of ['classes', 'properties', 'axioms', 'definitions', 'portraits', 'questions', 'views', 'groups']) if (!file[k].length) delete file[k];
+  for (const k of ['classes', 'properties', 'axioms', 'definitions', 'closed', 'portraits', 'questions', 'views', 'groups', 'growsInto']) if (!file[k].length) delete file[k];
   return file;
 }
 

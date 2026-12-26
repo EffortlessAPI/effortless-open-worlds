@@ -146,6 +146,50 @@
       }
     },
     {
+      "id": "Home7BitRow",
+      "label": "7 Bit Row",
+      "portrait": {
+        "ascii": [
+          "/^\\",
+          "|#|"
+        ],
+        "color": "#ff9e64"
+      }
+    },
+    {
+      "id": "Home45HyphenSt",
+      "label": "45 Hyphen St",
+      "portrait": {
+        "ascii": [
+          "/^\\",
+          "|#|"
+        ],
+        "color": "#7dcfff"
+      }
+    },
+    {
+      "id": "Home94CaretCt",
+      "label": "94 Caret Ct",
+      "portrait": {
+        "ascii": [
+          "/^\\",
+          "|#|"
+        ],
+        "color": "#c3e88d"
+      }
+    },
+    {
+      "id": "Home32SpaceAve",
+      "label": "32 Space Ave",
+      "portrait": {
+        "ascii": [
+          "/^\\",
+          "|#|"
+        ],
+        "color": "#f7768e"
+      }
+    },
+    {
       "id": "HashElementary",
       "label": "Hashtag Elementary",
       "name": "Hashtag Elementary",
@@ -342,24 +386,84 @@
       true
     ],
     [
-      "Ampersand",
-      "hasAddress",
-      "45 Hyphen St"
+      "Home7BitRow",
+      "isA",
+      "House"
+    ],
+    [
+      "Home7BitRow",
+      "houseNumber",
+      7
+    ],
+    [
+      "Home7BitRow",
+      "onStreet",
+      "Bit Row"
+    ],
+    [
+      "Home45HyphenSt",
+      "isA",
+      "House"
+    ],
+    [
+      "Home45HyphenSt",
+      "houseNumber",
+      45
+    ],
+    [
+      "Home45HyphenSt",
+      "onStreet",
+      "Hyphen St"
+    ],
+    [
+      "Home94CaretCt",
+      "isA",
+      "House"
+    ],
+    [
+      "Home94CaretCt",
+      "houseNumber",
+      94
+    ],
+    [
+      "Home94CaretCt",
+      "onStreet",
+      "Caret Ct"
+    ],
+    [
+      "Home32SpaceAve",
+      "isA",
+      "House"
+    ],
+    [
+      "Home32SpaceAve",
+      "houseNumber",
+      32
+    ],
+    [
+      "Home32SpaceAve",
+      "onStreet",
+      "Space Ave"
     ],
     [
       "Tilde",
-      "hasAddress",
-      "7 Bit Row"
+      "hasHome",
+      "Home7BitRow"
+    ],
+    [
+      "Ampersand",
+      "hasHome",
+      "Home45HyphenSt"
     ],
     [
       "Percent",
-      "hasAddress",
-      "94 Caret Ct"
+      "hasHome",
+      "Home94CaretCt"
     ],
     [
       "Asterisk",
-      "hasAddress",
-      "32 Space Ave"
+      "hasHome",
+      "Home32SpaceAve"
     ],
     [
       "Caret",
@@ -393,7 +497,7 @@
     "subclass": true
   },
   "uses": {
-    "hasFavoriteColor": false, "hasRole": false, "isJuggler": false, "worksAt": true
+    "hasFavoriteColor": false, "hasRole": false, "isJuggler": false, "worksAt": true, "livesAt": true, "keepsHouseAt": true, "spouseHome": true, "parentHome": true
   },
   "settings": {
     "BigSchoolMinSize": 3

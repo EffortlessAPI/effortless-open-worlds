@@ -151,6 +151,13 @@ html.in-frame #message:empty { display: none; }
 .board .quiet { color: #8a97a6; font-size: 14px; }
 .board .v { font-weight: 800; font-variant-numeric: tabular-nums; font-size: 16px; white-space: nowrap; }
 .board .v.none { color: #a8b3bf; font-weight: 500; }
+/* (the explainer's i after a worked-out value: dropfact.js whyIcon; a little smaller and closer on the Dashboard, where most values wear one) */
+.board .marked { display: inline-flex; align-items: center; white-space: nowrap; }
+.board .why-icon { width: 14px; height: 14px; margin-left: 4px; font-size: 9.5px; opacity: 0.7; }
+.board .why-icon:hover { opacity: 1; }
+/* On the Dashboard the page scrolls, and the world's counts (fixed at the top right over a picture that does not) would lie over its values: they stand at
+   the top of the page and scroll away with its head. */
+html.face-board #world-bar, html.face-board .world-facts.fixed { position: absolute; }
 .board .v.big, .board b.big { font-size: 30px; font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; }
 .board .pick { color: var(--accent); font-weight: 700; text-decoration: none; border-radius: 6px; }
 .board .pick:hover { text-decoration: underline; }

@@ -264,6 +264,14 @@
       }
     },
     {
+      "id": "Garages",
+      "label": "Garages",
+      "name": "Garages",
+      "portrait": {
+        "emoji": "🔧"
+      }
+    },
+    {
       "id": "Street",
       "label": "Street",
       "name": "Street",
@@ -461,6 +469,14 @@
       "name": "StepCard",
       "portrait": {
         "emoji": "🗂️"
+      }
+    },
+    {
+      "id": "StepSchedule",
+      "label": "StepSchedule",
+      "name": "StepSchedule",
+      "portrait": {
+        "emoji": "⏱️"
       }
     },
     {
@@ -1006,6 +1022,238 @@
       "portrait": {
         "emoji": "🚚"
       }
+    },
+    {
+      "id": "Validator",
+      "label": "HermiT validator",
+      "name": "HermiT validator",
+      "portrait": {
+        "emoji": "🧭"
+      }
+    },
+    {
+      "id": "PointOfView",
+      "label": "PointOfView",
+      "name": "PointOfView",
+      "portrait": {
+        "emoji": "🧍"
+      }
+    },
+    {
+      "id": "Doors",
+      "label": "Doors",
+      "name": "Doors",
+      "portrait": {
+        "emoji": "🚪"
+      }
+    },
+    {
+      "id": "Vouchers",
+      "label": "Vouchers",
+      "name": "Vouchers",
+      "portrait": {
+        "emoji": "✅"
+      }
+    },
+    {
+      "id": "Blanks",
+      "label": "Blanks",
+      "name": "Blanks",
+      "portrait": {
+        "emoji": "▫️"
+      }
+    },
+    {
+      "id": "Questions",
+      "label": "Questions",
+      "name": "Questions",
+      "portrait": {
+        "emoji": "❔"
+      }
+    },
+    {
+      "id": "Cast",
+      "label": "Cast",
+      "name": "Cast",
+      "portrait": {
+        "emoji": "👥"
+      }
+    },
+    {
+      "id": "PointsOfView",
+      "label": "Points of view",
+      "name": "Points of view",
+      "portrait": {
+        "emoji": "🔎"
+      }
+    },
+    {
+      "id": "Pizza",
+      "label": "Pizza",
+      "name": "Pizza",
+      "portrait": {
+        "emoji": "🍕"
+      }
+    },
+    {
+      "id": "Pizzeria",
+      "label": "Pizzeria",
+      "name": "Pizzeria",
+      "portrait": {
+        "emoji": "🍕"
+      }
+    },
+    {
+      "id": "PizzaPie",
+      "label": "Pizza pie",
+      "name": "Pizza pie",
+      "portrait": {
+        "emoji": "🍕"
+      }
+    },
+    {
+      "id": "PizzaCrust",
+      "label": "Pizza crust",
+      "name": "Pizza crust",
+      "portrait": {
+        "emoji": "🫓"
+      }
+    },
+    {
+      "id": "ClosedCrust",
+      "label": "Closed crust",
+      "name": "Closed crust",
+      "portrait": {
+        "emoji": "⭕"
+      }
+    },
+    {
+      "id": "ToppingTray",
+      "label": "Topping tray",
+      "name": "Topping tray",
+      "portrait": {
+        "emoji": "🧺"
+      }
+    },
+    {
+      "id": "MenuBadges",
+      "label": "Menu badges",
+      "name": "Menu badges",
+      "portrait": {
+        "emoji": "🏷️"
+      }
+    },
+    {
+      "id": "SpiceRack",
+      "label": "Spice rack",
+      "name": "Spice rack",
+      "portrait": {
+        "emoji": "🌶️"
+      }
+    },
+    {
+      "id": "CountryOfOrigin",
+      "label": "Country of origin",
+      "name": "Country of origin",
+      "portrait": {
+        "emoji": "🌍"
+      }
+    },
+    {
+      "id": "PizzaOven",
+      "label": "Pizza oven",
+      "name": "Pizza oven",
+      "portrait": {
+        "emoji": "🔥"
+      }
+    },
+    {
+      "id": "IngredientList",
+      "label": "Ingredient list",
+      "name": "Ingredient list",
+      "portrait": {
+        "emoji": "📋"
+      }
+    },
+    {
+      "id": "ColdCase",
+      "label": "Cold case",
+      "name": "Cold case",
+      "portrait": {
+        "emoji": "🍨"
+      }
+    },
+    {
+      "id": "RopeCrust",
+      "label": "Rope crust",
+      "name": "Rope crust",
+      "portrait": {
+        "emoji": "🪢"
+      }
+    },
+    {
+      "id": "TableGuests",
+      "label": "Table guests",
+      "name": "Table guests",
+      "portrait": {
+        "emoji": "🧑"
+      }
+    },
+    {
+      "id": "PromisedTime",
+      "label": "Promised time",
+      "name": "Promised time",
+      "portrait": {
+        "emoji": "⏰"
+      }
+    },
+    {
+      "id": "OvenRoom",
+      "label": "Oven room",
+      "name": "Oven room",
+      "portrait": {
+        "emoji": "♨️"
+      }
+    },
+    {
+      "id": "Clashes",
+      "label": "Clashes",
+      "name": "Clashes",
+      "portrait": {
+        "emoji": "💥"
+      }
+    },
+    {
+      "id": "PizzaLessons",
+      "label": "Pizza lessons",
+      "name": "Pizza lessons",
+      "portrait": {
+        "emoji": "🎓"
+      }
+    },
+    {
+      "id": "ClassTree",
+      "label": "Class tree",
+      "name": "Class tree",
+      "portrait": {
+        "emoji": "🌳"
+      }
+    },
+    {
+      "id": "ClassBranches",
+      "label": "Class branches",
+      "name": "Class branches",
+      "portrait": {
+        "emoji": "🌿"
+      }
+    },
+    {
+      "id": "ClassMembers",
+      "label": "Class members",
+      "name": "Class members",
+      "portrait": {
+        "emoji": "👥"
+      }
     }
   ],
   "facts": [
@@ -1025,6 +1273,11 @@
       "WorldType"
     ],
     [
+      "Garages",
+      "isA",
+      "WorldType"
+    ],
+    [
       "Town",
       "opensIn",
       "Street"
@@ -1040,6 +1293,11 @@
       "Workflow"
     ],
     [
+      "Garages",
+      "opensIn",
+      "Garage"
+    ],
+    [
       "Town",
       "startsWith",
       "Graph"
@@ -1090,12 +1348,32 @@
       "OntologyEditor"
     ],
     [
+      "Garages",
+      "startsWith",
+      "Graph"
+    ],
+    [
+      "Garages",
+      "startsWith",
+      "OntologyEditor"
+    ],
+    [
       "Process",
       "offersNext",
       "Docs"
     ],
     [
       "Process",
+      "offersNext",
+      "Discuss"
+    ],
+    [
+      "Garages",
+      "offersNext",
+      "Docs"
+    ],
+    [
+      "Garages",
       "offersNext",
       "Discuss"
     ],
@@ -1222,12 +1500,22 @@
     [
       "Street",
       "shows",
+      "Garages"
+    ],
+    [
+      "Street",
+      "shows",
       "Process"
     ],
     [
       "Board",
       "shows",
       "Town"
+    ],
+    [
+      "Board",
+      "shows",
+      "Garages"
     ],
     [
       "Board",
@@ -1245,9 +1533,19 @@
       "Town"
     ],
     [
+      "Garage",
+      "shows",
+      "Garages"
+    ],
+    [
       "Workflow",
       "shows",
       "Town"
+    ],
+    [
+      "Workflow",
+      "shows",
+      "Garages"
     ],
     [
       "Workflow",
@@ -1260,14 +1558,29 @@
       "Town"
     ],
     [
+      "Fair",
+      "shows",
+      "Garages"
+    ],
+    [
       "Railway",
+      "shows",
+      "Town"
+    ],
+    [
+      "Railway",
+      "shows",
+      "Garages"
+    ],
+    [
+      "Kitchen",
       "shows",
       "Town"
     ],
     [
       "Kitchen",
       "shows",
-      "Town"
+      "Garages"
     ],
     [
       "Street",
@@ -1367,7 +1680,42 @@
     [
       "Dwelling",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasAddress"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#House"
+    ],
+    [
+      "Dwelling",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#livesAt"
+    ],
+    [
+      "Dwelling",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasHome"
+    ],
+    [
+      "Dwelling",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#houseNumber"
+    ],
+    [
+      "Dwelling",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#onStreet"
+    ],
+    [
+      "Dwelling",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#keepsHouseAt"
+    ],
+    [
+      "Dwelling",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#spouseHome"
+    ],
+    [
+      "Dwelling",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#parentHome"
     ],
     [
       "Dwelling",
@@ -1397,7 +1745,27 @@
     [
       "Dwelling",
       "binds",
-      "address=hasAddress"
+      "home=House"
+    ],
+    [
+      "Dwelling",
+      "binds",
+      "lives=livesAt"
+    ],
+    [
+      "Dwelling",
+      "binds",
+      "stated=hasHome"
+    ],
+    [
+      "Dwelling",
+      "binds",
+      "number=houseNumber"
+    ],
+    [
+      "Dwelling",
+      "binds",
+      "street=onStreet"
     ],
     [
       "Place",
@@ -1432,12 +1800,12 @@
     [
       "Lane",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasAddress"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#onStreet"
     ],
     [
       "Lane",
       "binds",
-      "address=hasAddress"
+      "street=onStreet"
     ],
     [
       "LinksOnHover",
@@ -1462,7 +1830,7 @@
     [
       "DailyTrip",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#teaches"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#teachesAt"
     ],
     [
       "DailyTrip",
@@ -1472,7 +1840,7 @@
     [
       "DailyTrip",
       "binds",
-      "teachesAt=teaches"
+      "teacher=teachesAt"
     ],
     [
       "Ride",
@@ -1602,12 +1970,12 @@
     [
       "Act",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isJuggler"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Juggles"
     ],
     [
       "Act",
       "binds",
-      "juggler=isJuggler"
+      "juggler=Juggles"
     ],
     [
       "BoxesAndArrows",
@@ -1757,6 +2125,11 @@
     [
       "TypeScript",
       "computes",
+      "Garages"
+    ],
+    [
+      "TypeScript",
+      "computes",
       "Administration"
     ],
     [
@@ -1772,6 +2145,11 @@
     [
       "Postgres",
       "computes",
+      "Garages"
+    ],
+    [
+      "Postgres",
+      "computes",
       "Administration"
     ],
     [
@@ -1783,6 +2161,11 @@
       "OWL",
       "computes",
       "Town"
+    ],
+    [
+      "OWL",
+      "computes",
+      "Garages"
     ],
     [
       "OWL",
@@ -1895,6 +2278,121 @@
       "open=OpenStep"
     ],
     [
+      "StepSchedule",
+      "isA",
+      "Widget"
+    ],
+    [
+      "StepSchedule",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#expectedStartAt"
+    ],
+    [
+      "StepSchedule",
+      "binds",
+      "startsAt=expectedStartAt"
+    ],
+    [
+      "StepSchedule",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#actualMinutes"
+    ],
+    [
+      "StepSchedule",
+      "binds",
+      "took=actualMinutes"
+    ],
+    [
+      "StepSchedule",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#overMinutes"
+    ],
+    [
+      "StepSchedule",
+      "binds",
+      "over=overMinutes"
+    ],
+    [
+      "StepSchedule",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#startedAt"
+    ],
+    [
+      "StepSchedule",
+      "binds",
+      "began=startedAt"
+    ],
+    [
+      "StepSchedule",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#finishedAt"
+    ],
+    [
+      "StepSchedule",
+      "binds",
+      "ended=finishedAt"
+    ],
+    [
+      "StepSchedule",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#expectedReadyAt"
+    ],
+    [
+      "StepSchedule",
+      "binds",
+      "readyAt=expectedReadyAt"
+    ],
+    [
+      "StepSchedule",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#minutesBehindQuote"
+    ],
+    [
+      "StepSchedule",
+      "binds",
+      "behind=minutesBehindQuote"
+    ],
+    [
+      "StepSchedule",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#runningSince"
+    ],
+    [
+      "StepSchedule",
+      "binds",
+      "running=runningSince"
+    ],
+    [
+      "StepSchedule",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#runningOverMinutes"
+    ],
+    [
+      "StepSchedule",
+      "binds",
+      "lateNow=runningOverMinutes"
+    ],
+    [
+      "StepSchedule",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#delayMinutes"
+    ],
+    [
+      "StepSchedule",
+      "binds",
+      "delay=delayMinutes"
+    ],
+    [
+      "Workflow",
+      "implements",
+      "StepSchedule"
+    ],
+    [
+      "WorkProcesses",
+      "uses",
+      "StepSchedule"
+    ],
+    [
       "FlowArrows",
       "isA",
       "Widget"
@@ -1952,22 +2450,22 @@
     [
       "Workshop",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Garage"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Garage"
     ],
     [
       "Workshop",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Bay"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Bay"
     ],
     [
       "Workshop",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasBay"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#hasBay"
     ],
     [
       "Workshop",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#worksAt"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#worksAt"
     ],
     [
       "Workshop",
@@ -1992,7 +2490,7 @@
     [
       "Workshop",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#ClosedGarage"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#ClosedGarage"
     ],
     [
       "Workshop",
@@ -2007,32 +2505,32 @@
     [
       "ParkedVehicle",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Vehicle"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Vehicle"
     ],
     [
       "ParkedVehicle",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isParkedIn"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#isParkedIn"
     ],
     [
       "ParkedVehicle",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Car"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Car"
     ],
     [
       "ParkedVehicle",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Truck"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Truck"
     ],
     [
       "ParkedVehicle",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasPlate"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#hasPlate"
     ],
     [
       "ParkedVehicle",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasProblem"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#hasProblem"
     ],
     [
       "ParkedVehicle",
@@ -2067,7 +2565,7 @@
     [
       "ParkedVehicle",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isBrandNew"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#isBrandNew"
     ],
     [
       "ParkedVehicle",
@@ -2082,22 +2580,22 @@
     [
       "Repair",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Mechanic"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Mechanic"
     ],
     [
       "Repair",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isRepairing"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#isRepairing"
     ],
     [
       "Repair",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#usesTool"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#usesTool"
     ],
     [
       "Repair",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Tool"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Tool"
     ],
     [
       "Repair",
@@ -2127,17 +2625,17 @@
     [
       "Hoist",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#CarLift"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#CarLift"
     ],
     [
       "Hoist",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#usesTool"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#usesTool"
     ],
     [
       "Hoist",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isRepairing"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#isRepairing"
     ],
     [
       "Hoist",
@@ -2162,12 +2660,12 @@
     [
       "WaitingRoom",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Customer"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Customer"
     ],
     [
       "WaitingRoom",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#waitsBy"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#waitsBy"
     ],
     [
       "WaitingRoom",
@@ -2222,7 +2720,7 @@
     [
       "CarRepairs",
       "isStoryOf",
-      "Town"
+      "Garages"
     ],
     [
       "CarRepairs",
@@ -2748,6 +3246,16 @@
       "Pass",
       "binds",
       "done=wasServed"
+    ],
+    [
+      "Pass",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minutesPastServe"
+    ],
+    [
+      "Pass",
+      "binds",
+      "minutesPast=minutesPastServe"
     ],
     [
       "Pantry",
@@ -3550,6 +4058,11 @@
       "Town"
     ],
     [
+      "FamilyTree",
+      "shows",
+      "Garages"
+    ],
+    [
       "Generations",
       "isA",
       "Widget"
@@ -3718,6 +4231,11 @@
       "FamilyMap",
       "shows",
       "Town"
+    ],
+    [
+      "FamilyMap",
+      "shows",
+      "Garages"
     ],
     [
       "Homes",
@@ -3987,6 +4505,11 @@
     [
       "Graph",
       "shows",
+      "Garages"
+    ],
+    [
+      "Graph",
+      "shows",
       "Administration"
     ],
     [
@@ -4033,6 +4556,11 @@
       "OwlAndShacl",
       "shows",
       "Town"
+    ],
+    [
+      "OwlAndShacl",
+      "shows",
+      "Garages"
     ],
     [
       "OwlAndShacl",
@@ -4087,6 +4615,11 @@
     [
       "LinkML",
       "shows",
+      "Garages"
+    ],
+    [
+      "LinkML",
+      "shows",
       "Administration"
     ],
     [
@@ -4133,6 +4666,11 @@
       "OntologyEditor",
       "shows",
       "Town"
+    ],
+    [
+      "OntologyEditor",
+      "shows",
+      "Garages"
     ],
     [
       "OntologyEditor",
@@ -4187,6 +4725,11 @@
     [
       "ConceptEditor",
       "shows",
+      "Garages"
+    ],
+    [
+      "ConceptEditor",
+      "shows",
       "Administration"
     ],
     [
@@ -4233,6 +4776,11 @@
       "PostgresTables",
       "shows",
       "Town"
+    ],
+    [
+      "PostgresTables",
+      "shows",
+      "Garages"
     ],
     [
       "PostgresTables",
@@ -4287,6 +4835,11 @@
     [
       "RulebookEditor",
       "shows",
+      "Garages"
+    ],
+    [
+      "RulebookEditor",
+      "shows",
       "Administration"
     ],
     [
@@ -4333,6 +4886,11 @@
       "Excel",
       "shows",
       "Town"
+    ],
+    [
+      "Excel",
+      "shows",
+      "Garages"
     ],
     [
       "Excel",
@@ -4387,6 +4945,11 @@
     [
       "Docs",
       "shows",
+      "Garages"
+    ],
+    [
+      "Docs",
+      "shows",
       "Administration"
     ],
     [
@@ -4428,6 +4991,11 @@
       "Discuss",
       "shows",
       "Town"
+    ],
+    [
+      "Discuss",
+      "shows",
+      "Garages"
     ],
     [
       "Discuss",
@@ -4581,6 +5149,11 @@
     ],
     [
       "Deliveries",
+      "shows",
+      "Garages"
+    ],
+    [
+      "Deliveries",
       "implements",
       "DeliveryDoor"
     ],
@@ -4623,6 +5196,11 @@
       "Manager",
       "shows",
       "Town"
+    ],
+    [
+      "Manager",
+      "shows",
+      "Garages"
     ],
     [
       "Manager",
@@ -4708,6 +5286,11 @@
       "TownHall",
       "shows",
       "Town"
+    ],
+    [
+      "TownHall",
+      "shows",
+      "Garages"
     ],
     [
       "Capitol",
@@ -5322,42 +5905,42 @@
     [
       "JobClock",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minutesPastPromise"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#minutesPastPromise"
     ],
     [
       "JobClock",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#quotedMinutes"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#quotedMinutes"
     ],
     [
       "JobClock",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#droppedOffAt"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#droppedOffAt"
     ],
     [
       "JobClock",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#promisedBy"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#promisedBy"
     ],
     [
       "JobClock",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isLate"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#isLate"
     ],
     [
       "JobClock",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minutesOfWork"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#minutesOfWork"
     ],
     [
       "JobClock",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#NotSafeToDrive"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#NotSafeToDrive"
     ],
     [
       "JobClock",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#ReadyToGo"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#ReadyToGo"
     ],
     [
       "JobClock",
@@ -5402,7 +5985,7 @@
     [
       "Hoist",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isOnLift"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#isOnLift"
     ],
     [
       "Hoist",
@@ -5412,22 +5995,22 @@
     [
       "WaitingRoom",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Fuming"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Stressed"
     ],
     [
       "WaitingRoom",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Furious"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Fuming"
+    ],
+    [
+      "WaitingRoom",
+      "binds",
+      "stressed=Stressed"
     ],
     [
       "WaitingRoom",
       "binds",
       "fuming=Fuming"
-    ],
-    [
-      "WaitingRoom",
-      "binds",
-      "furious=Furious"
     ],
     [
       "Garage",
@@ -5442,12 +6025,12 @@
     [
       "Supplier",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Vendor"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#Vendor"
     ],
     [
       "Supplier",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isFetchingFrom"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#isFetchingFrom"
     ],
     [
       "Supplier",
@@ -5640,6 +6223,16 @@
       "nervous=WarnedCook"
     ],
     [
+      "DeliveryClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#wasAsked"
+    ],
+    [
+      "DeliveryClock",
+      "binds",
+      "asked=wasAsked"
+    ],
+    [
       "Kitchen",
       "implements",
       "DeliveryClock"
@@ -5648,6 +6241,1281 @@
       "DinnerService",
       "uses",
       "DeliveryClock"
+    ],
+    [
+      "Validator",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "Validator",
+      "hasPage",
+      "/validator/"
+    ],
+    [
+      "Validator",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "Validator",
+      "showsGraphBeside",
+      false
+    ],
+    [
+      "Validator",
+      "shows",
+      "Town"
+    ],
+    [
+      "Validator",
+      "shows",
+      "Garages"
+    ],
+    [
+      "Validator",
+      "shows",
+      "Administration"
+    ],
+    [
+      "Validator",
+      "shows",
+      "Process"
+    ],
+    [
+      "Validator",
+      "implements",
+      "PointOfView"
+    ],
+    [
+      "Validator",
+      "implements",
+      "Doors"
+    ],
+    [
+      "Validator",
+      "implements",
+      "Vouchers"
+    ],
+    [
+      "Validator",
+      "implements",
+      "Blanks"
+    ],
+    [
+      "Validator",
+      "implements",
+      "Questions"
+    ],
+    [
+      "Validator",
+      "implements",
+      "Cast"
+    ],
+    [
+      "Validator",
+      "reads",
+      "facts"
+    ],
+    [
+      "Validator",
+      "writes",
+      "facts"
+    ],
+    [
+      "Validator",
+      "hasDescription",
+      "The world from one thing's point of view, walked from thing to thing: every line says who vouches for it (stated, HermiT agrees, the engines agree)."
+    ],
+    [
+      "PointOfView",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Doors",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Vouchers",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Blanks",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Questions",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Cast",
+      "isA",
+      "Widget"
+    ],
+    [
+      "PointsOfView",
+      "isA",
+      "Story"
+    ],
+    [
+      "PointsOfView",
+      "isStoryOf",
+      "Town"
+    ],
+    [
+      "PointsOfView",
+      "isStoryOf",
+      "Garages"
+    ],
+    [
+      "PointsOfView",
+      "isStoryOf",
+      "Administration"
+    ],
+    [
+      "PointsOfView",
+      "isStoryOf",
+      "Process"
+    ],
+    [
+      "PointsOfView",
+      "uses",
+      "PointOfView"
+    ],
+    [
+      "PointsOfView",
+      "uses",
+      "Doors"
+    ],
+    [
+      "PointsOfView",
+      "uses",
+      "Vouchers"
+    ],
+    [
+      "PointsOfView",
+      "uses",
+      "Blanks"
+    ],
+    [
+      "PointsOfView",
+      "uses",
+      "Questions"
+    ],
+    [
+      "PointsOfView",
+      "uses",
+      "Cast"
+    ],
+    [
+      "Pizza",
+      "isA",
+      "WorldType"
+    ],
+    [
+      "Pizzeria",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "Pizzeria",
+      "hasPage",
+      "/pizzeria/"
+    ],
+    [
+      "Pizzeria",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "Pizzeria",
+      "shows",
+      "Pizza"
+    ],
+    [
+      "Pizzeria",
+      "reads",
+      "facts"
+    ],
+    [
+      "Pizzeria",
+      "writes",
+      "facts"
+    ],
+    [
+      "Pizzeria",
+      "hasDescription",
+      "A pizzeria: each pizza from above with its toppings and its crust, the topping classes as a tree, and what the world works out of them."
+    ],
+    [
+      "Pizza",
+      "opensIn",
+      "Pizzeria"
+    ],
+    [
+      "Graph",
+      "shows",
+      "Pizza"
+    ],
+    [
+      "OntologyEditor",
+      "shows",
+      "Pizza"
+    ],
+    [
+      "Board",
+      "shows",
+      "Pizza"
+    ],
+    [
+      "OwlAndShacl",
+      "shows",
+      "Pizza"
+    ],
+    [
+      "LinkML",
+      "shows",
+      "Pizza"
+    ],
+    [
+      "ConceptEditor",
+      "shows",
+      "Pizza"
+    ],
+    [
+      "PostgresTables",
+      "shows",
+      "Pizza"
+    ],
+    [
+      "RulebookEditor",
+      "shows",
+      "Pizza"
+    ],
+    [
+      "Excel",
+      "shows",
+      "Pizza"
+    ],
+    [
+      "Docs",
+      "shows",
+      "Pizza"
+    ],
+    [
+      "Discuss",
+      "shows",
+      "Pizza"
+    ],
+    [
+      "Validator",
+      "shows",
+      "Pizza"
+    ],
+    [
+      "Pizza",
+      "startsWith",
+      "Graph"
+    ],
+    [
+      "Pizza",
+      "startsWith",
+      "OntologyEditor"
+    ],
+    [
+      "Pizza",
+      "offersNext",
+      "Docs"
+    ],
+    [
+      "Pizza",
+      "offersNext",
+      "Discuss"
+    ],
+    [
+      "TypeScript",
+      "computes",
+      "Pizza"
+    ],
+    [
+      "Postgres",
+      "computes",
+      "Pizza"
+    ],
+    [
+      "OWL",
+      "computes",
+      "Pizza"
+    ],
+    [
+      "PizzaPie",
+      "isA",
+      "Widget"
+    ],
+    [
+      "PizzaPie",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#Pizza"
+    ],
+    [
+      "PizzaPie",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#hasTopping"
+    ],
+    [
+      "PizzaPie",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#PizzaTopping"
+    ],
+    [
+      "PizzaPie",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#SauceTopping"
+    ],
+    [
+      "PizzaPie",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#spreadsAs"
+    ],
+    [
+      "PizzaPie",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#menuPrice"
+    ],
+    [
+      "PizzaPie",
+      "binds",
+      "pizza=Pizza"
+    ],
+    [
+      "PizzaPie",
+      "binds",
+      "topping=hasTopping"
+    ],
+    [
+      "PizzaPie",
+      "binds",
+      "toppingKind=PizzaTopping"
+    ],
+    [
+      "PizzaPie",
+      "binds",
+      "spread=spreadsAs"
+    ],
+    [
+      "PizzaPie",
+      "binds",
+      "sauce=SauceTopping"
+    ],
+    [
+      "PizzaPie",
+      "binds",
+      "price=menuPrice"
+    ],
+    [
+      "PizzaCrust",
+      "isA",
+      "Widget"
+    ],
+    [
+      "PizzaCrust",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#hasBase"
+    ],
+    [
+      "PizzaCrust",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#PizzaBase"
+    ],
+    [
+      "PizzaCrust",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#ThinAndCrispyBase"
+    ],
+    [
+      "PizzaCrust",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#DeepPanBase"
+    ],
+    [
+      "PizzaCrust",
+      "binds",
+      "base=hasBase"
+    ],
+    [
+      "PizzaCrust",
+      "binds",
+      "baseKind=PizzaBase"
+    ],
+    [
+      "PizzaCrust",
+      "binds",
+      "thin=ThinAndCrispyBase"
+    ],
+    [
+      "PizzaCrust",
+      "binds",
+      "deep=DeepPanBase"
+    ],
+    [
+      "ClosedCrust",
+      "isA",
+      "Widget"
+    ],
+    [
+      "ClosedCrust",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#VegetarianPizza"
+    ],
+    [
+      "ClosedCrust",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#NonVegetarianPizza"
+    ],
+    [
+      "ClosedCrust",
+      "binds",
+      "vegetarian=VegetarianPizza"
+    ],
+    [
+      "ClosedCrust",
+      "binds",
+      "nonVegetarian=NonVegetarianPizza"
+    ],
+    [
+      "ToppingTray",
+      "isA",
+      "Widget"
+    ],
+    [
+      "ToppingTray",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#PizzaTopping"
+    ],
+    [
+      "ToppingTray",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#price"
+    ],
+    [
+      "ToppingTray",
+      "binds",
+      "topping=PizzaTopping"
+    ],
+    [
+      "ToppingTray",
+      "binds",
+      "price=price"
+    ],
+    [
+      "MenuBadges",
+      "isA",
+      "Widget"
+    ],
+    [
+      "MenuBadges",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#Pizza"
+    ],
+    [
+      "MenuBadges",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#CheesyPizza"
+    ],
+    [
+      "MenuBadges",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#MeatyPizza"
+    ],
+    [
+      "MenuBadges",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#SpicyPizza"
+    ],
+    [
+      "MenuBadges",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#InterestingPizza"
+    ],
+    [
+      "MenuBadges",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#RealItalianPizza"
+    ],
+    [
+      "MenuBadges",
+      "binds",
+      "pizza=Pizza"
+    ],
+    [
+      "MenuBadges",
+      "binds",
+      "cheesy=CheesyPizza"
+    ],
+    [
+      "MenuBadges",
+      "binds",
+      "meaty=MeatyPizza"
+    ],
+    [
+      "MenuBadges",
+      "binds",
+      "spicy=SpicyPizza"
+    ],
+    [
+      "MenuBadges",
+      "binds",
+      "interesting=InterestingPizza"
+    ],
+    [
+      "MenuBadges",
+      "binds",
+      "italian=RealItalianPizza"
+    ],
+    [
+      "SpiceRack",
+      "isA",
+      "Widget"
+    ],
+    [
+      "SpiceRack",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#hasSpiciness"
+    ],
+    [
+      "SpiceRack",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#Spiciness"
+    ],
+    [
+      "SpiceRack",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#heat"
+    ],
+    [
+      "SpiceRack",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#SpicyTopping"
+    ],
+    [
+      "SpiceRack",
+      "binds",
+      "level=Spiciness"
+    ],
+    [
+      "SpiceRack",
+      "binds",
+      "heat=heat"
+    ],
+    [
+      "SpiceRack",
+      "binds",
+      "spiciness=hasSpiciness"
+    ],
+    [
+      "SpiceRack",
+      "binds",
+      "spicy=SpicyTopping"
+    ],
+    [
+      "CountryOfOrigin",
+      "isA",
+      "Widget"
+    ],
+    [
+      "CountryOfOrigin",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#hasCountryOfOrigin"
+    ],
+    [
+      "CountryOfOrigin",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#Country"
+    ],
+    [
+      "CountryOfOrigin",
+      "binds",
+      "country=Country"
+    ],
+    [
+      "CountryOfOrigin",
+      "binds",
+      "origin=hasCountryOfOrigin"
+    ],
+    [
+      "PizzaOven",
+      "isA",
+      "Widget"
+    ],
+    [
+      "PizzaOven",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#wentInAt"
+    ],
+    [
+      "PizzaOven",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#bakeMinutes"
+    ],
+    [
+      "PizzaOven",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#readyAt"
+    ],
+    [
+      "PizzaOven",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#secondsToReady"
+    ],
+    [
+      "PizzaOven",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#PizzaInTheOven"
+    ],
+    [
+      "PizzaOven",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#BakedPizza"
+    ],
+    [
+      "PizzaOven",
+      "binds",
+      "wentIn=wentInAt"
+    ],
+    [
+      "PizzaOven",
+      "binds",
+      "minutes=bakeMinutes"
+    ],
+    [
+      "PizzaOven",
+      "binds",
+      "readyAt=readyAt"
+    ],
+    [
+      "PizzaOven",
+      "binds",
+      "secondsLeft=secondsToReady"
+    ],
+    [
+      "PizzaOven",
+      "binds",
+      "baking=PizzaInTheOven"
+    ],
+    [
+      "PizzaOven",
+      "binds",
+      "baked=BakedPizza"
+    ],
+    [
+      "IngredientList",
+      "isA",
+      "Widget"
+    ],
+    [
+      "IngredientList",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#hasIngredient"
+    ],
+    [
+      "IngredientList",
+      "binds",
+      "ingredient=hasIngredient"
+    ],
+    [
+      "ColdCase",
+      "isA",
+      "Widget"
+    ],
+    [
+      "ColdCase",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#IceCream"
+    ],
+    [
+      "ColdCase",
+      "binds",
+      "dessert=IceCream"
+    ],
+    [
+      "Clashes",
+      "isA",
+      "Widget"
+    ],
+    [
+      "OvenRoom",
+      "isA",
+      "Widget"
+    ],
+    [
+      "OvenRoom",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#Oven"
+    ],
+    [
+      "OvenRoom",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#bakes"
+    ],
+    [
+      "OvenRoom",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#holds"
+    ],
+    [
+      "OvenRoom",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#piesBaking"
+    ],
+    [
+      "OvenRoom",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#FullOven"
+    ],
+    [
+      "OvenRoom",
+      "binds",
+      "oven=Oven"
+    ],
+    [
+      "OvenRoom",
+      "binds",
+      "bakes=bakes"
+    ],
+    [
+      "OvenRoom",
+      "binds",
+      "holds=holds"
+    ],
+    [
+      "OvenRoom",
+      "binds",
+      "count=piesBaking"
+    ],
+    [
+      "OvenRoom",
+      "binds",
+      "full=FullOven"
+    ],
+    [
+      "PromisedTime",
+      "isA",
+      "Widget"
+    ],
+    [
+      "PromisedTime",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#promisedBy"
+    ],
+    [
+      "PromisedTime",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#secondsLate"
+    ],
+    [
+      "PromisedTime",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#OnTimePizza"
+    ],
+    [
+      "PromisedTime",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#LatePizza"
+    ],
+    [
+      "PromisedTime",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#mustGoInBy"
+    ],
+    [
+      "PromisedTime",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#secondsPastStart"
+    ],
+    [
+      "PromisedTime",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#PastItsStart"
+    ],
+    [
+      "PromisedTime",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#TooLatePizza"
+    ],
+    [
+      "PromisedTime",
+      "binds",
+      "promised=promisedBy"
+    ],
+    [
+      "PromisedTime",
+      "binds",
+      "secondsLate=secondsLate"
+    ],
+    [
+      "PromisedTime",
+      "binds",
+      "onTime=OnTimePizza"
+    ],
+    [
+      "PromisedTime",
+      "binds",
+      "late=LatePizza"
+    ],
+    [
+      "PromisedTime",
+      "binds",
+      "goInBy=mustGoInBy"
+    ],
+    [
+      "PromisedTime",
+      "binds",
+      "secondsPastStart=secondsPastStart"
+    ],
+    [
+      "PromisedTime",
+      "binds",
+      "pastStart=PastItsStart"
+    ],
+    [
+      "PromisedTime",
+      "binds",
+      "tooLate=TooLatePizza"
+    ],
+    [
+      "PromisedTime",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#isReadyOnTime"
+    ],
+    [
+      "PromisedTime",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#isReadyLate"
+    ],
+    [
+      "PromisedTime",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#hasMissedItsStart"
+    ],
+    [
+      "PromisedTime",
+      "binds",
+      "isOnTime=isReadyOnTime"
+    ],
+    [
+      "PromisedTime",
+      "binds",
+      "isLate=isReadyLate"
+    ],
+    [
+      "PromisedTime",
+      "binds",
+      "missedStart=hasMissedItsStart"
+    ],
+    [
+      "TableGuests",
+      "isA",
+      "Widget"
+    ],
+    [
+      "TableGuests",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#isFor"
+    ],
+    [
+      "TableGuests",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#Guest"
+    ],
+    [
+      "TableGuests",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#VegetarianGuest"
+    ],
+    [
+      "TableGuests",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#WrongForItsGuest"
+    ],
+    [
+      "TableGuests",
+      "binds",
+      "for=isFor"
+    ],
+    [
+      "TableGuests",
+      "binds",
+      "guest=Guest"
+    ],
+    [
+      "TableGuests",
+      "binds",
+      "vegetarian=VegetarianGuest"
+    ],
+    [
+      "TableGuests",
+      "binds",
+      "wrong=WrongForItsGuest"
+    ],
+    [
+      "RopeCrust",
+      "isA",
+      "Widget"
+    ],
+    [
+      "RopeCrust",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#RoccosPizza"
+    ],
+    [
+      "RopeCrust",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#crustEdge"
+    ],
+    [
+      "RopeCrust",
+      "binds",
+      "rope=RoccosPizza"
+    ],
+    [
+      "RopeCrust",
+      "binds",
+      "edge=crustEdge"
+    ],
+    [
+      "Pizzeria",
+      "implements",
+      "PizzaPie"
+    ],
+    [
+      "Pizzeria",
+      "implements",
+      "PizzaCrust"
+    ],
+    [
+      "Pizzeria",
+      "implements",
+      "ClosedCrust"
+    ],
+    [
+      "Pizzeria",
+      "implements",
+      "ToppingTray"
+    ],
+    [
+      "Pizzeria",
+      "implements",
+      "MenuBadges"
+    ],
+    [
+      "Pizzeria",
+      "implements",
+      "SpiceRack"
+    ],
+    [
+      "Pizzeria",
+      "implements",
+      "CountryOfOrigin"
+    ],
+    [
+      "Pizzeria",
+      "implements",
+      "PizzaOven"
+    ],
+    [
+      "Pizzeria",
+      "implements",
+      "IngredientList"
+    ],
+    [
+      "Pizzeria",
+      "implements",
+      "ColdCase"
+    ],
+    [
+      "Pizzeria",
+      "implements",
+      "RopeCrust"
+    ],
+    [
+      "Pizzeria",
+      "implements",
+      "TableGuests"
+    ],
+    [
+      "Pizzeria",
+      "implements",
+      "PromisedTime"
+    ],
+    [
+      "Pizzeria",
+      "implements",
+      "OvenRoom"
+    ],
+    [
+      "Pizzeria",
+      "implements",
+      "Clashes"
+    ],
+    [
+      "Pizzeria",
+      "implements",
+      "Unknowns"
+    ],
+    [
+      "PizzaLessons",
+      "isA",
+      "Story"
+    ],
+    [
+      "PizzaLessons",
+      "isStoryOf",
+      "Pizza"
+    ],
+    [
+      "PizzaLessons",
+      "uses",
+      "PizzaPie"
+    ],
+    [
+      "PizzaLessons",
+      "uses",
+      "PizzaCrust"
+    ],
+    [
+      "PizzaLessons",
+      "uses",
+      "ClosedCrust"
+    ],
+    [
+      "PizzaLessons",
+      "uses",
+      "ToppingTray"
+    ],
+    [
+      "PizzaLessons",
+      "uses",
+      "MenuBadges"
+    ],
+    [
+      "PizzaLessons",
+      "uses",
+      "SpiceRack"
+    ],
+    [
+      "PizzaLessons",
+      "uses",
+      "CountryOfOrigin"
+    ],
+    [
+      "PizzaLessons",
+      "uses",
+      "PizzaOven"
+    ],
+    [
+      "PizzaLessons",
+      "uses",
+      "IngredientList"
+    ],
+    [
+      "PizzaLessons",
+      "uses",
+      "ColdCase"
+    ],
+    [
+      "PizzaLessons",
+      "uses",
+      "OvenRoom"
+    ],
+    [
+      "PizzaLessons",
+      "uses",
+      "PromisedTime"
+    ],
+    [
+      "PizzaLessons",
+      "uses",
+      "TableGuests"
+    ],
+    [
+      "PizzaLessons",
+      "uses",
+      "RopeCrust"
+    ],
+    [
+      "PizzaLessons",
+      "uses",
+      "Clashes"
+    ],
+    [
+      "PizzaCrust",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#isBaseOf"
+    ],
+    [
+      "PizzaCrust",
+      "binds",
+      "baseOf=isBaseOf"
+    ],
+    [
+      "ToppingTray",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#isToppingOf"
+    ],
+    [
+      "ToppingTray",
+      "binds",
+      "toppingOf=isToppingOf"
+    ],
+    [
+      "PizzaOven",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#isBaking"
+    ],
+    [
+      "PizzaOven",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#isBaked"
+    ],
+    [
+      "PizzaOven",
+      "binds",
+      "isBaking=isBaking"
+    ],
+    [
+      "PizzaOven",
+      "binds",
+      "isBaked=isBaked"
+    ],
+    [
+      "IngredientList",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#isIngredientOf"
+    ],
+    [
+      "IngredientList",
+      "binds",
+      "ingredientOf=isIngredientOf"
+    ],
+    [
+      "ClosedCrust",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#hasTopping"
+    ],
+    [
+      "ClosedCrust",
+      "binds",
+      "closes=hasTopping"
+    ],
+    [
+      "ClosedCrust",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#VegetarianTopping"
+    ],
+    [
+      "ClosedCrust",
+      "binds",
+      "vegetarianTopping=VegetarianTopping"
+    ],
+    [
+      "ClassTree",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "ClassTree",
+      "hasPage",
+      "/class-tree/"
+    ],
+    [
+      "ClassTree",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "ClassTree",
+      "reads",
+      "facts"
+    ],
+    [
+      "ClassTree",
+      "writes",
+      "facts"
+    ],
+    [
+      "ClassTree",
+      "hasDescription",
+      "Every class as the tree it is: who is stated to be in it, who the rules put there, and which classes share no member."
+    ],
+    [
+      "ClassTree",
+      "shows",
+      "Pizza"
+    ],
+    [
+      "ClassTree",
+      "shows",
+      "Town"
+    ],
+    [
+      "ClassTree",
+      "shows",
+      "Administration"
+    ],
+    [
+      "ClassTree",
+      "shows",
+      "Process"
+    ],
+    [
+      "ClassTree",
+      "shows",
+      "Garages"
+    ],
+    [
+      "ClassBranches",
+      "isA",
+      "Widget"
+    ],
+    [
+      "ClassMembers",
+      "isA",
+      "Widget"
+    ],
+    [
+      "ClassTree",
+      "implements",
+      "ClassBranches"
+    ],
+    [
+      "ClassTree",
+      "implements",
+      "ClassMembers"
+    ],
+    [
+      "ClassTree",
+      "implements",
+      "Clashes"
+    ],
+    [
+      "PizzaLessons",
+      "uses",
+      "ClassBranches"
+    ],
+    [
+      "PizzaLessons",
+      "uses",
+      "ClassMembers"
+    ],
+    [
+      "Pizzeria",
+      "implements",
+      "LinksOnHover"
     ]
   ],
   "rules": {

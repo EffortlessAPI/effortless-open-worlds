@@ -24,6 +24,15 @@ function dayOne(prefix) {
   layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }
+// The picture given the whole page: the button on its side, pressed once the page has made it a button. The view's own page is put in its frame first
+// and draws while the page around it is still reading its words; the button is in the page from the start and does nothing until the page's script
+// reaches it, which is when it gets its title. Until 2026-12-25 the tests pressed it as soon as the stations (or the depot) were drawn: on a busy
+// machine and on GitHub's runner that was before the button worked, and the picture never had the whole page.
+async function wholePage(page) {
+  await page.until(`!!document.querySelector('#stop-left .max')?.title`, 'the button that gives a side the whole page, working');
+  await page.run(`if (document.body.dataset.max !== 'left') document.querySelector('#stop-left .max').click(); true`);
+  await page.until(`document.body.dataset.max === 'left'`, 'the picture given the whole page');
+}
 const RULES = ['subclass', 'symmetric', 'domain', 'subproperty', 'transitive', 'chain', 'inverse'];
 // "55:08" or "1:02:03" -> seconds
 const seconds = (text) => String(text).split(':').reduce((a, b) => a * 60 + Number(b), 0);
@@ -37,17 +46,17 @@ test('a value worked out as seconds from now counts down as seconds; one divided
   assert.ok(!countsDown('=DATETIME_DIFF(NOW(), {{departsAt}}, "seconds") >= 0'), 'a yes or no counts nothing');
 });
 
-test('the Valley Flyer\'s time left: one countdown, on its tag and in the Follows list, going down with the station clock and always making 9:40', { timeout: 300000 }, async () => {
+test('the Valley Flyer\'s time left: one countdown, on its tag and in the Follows list, going down with the station clock and always making 9:00', { timeout: 300000 }, async () => {
   const app = await startApp({ port: 44150, env: { RULEBOOK_PATH: dayOne('railway-time-left-') } });
   const page = await openPage('http://127.0.0.1:44150/railway/', { timeoutMs: 30000 });
   try {
     await page.size(1500, 900);
     await app.api('POST', '/api/world/edit', { ops: [...RULES.map((rule) => ({ op: 'rule', rule, on: true })), { op: 'clock', at: '2026-12-21T08:15:00Z', running: true, speed: 10 }] });
-    await page.until('window.railway?.plan()?.trains.find((t) => t.id === "ValleyFlyer")?.waits', 'the Flyer waiting for 9:40');
+    await page.until('window.railway?.plan()?.trains.find((t) => t.id === "ValleyFlyer")?.waits', 'the Flyer waiting for 9:00');
     await page.run('window.railway.pick("ValleyFlyer"); window.railway.facts.open("follows"); true');
     const LIST = '#facts-pop li.fact .count-down[data-key="ValleyFlyer|timeLeft"]';
     await page.until(`!!document.querySelector(${JSON.stringify(LIST)})`, 'the Flyer\'s time left in the Follows list, counting');
-    const departs = Date.parse('2026-12-21T09:40:00Z');
+    const departs = Date.parse('2026-12-21T09:00:00Z');
     const samples = [];
     for (let i = 0; i < 30; i++) {
       samples.push(await page.run(`(() => {
@@ -56,20 +65,21 @@ test('the Valley Flyer\'s time left: one countdown, on its tag and in the Follow
       })()`));
       await new Promise((r) => setTimeout(r, 200));
     }
-    const tagLeft = samples.map((s) => { const m = /leaves in (\d+(?::\d{2}){1,2})\b/.exec(s.tag); assert.ok(m, `the tag says the time left as a clock reads it: "${s.tag}"`); return seconds(m[1]); });
+    // (the tag says it in whole minutes, no seconds: owner, 2026-12-25; the list beside keeps the clock's m:ss)
+    const tagLeft = samples.map((s) => { const m = /leaves in (\d+)m\b/.exec(s.tag); assert.ok(m, `the tag says the time left in minutes: "${s.tag}"`); return Number(m[1]) * 60; });
     const listLeft = samples.map((s) => { assert.match(s.list, /^\d+(?::\d{2}){1,2}$/, `the list says it as a clock reads it: "${s.list}"`); return seconds(s.list); });
     samples.forEach((s, i) => {
       const byClock = (departs - Date.parse(s.now)) / 1000;
-      assert.ok(Math.abs(byClock - tagLeft[i]) <= 3, `the station clock (${s.now}) and the tag's time left (${s.tag}) make 9:40`);
-      assert.ok(Math.abs(listLeft[i] - tagLeft[i]) <= 4, `the list (${s.list}) and the tag (${s.tag}) say the same time left`);
+      assert.ok(Math.abs(byClock - tagLeft[i]) <= 60, `the station clock (${s.now}) and the tag's time left (${s.tag}) make 9:00`);
+      assert.ok(Math.abs(listLeft[i] - tagLeft[i]) <= 60, `the list (${s.list}) and the tag (${s.tag}) say the same time left`);
     });
     for (let i = 1; i < samples.length; i++) {
       assert.ok(tagLeft[i] <= tagLeft[i - 1], `the tag's time left never goes up: ${tagLeft.join(', ')}`);
       assert.ok(listLeft[i] <= listLeft[i - 1], `the list's time left never goes up: ${listLeft.join(', ')}`);
     }
-    const fell = tagLeft[0] - tagLeft.at(-1);
+    const fell = listLeft[0] - listLeft.at(-1);
     assert.ok(fell > 30 && fell < 90, `at ten times, about ten seconds of time left go by each second (${fell} in six)`);
-    assert.ok(tagLeft[0] > 80 * 60 && tagLeft[0] <= 85 * 60, `at 8:15, about 85 minutes left (${tagLeft[0]} s)`);
+    assert.ok(tagLeft[0] > 40 * 60 && tagLeft[0] <= 45 * 60, `at 8:15, about 45 minutes left (${tagLeft[0]} s)`);
   } finally { await page.close(); await app.stop(); }
 });
 
@@ -85,8 +95,7 @@ test('the whole frame is the picture, the line laid across all of it, and every 
     await page.size(1800, 979);
     await edit(...RULES.map((rule) => ({ op: 'rule', rule, on: true })), { op: 'unstate', subject: 'Millbrook', property: 'isTrackTo', object: 'HollowEnd' });
     await stations(2);
-    await page.run(`if (document.body.dataset.max !== 'left') document.querySelector('#stop-left .max').click(); true`);
-    await page.until(`document.body.dataset.max === 'left'`, 'the picture given the whole page');
+    await wholePage(page);
     // grown as the film grows it, a station at a time, the map looking in between
     for (const ops of [
       [{ op: 'join', label: 'Ashford', portrait: 'Ashford' }], [{ op: 'state', subject: 'Millbrook', property: 'isTrackTo', object: 'Ashford' }],
@@ -128,8 +137,7 @@ test('the depot stands in the meadow clear of every station and the river, and t
     await page.size(1800, 979);
     await app.api('POST', '/api/world/edit', { ops: [...RULES.map((rule) => ({ op: 'rule', rule, on: true })), { op: 'unstate', subject: 'Millbrook', property: 'isTrackTo', object: 'HollowEnd' }] });
     await page.until(`document.getElementById('stop-editor')?.contentDocument?.querySelector('.depot .depot-shed')`, 'the depot drawn', 30000);
-    await page.run(`if (document.body.dataset.max !== 'left') document.querySelector('#stop-left .max').click(); true`);
-    await page.until(`document.body.dataset.max === 'left'`, 'the picture given the whole page');
+    await wholePage(page);
     await new Promise((r) => setTimeout(r, 2500));
     // (measured in the drawing's own units: a station's house, lamp and platform stand within 70 of it either way, from 140 above it to 30 below)
     const at = await page.run(`(() => {
@@ -196,13 +204,13 @@ test('a train\'s tag says what holds now: a way lost and found again with the cl
   const tag = () => page.run(`[...document.querySelectorAll('.train-tag')].find((t) => /Valley Flyer/.test(t.textContent))?.querySelector('.tag-where')?.textContent ?? ''`);
   try {
     await page.size(1500, 900);
-    await edit(...RULES.map((rule) => ({ op: 'rule', rule, on: true })), { op: 'clock', at: '2026-12-21T09:12:00Z', running: false });
-    await page.until(`/leaves in 28:00/.test([...document.querySelectorAll('.train-tag')].find((t) => /Valley Flyer/.test(t.textContent))?.textContent ?? '')`, 'the Flyer leaving in 28 minutes');
+    await edit(...RULES.map((rule) => ({ op: 'rule', rule, on: true })), { op: 'clock', at: '2026-12-21T08:42:00Z', running: false });
+    await page.until(`/leaves in 18m/.test([...document.querySelectorAll('.train-tag')].find((t) => /Valley Flyer/.test(t.textContent))?.textContent ?? '')`, 'the Flyer leaving in 18 minutes');
     await edit({ op: 'unstate', subject: 'Millbrook', property: 'isTrackTo', object: 'HollowEnd' });
     await page.until(`/no known way/.test([...document.querySelectorAll('.train-tag')].find((t) => /Valley Flyer/.test(t.textContent))?.textContent ?? '')`, 'no known way, the track taken up');
     await edit({ op: 'state', subject: 'Millbrook', property: 'isTrackTo', object: 'HollowEnd' });
     await page.until('window.railway.plan().trains.find((t) => t.id === "ValleyFlyer").canGet', 'a way again');
     await new Promise((r) => setTimeout(r, 600));
-    assert.match(await tag(), /leaves in 28:00/, 'the tag says the time left again');
+    assert.match(await tag(), /leaves in 18m/, 'the tag says the time left again');
   } finally { await page.close(); await app.stop(); }
 });

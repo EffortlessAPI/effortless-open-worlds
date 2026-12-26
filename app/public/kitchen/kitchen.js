@@ -23,6 +23,7 @@ import { unknownsInto } from '../street/widgets/unknowns.js';
 import { kitchenPlan } from './plan.js';
 import { worldNowOf, clockFace, paintClockFace } from '../street/scene/clock.js';
 import { clockTime } from '../time-words.js';
+import { worldChanged, onWorldChanged } from '../world-changes.js';
 
 const $ = (id) => document.getElementById(id);
 const engine = () => new URLSearchParams(location.search).get('backend') || '';
@@ -470,16 +471,18 @@ function makeVan(s) {
   mk('text', { class: 'van-sign-due', y: -17 }, sg);
   mk('text', { class: 'van-sign-state', y: 5 }, sg);
   // under it, the delivery's progress: green while it is on its way, yellow inside its warning window, red once it is past due (painted from the world's classes each look)
-  const strip = mk('g', { class: 'delivery-strip', 'data-strip': s.id, transform: 'translate(0 24)' }, g);
+  // (it hangs close under its own wheels: at translate(0 24) its tick reached into the sign of the van below, and the bar read as that sign's top edge)
+  const strip = mk('g', { class: 'delivery-strip', 'data-strip': s.id, transform: 'translate(0 14)' }, g);
   mk('rect', { class: 'strip-track', x: -88, y: 0, width: 176, height: 11, rx: 5.5 }, strip);
   mk('rect', { class: 'strip-fill', x: -88, y: 0, width: 0, height: 11, rx: 5.5 }, strip);
   // where the bar turns yellow: the warning window is the last third of the way to the due time (the bar fills over three windows), so the tick stands two thirds along
   mk('rect', { class: 'strip-tick', x: -88 + 176 * (2 / 3) - 1, y: -2, width: 2, height: 15 }, strip);
-  // the phone: when the delivery is close or late and nobody has called yet, Mara can ask the manager to call the driver (one fact, has been called)
-  const ask = mk('g', { class: 'van-call', 'data-call': s.id, transform: 'translate(0 49)' }, g);
+  // the phone: when the delivery is close or late and nobody has called yet, Mara can ask the manager to call the driver (one fact, has been called).
+  // It hangs from the van's own sign, over the roof: under the van (translate(0 49)) it lay on the next van's sign, over that van's due time, and read as that van's button.
+  const ask = mk('g', { class: 'van-call', 'data-call': s.id, transform: 'translate(0 -96)' }, g);
   mk('rect', { x: -70, y: -11, width: 140, height: 22, rx: 11 }, ask);
   const at = mk('text', { y: 4 }, ask); at.textContent = `\u{1F4DE} ${words('kitchen-ask-manager')}`;
-  ask.addEventListener('click', (e) => { e.stopPropagation(); edit([{ op: 'state', subject: s.id, property: plan.terms.called, value: true }]).catch((err) => { console.error(err); say(err.message); }); });
+  ask.addEventListener('click', (e) => { e.stopPropagation(); if (ask.dataset.says !== 'ask') return; edit([{ op: 'state', subject: s.id, property: plan.terms.asked, value: true }]).catch((err) => { console.error(err); say(err.message); }); });      // (once asked or called, the phone only says so)
   mk('title', {}, g);
   return { g, role: 'van', body, wheels, sign: sg, strip, ask };
 }
@@ -540,17 +543,23 @@ function paintSigns() {
     const dueText = sp.due ? words('kitchen-van-due', { time: timeOf(sp.due) }) : words('kitchen-van-nodue');
     const stateText = state === 'arrived' ? words('kitchen-van-arrived') : state === 'late' ? words('kitchen-van-late', { minutes: sp.minutesLate })
       : state === 'ahead' ? words('kitchen-van-ahead', { minutes: minutesAhead(sp) }) : '';
-    // the manager's call, when Mara has asked for one: the phone rings on the sign for three seconds, then the driver's answer (the world says it has been called; the answer is words)
-    const calling = sp.called && !sp.arrived && !sp.left;
+    // The call, as the world says it: Mara asks the manager (has been asked), the manager calls (has been called). The phone that hangs from the sign says which
+    // of the two the world holds; while a call is new it rings on the sign for three seconds. The sign itself only ever says the delivery's facts (when it is due,
+    // how late it is): what a driver answers is the due time somebody then states, and it is on the sign at the next look. Until 2026-12-25 asking showed
+    // nothing, and after a call the sign read an answer of the page's own ("Right around the corner"), whatever the world said.
+    const waiting = !sp.arrived && !sp.left;
+    const calling = sp.called && waiting;
     if (calling && !callSeen.has(sp.id)) callSeen.set(sp.id, Date.now());
     if (!calling) callSeen.delete(sp.id);
     const ringing = calling && Date.now() - callSeen.get(sp.id) < 3000;
     if (ringing) setTimeout(paintSigns, 3100);
     t.sign.classList.toggle('calling', ringing);
     t.sign.classList.toggle('answered', calling && !ringing);
-    t.sign.querySelector('.van-sign-due').textContent = !calling ? dueText : ringing ? `\u{1F4DE} ${words('kitchen-call-ring')}` : words('kitchen-call-reply');
-    t.sign.querySelector('.van-sign-state').textContent = !calling ? stateText : ringing ? '' : words('kitchen-call-late');
-    t.ask.style.display = !sp.called && !sp.arrived && !sp.left && (sp.soon || sp.late) ? '' : 'none';
+    t.sign.querySelector('.van-sign-due').textContent = ringing ? `\u{1F4DE} ${words('kitchen-call-ring')}` : dueText;
+    t.sign.querySelector('.van-sign-state').textContent = ringing ? '' : stateText;
+    const says = !waiting || ringing ? null : sp.called ? 'called' : sp.asked ? 'asked' : sp.soon || sp.late ? 'ask' : null;
+    t.ask.style.display = says ? '' : 'none';
+    if (says) { t.ask.dataset.says = says; t.ask.querySelector('text').textContent = `\u{1F4DE} ${words(says === 'ask' ? 'kitchen-ask-manager' : `kitchen-call-${says}`)}`; } else delete t.ask.dataset.says;
   }
 }
 // The wall clock: the world's now, moved on at the clock's speed since it was read.
@@ -586,7 +595,7 @@ function applyLate() {
     const st = t.g.querySelector('.stamp text'); if (st) st.textContent = words(t.g.classList.contains('at-risk') ? 'kitchen-stamp-late' : 'kitchen-stamp-warn');
     const left = t.g.querySelector('.ticket-left');
     if (left) {
-      const mins = d.secondsPast == null ? null : Math.ceil(-d.secondsPast / 60);
+      const mins = d.minutesPast == null ? null : -d.minutesPast;
       left.textContent = d.served ? words('kitchen-served') : mins == null ? '' : mins >= 0 ? words('kitchen-left', { minutes: mins }) : words('kitchen-over', { minutes: -mins });
       left.classList.toggle('over', !!d.pastServe && !d.served);
       t.g.classList.toggle('served', !!d.served);
@@ -640,7 +649,7 @@ const Card = cardPopup({ engine, keepOpenOn: '.pencil, .unknown', onChanged: () 
 const Bar = worldBar({ engine, onChanged: () => { look(); tellParent(); } });
 // What is stated, what follows and what is defined (scene/factsbar.js): while something is picked, the facts that name it; a line pointed at is lit on the picture.
 const Facts = factsBar({ tools: await loadTools(), words, view: () => view, picked: () => Pick.picked(), draw: lightFacts({ Links, pick: () => Pick, view: () => view }), watch: true });
-const tellParent = () => { if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); };
+const tellParent = () => worldChanged();      // (the page around this one, or the browser's other pages: ../world-changes.js)
 const linksOf = (id) => view.links.filter((l) => (l.subject === id || l.object === id) && things.has(l.subject) && things.has(l.object))
   .map((l) => ({ s: l.subject, o: l.object, words: l.words || l.property, state: l.stated ? 'stated' : 'concluded', bad: isRisky(l), warn: !isRisky(l) && isWarned(l) }));
 // Red means at risk wherever it is true: a link is red when it runs to a late supplier from a dish or cook the world says is at risk, or from an ingredient that comes from one.
@@ -846,8 +855,8 @@ async function look() {
   const p = kitchenPlan(view, BINDINGS);
   clockRead = { clock: view.clock ?? null, at: Date.now() };
   // (what the world says about time moves with the clock: it is painted on every look and is no reason to draw the kitchen again)
-  const timeless = { ...p, clock: null, suppliers: p.suppliers.map((x) => ({ ...x, secondsLate: null, minutesLate: null })) };
-  const key = JSON.stringify([timeless, view.links, view.isA, view.values.filter((v) => !(p.suppliers.length && [p.terms.secondsLate, p.terms.minutesLate].includes(v.property))), view.texts?.['kitchen-title']]);
+  const timeless = { ...p, clock: null, suppliers: p.suppliers.map((x) => ({ ...x, secondsLate: null, minutesLate: null })), dishes: p.dishes.map((d) => ({ ...d, secondsPast: null, minutesPast: null })) };
+  const key = JSON.stringify([timeless, view.links, view.isA, view.values.filter((v) => !(p.suppliers.length && [p.terms.secondsLate, p.terms.minutesLate, p.terms.secondsPast, p.terms.minutesPast].includes(v.property))), view.texts?.['kitchen-title']]);
   Card.lookAgain();
   Facts.render();
   if (key === seen) { plan = p; paintSigns(); paintClock(); applyLate(); return pencils(svg, { label: (id) => labelOf(id), open: openCard }); }
@@ -868,7 +877,7 @@ async function look() {
   say('');
 }
 const guard = () => look().catch((e) => { console.error(e); say(e.message); });
-window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') guard(); });
+onWorldChanged(() => guard());      // (the page around says look, or another page of the browser changed the world: ../world-changes.js)
 // (looked at again every couple of seconds, and every second while the world's clock runs, so what it concludes follows the time)
 (function again() { setTimeout(() => { guard(); again(); }, clockRead?.clock?.running ? 1000 : 2500); })();
 
@@ -920,6 +929,9 @@ function frame(now) {
     }
     placeThing(id, t, now);
   }
+  // The upper van is drawn over the lower one, so what hangs under a van (its strip, and until 2026-12-25 its phone, which lay on the next van's sign: a press at it had picked the next supplier) is the thing a press reaches.
+  const vans = [...layers.vans.children].filter((e) => e.classList.contains('van')), want = vans.slice().sort((a, b) => (things.get(b.dataset.supplier)?.y ?? 0) - (things.get(a.dataset.supplier)?.y ?? 0));
+  if (want.some((e, i) => e !== vans[i])) for (const e of want) layers.vans.appendChild(e);
   paintClock();
   Links.paint();
   requestAnimationFrame(frame);

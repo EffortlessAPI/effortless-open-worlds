@@ -23,6 +23,10 @@
     { "id": "JudgeThatcher", "label": "Judge Thatcher", "name": "Judge Thatcher", "portrait": { "face": { "age": "adult", "skin": "#eec3a0", "hair": "short", "hairColor": "#7d7f85", "shirt": "#2b2b33" } } },
     { "id": "MrsThatcher", "label": "Mrs. Thatcher", "name": "Mrs. Thatcher", "portrait": { "face": { "age": "adult", "skin": "#f5d7bf", "hair": "curly", "hairColor": "#b98b4e", "shirt": "#6d4c7d" } } },
     { "id": "GrandpaThatcher", "label": "Grandpa Amos", "name": "Amos Thatcher", "portrait": { "face": { "age": "elder", "skin": "#e8bf9c", "hair": "bald", "hairColor": "#f2f2f2", "shirt": "#4a5d4a", "glasses": true, "beard": true } } },
+    { "id": "Home12MainSt", "label": "12 Main St", "portrait": { "emoji": "🏠" } },
+    { "id": "Home101MainSt", "label": "101 Main St", "portrait": { "emoji": "🏠" } },
+    { "id": "Home30MainSt", "label": "30 Main St", "portrait": { "emoji": "🏠" } },
+    { "id": "Home102MainSt", "label": "102 Main St", "portrait": { "emoji": "🏠" } },
     { "id": "VillageSchool", "label": "Village School", "name": "The St. Petersburg Village School", "portrait": { "building": "school", "color": "#b5651d" } },
     { "id": "StPetersburgCourthouse", "label": "Courthouse", "name": "The St. Petersburg Courthouse", "portrait": { "building": "hall", "color": "#9a8f80" } }
   ],
@@ -45,7 +49,24 @@
     ["JudgeThatcher", "isSpouseOf", "MrsThatcher"],
     ["JudgeThatcher", "isParentOf", "Becky"],
     ["Becky", "isChildOf", "MrsThatcher"],
-    ["JudgeThatcher", "hasAddress", "30 Main St"],
+    ["Home12MainSt", "isA", "House"],
+    ["Home12MainSt", "houseNumber", 12],
+    ["Home12MainSt", "onStreet", "Main St"],
+    ["Home101MainSt", "isA", "House"],
+    ["Home101MainSt", "houseNumber", 101],
+    ["Home101MainSt", "onStreet", "Main St"],
+    ["Home30MainSt", "isA", "House"],
+    ["Home30MainSt", "houseNumber", 30],
+    ["Home30MainSt", "onStreet", "Main St"],
+    ["Home102MainSt", "isA", "House"],
+    ["Home102MainSt", "houseNumber", 102],
+    ["Home102MainSt", "onStreet", "Main St"],
+    ["Tom", "hasHome", "Home12MainSt"],
+    ["Sid", "hasHome", "Home12MainSt"],
+    ["AuntPolly", "hasHome", "Home12MainSt"],
+    ["Huck", "hasHome", "Home101MainSt"],
+    ["JudgeThatcher", "hasHome", "Home30MainSt"],
+    ["GrandpaThatcher", "hasHome", "Home102MainSt"],
     ["StPetersburgCourthouse", "isA", "Courthouse"],
     ["JudgeThatcher", "presidesAt", "StPetersburgCourthouse"],
 
@@ -53,9 +74,6 @@
     ["AuntPolly", "isGuardianOf", "Tom"],
     ["AuntPolly", "isGuardianOf", "Sid"],
     ["Tom", "isSiblingOf", "Sid"],
-    ["AuntPolly", "hasAddress", "12 Main St"],
-    ["Tom", "hasAddress", "12 Main St"],
-    ["Sid", "hasAddress", "12 Main St"],
 
     ["Huck", "isA", "Person"],
 
@@ -78,7 +96,7 @@
 
   "rules": { "inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true },
   "uses": {
-    "hasFavoriteColor": false, "hasRole": false, "isJuggler": false
+    "hasFavoriteColor": false, "hasRole": false, "isJuggler": false, "livesAt": true, "keepsHouseAt": true, "spouseHome": true, "parentHome": true
   },
   "settings": { "BigSchoolMinSize": 3 },
   "views": ["Street", "Graph", "OntologyEditor", "Board", "Docs"]

@@ -30,7 +30,7 @@ test('the stored rulebook says of a class whether the world includes it', () => 
 
 test('a built-in world that is no school leaves School and Student out, and its file says so again', () => {
   const hub = hubCopy();
-  for (const [id, out] of [['rosas-garage', ['School', 'Student']], ['family-fair', ['Building', 'School', 'Student']], ['brake-job', ['Building', 'Person', 'School', 'Student']], ['bremen-musician-town', []]]) {
+  for (const [id, out] of [['rosas-garage', ['House', 'School', 'Student']], ['family-fair', ['Building', 'House', 'School', 'Student']], ['brake-job', ['Building', 'House', 'Person', 'School', 'Student']], ['bremen-musician-town', []]]) {   // (House: a world with no homes leaves it out, since 2026-12-25)
     const ws = new Workspace(hub);
     ws.replaceAll(worldRows(fileOf(id), hub));
     assert.deepEqual(outOf(ws), out, `${id}: the classes it leaves out`);
@@ -45,7 +45,7 @@ test('a built-in world that is no school leaves School and Student out, and its 
 test('a world saved before classes could be left out is laid with every class in, whatever world was laid before it', () => {
   const hub = hubCopy(), ws = new Workspace(hub);
   layWorldInto(ws, asWorld(worldRows(fileOf('rosas-garage'), hub)));
-  assert.deepEqual(outOf(ws), ['School', 'Student']);
+  assert.deepEqual(outOf(ws), ['House', 'School', 'Student']);
   const old = asWorld(worldRows(fileOf('bremen-musician-town'), hub));
   old.Things.data = old.Things.data.map(({ IsOutOfOntology, ...t }) => t);
   layWorldInto(ws, old);
@@ -63,11 +63,11 @@ test('the picks: a class is a pick of its own, a kind of fact that is on holds t
     world: {}, rules: [], definitions: [], picks: { links: [], groups: [] }, schema: { tables: [], fields: [] },
     classes: [{ id: 'Person', label: 'Person', in: true }, { id: 'School', label: 'School', in: false }, { id: 'Student', label: 'Student', in: false }],
     properties: [{ PropertyId: 'attends', Label: 'attends', PropertyKind: 'object', DomainClass: 'Student', RangeClass: 'School', IsOutOfOntology: true },
-      { PropertyId: 'hasAddress', Label: 'has address', PropertyKind: 'datatype', DomainClass: 'Person', IsOutOfOntology: false }],
+      { PropertyId: 'hasFavoriteColor', Label: 'has favorite color', PropertyKind: 'datatype', DomainClass: 'Person', IsOutOfOntology: false }],
   };
   const P = WorldTools.picks(view);
   assert.deepEqual(P.groups[0].kinds.map((p) => [p.id, p.on]), [['type:Person', true], ['type:School', false], ['type:Student', false]], 'the kinds of thing lead');
-  assert.deepEqual(P.byId.get('type:Person').heldBy, ['has address'], 'a kind of fact that is on holds its class');
+  assert.deepEqual(P.byId.get('type:Person').heldBy, ['has favorite color'], 'a kind of fact that is on holds its class');
   assert.deepEqual(WorldTools.pickOps(view, ['attends'], true).ops, [{ op: 'property', property: 'attends', on: true }, { op: 'uses', class: 'Student', on: true }, { op: 'uses', class: 'School', on: true }]);
   assert.deepEqual(WorldTools.pickOps(view, ['type:Person'], false).ops, [{ op: 'uses', class: 'Person', on: false }]);
 });

@@ -11,6 +11,8 @@
 (function () {
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const SPEEDS = [1, 2, 5, 10, 60];
+// A speed as a person reads it: at most one decimal, whatever a caller set (the world's edit takes any speed above 0: 3.188... read '3.2').
+const speedWords = (n) => String(Math.round(Number(n) * 10) / 10);
   const STEPS = [-600, -60, -10, 10, 60, 600];
 
   function worldClock(el, S) {
@@ -54,11 +56,11 @@
       wrap.dataset.state = !clock ? 'none' : clock.running ? 'running' : 'stopped';     // (running: a dot that pulses; stopped: a badge that says so)
       wrap.querySelector('.clock-time').textContent = now ? hms(now) : S('clock-none');
       button.title = `${now ? `${hms(now)} ${now.toISOString().slice(0, 10)}. ` : ''}${S('clock-hint')}`;
-      wrap.querySelector('.clock-state').textContent = !clock ? '' : clock.running ? (Number(clock.speed) !== 1 ? S('clock-speed-n').replace('{n}', clock.speed) : '') : S('clock-stopped');
+      wrap.querySelector('.clock-state').textContent = !clock ? '' : clock.running ? (Number(clock.speed) !== 1 ? S('clock-speed-n').replace('{n}', speedWords(clock.speed)) : '') : S('clock-stopped');
       if (pop.hidden) return;
       wrap.querySelector('.clock-big').textContent = now ? hms(now) : '--:--:--';
       wrap.querySelector('.clock-day').textContent = now ? now.toISOString().slice(0, 10) : '';
-      wrap.querySelector('.clock-says').textContent = !clock ? S('clock-none') : clock.running ? S('clock-runs').replace('{n}', clock.speed) : S('clock-is-stopped');
+      wrap.querySelector('.clock-says').textContent = !clock ? S('clock-none') : clock.running ? S('clock-runs').replace('{n}', speedWords(clock.speed)) : S('clock-is-stopped');
       const run = wrap.querySelector('.clock-run');
       run.textContent = clock?.running ? S('clock-stop') : S('clock-run');
       run.disabled = !clock || busy;

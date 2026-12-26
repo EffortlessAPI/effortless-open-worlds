@@ -47,8 +47,9 @@ test('the Dashboard: the park, the rides, a person\'s afternoon and the machiner
     // A pick on the Dashboard is the picture's: Max picked, what the world knows about him, with his turn turned away.
     await page.run('document.querySelector(\'.board .dossier [data-pick="Max"]\').click()');
     await page.until('window.fair.picked() === "Max" && document.querySelector(".board .dossier[data-person=Max] .turns")', "Max's afternoon");
-    // Every value on the Dashboard is the world's, written for a person, and marked with where it is held.
-    const cells = await page.run('[...document.querySelectorAll(".board [data-value]")].map((e) => [e.dataset.value, e.textContent, e.dataset.erDag || null])');
+    // Every value on the Dashboard is the world's, written for a person, and a worked-out one has the explainer's i after it, marked with where it is held
+    // (fair-board-explainer.test.mjs presses one).
+    const cells = await page.run('[...document.querySelectorAll(".board [data-value]")].map((e) => [e.dataset.value, e.textContent, (e.nextElementSibling?.classList.contains("why-icon") && e.nextElementSibling.dataset.erDag) || null])');
     assert.ok(cells.length > 60, `the Dashboard shows the world's values (${cells.length})`);
     for (const [key, text, mark] of cells) {
       const [id, property] = key.split('|'), v = world.values.filter((x) => x.individual === id && x.property === property).pop();

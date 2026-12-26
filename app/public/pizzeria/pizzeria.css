@@ -1,0 +1,239 @@
+@import url('../street/scene/card.css');        /* one individual's card, shared with the Street */
+@import url('../street/widgets/unknowns.css');  /* the list of what is not drawn (the Unknowns widget) */
+@import url('../street/widgets/links.css');     /* the links of what is pointed at (the LinksOnHover widget's drawing) */
+/* The Pizzeria. Phones first: one column at 360 px (the pizzas, then the oven, the toppings and the shelves under them), two from 860 px (the counter, and
+   the shelves beside it). A stated fact is drawn solid and a conclusion dashed, on a chip, a badge and a crust alike. */
+:root {
+  color-scheme: light;
+  --ink: #2b2118; --quiet: #7a6a58; --line: #e3d5bf; --panel: #fffaf0; --paper: #fbf3e4;
+  --tomato: #c8402a; --basil: #2f7d4f; --basil-soft: #e4f3e8; --crust: #d9a05b; --crust-dark: #a8692f; --follows: #0d7d6c; --clash: #b3261e; --clash-soft: #fde7e4;
+  font: 15px/1.4 Figtree, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; padding: 10px 10px 28px; color: var(--ink); background: var(--paper); min-height: 100vh; }
+h1 { margin: 0; font-size: 1.3rem; }
+h2 { margin: 0 0 6px; font-size: .8rem; text-transform: uppercase; letter-spacing: .07em; color: var(--quiet); display: flex; align-items: center; gap: 8px; }
+h3 { margin: 0; font-size: 1rem; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.hint { margin: 0 0 8px; font-size: .8rem; color: var(--quiet); }
+.top { padding: 0 0 6px; }
+.world-name { margin: 2px 0 0; font-size: 1.1rem; font-weight: 700; }
+.lede { margin: 2px 0 0; color: var(--quiet); font-size: .86rem; max-width: 70ch; }
+.note { margin: 0 0 8px; padding: 8px 12px; border-radius: 10px; background: #fff3c4; color: #6b4e00; max-width: 80ch; }
+.message { margin: 0 0 4px; color: var(--clash); font-size: .85rem; }
+.message:empty { display: none; }
+/* (on a phone the world's bar and the three counts have the top row to themselves, and the title starts under them) */
+@media (max-width: 720px) { html.has-world-bar body > header.top { padding-right: 0; padding-top: 50px; } }
+@media (max-width: 520px) { html body .world-facts.fixed { top: 56px; right: 10px; } html.has-world-bar body > header.top { padding-top: 88px; } html.in-frame.has-world-bar body > header.top { padding-top: 84px; } }
+html.in-frame body { padding-top: 6px; background: #fff; }
+html.in-frame h1, html.in-frame .lede { display: none; }
+html.in-frame .world-name { margin: 0; min-height: 40px; display: flex; align-items: center; }
+
+main { position: relative; }
+.floor { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 860px) { .floor { grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); align-items: start; } }
+.side { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; min-width: 0; }
+
+/* ---------------------------------------------------------------- the counter: a card for each pizza */
+.counter { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); align-items: start; }
+.pizza { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px 12px; display: grid; gap: 8px; min-width: 0; box-shadow: 0 6px 16px -12px rgb(60 30 0 / .5); touch-action: pan-y; }
+.pizza.picked, .pizza.lit { border-color: var(--tomato); box-shadow: 0 0 0 2px rgb(200 64 42 / .25), 0 6px 16px -12px rgb(60 30 0 / .5); }
+.pizza > header { display: flex; align-items: center; gap: 8px; min-height: 28px; padding-right: 26px; }
+.pizza > header h3 { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.price { font-weight: 700; padding: 2px 9px; border-radius: 99px; background: #2b2118; color: #ffe9b8; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.price-tag { display: inline-flex; align-items: center; white-space: nowrap; }
+.earned { display: inline-flex; align-items: center; white-space: nowrap; }
+.earned .why-icon, .chip .why-icon { margin-left: 3px; }
+.flag img, .flag .face { width: 24px; height: 24px; border-radius: 6px; display: block; }
+.plate { position: relative; width: min(100%, 250px); margin: 0 auto; cursor: grab; }
+.pie { display: block; width: 100%; height: auto; overflow: visible; user-select: none; }
+.pie .board { fill: #c79a62; } .pie .board-ring { fill: none; stroke: #b3824a; stroke-width: 1.5; stroke-dasharray: 3 9; }
+.pie .pan { fill: #3b4148; } .pie .pan-in { fill: #23272c; }
+.pie .dough { fill: #f3d9a4; }
+.pie .crust { fill: none; stroke: var(--crust); stroke-linecap: butt; transition: stroke-dasharray .7s ease; }
+.pie:not(.closed) .crust { stroke: #ecc88f; }      /* (an open crust is paler: not baked shut) */
+.pie:not(.closed) .crust-shine { opacity: .35; }
+.pie .crust-shine { fill: none; stroke: #f0c98a; opacity: .7; transition: stroke-dasharray .7s ease; }
+.pie.closed .crust { stroke: #cb8a41; }
+.pie .open-edge { fill: none; stroke: #7d5a33; stroke-width: 1.6; stroke-dasharray: 3 6; stroke-linecap: round; opacity: .8; }
+.pie .char { fill: #7d4a1e; opacity: .55; }
+.pie .no-base { fill: #f4ead7; stroke: #b9a88c; stroke-width: 2; stroke-dasharray: 7 7; }
+.pie .spread .gloss { fill: none; stroke: #fff; stroke-opacity: .18; stroke-width: 5; transform: scale(.86); }
+.pie .spread.melt circle { opacity: .93; stroke: rgb(120 80 0 / .12); stroke-width: 1; }
+.pie .piece image { filter: drop-shadow(0 1px 1px rgb(0 0 0 / .3)); }
+.pie .lit image, .pie .spread.lit { filter: drop-shadow(0 0 4px #fff) drop-shadow(0 0 3px var(--tomato)); }
+.pie .fresh { animation: land .55s cubic-bezier(.2, 1.5, .4, 1) both; }
+/* (a piece's own scale is applied outside its place on the pizza, so a new piece flies in from beyond the crust to where it lies) */
+@keyframes land { from { opacity: 0; scale: 2.2; } to { opacity: 1; scale: 1; } }
+.pie .steam path { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; opacity: 0; animation: steam 2.6s ease-in-out infinite; }
+.pie .steam path:nth-child(2) { animation-delay: .8s; } .pie .steam path:nth-child(3) { animation-delay: 1.5s; }
+@keyframes steam { 0% { opacity: 0; transform: translateY(14px); } 40% { opacity: .75; } 100% { opacity: 0; transform: translateY(-18px); } }
+.pie .bake-ring .track { fill: none; stroke: rgb(0 0 0 / .12); stroke-width: 5; }
+.pie .bake-ring .arc { fill: none; stroke: #e2572b; stroke-width: 5; stroke-linecap: round; }
+.pizza.baking .plate::after { content: ''; position: absolute; inset: 6%; border-radius: 50%; box-shadow: 0 0 34px 6px rgb(255 120 30 / .45); pointer-events: none; animation: glow 1.8s ease-in-out infinite alternate; }
+@keyframes glow { from { opacity: .45; } to { opacity: 1; } }
+.no-base-says { position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); font-size: .72rem; color: #7a6a58; background: rgb(255 250 240 / .9); padding: 1px 8px; border-radius: 99px; border: 1px dashed #b9a88c; white-space: nowrap; }
+/* The rope crust: short slanted strands of dough laid round the edge, each over the one before. Open, the rope is paler and in pieces; closed, it is baked whole. */
+.pie .rope .strand { fill: #e6b56d; stroke: #a8702f; stroke-width: 1.1; }
+.pie .rope .strand-shine { fill: none; stroke: #fbe5b6; stroke-width: 1.7; stroke-linecap: round; opacity: .85; }
+.pie.closed .rope .strand { fill: #d8994b; stroke: #94601f; }
+.pie.closed .rope .strand-shine { stroke: #f4cf8e; }
+.pie:not(.closed) .rope .strand { fill: #f0d19b; stroke: #bd9257; }
+/* (the rope's two ends are the closure: loose with a gap between them while the crust is open, tied in a knot once it is closed) */
+.pie .rope .strand.loose { fill: #f6dcab; }
+.pie .rope .gap-hint { fill: none; stroke: #7d5a33; stroke-width: 1.8; stroke-dasharray: 2 5; stroke-linecap: round; opacity: .75; }
+.pie .rope .tie-here { fill: none; stroke: transparent; stroke-linecap: round; pointer-events: stroke; cursor: pointer; }
+.pie .rope .tie-here:hover { stroke: rgb(47 125 79 / .28); }
+.pie .rope .knot[data-crust] { cursor: pointer; }
+.pie .rope .knot .strand { fill: #cf8d3f; stroke: #8a561a; stroke-width: 1.2; }
+.pie .rope .knot:hover .strand { fill: #dba154; }
+.just-closed .pie .rope .strand { animation: rope-shut .9s ease both; }
+@keyframes rope-shut { 0% { fill: #fff2c9; stroke: #e2b06a; } 100% { } }
+.just-closed .pie .rope .knot-in { animation: tie .8s cubic-bezier(.2, 1.7, .4, 1) both; transform-box: fill-box; transform-origin: center; }
+@keyframes tie { 0% { scale: 2.4; opacity: 0; rotate: -50deg; } 60% { opacity: 1; } 100% { scale: 1; rotate: 0deg; } }
+.just-closed .pie .crust { animation: shut .9s ease both; }
+@keyframes shut { 0% { stroke: #fff2c9; stroke-width: 26; } 100% { } }
+.just-veg .badge.veg { animation: arrive .9s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes arrive { from { scale: .2; opacity: 0; } to { scale: 1; opacity: 1; } }
+
+.badges { display: flex; flex-wrap: wrap; gap: 5px; min-height: 24px; }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 99px; font-size: .78rem; font-weight: 600; border: 1.5px dashed var(--follows); color: #0a5c50; background: #e8f6f3; white-space: nowrap; }
+.badge i { font-style: normal; }
+.badge.veg { border: 1.5px solid var(--basil); background: var(--basil); color: #fff; }
+.badge.nonveg { border-color: #9a5b2c; color: #6d3d17; background: #f8ead9; }
+.badge.unknown-veg { border: 1.5px dotted #a39680; color: #7a6a58; background: transparent; font-weight: 500; }
+.closure { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 10px; background: #f6ecd9; border: 1px dashed #c9b594; }
+.closure.is-closed { background: var(--basil-soft); border: 1px solid #9fcfb0; }
+.crust-says { font-size: .78rem; color: var(--quiet); flex: 1 1 auto; cursor: help; }
+.crust-button { padding: 3px 10px; border-radius: 99px; border: 1.5px solid var(--crust-dark); background: #fff; font-size: .8rem; font-weight: 600; color: #6d4012; }
+.closure.is-open .crust-button { background: var(--crust); border-color: var(--crust-dark); color: #3d2408; }
+/* Whose pizza it is, and the time it is promised by: the guest's face, then where the pizza stands against its time (green on time, red late, amber waiting). */
+.ticket { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 5px 8px; border-radius: 10px; background: #f6ecd9; border: 1px solid #e0cfae; font-size: .8rem; }
+.ticket.on-time { background: var(--basil-soft); border-color: #9fcfb0; }
+.ticket.late { background: var(--clash-soft); border-color: #e3a39c; }
+.ticket.waiting { background: #fff3c4; border-color: #e3c766; }
+.for-guest { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.for-guest img, .for-guest .face { width: 24px; height: 24px; border-radius: 50%; display: block; flex: none; }
+.for-guest.concluded b { color: var(--follows); }
+.promise { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; flex: 1 1 auto; min-width: 0; }
+.promise > b { font-weight: 600; white-space: nowrap; }
+.promise-says { font-variant-numeric: tabular-nums; font-weight: 600; cursor: help; }
+.ticket.on-time .promise-says { color: #1f6a3f; } .ticket.late .promise-says { color: var(--clash); } .ticket.waiting .promise-says { color: #7a5600; cursor: default; }
+.badge.wrong { border: 1.5px solid var(--clash); background: var(--clash); color: #fff; }
+.badge.full { border: 1.5px solid #b5441c; background: #b5441c; color: #fff; }
+.pizza footer .twist { border-color: var(--crust-dark); color: #6d4012; }
+.pizza footer .twist.on { background: #f6e3c2; }
+.bake.off.full { color: #b5441c; } .bake.off.full button { border-color: #c9b594; color: var(--quiet); cursor: not-allowed; }
+.toppings { display: flex; flex-wrap: wrap; gap: 5px; }
+.none-yet { font-size: .78rem; color: var(--quiet); font-style: italic; }
+.ingredients { margin: 0; font-size: .76rem; color: var(--quiet); }
+.ingredients em { font-style: normal; } .ingredients em.concluded { color: var(--follows); }
+.pizza footer { display: flex; flex-wrap: wrap; gap: 6px; }
+.pizza footer button, .bake button, .new-pizza { padding: 4px 11px; border-radius: 99px; border: 1px solid #c9b594; background: #fff; font-size: .8rem; }
+.pizza footer .add { border-color: var(--tomato); color: var(--tomato); font-weight: 600; }
+.bake { display: flex; align-items: center; gap: 8px; font-size: .8rem; }
+.bake.on { color: #b5441c; font-weight: 600; } .bake.done { color: var(--basil); font-weight: 600; } .bake.unknown { color: var(--quiet); }
+.bake .bake-says { flex: 1 1 auto; font-variant-numeric: tabular-nums; }
+.bake.off button { border-color: #e2572b; color: #b5441c; }
+.new-pizza { min-height: 120px; border: 2px dashed #c9b594; border-radius: 16px; background: transparent; color: var(--quiet); display: grid; place-items: center; align-content: center; gap: 2px; font-size: .9rem; }
+.new-pizza span { font-size: 1.8rem; line-height: 1; }
+.pizza.clash, .chip.clash, .tub.clash { border-color: var(--clash) !important; background: var(--clash-soft); animation: shake .5s ease 1; }
+@keyframes shake { 20% { translate: -4px 0; } 40% { translate: 4px 0; } 60% { translate: -3px 0; } 80% { translate: 2px 0; } }
+.clash-says { margin: 0; font-size: .82rem; font-weight: 600; color: var(--clash); }
+.clash-says span { cursor: help; }
+
+/* ---------------------------------------------------------------- a chip: a topping, a base, a level, a country, the ice cream */
+.chip { position: relative; display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 3px; border-radius: 99px; border: 1.5px solid #cdb994; background: #fff; font-size: .8rem; max-width: 100%; user-select: none; }
+.chip img, .chip .face { width: 24px; height: 24px; border-radius: 50%; flex: none; display: block; }
+.chip .face { display: grid; place-items: center; background: #eadfca; font-weight: 700; color: var(--quiet); }
+.chip b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip small { color: var(--quiet); font-size: .72rem; white-space: nowrap; }
+.chip.concluded { border-style: dashed; border-color: var(--follows); }
+.chip.spicy { box-shadow: 0 0 0 2px rgb(226 87 43 / .22); }
+.chip[data-drag] { cursor: grab; touch-action: none; }
+.chip.picked, .chip.lit { border-color: var(--tomato); background: #fff1ec; }
+.chip .off { border: 0; background: none; padding: 0 0 0 2px; font-size: 1rem; line-height: 1; color: #a08c6f; }
+.chip .off:hover { color: var(--clash); }
+.heat { font-size: .68rem; letter-spacing: -2px; margin-right: 2px; }
+.used { font-size: .7rem; font-weight: 700; color: var(--follows); border: 1px dashed var(--follows); border-radius: 99px; padding: 0 5px; cursor: help; }
+.veg-mark { font-size: .78rem; cursor: help; }
+.spicy-mark { font-size: .8rem; cursor: help; }
+.shelf .row { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip.base img { border-radius: 6px; }
+.dessert { position: relative; display: grid; gap: 6px; justify-items: center; text-align: center; padding: 10px 12px 12px; border-radius: 16px; border: 1.5px dashed #9fb9c6; background: linear-gradient(#f2f9fc, #e6f2f7); min-width: 0; }
+.dessert h3 { justify-self: start; }
+.dessert .glass img, .dessert .glass .face { width: 92px; height: 92px; display: block; }
+.dessert.picked, .dessert.lit { border-color: var(--tomato); }
+.cold-says { margin: 0; font-size: .78rem; color: #56707d; }
+.cold-says b { text-transform: uppercase; letter-spacing: .06em; font-size: .7rem; display: block; }
+/* (an edit pencil sits at a chip's end, and shows while the chip is pointed at or picked: pick.js) */
+.thing .pencil-host { position: absolute; top: -9px; right: -7px; overflow: visible; }
+.pizza > .pencil-host, .dessert > .pencil-host { top: 8px; right: 8px; }
+
+/* ---------------------------------------------------------------- the toppings, by class: a tub for each class, nested as the tree they are */
+.tubs { display: grid; gap: 6px; }
+.tub { border: 1px solid var(--line); border-radius: 10px; padding: 5px 8px 7px; background: #fff; }
+.tub.depth-0 { border: 0; padding: 0; background: none; }
+.tub.depth-2 { margin-left: 16px; } .tub.depth-3 { margin-left: 32px; }
+.tub h3 { display: flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 700; color: #5c4c3a; margin-bottom: 4px; }
+.tub.depth-0 > h3 { display: none; }
+.tub h3 span:first-child { flex: 1 1 auto; }
+.apart { font-size: .7rem; font-weight: 600; color: #a08c6f; cursor: help; white-space: nowrap; }
+.tub .new { width: 20px; height: 20px; border-radius: 50%; border: 1px dashed #b9a88c; background: none; line-height: 1; padding: 0; color: var(--quiet); }
+.impossible { margin: 8px 0 0; padding: 6px 9px; border-radius: 10px; border: 1.5px dashed var(--clash); background: var(--clash-soft); color: #7d1020; font-size: .8rem; }
+.impossible b { display: block; text-decoration: line-through; text-decoration-color: rgb(179 38 30 / .6); }
+.members { display: flex; flex-wrap: wrap; gap: 5px; min-height: 12px; }
+
+/* ---------------------------------------------------------------- the oven */
+.oven h2 { justify-content: space-between; }
+.oven-clock { font-variant-numeric: tabular-nums; letter-spacing: 0; text-transform: none; font-size: .86rem; font-weight: 700; color: var(--ink); }
+.mouth { min-height: 54px; border-radius: 60px 60px 10px 10px; padding: 12px 12px 10px; background: radial-gradient(120% 140% at 50% 110%, #5a2a14 0%, #2a1a12 70%); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; border: 4px solid #b9774a; }
+.mouth.lit { background: radial-gradient(120% 140% at 50% 110%, #ff8a2b 0%, #a3401a 45%, #2a1a12 85%); }
+.mouth .hint { margin: 0; color: #e8d3bd; text-align: center; }
+.chip.in-oven.on { border-color: #e2572b; } .chip.in-oven.done { border-color: var(--basil); }
+/* (an oven the world has: its picture and name, how many of the pizzas it holds are baking, the word for one with no room, and one more or fewer at once) */
+.oven-room { position: relative; display: grid; gap: 6px; }
+.oven-room + .oven-room, .oven-room + .mouth { margin-top: 10px; }
+.oven-room h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: .9rem; }
+.oven-room h3 img, .oven-room h3 .face { width: 30px; height: 30px; border-radius: 8px; display: block; flex: none; }
+.oven-room h3 > b { flex: 1 1 auto; min-width: 0; }
+.oven-room .room { font-size: .8rem; font-weight: 600; color: #5c4c3a; font-variant-numeric: tabular-nums; cursor: help; white-space: nowrap; }
+.oven-room.full .room { color: #b5441c; }
+.oven-room.picked h3 > b, .oven-room.lit h3 > b { color: var(--tomato); }
+.holds-step { display: inline-flex; gap: 3px; }
+.holds-step button { width: 24px; height: 24px; border-radius: 50%; border: 1px solid #c9b594; background: #fff; line-height: 1; padding: 0; font-weight: 700; }
+.holds-step button:disabled { opacity: .4; cursor: default; }
+.chip.guest img { border-radius: 50%; }
+
+/* ---------------------------------------------------------------- what cannot be */
+.clashes { margin: 0 0 12px; padding: 10px 14px; border-radius: 14px; border: 2px solid var(--clash); background: var(--clash-soft); color: #7d1020; }
+.clashes h2 { color: var(--clash); }
+.clashes ul { margin: 0 0 4px; padding-left: 18px; font-weight: 600; } .clashes li span { cursor: help; }
+.clashes .hint { margin: 0; color: #9b4a44; }
+
+/* ---------------------------------------------------------------- dragging: the copy that follows the pointer, where it may land, what it would say */
+html.dragging, html.dragging * { cursor: grabbing !important; }
+.drag-ghost { position: fixed; left: 0; top: 0; z-index: 80; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border-radius: 99px; background: #fff; border: 1.5px solid var(--tomato); box-shadow: 0 10px 22px -8px rgb(0 0 0 / .5); font-size: .82rem; pointer-events: none; }
+.drag-ghost img, .drag-ghost .face { width: 26px; height: 26px; border-radius: 50%; }
+.drag-ghost .mini { width: 44px; display: block; }
+.drop-ok { outline: 2px dashed rgb(47 125 79 / .55); outline-offset: 2px; }
+.drop-on { outline: 3px solid var(--basil); outline-offset: 2px; background-color: var(--basil-soft); }
+.drop-hint { position: fixed; left: 0; top: 0; z-index: 81; margin: 0; max-width: 250px; padding: 4px 10px; border-radius: 10px; background: var(--ink); color: #fff; font-size: .8rem; pointer-events: none; }
+.drop-hint.nothing { background: #6d6257; }
+.choose { position: fixed; z-index: 90; display: grid; gap: 2px; padding: 8px; border-radius: 14px; background: #fff; border: 1px solid var(--line); box-shadow: 0 14px 34px -10px rgb(0 0 0 / .45); max-height: min(70vh, 420px); overflow: auto; }
+.choose > b { font-size: .78rem; color: var(--quiet); padding: 2px 6px 6px; }
+.choose button { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border: 0; border-radius: 10px; background: none; text-align: left; font-size: .88rem; }
+.choose button:hover, .choose button:focus-visible { background: #fbeee6; }
+.choose button img, .choose button .face { width: 28px; height: 28px; border-radius: 50%; flex: none; }
+.choose button span { flex: 1 1 auto; }
+.choose button.already { opacity: .45; }
+.choose input { padding: 6px 10px; border-radius: 10px; border: 1px solid #c9b594; font: inherit; width: 100%; }
+
+/* ---------------------------------------------------------------- the links of what is pointed at, over the page; what is not drawn */
+.threads { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 6; overflow: visible; }
+.pizzeria-carried { position: static; width: auto; max-height: none; }
+.pizzeria-carried .carried-kind { display: flex; justify-content: space-between; gap: 6px; padding: 2px 4px; font-size: 11.5px; color: #3c4a58; }
+.pizzeria-carried .carried-kind b { color: #8a96a3; font-weight: 600; }
+

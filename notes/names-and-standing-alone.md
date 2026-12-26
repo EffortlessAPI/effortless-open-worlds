@@ -75,3 +75,13 @@ sub-repo), but nothing here reads, runs or links to a folder above this one:
 - Commit and push HERE (`tools/push-with-loops.sh`). Where a rule below says "the repo root", `../../scripts/...` or
   `../../orchestration/...`, it is history: the same code is `app/platform/` now, and the platform's own tests of it are in
   `effortless-rulebooks`. `TOWNS-PLAN.md` is what is being built.
+
+## The garage worlds moved out of `towns` into `garages` (2026-12-25)
+
+Owner, 2026-12-25: a domain's terms are minted in a namespace of the domain, never in `towns`. A namespace here is the namespace of a world's TYPE
+(`__meta__` `type-namespaces`, `layNamespace`), so the garage became a type: **Garages** (not "Garage": that is the visualizer's id in the catalog). Rosa's
+Garage and Ann's Brakes are `"type": "Garages"` (and their `WorldTemplates.WorldType`), the catalog states it a `WorldType` that opens in the Garage and shows
+the visualizers the Town shows, the garage widgets' `requiresTerm` / `supportsTerm` are `.../ns/garages#<term>`, and `docs/ns/garages/` is published by
+`tools/publish-namespace.py`. The whole world is exported under `garages:` (its Person, Building and Step too: a world has one namespace, as A Brake Job's
+Step and Person are `process:`); a term shared with another world (the Workflow's steps, the kitchen's `takesMinutes`) is that world's own term in its own
+namespace. A garage saved before says it is a Town: `app/lib/upgrades.mjs` reads it as Garages. Held by `testing/app/namespaces.test.mjs`.

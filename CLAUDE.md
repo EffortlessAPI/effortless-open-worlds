@@ -10,7 +10,7 @@ read the note for an area before changing it. A new ruling goes here in a line o
 
 An editor for open worlds. A world is facts somebody stated, rules that conclude more, views that show them, and engines that
 compute them (generated TypeScript, Postgres views, OWL and SHACL rules), all of it rows of one rulebook. A world has a type:
-Town, Administration (the platform's own catalog, as a world) and Process so far. The product a person uses is the **Open World
+Town, Administration (the platform's own catalog, as a world), Process, Garages and Pizza so far. The product a person uses is the **Open World
 Editor**; the project is **Effortless Open Worlds**. "Town" is the word for a world of type Town only.
 
 The README is the front page (under 12,000 characters, held by `readme.test.mjs`) and `docs/` the public detail, every page of
@@ -36,7 +36,11 @@ it linked from the README. `notes/` is working notes for whoever changes the cod
 - **A saved world is read in today's words**: when the platform renames something a saved version's rows say (a page's address,
   a table), an entry of `app/lib/upgrades.mjs` brings those rows level as they are read; nothing is written back. A page, a route
   or a file of before gets no alias anywhere (`one-app.test.mjs`).
+- **A world can grow into a bigger one of the same terms** (`growsInto` in its file, `{ op: 'grow', into }`, `app/lib/grow.mjs`): everything it had is
+  kept, what the bigger world has is brought, and a term the two say differently refuses it by name. Never merge a differing term.
 - **Open world**: a fact is TRUE or not known, never FALSE. No rule concludes a self link (decided; do not offer to change it).
+  "Only" is concluded of an individual where a closure is stated (`Things.ClosedProperties`, a world file's `closed`), and an
+  open world's "not" (`NotIn` without `IsClosedWorld`) only where it is proven: `worlds/README.md`, "Classes the world works out".
 - **`app/platform/` is this repository's own Python** (the ontology form, its OWL writer, the live engines). Nothing outside the
   repository is read (`standalone.test.mjs`). The hosted Effortless tools are free and open: run them, never avoid them.
 
@@ -69,6 +73,8 @@ seconds of a change on each of the three engines, and they agree cell for cell.
 - **The quick tests run on every push** and on a pull request into main (`.github/workflows/tests.yml`: `--under 30` on a clean Linux
   runner, the run on the pull request's Checks tab, each file's log in its `test-logs` artifact). A wall-clock limit in a test is times
   `SPEED_FACTOR` (1 here, 2 there); never raise a limit for this machine.
+- **The slow tests run every night** (`.github/workflows/nightly.yml`: `run-all.mjs --over 30`, the files the quick run leaves out, then
+  `session-tests/run_all.py`, with Docker's ROBOT image, Java and the global CLI; about an hour). A red there is a file to fix, never to skip.
 - **On this machine you may always stop, build, test and start the app** (`./start.sh`, in the foreground, port 43210). An app a
   session starts has no chat (no `ANTHROPIC_API_KEY`: never read or set it): say so, and let the owner restart his own.
 - A published stage is production: nothing there without the owner's yes.
@@ -94,6 +100,13 @@ namespace, `https://effortlessapi.github.io/effortless-open-worlds/ns/<type>#`, 
 
 Kept until the owner says otherwise, each a name outside this repository's files: the Loops branch
 `effortless-loops-talismans-towns`, the Control Plane GVC, the copy's image and its service account, the sign-in tenant.
+
+## A domain's terms live in a namespace of the domain (owner, 2026-12-25)
+
+Every domain has a namespace named for it (`garages`, `kitchens`, `railways`, `process`...), and the terms of its worlds are minted there, never in `towns`. `towns`
+(`ns/towns#`) is a legacy reference, from when every world was a town: a new term, class, property or widget binding never goes into it, and the namespaces of the
+existing domains move out of it one domain at a time (a rename of a domain's namespace is a migration of its IRIs in the worlds, the catalog, the published pages and
+the tests, done as one change with its tests, never by hand). Until a domain has moved, its terms still read `towns#`: that is what is old, not what to copy.
 
 ## Formula traps (all three engines must agree)
 
@@ -121,11 +134,14 @@ description of itself, and the names outside the repository listed above. A new 
 | the engines, candidate rows, rounds, what the app may compute | [notes/engines-and-reasoning.md](notes/engines-and-reasoning.md) |
 | OWL, HermiT, Excel, LinkML, the concept form | [notes/owl-and-formats.md](notes/owl-and-formats.md) |
 | Save, versions, home, addresses | [notes/versions-home-and-addresses.md](notes/versions-home-and-addresses.md) |
+| comparing two versions, what a version says of itself | [notes/comparing-versions.md](notes/comparing-versions.md) |
 | a derived value, the world's clock, the Fair's timing | [notes/derived-values-and-the-clock.md](notes/derived-values-and-the-clock.md) |
 | Administration, the catalog | [notes/administration-and-the-catalog.md](notes/administration-and-the-catalog.md) |
 | sign-in, a person's engine, the copy's image, the database reset | [notes/the-front-and-engines-of-ones-own.md](notes/the-front-and-engines-of-ones-own.md) |
 | the street, the graph beside a view, the pages of a view | [notes/the-street-and-the-stops.md](notes/the-street-and-the-stops.md) |
 | the Fair's turns (queue, check, ride, exit) and its board (a design, 2026-12-22) | [notes/the-fair-turns-and-its-board.md](notes/the-fair-turns-and-its-board.md) |
+| the HermiT validator, who vouches for a line, Ask HermiT (2026-12-24) | [notes/the-validator.md](notes/the-validator.md) |
+| a Pizza world, the Pizzeria, the Class tree (2026-12-25) | [notes/the-pizzeria.md](notes/the-pizzeria.md) |
 | the header, Save and Undo, the editors, files taken in | [notes/project-rules.md](notes/project-rules.md) |
 | names, the namespace, standing alone | [notes/names-and-standing-alone.md](notes/names-and-standing-alone.md) |
 | (what is gone: the hand-written model, the four tabs) | [notes/history.md](notes/history.md) |

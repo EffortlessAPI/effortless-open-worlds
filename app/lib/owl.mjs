@@ -11,16 +11,30 @@
 // request's engine computed; what a file may say is the platform tool's to refuse, in its own words.
 import fs from 'node:fs';
 import path from 'node:path';
-import { ensurePythonPackages } from './engines.mjs';
-import { isStepByStep } from './candidates.mjs';
+import { ensurePythonPackages, readerOfRows } from './engines.mjs';
+import { isStepByStep, syncCandidates } from './candidates.mjs';
+import { Workspace } from './workspace.mjs';
+import { createConcepts } from './concepts.mjs';
+import { hiddenInRows } from './world-kinds.mjs';
 
 const CHECK_LIMIT_MS = 6 * 60 * 1000;   // the reasoner's own limit is 5 minutes (owl_reasoner.TIMEOUT)
+const SETTLE_MARK = '@@owl-settle ';     // owl_reasoner.SETTLE_MARK: the start of each line settle writes for its caller
 
 export function createOwl({ ws, concepts, worldFacts }) {
+  // Whether what this app concludes of a world is what its tables hold: a world past the step-by-step size, or one that brings a kind of fact of its own.
+  // (a kind of link a world brought that the platform does not model has no candidate rows, so the stored rulebook's own engine concludes nothing of it
+  // (candidates.mjs, Properties.IsCarried): a small world that brings one is read from its tables too, which is what its pages show. Until 2026-12-24
+  // the check of such a world said HermiT and the page differ on every fact of those kinds: the Corner Kitchen, 18.)
+  const fromTables = (w) => !isStepByStep(w) || w.rows('Properties').some((p) => p.PropertyKind === 'object' && p.IsCarried === true && p.IsOutOfOntology !== true);
+
   // The live ontology, and with `conclusions` what the engine concluded from it (for the reasoner's comparison).
-  async function live(engine, { conclusions = false, id } = {}) {
-    const { doc, nextCandidate } = await concepts.ontology(engine);
-    if (conclusions && !isStepByStep(ws)) {
+  // tables: the conclusions are the world's tables' whatever the world's size (what every page shows: the stored rulebook's own engine concludes nothing
+  // for a kind of fact a world brings, so in a small world of such kinds it holds less than the pages do).
+  // on: the rows (a workspace) and their concept form, when they are not the live ones (a scratch copy: restated, below).
+  async function live(engine, { conclusions = false, id, tables = false, on = { ws, concepts } } = {}) {
+    const { doc, nextCandidate } = await on.concepts.ontology(engine);
+    if (conclusions && (tables || fromTables(on.ws))) {
+      if (on.ws !== ws) throw new Error('a world reasoned from its tables cannot have them computed for rows other than its own yet, so its conclusions with HermiT\'s self links stated cannot be had');
       // A world past the step-by-step size has no candidate rows: the stored rulebook holds what was stated, and what this app concludes is
       // what holds in the world's tables (candidates.mjs, stepByStepUpTo). So the facts handed to the reasoner's comparison are those: a row for
       // each link and each class membership the tables hold, stated or concluded. A class the rulebook DEFINES is left out, as it is for a
@@ -38,6 +52,21 @@ export function createOwl({ ws, concepts, worldFacts }) {
       };
       for (const l of facts.links) holds(l.subject, l.property, l.object, l.words ?? l.property);
       for (const c of facts.classes) if (classes.has(c.class)) holds(c.individual, type, c.class, 'is a');
+      // A chain from or through a class the rulebook defines over the closed world (where people live when nobody states it: a spouse with no home stated
+      // lives at the other's) holds where the tables say an individual is of that class, which OWL cannot say. So the memberships the tables hold of such
+      // a class are handed to HermiT as given, a class of the file and facts of it, and HermiT is held to everything that follows from them; the engines
+      // vouch for the memberships themselves (the validator says so). Without them HermiT concludes none of what follows (owl-reasoner.test.mjs, a world of 33).
+      const hidden = hiddenInRows(ws).definitions, defined = new Set(ws.rows('ClassDefinitions').map((d) => d.ClassDefinitionId).filter((c) => !hidden.has(c)));     // (not a class of a kind the world does not hold)
+      const premises = new Set(ws.rows('PropertyAxioms').filter((a) => a.Kind === 'chain').flatMap((a) => [a.From, a.Through]).filter((c) => c && defined.has(c) && !classes.has(c)));
+      if (premises.size) {
+        const shape = doc.Things.data.find((t) => t.Kind === 'class');
+        for (const c of premises) {
+          const d = ws.get('ClassDefinitions', c);
+          if (!doc.Things.data.some((t) => t.ThingId === c)) doc.Things.data.push({ ...Object.fromEntries(Object.keys(shape).map((k) => [k, null])), ThingId: c, Label: d.Label ?? c, Kind: 'class' });
+          label.set(c, d.Label ?? c);
+        }
+        for (const m of facts.classes) if (premises.has(m.class)) { holds(m.individual, type, m.class, 'is a'); Object.assign(rows.get([m.individual, type, m.class].join('|')), { IsStated: true, IsInEffect: true }); }
+      }
       // (the tables' transitive rule is a closure, with no rounds to run out of: nothing is left to conclude)
       for (const row of doc.Graphs.data) Object.assign(row, { IsConsistent: facts.totals.IsConsistent === true, IsComplete: true });
       return { doc, nextCandidate };
@@ -57,6 +86,30 @@ export function createOwl({ ws, concepts, worldFacts }) {
       }
     }
     return { doc, nextCandidate };
+  }
+
+  // The live rows with these self links stated ([[subject, property, object], ...]), on a scratch copy, with what the engine computes for them: the
+  // rows HermiT is asked about again (settle, in owl_reasoner.py). Nothing of the person's world is touched: no row, no edit, nothing to save or undo.
+  // A stated self link is read by the rules here (her reasoner reads one a reader stated): the candidate rule applications it is a premise of are made
+  // for the copy by the one generator (candidates.mjs), and the engine computes the copy by evaluateRows (Postgres in a transaction it rolls back).
+  async function restated(engine, links) {
+    if (typeof engine.evaluateRows !== 'function') throw new Error(`the engine ${engine.id ?? ''} computes only the live rows, not a copy with HermiT's self links stated`);
+    const scratch = new Workspace(ws.hubPath);
+    scratch.restore(ws.snapshot());
+    scratch.now = ws.now;
+    const statements = scratch.rows('Statements');
+    let seq = Math.max(0, ...statements.map((r) => Number(r.ActivationSeq) || 0)) + 1;
+    let sort = Math.max(0, ...statements.map((r) => Number(r.SortOrder) || 0)) + 1;
+    const graph = scratch.rows('Graphs')[0].GraphId;
+    for (const [subject, property, object] of links) {
+      const key = [subject, property, object].join('|');
+      if (scratch.get('Statements', key)) scratch.patch('Statements', key, { IsStated: true, ActivationSeq: seq++ });
+      else scratch.insert('Statements', { StatementId: key, Graph: graph, Subject: subject, Property: property, ObjectThing: object, ObjectValue: null,
+        IsListed: false, IsBuiltIn: false, IsDetail: false, IsStated: true, ActivationSeq: seq++, SortOrder: sort++ });
+    }
+    syncCandidates(scratch, sort);
+    const tables = await engine.evaluateRows(scratch.data, { only: ['Statements', 'Graphs'] });     // (all that is read of them: live() and concepts.ontology)
+    return (await live(readerOfRows(scratch, tables), { conclusions: true, on: { ws: scratch, concepts: createConcepts({ ws: scratch }) } })).doc;
   }
 
   return {
@@ -84,17 +137,34 @@ export function createOwl({ ws, concepts, worldFacts }) {
 
     // The rulebook's competency questions (CompetencyQuestions rows), asked of the ontology as it is now: by this
     // engine's values, by HermiT and by SHACL's closed world. Which are asked and how each is graded is the platform's.
-    ask: (engine, id) => concepts.inTemp(async (dir) => {
-      const { doc } = await live(engine, { conclusions: true, id });
+    // about: only the questions one thing is the subject or the object of, answered by what the world's tables hold (the validator's: lib/validator.mjs).
+    ask: (engine, id, { about = null } = {}) => concepts.inTemp(async (dir) => {
+      const { doc } = await live(engine, { conclusions: true, id, tables: about !== null });
       await ensurePythonPackages();
-      return JSON.parse(await concepts.platform('owl_reasoner.py', ['ask', concepts.put(dir, 'ontology.json', doc)], { timeout: CHECK_LIMIT_MS, packages: true }));
+      return JSON.parse(await concepts.platform('owl_reasoner.py', ['ask', concepts.put(dir, 'ontology.json', doc), ...(about !== null ? ['--about', about] : [])], { timeout: CHECK_LIMIT_MS, packages: true }));
     }),
 
-    // HermiT's reading of the ontology as it is now, for the rules that are switched on, beside this engine's.
+    // HermiT's reading alone, for the rules that are switched on: every link and every class it holds, in the rulebook's own ids, with nothing
+    // compared (owl_reasoner.py reading). An ontology it finds inconsistent or refuses is read a second time without the axioms that only forbid.
+    reading: (engine) => concepts.inTemp(async (dir) => {
+      const { doc } = await live(engine);
+      await ensurePythonPackages();
+      return JSON.parse(await concepts.platform('owl_reasoner.py', ['reading', concepts.put(dir, 'ontology.json', doc)], { timeout: CHECK_LIMIT_MS, packages: true }));
+    }),
+
+    // HermiT's reading of the ontology as it is now, for the rules that are switched on, beside this engine's. When HermiT concludes links from a
+    // thing to itself, which no rule here concludes, the platform's settle (owl_reasoner.py) asks for the rows with those links stated: restated()
+    // makes them on a scratch copy and this engine computes them, and HermiT is asked again. The answer is the same facts, the same facts once the
+    // self links are stated, or a difference: nothing is filed as "may follow from a self link" (until 2026-12-25 everything only HermiT held was,
+    // as soon as it concluded one self link: testing/app/owl-self-links.test.mjs).
     check: (engine, id) => concepts.inTemp(async (dir) => {
       const { doc } = await live(engine, { conclusions: true, id });
       await ensurePythonPackages();   // the reasoner's answer is read with rdflib
-      return JSON.parse(await concepts.platform('owl_reasoner.py', ['compare', concepts.put(dir, 'ontology.json', doc)], { timeout: CHECK_LIMIT_MS, packages: true }));
+      let n = 0;
+      return concepts.converse('owl_reasoner.py', ['settle', concepts.put(dir, 'ontology.json', doc)], {
+        mark: SETTLE_MARK, timeout: CHECK_LIMIT_MS, packages: true,
+        answer: async ({ restate }) => ({ rows: concepts.put(dir, `restated-${++n}.json`, await restated(engine, restate)) }),
+      });
     }),
   };
 }

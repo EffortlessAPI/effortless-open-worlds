@@ -96,3 +96,12 @@ expected Otto failed). A test of how the app BEHAVES starts from `townHub()` / `
 (her eight individuals, every rule on) laid over the COMMITTED build's two rulebook files by `app/lib/laytown.mjs`, the same function a copy of the site is
 handed its town by. `startApp` uses it by default. `committedHub()` / `committed(path)` are only for a test ABOUT the committed files (the README's counts,
 the files being level, what is published). A field added since the fixture was made keeps the build's own value. Never point a behaviour test at version 1.
+
+## The Town Hall's worked-out values name their class (2026-12-25)
+
+Found when the validator was reviewed: a person's card listed "candidates with the most votes 0", a number of the hall's, above "has the most votes yes".
+A worked-out value with no `domain` is worked out for every individual, so the hall's counts were computed, as 0, for each person, ward and shop. The
+Town Hall's file now says the class of each of its fourteen formulas, as the Family Fair's does: the election's counts are the hall's (`Capitol`), a
+candidate's standing the candidate's (`Candidate`), a regulation's time the regulation's (`Regulation`). What the world concludes from them (Leading,
+Elected, Lost, Tied, In a runoff, Passed, In force) is as it was, on the three engines. Test: `town-hall-values-name-their-class`; every test that reads
+the Town Hall was run after it.

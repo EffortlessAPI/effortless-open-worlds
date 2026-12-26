@@ -168,10 +168,10 @@ require("http").createServer((q, s) => {
   let body = ""; q.on("data", (d) => body += d); q.on("end", () => s.end(q.method + " " + q.url + " " + body));
 }).listen(Number(process.argv[1]));' $PORT
 `);
-  // A PATH that has what the app runs and no docker, as on a published site.
+  // A PATH that has what the app runs and no docker, as on a published site: links to those programs, and nothing else.
   const bin = path.join(dir, 'bin');
   fs.mkdirSync(bin);
-  for (const tool of ['node', 'bash', 'python3', 'psql']) {
+  for (const tool of ['node', 'bash', 'sh', 'python3', 'psql']) {
     const found = (process.env.PATH || '').split(path.delimiter).map((d) => path.join(d, tool)).find((f) => fs.existsSync(f));
     if (found) fs.symlinkSync(found, path.join(bin, tool));
   }
@@ -183,7 +183,7 @@ require("http").createServer((q, s) => {
   fs.mkdirSync(notRunnable);
   fs.writeFileSync(path.join(notRunnable, 'docker'), 'not a program', { mode: 0o644 });
   const app = await startApp({ engine: 'typescript', port: 43259, env: {
-    RULEBOOK_PATH: copyOfHub(), START_SCRIPT: launcher, EDITOR_START_LIMIT_MS: '5000', PATH: [bin, lookalikes, notRunnable, '/bin'].join(path.delimiter),
+    RULEBOOK_PATH: copyOfHub(), START_SCRIPT: launcher, EDITOR_START_LIMIT_MS: '5000', PATH: [bin, lookalikes, notRunnable].join(path.delimiter),   // not /bin: on a Linux machine /bin is /usr/bin, which holds docker (nightly run 51668418444)
     RULEBOOK_EDITOR_UI_PORT: String(ports['--editor']), CONCEPT_EDITOR_UI_PORT: String(ports['--concept-editor']), TABLES_EDITOR_UI_PORT: String(ports['--tables-editor']),
     TABLES_EDITOR_DIR: path.join(dir, 'tables-editor') } });
   const APP = 'http://127.0.0.1:43259';

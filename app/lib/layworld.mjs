@@ -91,6 +91,16 @@ export function oneWorld(ws, rows) {
   return rows;
 }
 
+// Tables of another version laid over the rows of a workspace, with the candidate rows the rules read brought in line: a mix (one version's facts under
+// another's rules), a house dropped on another, and each of the four worlds a comparison of two versions computes (lib/compare.mjs) are laid by this one
+// function, so what is compared is what opens. sources: a Map of table -> rows; nextCandidate(): the sort order the next candidate fact takes, asked once
+// the rows are laid. Returns what syncCandidates says (lostStated: the stated facts left with nobody or no property to stand on, which the caller refuses).
+export async function layTablesInto(ws, sources, nextCandidate) {
+  ws.replaceAll(oneWorld(ws, Object.fromEntries(Object.keys(ws.tables).map((name) => [name, sources.get(name) ?? ws.rows(name)]))));
+  dropOrphans(ws, worldTables(ws));                // what names somebody or something the mix does not have goes
+  return syncCandidates(ws, await nextCandidate());
+}
+
 // A world laid over the rows of a workspace (ws), in memory: the same as layWorld below without the files. The front lays an admin's house into its own
 // running rows this way (routes/front.mjs: an admin's worlds run in the site itself, and its files stay the build's). Returns what was laid.
 export function layWorldInto(ws, world) {
@@ -144,6 +154,19 @@ export function layWorldInto(ws, world) {
     });
     const list = (v) => String(v ?? '').split(/,\s*/).filter(Boolean);
     if (laidColumns.size) rows.Rules = rows.Rules.map((r) => (r.IsRequired === true && r.IsEnabled !== true && list(r.AxiomColumn).some((c) => laidColumns.has(c)) ? { ...r, IsEnabled: true } : r));
+    // A kind of fact of the platform's own that the world has no row for at all (a world saved before the platform had it: a home, 2026-12-25) is this
+    // build's row, as a class of the platform's is (above), and so is each axiom of the platform's between kinds the world then has: the world was laid
+    // whole, and without them a saved world's homes (upgrades.mjs) would name kinds of fact it does not have.
+    const have = new Set(rows.Properties.map((p) => p[t.key]));
+    let last = Math.max(0, ...rows.Properties.map((p) => Number(p.SortOrder) || 0));
+    for (const [id, ours] of mine) if (!have.has(id)) rows.Properties.push(Object.fromEntries(t.stored.map((f) => [f, f === 'SortOrder' ? ++last : ours[f] ?? null])));
+    if (rows.PropertyAxioms) {
+      const ta = ws.table('PropertyAxioms'), known = new Set(rows.Properties.map((p) => p[t.key])), axiomIds = new Set(rows.PropertyAxioms.map((a) => a[ta.key]));
+      for (const a of ws.hub.doc.PropertyAxioms?.data || []) {
+        if (a.IsCarried === true || axiomIds.has(a[ta.key]) || ![a.Property, a.First, a.Second].every((p) => p == null || known.has(p))) continue;
+        rows.PropertyAxioms.push(Object.fromEntries(ta.stored.map((f) => [f, a[f] ?? null])));
+      }
+    }
   }
   // The world's clock (the world row's CLOCK fields, which NOW() in a derived value reads) is this BUILD's when the world's row says nothing of it
   // (owner, 2026-12-20, of a Family Fair saved before the clock: no countdown, "no clock · stopped", a rider who never got off): a world saved, or a

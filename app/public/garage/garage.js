@@ -20,6 +20,7 @@ import { countdownRing, passed } from '../street/scene/countdown.js';
 import { worldNowOf, clockFace, paintClockFace } from '../street/scene/clock.js';
 import { clockTime as clockTimeOf, instantMs } from '../time-words.js';
 import { garagePlan } from './plan.js';
+import { worldChanged, onWorldChanged } from '../world-changes.js';
 
 const $ = (id) => document.getElementById(id);
 const engine = () => new URLSearchParams(location.search).get('backend') || '';
@@ -469,17 +470,17 @@ function jobSign(t, v) {
   mk('rect', { x: -w / 2, y: -13, width: w, height: 24, rx: 5 }, g);
   const tx = mk('text', { y: 4 }, g); tx.textContent = text;
 }
-// A customer the world concludes is fuming (owns an overdue vehicle) or furious (nobody is repairing it) wears it over their head, and shows it: steam, or a
-// shake. The words are the classes' own labels (WaitingRoom's fuming, furious).
+// A customer the world concludes is stressed (owns an overdue vehicle) or fuming (nobody is repairing it) wears it over their head, and shows it: steam, or a
+// shake. The words are the classes' own labels (WaitingRoom's stressed, fuming).
 function mood(t, which) {
+  t.g.classList.toggle('stressed', which === 'stressed');
   t.g.classList.toggle('fuming', which === 'fuming');
-  t.g.classList.toggle('furious', which === 'furious');
   const had = t.g.querySelector('.mood');
   if (had?.dataset.mood === (which ?? '')) return;
   had?.remove();
   if (!which) { delete t.g.dataset.mood; return; }
   t.g.dataset.mood = which;
-  const text = classLabel(which === 'furious' ? plan.terms.furious : plan.terms.fuming).toUpperCase();
+  const text = classLabel(which === 'fuming' ? plan.terms.fuming : plan.terms.stressed).toUpperCase();
   const g = mk('g', { class: `mood ${which}`, 'data-mood': which, transform: 'translate(0 -40)' }, t.g.querySelector('.figure'));
   for (const dx of [-12, 0, 12]) mk('path', { class: 'puff', d: `M${dx} -14q-3 -5 0 -9t0 -9`, style: `animation-delay:${(dx + 12) * 0.05}s` }, g);
   const w = text.length * 6.6 + 14;
@@ -519,7 +520,7 @@ const Card = cardPopup({ engine, keepOpenOn: '.pencil, .unknown', onChanged: () 
 const Bar = worldBar({ engine, onChanged: () => { look(); tellParent(); } });
 // What is stated, what follows and what is defined (scene/factsbar.js): while something is picked, the facts that name it; a line pointed at is lit on the picture.
 const Facts = factsBar({ tools: await loadTools(), words, view: () => view, picked: () => Pick.picked(), draw: lightFacts({ Links, pick: () => Pick, view: () => view }), watch: true });
-const tellParent = () => { if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); };
+const tellParent = () => worldChanged();      // (the page around this one, or the browser's other pages: ../world-changes.js)
 const linksOf = (id) => view.links.filter((l) => l.subject === id || l.object === id).map((l) => ({ s: l.subject, o: l.object, words: l.words || l.property, state: l.stated ? 'stated' : 'concluded' }));
 // What the pointer is on has its links drawn, else the one picked; a click picks, the graph beside the stop picks the same one, and the card is the
 // thing's pencil's (../street/scene/pick.js, the same in every visualizer).
@@ -611,7 +612,7 @@ async function park(id, bay) {
 
 // A mechanic dropped on a vehicle is repairing it (and no other vehicle); dropped on a garage's bench they are on no job and work at that garage; dropped
 // in the lot they work at no garage and repair nothing. Each is the world's own facts, stated or taken back (a fact the world only concludes cannot be
-// taken back here: it is said, and nothing changes). The page decides no fact: what follows (who is served, who is furious, a garage closed) is the world's.
+// taken back here: it is said, and nothing changes). The page decides no fact: what follows (who is served, who is fuming, a garage closed) is the world's.
 async function putMechanic(id, where) {
   const T = plan.terms, mine = (property) => view.links.filter((l) => l.property === property && l.subject === id && l.stated);
   const holds = (property, object) => view.links.some((l) => l.property === property && l.subject === id && l.object === object);
@@ -670,7 +671,7 @@ async function look() {
   say('');
 }
 const guard = () => look().catch((e) => { console.error(e); say(e.message); });
-window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') guard(); });
+onWorldChanged(() => guard());      // (the page around says look, or another page of the browser changed the world: ../world-changes.js)
 setInterval(guard, 2500);
 
 // ------------------------------------------------------------------------------------------------ the scene's motion
@@ -746,7 +747,7 @@ function frame(now) {
 // The world's seconds past a vehicle's promise (its derived pastPromise: below zero, still to come), moved on between two looks at the clock's speed while it
 // runs and standing still while it is stopped. A ring over the vehicle counts down to the promise (the arc is the share of the quote still to come) and then,
 // red, counts how late it is. A vehicle the world says is ready to go has none: it comes down off the lift. When the promise is reached the page looks again
-// (a reading, never a write): the world then says the vehicle is overdue, and who is fuming.
+// (a reading, never a write): the world then says the vehicle is overdue, and who is stressed.
 const rings = new Map();
 let lookingAtTheEnd = 0;
 // A job is counted in minutes (owner, 2026-12-22: "seconds was right for the fair, but it is the wrong order of magnitude for an auto repair job"): the world's

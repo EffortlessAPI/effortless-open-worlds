@@ -31,16 +31,18 @@
     { "id": "isForTable", "label": "is for table", "kind": "value", "datatype": "string", "single": true },
     { "id": "dueAt", "label": "is due at", "kind": "value", "datatype": "datetime", "single": true },
     { "id": "hasArrived", "label": "has arrived", "kind": "value", "datatype": "boolean", "single": true },
-    { "id": "secondsLate", "label": "seconds past its due time", "kind": "value", "datatype": "integer", "single": true, "formula": "=DATETIME_DIFF(NOW(), {{dueAt}}, \"seconds\")" },
+    { "id": "secondsLate", "label": "seconds past its due time", "kind": "value", "datatype": "integer", "single": true, "formula": "=DATETIME_DIFF(NOW(), {{dueAt}}, \"seconds\")", "working": true },
     { "id": "minutesLate", "label": "minutes late", "kind": "value", "datatype": "integer", "single": true, "formula": "=IF({{secondsLate}} > 0, ROUND({{secondsLate}} / 60, 0), 0)" },
     { "id": "hasPassedDue", "label": "has passed its due time", "kind": "value", "datatype": "boolean", "single": true, "formula": "={{secondsLate}} > 0" },
     { "id": "dueSoonMinutes", "label": "is due soon this many minutes before its due time", "kind": "value", "datatype": "integer", "single": true },
     { "id": "isNearDue", "label": "is near its due time", "kind": "value", "datatype": "boolean", "single": true, "formula": "=IF({{dueSoonMinutes}} > 0, AND({{secondsLate}} <= 0, {{secondsLate}} + {{dueSoonMinutes}} * 60 >= 0), FALSE)" },
     { "id": "hasLeft", "label": "has left", "kind": "value", "datatype": "boolean", "single": true },
+    { "id": "wasAsked", "label": "the manager has been asked about it", "kind": "value", "datatype": "boolean", "single": true },
     { "id": "wasCalled", "label": "has been called", "kind": "value", "datatype": "boolean", "single": true },
     { "id": "servedBy", "label": "is to be served by", "kind": "value", "datatype": "datetime", "single": true },
     { "id": "takesMinutes", "label": "takes this many minutes to make", "kind": "value", "datatype": "integer", "single": true },
-    { "id": "secondsPastServe", "label": "seconds past its serving time", "kind": "value", "datatype": "integer", "single": true, "formula": "=DATETIME_DIFF(NOW(), {{servedBy}}, \"seconds\")" },
+    { "id": "secondsPastServe", "label": "seconds past its serving time", "kind": "value", "datatype": "integer", "single": true, "formula": "=DATETIME_DIFF(NOW(), {{servedBy}}, \"seconds\")", "working": true },
+    { "id": "minutesPastServe", "label": "minutes past its serving time (below nought, minutes left)", "kind": "value", "datatype": "integer", "single": true, "formula": "=ROUND({{secondsPastServe}} / 60, 0)" },
     { "id": "wasServed", "label": "has been served", "kind": "value", "datatype": "boolean", "single": true },
     { "id": "isPastServe", "label": "is past its serving time", "kind": "value", "datatype": "boolean", "single": true, "formula": "={{secondsPastServe}} > 0" }
   ],
@@ -128,7 +130,7 @@
   "uses": {
     "cooks": true, "isCookedBy": true, "needs": true, "comesFrom": true, "supplies": true, "needsIngredient": true, "dependsOn": true,
     "reliesOn": true, "worksStation": true, "isForTable": true,
-    "dueAt": true, "hasArrived": true, "secondsLate": true, "minutesLate": true, "hasPassedDue": true, "dueSoonMinutes": true, "isNearDue": true, "hasLeft": true, "wasCalled": true, "servedBy": true, "takesMinutes": true, "wasServed": true, "secondsPastServe": true, "isPastServe": true
+    "dueAt": true, "hasArrived": true, "secondsLate": true, "minutesLate": true, "hasPassedDue": true, "dueSoonMinutes": true, "isNearDue": true, "hasLeft": true, "wasCalled": true, "wasAsked": true, "servedBy": true, "takesMinutes": true, "wasServed": true, "secondsPastServe": true, "minutesPastServe": true, "isPastServe": true
   },
   "settings": { "BigSchoolMinSize": 3, "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false, "ClockInstant": "2026-12-21T17:40:00Z", "ClockSetAt": "2026-12-21T17:40:00Z", "ClockIsRunning": false, "ClockSpeed": 1 },
   "views": ["Kitchen", "Deliveries", "Manager", "Graph", "OntologyEditor", "OwlAndShacl", "Docs"],

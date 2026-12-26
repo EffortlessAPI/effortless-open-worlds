@@ -34,6 +34,8 @@ as further triples.
                      is not stated. Read from stored values, so it needs no build.
   IsSymmetric, IsTransitive, IsFunctional, SubPropertyOf, DisjointWith, ChainOf ("first, second"),
   ChainThrough       the class a chain goes through: it holds only through a member of it (owl:hasSelf)
+  ChainFrom          the class a chain is from: it holds only where it begins at a member of it (owl:hasSelf, the
+                     chain's first link). With a ChainFrom, ChainOf may name one property: a chain of one link
   DomainClass, RangeClass                 the property's axioms
   IsIrreflexive, IsAsymmetric             yes/no: nothing has the link to itself; A to B is never also B to A.
                      owl:IrreflexiveProperty / owl:AsymmetricProperty when the property is SIMPLE under OWL 2 DL
@@ -57,7 +59,9 @@ as further triples.
                      object, value and stated fields are named by its ERBTables row and need no row here.
   OntologyRole       property (the default for a stated field), type (a yes/no field: TRUE states that the row is
                      of the class TypeOf), label (the individual's rdfs:label), seeAlso (a page about it: the
-                     field's text, or for a link the ValueField of the row it names), none
+                     field's text, or for a link the ValueField of the row it names), closure (a yes/no field: TRUE
+                     states that the facts stated of the row for the property OntologyLabel names are all it has;
+                     in OWL the individual typed "the property only to these"), none
   OntologyLabel, TypeOf, SubClassOf (for a type field: the class TypeOf is a kind of), DisjointClasses (for a type
   field: classes that share no member with TypeOf, owl:disjointWith), RowsAreDistinct (for a type field: the rows it
   says are members are distinct individuals, owl:AllDifferent), ValueField, RdfsLabel (of the property, or of a type field's class; empty: none), InverseOf, IsSymmetric, IsTransitive, IsFunctional,
@@ -98,8 +102,9 @@ import ontology_form as of
 
 OntologyFormError = of.OntologyFormError
 
+CLOSED = "ClosedProperties"      # Things: the properties whose stated values are all the individual has (a closure)
 ROLES_OF_TABLES = ("class", "individuals", "relationship", "records", "property", "none")
-ROLES_OF_FIELDS = ("property", "type", "label", "seeAlso", "none")
+ROLES_OF_FIELDS = ("property", "type", "label", "seeAlso", "closure", "none")
 TYPE_PROPERTY = "isA"
 
 
@@ -307,6 +312,7 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
 
     things, properties, axioms, statements, extra = [], {}, [], [], []
     through_of = {}             # a chain's head -> the class it goes through (ChainThrough)
+    from_of = {}                # a chain's head -> the class it is from (ChainFrom)
     definitions, derived_fields = [], []     # (table, field, class, source); (table, field, property, source, class)
     # How this ontology holds each table and field, for the formulas' rules (formulas.read), and its derived fields.
     holds = {"classes": {}, "rows": {}, "fields": {}, "keys": {}, "junctions": {}, "unreadable": {}}
@@ -402,12 +408,23 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
             axioms.append(("disjoint", pid, other, None))
         chain = _list(getter("ChainOf"))
         if chain:
-            if len(chain) != 2:
+            if len(chain) == 1 and not getter("ChainFrom"):
+                raise OntologyFormError(f"{_said_where(source)}: ChainOf names one property and ChainFrom no class; a chain has two "
+                                        "links, or one from a class")
+            if len(chain) not in (1, 2):
                 raise OntologyFormError(f"{_said_where(source)}: ChainOf names {len(chain)} properties; a chain has two links")
-            axioms.append(("chain", pid, chain[0], chain[1]))
+            if len(chain) == 1 and getter("ChainThrough"):
+                raise OntologyFormError(f"{_said_where(source)}: ChainOf names one property and ChainThrough a class; a chain of "
+                                        "one link has nothing between two links to go through")
+            axioms.append(("chain", pid, chain[0], chain[1] if len(chain) == 2 else None))
             if getter("ChainThrough"):
                 add_class(getter("ChainThrough"), source, listed=True)
                 through_of[pid] = getter("ChainThrough")
+            if getter("ChainFrom"):
+                add_class(getter("ChainFrom"), source, listed=True)
+                from_of[pid] = getter("ChainFrom")
+        elif getter("ChainFrom") or getter("ChainThrough"):
+            raise OntologyFormError(f"{_said_where(source)}: ChainFrom or ChainThrough names a class, and {pid} is no chain (ChainOf)")
         inverse = getter("InverseOf") or getter("InverseLabel")
         if inverse:
             axioms.append(("inverse", pid, inverse, None))
@@ -454,6 +471,7 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
 
     # Pass 2: what each table says.
     by_id = {t["ThingId"]: t for t in things}
+    closures = {}       # an individual -> the properties whose stated values are all it has
     for name, table in tables:
         role, schema = roles[name], table["schema"]
         fields = {f["name"]: f for f in schema}
@@ -494,6 +512,18 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
                     add_property(pid, "datatype", source, Datatype=of.to_xsd(field.get("datatype")), DomainClass=class_id,
                                  HasOneCurrentValue=True, ValueFormula=str(value_formula))
                     axioms_of(pid, lambda k, t=name, f=fname: said.field(t, f, k), source)
+                    continue
+                if frole == "closure":
+                    # A closure: TRUE states that the values stated of the row's individual for the property (OntologyLabel)
+                    # are all it has. The ontology form holds it on the individual (Things.ClosedProperties), and its OWL
+                    # types the individual "the property only to these".
+                    closed_property = said.field(name, fname, "OntologyLabel")
+                    if not closed_property:
+                        raise OntologyFormError(f"{_said_where(source)} is a closure and names no property (OntologyLabel)")
+                    holds["unreadable"][f"{name}.{fname}"] = f"it states that the {closed_property} facts stated of the row are all it has (a closure), not a value"
+                    for row in table["data"]:
+                        if row.get(fname) is True:
+                            closures.setdefault(row[key], []).append(closed_property)
                     continue
                 if frole == "label":
                     holds["fields"][f"{name}.{fname}"] = "label"
@@ -740,6 +770,12 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
         model["PropertyAxioms"]["schema"].append({"name": "Through", "datatype": "string", "type": "raw", "nullable": True,
                                                   "Description": "Of a chain: the class it goes through. The chain holds only where "
                                                                  "the individual between its two links is a member of this class."})
+    if from_of and "From" not in {f["name"] for f in model["PropertyAxioms"]["schema"]}:
+        # (a chain from a class: the column is there only when some chain is from one, so every other model is as it was)
+        model["PropertyAxioms"]["schema"].append({"name": "From", "datatype": "string", "type": "raw", "nullable": True,
+                                                  "Description": "Of a chain: the class it is from. The chain holds only where "
+                                                                 "the individual it begins at is a member of this class; with it, "
+                                                                 "a chain may be one link (Second blank)."})
     seen = set()
     for kind, pid, first, second in axioms:
         for named in (pid, first, second):
@@ -752,7 +788,8 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
         seen.add(aid)
         model["PropertyAxioms"]["data"].append({"PropertyAxiomId": aid, "Kind": kind, "Property": pid,
                                                 "First": first, "Second": second,
-                                                **({"Through": through_of[pid]} if kind == "chain" and pid in through_of else {})})
+                                                **({"Through": through_of[pid]} if kind == "chain" and pid in through_of else {}),
+                                                **({"From": from_of[pid]} if kind == "chain" and pid in from_of else {})})
 
     order = 0
     for t in things:
@@ -761,6 +798,16 @@ def build(rulebook: dict, template: dict | None = None) -> tuple:
     for p in properties.values():
         order += 1
         p["SortOrder"] = order
+    if closures:
+        # A closure, as an ontology-form rulebook holds it (Things.ClosedProperties): only when one is said.
+        for individual, closed in closures.items():
+            for pid in closed:
+                if pid not in properties or properties[pid].get("PropertyKind") != "object":
+                    raise OntologyFormError(f"A closure is stated of {individual} for {pid!r}, which is no property that links two things")
+            by_id[individual][CLOSED] = ", ".join(sorted(closed))
+        if CLOSED not in {f["name"] for f in model["Things"]["schema"]}:
+            model["Things"]["schema"].append({"name": CLOSED, "datatype": "string", "type": "raw", "nullable": True,
+                                              "Description": "An individual: the properties (comma-separated) whose facts stated of it are all it has."})
     model["Things"]["data"] = [of._stored_row(model["Things"], t) for t in things]
     if any(p.get("ValueFormula") for p in properties.values()) and \
             "ValueFormula" not in {f["name"] for f in model["Properties"]["schema"]}:

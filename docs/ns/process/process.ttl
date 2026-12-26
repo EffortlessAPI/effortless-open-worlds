@@ -18,9 +18,9 @@
     dcterms:title "Effortless Open Worlds, with a rulebook underneath" ;
     dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
     dcterms:source <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
-    rdfs:comment "Outside OWL 2 RL (inside OWL 2 DL): the definition of process:BigSchool (a minimum cardinality); the definition of process:BigSchoolStudent (an existential, owl:someValuesFrom, in an equivalence)." ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/process/version/99d4cfb784720dc7> ;
-    owl:versionInfo "99d4cfb784720dc7" .
+    rdfs:comment "Outside OWL 2 RL (inside OWL 2 DL): the chain of parentHome from ChildAtHome (owl:hasSelf); the chain of spouseHome from HasNoHomeStated (owl:hasSelf); the definition of process:BigSchool (a minimum cardinality); the definition of process:BigSchoolStudent (an existential, owl:someValuesFrom, in an equivalence)." ;
+    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/process/version/b1e444e23de77e13> ;
+    owl:versionInfo "b1e444e23de77e13" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -43,6 +43,10 @@ process:Student a owl:Class ;
     rdfs:label "Student" ;
     rdfs:subClassOf process:Person .
 
+process:House a owl:Class ;
+    rdfs:label "House" ;
+    owl:disjointWith process:Person .
+
 process:Step a owl:Class ;
     rdfs:label "Step" .
 
@@ -57,6 +61,9 @@ process:BigSchoolStudent a owl:Class ;
 
 process:DoneStep a owl:Class ;
     rdfs:label "Done" .
+
+process:Juggles a owl:Class ;
+    rdfs:label "Juggler" .
 
 # Properties
 
@@ -104,15 +111,12 @@ process:isGrandparentOf a owl:ObjectProperty ;
     owl:propertyChainAxiom ( process:isParentOf process:isParentOf ) .
 
 process:isAncestorOf a owl:ObjectProperty, owl:TransitiveProperty ;
-    rdfs:label "is ancestor of" .
+    rdfs:label "is ancestor of" ;
+    rdfs:domain process:Person ;
+    rdfs:range process:Person .
 
 process:hasFavoriteColor a owl:DatatypeProperty ;
     rdfs:label "has favorite color" ;
-    rdfs:domain process:Person ;
-    rdfs:range xsd:string .
-
-process:hasAddress a owl:DatatypeProperty ;
-    rdfs:label "has address" ;
     rdfs:domain process:Person ;
     rdfs:range xsd:string .
 
@@ -124,6 +128,43 @@ process:isJuggler a owl:DatatypeProperty ;
 process:isSiblingOf a owl:ObjectProperty, owl:SymmetricProperty ;
     rdfs:label "is sibling of" ;
     rdfs:domain process:Person .
+
+process:hasHome a owl:ObjectProperty ;
+    rdfs:label "has home" ;
+    rdfs:domain process:Person ;
+    rdfs:range process:House ;
+    rdfs:subPropertyOf process:keepsHouseAt .
+
+process:livesAt a owl:ObjectProperty ;
+    rdfs:label "lives at" ;
+    rdfs:range process:House .
+
+process:keepsHouseAt a owl:ObjectProperty ;
+    rdfs:label "keeps house at" ;
+    rdfs:range process:House ;
+    rdfs:subPropertyOf process:livesAt .
+
+process:parentHome a owl:ObjectProperty ;
+    rdfs:label "lives at a parent's home" ;
+    rdfs:range process:House ;
+    rdfs:subPropertyOf process:livesAt ;
+    owl:propertyChainAxiom ( process:ChildAtHomeSelf process:isChildOf process:keepsHouseAt ) .
+
+process:houseNumber a owl:DatatypeProperty ;
+    rdfs:label "has house number" ;
+    rdfs:domain process:House ;
+    rdfs:range xsd:integer .
+
+process:onStreet a owl:DatatypeProperty ;
+    rdfs:label "is on street" ;
+    rdfs:domain process:House ;
+    rdfs:range xsd:string .
+
+process:spouseHome a owl:ObjectProperty ;
+    rdfs:label "lives at their spouse's home" ;
+    rdfs:range process:House ;
+    rdfs:subPropertyOf process:keepsHouseAt ;
+    owl:propertyChainAxiom ( process:HasNoHomeStatedSelf process:isSpouseOf process:hasHome ) .
 
 process:leadsTo a owl:ObjectProperty ;
     rdfs:label "leads to" ;
@@ -151,6 +192,24 @@ process:takesMinutes a owl:DatatypeProperty ;
     rdfs:domain process:Step ;
     rdfs:range xsd:integer .
 
+process:ChildAtHome a owl:Class ;
+    rdfs:label "Child at home" .
+
+process:ChildAtHomeSelf a owl:ObjectProperty ;
+    rdfs:label "is this Child at home itself" ;
+    rdfs:comment "Links a ChildAtHome to itself and nothing else: the first link of the chain of parentHome, which therefore holds only from a ChildAtHome." .
+
+process:ChildAtHome owl:equivalentClass [ a owl:Restriction ; owl:onProperty process:ChildAtHomeSelf ; owl:hasSelf true ] .
+
+process:HasNoHomeStated a owl:Class ;
+    rdfs:label "Has no home stated" .
+
+process:HasNoHomeStatedSelf a owl:ObjectProperty ;
+    rdfs:label "is this Has no home stated itself" ;
+    rdfs:comment "Links a HasNoHomeStated to itself and nothing else: the first link of the chain of spouseHome, which therefore holds only from a HasNoHomeStated." .
+
+process:HasNoHomeStated owl:equivalentClass [ a owl:Restriction ; owl:onProperty process:HasNoHomeStatedSelf ; owl:hasSelf true ] .
+
 # Said by the rulebook beyond the ontology form (class axioms, ERBOntologyAxioms)
 
 process:BigSchool owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( process:School [ a owl:Restriction ; owl:onProperty [ owl:inverseOf process:attends ] ; owl:minQualifiedCardinality "3"^^xsd:nonNegativeInteger ; owl:onClass process:Student ] ) ] .
@@ -159,6 +218,8 @@ process:DoneStep owl:equivalentClass [ a owl:Restriction ; owl:onProperty proces
 process:DoneStep rdfs:comment "DoneStep is defined: a member is exactly something that has isDone \"true\". Membership is concluded, never stated." .
 process:BigSchoolStudent owl:equivalentClass [ a owl:Restriction ; owl:onProperty process:attends ; owl:someValuesFrom process:BigSchool ] .
 process:BigSchoolStudent rdfs:comment "BigSchoolStudent is defined: a member is exactly something that has attends to some BigSchool. Membership is concluded, never stated." .
+process:Juggles owl:equivalentClass [ a owl:Restriction ; owl:onProperty process:isJuggler ; owl:hasValue "true"^^xsd:boolean ] .
+process:Juggles rdfs:comment "Juggles is defined: a member is exactly something that has isJuggler \"true\". Membership is concluded, never stated." .
 [] a owl:AllDifferent ;
     owl:distinctMembers ( process:CarComesIn process:Diagnosis process:Driving process:Inspect process:Invoice process:Mechanics process:OrderPads process:Paperwork process:ReplacePads process:TestDrive ) .
 

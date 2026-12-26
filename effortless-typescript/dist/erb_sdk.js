@@ -7,7 +7,7 @@
 // in-process. Formulas compute through erb_runtime.ts; nothing here parses a
 // formula, reads the rulebook, or calls a database.
 /* eslint-disable */
-import { Null, vB, vS, vI, vStr, vStrPlain, vBool, vBoolPlain, vInt, vIntPlain, vNum, toStringPtr, toBoolPtr, toIntPtr, toFloatPtr, erbText, erbConcat, erbConfigure, erbAdd, erbMul, erbInteger, erbBool3, erbIsTrue, erbAnd, erbOr, erbNot, erbIf, erbIsBlank, erbNullif, erbEq, erbNe, erbCmp, calcGuard, loadRows, erbEvaluate, } from "./erb_runtime.js";
+import { Null, vB, vS, vI, vStr, vStrPlain, vBool, vBoolPlain, vInt, vIntPlain, vNum, toStringPtr, toBoolPtr, toIntPtr, toFloatPtr, erbText, erbConcat, erbConfigure, erbAdd, erbMul, erbInteger, erbValue, erbBool3, erbIsTrue, erbAnd, erbOr, erbNot, erbIf, erbIsBlank, erbIsNotBlank, erbNullif, erbEq, erbNe, erbCmp, calcGuard, loadRows, erbEvaluate, } from "./erb_runtime.js";
 /** The ERB build parameters this SDK was generated under
  *  (docs/ERB-BUILD-PARAMETERS.md). The runtime refuses to run unconfigured. */
 export const erbBuildParameters = { "erbDateDiff": "calendar", "erbTimezone": "UTC", "erbDateTimeText": "iso8601", "erbBlankLogic": "coerce", "erbWholeNumber": "by-field-type" };
@@ -52,6 +52,9 @@ const graphsFieldTypes = {
     big_school_is_on: "bool",
     big_school_student_is_on: "bool",
     empty_building_is_on: "bool",
+    has_no_home_stated_is_on: "*bool",
+    not_a_parent_is_on: "*bool",
+    child_at_home_is_on: "*bool",
     street_friends_play_is_on: "bool",
     street_juggler_is_on: "bool",
     street_sibling_fights_is_on: "bool",
@@ -84,6 +87,8 @@ const graphsFieldTypes = {
     max_listed_sort_order: "*int",
     next_listed_sort_order: "*int",
     max_sort_order: "*int",
+    max_house_number: "*int",
+    next_house_number: "*int",
     next_candidate_sort_order: "*int",
 };
 /** Computes the Name calculated field.
@@ -128,6 +133,12 @@ export function calcGraphsNextActivationSeq(tc) {
 export function calcGraphsNextListedSortOrder(tc) {
     return toIntPtr(erbInteger(erbAdd(vInt(tc.max_listed_sort_order), vI(1))));
 }
+/** Computes the NextHouseNumber calculated field.
+ *  The number a new house of the world is given (a person dragged onto the empty lot of the street makes one): the next after the highest a house has, and 101 when none has one higher than 100 (owner, 2026-12-13: 101 Main St when none is stated).
+ *  Formula: =IF({{MaxHouseNumber}} > 100, {{MaxHouseNumber}}, 100) + 1 */
+export function calcGraphsNextHouseNumber(tc) {
+    return toIntPtr(erbInteger(erbAdd(erbIf(erbBool3(erbCmp(vInt(tc.max_house_number), ">", vI(100))), () => vInt(tc.max_house_number), () => vI(100)), vI(1))));
+}
 /** Computes the NextCandidateSortOrder calculated field.
  *  Order 2. The sort order a new candidate fact, or a fact removed from the list, takes.
  *  Formula: ={{MaxSortOrder}} + 1 */
@@ -144,6 +155,7 @@ export function computeGraphs(tc) {
     calcGuard(tc, graphsFieldTypes, "has_facts_to_add", () => { tc.has_facts_to_add = calcGraphsHasFactsToAdd(tc); });
     calcGuard(tc, graphsFieldTypes, "next_activation_seq", () => { tc.next_activation_seq = calcGraphsNextActivationSeq(tc); });
     calcGuard(tc, graphsFieldTypes, "next_listed_sort_order", () => { tc.next_listed_sort_order = calcGraphsNextListedSortOrder(tc); });
+    calcGuard(tc, graphsFieldTypes, "next_house_number", () => { tc.next_house_number = calcGraphsNextHouseNumber(tc); });
     calcGuard(tc, graphsFieldTypes, "next_candidate_sort_order", () => { tc.next_candidate_sort_order = calcGraphsNextCandidateSortOrder(tc); });
     return tc;
 }
@@ -215,6 +227,7 @@ const thingsFieldTypes = {
     is_carried: "*bool",
     is_out_of_ontology: "*bool",
     badge: "*string",
+    closed_properties: "*string",
     portrait_name: "*string",
     portrait_page: "*string",
     portrait_image: "*string",
@@ -336,6 +349,7 @@ const propertiesFieldTypes = {
     value_formula: "*string",
     is_a_working: "*bool",
     name: "*string",
+    count_of_stated_facts: "*int",
 };
 /** Computes the Name calculated field.
  *  Order 1. The property's wording.
@@ -360,6 +374,7 @@ const propertyAxiomsFieldTypes = {
     first: "string",
     second: "*string",
     through: "*string",
+    from: "*string",
     is_carried: "*bool",
     name: "*string",
 };
@@ -397,6 +412,8 @@ const classDefinitionsFieldTypes = {
     compare_op: "*string",
     compare_to_value: "*string",
     not_in: "*string",
+    union_of: "*string",
+    all_values_from: "*string",
     switch_field: "*string",
     badge: "*string",
     pick_group: "*string",
@@ -502,6 +519,8 @@ const statementsFieldTypes = {
     latest_sibling_activation_seq: "*int",
     is_in_effect_when_stated: "*bool",
     is_in_effect: "*bool",
+    is_on_record: "*bool",
+    on_record_unit: "*int",
     listed_unit: "*int",
     in_effect_unit: "*int",
     listed_off_unit: "*int",
@@ -520,6 +539,7 @@ const statementsFieldTypes = {
     parent_unit: "*int",
     grandparent_unit: "*int",
     place_unit: "*int",
+    house_number_value: "*int",
     first_round_one_order_key: "*float64",
     snap_position: "*float64",
     first_fired_order_key: "*float64",
@@ -581,6 +601,18 @@ export function calcStatementsIsInEffectWhenStated(tc) {
  *  Formula: =AND({{IsStated}}, NOT({{PropertyIsOutOfOntology}}), OR(NOT({{PropertyHasOneCurrentValue}}), {{ActivationSeq}} = {{LatestSiblingActivationSeq}})) */
 export function calcStatementsIsInEffect(tc) {
     return toBoolPtr(erbAnd(erbIsTrue(vBoolPlain(tc.is_stated)), erbBool3(erbNot(erbBool3(vBool(tc.property_is_out_of_ontology)))), erbBool3(erbOr(erbBool3(erbNot(erbBool3(vBool(tc.property_has_one_current_value)))), erbBool3(erbEq(erbNullif(vIntPlain(tc.activation_seq)), vInt(tc.latest_sibling_activation_seq)))))));
+}
+/** Computes the IsOnRecord calculated field.
+ *  Order 4. Stated, and the current one of its group (a property that keeps one value counts its latest): what the version has on record, whether or not its kind of fact is part of the ontology. What a version says it states, and what a comparison of two versions lists as on record in one and not in the other.
+ *  Formula: =AND({{IsStated}}, {{IsInEffectWhenStated}}) */
+export function calcStatementsIsOnRecord(tc) {
+    return toBoolPtr(erbAnd(erbIsTrue(vBoolPlain(tc.is_stated)), erbBool3(vBool(tc.is_in_effect_when_stated))));
+}
+/** Computes the OnRecordUnit calculated field.
+ *  Order 5. 1 when the fact is on record.
+ *  Formula: =IF({{IsOnRecord}}, 1, 0) */
+export function calcStatementsOnRecordUnit(tc) {
+    return toIntPtr(erbInteger(erbIf(erbBool3(vBool(tc.is_on_record)), () => vI(1), () => vI(0))));
 }
 /** Computes the ListedUnit calculated field.
  *  Order 1. 1 when the fact is in the fact list.
@@ -672,6 +704,12 @@ export function calcStatementsGrandparentUnit(tc) {
 export function calcStatementsPlaceUnit(tc) {
     return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(vBool(tc.holds)), erbBool3(erbEq(erbNullif(vStrPlain(tc.property)), vS("attends"))))), () => vI(1), () => vI(0))));
 }
+/** Computes the HouseNumberValue calculated field.
+ *  The number this fact states of a house, when it is a house's number in effect (has the house number), else 0: what the world's next house number is worked out from. (VALUE reads the fact's text as its number, on every engine: rulebook-to-typescript translates it since 2026-12-25, and the OWL rules compute nothing for a text read as a number without it.)
+ *  Formula: =IF(AND({{Property}} = "houseNumber", {{InEffectUnit}} = 1), VALUE({{ObjectValue}}), 0) */
+export function calcStatementsHouseNumberValue(tc) {
+    return toIntPtr(erbInteger(erbIf(erbBool3(erbAnd(erbBool3(erbEq(erbNullif(vStrPlain(tc.property)), vS("houseNumber"))), erbBool3(erbEq(vInt(tc.in_effect_unit), vI(1))))), () => erbValue(vStr(tc.object_value)), () => vI(0))));
+}
 /** Computes the SnapPosition calculated field.
  *  Order 17. Where the page's reasoner meets this fact as a premise: a stated fact at its list position; a fact a one-premise rule concluded from a stated fact after every stated fact, in the order it was concluded (her page's order); any other conclusion after those, by its round.
  *  Formula: =IF({{IsInEffect}}, {{SortOrder}}, IF({{FirstRoundOneOrderKey}} > 0, 100000 + {{FirstRoundOneOrderKey}}, IF({{Holds}}, ({{ConcludedRound}} * 1000000) + {{SortOrder}}, 0))) */
@@ -726,12 +764,14 @@ export function computeStatements(tc) {
     calcGuard(tc, statementsFieldTypes, "pending_unit", () => { tc.pending_unit = calcStatementsPendingUnit(tc); });
     // Level 2
     calcGuard(tc, statementsFieldTypes, "name", () => { tc.name = calcStatementsName(tc); });
+    calcGuard(tc, statementsFieldTypes, "is_on_record", () => { tc.is_on_record = calcStatementsIsOnRecord(tc); });
     calcGuard(tc, statementsFieldTypes, "in_effect_unit", () => { tc.in_effect_unit = calcStatementsInEffectUnit(tc); });
     calcGuard(tc, statementsFieldTypes, "listed_off_unit", () => { tc.listed_off_unit = calcStatementsListedOffUnit(tc); });
     calcGuard(tc, statementsFieldTypes, "holds_after_round1", () => { tc.holds_after_round1 = calcStatementsHoldsAfterRound1(tc); });
     calcGuard(tc, statementsFieldTypes, "holds_after_round2", () => { tc.holds_after_round2 = calcStatementsHoldsAfterRound2(tc); });
     calcGuard(tc, statementsFieldTypes, "holds", () => { tc.holds = calcStatementsHolds(tc); });
     // Level 3
+    calcGuard(tc, statementsFieldTypes, "on_record_unit", () => { tc.on_record_unit = calcStatementsOnRecordUnit(tc); });
     calcGuard(tc, statementsFieldTypes, "is_next_to_add", () => { tc.is_next_to_add = calcStatementsIsNextToAdd(tc); });
     calcGuard(tc, statementsFieldTypes, "is_conclusion", () => { tc.is_conclusion = calcStatementsIsConclusion(tc); });
     calcGuard(tc, statementsFieldTypes, "holds_unit", () => { tc.holds_unit = calcStatementsHoldsUnit(tc); });
@@ -740,6 +780,7 @@ export function computeStatements(tc) {
     calcGuard(tc, statementsFieldTypes, "parent_unit", () => { tc.parent_unit = calcStatementsParentUnit(tc); });
     calcGuard(tc, statementsFieldTypes, "grandparent_unit", () => { tc.grandparent_unit = calcStatementsGrandparentUnit(tc); });
     calcGuard(tc, statementsFieldTypes, "place_unit", () => { tc.place_unit = calcStatementsPlaceUnit(tc); });
+    calcGuard(tc, statementsFieldTypes, "house_number_value", () => { tc.house_number_value = calcStatementsHouseNumberValue(tc); });
     // Level 4
     calcGuard(tc, statementsFieldTypes, "conclusion_unit", () => { tc.conclusion_unit = calcStatementsConclusionUnit(tc); });
     calcGuard(tc, statementsFieldTypes, "snap_position", () => { tc.snap_position = calcStatementsSnapPosition(tc); });
@@ -915,10 +956,20 @@ const disjointChecksFieldTypes = {
     second_holds: "*bool",
     subject_label: "*string",
     object_label: "*string",
+    second_object_label: "*string",
+    first_property: "*string",
+    second_property: "*string",
+    is_about_classes: "*bool",
     violation_unit: "*int",
     alarm_text: "*string",
     name: "*string",
 };
+/** Computes the IsAboutClasses calculated field.
+ *  TRUE when the check watches two classes of one individual (both facts say what it is: a house is no person), not two kinds of link between two things.
+ *  Formula: =AND({{FirstProperty}} <> "", {{FirstProperty}} = {{SecondProperty}}) */
+export function calcDisjointChecksIsAboutClasses(tc) {
+    return toBoolPtr(erbAnd(erbBool3(erbIsNotBlank(vStr(tc.first_property))), erbBool3(erbEq(vStr(tc.first_property), vStr(tc.second_property)))));
+}
 /** Computes the ViolationUnit calculated field.
  *  Order 17. 1 when both links hold.
  *  Formula: =IF(AND({{RuleEnabled}}, {{FirstHolds}}, {{SecondHolds}}), 1, 0) */
@@ -927,9 +978,9 @@ export function calcDisjointChecksViolationUnit(tc) {
 }
 /** Computes the AlarmText calculated field.
  *  Order 18. The page's contradiction alert, blank when there is none.
- *  Formula: =IF({{ViolationUnit}} = 1, CONCAT("Contradiction found. ", {{SubjectLabel}}, " is recorded as both parent and spouse of ", {{ObjectLabel}}, ". Check those facts and the selected disjoint rule."), "") */
+ *  Formula: =IF({{ViolationUnit}} = 1, IF({{IsAboutClasses}}, CONCAT("Contradiction found. ", {{SubjectLabel}}, " is recorded as both ", {{ObjectLabel}}, " and ", {{SecondObjectLabel}}, ", which are disjoint. Check those facts and the selected disjoint rule."), CONCAT("Contradiction found. ", {{SubjectLabel}}, " is recorded as both parent and spouse of ", {{ObjectLabel}}, ". Check those facts and the selected disjoint rule.")), "") */
 export function calcDisjointChecksAlarmText(tc) {
-    return toStringPtr(erbIf(erbBool3(erbEq(vInt(tc.violation_unit), vI(1))), () => erbConcat(vS("Contradiction found. "), erbText(vStr(tc.subject_label)), vS(" is recorded as both parent and spouse of "), erbText(vStr(tc.object_label)), vS(". Check those facts and the selected disjoint rule.")), () => vS("")));
+    return toStringPtr(erbIf(erbBool3(erbEq(vInt(tc.violation_unit), vI(1))), () => erbIf(erbBool3(vBool(tc.is_about_classes)), () => erbConcat(vS("Contradiction found. "), erbText(vStr(tc.subject_label)), vS(" is recorded as both "), erbText(vStr(tc.object_label)), vS(" and "), erbText(vStr(tc.second_object_label)), vS(", which are disjoint. Check those facts and the selected disjoint rule.")), () => erbConcat(vS("Contradiction found. "), erbText(vStr(tc.subject_label)), vS(" is recorded as both parent and spouse of "), erbText(vStr(tc.object_label)), vS(". Check those facts and the selected disjoint rule."))), () => vS("")));
 }
 /** Computes the Name calculated field.
  *  Order 1. The check's key.
@@ -940,6 +991,7 @@ export function calcDisjointChecksName(tc) {
 /** Computes every calculated field of the row in dependency order. */
 export function computeDisjointChecks(tc) {
     // Level 1
+    calcGuard(tc, disjointChecksFieldTypes, "is_about_classes", () => { tc.is_about_classes = calcDisjointChecksIsAboutClasses(tc); });
     calcGuard(tc, disjointChecksFieldTypes, "violation_unit", () => { tc.violation_unit = calcDisjointChecksViolationUnit(tc); });
     calcGuard(tc, disjointChecksFieldTypes, "name", () => { tc.name = calcDisjointChecksName(tc); });
     // Level 2
@@ -1922,10 +1974,10 @@ export function loadWorldsRows(file) {
     return loadRows(file, { fields: worldsFieldTypes });
 }
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 92;
+export const calculatedFieldCount = 97;
 /** Every table, in rulebook order. */
 export const erbTables = [
-    { name: "__meta__", file: "__meta__", rulebookRows: 21, fields: __meta__FieldTypes,
+    { name: "__meta__", file: "__meta__", rulebookRows: 22, fields: __meta__FieldTypes,
         columns: { meta_key: "MetaKey", name: "Name", value_type: "ValueType", string_value: "StringValue", json_value: "JsonValue" },
         stored: ["meta_key", "value_type", "string_value", "json_value"],
         compute: (row) => compute__meta__(row),
@@ -1935,8 +1987,8 @@ export const erbTables = [
         lookups: [],
         aggregations: [] },
     { name: "Graphs", file: "graphs", rulebookRows: 1, fields: graphsFieldTypes,
-        columns: { graph_id: "GraphId", label: "Label", world_id: "WorldId", world_description: "WorldDescription", world_source: "WorldSource", world_type: "WorldType", literal_quote: "LiteralQuote", literal_type_marker: "LiteralTypeMarker", built_in_source_text: "BuiltInSourceText", user_source_text: "UserSourceText", no_conclusions_text: "NoConclusionsText", rounds: "Rounds", big_school_min_size: "BigSchoolMinSize", big_school_is_on: "BigSchoolIsOn", big_school_student_is_on: "BigSchoolStudentIsOn", empty_building_is_on: "EmptyBuildingIsOn", street_friends_play_is_on: "StreetFriendsPlayIsOn", street_juggler_is_on: "StreetJugglerIsOn", street_sibling_fights_is_on: "StreetSiblingFightsIsOn", street_favorite_color_is_on: "StreetFavoriteColorIsOn", street_address_is_on: "StreetAddressIsOn", street_student_cap_is_on: "StreetStudentCapIsOn", street_go_to_school_is_on: "StreetGoToSchoolIsOn", street_big_school_is_on: "StreetBigSchoolIsOn", street_school_bus_is_on: "StreetSchoolBusIsOn", street_empty_school_is_on: "StreetEmptySchoolIsOn", street_speed: "StreetSpeed", street_note_is_closed: "StreetNoteIsClosed", clock_instant: "ClockInstant", clock_set_at: "ClockSetAt", clock_is_running: "ClockIsRunning", clock_speed: "ClockSpeed", name: "Name", count_of_stated_facts: "CountOfStatedFacts", count_of_conclusions: "CountOfConclusions", count_of_violations: "CountOfViolations", is_consistent: "IsConsistent", count_of_pending_conclusions: "CountOfPendingConclusions", is_complete: "IsComplete", conclusions_message: "ConclusionsMessage", count_of_facts_to_add: "CountOfFactsToAdd", has_facts_to_add: "HasFactsToAdd", next_fact_sort_order: "NextFactSortOrder", max_activation_seq: "MaxActivationSeq", next_activation_seq: "NextActivationSeq", max_listed_sort_order: "MaxListedSortOrder", next_listed_sort_order: "NextListedSortOrder", max_sort_order: "MaxSortOrder", next_candidate_sort_order: "NextCandidateSortOrder" },
-        stored: ["graph_id", "label", "world_id", "world_description", "world_source", "world_type", "literal_quote", "literal_type_marker", "built_in_source_text", "user_source_text", "no_conclusions_text", "rounds", "big_school_min_size", "big_school_is_on", "big_school_student_is_on", "empty_building_is_on", "street_friends_play_is_on", "street_juggler_is_on", "street_sibling_fights_is_on", "street_favorite_color_is_on", "street_address_is_on", "street_student_cap_is_on", "street_go_to_school_is_on", "street_big_school_is_on", "street_school_bus_is_on", "street_empty_school_is_on", "street_speed", "street_note_is_closed", "clock_instant", "clock_set_at", "clock_is_running", "clock_speed"],
+        columns: { graph_id: "GraphId", label: "Label", world_id: "WorldId", world_description: "WorldDescription", world_source: "WorldSource", world_type: "WorldType", literal_quote: "LiteralQuote", literal_type_marker: "LiteralTypeMarker", built_in_source_text: "BuiltInSourceText", user_source_text: "UserSourceText", no_conclusions_text: "NoConclusionsText", rounds: "Rounds", big_school_min_size: "BigSchoolMinSize", big_school_is_on: "BigSchoolIsOn", big_school_student_is_on: "BigSchoolStudentIsOn", empty_building_is_on: "EmptyBuildingIsOn", has_no_home_stated_is_on: "HasNoHomeStatedIsOn", not_a_parent_is_on: "NotAParentIsOn", child_at_home_is_on: "ChildAtHomeIsOn", street_friends_play_is_on: "StreetFriendsPlayIsOn", street_juggler_is_on: "StreetJugglerIsOn", street_sibling_fights_is_on: "StreetSiblingFightsIsOn", street_favorite_color_is_on: "StreetFavoriteColorIsOn", street_address_is_on: "StreetAddressIsOn", street_student_cap_is_on: "StreetStudentCapIsOn", street_go_to_school_is_on: "StreetGoToSchoolIsOn", street_big_school_is_on: "StreetBigSchoolIsOn", street_school_bus_is_on: "StreetSchoolBusIsOn", street_empty_school_is_on: "StreetEmptySchoolIsOn", street_speed: "StreetSpeed", street_note_is_closed: "StreetNoteIsClosed", clock_instant: "ClockInstant", clock_set_at: "ClockSetAt", clock_is_running: "ClockIsRunning", clock_speed: "ClockSpeed", name: "Name", count_of_stated_facts: "CountOfStatedFacts", count_of_conclusions: "CountOfConclusions", count_of_violations: "CountOfViolations", is_consistent: "IsConsistent", count_of_pending_conclusions: "CountOfPendingConclusions", is_complete: "IsComplete", conclusions_message: "ConclusionsMessage", count_of_facts_to_add: "CountOfFactsToAdd", has_facts_to_add: "HasFactsToAdd", next_fact_sort_order: "NextFactSortOrder", max_activation_seq: "MaxActivationSeq", next_activation_seq: "NextActivationSeq", max_listed_sort_order: "MaxListedSortOrder", next_listed_sort_order: "NextListedSortOrder", max_sort_order: "MaxSortOrder", max_house_number: "MaxHouseNumber", next_house_number: "NextHouseNumber", next_candidate_sort_order: "NextCandidateSortOrder" },
+        stored: ["graph_id", "label", "world_id", "world_description", "world_source", "world_type", "literal_quote", "literal_type_marker", "built_in_source_text", "user_source_text", "no_conclusions_text", "rounds", "big_school_min_size", "big_school_is_on", "big_school_student_is_on", "empty_building_is_on", "has_no_home_stated_is_on", "not_a_parent_is_on", "child_at_home_is_on", "street_friends_play_is_on", "street_juggler_is_on", "street_sibling_fights_is_on", "street_favorite_color_is_on", "street_address_is_on", "street_student_cap_is_on", "street_go_to_school_is_on", "street_big_school_is_on", "street_school_bus_is_on", "street_empty_school_is_on", "street_speed", "street_note_is_closed", "clock_instant", "clock_set_at", "clock_is_running", "clock_speed"],
         compute: (row) => computeGraphs(row),
         calcs: [
             { field: "name", deps: ["label"], run: (tc) => calcGuard(tc, graphsFieldTypes, "name", () => { tc.name = calcGraphsName(tc); }) },
@@ -1946,6 +1998,7 @@ export const erbTables = [
             { field: "has_facts_to_add", deps: ["count_of_facts_to_add"], run: (tc) => calcGuard(tc, graphsFieldTypes, "has_facts_to_add", () => { tc.has_facts_to_add = calcGraphsHasFactsToAdd(tc); }) },
             { field: "next_activation_seq", deps: ["max_activation_seq"], run: (tc) => calcGuard(tc, graphsFieldTypes, "next_activation_seq", () => { tc.next_activation_seq = calcGraphsNextActivationSeq(tc); }) },
             { field: "next_listed_sort_order", deps: ["max_listed_sort_order"], run: (tc) => calcGuard(tc, graphsFieldTypes, "next_listed_sort_order", () => { tc.next_listed_sort_order = calcGraphsNextListedSortOrder(tc); }) },
+            { field: "next_house_number", deps: ["max_house_number"], run: (tc) => calcGuard(tc, graphsFieldTypes, "next_house_number", () => { tc.next_house_number = calcGraphsNextHouseNumber(tc); }) },
             { field: "next_candidate_sort_order", deps: ["max_sort_order"], run: (tc) => calcGuard(tc, graphsFieldTypes, "next_candidate_sort_order", () => { tc.next_candidate_sort_order = calcGraphsNextCandidateSortOrder(tc); }) },
         ],
         lookups: [],
@@ -1959,6 +2012,7 @@ export const erbTables = [
             { field: "max_activation_seq", op: "MAX", table: "statements", target: "activation_seq", criteria: [{ range: "graph", kind: "field", field: "graph_id" }] },
             { field: "max_listed_sort_order", op: "MAX", table: "statements", target: "sort_order", criteria: [{ range: "graph", kind: "field", field: "graph_id" }, { range: "listed_unit", kind: "literal", literal: vI(1) }] },
             { field: "max_sort_order", op: "MAX", table: "statements", target: "sort_order", criteria: [{ range: "graph", kind: "field", field: "graph_id" }] },
+            { field: "max_house_number", op: "MAX", table: "statements", target: "house_number_value", criteria: [{ range: "graph", kind: "field", field: "graph_id" }] },
         ] },
     { name: "Rules", file: "rules", rulebookRows: 8, fields: rulesFieldTypes,
         columns: { rule_id: "RuleId", label: "Label", explanation: "Explanation", is_enabled: "IsEnabled", sort_order: "SortOrder", is_addition: "IsAddition", glyph: "Glyph", pick_group: "PickGroup", axiom_column: "AxiomColumn", is_required: "IsRequired", name: "Name" },
@@ -1980,9 +2034,9 @@ export const erbTables = [
             { field: "rule_enabled", target: "rules", ret: "is_enabled", key: "rule", match: "rule_id" },
         ],
         aggregations: [] },
-    { name: "Things", file: "things", rulebookRows: 16, fields: thingsFieldTypes,
-        columns: { thing_id: "ThingId", label: "Label", kind: "Kind", sort_order: "SortOrder", portrait: "Portrait", sub_class_of: "SubClassOf", disjoint_with: "DisjointWith", is_carried: "IsCarried", is_out_of_ontology: "IsOutOfOntology", badge: "Badge", portrait_name: "PortraitName", portrait_page: "PortraitPage", portrait_image: "PortraitImage", name: "Name", node_key: "NodeKey", count_of_children: "CountOfChildren", count_of_grandchildren: "CountOfGrandchildren", count_of_descendants: "CountOfDescendants", count_as_place: "CountAsPlace", count_as_subject: "CountAsSubject", count_as_object: "CountAsObject", is_in_graph: "IsInGraph", node_kind: "NodeKind" },
-        stored: ["thing_id", "label", "kind", "sort_order", "portrait", "sub_class_of", "disjoint_with", "is_carried", "is_out_of_ontology", "badge"],
+    { name: "Things", file: "things", rulebookRows: 21, fields: thingsFieldTypes,
+        columns: { thing_id: "ThingId", label: "Label", kind: "Kind", sort_order: "SortOrder", portrait: "Portrait", sub_class_of: "SubClassOf", disjoint_with: "DisjointWith", is_carried: "IsCarried", is_out_of_ontology: "IsOutOfOntology", badge: "Badge", closed_properties: "ClosedProperties", portrait_name: "PortraitName", portrait_page: "PortraitPage", portrait_image: "PortraitImage", name: "Name", node_key: "NodeKey", count_of_children: "CountOfChildren", count_of_grandchildren: "CountOfGrandchildren", count_of_descendants: "CountOfDescendants", count_as_place: "CountAsPlace", count_as_subject: "CountAsSubject", count_as_object: "CountAsObject", is_in_graph: "IsInGraph", node_kind: "NodeKind" },
+        stored: ["thing_id", "label", "kind", "sort_order", "portrait", "sub_class_of", "disjoint_with", "is_carried", "is_out_of_ontology", "badge", "closed_properties"],
         compute: (row) => computeThings(row),
         calcs: [
             { field: "name", deps: ["label"], run: (tc) => calcGuard(tc, thingsFieldTypes, "name", () => { tc.name = calcThingsName(tc); }) },
@@ -2003,7 +2057,7 @@ export const erbTables = [
             { field: "count_as_subject", op: "SUM", table: "statements", target: "holds_unit", criteria: [{ range: "subject", kind: "field", field: "thing_id" }] },
             { field: "count_as_object", op: "SUM", table: "statements", target: "holds_unit", criteria: [{ range: "object_thing", kind: "field", field: "thing_id" }] },
         ] },
-    { name: "Portraits", file: "portraits", rulebookRows: 18, fields: portraitsFieldTypes,
+    { name: "Portraits", file: "portraits", rulebookRows: 22, fields: portraitsFieldTypes,
         columns: { portrait_id: "PortraitId", display_name: "DisplayName", page: "Page", image: "Image", sort_order: "SortOrder", name: "Name" },
         stored: ["portrait_id", "display_name", "page", "image", "sort_order"],
         compute: (row) => computePortraits(row),
@@ -2012,7 +2066,7 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "PortraitAliases", file: "portrait_aliases", rulebookRows: 37, fields: portraitAliasesFieldTypes,
+    { name: "PortraitAliases", file: "portrait_aliases", rulebookRows: 45, fields: portraitAliasesFieldTypes,
         columns: { portrait_alias_id: "PortraitAliasId", portrait: "Portrait", name: "Name" },
         stored: ["portrait_alias_id", "portrait"],
         compute: (row) => computePortraitAliases(row),
@@ -2021,34 +2075,36 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "Properties", file: "properties", rulebookRows: 17, fields: propertiesFieldTypes,
-        columns: { property_id: "PropertyId", label: "Label", property_kind: "PropertyKind", datatype: "Datatype", is_user_addable: "IsUserAddable", has_one_current_value: "HasOneCurrentValue", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_out_of_ontology: "IsOutOfOntology", is_carried: "IsCarried", pick_group: "PickGroup", inverse_wording: "InverseWording", lineage: "Lineage", domain_class: "DomainClass", range_class: "RangeClass", sort_order: "SortOrder", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", value_formula: "ValueFormula", is_a_working: "IsAWorking", name: "Name" },
+    { name: "Properties", file: "properties", rulebookRows: 24, fields: propertiesFieldTypes,
+        columns: { property_id: "PropertyId", label: "Label", property_kind: "PropertyKind", datatype: "Datatype", is_user_addable: "IsUserAddable", has_one_current_value: "HasOneCurrentValue", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_out_of_ontology: "IsOutOfOntology", is_carried: "IsCarried", pick_group: "PickGroup", inverse_wording: "InverseWording", lineage: "Lineage", domain_class: "DomainClass", range_class: "RangeClass", sort_order: "SortOrder", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", value_formula: "ValueFormula", is_a_working: "IsAWorking", name: "Name", count_of_stated_facts: "CountOfStatedFacts" },
         stored: ["property_id", "label", "property_kind", "datatype", "is_user_addable", "has_one_current_value", "is_symmetric", "is_transitive", "is_out_of_ontology", "is_carried", "pick_group", "inverse_wording", "lineage", "domain_class", "range_class", "sort_order", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "value_formula", "is_a_working"],
         compute: (row) => computeProperties(row),
         calcs: [
             { field: "name", deps: ["label"], run: (tc) => calcGuard(tc, propertiesFieldTypes, "name", () => { tc.name = calcPropertiesName(tc); }) },
         ],
         lookups: [],
-        aggregations: [] },
-    { name: "PropertyAxioms", file: "property_axioms", rulebookRows: 5, fields: propertyAxiomsFieldTypes,
-        columns: { property_axiom_id: "PropertyAxiomId", kind: "Kind", property: "Property", first: "First", second: "Second", through: "Through", is_carried: "IsCarried", name: "Name" },
-        stored: ["property_axiom_id", "kind", "property", "first", "second", "through", "is_carried"],
+        aggregations: [
+            { field: "count_of_stated_facts", op: "SUM", table: "statements", target: "on_record_unit", criteria: [{ range: "property", kind: "field", field: "property_id" }] },
+        ] },
+    { name: "PropertyAxioms", file: "property_axioms", rulebookRows: 12, fields: propertyAxiomsFieldTypes,
+        columns: { property_axiom_id: "PropertyAxiomId", kind: "Kind", property: "Property", first: "First", second: "Second", through: "Through", from: "From", is_carried: "IsCarried", name: "Name" },
+        stored: ["property_axiom_id", "kind", "property", "first", "second", "through", "from", "is_carried"],
         compute: (row) => computePropertyAxioms(row),
         calcs: [
             { field: "name", deps: ["property_axiom_id"], run: (tc) => calcGuard(tc, propertyAxiomsFieldTypes, "name", () => { tc.name = calcPropertyAxiomsName(tc); }) },
         ],
         lookups: [],
         aggregations: [] },
-    { name: "ClassDefinitions", file: "class_definitions", rulebookRows: 3, fields: classDefinitionsFieldTypes,
-        columns: { class_definition_id: "ClassDefinitionId", label: "Label", meaning: "Meaning", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", min_count: "MinCount", min_count_from: "MinCountFrom", on_class: "OnClass", max_count: "MaxCount", is_closed_world: "IsClosedWorld", compare_value: "CompareValue", compare_op: "CompareOp", compare_to_value: "CompareToValue", not_in: "NotIn", switch_field: "SwitchField", badge: "Badge", pick_group: "PickGroup", is_carried: "IsCarried", sort_order: "SortOrder", name: "Name" },
-        stored: ["class_definition_id", "label", "meaning", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "min_count", "min_count_from", "on_class", "max_count", "is_closed_world", "compare_value", "compare_op", "compare_to_value", "not_in", "switch_field", "badge", "pick_group", "is_carried", "sort_order"],
+    { name: "ClassDefinitions", file: "class_definitions", rulebookRows: 7, fields: classDefinitionsFieldTypes,
+        columns: { class_definition_id: "ClassDefinitionId", label: "Label", meaning: "Meaning", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", min_count: "MinCount", min_count_from: "MinCountFrom", on_class: "OnClass", max_count: "MaxCount", is_closed_world: "IsClosedWorld", compare_value: "CompareValue", compare_op: "CompareOp", compare_to_value: "CompareToValue", not_in: "NotIn", union_of: "UnionOf", all_values_from: "AllValuesFrom", switch_field: "SwitchField", badge: "Badge", pick_group: "PickGroup", is_carried: "IsCarried", sort_order: "SortOrder", name: "Name" },
+        stored: ["class_definition_id", "label", "meaning", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "min_count", "min_count_from", "on_class", "max_count", "is_closed_world", "compare_value", "compare_op", "compare_to_value", "not_in", "union_of", "all_values_from", "switch_field", "badge", "pick_group", "is_carried", "sort_order"],
         compute: (row) => computeClassDefinitions(row),
         calcs: [
             { field: "name", deps: ["class_definition_id"], run: (tc) => calcGuard(tc, classDefinitionsFieldTypes, "name", () => { tc.name = calcClassDefinitionsName(tc); }) },
         ],
         lookups: [],
         aggregations: [] },
-    { name: "PickGroups", file: "pick_groups", rulebookRows: 4, fields: pickGroupsFieldTypes,
+    { name: "PickGroups", file: "pick_groups", rulebookRows: 5, fields: pickGroupsFieldTypes,
         columns: { pick_group_id: "PickGroupId", label: "Label", description: "Description", sort_order: "SortOrder", name: "Name" },
         stored: ["pick_group_id", "label", "description", "sort_order"],
         compute: (row) => computePickGroups(row),
@@ -2066,8 +2122,8 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "Statements", file: "statements", rulebookRows: 808, fields: statementsFieldTypes,
-        columns: { statement_id: "StatementId", graph: "Graph", subject: "Subject", property: "Property", object_thing: "ObjectThing", object_value: "ObjectValue", is_listed: "IsListed", is_built_in: "IsBuiltIn", is_detail: "IsDetail", is_stated: "IsStated", activation_seq: "ActivationSeq", sort_order: "SortOrder", subject_label: "SubjectLabel", property_label: "PropertyLabel", object_label: "ObjectLabel", property_datatype: "PropertyDatatype", property_has_one_current_value: "PropertyHasOneCurrentValue", property_is_out_of_ontology: "PropertyIsOutOfOntology", property_domain_class: "PropertyDomainClass", property_range_class: "PropertyRangeClass", literal_quote: "LiteralQuote", literal_type_marker: "LiteralTypeMarker", built_in_source_text: "BuiltInSourceText", user_source_text: "UserSourceText", next_fact_sort_order: "NextFactSortOrder", is_literal: "IsLiteral", object_text: "ObjectText", name: "Name", words: "Words", source: "Source", subject_property_key: "SubjectPropertyKey", latest_sibling_activation_seq: "LatestSiblingActivationSeq", is_in_effect_when_stated: "IsInEffectWhenStated", is_in_effect: "IsInEffect", listed_unit: "ListedUnit", in_effect_unit: "InEffectUnit", listed_off_unit: "ListedOffUnit", is_next_to_add: "IsNextToAdd", count_of_firings_in_round1: "CountOfFiringsInRound1", holds_after_round1: "HoldsAfterRound1", count_of_firings_in_round2: "CountOfFiringsInRound2", holds_after_round2: "HoldsAfterRound2", count_of_firings_in_round3: "CountOfFiringsInRound3", holds: "Holds", is_conclusion: "IsConclusion", holds_unit: "HoldsUnit", conclusion_unit: "ConclusionUnit", concluded_round: "ConcludedRound", ancestor_unit: "AncestorUnit", parent_unit: "ParentUnit", grandparent_unit: "GrandparentUnit", place_unit: "PlaceUnit", first_round_one_order_key: "FirstRoundOneOrderKey", snap_position: "SnapPosition", first_fired_order_key: "FirstFiredOrderKey", subject_node_key: "SubjectNodeKey", object_node_key: "ObjectNodeKey", object_thing_node_kind: "ObjectThingNodeKind", object_node_kind: "ObjectNodeKind", object_value_node_label: "ObjectValueNodeLabel", count_of_violations_as_first: "CountOfViolationsAsFirst", count_of_violations_as_second: "CountOfViolationsAsSecond", is_in_contradiction: "IsInContradiction", count_of_pending_firings: "CountOfPendingFirings", pending_unit: "PendingUnit" },
+    { name: "Statements", file: "statements", rulebookRows: 1336, fields: statementsFieldTypes,
+        columns: { statement_id: "StatementId", graph: "Graph", subject: "Subject", property: "Property", object_thing: "ObjectThing", object_value: "ObjectValue", is_listed: "IsListed", is_built_in: "IsBuiltIn", is_detail: "IsDetail", is_stated: "IsStated", activation_seq: "ActivationSeq", sort_order: "SortOrder", subject_label: "SubjectLabel", property_label: "PropertyLabel", object_label: "ObjectLabel", property_datatype: "PropertyDatatype", property_has_one_current_value: "PropertyHasOneCurrentValue", property_is_out_of_ontology: "PropertyIsOutOfOntology", property_domain_class: "PropertyDomainClass", property_range_class: "PropertyRangeClass", literal_quote: "LiteralQuote", literal_type_marker: "LiteralTypeMarker", built_in_source_text: "BuiltInSourceText", user_source_text: "UserSourceText", next_fact_sort_order: "NextFactSortOrder", is_literal: "IsLiteral", object_text: "ObjectText", name: "Name", words: "Words", source: "Source", subject_property_key: "SubjectPropertyKey", latest_sibling_activation_seq: "LatestSiblingActivationSeq", is_in_effect_when_stated: "IsInEffectWhenStated", is_in_effect: "IsInEffect", is_on_record: "IsOnRecord", on_record_unit: "OnRecordUnit", listed_unit: "ListedUnit", in_effect_unit: "InEffectUnit", listed_off_unit: "ListedOffUnit", is_next_to_add: "IsNextToAdd", count_of_firings_in_round1: "CountOfFiringsInRound1", holds_after_round1: "HoldsAfterRound1", count_of_firings_in_round2: "CountOfFiringsInRound2", holds_after_round2: "HoldsAfterRound2", count_of_firings_in_round3: "CountOfFiringsInRound3", holds: "Holds", is_conclusion: "IsConclusion", holds_unit: "HoldsUnit", conclusion_unit: "ConclusionUnit", concluded_round: "ConcludedRound", ancestor_unit: "AncestorUnit", parent_unit: "ParentUnit", grandparent_unit: "GrandparentUnit", place_unit: "PlaceUnit", house_number_value: "HouseNumberValue", first_round_one_order_key: "FirstRoundOneOrderKey", snap_position: "SnapPosition", first_fired_order_key: "FirstFiredOrderKey", subject_node_key: "SubjectNodeKey", object_node_key: "ObjectNodeKey", object_thing_node_kind: "ObjectThingNodeKind", object_node_kind: "ObjectNodeKind", object_value_node_label: "ObjectValueNodeLabel", count_of_violations_as_first: "CountOfViolationsAsFirst", count_of_violations_as_second: "CountOfViolationsAsSecond", is_in_contradiction: "IsInContradiction", count_of_pending_firings: "CountOfPendingFirings", pending_unit: "PendingUnit" },
         stored: ["statement_id", "graph", "subject", "property", "object_thing", "object_value", "is_listed", "is_built_in", "is_detail", "is_stated", "activation_seq", "sort_order"],
         compute: (row) => computeStatements(row),
         calcs: [
@@ -2085,11 +2141,13 @@ export const erbTables = [
             { field: "is_in_contradiction", deps: ["count_of_violations_as_first", "count_of_violations_as_second"], run: (tc) => calcGuard(tc, statementsFieldTypes, "is_in_contradiction", () => { tc.is_in_contradiction = calcStatementsIsInContradiction(tc); }) },
             { field: "pending_unit", deps: ["count_of_pending_firings"], run: (tc) => calcGuard(tc, statementsFieldTypes, "pending_unit", () => { tc.pending_unit = calcStatementsPendingUnit(tc); }) },
             { field: "name", deps: ["subject_label", "property_label", "object_text"], run: (tc) => calcGuard(tc, statementsFieldTypes, "name", () => { tc.name = calcStatementsName(tc); }) },
+            { field: "is_on_record", deps: ["is_stated", "is_in_effect_when_stated"], run: (tc) => calcGuard(tc, statementsFieldTypes, "is_on_record", () => { tc.is_on_record = calcStatementsIsOnRecord(tc); }) },
             { field: "in_effect_unit", deps: ["is_in_effect"], run: (tc) => calcGuard(tc, statementsFieldTypes, "in_effect_unit", () => { tc.in_effect_unit = calcStatementsInEffectUnit(tc); }) },
             { field: "listed_off_unit", deps: ["is_listed", "is_in_effect"], run: (tc) => calcGuard(tc, statementsFieldTypes, "listed_off_unit", () => { tc.listed_off_unit = calcStatementsListedOffUnit(tc); }) },
             { field: "holds_after_round1", deps: ["is_in_effect", "count_of_firings_in_round1"], run: (tc) => calcGuard(tc, statementsFieldTypes, "holds_after_round1", () => { tc.holds_after_round1 = calcStatementsHoldsAfterRound1(tc); }) },
             { field: "holds_after_round2", deps: ["is_in_effect", "count_of_firings_in_round2"], run: (tc) => calcGuard(tc, statementsFieldTypes, "holds_after_round2", () => { tc.holds_after_round2 = calcStatementsHoldsAfterRound2(tc); }) },
             { field: "holds", deps: ["is_in_effect", "count_of_firings_in_round3"], run: (tc) => calcGuard(tc, statementsFieldTypes, "holds", () => { tc.holds = calcStatementsHolds(tc); }) },
+            { field: "on_record_unit", deps: ["is_on_record"], run: (tc) => calcGuard(tc, statementsFieldTypes, "on_record_unit", () => { tc.on_record_unit = calcStatementsOnRecordUnit(tc); }) },
             { field: "is_next_to_add", deps: ["listed_off_unit", "sort_order", "next_fact_sort_order"], run: (tc) => calcGuard(tc, statementsFieldTypes, "is_next_to_add", () => { tc.is_next_to_add = calcStatementsIsNextToAdd(tc); }) },
             { field: "is_conclusion", deps: ["holds", "is_in_effect"], run: (tc) => calcGuard(tc, statementsFieldTypes, "is_conclusion", () => { tc.is_conclusion = calcStatementsIsConclusion(tc); }) },
             { field: "holds_unit", deps: ["holds"], run: (tc) => calcGuard(tc, statementsFieldTypes, "holds_unit", () => { tc.holds_unit = calcStatementsHoldsUnit(tc); }) },
@@ -2098,6 +2156,7 @@ export const erbTables = [
             { field: "parent_unit", deps: ["holds", "property"], run: (tc) => calcGuard(tc, statementsFieldTypes, "parent_unit", () => { tc.parent_unit = calcStatementsParentUnit(tc); }) },
             { field: "grandparent_unit", deps: ["holds", "property"], run: (tc) => calcGuard(tc, statementsFieldTypes, "grandparent_unit", () => { tc.grandparent_unit = calcStatementsGrandparentUnit(tc); }) },
             { field: "place_unit", deps: ["holds", "property"], run: (tc) => calcGuard(tc, statementsFieldTypes, "place_unit", () => { tc.place_unit = calcStatementsPlaceUnit(tc); }) },
+            { field: "house_number_value", deps: ["property", "in_effect_unit", "object_value"], run: (tc) => calcGuard(tc, statementsFieldTypes, "house_number_value", () => { tc.house_number_value = calcStatementsHouseNumberValue(tc); }) },
             { field: "conclusion_unit", deps: ["is_conclusion"], run: (tc) => calcGuard(tc, statementsFieldTypes, "conclusion_unit", () => { tc.conclusion_unit = calcStatementsConclusionUnit(tc); }) },
             { field: "snap_position", deps: ["is_in_effect", "sort_order", "first_round_one_order_key", "holds", "concluded_round"], run: (tc) => calcGuard(tc, statementsFieldTypes, "snap_position", () => { tc.snap_position = calcStatementsSnapPosition(tc); }) },
         ],
@@ -2129,7 +2188,7 @@ export const erbTables = [
             { field: "count_of_violations_as_second", op: "SUM", table: "disjoint_checks", target: "violation_unit", criteria: [{ range: "second", kind: "field", field: "statement_id" }] },
             { field: "count_of_pending_firings", op: "SUM", table: "firings", target: "pending_unit", criteria: [{ range: "target", kind: "field", field: "statement_id" }] },
         ] },
-    { name: "Firings", file: "firings", rulebookRows: 2738, fields: firingsFieldTypes,
+    { name: "Firings", file: "firings", rulebookRows: 3872, fields: firingsFieldTypes,
         columns: { firing_id: "FiringId", kind: "Kind", rule: "Rule", target: "Target", first: "First", second: "Second", rule_enabled: "RuleEnabled", kind_wording: "KindWording", kind_sort_order: "KindSortOrder", target_subject_label: "TargetSubjectLabel", target_property_label: "TargetPropertyLabel", target_object_text: "TargetObjectText", target_is_conclusion: "TargetIsConclusion", target_subject_node_key: "TargetSubjectNodeKey", target_object_node_key: "TargetObjectNodeKey", target_first_fired_order_key: "TargetFirstFiredOrderKey", first_words: "FirstWords", second_words: "SecondWords", first_is_in_effect: "FirstIsInEffect", first_property: "FirstProperty", first_property_domain_class: "FirstPropertyDomainClass", first_property_range_class: "FirstPropertyRangeClass", first_sort_order: "FirstSortOrder", second_is_in_effect: "SecondIsInEffect", first_holds_after_round1: "FirstHoldsAfterRound1", second_holds_after_round1: "SecondHoldsAfterRound1", first_holds_after_round2: "FirstHoldsAfterRound2", second_holds_after_round2: "SecondHoldsAfterRound2", first_holds: "FirstHolds", second_holds: "SecondHolds", target_holds: "TargetHolds", target_property: "TargetProperty", target_property_is_out_of_ontology: "TargetPropertyIsOutOfOntology", applies: "Applies", first_snap_position: "FirstSnapPosition", second_snap_position: "SecondSnapPosition", fired_in_round1_unit: "FiredInRound1Unit", fired_in_round2_unit: "FiredInRound2Unit", fired_in_round3_unit: "FiredInRound3Unit", round_one_single_fired_unit: "RoundOneSingleFiredUnit", round_one_order_key: "RoundOneOrderKey", pending_unit: "PendingUnit", fired_unit: "FiredUnit", round: "Round", order_key: "OrderKey", is_chosen: "IsChosen", card_text: "CardText", name: "Name" },
         stored: ["firing_id", "kind", "rule", "target", "first", "second"],
         compute: (row) => computeFirings(row),
@@ -2180,14 +2239,15 @@ export const erbTables = [
             { field: "second_snap_position", target: "statements", ret: "snap_position", key: "second", match: "statement_id" },
         ],
         aggregations: [] },
-    { name: "DisjointChecks", file: "disjoint_checks", rulebookRows: 90, fields: disjointChecksFieldTypes,
-        columns: { disjoint_check_id: "DisjointCheckId", graph: "Graph", rule: "Rule", first: "First", second: "Second", rule_enabled: "RuleEnabled", first_holds: "FirstHolds", second_holds: "SecondHolds", subject_label: "SubjectLabel", object_label: "ObjectLabel", violation_unit: "ViolationUnit", alarm_text: "AlarmText", name: "Name" },
+    { name: "DisjointChecks", file: "disjoint_checks", rulebookRows: 99, fields: disjointChecksFieldTypes,
+        columns: { disjoint_check_id: "DisjointCheckId", graph: "Graph", rule: "Rule", first: "First", second: "Second", rule_enabled: "RuleEnabled", first_holds: "FirstHolds", second_holds: "SecondHolds", subject_label: "SubjectLabel", object_label: "ObjectLabel", second_object_label: "SecondObjectLabel", first_property: "FirstProperty", second_property: "SecondProperty", is_about_classes: "IsAboutClasses", violation_unit: "ViolationUnit", alarm_text: "AlarmText", name: "Name" },
         stored: ["disjoint_check_id", "graph", "rule", "first", "second"],
         compute: (row) => computeDisjointChecks(row),
         calcs: [
+            { field: "is_about_classes", deps: ["first_property", "second_property"], run: (tc) => calcGuard(tc, disjointChecksFieldTypes, "is_about_classes", () => { tc.is_about_classes = calcDisjointChecksIsAboutClasses(tc); }) },
             { field: "violation_unit", deps: ["rule_enabled", "first_holds", "second_holds"], run: (tc) => calcGuard(tc, disjointChecksFieldTypes, "violation_unit", () => { tc.violation_unit = calcDisjointChecksViolationUnit(tc); }) },
             { field: "name", deps: ["disjoint_check_id"], run: (tc) => calcGuard(tc, disjointChecksFieldTypes, "name", () => { tc.name = calcDisjointChecksName(tc); }) },
-            { field: "alarm_text", deps: ["violation_unit", "subject_label", "object_label"], run: (tc) => calcGuard(tc, disjointChecksFieldTypes, "alarm_text", () => { tc.alarm_text = calcDisjointChecksAlarmText(tc); }) },
+            { field: "alarm_text", deps: ["violation_unit", "is_about_classes", "subject_label", "object_label", "second_object_label"], run: (tc) => calcGuard(tc, disjointChecksFieldTypes, "alarm_text", () => { tc.alarm_text = calcDisjointChecksAlarmText(tc); }) },
         ],
         lookups: [
             { field: "rule_enabled", target: "rules", ret: "is_enabled", key: "rule", match: "rule_id" },
@@ -2195,6 +2255,9 @@ export const erbTables = [
             { field: "second_holds", target: "statements", ret: "holds", key: "second", match: "statement_id" },
             { field: "subject_label", target: "statements", ret: "subject_label", key: "first", match: "statement_id" },
             { field: "object_label", target: "statements", ret: "object_label", key: "first", match: "statement_id" },
+            { field: "second_object_label", target: "statements", ret: "object_label", key: "second", match: "statement_id" },
+            { field: "first_property", target: "statements", ret: "property", key: "first", match: "statement_id" },
+            { field: "second_property", target: "statements", ret: "property", key: "second", match: "statement_id" },
         ],
         aggregations: [] },
     { name: "Vocabularies", file: "vocabularies", rulebookRows: 3, fields: vocabulariesFieldTypes,
@@ -2294,7 +2357,7 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "PageTexts", file: "page_texts", rulebookRows: 627, fields: pageTextsFieldTypes,
+    { name: "PageTexts", file: "page_texts", rulebookRows: 732, fields: pageTextsFieldTypes,
         columns: { page_text_id: "PageTextId", text: "Text", name: "Name" },
         stored: ["page_text_id", "text"],
         compute: (row) => computePageTexts(row),
@@ -2303,7 +2366,7 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "WorldTexts", file: "world_texts", rulebookRows: 678, fields: worldTextsFieldTypes,
+    { name: "WorldTexts", file: "world_texts", rulebookRows: 1022, fields: worldTextsFieldTypes,
         columns: { world_text_id: "WorldTextId", text: "Text", name: "Name" },
         stored: ["world_text_id", "text"],
         compute: (row) => computeWorldTexts(row),
@@ -2357,7 +2420,7 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "WorldTemplates", file: "world_templates", rulebookRows: 17, fields: worldTemplatesFieldTypes,
+    { name: "WorldTemplates", file: "world_templates", rulebookRows: 21, fields: worldTemplatesFieldTypes,
         columns: { world_template_id: "WorldTemplateId", label: "Label", description: "Description", file: "File", is_default: "IsDefault", is_random: "IsRandom", sort_order: "SortOrder", world_type: "WorldType", name: "Name" },
         stored: ["world_template_id", "label", "description", "file", "is_default", "is_random", "sort_order", "world_type"],
         compute: (row) => computeWorldTemplates(row),

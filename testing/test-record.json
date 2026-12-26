@@ -63,6 +63,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/brand-reads-on-every-band.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/build-says-when-it-did-not-run.test.mjs": {
    "green": true,
    "seconds": 0,
@@ -98,6 +105,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/card-departs-in-minutes.test.mjs": {
+   "green": true,
+   "seconds": 7,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/card-derived-value.test.mjs": {
    "green": true,
    "seconds": 7,
@@ -109,6 +123,13 @@
    "green": true,
    "seconds": 10,
    "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/card-field-is-stated-on-enter.test.mjs": {
+   "green": true,
+   "seconds": 25,
+   "pass": 1,
    "fail": 0,
    "skipped": 0
   },
@@ -182,6 +203,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/catalog-keeps-up-with-the-platform.test.mjs": {
+   "green": true,
+   "seconds": 7,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/catalog-undrawn-widget.test.mjs": {
    "green": true,
    "seconds": 2,
@@ -193,6 +221,41 @@
    "green": true,
    "seconds": 2,
    "pass": 5,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/class-tree-visualizer.test.mjs": {
+   "green": true,
+   "seconds": 12,
+   "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/compare-decides-in-the-pages-order.test.mjs": {
+   "green": true,
+   "seconds": 9,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/compare-houses.test.mjs": {
+   "green": true,
+   "seconds": 10,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/compare-page.test.mjs": {
+   "green": true,
+   "seconds": 9,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/compare-versions.test.mjs": {
+   "green": true,
+   "seconds": 32,
+   "pass": 3,
    "fail": 0,
    "skipped": 0
   },
@@ -217,6 +280,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/concluded-by-rules-on.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/concluded-icons.test.mjs": {
    "green": true,
    "seconds": 48,
@@ -228,6 +298,13 @@
    "green": true,
    "seconds": 31,
    "pass": 6,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/copy-image-frees-disk.test.mjs": {
+   "green": true,
+   "seconds": 1,
+   "pass": 2,
    "fail": 0,
    "skipped": 0
   },
@@ -270,6 +347,13 @@
    "green": true,
    "seconds": 24,
    "pass": 8,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/drop-says-the-worlds-words.test.mjs": {
+   "green": true,
+   "seconds": 6,
+   "pass": 1,
    "fail": 0,
    "skipped": 0
   },
@@ -346,6 +430,13 @@
   "testing/app/facts-list-counts-down.test.mjs": {
    "green": true,
    "seconds": 8,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-board-explainer.test.mjs": {
+   "green": true,
+   "seconds": 5,
    "pass": 1,
    "fail": 0,
    "skipped": 0
@@ -616,6 +707,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/garage-bay.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/garage-closed.test.mjs": {
    "green": true,
    "seconds": 7,
@@ -728,6 +826,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/grow-world.test.mjs": {
+   "green": true,
+   "seconds": 14,
+   "pass": 6,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/hand-over-rolls-back-catalog.test.mjs": {
    "green": true,
    "seconds": 2,
@@ -744,7 +849,7 @@
   },
   "testing/app/hermit-anywhere.test.mjs": {
    "green": true,
-   "seconds": 4,
+   "seconds": 17,
    "pass": 1,
    "fail": 0,
    "skipped": 0
@@ -777,10 +882,24 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/house-says-what-follows.test.mjs": {
+   "green": true,
+   "seconds": 10,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/join-new-by-name.test.mjs": {
    "green": true,
    "seconds": 6,
    "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/kitchen-call-says-facts.test.mjs": {
+   "green": true,
+   "seconds": 20,
+   "pass": 2,
    "fail": 0,
    "skipped": 0
   },
@@ -828,8 +947,8 @@
   },
   "testing/app/kitchen-warning-and-call.test.mjs": {
    "green": true,
-   "seconds": 38,
-   "pass": 1,
+   "seconds": 61,
+   "pass": 4,
    "fail": 0,
    "skipped": 0
   },
@@ -885,6 +1004,13 @@
   "testing/app/lists-follow-the-pick.test.mjs": {
    "green": true,
    "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/moments-as-a-person-reads-them.test.mjs": {
+   "green": true,
+   "seconds": 13,
    "pass": 1,
    "fail": 0,
    "skipped": 0
@@ -966,6 +1092,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/owl-self-links.test.mjs": {
+   "green": true,
+   "seconds": 39,
+   "pass": 5,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/owl.test.mjs": {
    "green": true,
    "seconds": 10,
@@ -977,6 +1110,34 @@
    "green": true,
    "seconds": 23,
    "pass": 8,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/pizza-bites-engines-and-hermit.test.mjs": {
+   "green": true,
+   "seconds": 38,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/pizza-bites.test.mjs": {
+   "green": true,
+   "seconds": 20,
+   "pass": 5,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/pizza-engines-and-hermit.test.mjs": {
+   "green": true,
+   "seconds": 85,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/pizzeria-visualizer.test.mjs": {
+   "green": true,
+   "seconds": 29,
+   "pass": 5,
    "fail": 0,
    "skipped": 0
   },
@@ -1029,6 +1190,27 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/python-files-shadow-nothing.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/railway-hill-station-platform.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/railway-lake-on-hills.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/railway-time-left.test.mjs": {
    "green": true,
    "seconds": 36,
@@ -1047,6 +1229,20 @@
    "green": true,
    "seconds": 0,
    "pass": 9,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/results-figures.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/results-written-when-asked.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 2,
    "fail": 0,
    "skipped": 0
   },
@@ -1082,6 +1278,13 @@
    "green": true,
    "seconds": 2,
    "pass": 5,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/run-all-verdict.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 3,
    "fail": 0,
    "skipped": 0
   },
@@ -1134,6 +1337,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/stated-list-holds-what-is-not-drawn.test.mjs": {
+   "green": true,
+   "seconds": 7,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/statement-edit.test.mjs": {
    "green": true,
    "seconds": 1,
@@ -1180,6 +1390,13 @@
    "green": true,
    "seconds": 4,
    "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/street-homes-are-the-worlds.test.mjs": {
+   "green": true,
+   "seconds": 23,
+   "pass": 8,
    "fail": 0,
    "skipped": 0
   },
@@ -1253,6 +1470,20 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/tables-cell-shows-its-value.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/tables-no-column-fragment.test.mjs": {
+   "green": true,
+   "seconds": 6,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/take-versions.test.mjs": {
    "green": true,
    "seconds": 5,
@@ -1271,6 +1502,13 @@
    "green": true,
    "seconds": 2,
    "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/test-database-per-build.test.mjs": {
+   "green": true,
+   "seconds": 7,
+   "pass": 2,
    "fail": 0,
    "skipped": 0
   },
@@ -1351,6 +1589,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/town-hall-values-name-their-class.test.mjs": {
+   "green": true,
+   "seconds": 8,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/town-hall-visualizer.test.mjs": {
    "green": true,
    "seconds": 35,
@@ -1386,9 +1631,30 @@
    "fail": 0,
    "skipped": 0
   },
-  "testing/app/version-schools.test.mjs": {
+  "testing/app/validator-answer.test.mjs": {
    "green": true,
-   "seconds": 4,
+   "seconds": 78,
+   "pass": 9,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/validator-page.test.mjs": {
+   "green": true,
+   "seconds": 47,
+   "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/valley-waiting-list.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/version-says-its-own-words.test.mjs": {
+   "green": true,
+   "seconds": 6,
    "pass": 2,
    "fail": 0,
    "skipped": 0
@@ -1456,6 +1722,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/witness-survives-a-look.test.mjs": {
+   "green": true,
+   "seconds": 6,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/words-from-file.test.mjs": {
    "green": true,
    "seconds": 1,
@@ -1481,6 +1754,13 @@
    "green": true,
    "seconds": 7,
    "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/workflow-times.test.mjs": {
+   "green": true,
+   "seconds": 6,
+   "pass": 1,
    "fail": 0,
    "skipped": 0
   },
@@ -1530,6 +1810,13 @@
    "green": true,
    "seconds": 5,
    "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/world-changes-across-pages.test.mjs": {
+   "green": true,
+   "seconds": 9,
+   "pass": 1,
    "fail": 0,
    "skipped": 0
   },
@@ -1610,6 +1897,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/tables/class-expressions.test.mjs": {
+   "green": true,
+   "seconds": 160,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/tables/explainer-part-is-whole.test.mjs": {
    "green": true,
    "seconds": 2,
@@ -1618,6 +1912,13 @@
    "skipped": 0
   },
   "testing/tables/made-again-after-a-publish.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/tables/postgres-part-is-shared.test.mjs": {
    "green": true,
    "seconds": 0,
    "pass": 1,

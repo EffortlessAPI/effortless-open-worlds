@@ -12,7 +12,7 @@ import { ws, engines, explainer, runningEngine, fill } from '../core/rows.mjs';
 import { first, route, layHere, savedAfter, rowsNow } from '../core/state.mjs';
 import { signIn, people } from './door.mjs';
 import { BOOT_STEPS } from './explainer.mjs';
-import { saysOfSchools, changedSince, partTables } from './versions.mjs';
+import { saysOf, sinceOf, partTables } from './versions.mjs';
 import { fullRows, WORLDS_DIR, WORLD_KEY, builtIns, builtInRows, worldFileOf, savedCatalog, fromCatalog, viewsSaid, worldViews } from './views.mjs';
 
 // ------------------------------------------------------------------ the front: people, their worlds, and a house opened in a copy of its own (notes/service-plan.md)
@@ -150,7 +150,8 @@ app.get('/api/home', route(async (req) => {
   const who = whoIs(req);
   await ensureStarter(who);
   const worlds = await people.worldsOf(who.id), templates = await people.templates();
-  const say = async (h) => ({ ...h, ...(await saysOfSchools(() => people.rowsOf(h.key).then(fullRows), h.hash)) });
+  const rowsOfHouse = (h) => () => people.rowsOf(h.key).then(fullRows);
+  const say = async (h) => ({ ...h, ...(await saysOf(rowsOfHouse(h), h.hash)) });
   // Each card shows the world's own picture (owner, 2026-12-20): the one its file states (its __meta__ row world-picture), else its type's, from the catalog.
   const pictureOf = (spec, type, id) => fromCatalog((file) => portraitImage(spec ?? typePicture(ws, WORLDS_DIR, type, { file }), id));
   // ... and so does each house of the person's own worlds (owner, 2026-12-20: "We also need to use that world logo in the world instance"): the picture
@@ -167,13 +168,14 @@ app.get('/api/home', route(async (req) => {
   };
   const houses = [];
   for (const h of await people.housesOf(who.id)) houses.push({ ...(await say(h)), picture: await pictureOfHouse(h) });
-  for (const h of houses) { const was = houses.find((o) => o.world === h.world && o.number === h.baseNumber && o !== h); if (was) h.since = changedSince(h, was); }
+  // (what each house changed since the one it was saved from, in its world's own words; `key` is that house, for the comparison of the two)
+  for (const h of houses) { const was = houses.find((o) => o.world === h.world && o.number === h.baseNumber && o !== h); if (was) h.since = { ...(await sinceOf({ rows: rowsOfHouse(h), hash: h.hash }, { rows: rowsOfHouse(was), hash: was.hash, number: was.number })), key: was.key }; }
   // What a new world can start from: the worlds this build ships with. A world that begins by chance says only what it is (who is in it is not known yet).
   const offered = [];
   for (const t of builtIns()) {
     const rows = t.isRandom ? null : builtInRows(t);
     offered.push({ key: WORLD_KEY + t.id, name: t.label, description: t.description, builtIn: true, isDefault: t.isDefault, isRandom: t.isRandom, engine: engines.defaultId(),
-      picture: await pictureOf(t.read().picture, t.worldType, t.id), ...(rows ? await saysOfSchools(rows, contentHash(ws.hub, rows)) : {}) });
+      picture: await pictureOf(t.read().picture, t.worldType, t.id), ...(rows ? await saysOf(rows, contentHash(ws.hub, rows)) : {}) });
   }
   // ... and every world of an admin at its newest version (owner, 2026-12-15), after the built-in ones.
   for (const t of templates) {
@@ -370,4 +372,4 @@ app.post('/api/copies/:id/close', route(async (req) => {
 if (copies) onShutdown('the copies', () => copies.closeAll(), { left: () => `copies not closed: ${copies.unfinished().join(', ')}` });
 }
 
-export { frontOf };
+export { frontOf, whoIs, houseFor, houseAt, slugOfWorld };

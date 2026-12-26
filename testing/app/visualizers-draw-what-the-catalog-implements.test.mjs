@@ -11,6 +11,8 @@ import { kitchenPlan } from '../../app/public/kitchen/plan.js';
 import { townHallPlan } from '../../app/public/town-hall/plan.js';
 import { familyMapPlan } from '../../app/public/family-map/plan.js';
 import { familyTreePlan } from '../../app/public/family-tree/plan.js';
+import { pizzeriaPlan } from '../../app/public/pizzeria/plan.js';
+import { classTreePlan } from '../../app/public/class-tree/plan.js';
 import { readWorld } from '../../app/public/workflow/read.js';
 
 const PORT = 43456;
@@ -23,6 +25,9 @@ const PICTURES = [
   { visualizer: 'FamilyMap', template: 'linden-family', plan: familyMapPlan },
   { visualizer: 'FamilyTree', template: 'linden-family', plan: familyTreePlan },
   { visualizer: 'Workflow', template: 'brake-job', plan: readWorld },
+  { visualizer: 'Pizzeria', template: 'open-crust', plan: pizzeriaPlan },
+  { visualizer: 'Pizzeria', template: 'pizza-bites', plan: pizzeriaPlan },      // (the rope crust, the guests, the promised time: each left out in turn)
+  { visualizer: 'ClassTree', template: 'open-crust', plan: classTreePlan },
 ];
 function visitor(origin) {
   let cookie = null;

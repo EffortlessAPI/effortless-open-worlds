@@ -24,13 +24,14 @@ test('the address plate, the juggler\'s hat and balls, the student\'s cap, the B
     assert.equal(await page.run(`document.querySelectorAll('.house > title').length`), 0, 'the house itself has no hover');
     // the juggler: the hat and the balls, each its own
     const jug = [...await texts('.person .clown'), ...await texts('.person .balls')];
-    assert.ok(jug.length >= 2 && jug.every((t) => t.facts.includes('is juggler: true') && /juggle/.test(t.lead)), `the hat and the balls say why: ${JSON.stringify(jug)}`);
+    // (why is the world's: they are of its class Juggler, by its label; 2026-12-25, it was the page's own "is juggler: true")
+    assert.ok(jug.length >= 2 && jug.every((t) => t.facts.includes('Juggler') && /juggle/.test(t.lead)), `the hat and the balls say why: ${JSON.stringify(jug)}`);
     // a juggler wears the balls at the bottom left of the picture, a bus badge's other side
     const side = await page.run(`(() => { const b = document.querySelector('.person .juggle-badge'); if (!b) return null; const r = b.getBoundingClientRect(), ring = b.closest('.person').querySelector('.ring').getBoundingClientRect(); return { left: r.x + r.width / 2 < ring.x + ring.width / 2, below: r.y + r.height / 2 > ring.y + ring.height / 2 }; })()`);
     assert.deepEqual(side, { left: true, below: true }, 'the juggler wears the balls at the bottom left');
     // a student's cap
     const caps = await texts('.person .student-badge');
-    assert.ok(caps.length > 0 && caps.every((t) => /The world says so/.test(t.lead) && t.facts.includes('is a Student')), `the cap says why: ${JSON.stringify(caps)}`);
+    assert.ok(caps.length > 0 && caps.every((t) => /The world says they are a Student/.test(t.lead)), `the cap says why, without claiming a reason it did not read: ${JSON.stringify(caps)}`);
     assert.equal(await page.run(`document.querySelectorAll('.why-target title, .address-indicator title, .neon title, .fight title').length`), 0, 'none of them is a tooltip');
     // pointed at, the plate opens a popup of its own with an arrow to it, above or below it, and it goes when the pointer leaves
     const at = (sel, n = 0) => page.run(`(() => { const r = document.querySelectorAll(${JSON.stringify(sel)})[${n}].getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);

@@ -33,6 +33,13 @@ formulas decide which hold), and its ``Holds`` is "stated here, or made true by 
                a member of the class: the path also reads that (``MiddleIs<Class>``). Max is riding the Comet while his turn
                on it is a turn on the ride: has turn, then is a turn on, through RidingTurn. A class whose membership
                reads the chain's own head is refused by name.
+               A chain FROM a class (``ChainFrom``; rolification of the chain's start, ``( CSelf Q R )``) holds only
+               where the individual it begins at is a member of the class: the path reads that too (``StartIs<Class>``).
+               With a From, a chain may be ONE link (``ChainOf`` naming one property): ``P`` from ``Q``, from C, is
+               ``Q(a, b)`` where a is a C, a table ``<P>Paths`` of one row per ``Q`` row. A chain whose head is its
+               own second link (lives at: makes a home with, then lives at, from HasNoHomeStated) runs over its steps
+               with each step of the other link holding only from a member. Refused by name: a one-link chain with no
+               From, a From on a chain whose head is its own first link, a class whose membership reads the head.
   transitive   ``P`` over any number of links: the property's table holds a row for every pair a path can join (the
                closure of every link that could hold directly: stated here, or named by a row of another table), its
                direct links are ``HoldsDirectly``, and the rulebook's own ``closure`` field closes over them, to any
@@ -57,8 +64,34 @@ formulas decide which hold), and its ``Holds`` is "stated here, or made true by 
                on the ride is still riding and none of too short, too tall, no start time. Each of those is read as the
                rules conclude it here, over the facts in hand, and a member is one of whom none of them is concluded: a
                closed-world reading (an open world concludes nothing from a membership that is not said), so ``NotIn``
-               is allowed only with ``IsClosedWorld``, it is never written as OWL, and it needs something a member IS
+               is written with ``IsClosedWorld``, it is never written as OWL, and it needs something a member IS
                (``IntersectionOf`` or ``OnProperty``): a class of everything that is not of some classes is no class.
+  a union      a definition handed in as a row may say the classes a member is of AT LEAST ONE of (``UnionOf``, a list:
+               a vegetarian topping is a cheese topping or a vegetable topping; owl:unionOf). A member is whoever is
+               concluded to be of one of them.
+  only         ``AllValuesFrom`` with ``OnProperty``: every value the member has of the property is of the class
+               (owl:allValuesFrom: a vegetarian pizza has only vegetarian toppings). In an open world that is concluded
+               of an individual only when its values of the property are CLOSED: somebody stated that the values stated
+               are all there are (a closure, below). Then a member is one whose every value that holds is concluded to be
+               of the class; one with no value at all is a member too, as in OWL.
+  a closure    a statement about ONE individual and ONE property: the values stated of it are all it has
+               (``Individuals.<Property>IsClosed``, stored; in OWL the individual is typed ``p only {v1, v2}``, the
+               values stated). A value of a closed property that holds and that nobody stated is a contradiction
+               (``<Property>BreaksClosure``, a check of kind ``closure``), as it is to a reasoner told the names are
+               different things.
+  not (open world)  ``NotIn`` WITHOUT ``IsClosedWorld`` is OWL's complement (owl:complementOf): a member is one PROVEN
+               not to be of the class, never one of whom membership is merely not known. What proves it
+               (``NotIs<Class>``): being of a class that is disjoint with it or with a class it is a kind of; for a
+               defined class, failing its definition for certain: proven not of a class of its intersection, proven
+               of none of its union, having a value proven not of the class every value must be of (only), or, for
+               "some value of a class", every value proven not of it AND the property closed. A non-vegetarian pizza
+               is a pizza with a topping that is a meat, where meat is disjoint with every vegetarian topping.
+
+A class that can have no member (a kind of two classes that are disjoint, or defined as both) is listed in
+``ERBClassChecks`` (kind ``unsatisfiable``) with a yes/no field of the one Reasoning row and counted there
+(``CountOfUnsatisfiableClasses``): the ontology is still consistent, as a reasoner says, until something is stated to be one.
+The same table names, for each class some complement reads, the field that says who is PROVEN not to be one (kind
+``proven-not``): what an open world keeps apart from "not known to be one".
 
 A fact that holds and that nobody stated is a conclusion (``<Property>IsConcluded``, ``Is<Class>Concluded``). What must
 not hold is a check, and ``ERBCheckSources`` says where each is reported: two disjoint properties between the same two
@@ -148,6 +181,13 @@ MIRRORED = {"<": ">", "<=": ">=", ">": "<", ">=": "<=", "=": "="}
 COMPARISON = ("CompareValue", "CompareOp", "CompareToValue")
 # A definition that says the classes a member is NOT of (a closed-world complement, with IsClosedWorld): a list of classes.
 COMPLEMENT = "NotIn"
+# A definition that says the classes a member is of at least one of (owl:unionOf), and the class every value of its
+# property is of (owl:allValuesFrom, concluded where the individual's values of the property are closed).
+UNION, ONLY = "UnionOf", "AllValuesFrom"
+# A closure (the values stated of one individual's property are all it has): the role of its field of Individuals in
+# ERBFields (OntologyLabel names the property), and the column of an ontology-form rulebook's Things that states it.
+CLOSURE_ROLE, CLOSED = "closure", "ClosedProperties"
+CLASS_CHECKS = "ERBClassChecks"
 COMPARE_OPS = ("<", "<=", ">", ">=")
 COMPARE_WORDS = {"<": "less than", "<=": "at most", ">": "more than", ">=": "at least"}
 NUMBERS = ("integer", "number", "decimal", "float")
@@ -303,9 +343,14 @@ class _Source:
 
 
 class _Reasoning:
-    def __init__(self, rulebook: dict, self_links: bool, property_switches: bool = False, definitions=None, settings=None, clock=None):
+    def __init__(self, rulebook: dict, self_links: bool, property_switches: bool = False, definitions=None, settings=None, clock=None,
+                 closures=None):
         self.rb, self.self_links, self.property_switches = rulebook, self_links, property_switches
         self.given_definitions, self.settings = list(definitions or []), dict(settings or {})
+        self.given_closures = {str(i): list(props) for i, props in (closures or {}).items() if props}   # individual -> the properties closed of it
+        self.closed = {}                                                  # a property -> the field of Individuals that says its values are all stated
+        self.never_class, self.never_building = {}, []                    # class -> the field that says "proven not one" (None: nothing proves it)
+        self.unsatisfiable = []                                           # the classes that can have no member: rows of ERBClassChecks
         self.clock = dict(clock) if clock is not None else None          # the world's clock: its fields of the one Reasoning row
         self.derived = {}                                                 # a derived value's property -> {field, formula}
         self.tables, self.atoms, self.gaps, self.generated = {}, [], [], []     # generated: (table, field) added here
@@ -313,7 +358,8 @@ class _Reasoning:
         self.props, self.owner = {}, {}  # property -> its axioms; property -> the table that states it
         self.rules = defaultdict(list)   # property -> [(property it makes true, read backwards?, switch)]
         self.chains, self.transitive = {}, set()
-        self.through, self.middles = {}, []    # a chain's head -> the class it goes through; (paths table, class, field) to fill
+        self.through, self.middles = {}, []    # a chain's head -> the class it goes through; (paths table, head, class, field, key, kind) to fill
+        self.start = {}                  # a chain's head -> the class it is from (ChainFrom): the class its start is a member of
         self.linear = {}                 # a chain's head that is one of its own links -> (which link it is, the other link)
         self.domain, self.range = defaultdict(list), defaultdict(list)   # class -> properties
         self.classes, self.kinds = {}, defaultdict(set)                  # class -> its type field; class -> classes it is a kind of
@@ -385,15 +431,25 @@ class _Reasoning:
                 self.subproperty(p, m)
             if row.get("ChainOf"):
                 steps = _list(row["ChainOf"])
-                if len(steps) != 2:
-                    raise ReasoningError(f"{p} is a chain of {len(steps)} links ({row['ChainOf']}): a chain is two")
+                if len(steps) == 1 and not row.get("ChainFrom"):
+                    raise ReasoningError(f"{p} is a chain of one link ({row['ChainOf']}) from no class: a chain of one link holds "
+                                         "only from a member of a class (ChainFrom); without one it is a subproperty (SubPropertyOf)")
+                if len(steps) not in (1, 2):
+                    raise ReasoningError(f"{p} is a chain of {len(steps)} links ({row['ChainOf']}): a chain is two, or one from a class (ChainFrom)")
+                if len(steps) == 1 and row.get("ChainThrough"):
+                    raise ReasoningError(f"{p} is a chain of one link ({row['ChainOf']}) through the class {row['ChainThrough']} "
+                                         "(ChainThrough): a chain of one link has nothing between two links to go through")
                 for s in steps:
                     self.known(s, f"the chain of {p}")
                 self.chains[p] = tuple(steps)
                 if row.get("ChainThrough"):
                     self.through[p] = row["ChainThrough"]
+                if row.get("ChainFrom"):
+                    self.start[p] = row["ChainFrom"]
             elif row.get("ChainThrough"):
                 raise ReasoningError(f"{p} goes through the class {row['ChainThrough']} (ChainThrough) and is no chain (ChainOf)")
+            elif row.get("ChainFrom"):
+                raise ReasoningError(f"{p} is from the class {row['ChainFrom']} (ChainFrom) and is no chain (ChainOf)")
             if row.get("DomainClass"):
                 self.domain[row["DomainClass"]].append(p)
             if row.get("RangeClass"):
@@ -427,6 +483,9 @@ class _Reasoning:
         for head, c in sorted(self.through.items()):
             if c not in self.classes:
                 raise ReasoningError(f"The chain of {head} goes through the class {c}, which the ontology does not have")
+        for head, c in sorted(self.start.items()):
+            if c not in self.classes:
+                raise ReasoningError(f"The chain of {head} is from the class {c} (ChainFrom), which the ontology does not have")
         for prop, info in sorted(self.derived.items()):
             if info["domain"] and info["domain"] not in self.classes:
                 raise ReasoningError(f"The derived value {prop} is of the class {info['domain']} (its domain), which the ontology does not have")
@@ -547,13 +606,17 @@ class _Reasoning:
                 raise ReasoningError(f"A definition names no Class: {said}")
             if name in self.defined:
                 raise ReasoningError(f"{name} is defined twice: by the ontology and by a definition handed in")
-            for column in ("SomeValuesFrom", "OnClass"):
+            for column in ("SomeValuesFrom", "OnClass", ONLY):
                 if said.get(column) and said[column] not in self.classes and said[column] not in {d.get("Class") for d in self.given_definitions}:
                     raise ReasoningError(f"The definition of {name} names the class {said[column]} ({column}), which the ontology does not have")
-            for part in _list(said.get("IntersectionOf")):
-                if part not in self.classes and part not in {d.get("Class") for d in self.given_definitions}:
-                    raise ReasoningError(f"The definition of {name} names the class {part} (IntersectionOf), which the ontology does not have")
+            for column in ("IntersectionOf", UNION):
+                for part in _list(said.get(column)):
+                    if part == name:
+                        raise ReasoningError(f"The definition of {name} names {name} itself ({column})")
+                    if part not in self.classes and part not in {d.get("Class") for d in self.given_definitions}:
+                        raise ReasoningError(f"The definition of {name} names the class {part} ({column}), which the ontology does not have")
             on = said.get("OnProperty")
+            self.only(name, said)
             if on and on not in self.props and on not in self.value_props:
                 raise ReasoningError(f"The definition of {name} names the property {on}, which the ontology does not have")
             self.complement(name, said)
@@ -570,17 +633,33 @@ class _Reasoning:
                 self.classes[name] = {"field": None, "defined": False, "row": None, "virtual": True}
             self.defined[name] = {**said, "OnInverse": True if _yes(said.get("OnInverse")) else None, "Given": True}
 
+    def only(self, name: str, said: dict):
+        """"Every value is of this class" (AllValuesFrom), refused by name when it cannot be read: it is asked of a
+        property that links two individuals, read its own way (a closure is stated of a property by its own name: of
+        the inverse, name the inverse), and it is the row's one restriction."""
+        if not said.get(ONLY):
+            return
+        on = said.get("OnProperty")
+        if on not in self.props:
+            raise ReasoningError(f"The definition of {name} says every value is a {said[ONLY]} ({ONLY}) of {on or 'no property'}: "
+                                 "OnProperty must be a property that links two individuals")
+        if _yes(said.get("OnInverse")):
+            raise ReasoningError(f"The definition of {name} says every value of {on} read backwards is a {said[ONLY]} ({ONLY} with OnInverse): "
+                                 f"a closure is stated of a property by its own name, so name the inverse of {on} as OnProperty")
+        other = [c for c in ("HasValue", "SomeValuesFrom", "MinCount", "MinCountFrom", "OnClass", "MaxCount", "CompareOp") if said.get(c) not in (None, "")]
+        if other:
+            raise ReasoningError(f"The definition of {name} says every value is a {said[ONLY]} ({ONLY}) and {', '.join(other)} too: "
+                                 "a row asks one thing of its property (define a second class, and say IntersectionOf)")
+
     def complement(self, name: str, said: dict):
         """The classes a definition handed in says a member is NOT of (NotIn), refused by name when it cannot be read:
-        it is a closed-world reading (IsClosedWorld), it names classes there are (and not the class itself), and it says
-        what a member IS besides (IntersectionOf or OnProperty)."""
+        it names classes there are (and not the class itself), and it says what a member IS besides (IntersectionOf,
+        UnionOf or OnProperty). With IsClosedWorld it is read over the facts in hand; without, it is OWL's complement:
+        a member is one PROVEN not to be of the class (``never``)."""
         out = _list(said.get(COMPLEMENT))
         if not out:
             return
-        if not _yes(said.get("IsClosedWorld")):
-            raise ReasoningError(f"The definition of {name} says a member is not of {', '.join(out)} (NotIn): in an open world a "
-                                 "membership that is not said concludes nothing (more may be true than is said). Say IsClosedWorld, or leave it out")
-        if not _list(said.get("IntersectionOf")) and not said.get("OnProperty"):
+        if not _list(said.get("IntersectionOf")) and not _list(said.get(UNION)) and not said.get("OnProperty"):
             raise ReasoningError(f"The definition of {name} says only what a member is not (NotIn {', '.join(out)}): say what a member is "
                                  "too (IntersectionOf or OnProperty)")
         given = {d.get("Class") for d in self.given_definitions}
@@ -626,6 +705,8 @@ class _Reasoning:
         on = said.get("OnProperty")
         if on is None:
             return None
+        if said.get(ONLY) and on not in self.props:
+            return f"every value of {on} is of a class, and {on} holds values: only a property that links two individuals has values of a class"
         if on in self.value_props:
             if _absent(said):
                 return None
@@ -644,13 +725,60 @@ class _Reasoning:
         said, people = self.defined[name], self.people
         parts = _list(said.get("IntersectionOf"))
         terms, reads = [f"{{{{{self.final_class[c]}}}}}" for c in parts], set(parts)
-        # Closed world: of none of these is the individual concluded a member, over the facts in hand (a blank membership
-        # is no membership: NOT reads it as FALSE, as the stated-or-concluded fields do).
+        # A union: of at least one of these.
+        union = _list(said.get(UNION))
+        if union:
+            terms.append(_or([f"{{{{{self.final_class[c]}}}}}" for c in union]))
+            reads |= set(union)
         for c in _list(said.get(COMPLEMENT)):
-            terms.append(f"NOT({{{{{self.final_class[c]}}}}})")
+            if _yes(said.get("IsClosedWorld")):
+                # Closed world: of none of these is the individual concluded a member, over the facts in hand (a blank
+                # membership is no membership: NOT reads it as FALSE, as the stated-or-concluded fields do).
+                terms.append(f"NOT({{{{{self.final_class[c]}}}}})")
+            else:
+                # Open world (owl:complementOf): PROVEN not to be one. Where nothing could ever prove it the class would
+                # have no member whatever is stated, which is refused by name.
+                proven = self.never(c)
+                if proven is None and not said.get("Given"):
+                    # (read from the ontology's own OWL: listed, and nobody is a member, which is what the formulas can say)
+                    self.gap(f"{name} is defined as not a {c} (owl:complementOf)",
+                             f"Nothing here can prove that something is not a {c} (no class is disjoint with it, and it is not defined in a "
+                             "way that can fail for certain), so no formula concludes a member.")
+                    terms.append(f'{{{{{INDIVIDUAL_KEY}}}}} = ""')
+                    reads.add(c)
+                    continue
+                if proven is None:
+                    raise ReasoningError(
+                        f"The definition of {name} says a member is not a {c} (NotIn), and in an open world nothing here can prove that "
+                        f"something is not a {c}: no class is disjoint with it, and it is not defined in a way that can fail for certain "
+                        "(more may be true than is said). Say IsClosedWorld to read it over the facts in hand, say what "
+                        f"{c} is disjoint with, or leave it out")
+                terms.append(f"{{{{{proven}}}}}")
             reads.add(c)
         on = said.get("OnProperty")
         if on is None:
+            return terms, reads
+        if said.get(ONLY):
+            # Every value is of the class, concluded only where the individual's values of the property are closed: the
+            # property is closed of it, and as many of its facts hold as hold with a member of the class at the other end
+            # (none at all is every one of them, as in OWL). A property or a class switched out of the ontology takes
+            # the definition with it: the ontology without the term does not say it.
+            filler, src = said[ONLY], self.final[on]
+            table = src.table
+            closed = self.closure(on)
+            is_filler = self.end_is(table, src.to, filler)
+            criteria = [f"{table.name}!{{{{{src.frm}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}", f"{table.name}!{{{{{src.holds}}}}}, TRUE()"]
+            every = self.new(people, _field(f"{_cap(name)}ValueCount", "integer", "aggregation", f"How many {on} facts of it hold: every value {name} asks about.",
+                                            formula=f"=COUNTIFS({', '.join(criteria)})"))
+            fitting = self.new(people, _field(f"{_cap(name)}Count", "integer", "aggregation",
+                                              f"How many {on} facts of it hold whose other end is a {filler}: what {name} is defined by.",
+                                              formula=f"=COUNTIFS({', '.join(criteria + [f'{table.name}!{{{{{is_filler}}}}}, TRUE()'])})"))
+            terms.append(f"{{{{{closed}}}}}")
+            terms.append(f"{{{{{every}}}}} = {{{{{fitting}}}}}")
+            if self.property_switches:
+                terms.append(f"{{{{{self.is_in(people, on)}}}}}")
+                terms.append(f"{{{{{self.class_in(filler)}}}}}")
+            reads.add(filler)
             return terms, reads
         if on in self.value_props:
             table, subject, value = self.value_props[on]
@@ -689,10 +817,7 @@ class _Reasoning:
         criteria = [f"{table.name}!{{{{{mine}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}", f"{table.name}!{{{{{src.holds}}}}}, TRUE()"]
         filler = said.get("SomeValuesFrom") or said.get("OnClass")
         if filler:
-            is_filler = f"{theirs}Is{_cap(filler)}"
-            if not table.has(is_filler):
-                self.new(table, _field(is_filler, "boolean", "lookup", f"Whether the individual at {theirs} is a {filler}.",
-                                       formula=f"=INDEX({INDIVIDUALS}!{{{{{self.final_class[filler]}}}}}, MATCH({{{{{theirs}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}, 0))"))
+            is_filler = self.end_is(table, theirs, filler)
             criteria.append(f"{table.name}!{{{{{is_filler}}}}}, TRUE()")
             reads.add(filler)
         if said.get("HasValue") is not None:
@@ -739,6 +864,143 @@ class _Reasoning:
             terms.append(f"{{{{{count}}}}} >= {least}" if least > 1 else f"{{{{{count}}}}} > 0")
         return terms, reads
 
+    def end_is(self, table: _Table, end: str, c: str) -> str:
+        """The yes/no lookup on a property's rows: whether the individual at ``end`` is a member of ``c``."""
+        name = f"{end}Is{_cap(c)}"
+        if not table.has(name):
+            self.new(table, _field(name, "boolean", "lookup", f"Whether the individual at {end} is a {c}.",
+                                   formula=f"=INDEX({INDIVIDUALS}!{{{{{self.final_class[c]}}}}}, MATCH({{{{{end}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}, 0))"))
+        return name
+
+    # ------------------------------------------------------------------ closures: the values stated are all there are
+    def closure(self, prop: str) -> str:
+        """The stored yes/no field of Individuals that says the property is CLOSED of the individual: the values stated
+        of it are all it has ("these are all of the Margherita's toppings"). It is a statement, made of one individual
+        and one property, and it is what lets an open world conclude "only" (AllValuesFrom) and "none" (a complement
+        of "some"). Written for a property a definition asks it of and for one a closure was handed in for, TRUE on
+        the individuals it was stated of."""
+        if prop in self.closed:
+            return self.closed[prop]
+        if prop not in self.props:
+            raise ReasoningError(f"A closure is stated of {prop}, which is no property that links two individuals")
+        people, name = self.people, f"{_cap(prop)}IsClosed"
+        if people.has(name):
+            raise ReasoningError(f"{INDIVIDUALS} already has a field named {name}")
+        people.add(_field(name, "boolean", "raw", f"Stated: the {prop} facts stated of this individual are all it has (a closure). "
+                                                  f"Blank: it may have more than is said."))
+        for row in people.body["data"]:
+            row[name] = True if prop in self.given_closures.get(str(row[INDIVIDUAL_KEY]), ()) else None
+        self.closed[prop] = name
+        return name
+
+    def subject_closed(self, prop: str) -> str:
+        """On the property's own rows: whether the property is closed of the individual the row's fact is said of."""
+        src, closed = self.final[prop], self.closure(prop)
+        name = f"{src.frm}{_cap(prop)}IsClosed"
+        if not src.table.has(name):
+            self.new(src.table, _field(name, "boolean", "lookup", f"Whether {prop} is closed of the individual at {src.frm}: the values stated of it are all it has.",
+                                       formula=f"=INDEX({INDIVIDUALS}!{{{{{closed}}}}}, MATCH({{{{{src.frm}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}, 0))"))
+        return name
+
+    # ------------------------------------------------------------------ proven not: what an open world can say of a membership that does not hold
+    def ancestors(self, c: str) -> dict:
+        """{a class the class is a kind of: the classes on the way to it}, itself included ({c: [c]}): by SubClassOf, and
+        by what a definition says in passing (a member of a defined class is of each class of its IntersectionOf)."""
+        out, todo = {c: [c]}, [c]
+        while todo:
+            at = todo.pop(0)
+            for broader in sorted(self.kinds.get(at, set()) | set(_list(self.defined.get(at, {}).get("IntersectionOf")))):
+                if broader not in out and broader in self.classes:
+                    out[broader] = out[at] + [broader]
+                    todo.append(broader)
+        return out
+
+    def being_built(self, c: str) -> bool:
+        """Whether the class's own field is being written right now (so nothing may read it: the fields form a DAG)."""
+        return any(x in self.group_of[c] for _, x in self.building)
+
+    def never(self, c: str) -> str | None:
+        """The field of Individuals that is TRUE when the individual is PROVEN not to be a ``c`` (``NotIs<C>``), or None
+        when nothing here could ever prove it. An open world concludes nothing from a membership that is merely not
+        said, so a complement (NotIn without IsClosedWorld) reads this and never the absence of the class's own field.
+
+        What proves it, each sound in OWL:
+          * the individual is of a class that is disjoint with ``c``, or with a class ``c`` is a kind of (the Disjoint
+            rule's switch; the Subclass rule's too for a broader class);
+          * ``c`` is defined, and its definition fails for certain: the individual is proven not of a class of its
+            IntersectionOf; proven of none of its UnionOf; IS of a class its (open-world) NotIn names; has a value of the
+            property proven not of the class every value must be of (AllValuesFrom: one counter-example, no closure
+            needed); or, for SomeValuesFrom, the property is CLOSED of it and every value that holds is proven not of
+            the class (no value at all is that too).
+        A closed-world definition, a count, a value and a comparison prove nothing either way."""
+        if c in self.never_class:
+            return self.never_class[c]
+        if c in self.never_building:
+            return None             # (a class whose complement reads itself: nothing is proven through the circle)
+        self.never_building.append(c)
+        people, said = self.people, self.defined.get(c)
+        ups, own, inherited = self.ancestors(c), [], []
+        for a, b in self.disjoint_classes:
+            for mine, other in ((a, b), (b, a)):
+                if mine not in ups or other in ups or other not in self.classes:
+                    continue
+                if self.being_built(other):
+                    self.gap(f"{other} is disjoint with {mine}, which {c} is" + ("" if mine == c else " a kind of"),
+                             f"Not read to prove that something is not a {c}: whether something is a {other} reads that itself.")
+                    continue
+                (own if mine == c else inherited).append(f"{{{{{self.whole(other)}}}}}")
+        terms = []
+        if own or inherited:
+            ways = sorted(set(own))
+            if inherited:
+                ways.append(_and([f"{{{{{self.switch(people, 'subclass')}}}}}", _or(sorted(set(inherited)))]))
+            terms.append(_and([f"{{{{{self.switch(people, 'disjoint')}}}}}", _or(ways)]))
+        if said and not _yes(said.get("IsClosedWorld")) and said.get("MaxCount") is None:
+            for part in _list(said.get("IntersectionOf")):
+                proven = self.never(part)
+                if proven:
+                    terms.append(f"{{{{{proven}}}}}")
+            union = [self.never(u) for u in _list(said.get(UNION))]
+            if union and all(union):
+                terms.append(_and([f"{{{{{u}}}}}" for u in union]))
+            for part in _list(said.get(COMPLEMENT)):
+                if not self.being_built(part):
+                    terms.append(f"{{{{{self.whole(part)}}}}}")
+            on, filler = said.get("OnProperty"), said.get(ONLY) or said.get("SomeValuesFrom")
+            if on in self.props and filler and not _yes(said.get("OnInverse")) and said.get("HasValue") is None and not said.get("CompareOp") \
+                    and said.get("MinCount") is None and not said.get("MinCountFrom"):
+                proven = self.never(filler)
+                if proven:
+                    src = self.final[on]
+                    table = src.table
+                    is_not = f"{src.to}IsNot{_cap(filler)}"
+                    if not table.has(is_not):
+                        self.new(table, _field(is_not, "boolean", "lookup", f"Whether the individual at {src.to} is proven not to be a {filler}.",
+                                               formula=f"=INDEX({INDIVIDUALS}!{{{{{proven}}}}}, MATCH({{{{{src.to}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}, 0))"))
+                    criteria = [f"{table.name}!{{{{{src.frm}}}}}, {INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}", f"{table.name}!{{{{{src.holds}}}}}, TRUE()"]
+                    against = self.new(people, _field(f"{_cap(c)}CounterCount", "integer", "aggregation",
+                                                      f"How many {on} facts of it hold whose other end is proven not to be a {filler}.",
+                                                      formula=f"=COUNTIFS({', '.join(criteria + [f'{table.name}!{{{{{is_not}}}}}, TRUE()'])})"))
+                    if said.get(ONLY):
+                        terms.append(f"{{{{{against}}}}} > 0")
+                    else:
+                        every = self.new(people, _field(f"{_cap(c)}EveryCount", "integer", "aggregation", f"How many {on} facts of it hold.",
+                                                        formula=f"=COUNTIFS({', '.join(criteria)})"))
+                        both = [f"{{{{{self.closure(on)}}}}}", f"{{{{{every}}}}} = {{{{{against}}}}}"]
+                        if self.property_switches:
+                            both += [f"{{{{{self.is_in(people, on)}}}}}", f"{{{{{self.class_in(filler)}}}}}"]
+                        terms.append(_and(both))
+        self.never_building.pop()
+        if not terms:
+            self.never_class[c] = None
+            return None
+        self.never_class[c] = self.new(people, _field(
+            f"NotIs{_cap(c)}", "boolean", "calculated",
+            f"TRUE when this individual is PROVEN not to be a {c}: it is of a class disjoint with it, or what {c} is defined as fails for "
+            "certain. Blank where it is merely not known to be one (an open world concludes nothing from that).",
+            formula=self.gated(c, _or(terms))))
+        return self.never_class[c]
+
     # ------------------------------------------------------------------ the one-premise rules, worked out from the axioms
     def reach(self, prop) -> dict:
         """From a fact prop(a, b): {(property, read backwards?): [the switches each way of getting there needs]}."""
@@ -766,9 +1028,9 @@ class _Reasoning:
             for m, _, _ in rules:
                 if m != n:
                     graph[n].add(m)
-        for head, (q, r) in self.chains.items():
-            graph[q].add(head)
-            graph[r].add(head)
+        for head, links in self.chains.items():
+            for link in links:
+                graph[link].add(head)
         order, index, low, on, stack, counter = [], {}, {}, set(), [], [0]
 
         def visit(v):
@@ -925,62 +1187,99 @@ class _Reasoning:
         return name
 
     # ------------------------------------------------------------------ chains
+    def member_field(self, table: _Table, head: str, c: str, key: str, name: str, words: str, kind: str) -> str:
+        """A yes/no lookup on ``table``: whether the individual at its field ``key`` is a member of the class ``c``. Its formula
+        is written once the classes are (``after_classes``: a class may be defined by a derived value, which reads the links)."""
+        field = self.new(table, _field(name, "boolean", "lookup", words, formula=None))
+        self.middles.append((table, head, c, field, key, kind))
+        return field
+
     def chain(self, head: str, group: set):
-        q, r = self.chains[head]
-        upper, lower = self.final[q], self.final[r]
+        links = self.chains[head]
+        q, r = links[0], (links[1] if len(links) == 2 else None)
+        upper, lower = self.final[q], (self.final[r] if r else None)
+        start = self.start.get(head)
         name = f"{_cap(head)}Paths"
         if name in self.rb:
             raise ReasoningError(f"The rulebook already has a table named {name}")
         key = f"{name}Id"
         look = lambda field, via, src: (f"=INDEX({src.table.name}!{{{{{field}}}}}, MATCH({{{{{via}}}}}, "   # noqa: E731
                                         f"{src.table.name}!{{{{{src.table.key}}}}}, 0))")
-        schema = [
-            _field(key, "string", "raw", f"One way {head} could follow: a row that makes {q} true, then a row that makes {r} true."),
-            _field("Upper", "string", "relationship", f"The row that makes {q} true.", RelatedTo=upper.table.name),
-            _field("Lower", "string", "relationship", f"The row that makes {r} true.", RelatedTo=lower.table.name),
-            _field("PathStart", "string", "lookup", f"Where the path begins: who the {q} fact is said of.", formula=look(upper.frm, "Upper", upper)),
-            _field("Middle", "string", "lookup", f"Where the {q} fact ends.", formula=look(upper.to, "Upper", upper)),
-            _field("LowerStart", "string", "lookup", f"Where the {r} fact begins.", formula=look(lower.frm, "Lower", lower)),
-            _field("PathEnd", "string", "lookup", f"Where the path ends: what the {r} fact links to.", formula=look(lower.to, "Lower", lower)),
-            _field("UpperHolds", "boolean", "lookup", f"Whether the {q} fact holds.", formula=look(upper.holds, "Upper", upper)),
-            _field("LowerHolds", "boolean", "lookup", f"Whether the {r} fact holds.", formula=look(lower.holds, "Lower", lower)),
-        ]
-        body = {"Description": f"{head}: every pair of rows that meet, a {q} fact then a {r} fact. A path holds when both do.",
-                "schema": schema, "data": []}
+        if lower is None:
+            # A chain of one link, from a class: one path for each row that makes q true, holding where it begins at a member.
+            schema = [
+                _field(key, "string", "raw", f"One way {head} could follow: a row that makes {q} true, from a {start}."),
+                _field("Upper", "string", "relationship", f"The row that makes {q} true.", RelatedTo=upper.table.name),
+                _field("PathStart", "string", "lookup", f"Where the path begins: who the {q} fact is said of.", formula=look(upper.frm, "Upper", upper)),
+                _field("PathEnd", "string", "lookup", f"Where the path ends: what the {q} fact links to.", formula=look(upper.to, "Upper", upper)),
+                _field("UpperHolds", "boolean", "lookup", f"Whether the {q} fact holds.", formula=look(upper.holds, "Upper", upper)),
+            ]
+            description = f"{head}: every row that makes {q} true. A path holds when it does and it begins at a {start}."
+        else:
+            schema = [
+                _field(key, "string", "raw", f"One way {head} could follow: a row that makes {q} true, then a row that makes {r} true."),
+                _field("Upper", "string", "relationship", f"The row that makes {q} true.", RelatedTo=upper.table.name),
+                _field("Lower", "string", "relationship", f"The row that makes {r} true.", RelatedTo=lower.table.name),
+                _field("PathStart", "string", "lookup", f"Where the path begins: who the {q} fact is said of.", formula=look(upper.frm, "Upper", upper)),
+                _field("Middle", "string", "lookup", f"Where the {q} fact ends.", formula=look(upper.to, "Upper", upper)),
+                _field("LowerStart", "string", "lookup", f"Where the {r} fact begins.", formula=look(lower.frm, "Lower", lower)),
+                _field("PathEnd", "string", "lookup", f"Where the path ends: what the {r} fact links to.", formula=look(lower.to, "Lower", lower)),
+                _field("UpperHolds", "boolean", "lookup", f"Whether the {q} fact holds.", formula=look(upper.holds, "Upper", upper)),
+                _field("LowerHolds", "boolean", "lookup", f"Whether the {r} fact holds.", formula=look(lower.holds, "Lower", lower)),
+            ]
+            description = f"{head}: every pair of rows that meet, a {q} fact then a {r} fact. A path holds when both do."
+        body = {"Description": description, "schema": schema, "data": []}
         self.rb[name] = body
         table = _Table(name, body, key, "PathStart", "PathEnd")
         table.upper, table.lower = upper, lower
         self.tables[name] = table
         self.generated += [(name, f["name"]) for f in schema]
         self.prepare(table)
-        meets = "{{Middle}} = {{LowerStart}}" if self.self_links else "AND({{Middle}} = {{LowerStart}}, {{PathStart}} <> {{PathEnd}})"
-        self.new(table, _field("Meets", "boolean", "calculated", "Whether the first fact ends where the second begins"
-                               + ("." if self.self_links else ", and the path does not come back to where it began."),
-                               formula=f"={meets}"))
+        terms = []
+        if lower is not None:
+            meets = "{{Middle}} = {{LowerStart}}" if self.self_links else "AND({{Middle}} = {{LowerStart}}, {{PathStart}} <> {{PathEnd}})"
+            self.new(table, _field("Meets", "boolean", "calculated", "Whether the first fact ends where the second begins"
+                                   + ("." if self.self_links else ", and the path does not come back to where it began."),
+                                   formula=f"={meets}"))
+            terms.append("{{Meets}}")
+        elif not self.self_links:
+            self.new(table, _field("Meets", "boolean", "calculated", "Whether the path does not come back to where it began.",
+                                   formula="={{PathStart}} <> {{PathEnd}}"))
+            terms.append("{{Meets}}")
         on = self.switch(table, "chain")
+        terms += [f"{{{{{on}}}}}", "{{UpperHolds}}"] + (["{{LowerHolds}}"] if lower is not None else [])
         through = self.through.get(head)
-        middle = []
+        if start:
+            terms.append("{{" + self.member_field(table, head, start, "PathStart", f"StartIs{_cap(start)}",
+                                                  f"Whether the individual the path begins at (PathStart) is a {start}: the chain is from it.",
+                                                  "from") + "}}")
         if through:
-            # (its formula is written once the classes are: a class may be defined by a derived value, which reads the links)
-            field = self.new(table, _field(f"MiddleIs{_cap(through)}", "boolean", "lookup",
-                                           f"Whether the individual between the two facts (Middle) is a {through}: the chain goes through it.",
-                                           formula=None))
-            self.middles.append((table, head, through, field))
-            middle = [f"{{{{{field}}}}}"]
+            terms.append("{{" + self.member_field(table, head, through, "Middle", f"MiddleIs{_cap(through)}",
+                                                  f"Whether the individual between the two facts (Middle) is a {through}: the chain goes through it.",
+                                                  "through") + "}}")
+        facts = "both facts hold" if lower is not None else f"the {q} fact holds"
         self.new(table, _field("Holds", "boolean", "calculated", f"TRUE when this path makes {head} true from PathStart to PathEnd: "
-                               "both facts hold" + (f", the individual between them is a {through}," if through else "")
-                               + " and the Property chain rule is on.",
-                               formula=f"=IF({_and(['{{Meets}}', f'{{{{{on}}}}}', '{{UpperHolds}}', '{{LowerHolds}}', *middle])}, TRUE())"))
-        starts = defaultdict(list)
-        for low_id, (a, b) in self.ends_of(lower).items():
-            starts[a].append((low_id, b))
-        for up_id, (a, middle) in sorted(self.ends_of(upper).items()):
-            for low_id, b in sorted(starts.get(middle, [])):
+                               + facts + (f", it begins at a {start}" if start else "")
+                               + (f", the individual between them is a {through}" if through else "")
+                               + ("," if start or through else "") + " and the Property chain rule is on.",
+                               formula=f"=IF({_and(terms)}, TRUE())"))
+        if lower is None:
+            for up_id, (a, b) in sorted(self.ends_of(upper).items()):
                 if a == b and not self.self_links:
                     continue
-                row_id = f"{up_id}~{low_id}"
-                body["data"].append({key: row_id, "Upper": up_id, "Lower": low_id, WORLD: WORLD_ID})
-                table.ends[row_id] = (a, b)
+                body["data"].append({key: up_id, "Upper": up_id, WORLD: WORLD_ID})
+                table.ends[up_id] = (a, b)
+        else:
+            starts = defaultdict(list)
+            for low_id, (a, b) in self.ends_of(lower).items():
+                starts[a].append((low_id, b))
+            for up_id, (a, middle) in sorted(self.ends_of(upper).items()):
+                for low_id, b in sorted(starts.get(middle, [])):
+                    if a == b and not self.self_links:
+                        continue
+                    row_id = f"{up_id}~{low_id}"
+                    body["data"].append({key: row_id, "Upper": up_id, "Lower": low_id, WORLD: WORLD_ID})
+                    table.ends[row_id] = (a, b)
         self.rules_of[(name, "Holds")] = {"chain"}
         self.atoms.append(_Atom(table, "Holds", False, head, "path"))
 
@@ -988,9 +1287,14 @@ class _Reasoning:
         """None for a chain of two properties known before its head. For a chain whose head is one of its own two links
         (located in, then part of, gives located in), which link the head is and the other one: a closure computes it.
         Any other chain that reads what its head makes true is refused by name."""
-        q, r = self.chains[head]
-        if q not in group and r not in group:
+        links = self.chains[head]
+        if not any(link in group for link in links):
             return None
+        if len(links) == 1:
+            raise ReasoningError(f"The chain of {head} ({links[0]}, from {self.start.get(head)}) reads a property that {head} itself "
+                                 "makes true: a chain of one link reads a property known before its head, which the fields of a "
+                                 "rulebook can compute; this recursion they cannot")
+        q, r = links
         refused = ReasoningError(f"The chain of {head} ({q}, {r}) reads a property that {head} itself makes true: a recursion "
                                  "other than a transitive property's own or a chain that extends its own head by one link, "
                                  "which the fields of a rulebook cannot compute")
@@ -1002,6 +1306,15 @@ class _Reasoning:
         # properties that are subproperties of each other) feeds the chain's conclusions back in a way one closure does not follow.
         if any(m in group and kind != "inverse" for n in group for m, _, kind in self.rules[n]):
             raise refused
+        if head in self.through:
+            # (extend() runs over steps that know no individual between two links: a class there would be left out unsaid)
+            raise ReasoningError(f"The chain of {head} ({q}, {r}) goes through the class {self.through[head]} (ChainThrough) and its "
+                                 f"head is one of its own links: a chain that extends its own head is computed by a closure over "
+                                 "its steps, which does not read a class between two links. Not written here")
+        if q == head and head in self.start:
+            raise ReasoningError(f"The chain of {head} ({q}, {r}) is from the class {self.start[head]} (ChainFrom) and its head is its "
+                                 "own first link: a chain from a class extends its own head when the head is its second link "
+                                 f"({r if r != head else 'another property'}, then {head}). Not written here")
         return ("first", r) if q == head else ("second", q)
 
     def ends_of(self, source: _Source) -> dict:
@@ -1114,14 +1427,24 @@ class _Reasoning:
                    else f"Where the step ends: an individual, or for a {prop} link its own end point ({mark}<individual>)."),
             _field("OwnHolds", "boolean", "lookup", f"Whether the {prop} link holds without the chain.", formula=look(directly, "OwnLink", table)),
             _field("OtherHolds", "boolean", "lookup", f"Whether the {other} link holds.", formula=look(link.holds, "OtherLink", link.table)),
-            _field("Holds", "boolean", "calculated", "TRUE when the link this step is holds.", formula="=IF(OR({{OwnHolds}}, {{OtherHolds}}), TRUE())"),
         ]
-        body = {"Description": f"The steps the chain of {prop} runs over: each direct {prop} link, and each {other} link.", "schema": schema, "data": []}
+        start = self.start.get(prop)       # (recursion() lets a From through only when the head is the second link)
+        if start:
+            schema.append(_field("Holds", "boolean", "calculated", f"TRUE when the link this step is holds: a {prop} link, or a {other} "
+                                 f"link from a {start} (the chain is from {start}: each {other} link it runs over begins at one).",
+                                 formula=f"=IF(OR({{{{OwnHolds}}}}, AND({{{{OtherHolds}}}}, {{{{StartIs{_cap(start)}}}}})), TRUE())"))
+        else:
+            schema.append(_field("Holds", "boolean", "calculated", "TRUE when the link this step is holds.", formula="=IF(OR({{OwnHolds}}, {{OtherHolds}}), TRUE())"))
+        body = {"Description": f"The steps the chain of {prop} runs over: each direct {prop} link, and each {other} link"
+                               + (f" that begins at a {start}." if start else "."), "schema": schema, "data": []}
         self.rb[name] = body
         steps = _Table(name, body, key, "StepFrom", "StepTo")
         steps.steps = True
         self.tables[name] = steps
         self.generated += [(name, f["name"]) for f in schema]
+        if start:
+            self.member_field(steps, prop, start, "StepFrom", f"StartIs{_cap(start)}",
+                              f"Whether the individual the step begins at (StepFrom) is a {start}: a {other} step holds only from one.", "from")
         self.prepare(steps)
         self.new(steps, _field(f"{name}Closure", "string", "closure", f"Every place the chain of {prop} reaches, by any number of steps.",
                                EdgeTable=name, FromColumn="StepFrom", ToColumn="StepTo", EdgeFilterColumn="Holds"))
@@ -1407,7 +1730,7 @@ class _Reasoning:
             for b in into:
                 narrower[b].add(c)
         groups = self.class_order(narrower)
-        group_of = {c: g for g in groups for c in g}
+        group_of = self.group_of = {c: g for g in groups for c in g}
         for c in self.defined:
             if len(group_of[c]) > 1:
                 raise ReasoningError(f"{c} is defined and is also a kind of a class that is a kind of it ({', '.join(sorted(group_of[c] - {c}))}): "
@@ -1451,7 +1774,13 @@ class _Reasoning:
                 terms.append(f"{{{{{by}}}}}")
             return terms
 
-        building = []
+        building = self.building = []
+        unknown = sorted(set(self.given_closures) - {str(r[INDIVIDUAL_KEY]) for r in people.body["data"]})
+        if unknown:
+            raise ReasoningError(f"A closure is stated of {', '.join(unknown)}, which {INDIVIDUALS} does not have")
+        for prop in sorted({p for props in self.given_closures.values() for p in props}):
+            if prop not in self.props:
+                raise ReasoningError(f"A closure is stated of {prop}, which is no property that links two individuals")
 
         def before_definition(c) -> str:
             """The class without its own definition: stated, by a domain or range, or by a narrower class (for classes
@@ -1511,11 +1840,14 @@ class _Reasoning:
                 raise ReasoningError(f"The classes {', '.join(sorted({x for _, x in building}))} are defined through each other: "
                                      "a recursion the fields of a rulebook cannot compute")
             building.append(("whole", c))
-            for read in sorted(set(_list(self.defined[c].get("IntersectionOf"))) | set(_list(self.defined[c].get(COMPLEMENT)))
-                               | {x for x in (self.defined[c].get("SomeValuesFrom"), self.defined[c].get("OnClass")) if x}):
+            open_complement = bool(_list(self.defined[c].get(COMPLEMENT))) and not _yes(self.defined[c].get("IsClosedWorld"))
+            for read in sorted(set(_list(self.defined[c].get("IntersectionOf"))) | set(_list(self.defined[c].get(UNION)))
+                               | (set() if open_complement else set(_list(self.defined[c].get(COMPLEMENT))))     # (an open-world complement reads "proven not", never the class's own field)
+                               | {x for x in (self.defined[c].get("SomeValuesFrom"), self.defined[c].get("OnClass"), self.defined[c].get(ONLY)) if x}):
                 whole(read)
             terms, _ = self.definition(c)
             closed = " (closed world: counted over the facts in hand)" if self.defined[c].get("MaxCount") is not None else \
+                f" (proven not of {', '.join(_list(self.defined[c][COMPLEMENT]))}: an open world's complement)" if open_complement else \
                 f" (closed world: of none of {', '.join(_list(self.defined[c][COMPLEMENT]))} over the facts in hand)" if _list(self.defined[c].get(COMPLEMENT)) else ""
             name = f"Is{_cap(c)}"
             if before is None:
@@ -1531,8 +1863,13 @@ class _Reasoning:
             building.pop()
             return final[c]
 
+        self.whole = whole
         for c in sorted(self.classes):
             whole(c)
+        # A closure handed in is a stored field of Individuals whatever reads it: the statement is kept, and checked.
+        # (After the definitions' own, so that stating a closure of a property a definition asks about changes a row and no field.)
+        for prop in sorted({p for props in self.given_closures.values() for p in props}):
+            self.closure(prop)
         for c in sorted(renamed):
             self.concluded_class[c] = self.new(people, _field(
                 f"Is{_cap(c)}Concluded", "boolean", "calculated", f"TRUE when this individual is a {c} and nobody stated it: a conclusion.",
@@ -1544,8 +1881,9 @@ class _Reasoning:
 
     def after_classes(self):
         """What needs the classes' own fields, written once they are: a derived value of a class (its domain) is
-        computed for that class's members only, blank for everyone else; and a chain through a class reads, on each
-        path, whether the individual between its two links is a member. Each is refused by name when the class's
+        computed for that class's members only, blank for everyone else; a chain through a class reads, on each
+        path, whether the individual between its two links is a member; and a chain from a class, whether the individual
+        its path (or, for a chain that extends its own head, its step) begins at is one. Each is refused by name when the class's
         membership reads the thing that reads it (the fields of a rulebook form a DAG)."""
         people = self.people
         for prop, info in sorted(self.derived.items()):
@@ -1559,15 +1897,15 @@ class _Reasoning:
             field = next(f for f in people.body["schema"] if f["name"] == info["field"])
             field["formula"] = f"=IF({_and([f'{{{{{member}}}}}', *info['guards']])}, {info['translated']})"
             field["Description"] = field["Description"].rstrip(".") + f"; worked out for a {c} only."
-        for table, head, c, name in self.middles:
+        for table, head, c, name, key, kind in self.middles:
             member = self.final_class[c]
             field = next(f for f in table.body["schema"] if f["name"] == name)
-            field["formula"] = (f"=INDEX({INDIVIDUALS}!{{{{{member}}}}}, MATCH({{{{Middle}}}}, "
+            field["formula"] = (f"=INDEX({INDIVIDUALS}!{{{{{member}}}}}, MATCH({{{{{key}}}}}, "
                                 f"{INDIVIDUALS}!{{{{{INDIVIDUAL_KEY}}}}}, 0))")
             src = self.final[head]
             if self.reads((INDIVIDUALS, member), (src.table.name, src.holds)):
-                raise ReasoningError(f"The chain of {head} goes through {c}, and whether something is a {c} reads {head} itself: "
-                                     "a recursion the fields of a rulebook cannot compute")
+                raise ReasoningError(f"The chain of {head} {'goes through' if kind == 'through' else 'is from'} {c}, and whether "
+                                     f"something is a {c} reads {head} itself: a recursion the fields of a rulebook cannot compute")
 
     def reads(self, start: tuple, target: tuple) -> bool:
         """Whether the field ``start`` (table, field) reads ``target``, by any number of formulas."""
@@ -1671,6 +2009,18 @@ class _Reasoning:
                                                 formula=f"=IF(AND({{{{{self.switch(self.people, 'disjoint')}}}}}, {{{{{self.final_class[c]}}}}}, {{{{{self.final_class[d]}}}}}), TRUE())"))
             self.tally[INDIVIDUALS]["ContradictionCount"].append(flag)
             rows.append({"Kind": "disjoint-classes", "Terms": f"{c}, {d}", "TableName": INDIVIDUALS, "SubjectField": INDIVIDUAL_KEY, "ObjectField": None, "FlagField": flag})
+        # A closure: the values stated of the individual are all it has. A value that holds and that nobody stated is one more
+        # (a reasoner told that the names are different things says the ontology contradicts itself).
+        for p in sorted(self.closed):
+            src, stated = self.final[p], self.props[p]["stated"]
+            if src.table is not self.props[p]["table"]:
+                raise ReasoningError(f"A closure is stated of {p}, whose facts hold in {src.table.name} and are stated in {self.props[p]['table'].name}")
+            flag = self.new(src.table, _field(f"{_cap(p)}BreaksClosure{'Reversed' if src.reversed else ''}", "boolean", "calculated",
+                                              f"TRUE when {p} holds on this row, nobody stated it, and the {p} facts stated of the individual at {src.frm} "
+                                              "were said to be all it has (a closure): a contradiction.",
+                                              formula=f"=IF(AND({{{{{src.holds}}}}}, NOT({{{{{stated}}}}}), {{{{{self.subject_closed(p)}}}}}), TRUE())"))
+            self.tally[src.table.name]["ContradictionCount"].append(flag)
+            rows.append({"Kind": "closure", "Terms": p, "TableName": src.table.name, "SubjectField": src.frm, "ObjectField": src.to, "FlagField": flag})
         for p in sorted(self.irreflexive):
             src = self.final[p]
             flag = self.new(src.table, _field(f"{_cap(p)}IsSelfLink{'Reversed' if src.reversed else ''}", "boolean", "calculated",
@@ -1688,6 +2038,35 @@ class _Reasoning:
             self.tally[src.table.name]["ViolationCount"].append(flag)
             rows.append({"Kind": "asymmetric", "Terms": p, "TableName": src.table.name, "SubjectField": src.frm, "ObjectField": src.to, "FlagField": flag})
         return rows
+
+    def cannot_have_members(self):
+        """The classes that can have no member: a kind of two classes that are disjoint (or defined as both), by SubClassOf
+        and by what a definition says in passing. Worked out from the axioms alone, as a reasoner's classification is, and
+        said on the one Reasoning row, a yes/no field for each (TRUE while the Subclass and Disjoint rules are on and the
+        classes on the way are part of the ontology), with their count. The ontology is still consistent: nothing must be
+        a member. Something stated to be one is the contradiction the disjoint classes already report."""
+        world = self.rb[WORLD]["schema"]
+        flags = []
+        for c in sorted(self.classes):
+            ups, ways, pairs = self.ancestors(c), [], []
+            for a, b in self.disjoint_classes:
+                if a in ups and b in ups and a != b:
+                    on_the_way = sorted(set(ups[a]) | set(ups[b]))
+                    cells = [f"{{{{{SWITCHES['disjoint'][0]}}}}}"] + ([f"{{{{{SWITCHES['subclass'][0]}}}}}"] if len(on_the_way) > 1 else [])
+                    if self.property_switches:
+                        cells += [f"{{{{{_cap(x)}ClassIsIn}}}}" for x in on_the_way]
+                    ways.append(_and(cells))
+                    pairs.append(f"{a}, {b}")
+            if not ways:
+                continue
+            name = f"{_cap(c)}IsUnsatisfiable"
+            world.append(_field(name, "boolean", "calculated",
+                                f"TRUE when nothing can be a {c}: it is a kind of {' and of '.join(pairs[0].split(', '))}, which are disjoint.",
+                                formula=f"=IF({_or(ways)}, TRUE())"))
+            flags.append(name)
+            self.unsatisfiable.append({"Kind": "unsatisfiable", "Class": c, "Terms": "; ".join(pairs), "TableName": WORLD, "FlagField": name})
+        world.append(_field("CountOfUnsatisfiableClasses", "integer", "calculated", "How many classes can have no member (each a kind of two disjoint classes).",
+                            formula="=" + (" + ".join(f"IF({{{{{f}}}}}, 1, 0)" for f in flags) if flags else "0")))
 
     # ------------------------------------------------------------------ a name on every row, and the totals
     def names(self):
@@ -1712,6 +2091,15 @@ class _Reasoning:
                 self.new(table, _field(to, "string", "lookup", "The name of the individual the row ends at.", formula=look(table.to)))
                 prop = next(p for p, t in self.owner.items() if t is table)
                 name = f'=CONCAT({{{{{frm}}}}}, " {self.words[prop]} ", {{{{{to}}}}})'
+            elif table.lower is None:       # a chain of one link, from a class
+                via = lambda field, link, src: (f"=INDEX({src.table.name}!{{{{{field}}}}}, MATCH({{{{{link}}}}}, "   # noqa: E731
+                                                f"{src.table.name}!{{{{{src.table.key}}}}}, 0))")
+                self.new(table, _field(frm, "string", "lookup", "The name of the individual the path begins at.",
+                                       formula=via(f"{table.upper.frm}Label", "Upper", table.upper)))
+                self.new(table, _field(to, "string", "lookup", "The name of the individual the path ends at.",
+                                       formula=via(f"{table.upper.to}Label", "Upper", table.upper)))
+                head = next(a.prop for a in self.atoms if a.table is table)
+                name = f'=CONCAT({{{{{frm}}}}}, " {self.words[head]} ", {{{{{to}}}}})'
             else:
                 via = lambda field, link, src: (f"=INDEX({src.table.name}!{{{{{field}}}}}, MATCH({{{{{link}}}}}, "   # noqa: E731
                                                 f"{src.table.name}!{{{{{src.table.key}}}}}, 0))")
@@ -1851,6 +2239,7 @@ class _Reasoning:
         checks = self.checks()
         self.names()
         self.totals()
+        self.cannot_have_members()
         columns = ["ERBFactSourceId", "Kind", "Term", "Words", "TableName", "SubjectField", "ObjectField", "HoldsField", "StatedField",
                    "ConcludedField", "Rules"]
         words = {"ERBFactSourceId": "Where one kind of fact holds.", "Kind": "link (a property's fact) or class (a membership).",
@@ -1865,7 +2254,7 @@ class _Reasoning:
                             "schema": [_field(c, "string", "raw", words[c]) for c in columns],
                             "data": [{"ERBFactSourceId": f"{r['Kind']}:{r['Term']}", **{c: r.get(c) for c in columns[1:]}} for r in rows]}
         columns = ["ERBCheckSourceId", "Kind", "Terms", "TableName", "SubjectField", "ObjectField", "FlagField"]
-        words = {"ERBCheckSourceId": "One place a check can fail.", "Kind": "disjoint, disjoint-classes, irreflexive or asymmetric.",
+        words = {"ERBCheckSourceId": "One place a check can fail.", "Kind": "disjoint, disjoint-classes, closure, irreflexive or asymmetric.",
                  "Terms": "The property, the two properties or the two classes the check is about.", "TableName": "The table whose rows can fail it.",
                  "SubjectField": "The field holding the first individual.", "ObjectField": "The field holding the second; none for classes.",
                  "FlagField": "The yes/no field that is TRUE on a row where the check fails."}
@@ -1873,6 +2262,18 @@ class _Reasoning:
                            "schema": [_field(c, "string", "raw", words[c]) for c in columns],
                            "data": [{"ERBCheckSourceId": f"{r['Kind']}:{r['Terms']}:{r['TableName']}:{r['FlagField']}", **{c: r.get(c) for c in columns[1:]}}
                                     for r in checks]}
+        columns = ["ERBClassCheckId", "Kind", "Class", "Terms", "TableName", "FlagField"]
+        words = {"ERBClassCheckId": "One thing said of a class beyond who is a member.",
+                 "Kind": f"unsatisfiable: the class can have no member (a field of the one row of {WORLD}). "
+                         f"proven-not: who is PROVEN not to be a member (a field of {INDIVIDUALS}; blank where it is merely not known).",
+                 "Class": "The class.", "Terms": "unsatisfiable: the disjoint classes it is a kind of, two by two.",
+                 "TableName": "The table whose rows say it.", "FlagField": "The yes/no field that is TRUE on a row that says it."}
+        proven_not = [{"Kind": "proven-not", "Class": c, "Terms": None, "TableName": INDIVIDUALS, "FlagField": field}
+                      for c, field in sorted(self.never_class.items()) if field]
+        self.rb[CLASS_CHECKS] = {"Description": "What the tables say of a class beyond its members: that it can have no member, and who is proven not to be one "
+                                                "(an open world keeps that apart from not being known to be one). The contract for whoever lists either.",
+                                 "schema": [_field(c, "string", "raw", words[c]) for c in columns],
+                                 "data": [{"ERBClassCheckId": f"{r['Kind']}:{r['Class']}", **{c: r.get(c) for c in columns[1:]}} for r in self.unsatisfiable + proven_not]}
         self.rb[GAPS] = {"Description": "What the ontology says that no formula here reads: listed, never dropped, never claimed.",
                          "schema": [_field("ERBReasoningGapId", "string", "raw", "One thing the ontology says."),
                                     _field("Axiom", "string", "raw", "What it says."),
@@ -1967,7 +2368,10 @@ class _Reasoning:
                  "CompareValue": "A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end.",
                  "CompareOp": "How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values.",
                  "CompareToValue": "A value property of the individual at the property's other end (minHeight).",
-                 "NotIn": "The classes a member is concluded NOT to be of, over the facts in hand (comma-separated; closed world only)."}
+                 "NotIn": "The classes a member is NOT of (comma-separated). With IsClosedWorld: not concluded to be one, over the facts in hand. "
+                          "Without: PROVEN not to be one (OWL's complement).",
+                 UNION: "The classes a member is of at least one of (comma-separated).",
+                 ONLY: "The class EVERY value of the property must be of; concluded only of an individual whose values of the property are closed."}
         kinds = {"OnInverse": "boolean", "IsClosedWorld": "boolean", "MinCount": "integer", "MaxCount": "integer"}
         rows = []
         for said in self.given_definitions:
@@ -2001,10 +2405,14 @@ class _Reasoning:
             if (table, field) not in said and roles.get(table) != "none":
                 fields["data"].append({**{c: None for c in columns}, "ERBFieldId": f"{table}.{field}", "ERBTable": table,
                                        "FieldName": field, "OntologyRole": "none"})
+        # A closure is part of the ontology (the individual's values of the property are all stated): its field says which property's.
+        for prop, field in sorted(self.closed.items()):
+            fields["data"].append({**{c: None for c in columns}, "ERBFieldId": f"{INDIVIDUALS}.{field}", "ERBTable": INDIVIDUALS,
+                                   "FieldName": field, "OntologyRole": CLOSURE_ROLE, "OntologyLabel": prop})
 
 
 def add(rulebook: dict, self_links: bool = True, property_switches: bool = False, definitions=None, settings=None,
-        clock=None) -> dict:
+        clock=None, closures=None) -> dict:
     """The rulebook ontology-to-rulebook wrote, with the fields that conclude what its axioms state.
     ``property_switches``: the one Reasoning row also has a switch for each property (``<Property>IsIn``, TRUE as
     written): switched off, the property's facts are not in effect and nothing concludes it or follows from it.
@@ -2013,8 +2421,10 @@ def add(rulebook: dict, self_links: bool = True, property_switches: bool = False
     CompareOp, CompareToValue, NotIn; ``settings``: the
     value of each setting a MinCountFrom names. ``clock``: the world's clock ({ClockInstant, ClockSetAt, ClockIsRunning,
     ClockSpeed}, ``clock_of``), set on the one Reasoning row with WorldNow, the world's now every NOW() of a derived
-    value reads; None: the world has no clock, and a derived value that reads NOW() is refused."""
-    return _Reasoning(copy.deepcopy(rulebook), self_links, property_switches, definitions, settings, clock).build()
+    value reads; None: the world has no clock, and a derived value that reads NOW() is refused. ``closures``: {an
+    individual: the properties whose stated values are all it has} (``closed_by``): what lets "only" (AllValuesFrom)
+    and an open-world complement be concluded."""
+    return _Reasoning(copy.deepcopy(rulebook), self_links, property_switches, definitions, settings, clock, closures).build()
 
 
 def said(model: dict) -> dict:
@@ -2046,7 +2456,7 @@ def given_by(ontology: dict) -> tuple:
     if not isinstance(table, dict) or "data" not in table:
         return [], {}
     definitions, settings = [], {}
-    columns = ("IntersectionOf", "OnProperty", "OnInverse", "HasValue", "SomeValuesFrom", "MinCount", "OnClass", "MaxCount", "IsClosedWorld") + COMPARISON + (COMPLEMENT,)
+    columns = ("IntersectionOf", "OnProperty", "OnInverse", "HasValue", "SomeValuesFrom", "MinCount", "OnClass", "MaxCount", "IsClosedWorld") + COMPARISON + (COMPLEMENT, UNION, ONLY)
     for row in table["data"]:
         said = {"Class": row.get("ClassDefinitionId"), "Label": row.get("Label"), **{c: row.get(c) for c in columns if row.get(c) not in (None, "")}}
         source = row.get("MinCountFrom")
@@ -2061,6 +2471,22 @@ def given_by(ontology: dict) -> tuple:
             said["MinCountFrom"], settings[field] = field, int(rows[0][field])
         definitions.append(said)
     return definitions, settings
+
+
+def closed_by(ontology: dict) -> dict:
+    """{an individual: the properties closed of it} an ontology-form rulebook states: its Things rows' ClosedProperties
+    (a comma-separated list of property ids: "the hasTopping facts stated of this pizza are all it has")."""
+    things = ontology.get("Things")
+    if not isinstance(things, dict) or "data" not in things:
+        return {}
+    out = {}
+    for row in things["data"]:
+        props = _list(row.get(CLOSED))
+        if props:
+            if row.get("Kind") != "individual":
+                raise ReasoningError(f"Things {row.get('ThingId')}: {CLOSED} is said of an individual, and this is a {row.get('Kind')}")
+            out[row["ThingId"]] = props
+    return out
 
 
 def clock_of(ontology: dict):
@@ -2128,6 +2554,13 @@ def facts(rulebook: dict, rows: dict = None) -> dict:
                                    row[check["ObjectField"]] if check["ObjectField"] else None))
     world = rows[WORLD][0]
     out["totals"] = {k: world.get(k) for k in ("CountOfStatedFacts", "CountOfConclusions", "CountOfContradictions", "CountOfViolations", "IsConsistent")}
+    # The classes that can have no member (a kind of two disjoint classes): {(class, the disjoint classes)}.
+    class_checks = rulebook.get(CLASS_CHECKS, {}).get("data", [])
+    out["unsatisfiable"] = {(check["Class"], check["Terms"]) for check in class_checks
+                            if check["Kind"] == "unsatisfiable" and world.get(check["FlagField"]) is True}
+    # Who is PROVEN not to be of a class (an open world's "not"): {(class, individual)}, for the classes some complement reads.
+    out["proven_not"] = {(check["Class"], row[INDIVIDUAL_KEY]) for check in class_checks if check["Kind"] == "proven-not"
+                         for row in rows[check["TableName"]] if row.get(check["FlagField"]) is True}
     return out
 
 

@@ -30,7 +30,8 @@ const FRONT_PAGE_LIMIT = 12000;
 const book = JSON.parse(fs.readFileSync(committedHub(), 'utf8'));
 const rows = (table) => book[table].data;
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen'];
-const ORDINALS = ['zeroth', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
+const ORDINALS = ['zeroth', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth',
+  'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth', 'twentieth'];
 const number = (word) => (/^\d+$/.test(word) ? Number(word) : WORDS.indexOf(word.toLowerCase()));
 // One sentence of the README, found by a pattern; the test fails by name when the sentence is gone.
 const said = (pattern, what) => {

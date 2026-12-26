@@ -45,7 +45,7 @@ repair shops and some other workflow based thing". A visualizer is an individual
   `?frame=graph`) draw `app/public/v2/picks-box.js` (`PicksBox.make`, over `TownTools.picks`; looks `picks-box.css`): the kinds of thing, the kinds of fact,
   and in Advanced the rules and the classes the world works out, kept as `towns.street.picks` in the browser. A rule is switched there on camera, never in
   the versions panel. The world bar's frame is never taller than the window (its box scrolls). `node --test testing/app/world-bar.test.mjs`. **An open box has a room of its own and never lies over the picture** (2026-12-21, Town Hall film: it covered the results board and the bakery): while the gear's or the + box is open (at most 420 px wide) `worldbar.js` keeps that much of the page's right side free (`html.world-bar-open body { margin-right }`, `worldbar.css`) and the picture, drawn to the width it has, is drawn beside it. `node --test testing/app/world-bar-box-clears-the-picture.test.mjs` (the stop page at 1800 x 979).
-- **What they show is concluded by the rules, not by the page**: the Garage's customer waits by the bay of the chain `waitsBy` (owns, then is parked
+- **What they show is concluded by the rules, not by the page** (the Street's homes too since 2026-12-25: who lives where is the world's `livesAt`; notes/the-street-and-the-stops.md): the Garage's customer waits by the bay of the chain `waitsBy` (owns, then is parked
   in); the Workflow's "comes before" is transitive with "leads to" under it (14 links from 6 stated). The Workflow's "ready" (every step before it is
   done) is a rule of the world too (2026-12-23): the definitions `DoneStep`, `OpenStep`, `WaitingStep` and `ReadyStep` (not done, not waiting; closed
   world) are rows of `ClassDefinitions` in `anns-brakes` and `brake-job`, `StepCard` binds the roles `ready`, `waiting` and `open` to them, and
@@ -184,3 +184,39 @@ plate), and Max, kept off for his height and dropped on the car, stood over the 
 (coaster, tent) with rings of `17 * size + RING_PAD`; a seated rider's ring never goes below the name plate (`PLATE_TOP`); a person the world turns away, who is
 still on the ride's side of the fence, is placed under their sign at once (`want.turned`), and the line starts beyond the turned-away signs. Test:
 `fair-riders-seat-apart`.
+
+## The Fair's Dashboard opens the explainer (2026-12-25)
+
+Found by the frame-by-frame review of the films: the Dashboard marked its worked-out values for the explainer (`data-er-dag` on the value itself) and its
+page loaded no explainer, so nothing could be pressed. `app/public/fair/index.html` now loads the explainer of the world's tables, `board.js` puts the small
+i (`whyIcon` of `street/scene/dropfact.js`, handed in by the page as `why`) after each value that has a place in the tables, and `fair.js` calls
+`explainMarks` after each drawing of the Dashboard. A value and its i are one `.marked` span, so they stay on one line in a tile. The world's counts are
+fixed at the top right of every picture; on the Dashboard, the one face that scrolls, they are `position: absolute` (`html.face-board`) and scroll away
+with the page's head. Test: `fair-board-explainer`.
+
+## A view looks when another page changed the world (2026-12-25)
+
+Found by the frame-by-frame review of the films: in the garage a fact stated from another page showed up to 2.5 s late. Inside one page of the editor a
+frame that changed the world tells the page around it (`erb-changed`) and `stops.js` has the other frames look at once (`erb-look`); every view already
+heard that. Between two pages of one browser (two tabs, a view opened on a page of its own beside the editor) there was nothing but each view's timer.
+`app/public/world-changes.js` is the one way now: a `BroadcastChannel` the pages of one browser share. The editor's page passes a frame's word on to the
+other pages and has its frames look when another page speaks; a view opened alone speaks and listens itself (`worldChanged`, `onWorldChanged`, which every
+picture, the Board, the Workflow and the two desks call in place of a `postMessage` of their own; the desks told nobody before). A view in a frame still
+talks only to the page around it. It holds no connection open, so it costs none of the browser's six per site. A change made outside the browser (the
+conversation, a call to the API, another person's engine) is still found by the view's own look: the server has no way to say so, and one that holds a
+connection open per page would need the count of open pages kept under the browser's limit. Test: `world-changes-across-pages`.
+
+## What a call says in the Kitchen, and "Not known" on the Manager's desk (2026-12-25)
+
+Found by the frame-by-frame review of the films ("Who was really late": the words quote the driver and the van's sign shows no answer). Asking the manager
+showed nothing, and after the manager's call the sign and the Manager's row read "Right around the corner, just a few minutes late", words of the page's
+own, whatever the world said of the van. Now the phone that hangs from a van's sign says what the world holds of the call (`data-says`: `ask`, the button;
+`asked`, "Manager asked"; `called`, "Driver called"; rows `kitchen-call-*`), a new call still rings on the sign for three seconds, and the sign's two lines
+are always the delivery's facts (its due time, how late it is). What a driver answers is the due time somebody states after the call; the sign has it at
+the next look. The Manager's row rings the same way and then says the delivery's facts beside its Called button. The driver's words as a fact of their own
+would be a new kind of fact of the kitchen, which waits for the kitchen's namespace (PLAN.md).
+
+The Manager's desk said "On track" of every dish the world did not call late or at risk. It says so now only where each delivery the dish depends on
+has arrived or has a due time (`timed` in the Kitchen's `plan.js`), and "Not known" (`manager-not-known`) otherwise, a dish that depends on no
+delivery among them: nothing says it is on track. The wording was not the owner's choice: "Not known" is what the app says elsewhere (the validator, the
+Street's lot, the Pizzeria). Test: `kitchen-call-says-facts`.

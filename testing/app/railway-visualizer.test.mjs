@@ -234,6 +234,8 @@ test('given the whole page in a stop, the picture fits the frame: nothing of it 
     await page.size(1800, 979);
     const inside = () => page.run(`(() => { const f = document.getElementById('stop-editor'), d = f.contentDocument, s = d?.getElementById('railway'); if (!s || !d.querySelector('.station')) return null; const r = s.getBoundingClientRect(); return { bottom: Math.round(r.bottom), height: f.clientHeight, width: Math.round(r.width) }; })()`);
     await page.until(`(${inside.toString().length} && (() => { const d = document.getElementById('stop-editor').contentDocument; return !!d?.querySelector('.station'); })())`, 'the Railway drawn in the stop');
+    // (pressed once the page has made it a button, which is when it gets its title: railway-time-left.test.mjs wholePage says why)
+    await page.until(`!!document.querySelector('#stop-left .max')?.title`, 'the button that gives a side the whole page, working');
     await page.run(`document.querySelector('#stop-left .max').click(); true`);
     await page.until(`document.body.dataset.max === 'left'`, 'the picture given the whole page');
     await new Promise((r) => setTimeout(r, 800));
@@ -374,16 +376,16 @@ test('The Valley Line, day one: grown one rule and one station at a time, a trai
     // The station's clock (owner, 2026-12-22: "the town needs a train station clock somewhere on the screen so that the time is measured against that"): the
     // world's own clock, in the picture, saying the time as the trains' tags say it.
     const clockSays = () => page.run('document.querySelector("#station-clock .station-clock-digits")?.textContent ?? null');
-    assert.equal(await clockSays(), '9:12 AM', 'the station clock says the world\'s time, on a 12-hour clock');
+    assert.equal(await clockSays(), '8:42 AM', 'the station clock says the world\'s time, on a 12-hour clock');
     const face = await page.run(`(() => { const s = document.getElementById('railway').getBoundingClientRect(), c = document.querySelector('#station-clock .station-clock-face').getBoundingClientRect(); return { inside: c.left >= s.left && c.right <= s.right && c.top >= s.top && c.bottom <= s.bottom, size: c.width }; })()`);
     assert.ok(face.inside && face.size >= 40, `the clock's face is in the picture and big enough to read (${JSON.stringify(face)})`);
     assert.match(await page.run('[...document.querySelectorAll(".train-tag.cannot .tag-where")].map((t) => t.textContent).join()'), /no known way to Hollow End/, 'track is not reach while Subproperty is off');
 
-    // Track is a kind of reach, and a train gets where its station reaches: it can go, and the world says it has not left yet (9:12 by its clock).
+    // Track is a kind of reach, and a train gets where its station reaches: it can go, and the world says it has not left yet (8:42 by its clock).
     await edit({ op: 'rule', rule: 'subproperty', on: true }, { op: 'rule', rule: 'chain', on: true });
     await page.until('window.railway.plan().trains.find((t) => t.id === "ValleyFlyer").canGet', 'the Valley Flyer can get to Hollow End');
     const flyer = await plan('p.trains.find((t) => t.id === "ValleyFlyer")');
-    assert.deepEqual([flyer.left, flyer.waits, flyer.secondsLeft], [false, true, 28 * 60], 'it waits: 28 minutes left by the world\'s clock');
+    assert.deepEqual([flyer.left, flyer.waits, flyer.secondsLeft], [false, true, 18 * 60], 'it waits: 18 minutes left by the world\'s clock');
     await new Promise((r) => setTimeout(r, 2500));
     assert.equal((await page.run('window.railway.trainAt("ValleyFlyer")')).runs, false, 'it stands at its platform');
     // Standing at the end of the line, the whole train is on the track: its coaches between the buffers and the way out, none past the buffers on the grass
@@ -397,12 +399,12 @@ test('The Valley Line, day one: grown one rule and one station at a time, a trai
       assert.ok(b.left >= atEnd.buffers.left - 2, `the Valley Flyer, ${what}: on the track, not past Millbrook's buffers (${Math.round(b.left)} against the buffers at ${Math.round(atEnd.buffers.left)})`);
     }
     const tag = await page.run('[...document.querySelectorAll(".train-tag")].find((t) => /Valley Flyer/.test(t.textContent)).textContent');
-    assert.match(tag, /dep\. 9:40 AM/, 'the departure said as the clock says it, on 12 hours');
-    assert.match(tag, /leaves in 28:00/, 'the time left said as a clock reads it');
-    await edit({ op: 'clock', at: '2026-12-21T09:40:05Z' });
-    await page.until('window.railway.trainAt("ValleyFlyer")?.runs', 'at 9:40 the world says it has left, and it runs');
-    await page.until('document.querySelector("#station-clock .station-clock-digits")?.textContent === "9:40 AM"', 'the station clock at 9:40 AM');
-    await edit({ op: 'clock', at: '2026-12-21T09:12:00Z' });
+    assert.match(tag, /dep\. 9:00 AM/, 'the departure said as the clock says it, on 12 hours');
+    assert.match(tag, /leaves in 18m/, 'the time left said in minutes, with no seconds');
+    await edit({ op: 'clock', at: '2026-12-21T09:00:05Z' });
+    await page.until('window.railway.trainAt("ValleyFlyer")?.runs', 'at 9:00 the world says it has left, and it runs');
+    await page.until('document.querySelector("#station-clock .station-clock-digits")?.textContent === "9:00 AM"', 'the station clock at 9:00 AM');
+    await edit({ op: 'clock', at: '2026-12-21T08:42:00Z' });
     await page.until('!window.railway.trainAt("ValleyFlyer")?.runs || window.railway.plan().trains.find((t) => t.id === "ValleyFlyer").waits', 'wound back, it waits again');
 
     // Every change from here on is a gesture on the picture, one fact each (the picture is the editor). The menu a drag opens, and a choice in it:
@@ -462,7 +464,7 @@ test('The Valley Line, day one: grown one rule and one station at a time, a trai
     assert.deepEqual(now.links.filter((l) => l.subject === 'OldBess' && l.property === 'isAt' && l.stated).map((l) => l.object), ['Pinecrest'], 'one stated fact: where she is');
 
     // The signal box, from the list at the side dropped on Ashford: the fact said from the station's end. Drawn beside Ashford once Inverse says it controls it.
-    await edit({ op: 'join', label: 'Ashford Box', portrait: 'AshfordBox' });
+    await edit({ op: 'join', label: 'Ashford Box' });   // (the world no longer lists the box among those it could take in: one is made from its name)
     await page.until('document.querySelector("#carried [data-unknown=AshfordBox]")', 'the box in the list');
     await drag('#carried [data-unknown="AshfordBox"]', '.station[data-station="Ashford"] .board');
     await menuHas('Ashford Box controls Ashford');

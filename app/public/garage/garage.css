@@ -96,23 +96,23 @@ html.in-frame #message:empty { display: none; }
 .job-sign.not-safe text { fill: #fff; }
 .job-sign.ready rect { fill: #2f9a5a; stroke: #fff; }
 .job-sign.ready text { fill: #fff; }
-/* A customer the world concludes is fuming or furious: the word over their head, steam, and a shake when furious. */
+/* A customer the world concludes is stressed or fuming: the word over their head, steam, and a shake when fuming. */
 .mood rect { fill: #e0561f; stroke: #fff; stroke-width: 1.5; }
 .mood text { font: 900 9.5px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; letter-spacing: 0.6px; }
-.mood.furious rect { fill: #c01616; }
+.mood.fuming rect { fill: #c01616; }
 .mood .puff { fill: none; stroke: #9aa3ac; stroke-width: 2.2; stroke-linecap: round; opacity: 0; animation: puff 1.4s ease-out infinite; }
-.mood.furious .puff { stroke: #6b7480; animation-duration: 0.8s; }
+.mood.fuming .puff { stroke: #6b7480; animation-duration: 0.8s; }
 @keyframes puff { 0% { opacity: 0; transform: translateY(4px); } 30% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(-8px); } }
-.person.fuming .ring { stroke: #e0561f; stroke-width: 3; }
-.person.furious .ring { stroke: #c01616; stroke-width: 3.5; }
-.person.furious .figure { animation: furious 0.35s linear infinite; }
-@keyframes furious { 0%, 100% { translate: 0 0; } 25% { translate: -1.2px 0; } 75% { translate: 1.2px 0; } }
+.person.stressed .ring { stroke: #e0561f; stroke-width: 3; }
+.person.fuming .ring { stroke: #c01616; stroke-width: 3.5; }
+.person.fuming .figure { animation: fuming 0.35s linear infinite; }
+@keyframes fuming { 0%, 100% { translate: 0 0; } 25% { translate: -1.2px 0; } 75% { translate: 1.2px 0; } }
 /* A mechanic is dragged too: onto a vehicle (its job), a bench (no job), or the lot (gone). */
 .person.mechanic { cursor: grab; }
 .person.dragging { cursor: grabbing; pointer-events: none; filter: drop-shadow(0 8px 8px rgb(0 0 0 / 0.35)); }
 .bench-zone.drop { fill: rgb(75 50 195 / 0.28); stroke: #4b32c3; stroke-width: 4; stroke-dasharray: 10 6; }
 .vehicle.drop .vehicle-body { filter: drop-shadow(0 0 8px #4b32c3); }
-@media (prefers-reduced-motion: reduce) { .countdown.job.late .track, .mood .puff, .person.furious .figure { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .countdown.job.late .track, .mood .puff, .person.fuming .figure { animation: none; } }
 
 /* The shop's wall clock (garage.js, the shared clock face of ../street/scene/clock.js): the digits on its dark plate. */
 .wall-clock-digits { font: 800 12px Figtree, system-ui, sans-serif; fill: #ffe9a8; text-anchor: middle; }

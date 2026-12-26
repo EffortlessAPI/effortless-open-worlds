@@ -20,15 +20,16 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Is Carried | Atribut terdefinisi. | _For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals._ |
 | Is Out of Ontology | Atribut terdefinisi. | _For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals._ |
 | Badge | Atribut terdefinisi. | _For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals._ |
+| Closed Properties | Atribut terdefinisi. | _For an individual: the PropertyIds, separated by ', ', of the kinds of link whose facts stated of it are all it has (a closure: these are all of this pizza's toppings). An open world concludes "only" (a definition's AllValuesFrom) and "none" of an individual only where this is said; a link of such a kind that holds of it and that nobody stated is a contradiction. In OWL the individual is typed "the property only to these", the values stated. Blank: it may have more than is said. Blank for classes._ |
 
 <details open>
 <summary>Contoh data</summary>
 
-| Label | Sort Order | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge |
-|---|---|---|---|---|---|---|
-| Otto | 1 | — | — | false | — | — |
-| Martin | 2 | — | — | false | — | — |
-| Clara | 3 | — | — | false | — | — |
+| Label | Sort Order | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge | Closed Properties |
+|---|---|---|---|---|---|---|---|
+| Otto | 1 | — | — | false | — | — | — |
+| Martin | 2 | — | — | false | — | — | — |
+| Clara | 3 | — | — | false | — | — | — |
 
 </details>
 
@@ -38,17 +39,16 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Thing | Atribut terdefinisi. | _The individual's row in Things._ |
 | Is Asserted | Atribut terdefinisi. | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
 | has Favorite Color | Atribut terdefinisi. | _has favorite color: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
-| has Address | Atribut terdefinisi. | _has address: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 | is Juggler | Atribut terdefinisi. | _is juggler: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>Contoh data</summary>
 
-| Is Asserted | has Favorite Color | has Address | is Juggler |
-|---|---|---|---|
-| false | — | 14 Old Mill Rd | — |
-| false | — | 12 Old Mill Rd | — |
-| false | — | 12 Old Mill Rd | — |
+| Is Asserted | has Favorite Color | is Juggler |
+|---|---|---|
+| false | — | — |
+| false | — | — |
+| false | — | — |
 
 </details>
 
@@ -89,6 +89,25 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | false | 3 | — |
 | false | 3 | — |
 | false | 3 | — |
+
+</details>
+
+| Istilah | Deskripsi | Catatan Naratif |
+|------|-------------|-------------------|
+| **House** | The class House: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | Atribut terdefinisi. | _The individual's row in Things._ |
+| Is Asserted | Atribut terdefinisi. | _True when a fact states it is a House. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| house Number | Atribut terdefinisi. | _has house number: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| on Street | Atribut terdefinisi. | _is on street: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+
+<details open>
+<summary>Contoh data</summary>
+
+| Is Asserted | house Number | on Street |
+|---|---|---|
+| true | 14 | Old Mill Rd |
+| true | 12 | Old Mill Rd |
+| true | 16 | Old Mill Rd |
 
 </details>
 
@@ -172,6 +191,30 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | Istilah | Deskripsi | Catatan Naratif |
 |------|-------------|-------------------|
+| **has Home** | has home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Atribut terdefinisi. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Atribut terdefinisi. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Istilah | Deskripsi | Catatan Naratif |
+|------|-------------|-------------------|
+| **lives At** | lives at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Atribut terdefinisi. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Atribut terdefinisi. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Istilah | Deskripsi | Catatan Naratif |
+|------|-------------|-------------------|
+| **keeps House At** | keeps house at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Atribut terdefinisi. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Atribut terdefinisi. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Istilah | Deskripsi | Catatan Naratif |
+|------|-------------|-------------------|
+| **parent Home** | lives at a parent's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Atribut terdefinisi. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Atribut terdefinisi. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Istilah | Deskripsi | Catatan Naratif |
+|------|-------------|-------------------|
 | **teach** | teaches: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Atribut terdefinisi. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Atribut terdefinisi. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -185,6 +228,18 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Istilah | Deskripsi | Catatan Naratif |
 |------|-------------|-------------------|
 | **plays At** | plays at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Atribut terdefinisi. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Atribut terdefinisi. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Istilah | Deskripsi | Catatan Naratif |
+|------|-------------|-------------------|
+| **teaches At** | teaches at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | Atribut terdefinisi. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | Atribut terdefinisi. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| Istilah | Deskripsi | Catatan Naratif |
+|------|-------------|-------------------|
+| **spouse Home** | lives at their spouse's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | Atribut terdefinisi. | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | Atribut terdefinisi. | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -227,6 +282,7 @@ _ƒ menandai kolom terhitung._
 | Is Carried | Atribut terdefinisi. | _For a class: For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. For a property: A kind of fact a world brought with it that the platform does not model: no rule, no table of the world model and no drawing of the street is about it. It arrives out of the world's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the world when the world is exported. Blank or false for a kind of fact the platform has._ |
 | Is Out of Ontology | Atribut terdefinisi. | _For a class: For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals. For a property: The property has been taken out of this world's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
 | Badge | Atribut terdefinisi. | _For a class: For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals._ |
+| Closed Properties | Atribut terdefinisi. | _For a class: For an individual: the PropertyIds, separated by ', ', of the kinds of link whose facts stated of it are all it has (a closure: these are all of this pizza's toppings). An open world concludes "only" (a definition's AllValuesFrom) and "none" of an individual only where this is said; a link of such a kind that holds of it and that nobody stated is a contradiction. In OWL the individual is typed "the property only to these", the values stated. Blank: it may have more than is said. Blank for classes._ |
 | Is User Addable | Atribut terdefinisi. | _For a property: Offered in the page's Add fact form._ |
 | Is Symmetric | Atribut terdefinisi. | _For a property: The symmetric rule makes this link true in both directions._ |
 | Is Transitive | Atribut terdefinisi. | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
@@ -244,15 +300,16 @@ _ƒ menandai kolom terhitung._
 | Sub Property of | Atribut terdefinisi. | _The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '._ |
 | Chain First | Atribut terdefinisi. | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | Atribut terdefinisi. | _The chain's second link. Set together with ChainFirst._ |
+| Chain From | Atribut terdefinisi. | _With ChainFirst (and ChainSecond, or alone for a chain of one link), the class the chain is from: the chain holds only where the individual it begins at is a member of this class (OWL: the chain's first link is the class's own property of being itself, owl:hasSelf)._ |
 
 <details open>
 <summary>Contoh data</summary>
 
-| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge | Is User Addable | Is Symmetric | Is Transitive | Pick Group | Inverse Wording | Lineage | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge | Closed Properties | Is User Addable | Is Symmetric | Is Transitive | Pick Group | Inverse Wording | Lineage | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Chain From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -287,15 +344,16 @@ _ƒ menandai kolom terhitung._
 | Chain First | Atribut terdefinisi. | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | Atribut terdefinisi. | _The chain's second link. Set together with ChainFirst._ |
 | Disjoint With | Atribut terdefinisi. | _Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '._ |
+| Chain From | Atribut terdefinisi. | _With ChainFirst (and ChainSecond, or alone for a chain of one link), the class the chain is from: the chain holds only where the individual it begins at is a member of this class (OWL: the chain's first link is the class's own property of being itself, owl:hasSelf)._ |
 
 <details open>
 <summary>Contoh data</summary>
 
-| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With | Chain From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -306,6 +364,7 @@ _ƒ menandai kolom terhitung._
 - Setiap **building** merujuk pada tepat satu **thing**
 - Setiap **school** merujuk pada tepat satu **thing**
 - Setiap **student** merujuk pada tepat satu **thing**
+- Setiap **house** merujuk pada tepat satu **thing**
 - Setiap **teacher** merujuk pada tepat satu **thing**
 - Setiap **bandstand** merujuk pada tepat satu **thing**
 - Setiap **is parent of** merujuk pada tepat satu **person**
@@ -316,12 +375,23 @@ _ƒ menandai kolom terhitung._
 - Setiap **attend** merujuk pada tepat satu **student**
 - Setiap **attend** merujuk pada tepat satu **school**
 - Setiap **is grandparent of** merujuk pada tepat satu **thing**
-- Setiap **is ancestor of** merujuk pada tepat satu **thing**
+- Setiap **is ancestor of** merujuk pada tepat satu **person**
 - Setiap **is sibling of** merujuk pada tepat satu **person**
 - Setiap **is sibling of** merujuk pada tepat satu **thing**
+- Setiap **has home** merujuk pada tepat satu **person**
+- Setiap **has home** merujuk pada tepat satu **house**
+- Setiap **lives at** merujuk pada tepat satu **thing**
+- Setiap **lives at** merujuk pada tepat satu **house**
+- Setiap **keeps house at** merujuk pada tepat satu **thing**
+- Setiap **keeps house at** merujuk pada tepat satu **house**
+- Setiap **parent home** merujuk pada tepat satu **thing**
+- Setiap **parent home** merujuk pada tepat satu **house**
 - Setiap **teach** merujuk pada tepat satu **thing**
 - Setiap **is classmate of** merujuk pada tepat satu **thing**
 - Setiap **plays at** merujuk pada tepat satu **thing**
+- Setiap **teaches at** merujuk pada tepat satu **thing**
+- Setiap **spouse home** merujuk pada tepat satu **thing**
+- Setiap **spouse home** merujuk pada tepat satu **house**
 - Setiap **ERB table** dapat merujuk pada satu **ERB table**
 - Setiap **ERB table** dapat merujuk pada satu **portrait**
 - Setiap **ERB field** dapat merujuk pada satu **ERB table**
@@ -344,6 +414,8 @@ dihitung oleh buku aturan (dirujuk silang sebagai DR-N dalam Aturan Definisional
 - Setiap school **harus** menyatakan apakah tergolong “asserted”.
 - Setiap student **harus** merujuk pada tepat satu thing.
 - Setiap student **harus** menyatakan apakah tergolong “asserted”.
+- Setiap house **harus** merujuk pada tepat satu thing.
+- Setiap house **harus** menyatakan apakah tergolong “asserted”.
 - Setiap teacher **harus** merujuk pada tepat satu thing.
 - Setiap teacher **harus** menyatakan apakah tergolong “asserted”.
 - Setiap bandstand **harus** merujuk pada tepat satu thing.
@@ -360,16 +432,28 @@ dihitung oleh buku aturan (dirujuk silang sebagai DR-N dalam Aturan Definisional
 - Setiap attend **harus** merujuk pada tepat satu school sebagai object.
 - Setiap is grandparent of **harus** merujuk pada tepat satu thing sebagai subject.
 - Setiap is grandparent of **harus** merujuk pada tepat satu thing sebagai object.
-- Setiap is ancestor of **harus** merujuk pada tepat satu thing sebagai subject.
-- Setiap is ancestor of **harus** merujuk pada tepat satu thing sebagai object.
+- Setiap is ancestor of **harus** merujuk pada tepat satu person sebagai subject.
+- Setiap is ancestor of **harus** merujuk pada tepat satu person sebagai object.
 - Setiap is sibling of **harus** merujuk pada tepat satu person sebagai subject.
 - Setiap is sibling of **harus** merujuk pada tepat satu thing sebagai object.
+- Setiap has home **harus** merujuk pada tepat satu person sebagai subject.
+- Setiap has home **harus** merujuk pada tepat satu house sebagai object.
+- Setiap lives at **harus** merujuk pada tepat satu thing sebagai subject.
+- Setiap lives at **harus** merujuk pada tepat satu house sebagai object.
+- Setiap keeps house at **harus** merujuk pada tepat satu thing sebagai subject.
+- Setiap keeps house at **harus** merujuk pada tepat satu house sebagai object.
+- Setiap parent home **harus** merujuk pada tepat satu thing sebagai subject.
+- Setiap parent home **harus** merujuk pada tepat satu house sebagai object.
 - Setiap teach **harus** merujuk pada tepat satu thing sebagai subject.
 - Setiap teach **harus** merujuk pada tepat satu thing sebagai object.
 - Setiap is classmate of **harus** merujuk pada tepat satu thing sebagai subject.
 - Setiap is classmate of **harus** merujuk pada tepat satu thing sebagai object.
 - Setiap plays at **harus** merujuk pada tepat satu thing sebagai subject.
 - Setiap plays at **harus** merujuk pada tepat satu thing sebagai object.
+- Setiap teaches at **harus** merujuk pada tepat satu thing sebagai subject.
+- Setiap teaches at **harus** merujuk pada tepat satu thing sebagai object.
+- Setiap spouse home **harus** merujuk pada tepat satu thing sebagai subject.
+- Setiap spouse home **harus** merujuk pada tepat satu house sebagai object.
 - Setiap portrait **harus** memiliki display name, page, image, dan sort order.
 
 ## 4 Aturan Definisional

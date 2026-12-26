@@ -30,13 +30,17 @@
     data: '<svg class="take-icon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><ellipse cx="8" cy="3.6" rx="5" ry="2"/><path d="M3 3.6v8.8c0 1.1 2.2 2 5 2s5-.9 5-2V3.6M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/></svg>',
     rules: '<svg class="take-icon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3.5 12.5V3.2c0-.7.5-1.2 1.2-1.2h7.8v9H4.7c-.7 0-1.2.6-1.2 1.3s.5 1.2 1.2 1.2h7.8M6.2 5h3.8M6.2 7.2h3.8"/></svg>',
   };
-  // What a version says about its schools, read from the server (it computes them from the version's own rows): its rules, how many
-  // students make a school big, and its data, each school somebody attends with how many attend it (owner, 2026-12-12: "the setting
-  // part of the rules, and the count as part of the data side"). The cells are the version's: the page counts nothing.
-  const rulesCell = (v) => `<td class="says says-rules">${v.rules.bigSchoolMinSize == null ? '' : esc(T('versions-rules-big', { count: v.rules.bigSchoolMinSize }))}</td>`;
-  const dataCell = (v) => `<td class="says says-data">${v.data.schools.length
-    ? v.data.schools.map((s) => `<div data-school="${esc(s.id)}">${esc(s.students === 1 ? T('versions-data-school-one', { name: s.name }) : T('versions-data-school', { name: s.name, count: s.students }))}</div>`).join('')
-    : `<span class="off">${esc(T('versions-data-none'))}</span>`}</td>`;
+  // What a version says of itself, in its own world's words, read from the server (it reads them from the version's own rows): its rules, which
+  // are on by name and each setting a class it works out reads; and its data, the kinds of fact it states with how many of each, and what
+  // changed since the version it was saved from (owner, 2026-12-12: "the setting part of the rules, and the count as part of the data side";
+  // 2026-12-24: in the world's own terms, never the first town's). The cells are the version's: the page counts nothing. Drawn as a house's card says them (houses.js).
+  const draw = window.Houses({ T, esc, texts: () => texts });
+  // (every cell is two lines, whatever it says, so every row is as tall: a line that does not fit is cut short, and whole on hover)
+  const rulesCell = (v) => { const settings = draw.settingsOf(v).join(' · '); return `<td class="says says-rules"><div>${esc(draw.rulesLine(v))}</div><div>${settings ? esc(settings) : '&nbsp;'}</div></td>`; };
+  const sinceLine = (v) => { if (!v.since) return '<div class="since">&nbsp;</div>'; const parts = draw.sinceParts(v.since), said = parts.length ? parts.join(' · ') : T('worlds-since-quiet'); return `<div class="since" title="${esc(said)}"><b>${esc(T('worlds-since', { number: v.since.number }))}</b> ${esc(said)}</div>`; };
+  const dataCell = (v) => { const kinds = v.data.kinds.map((k) => T('versions-data-kind', k)).join(' · '); return `<td class="says says-data"><div class="kinds" title="${esc(kinds)}">${v.data.kinds.length
+    ? v.data.kinds.map((k) => `<span data-kind="${esc(k.id)}">${esc(T('versions-data-kind', k))}</span>`).join(' · ')
+    : `<span class="off">${esc(T('versions-data-nothing'))}</span>`}</div>${sinceLine(v)}</td>`; };
   function render() {
     $('current').textContent = [T('versions-current', { number: V.current, hash: short(V.hash) }), V.unsaved ? T('versions-unsaved', { count: V.shown }) : ''].filter(Boolean).join(' ');
     // Unsaved changes are the next version, as a row of its own at the top: named (it must be) and saved, or discarded.
@@ -47,7 +51,7 @@
     const pending = !p ? '' : `<tr class="pending"><td><b>v${esc(p.number)}</b></td>` +
       `<td>${p.twin ? esc(T('versions-twin-pending', { number: p.twin })) : `<input type="text" id="version-name" required autocomplete="off" placeholder="${esc(T('versions-name-placeholder'))}" aria-label="${esc(T('versions-col-name'))}">`}</td>` +
       rulesCell(p) + dataCell(p) + `<td></td><td>${esc(T('versions-pending', { count: V.shown }))}</td>` +
-      `<td><button type="button" class="primary" id="save-new"${p.twin ? '' : ' disabled'}>${esc(T('versions-save-new', { number: p.number }))}</button> <button type="button" class="danger" id="discard-new">${esc(T('admin-discard'))}</button></td></tr>`;
+      `<td><button type="button" class="primary" id="save-new"${p.twin ? '' : ' disabled'}>${esc(T('versions-save-new', { number: p.number }))}</button> <button type="button" class="danger" id="discard-new">${esc(T('admin-discard'))}</button> <button type="button" data-compare="now" title="${esc(T('versions-compare-unsaved-hint', { current: V.current }))}">${esc(T('versions-compare-unsaved'))}</button></td></tr>`;
     $('list').innerHTML = pending + [...V.versions].reverse().map((v) => {
       const here = v.number === V.current;
       const twin = [...V.versions].find((o) => o.hash === v.hash && o.number < v.number);
@@ -64,9 +68,13 @@
       const take = here
         ? ` <button type="button" class="held" tabindex="-1" aria-hidden="true" disabled>${esc(T('versions-pull'))}</button>`
         : ` <button type="button" data-pull="${v.number}" title="${esc(T('versions-pull-hint'))}"${off}>${esc(T('versions-pull'))}</button>`;
+      // Compare: this version beside the one the rows are at, the earlier of the two first (compare.html).
+      const compare = here
+        ? ` <button type="button" class="held" tabindex="-1" aria-hidden="true" disabled>${esc(T('versions-compare'))}</button>`
+        : ` <button type="button" data-compare="${v.number}" title="${esc(T('versions-compare-hint', { number: v.number, current: V.current }))}">${esc(T('versions-compare'))}</button>`;
       const action = (here
         ? `<span class="here-slot"><button type="button" class="held" tabindex="-1" aria-hidden="true" disabled>${esc(T('versions-switch'))}</button><span class="off here-mark">${esc(T('versions-here'))}</span></span>`
-        : `<button type="button" data-switch="${v.number}"${off}>${esc(T('versions-switch'))}</button>`) + take + first;
+        : `<button type="button" data-switch="${v.number}"${off}>${esc(T('versions-switch'))}</button>`) + take + compare + first;
       return `<tr class="${here ? 'here' : ''}" data-version="${v.number}"><td><b>v${esc(v.number)}</b></td><td>${esc(name)}</td>${rulesCell(v)}${dataCell(v)}<td><code title="${esc(v.hash)}">${esc(short(v.hash))}</code></td><td>${esc(when)}</td><td>${action}<div class="pull-slot"></div></td></tr>`;
     }).join('');
     $('reset').disabled = !!p;
@@ -107,6 +115,12 @@
     try { const r = await api('POST', '/api/versions/reset'); V = r; render(); await H.refresh(); say(r.message); } catch (err) { say(err.message, true); }
   });
   $('list').addEventListener('click', async (e) => {
+    const c = e.target.closest('[data-compare]');
+    if (c) {
+      const n = c.dataset.compare, [a, b] = n === 'now' ? [`v${V.current}`, 'now'] : [Number(n), V.current].sort((x, y) => x - y).map((x) => `v${x}`);
+      location.href = `/compare.html?a=${a}&b=${b}`;
+      return;
+    }
     const f = e.target.closest('[data-first]');
     if (f) {
       if (!window.confirm(T('versions-make-first-confirm', { number: f.dataset.first }))) return;

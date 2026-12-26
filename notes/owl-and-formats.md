@@ -25,9 +25,18 @@ is asked the same questions.
 - **Ask HermiT** (`POST /api/owl/check`, `orchestration/owl_reasoner.py`): the export with only the axioms of the
   rules that are on (`to_owl(switched=True)`), reasoned by HermiT through ROBOT in Docker (the harness's own
   runner), held against the engine's `Statements.Holds`. HermiT is the answer key, never an engine: nothing it
-  says goes into the rows. Its words are `owl-check-*` in `PageTexts`. The comparison applies no rule: a fact that
-  may follow from a self link is listed as that, and `testing/app/owl-reasoner.test.mjs` proves it by stating
-  those links here and asking again.
+  says goes into the rows. Its words are `owl-check-*` in `PageTexts`. The comparison applies no rule, so it never
+  files a fact as following from a self link (2026-12-25: until then any self link excused every other fact only HermiT
+  held, and the page said the two agree over a real difference). `owl_reasoner.settle` has the app state HermiT's self
+  links on a scratch copy (`restated` in `app/lib/owl.mjs`: a copy of the workspace, its candidates, the request's
+  engine's `evaluateRows`; Postgres in a transaction it rolls back), asks HermiT again, and compares exactly
+  (`testing/app/owl-self-links.test.mjs`). A world reasoned from its tables cannot be computed on a copy yet: there the
+  second asking fails by name. A world reasoned from its tables hands HermiT, as given, the memberships the tables hold of
+  a class defined over the closed world that a chain begins from or goes through (Has no home stated, Child at home), and
+  that class (2026-12-25, `live` in `app/lib/owl.mjs`): OWL cannot work such a membership out, so without it HermiT
+  concluded none of where people live with no home stated, and the check of a world of 33 differed on 80 facts. The
+  engines vouch for the membership; HermiT for what follows from it. The validator's own reading (`app/lib/validator.mjs` `vouch`) still files what HermiT
+  holds beyond a self link as `after-self` and does not ask again.
 - **Where there is no Docker (a published site) HermiT runs as a Java process** (2026-12-07): the runner
   (`take-test.py`, `_robot`) fetches a private JRE (Temurin 17, from Adoptium) and the pinned `robot.jar` (v1.9.11,
   sha256 checked) once into `towns-robot/` of the temporary folder and runs ROBOT on it; the first Ask HermiT
@@ -36,6 +45,21 @@ is asked the same questions.
 - `node --test testing/app/owl.test.mjs` (the file out and back in) and `node --test testing/app/owl-reasoner.test.mjs`
   (random towns, every rule, axioms the seed lacks; a few minutes; skipped with the reason when HermiT is not
   there). `python3 ../../scripts/tests/test_ontology_owl.py` and `test_owl_reasoner.py` hold the platform's side.
+
+## Closures and class expressions in the file, and classes HermiT says nothing can be (2026-12-25)
+
+- **A closure is written with the definitions and left out with them.** The file an ontologist opens (the download, the
+  OWL stop, `ontology/`) types each closed individual `p only {the values it states}` and declares the individuals
+  distinct. The file Ask HermiT holds the RULES against (`switched`) has neither definitions nor closures, as before: a
+  closure concludes nothing without a definition that reads it. Read back (`from_owl`), a file's closures are the
+  closures (`Things.ClosedProperties`); a file with none says nothing about them; a typing of that shape whose list is
+  not the values the file states is refused by name. `UnionOf`, `AllValuesFrom` and an open world's `NotIn` come back as
+  the row they were.
+- **HermiT's answer names the classes that can have no member** (`owl_reasoner.reason`, `unsatisfiable`). ROBOT stops at
+  such a class and writes no answer, so until this date a world with one was reported as "HermiT did not reason over the
+  file". Now the classes are kept as HermiT's finding and the individuals are asked about a second time with each such
+  class's own axioms left out (what it is a kind of, what it is defined as, what it is disjoint with). This file and
+  `effortless-rulebooks` `orchestration/owl_reasoner.py` are the same file.
 
 ## Each form out to a file format and back: Excel and LinkML (2026-12-06)
 

@@ -20,15 +20,16 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Is Carried | एक परिभाषित विशेषता। | _For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals._ |
 | Is Out of Ontology | एक परिभाषित विशेषता। | _For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals._ |
 | Badge | एक परिभाषित विशेषता। | _For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals._ |
+| Closed Properties | एक परिभाषित विशेषता। | _For an individual: the PropertyIds, separated by ', ', of the kinds of link whose facts stated of it are all it has (a closure: these are all of this pizza's toppings). An open world concludes "only" (a definition's AllValuesFrom) and "none" of an individual only where this is said; a link of such a kind that holds of it and that nobody stated is a contradiction. In OWL the individual is typed "the property only to these", the values stated. Blank: it may have more than is said. Blank for classes._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Label | Sort Order | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge |
-|---|---|---|---|---|---|---|
-| Otto | 1 | — | — | false | — | — |
-| Martin | 2 | — | — | false | — | — |
-| Clara | 3 | — | — | false | — | — |
+| Label | Sort Order | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge | Closed Properties |
+|---|---|---|---|---|---|---|---|
+| Otto | 1 | — | — | false | — | — | — |
+| Martin | 2 | — | — | false | — | — | — |
+| Clara | 3 | — | — | false | — | — | — |
 
 </details>
 
@@ -38,17 +39,16 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | Thing | एक परिभाषित विशेषता। | _The individual's row in Things._ |
 | Is Asserted | एक परिभाषित विशेषता। | _True when a fact states it is a Person. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
 | has Favorite Color | एक परिभाषित विशेषता। | _has favorite color: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
-| has Address | एक परिभाषित विशेषता। | _has address: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 | is Juggler | एक परिभाषित विशेषता। | _is juggler: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Is Asserted | has Favorite Color | has Address | is Juggler |
-|---|---|---|---|
-| false | — | 14 Old Mill Rd | — |
-| false | — | 12 Old Mill Rd | — |
-| false | — | 12 Old Mill Rd | — |
+| Is Asserted | has Favorite Color | is Juggler |
+|---|---|---|
+| false | — | — |
+| false | — | — |
+| false | — | — |
 
 </details>
 
@@ -89,6 +89,25 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | false | 3 | — |
 | false | 3 | — |
 | false | 3 | — |
+
+</details>
+
+| पद | विवरण | व्याख्यात्मक टिप्पणी |
+|------|-------------|-------------------|
+| **House** | The class House: one row per individual that belongs to it. Its label and place are its ERBTables row. | — |
+| Thing | एक परिभाषित विशेषता। | _The individual's row in Things._ |
+| Is Asserted | एक परिभाषित विशेषता। | _True when a fact states it is a House. False when only a property's domain or range implies it: such a row follows from the facts and is not added by hand._ |
+| house Number | एक परिभाषित विशेषता। | _has house number: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+| on Street | एक परिभाषित विशेषता। | _is on street: the one current value. A property of the ontology; its other attributes are its ERBFields row._ |
+
+<details open>
+<summary>उदाहरण डेटा</summary>
+
+| Is Asserted | house Number | on Street |
+|---|---|---|
+| true | 14 | Old Mill Rd |
+| true | 12 | Old Mill Rd |
+| true | 16 | Old Mill Rd |
 
 </details>
 
@@ -172,6 +191,30 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 
 | पद | विवरण | व्याख्यात्मक टिप्पणी |
 |------|-------------|-------------------|
+| **has Home** | has home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | एक परिभाषित विशेषता। | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | एक परिभाषित विशेषता। | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| पद | विवरण | व्याख्यात्मक टिप्पणी |
+|------|-------------|-------------------|
+| **lives At** | lives at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | एक परिभाषित विशेषता। | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | एक परिभाषित विशेषता। | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| पद | विवरण | व्याख्यात्मक टिप्पणी |
+|------|-------------|-------------------|
+| **keeps House At** | keeps house at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | एक परिभाषित विशेषता। | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | एक परिभाषित विशेषता। | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| पद | विवरण | व्याख्यात्मक टिप्पणी |
+|------|-------------|-------------------|
+| **parent Home** | lives at a parent's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | एक परिभाषित विशेषता। | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | एक परिभाषित विशेषता। | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| पद | विवरण | व्याख्यात्मक टिप्पणी |
+|------|-------------|-------------------|
 | **teach** | teaches: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | एक परिभाषित विशेषता। | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | एक परिभाषित विशेषता। | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
@@ -185,6 +228,18 @@ _This ontology in the concept form: a table of individuals, a table per class, a
 | पद | विवरण | व्याख्यात्मक टिप्पणी |
 |------|-------------|-------------------|
 | **plays At** | plays at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | एक परिभाषित विशेषता। | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | एक परिभाषित विशेषता। | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| पद | विवरण | व्याख्यात्मक टिप्पणी |
+|------|-------------|-------------------|
+| **teaches At** | teaches at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
+| Subject | एक परिभाषित विशेषता। | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
+| Object | एक परिभाषित विशेषता। | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
+
+| पद | विवरण | व्याख्यात्मक टिप्पणी |
+|------|-------------|-------------------|
+| **spouse Home** | lives at their spouse's home: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row. | — |
 | Subject | एक परिभाषित विशेषता। | _Who the fact is about. The table it links to is the property's domain: a class's table, or Things for any thing._ |
 | Object | एक परिभाषित विशेषता। | _What it links to. The table it links to is the property's range: a class's table, or Things for any thing._ |
 
@@ -227,6 +282,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Is Carried | एक परिभाषित विशेषता। | _For a class: For a class: a town brought it with it and the platform does not model it (a Teacher, a Courthouse). What is stated to be one is kept and shown as that; no rule but Subclass reads it and the street draws nothing for it. It goes out again with the town when the town is exported. Blank or false for the platform's own classes and for individuals. For a property: A kind of fact a world brought with it that the platform does not model: no rule, no table of the world model and no drawing of the street is about it. It arrives out of the world's ontology (IsOutOfOntology) with its facts kept, can be switched in like any other, and goes out again with the world when the world is exported. Blank or false for a kind of fact the platform has._ |
 | Is Out of Ontology | एक परिभाषित विशेषता। | _For a class: For a class: it has been taken out of this world's ontology (a world that is no school has no School and no Student). Nobody is one, stated or concluded, and nothing follows from being one; the facts that say somebody is one are kept, and none of them holds. Blank (as a class added anywhere is) means it is in. Blank for individuals. For a property: The property has been taken out of this world's ontology. Its stated facts are kept but none is in effect: no rule reads them and the pages do not offer it. Blank (as a property added anywhere is) means it is in._ |
 | Badge | एक परिभाषित विशेषता। | _For a class: For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals._ |
+| Closed Properties | एक परिभाषित विशेषता। | _For a class: For an individual: the PropertyIds, separated by ', ', of the kinds of link whose facts stated of it are all it has (a closure: these are all of this pizza's toppings). An open world concludes "only" (a definition's AllValuesFrom) and "none" of an individual only where this is said; a link of such a kind that holds of it and that nobody stated is a contradiction. In OWL the individual is typed "the property only to these", the values stated. Blank: it may have more than is said. Blank for classes._ |
 | Is User Addable | एक परिभाषित विशेषता। | _For a property: Offered in the page's Add fact form._ |
 | Is Symmetric | एक परिभाषित विशेषता। | _For a property: The symmetric rule makes this link true in both directions._ |
 | Is Transitive | एक परिभाषित विशेषता। | _For a property: The transitive rule carries this link along itself: when A has it to B and B has it to C, A has it to C (owl:TransitiveProperty)._ |
@@ -244,15 +300,16 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Sub Property of | एक परिभाषित विशेषता। | _The broader properties this one implies (RDFS subPropertyOf): when A has this link to B, the subproperty rule concludes that A has each of those to B. Several are separated by ', '._ |
 | Chain First | एक परिभाषित विशेषता। | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | एक परिभाषित विशेषता। | _The chain's second link. Set together with ChainFirst._ |
+| Chain From | एक परिभाषित विशेषता। | _With ChainFirst (and ChainSecond, or alone for a chain of one link), the class the chain is from: the chain holds only where the individual it begins at is a member of this class (OWL: the chain's first link is the class's own property of being itself, owl:hasSelf)._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge | Is User Addable | Is Symmetric | Is Transitive | Pick Group | Inverse Wording | Lineage | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Table Name | Description | Is Meta Table | Is Tenant Scoped | Tenant Parent Field | Sort Order | Label | Sub Class of | Disjoint With | Is Carried | Is Out of Ontology | Badge | Closed Properties | Is User Addable | Is Symmetric | Is Transitive | Pick Group | Inverse Wording | Lineage | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Chain From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Things | Every individual of the ontology (owl:Thing). A class's table lists the individuals that belong to it. | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Person | The class Person: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 8 | Person | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Building | The class Building: one row per individual that belongs to it. Its label and place are its ERBTables row. | false | — | — | 9 | Building | — | — | false | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -287,15 +344,16 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Chain First | एक परिभाषित विशेषता। | _With ChainSecond, the property chain that concludes this property (OWL propertyChainAxiom): a ChainFirst link followed by a ChainSecond link._ |
 | Chain Second | एक परिभाषित विशेषता। | _The chain's second link. Set together with ChainFirst._ |
 | Disjoint With | एक परिभाषित विशेषता। | _Properties that never both hold between the same two things (OWL propertyDisjointWith). Several are separated by ', '._ |
+| Chain From | एक परिभाषित विशेषता। | _With ChainFirst (and ChainSecond, or alone for a chain of one link), the class the chain is from: the chain holds only where the individual it begins at is a member of this class (OWL: the chain's first link is the class's own property of being itself, owl:hasSelf)._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
-| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Field Name | Field Type | Datatype | Is Primary Key | Description | Label | Is User Addable | Is Symmetric | Is Transitive | Is Out of Ontology | Is Carried | Pick Group | Inverse Wording | Lineage | Sort Order | Value Node Label | Current Value Wording | Input Name | Record Kind | Record Order | Value Formula | Is a Working | Inverse of | Sub Property of | Chain First | Chain Second | Disjoint With | Chain From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ThingId | raw | string | true | Key of the thing; also its local name in the model namespace. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| Label | raw | string | false | The name the page shows. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
+| SortOrder | raw | integer | false | Position in the cast. | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — | — |
 
 </details>
 
@@ -306,6 +364,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 - **building** ठीक एक **thing** का संदर्भ देता है
 - **school** ठीक एक **thing** का संदर्भ देता है
 - **student** ठीक एक **thing** का संदर्भ देता है
+- **house** ठीक एक **thing** का संदर्भ देता है
 - **teacher** ठीक एक **thing** का संदर्भ देता है
 - **bandstand** ठीक एक **thing** का संदर्भ देता है
 - **is parent of** ठीक एक **person** का संदर्भ देता है
@@ -316,12 +375,23 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 - **attend** ठीक एक **student** का संदर्भ देता है
 - **attend** ठीक एक **school** का संदर्भ देता है
 - **is grandparent of** ठीक एक **thing** का संदर्भ देता है
-- **is ancestor of** ठीक एक **thing** का संदर्भ देता है
+- **is ancestor of** ठीक एक **person** का संदर्भ देता है
 - **is sibling of** ठीक एक **person** का संदर्भ देता है
 - **is sibling of** ठीक एक **thing** का संदर्भ देता है
+- **has home** ठीक एक **person** का संदर्भ देता है
+- **has home** ठीक एक **house** का संदर्भ देता है
+- **lives at** ठीक एक **thing** का संदर्भ देता है
+- **lives at** ठीक एक **house** का संदर्भ देता है
+- **keeps house at** ठीक एक **thing** का संदर्भ देता है
+- **keeps house at** ठीक एक **house** का संदर्भ देता है
+- **parent home** ठीक एक **thing** का संदर्भ देता है
+- **parent home** ठीक एक **house** का संदर्भ देता है
 - **teach** ठीक एक **thing** का संदर्भ देता है
 - **is classmate of** ठीक एक **thing** का संदर्भ देता है
 - **plays at** ठीक एक **thing** का संदर्भ देता है
+- **teaches at** ठीक एक **thing** का संदर्भ देता है
+- **spouse home** ठीक एक **thing** का संदर्भ देता है
+- **spouse home** ठीक एक **house** का संदर्भ देता है
 - **ERB table** एक **ERB table** का संदर्भ दे सकता है
 - **ERB table** एक **portrait** का संदर्भ दे सकता है
 - **ERB field** एक **ERB table** का संदर्भ दे सकता है
@@ -344,6 +414,8 @@ _प्रवर्तनकारी नियम बताते हैं क
 - school को यह कि वह “asserted” है या नहीं दर्ज करना **अनिवार्य** है।
 - student को ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - student को यह कि वह “asserted” है या नहीं दर्ज करना **अनिवार्य** है।
+- house को ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
+- house को यह कि वह “asserted” है या नहीं दर्ज करना **अनिवार्य** है।
 - teacher को ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - teacher को यह कि वह “asserted” है या नहीं दर्ज करना **अनिवार्य** है।
 - bandstand को ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
@@ -360,16 +432,28 @@ _प्रवर्तनकारी नियम बताते हैं क
 - attend को अपने “object” के रूप में ठीक एक “school” का संदर्भ देना **अनिवार्य** है।
 - is grandparent of को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - is grandparent of को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
-- is ancestor of को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
-- is ancestor of को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
+- is ancestor of को अपने “subject” के रूप में ठीक एक “person” का संदर्भ देना **अनिवार्य** है।
+- is ancestor of को अपने “object” के रूप में ठीक एक “person” का संदर्भ देना **अनिवार्य** है।
 - is sibling of को अपने “subject” के रूप में ठीक एक “person” का संदर्भ देना **अनिवार्य** है।
 - is sibling of को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
+- has home को अपने “subject” के रूप में ठीक एक “person” का संदर्भ देना **अनिवार्य** है।
+- has home को अपने “object” के रूप में ठीक एक “house” का संदर्भ देना **अनिवार्य** है।
+- lives at को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
+- lives at को अपने “object” के रूप में ठीक एक “house” का संदर्भ देना **अनिवार्य** है।
+- keeps house at को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
+- keeps house at को अपने “object” के रूप में ठीक एक “house” का संदर्भ देना **अनिवार्य** है।
+- parent home को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
+- parent home को अपने “object” के रूप में ठीक एक “house” का संदर्भ देना **अनिवार्य** है।
 - teach को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - teach को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - is classmate of को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - is classmate of को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - plays at को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
 - plays at को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
+- teaches at को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
+- teaches at को अपने “object” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
+- spouse home को अपने “subject” के रूप में ठीक एक “thing” का संदर्भ देना **अनिवार्य** है।
+- spouse home को अपने “object” के रूप में ठीक एक “house” का संदर्भ देना **अनिवार्य** है।
 - portrait को display name, page, image और sort order रखना **अनिवार्य** है।
 
 ## 4 परिभाषात्मक नियम

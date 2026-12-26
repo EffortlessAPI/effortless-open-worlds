@@ -92,7 +92,11 @@ def page(onto, turtle_name: str) -> str:
             elif a["Kind"] == "subproperty":
                 lines.append(f"<li><code>rdfs:subPropertyOf</code> {first}</li>")
             elif a["Kind"] == "chain":
-                lines.append(f"<li><code>owl:propertyChainAxiom</code> ( {first} {term(onto.property_iri[a['Second']])} )</li>")
+                # (a chain may begin from a class, go through one, and be of one link: the class's own property of being itself, owl:hasSelf, is its link there)
+                self = lambda c: f"<code>{e(c)}</code> itself"  # noqa: E731
+                parts = ([self(a['From'])] if a.get('From') else []) + [first] + ([self(a['Through'])] if a.get('Through') else []) \
+                    + ([term(onto.property_iri[a['Second']])] if a.get('Second') else [])
+                lines.append(f"<li><code>owl:propertyChainAxiom</code> ( {' '.join(parts)} )</li>")
             elif a["Kind"] == "disjoint":
                 lines.append(f"<li><code>owl:propertyDisjointWith</code> {first}</li>")
         lines.append(links(onto.property_links.get(pid, [])))
@@ -137,10 +141,10 @@ term is in this namespace (<code>{e(onto.prefix)}:</code>) and linked, where one
 """
 
 
-# A world of another type (Administration, Process) is a world file laid over this build; its terms are in the namespace of its type
+# A world of another type (Administration, Process, Garages, Pizza) is a world file laid over this build; its terms are in the namespace of its type
 # (__meta__ type-namespaces): each type's page is published from its built-in world. Its Turtle is what the running app exports for it, on the TypeScript engine (the one place that
 # knows which facts hold in a world past the step-by-step size), made here the way testing/app/namespaces.test.mjs makes it.
-WORLDS = {"Administration": "worlds/administration.world.json", "Process": "worlds/brake-job.world.json"}
+WORLDS = {"Administration": "worlds/administration.world.json", "Process": "worlds/brake-job.world.json", "Garages": "worlds/anns-brakes.world.json", "Pizza": "worlds/roccos-rope-crust.world.json"}
 EXPORT = """
 import fs from 'node:fs';
 import { startApp } from './testing/her-app/lib.mjs';
