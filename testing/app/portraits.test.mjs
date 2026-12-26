@@ -76,9 +76,13 @@ test('a portrait is changed from the person\'s card: another portrait, or the ad
       await page.until(`document.querySelector('.person[data-id="Dax"] .avatar img')?.getAttribute('src') === ${JSON.stringify(otto)}`, 'Dax wears Otto\'s portrait');
       assert.equal(await image('Dax'), otto, 'and the world says so');
       // The address of an image.
-      const mine = 'https://example.org/dax.png';
+      // (an image this app serves itself, so it loads. Until 2026-12-25 the address was one on example.org, where there is no such image: a picture that
+      // fails to load is taken off the card for the name's first letter (graph.js, "A portrait that fails to load"), and the line below then read the
+      // small picture of the next person on the card. Here the failure came after the look and the test passed; on GitHub's runner it came before, and
+      // the test failed there every time. No test reads an image from outside.)
+      const mine = `${base}/landing/graph.jpg`;
       await page.run(`(() => { const f = document.querySelector('.person[data-id="Dax"] form[data-portrait]'); f.querySelector('input[type="text"]').value = ${JSON.stringify(mine)}; f.requestSubmit(); })()`);
-      await page.until(`document.querySelector('.person[data-id="Dax"] .avatar img')?.getAttribute('src') === ${JSON.stringify(mine)}`, 'Dax wears the image at that address').catch(async (e) => {
+      await page.until(`(() => { const img = document.querySelector('.person[data-id="Dax"] .avatar img'); return img?.getAttribute('src') === ${JSON.stringify(mine)} && img.complete && img.naturalWidth > 0; })()`, 'Dax wears the image at that address, loaded').catch(async (e) => {
         // (what the card and the world said when it did not)
         throw new Error(`${e.message}\n${await page.run(`JSON.stringify({ img: document.querySelector('.person[data-id="Dax"] .avatar img')?.getAttribute('src'), text: document.querySelector('.person[data-id="Dax"] form[data-portrait] input[type="text"]')?.value, message: document.getElementById('message')?.textContent })`)}\nthe world: ${await image('Dax')}`);
       });
