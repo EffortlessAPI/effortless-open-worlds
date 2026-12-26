@@ -23,6 +23,7 @@ import { unknownsInto } from '../street/widgets/unknowns.js';
 import { kitchenPlan } from './plan.js';
 import { worldNowOf, clockFace, paintClockFace } from '../street/scene/clock.js';
 import { clockTime } from '../time-words.js';
+import { worldChanged, onWorldChanged } from '../world-changes.js';
 
 const $ = (id) => document.getElementById(id);
 const engine = () => new URLSearchParams(location.search).get('backend') || '';
@@ -642,7 +643,7 @@ const Card = cardPopup({ engine, keepOpenOn: '.pencil, .unknown', onChanged: () 
 const Bar = worldBar({ engine, onChanged: () => { look(); tellParent(); } });
 // What is stated, what follows and what is defined (scene/factsbar.js): while something is picked, the facts that name it; a line pointed at is lit on the picture.
 const Facts = factsBar({ tools: await loadTools(), words, view: () => view, picked: () => Pick.picked(), draw: lightFacts({ Links, pick: () => Pick, view: () => view }), watch: true });
-const tellParent = () => { if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); };
+const tellParent = () => worldChanged();      // (the page around this one, or the browser's other pages: ../world-changes.js)
 const linksOf = (id) => view.links.filter((l) => (l.subject === id || l.object === id) && things.has(l.subject) && things.has(l.object))
   .map((l) => ({ s: l.subject, o: l.object, words: l.words || l.property, state: l.stated ? 'stated' : 'concluded', bad: isRisky(l), warn: !isRisky(l) && isWarned(l) }));
 // Red means at risk wherever it is true: a link is red when it runs to a late supplier from a dish or cook the world says is at risk, or from an ingredient that comes from one.
@@ -870,7 +871,7 @@ async function look() {
   say('');
 }
 const guard = () => look().catch((e) => { console.error(e); say(e.message); });
-window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') guard(); });
+onWorldChanged(() => guard());      // (the page around says look, or another page of the browser changed the world: ../world-changes.js)
 // (looked at again every couple of seconds, and every second while the world's clock runs, so what it concludes follows the time)
 (function again() { setTimeout(() => { guard(); again(); }, clockRead?.clock?.running ? 1000 : 2500); })();
 

@@ -193,3 +193,15 @@ i (`whyIcon` of `street/scene/dropfact.js`, handed in by the page as `why`) afte
 `explainMarks` after each drawing of the Dashboard. A value and its i are one `.marked` span, so they stay on one line in a tile. The world's counts are
 fixed at the top right of every picture; on the Dashboard, the one face that scrolls, they are `position: absolute` (`html.face-board`) and scroll away
 with the page's head. Test: `fair-board-explainer`.
+
+## A view looks when another page changed the world (2026-12-25)
+
+Found by the frame-by-frame review of the films: in the garage a fact stated from another page showed up to 2.5 s late. Inside one page of the editor a
+frame that changed the world tells the page around it (`erb-changed`) and `stops.js` has the other frames look at once (`erb-look`); every view already
+heard that. Between two pages of one browser (two tabs, a view opened on a page of its own beside the editor) there was nothing but each view's timer.
+`app/public/world-changes.js` is the one way now: a `BroadcastChannel` the pages of one browser share. The editor's page passes a frame's word on to the
+other pages and has its frames look when another page speaks; a view opened alone speaks and listens itself (`worldChanged`, `onWorldChanged`, which every
+picture, the Board, the Workflow and the two desks call in place of a `postMessage` of their own; the desks told nobody before). A view in a frame still
+talks only to the page around it. It holds no connection open, so it costs none of the browser's six per site. A change made outside the browser (the
+conversation, a call to the API, another person's engine) is still found by the view's own look: the server has no way to say so, and one that holds a
+connection open per page would need the count of open pages kept under the browser's limit. Test: `world-changes-across-pages`.

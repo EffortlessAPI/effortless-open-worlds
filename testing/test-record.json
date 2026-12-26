@@ -1722,6 +1722,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/world-changes-across-pages.test.mjs": {
+   "green": true,
+   "seconds": 9,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/world-clock-speeds.test.mjs": {
    "green": true,
    "seconds": 2,

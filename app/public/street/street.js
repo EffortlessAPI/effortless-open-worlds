@@ -15,6 +15,7 @@ import { bodyOf } from './scene/person.js';
 import { WIDGETS, byId } from './widgets/index.js';
 import { notesInto } from './widgets/notes.js';
 import { factsBar } from './scene/factsbar.js';
+import { worldChanged, onWorldChanged } from '../world-changes.js';
 // Which words the street draws are the platform's catalog's (owner, 2026-12-19): the widgets of this visualizer and the terms each reads, asked before anything is drawn.
 // A catalog that does not answer is an error, never a street with words of its own.
 const BINDINGS = await (async () => {
@@ -384,7 +385,7 @@ const termOf = (widget, role) => {
     landed();
     if (!res.ok) throw new Error(body.error || `/api/world/edit answered ${res.status}`);
     await refresh();
-    if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin);       // the world's graph beside this page draws again at once
+    worldChanged();       // the world's graph beside this page draws again at once
   }
   // A link is a fact of the world: taking it away is the fact stated from either end taken back, and making one is the fact stated.
   const statedLinks = (property) => lastView.links.filter((l) => l.property === property && l.stated);
@@ -440,7 +441,7 @@ const termOf = (widget, role) => {
   }
   // One individual's card, beside the avatar it is of: the world page in a frame (scene/card.js, shared with every visualizer that opens one). A change
   // made in it is the street's to look at (and the stop's graph's).
-  const Card = cardPopup({ engine, keepOpenOn: '.pencil', onChanged: () => { guard(); if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); } });
+  const Card = cardPopup({ engine, keepOpenOn: '.pencil', onChanged: () => { guard(); worldChanged(); } });
   const showCard = (id, g) => Card.show(id, g);
   const lookAgainAtCard = () => Card.lookAgain();
   function highlight(id, on) {
@@ -950,7 +951,7 @@ const termOf = (widget, role) => {
   $('street-music').addEventListener('click', () => { Music.toggle(); musicSays(Music.follow(u)); });
   document.addEventListener('visibilitychange', () => Music.hush(document.hidden));
   setSpeed();
-  window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') { guard(); lookAgainAtCard(); } });
+  onWorldChanged(() => { guard(); lookAgainAtCard(); });      // (the page around says look, or another page of the browser changed the world: ../world-changes.js)
   setInterval(guard, 2500);
   // For the tests: the day set by hand, and where somebody is right now (not where they are being drawn on the way).
   window.street = {

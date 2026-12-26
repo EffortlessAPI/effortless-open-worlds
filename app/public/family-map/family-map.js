@@ -26,6 +26,7 @@ import Links from '../street/widgets/links.js';
 import { picking } from '../street/scene/pick.js';
 import { unknownsInto, dragOutOfList } from '../street/widgets/unknowns.js';
 import { familyMapPlan, mapLayout } from './plan.js';
+import { worldChanged, onWorldChanged } from '../world-changes.js';
 
 const $ = (id) => document.getElementById(id);
 const engine = () => new URLSearchParams(location.search).get('backend') || '';
@@ -396,7 +397,7 @@ function paintCars() {
 // ------------------------------------------------------------------------------------------------ pointing, picking, dragging
 const Card = cardPopup({ engine, keepOpenOn: '.scene-pencil, .unknown', onChanged: () => { look(); tellParent(); } });
 const Bar = worldBar({ engine, onChanged: () => { look(); tellParent(); } });
-const tellParent = () => { if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); };
+const tellParent = () => worldChanged();      // (the page around this one, or the browser's other pages: ../world-changes.js)
 const linkLine = (l) => ({ s: l.subject, o: l.object, words: l.words || l.property, state: l.stated ? 'stated' : 'concluded' });
 const drawnIds = () => new Set([...people.keys(), ...places.keys()]);
 // The one picked, pointed at nothing: a line to them from each ancestor the world says they have (lit gold), else their links.
@@ -622,7 +623,7 @@ async function look() {
   say('');
 }
 const guard = () => look().catch((e) => { console.error(e); say(e.message); });
-window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') guard(); });
+onWorldChanged(() => guard());      // (the page around says look, or another page of the browser changed the world: ../world-changes.js)
 setInterval(guard, 2500);
 
 // ------------------------------------------------------------------------------------------------ the scene's motion

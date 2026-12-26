@@ -29,6 +29,7 @@ import { notesInto } from '../street/widgets/notes.js';
 import { unknownsInto } from '../street/widgets/unknowns.js';
 import { picking, pencils } from '../street/scene/pick.js';
 import { factsBar, loadTools } from '../street/scene/factsbar.js';
+import { worldChanged, onWorldChanged } from '../world-changes.js';
 
 const $ = (id) => document.getElementById(id);
 const engine = () => new URLSearchParams(location.search).get('backend') || '';
@@ -64,7 +65,7 @@ const Bar = worldBar({ engine, onChanged: () => { look(true); toParent(); } });
 // Enter) (../street/scene/pick.js, the same in every visualizer).
 const STEP = { selector: '.step[data-step]', idOf: (el) => el.dataset.step, label: (id) => W?.label.get(id) ?? id };
 const Pick = picking({ ...STEP, changed: (shown) => { focus = shown; if (W) paint(); } });
-const toParent = () => { if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); };
+const toParent = () => worldChanged();      // (the page around this one, or the browser's other pages: ../world-changes.js)
 // What is stated, what follows and what is defined (scene/factsbar.js, the same on every visualizer): while a step is picked, the facts that name it; a line pointed at
 // is lit on the board (the steps it joins, and the arrow between them when the board draws one).
 const litOnBoard = (chosen) => {
@@ -459,7 +460,7 @@ async function look(force = false) {
   say('');
 }
 const guard = (force) => look(force).catch((e) => { console.error(e); say(e.message); });
-window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') guard(true); });
+onWorldChanged(() => guard(true));
 window.addEventListener('resize', () => { if (W) { layout(); paint(); } });
 if (window.parent !== window) document.addEventListener('pointerdown', () => parent.postMessage({ type: 'erb-pointer' }, location.origin), true);
 setInterval(() => guard(false), 2500);

@@ -30,6 +30,7 @@ import { fairPlan, SEATS } from './plan.js';
 import { makeBoard } from './board.js';
 import { explainMarks, whyIcon } from '../street/scene/dropfact.js';
 import { clockTime } from '../time-words.js';
+import { worldChanged, onWorldChanged } from '../world-changes.js';
 
 const $ = (id) => document.getElementById(id);
 const engine = () => new URLSearchParams(location.search).get('backend') || '';
@@ -759,7 +760,7 @@ const Card = cardPopup({ engine, keepOpenOn: '.pencil, .unknown', onChanged: () 
 const Bar = worldBar({ engine, onChanged: () => { look(); tellParent(); } });
 // What is stated, what follows and what is defined (scene/factsbar.js): while something is picked, the facts that name it; a line pointed at is lit on the picture.
 const Facts = factsBar({ tools: await loadTools(), words, view: () => view, picked: () => Pick.picked(), draw: lightFacts({ Links, pick: () => Pick, view: () => view }), watch: true });
-const tellParent = () => { if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); };
+const tellParent = () => worldChanged();      // (the page around this one, or the browser's other pages: ../world-changes.js)
 const linksOf = (id) => view.links.filter((l) => l.subject === id || l.object === id).map((l) => ({ s: l.subject, o: l.object, words: l.words || l.property, state: l.stated ? 'stated' : 'concluded' }));
 // What the pointer is on has its links drawn; with nothing pointed at, the one picked has (owner, 2026-12-19: "The click in the fair should select that
 // thing - and it should have an edit pencil just like the main world graph"). A click picks a person, a ride or a stand, a click on it again or on the
@@ -1039,7 +1040,7 @@ async function look() {
   say('');
 }
 const guard = () => look().catch((e) => { console.error(e); say(e.message); });
-window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') guard(); });
+onWorldChanged(() => guard());      // (the page around says look, or another page of the browser changed the world: ../world-changes.js)
 setInterval(guard, 2500);
 
 // ------------------------------------------------------------------------------------------------ the scene's motion

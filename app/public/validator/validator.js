@@ -9,6 +9,7 @@
 import { cardPopup, visibleBox } from '../street/scene/card.js';
 import { worldBar } from '../street/scene/worldbar.js';
 import { momentWords, instantMs, clockTime } from '../time-words.js';
+import { tellOtherPages, onOtherPages } from '../world-changes.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -426,7 +427,7 @@ async function edit(ops) {
   Bar.lookAgain();
   return true;
 }
-const changed = () => { tellParent({ type: 'erb-changed' }); look({ force: true }); };
+const changed = () => { tellParent({ type: 'erb-changed' }); if (window.parent === window) tellOtherPages(); look({ force: true }); };
 const Card = cardPopup({ engine: () => backend, onChanged: changed, keepOpenOn: '#pencil' });
 const Bar = worldBar({ engine: () => backend, onChanged: changed });
 
@@ -505,6 +506,7 @@ window.addEventListener('message', (e) => {
   if (e.data?.type === 'erb-select' && e.data.id && pov) walk(String(e.data.id));           // (whoever the page around picked: the walk goes there)
   if (e.data?.type === 'erb-validator-thing' && e.data.id && pov) walk(String(e.data.id));
 });
+onOtherPages(() => { if (window.parent === window) look({ force: true }); });      // (on a page of its own: another page of the browser changed the world, ../world-changes.js)
 setInterval(() => look(), 2500);
 
 // (for a test or a film: where the walk stands, and a walk by id)

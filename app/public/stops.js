@@ -33,6 +33,7 @@
   const next = views[((view ? views.indexOf(view) : -1) + 1) % views.length];
 
   const frames = [$('stop-editor'), $('stop-world'), $('stop-panel')];
+  const Pages = await import('/world-changes.js');
   let timed = false;                   // the left side has said how long its engine took
   const tell = (message, except) => { for (const f of frames) if (f.contentWindow && f.contentWindow !== except) f.contentWindow.postMessage(message, location.origin); };
   const H = window.RulebookAdmin.header({
@@ -131,7 +132,11 @@
     tell({ type: 'erb-look', force: !!e.data.reload }, e.source);
     H.look();
     bridge.push();
+    Pages.tellOtherPages();
   });
+  // The browser's other pages of this world (another tab, a view opened on a page of its own): a change here is said to them, and a change there has this
+  // page's frames look at once, as a change in one of its own frames does (world-changes.js).
+  Pages.onOtherPages(() => { tell({ type: 'erb-look', force: true }); H.look(); bridge.push(); });
 
   // The panel drops from the header's version at the top right (owner, 2026-12-13: the World button and the versions page "do effectively the same thing ... combine them
   // and have the big list popup ... from the top right in the header"). The version control of the header opens it; the street has no button of its own.

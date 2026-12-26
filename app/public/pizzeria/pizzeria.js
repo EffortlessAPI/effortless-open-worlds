@@ -32,6 +32,7 @@ import { passed, clockText, countAt } from '../street/scene/countdown.js';
 import { clockTime } from '../time-words.js';
 import { dropFact, choose, ask, explainMarks, whyIcon } from '../street/scene/dropfact.js';
 import { pizzeriaPlan, scatter, seedOf, seeded } from './plan.js';
+import { worldChanged, onWorldChanged } from '../world-changes.js';
 
 const $ = (id) => document.getElementById(id);
 const engine = () => new URLSearchParams(location.search).get('backend') || '';
@@ -249,7 +250,7 @@ function carriedList() {
 }
 
 // ------------------------------------------------------------------------------------------------ the world's bar, the counts, the card, the pick
-const tellParent = () => { if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); };
+const tellParent = () => worldChanged();      // (the page around this one, or the browser's other pages: ../world-changes.js)
 const Card = cardPopup({ engine, keepOpenOn: '.pencil, .unknown', onChanged: () => { guard(); tellParent(); } });
 const Bar = worldBar({ engine, onChanged: () => { guard(); tellParent(); } });
 const Facts = factsBar({ tools: Tools, words, view: () => view, picked: () => Pick.picked(), draw: lightFacts({ Links, pick: () => Pick, view: () => view }), watch: true, readAt: () => readAt });
@@ -410,7 +411,7 @@ async function look() {
   explainMarks(api).catch((e) => console.error(e));      // (the explainer every page of the world opens: dropfact.js)
 }
 const guard = () => look().catch((e) => { console.error(e); say(e.message); });
-window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') guard(); });
+onWorldChanged(() => guard());      // (the page around says look, or another page of the browser changed the world: ../world-changes.js)
 (function again() { setTimeout(() => { guard().then(again); }, view?.clock?.running ? 1000 : 2500); })();
 const sized = () => { const r = main.getBoundingClientRect(); threads.setAttribute('width', r.width); threads.setAttribute('height', main.scrollHeight); threads.setAttribute('viewBox', `0 0 ${r.width} ${main.scrollHeight}`); };
 (function frame() { sized(); if (plan && view?.clock?.running) paintClock(); Links.paint(); requestAnimationFrame(frame); })();
