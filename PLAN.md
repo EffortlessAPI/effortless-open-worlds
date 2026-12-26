@@ -52,6 +52,18 @@ A line leaves this file when it is committed, pushed and green in `testing/test-
 - **Scale past 1,025 individuals in one ancestor line**: at 2,049 Postgres and the OWL rules take half a minute
   (`docs/checks.md`, Scale).
 
+## The Pizza worlds, the Pizzeria and the Class tree (owner, 2026-12-25; built: `notes/the-pizzeria.md`)
+
+- **A kind of link with one value is not written as a functional property.** A pizza has one base and a topping one spiciness on
+  the page (`single`), and the OWL says nothing of it, so HermiT would accept two bases. A teacher of the exercise expects
+  `owl:FunctionalProperty`.
+- **What follows from being of a class cannot be said.** The exercise says a real Italian pizza has only thin and crispy bases: a
+  subclass axiom with "only". A definition says what makes somebody a member, never what a member must then be.
+- **A Pizza world's OWL still names the platform's first kinds** (`pizza:Person`, `pizza:isParentOf`, `pizza:BigSchool`), though the
+  world holds none of them and no page lists them: the export writes every row of the rulebook. The Garages export does the same.
+  It goes with moving each domain's terms into its own namespace.
+- **A third picture**: the menu as a card for a projector, each pizza a line with the classes it earns.
+
 ## The HermiT validator (owner, 2026-12-24; built and reviewed by use: `notes/the-validator.md`)
 
 Built, reviewed, pushed and green (`validator-answer`, `validator-page`, `hermit-anywhere`): the view, its server, the header's Ask HermiT as a window.

@@ -77,4 +77,6 @@ range rule off nobody is a pizza, and the page draws none and lists them as not 
   would expect them to be.
 - The tutorial's "real Italian pizzas have only thin and crispy bases" is a rule about a class (a subclass axiom with "only"). The platform's
   definitions say what makes somebody a member; they cannot yet say what follows from being one.
+- The OWL of a Pizza world still names the platform's first kinds (`pizza:Person`, `pizza:isParentOf`, `pizza:BigSchool`), which the world does not
+  hold and no page lists: the export writes every row of the rulebook, as the Garages export does. It is `PLAN.md`'s to move with the namespaces.
 - A third picture worth building: the menu as a printed card, each line a pizza with the classes it earns, for a projector.
