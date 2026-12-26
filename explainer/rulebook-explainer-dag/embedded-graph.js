@@ -7882,13 +7882,39 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "pizzeria-clash", "Text": "{name} cannot be a {a} and a {b} at once: the two classes share no member.", "Name": "pizzeria-clash"},
       {"WorldTextId": "pizzeria-clash-one", "Text": "The world contradicts itself", "Name": "pizzeria-clash-one"},
       {"WorldTextId": "pizzeria-clash-many", "Text": "The world contradicts itself in {count} places", "Name": "pizzeria-clash-many"},
+      {"WorldTextId": "pizzeria-impossible", "Text": "Nothing can be a {class}: a {a} and a {b} share no member.", "Name": "pizzeria-impossible"},
       {"WorldTextId": "pizzeria-clash-how", "Text": "Take back one of the facts that led here, or use Undo.", "Name": "pizzeria-clash-how"},
       {"WorldTextId": "pizzeria-drop-already", "Text": "{fact} is stated already", "Name": "pizzeria-drop-already"},
       {"WorldTextId": "pizzeria-carried", "Text": "Not drawn here", "Name": "pizzeria-carried"},
       {"WorldTextId": "pizzeria-carried-title", "Text": "In the world, and of no kind the Pizzeria draws", "Name": "pizzeria-carried-title"},
       {"WorldTextId": "pizzeria-carried-item", "Text": "{name}: open the card", "Name": "pizzeria-carried-item"},
       {"WorldTextId": "pizzeria-carried-kinds", "Text": "Kinds of fact not drawn", "Name": "pizzeria-carried-kinds"},
-      {"WorldTextId": "pizzeria-carried-kinds-title", "Text": "Kinds of fact the world holds that the Pizzeria has no drawing for, with how many of each", "Name": "pizzeria-carried-kinds-title"}
+      {"WorldTextId": "pizzeria-carried-kinds-title", "Text": "Kinds of fact the world holds that the Pizzeria has no drawing for, with how many of each", "Name": "pizzeria-carried-kinds-title"},
+      {"WorldTextId": "class-tree-title", "Text": "Class tree", "Name": "class-tree-title"},
+      {"WorldTextId": "class-tree-lede", "Text": "Every class under the class it is a kind of. A solid name was stated to be in the class; a dashed one the world worked out. Drag somebody onto a class to say they are of it.", "Name": "class-tree-lede"},
+      {"WorldTextId": "class-tree-none", "Text": "{world} has no classes for the Class tree to draw.", "Name": "class-tree-none"},
+      {"WorldTextId": "class-tree-show-all", "Text": "With what follows", "Name": "class-tree-show-all"},
+      {"WorldTextId": "class-tree-show-stated", "Text": "Stated only", "Name": "class-tree-show-stated"},
+      {"WorldTextId": "class-tree-defined", "Text": "worked out", "Name": "class-tree-defined"},
+      {"WorldTextId": "class-tree-closed-world", "Text": "worked out over the facts in hand", "Name": "class-tree-closed-world"},
+      {"WorldTextId": "class-tree-disjoint", "Text": "Shares no member with: {classes}", "Name": "class-tree-disjoint"},
+      {"WorldTextId": "class-tree-count-title", "Text": "{count} in this class, {stated} of them stated", "Name": "class-tree-count-title"},
+      {"WorldTextId": "class-tree-stated", "Text": "{name} is stated to be a {class}", "Name": "class-tree-stated"},
+      {"WorldTextId": "class-tree-concluded", "Text": "The world works out that {name} is a {class} ({rules})", "Name": "class-tree-concluded"},
+      {"WorldTextId": "class-tree-take-back", "Text": "Take back that {name} is a {class}", "Name": "class-tree-take-back"},
+      {"WorldTextId": "class-tree-new-member", "Text": "A new {class}", "Name": "class-tree-new-member"},
+      {"WorldTextId": "class-tree-new-member-ask", "Text": "What is the new {class} called?", "Name": "class-tree-new-member-ask"},
+      {"WorldTextId": "class-tree-new-kind", "Text": "A new kind of {class}", "Name": "class-tree-new-kind"},
+      {"WorldTextId": "class-tree-new-kind-ask", "Text": "What is the new kind of {class} called?", "Name": "class-tree-new-kind-ask"},
+      {"WorldTextId": "class-tree-impossible", "Text": "Nothing can be a {class}", "Name": "class-tree-impossible"},
+      {"WorldTextId": "class-tree-clash", "Text": "{name} cannot be a {a} and a {b} at once: the two classes share no member.", "Name": "class-tree-clash"},
+      {"WorldTextId": "class-tree-clash-one", "Text": "The world contradicts itself", "Name": "class-tree-clash-one"},
+      {"WorldTextId": "class-tree-clash-many", "Text": "The world contradicts itself in {count} places", "Name": "class-tree-clash-many"},
+      {"WorldTextId": "class-tree-clash-how", "Text": "Take back one of the facts that led here, or use Undo.", "Name": "class-tree-clash-how"},
+      {"WorldTextId": "class-tree-drop-already", "Text": "{fact} is stated already", "Name": "class-tree-drop-already"},
+      {"WorldTextId": "class-tree-carried", "Text": "In no class", "Name": "class-tree-carried"},
+      {"WorldTextId": "class-tree-carried-title", "Text": "In the world, and of no class the world knows of", "Name": "class-tree-carried-title"},
+      {"WorldTextId": "class-tree-carried-item", "Text": "{name}: open the card, or drag onto a class", "Name": "class-tree-carried-item"}
     ]
   },
   "Engines": {
@@ -96408,4 +96434,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "06a438555381d44a" };
+}, stamp: "bdec1d1ae9c1afe7" };

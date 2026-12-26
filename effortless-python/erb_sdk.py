@@ -3012,7 +3012,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'WorldTexts', 'file': 'world_texts', 'rulebook_rows': 966, 'key': 'world_text_id',
+    {'name': 'WorldTexts', 'file': 'world_texts', 'rulebook_rows': 992, 'key': 'world_text_id',
      'compute': compute_world_texts_fields,
      'fields': ['world_text_id', 'text', 'name'],
      'datatypes': {'name': 'string'},

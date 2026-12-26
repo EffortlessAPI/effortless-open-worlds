@@ -98,6 +98,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/card-departs-in-minutes.test.mjs": {
+   "green": true,
+   "seconds": 7,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/card-derived-value.test.mjs": {
    "green": true,
    "seconds": 7,
@@ -193,6 +200,13 @@
    "green": true,
    "seconds": 2,
    "pass": 5,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/class-tree-visualizer.test.mjs": {
+   "green": true,
+   "seconds": 12,
+   "pass": 3,
    "fail": 0,
    "skipped": 0
   },
@@ -658,6 +672,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/garage-bay.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/garage-closed.test.mjs": {
    "green": true,
    "seconds": 7,
@@ -1008,6 +1029,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/owl-self-links.test.mjs": {
+   "green": true,
+   "seconds": 39,
+   "pass": 5,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/owl.test.mjs": {
    "green": true,
    "seconds": 10,
@@ -1019,6 +1047,20 @@
    "green": true,
    "seconds": 23,
    "pass": 8,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/pizza-engines-and-hermit.test.mjs": {
+   "green": true,
+   "seconds": 85,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/pizzeria-visualizer.test.mjs": {
+   "green": true,
+   "seconds": 29,
+   "pass": 5,
    "fail": 0,
    "skipped": 0
   },
@@ -1067,6 +1109,27 @@
   "testing/app/push-lists-what-main-lacks.test.mjs": {
    "green": true,
    "seconds": 1,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/python-files-shadow-nothing.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/railway-hill-station-platform.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/railway-lake-on-hills.test.mjs": {
+   "green": true,
+   "seconds": 2,
    "pass": 1,
    "fail": 0,
    "skipped": 0
@@ -1229,6 +1292,13 @@
    "green": true,
    "seconds": 4,
    "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/street-homes-are-the-worlds.test.mjs": {
+   "green": true,
+   "seconds": 23,
+   "pass": 8,
    "fail": 0,
    "skipped": 0
   },
@@ -1565,6 +1635,13 @@
    "green": true,
    "seconds": 7,
    "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/workflow-times.test.mjs": {
+   "green": true,
+   "seconds": 6,
+   "pass": 1,
    "fail": 0,
    "skipped": 0
   },

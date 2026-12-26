@@ -65530,6 +65530,11 @@ effortless-open-worlds:pizzeria-clash-many a effortless-open-worlds:WorldTexts ;
     effortless-open-worlds:worldTextId "pizzeria-clash-many" ;
     effortless-open-worlds:text "The world contradicts itself in {count} places" .
 
+effortless-open-worlds:pizzeria-impossible a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-impossible" ;
+    effortless-open-worlds:worldTextId "pizzeria-impossible" ;
+    effortless-open-worlds:text "Nothing can be a {class}: a {a} and a {b} share no member." .
+
 effortless-open-worlds:pizzeria-clash-how a effortless-open-worlds:WorldTexts ;
     erb:key "pizzeria-clash-how" ;
     effortless-open-worlds:worldTextId "pizzeria-clash-how" ;
@@ -65564,3 +65569,128 @@ effortless-open-worlds:pizzeria-carried-kinds-title a effortless-open-worlds:Wor
     erb:key "pizzeria-carried-kinds-title" ;
     effortless-open-worlds:worldTextId "pizzeria-carried-kinds-title" ;
     effortless-open-worlds:text "Kinds of fact the world holds that the Pizzeria has no drawing for, with how many of each" .
+
+effortless-open-worlds:class-tree-title a effortless-open-worlds:WorldTexts ;
+    erb:key "class-tree-title" ;
+    effortless-open-worlds:worldTextId "class-tree-title" ;
+    effortless-open-worlds:text "Class tree" .
+
+effortless-open-worlds:class-tree-lede a effortless-open-worlds:WorldTexts ;
+    erb:key "class-tree-lede" ;
+    effortless-open-worlds:worldTextId "class-tree-lede" ;
+    effortless-open-worlds:text "Every class under the class it is a kind of. A solid name was stated to be in the class; a dashed one the world worked out. Drag somebody onto a class to say they are of it." .
+
+effortless-open-worlds:class-tree-none a effortless-open-worlds:WorldTexts ;
+    erb:key "class-tree-none" ;
+    effortless-open-worlds:worldTextId "class-tree-none" ;
+    effortless-open-worlds:text "{world} has no classes for the Class tree to draw." .
+
+effortless-open-worlds:class-tree-show-all a effortless-open-worlds:WorldTexts ;
+    erb:key "class-tree-show-all" ;
+    effortless-open-worlds:worldTextId "class-tree-show-all" ;
+    effortless-open-worlds:text "With what follows" .
+
+effortless-open-worlds:class-tree-show-stated a effortless-open-worlds:WorldTexts ;
+    erb:key "class-tree-show-stated" ;
+    effortless-open-worlds:worldTextId "class-tree-show-stated" ;
+    effortless-open-worlds:text "Stated only" .
+
+effortless-open-worlds:class-tree-defined a effortless-open-worlds:WorldTexts ;
+    erb:key "class-tree-defined" ;
+    effortless-open-worlds:worldTextId "class-tree-defined" ;
+    effortless-open-worlds:text "worked out" .
+
+effortless-open-worlds:class-tree-closed-world a effortless-open-worlds:WorldTexts ;
+    erb:key "class-tree-closed-world" ;
+    effortless-open-worlds:worldTextId "class-tree-closed-world" ;
+    effortless-open-worlds:text "worked out over the facts in hand" .
+
+effortless-open-worlds:class-tree-disjoint a effortless-open-worlds:WorldTexts ;
+    erb:key "class-tree-disjoint" ;
+    effortless-open-worlds:worldTextId "class-tree-disjoint" ;
+    effortless-open-worlds:text "Shares no member with: {classes}" .
+
+effortless-open-worlds:class-tree-count-title a effortless-open-worlds:WorldTexts ;
+    erb:key "class-tree-count-title" ;
+    effortless-open-worlds:worldTextId "class-tree-count-title" ;
+    effortless-open-worlds:text "{count} in this class, {stated} of them stated" .
+
+effortless-open-worlds:class-tree-stated a effortless-open-worlds:WorldTexts ;
+    erb:key "class-tree-stated" ;
+    effortless-open-worlds:worldTextId "class-tree-stated" ;
+    effortless-open-worlds:text "{name} is stated to be a {class}" .
+
+effortless-open-worlds:class-tree-concluded a effortless-open-worlds:WorldTexts ;
+    erb:key "class-tree-concluded" ;
+    effortless-open-worlds:worldTextId "class-tree-concluded" ;
+    effortless-open-worlds:text "The world works out that {name} is a {class} ({rules})" .
+
+effortless-open-worlds:class-tree-take-back a effortless-open-worlds:WorldTexts ;
+    erb:key "class-tree-take-back" ;
+    effortless-open-worlds:worldTextId "class-tree-take-back" ;
+    effortless-open-worlds:text "Take back that {name} is a {class}" .
+
+effortless-open-worlds:class-tree-new-member a effortless-open-worlds:WorldTexts ;
+    erb:key "class-tree-new-member" ;
+    effortless-open-worlds:worldTextId "class-tree-new-member" ;
+    effortless-open-worlds:text "A new {class}" .
+
+effortless-open-worlds:class-tree-new-member-ask a effortless-open-worlds:WorldTexts ;
+    erb:key "class-tree-new-member-ask" ;
+    effortless-open-worlds:worldTextId "class-tree-new-member-ask" ;
+    effortless-open-worlds:text "What is the new {class} called?" .
+
+effortless-open-worlds:class-tree-new-kind a effortless-open-worlds:WorldTexts ;
+    erb:key "class-tree-new-kind" ;
+    effortless-open-worlds:worldTextId "class-tree-new-kind" ;
+    effortless-open-worlds:text "A new kind of {class}" .
+
+effortless-open-worlds:class-tree-new-kind-ask a effortless-open-worlds:WorldTexts ;
+    erb:key "class-tree-new-kind-ask" ;
+    effortless-open-worlds:worldTextId "class-tree-new-kind-ask" ;
+    effortless-open-worlds:text "What is the new kind of {class} called?" .
+
+effortless-open-worlds:class-tree-impossible a effortless-open-worlds:WorldTexts ;
+    erb:key "class-tree-impossible" ;
+    effortless-open-worlds:worldTextId "class-tree-impossible" ;
+    effortless-open-worlds:text "Nothing can be a {class}" .
+
+effortless-open-worlds:class-tree-clash a effortless-open-worlds:WorldTexts ;
+    erb:key "class-tree-clash" ;
+    effortless-open-worlds:worldTextId "class-tree-clash" ;
+    effortless-open-worlds:text "{name} cannot be a {a} and a {b} at once: the two classes share no member." .
+
+effortless-open-worlds:class-tree-clash-one a effortless-open-worlds:WorldTexts ;
+    erb:key "class-tree-clash-one" ;
+    effortless-open-worlds:worldTextId "class-tree-clash-one" ;
+    effortless-open-worlds:text "The world contradicts itself" .
+
+effortless-open-worlds:class-tree-clash-many a effortless-open-worlds:WorldTexts ;
+    erb:key "class-tree-clash-many" ;
+    effortless-open-worlds:worldTextId "class-tree-clash-many" ;
+    effortless-open-worlds:text "The world contradicts itself in {count} places" .
+
+effortless-open-worlds:class-tree-clash-how a effortless-open-worlds:WorldTexts ;
+    erb:key "class-tree-clash-how" ;
+    effortless-open-worlds:worldTextId "class-tree-clash-how" ;
+    effortless-open-worlds:text "Take back one of the facts that led here, or use Undo." .
+
+effortless-open-worlds:class-tree-drop-already a effortless-open-worlds:WorldTexts ;
+    erb:key "class-tree-drop-already" ;
+    effortless-open-worlds:worldTextId "class-tree-drop-already" ;
+    effortless-open-worlds:text "{fact} is stated already" .
+
+effortless-open-worlds:class-tree-carried a effortless-open-worlds:WorldTexts ;
+    erb:key "class-tree-carried" ;
+    effortless-open-worlds:worldTextId "class-tree-carried" ;
+    effortless-open-worlds:text "In no class" .
+
+effortless-open-worlds:class-tree-carried-title a effortless-open-worlds:WorldTexts ;
+    erb:key "class-tree-carried-title" ;
+    effortless-open-worlds:worldTextId "class-tree-carried-title" ;
+    effortless-open-worlds:text "In the world, and of no class the world knows of" .
+
+effortless-open-worlds:class-tree-carried-item a effortless-open-worlds:WorldTexts ;
+    erb:key "class-tree-carried-item" ;
+    effortless-open-worlds:worldTextId "class-tree-carried-item" ;
+    effortless-open-worlds:text "{name}: open the card, or drag onto a class" .
