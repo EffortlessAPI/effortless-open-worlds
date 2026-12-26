@@ -5,19 +5,13 @@ A line leaves this file when it is committed, pushed and green in `testing/test-
 
 ## Needs the owner's yes (production)
 
-- **Publish the site.** The copy's image of 2026-12-26 is in the registry and named in `effortless-app.json`
-  (`//image/southpark-town-copy:2026-12-26a`, built from the code of that morning: the server in `app/routes/`, shutdown that closes
-  the copies). The site itself is on the release before 2026-12-22 until it is published, and an image and a site of different
-  builds do not work together: publish from the Publish tab. After more work on the app or a build, the image is made again
-  (`world-copy/publish-image.sh <tag>`, then the tag in `effortless-app.json`) before the publish.
-- **The first publish that carries `migrations/0005-towns-are-worlds`.** It carries a stage's `towns` and each version's `town` into
-  the renamed table and column. The site's release code was read on 2026-12-23 (`stages/publish.js`, never run against a stage): a
-  table or column the rules no longer have is left in place, the new table is made first, the migration runs next in the same
-  transaction, and the publish is held for a person to read it. So the rows are there to copy. In the held migration, leave the
-  line `DROP TABLE towns` commented: uncommented, it runs before the copy. The site has no test of a renamed table.
+- **Who may sign in.** Published 2026-12-26 (release 09403b4fa53d, the first to carry `migrations/0005-towns-are-worlds`), and the
+  ontologies site's "Open Max's world" button leads to `/new-world/family-fair?...` here. The sign-in emails a code only to people the
+  app has approved, so a visitor from that page gets no further. Letting anybody register is the owner's decision.
+- **After more work on the app or a build**, the copy's image is made again (`world-copy/publish-image.sh <tag>`, then the tag in
+  `effortless-app.json`) before the next publish: an image and a site of different builds do not work together.
 - **Names that still say something older**, each outside the repository: the Loops branch `effortless-loops-talismans-towns`, the
-  Control Plane GVC, the copy's image name and its service account, the sign-in tenant, the stage's Secret `TOWN_COPY_CPLN_TOKEN`
-  (Production does not have that Secret yet).
+  Control Plane GVC, the copy's image name and its service account, the sign-in tenant, the stage's Secret `TOWN_COPY_CPLN_TOKEN`.
 
 ## Open, no yes needed
 
