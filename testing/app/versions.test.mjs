@@ -21,10 +21,24 @@ const HUB_NAME = 'effortless-rulebook.json';
 const CONCEPT_NAME = 'effortless-open-worlds-concepts.json';
 // Version 1 is the file, and its name is the file's own (a row of its __meta__): whatever the build's file is named, never a name kept here.
 const V1_NAME = JSON.parse(fs.readFileSync(worldHub(), 'utf8')).__meta__.data.find((r) => r.MetaKey === 'version-name')?.StringValue ?? null;
-// The tests' own world (testing/fixtures/full-world.json): 21 stated facts, every rule on. So a change to a rule is the rule switched OFF, and
-// what brings version 1 back is the world's own reset, the full world (version 1 with everything on, which this world is). Until 2026-12-13
+// The tests' own world (testing/fixtures/full-world.json): 30 stated facts, every rule on. So a change to a rule is the rule switched OFF, and
+// what brings version 1 back is the world's own reset, the full world, then the classes version 1 leaves off (backToVersion1 below). Until 2026-12-13
 // version 1 was her page as it opens (ten facts, every rule off), and this file still switched rules on and pressed her Reset button.
-const WORLD = '21 stated facts, 23 conclusions, 0 contradictions';       // (as the world's tables count them: every rule's conclusions, the ones about a class included)
+// 2026-12-25, 30 and 40 where they were 21 and 23: the six addresses, each a text stated of a person, are three homes (each a House with its number and its
+// street, nine facts) and six "has home" links: 15 + 9 + 6 stated. Concluded: 25 links (the 13 of before, and a "keeps house at" and a "lives at" from each
+// "has home", the Subproperty rule's) and 15 classes (the 10 of before, Tessa a Juggler, which is the world's defined class Juggles since that day, and
+// Not a parent of Clara, Dax, Donny and Tessa: a class the world works out is counted whatever its switch, derived-values-listed.test.mjs).
+const WORLD = '30 stated facts, 40 conclusions, 0 contradictions';       // (as the world's tables count them: every rule's conclusions, the ones about a class included)
+// The full world is version 1 with every person, relationship, rule and defined class on (its Scenarios row). The tests' world has every rule on and, since
+// the homes (2026-12-25), three defined classes off, as the committed version 1 has them: Has no home stated, Not a parent, Child at home. So the world's
+// reset alone is no longer what version 1 says (it switches the three on, which is another world and another hash): what version 1 says is the reset and
+// then those classes off again. Which they are is read from the tests' world, never listed here.
+const V1_ROWS = JSON.parse(fs.readFileSync(worldHub(), 'utf8'));
+const OFF_IN_V1 = Object.fromEntries(V1_ROWS.ClassDefinitions.data.map((d) => d.SwitchField).filter((field) => field && V1_ROWS.Graphs.data[0][field] !== true).map((field) => [field, false]));
+async function backToVersion1(a) {
+  await a.api('POST', '/api/world/reset/full-world');
+  if (Object.keys(OFF_IN_V1).length) await a.api('POST', '/api/world/edit', { ops: [{ op: 'set', values: OFF_IN_V1 }] });
+}
 const PORT = 43299;
 
 // An app on the two files of the tests' own world (lib.mjs worldHub, worldConcepts), in a folder of its own: never one file of the
@@ -98,7 +112,9 @@ test('saves are versions, named by a hash; any of them can be switched to, and r
     // Milo's friendship is one fact more, and one conclusion more (Donny is his friend too); the three child links are no longer concluded.
     // 2026-12-22: and one more again: since 358c8b6 (2026-12-21, owner: "is friend of between Persons") the domain of isFriendOf is Person, so
     // Milo, who was said to be nothing, is concluded a Person by his new friendship: 22 conclusions, where it was 21.
-    assert.equal(third.world, '22 stated facts, 22 conclusions, 0 contradictions');
+    // 2026-12-25, with the homes: 31 stated and 42 concluded. The world's 40, less the three child links, and five about Milo: Donny is his friend too,
+    // he is a Person, and, a person of whom no home is stated and who is nobody's parent, he has no home stated, is not a parent and is a child at home.
+    assert.equal(third.world, '31 stated facts, 42 conclusions, 0 contradictions');
 
     // Switching is refused over unsaved changes, and changes nothing.
     await a.api('POST', '/api/rules/chain/switch', { on: false });
@@ -268,8 +284,9 @@ test('a version is its hash: going back to what a version says is that version a
     assert.equal(v2.current, 2);
     assert.notEqual(v2.hash, v1.hash);
 
-    // The world's reset (the full world, as the World panel's template does it: version 1's facts and rules laid again): back to version 1 and its hash.
-    await a.api('POST', '/api/world/reset/full-world');
+    // The world's reset (the full world, as the World panel's template does it: version 1's facts and rules laid again), and the classes version 1
+    // leaves off: back to version 1 and its hash.
+    await backToVersion1(a);
     assert.deepEqual(at(await save()), at(v1), 'reset is version 1 again');
 
     // A different change: version 3. A fact switched off this time.
@@ -293,7 +310,7 @@ test('a version is its hash: going back to what a version says is that version a
     await a.api('POST', `/api/facts/${otto}/switch`, { on: false });
     v = await save();
     assert.equal(v.current, 4);
-    await a.api('POST', '/api/world/reset/full-world');
+    await backToVersion1(a);
     v = await save();
     assert.deepEqual(at(v), at(v1));
     assert.deepEqual(v.versions.map((x) => x.number), [1, 2, 3, 4], 'no version was made twice');
