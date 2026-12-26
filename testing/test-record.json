@@ -1162,6 +1162,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/results-figures.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/rounds.test.mjs": {
    "green": true,
    "seconds": 51,
