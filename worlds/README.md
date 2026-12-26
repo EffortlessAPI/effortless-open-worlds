@@ -50,8 +50,8 @@ a courthouse, who teaches whom).
 }
 ```
 
-- **`type`**: the type of the open world the file holds, `"Town"`, `"Administration"`, `"Process"` or `"Garages"`; a file that says
-  none is a Town. A Garages world (Rosa's Garage, Ann's Brakes; 2026-12-25) has every term in the `garages` namespace (`ns/garages#`). A world is a world of people and places. A Process world has no street, houses or people as such: steps,
+- **`type`**: the type of the open world the file holds, `"Town"`, `"Administration"`, `"Process"`, `"Garages"` or `"Pizza"`; a file that says
+  none is a Town. A Garages world (Rosa's Garage, Ann's Brakes; 2026-12-25) has every term in the `garages` namespace (`ns/garages#`). A Pizza world (The Open Crust and its whole menu; 2026-12-25) has every term in the `pizza` namespace (`ns/pizza#`) and opens in the Pizzeria: pizzas, bases, toppings in a tree of classes, and the classes a pizza is worked out to be in (`notes/the-pizzeria.md`). A world is a world of people and places. A Process world has no street, houses or people as such: steps,
   the skills they need and what leads to what (`brake-job.world.json`); it opens in the Workflow. An Administration world holds the platform's own catalog (which
   visualizers show which kinds of world, which widgets each implements, which stories plug words into which widgets,
   which engines compute them: `administration.world.json`) as facts like any other, reasoned over by the same rules and
@@ -285,7 +285,7 @@ One of:
   Street, the Board, the Garage, the Workflow, the Fair, the Railway and the Kitchen. Every world opens in every one of them; what a visualizer cannot draw is listed
   beside it as carried. Rosa's Garage (`rosas-garage.world.json`) is made for the Garage, A Brake Job (`brake-job.world.json`) for the
   Workflow, Family Fair (`family-fair.world.json`) for the Fair, The Valley Line (`valley-line.world.json`) for the Railway and The Corner
-  Kitchen (`corner-kitchen.world.json`) for the Kitchen: open any of them on the Street too, and see the same facts carried there.
+  Kitchen (`corner-kitchen.world.json`) for the Kitchen and The Open Crust (`open-crust.world.json`) for the Pizzeria: open any of them on the Street too, and see the same facts carried there.
 
 ## What makes a good world
 

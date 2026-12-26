@@ -52,7 +52,7 @@ such names out.
 
 ## A visualizer is a row of the catalog
 
-The visualizers (twenty-five today) are individuals of class Visualizer in the Administration world. Each one states:
+The visualizers (twenty-six today) are individuals of class Visualizer in the Administration world. Each one states:
 
 - its page and where it is hosted (in the platform, or on another site);
 - what it reads (the facts, the tables, a form, a file);
@@ -88,6 +88,34 @@ the facts: the Garage's customer waits by a bay because a rule concludes it, not
 page (`bridge.js`): it is handed the same answer as `GET /api/world` after every change, and its edits are the
 same operations, which the platform applies or refuses. `testing/app/hosted-visualizer.test.mjs` serves one from
 another site.
+
+## The Pizza worlds
+
+The Open Crust is for people who have taught or taken the pizza exercise of an OWL course. It is an invented pizzeria: its own menu,
+its own drawings, the same ideas. Each idea is a row of the world, and the **Pizzeria** draws what the world concludes from the rows.
+
+| The idea | Here |
+|---|---|
+| A class tree with disjoint siblings | Pizza topping, with sauce, cheese, vegetable (pepper under it), meat, fish, herb and fruit toppings. Siblings share no member. The tray is that tree. |
+| Inverse, sub-property, transitive | `hasTopping` and `hasBase` are kinds of `hasIngredient`, which is transitive. Each has its inverse. "Everything in it" under a pizza is concluded. |
+| Domain and range | Nobody states that anything is a pizza. `hasTopping` is said of a Pizza, and its other end is a Pizza topping. |
+| A value partition | Spiciness is Mild, Medium or Hot, and a topping has one. |
+| Some values from | A cheesy pizza has some cheese topping. A spicy pizza has some spicy topping, and a topping is spicy when its spiciness is Hot. |
+| A number restriction | An interesting pizza has at least three toppings. |
+| Has value | A real Italian pizza comes from Italy. |
+| A union | A vegetarian topping is a sauce, a cheese, a vegetable, a herb or a fruit topping. |
+| Only, and the closure axiom | A vegetarian pizza has only vegetarian toppings. The world says so of a pizza only once its crust is closed: the toppings stated are then all it has. |
+| A complement | A pizza that is not vegetarian is one the world can prove is not: it has a meat or a fish topping. A pizza with an open crust and no meat is neither. |
+| An unsatisfiable class | A cheesy vegetable topping would be a cheese topping and a vegetable topping at once. The world says nothing can be one. |
+| The domain trap | Drop a topping on the sundae. `hasTopping` makes it a Pizza, Pizza shares no member with Ice cream, and the world says it contradicts itself. |
+
+Three things are not in the exercise. A pizza's price is worked out from its base and its toppings. The oven runs on the world's
+clock: a pizza goes in at a moment, its base says how long it bakes, and the world works out when it is ready. And every class a pizza
+is in opens the explainer, which shows the rule and the values behind it down to what was stated.
+
+The small world has 12 individuals, which is the most the stored rulebook reasons step by step. The whole menu has 34 and is reasoned
+from its tables. They are one ontology in two sizes. **Class tree** shows either of them, or any other world, as its classes: who was
+stated to be in each, and who the rules put there.
 
 ## Values worked out by a formula, and the world's clock
 

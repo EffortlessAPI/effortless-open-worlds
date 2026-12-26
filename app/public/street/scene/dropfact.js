@@ -2,7 +2,7 @@
 // words before it is dropped, and the drop is one change of the world. Shared, never copied. Nothing here decides what a drop means: the page says, for a
 // thing and a place, the change and its words (`dropOf`), and makes the change (`onDrop`).
 //   const Drag = dropFact({ root, sourceOf, dropOf, ghost, onDrop, hint });
-//     root       where a drag starts (a press on `[data-drag]` inside it; a press on a button, a pencil or a box starts none)
+//     root       where a drag starts (a press on `[data-drag]` inside it; a press on a button, a pencil or a box inside the thing starts none)
 //     sourceOf   (element) => what is dragged, in the page's own terms ({ kind, id, ... }), or null
 //     dropOf     (source, element with data-drop) => { ops, says } or null: the change a drop there makes and the fact in the world's words; ops [] where
 //                the fact is stated already (`says` then says so)
@@ -21,8 +21,10 @@ export function dropFact({ root, sourceOf, dropOf, ghost, onDrop, hint, started 
     return null;
   };
   root.addEventListener('pointerdown', (e) => {
-    if (dragging || e.button !== 0 || e.target.closest('button, .pencil, .pencil-host, input, select, a')) return;      // (one drag at a time: a second finger starts nothing)
-    const el = e.target.closest('[data-drag]'), src = el ? sourceOf(el) : null;
+    if (dragging || e.button !== 0) return;      // (one drag at a time: a second finger starts nothing)
+    const el = e.target.closest('[data-drag]'), inside = e.target.closest('button, .pencil, .pencil-host, input, select, a');
+    if (inside && inside !== el) return;          // (a button, a pencil or a box inside the thing is pressed, not dragged; a thing that is itself a button is dragged)
+    const src = el ? sourceOf(el) : null;
     if (!src) return;
     const start = { x: e.clientX, y: e.clientY };
     let copy = null;

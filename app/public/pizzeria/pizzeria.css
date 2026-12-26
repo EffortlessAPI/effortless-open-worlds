@@ -120,6 +120,7 @@ main { position: relative; }
 .chip .off:hover { color: var(--clash); }
 .heat { font-size: .68rem; letter-spacing: -2px; margin-right: 2px; }
 .used { font-size: .7rem; font-weight: 700; color: var(--follows); border: 1px dashed var(--follows); border-radius: 99px; padding: 0 5px; cursor: help; }
+.veg-mark { font-size: .78rem; cursor: help; }
 .spicy-mark { font-size: .8rem; cursor: help; }
 .shelf .row { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip.base img { border-radius: 6px; }
@@ -143,6 +144,8 @@ main { position: relative; }
 .tub h3 span:first-child { flex: 1 1 auto; }
 .apart { font-size: .7rem; font-weight: 600; color: #a08c6f; cursor: help; white-space: nowrap; }
 .tub .new { width: 20px; height: 20px; border-radius: 50%; border: 1px dashed #b9a88c; background: none; line-height: 1; padding: 0; color: var(--quiet); }
+.impossible { margin: 8px 0 0; padding: 6px 9px; border-radius: 10px; border: 1.5px dashed var(--clash); background: var(--clash-soft); color: #7d1020; font-size: .8rem; }
+.impossible b { display: block; text-decoration: line-through; text-decoration-color: rgb(179 38 30 / .6); }
 .members { display: flex; flex-wrap: wrap; gap: 5px; min-height: 12px; }
 
 /* ---------------------------------------------------------------- the oven */

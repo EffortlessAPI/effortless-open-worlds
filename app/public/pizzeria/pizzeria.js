@@ -10,7 +10,7 @@
 //   a base, a country dragged onto a pizza (or picked)               <pizza> has base <base>, <pizza> comes from <country>
 //   a spiciness level dragged onto a topping (or the other way)      <topping> has spiciness <level>
 //   a topping dragged onto another tub                               <topping> is a <class>                  (two classes that share no member: the world objects)
-//   the crust closed, or opened again                                the closure: these are all its toppings (the one fact the vegetarian class waits for)
+//   the crust closed, or opened again                                the closure { op: 'close' }: the toppings stated are all it has (what the vegetarian class waits for)
 //   a pizza put in the oven (dragged, or its button), or taken out   <pizza> went into the oven at <the world's now>
 //   a new pizza, a new topping in a tub                              somebody new by that name, stated to be of that class
 //
@@ -93,7 +93,7 @@ function pie(p) {
     s += `<circle class="dough" r="${p.closed ? R - 1 : inner + 1.5}"/>`;
     s += `<circle class="crust" r="${mid}" stroke-width="${crust}" stroke-dasharray="${dashes}" transform="rotate(${turn})"/>`;
     s += `<circle class="crust-shine" r="${(mid + crust * 0.16).toFixed(1)}" stroke-width="${Math.max(2, crust * 0.2).toFixed(1)}" stroke-dasharray="${dashes}" transform="rotate(${turn})"/>`;
-    if (!p.closed && plan.terms.closure.closed) s += `<circle class="open-edge" r="${R + 2.5}"/>`;
+    if (!p.closed && plan.terms.closure.closes) s += `<circle class="open-edge" r="${R + 2.5}"/>`;
     if (p.closed) for (let i = 0; i < 7; i++) { const a = rnd() * Math.PI * 2; s += `<ellipse class="char" cx="${(Math.cos(a) * mid).toFixed(1)}" cy="${(Math.sin(a) * mid).toFixed(1)}" rx="${(2 + rnd() * 3).toFixed(1)}" ry="${(1.2 + rnd() * 1.6).toFixed(1)}" transform="rotate(${Math.round((a * 180) / Math.PI + 90)} ${(Math.cos(a) * mid).toFixed(1)} ${(Math.sin(a) * mid).toFixed(1)})"/>`; }
   } else s += '<circle class="no-base" r="96"/>';
   // What spreads: a sauce covers the whole base, anything else that spreads lies on it in melted patches.
@@ -133,7 +133,7 @@ function pizzaCard(p) {
   const from = p.from.map((c) => `<span class="flag" title="${esc(factWords(p.id, t.origin.origin, c.id))}">${face(imageOf(c.id), labelOf(c.id))}</span>`).join('');
   // The closure, and the class that waits for it: a pizza the world calls vegetarian wears the leaf; one it calls neither is "not known", and says why.
   let closure = '';
-  if (t.closure.closed) {
+  if (t.closure.closes) {
     const veg = p.vegetarian ? `<span class="badge veg" title="${esc(p.vegetarian.meaning)}"${why(p.vegetarian.at)}><i aria-hidden="true">🌿</i>${esc(p.vegetarian.label)}</span>`
       : p.nonVegetarian ? `<span class="badge nonveg" title="${esc(p.nonVegetarian.meaning)}"${why(p.nonVegetarian.at)}>${esc(p.nonVegetarian.label)}</span>`
         : `<span class="badge unknown-veg" title="${esc(words('pizzeria-veg-unknown-why', { pizza: p.label }))}">${esc(words('pizzeria-veg-unknown'))}</span>`;
@@ -186,8 +186,9 @@ function toppingChip(t, kind) {
   const title = kind ? words(kind.stated ? 'pizzeria-stated-member' : 'pizzeria-concluded-member', { name: t.label, class: kind.label }) : t.label;
   return `<span class="chip topping thing ${kind?.stated === false ? 'concluded' : 'stated'}${t.spicy ? ' spicy' : ''}${t.clashes.length ? ' clash' : ''}" data-thing="${esc(t.id)}" data-topping="${esc(t.id)}" data-drag="topping" data-drop="topping" title="${esc(Tools.articled(title, kind?.label ?? ''))}"${kind && !kind.stated ? why(kind.at) : ''}>`
     + `${face(t.image, t.label)}<b>${esc(t.label)}</b>${t.level ? `<span class="level" title="${esc(factWords(t.id, T().spice.spiciness, t.level.id))}">${chilies(t.level.heat) || esc(t.level.label)}</span>` : ''}`
-    + `${t.spicy ? `<span class="spicy-mark" title="${esc(classLabel(T().spice.spicy))}"${why(t.spicyAt)}>🔥</span>` : ''}${usedBy(t.id, t.on, T().tray.toppingOf)}</span>`;
+    + `${t.spicy ? `<span class="spicy-mark" title="${esc(classLabel(T().spice.spicy))}"${why(t.spicyAt)}>🔥</span>` : ''}${t.vegetarian ? `<span class="veg-mark" title="${esc(classLabel(T().closure.vegetarianTopping))}"${why(t.vegetarianAt)}>🌿</span>` : ''}${usedBy(t.id, t.on, T().tray.toppingOf)}</span>`;
 }
+const impossibleWords = (u) => { const [a, b] = u.because[0] ?? [{ label: '' }, { label: '' }]; return [u.label, a.label, b.label].reduce((text, name) => Tools.articled(text, name), words('pizzeria-impossible', { class: u.label, a: a.label, b: b.label })); };
 function tray() {
   const box = $('tray');
   box.hidden = !plan.tubs.length;
@@ -199,7 +200,9 @@ function tray() {
     return `<div class="tub depth-${Math.min(3, tub.depth)}${members.some((m) => m.clashes.length) ? ' clash' : ''}" data-tub="${esc(tub.class)}" data-drop="tub"><h3><span>${esc(tub.label)}</span>${apart}`
       + `<button type="button" class="new" data-new-in="${esc(tub.class)}" title="${esc(Tools.articled(words('pizzeria-new-thing', { class: tub.label }), tub.label))}">+</button></h3>`
       + `<div class="members">${members.map((m) => toppingChip(m, m.kinds.find((k) => k.class === tub.class))).join('') || (tub.depth ? `<span class="none-yet">${esc(words('pizzeria-tub-empty'))}</span>` : '')}</div></div>`;
-  }).join('') + '</div>';
+  }).join('') + '</div>'
+    // (a class nothing can be, a kind of two classes that share no member: the world's own finding, said under the tubs it is about)
+    + plan.impossible.map((u) => `<p class="impossible" data-impossible="${esc(u.class)}"><b>${esc(u.label)}</b> <span${why(u.at)}>${esc(impossibleWords(u))}</span></p>`).join('');
 }
 function shelf(id, title, hint, items, html) {
   const box = $(id);
@@ -289,8 +292,8 @@ async function edit(ops) {
   tellParent();
 }
 const state = (subject, property, object) => ({ op: 'state', subject, property, object });
-// The closure, as the one fact it is: these are all the pizza's toppings (said), or that taken back.
-const closeOps = (pizza, on) => [{ op: on ? 'state' : 'unstate', subject: pizza, property: T().closure.closed, value: true }];
+// The closure, as the one change it is: the toppings stated of the pizza are all it has (said), or that taken back.
+const closeOps = (pizza, on) => [{ op: 'close', subject: pizza, property: T().closure.closes, on }];
 const bakeOps = (pizza) => [{ op: 'state', subject: pizza, property: T().oven.wentIn, value: worldNow() }];
 const takeOutOps = (pizza) => { const p = plan.pizzas.find((x) => x.id === pizza); return p?.oven?.wentIn ? [{ op: 'unstate', subject: pizza, property: T().oven.wentIn, value: p.oven.wentIn }] : []; };
 // A new thing of a class: somebody new by the name a person gives, stated to be of the class, in one change.

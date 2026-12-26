@@ -10,7 +10,7 @@ read the note for an area before changing it. A new ruling goes here in a line o
 
 An editor for open worlds. A world is facts somebody stated, rules that conclude more, views that show them, and engines that
 compute them (generated TypeScript, Postgres views, OWL and SHACL rules), all of it rows of one rulebook. A world has a type:
-Town, Administration (the platform's own catalog, as a world) and Process so far. The product a person uses is the **Open World
+Town, Administration (the platform's own catalog, as a world), Process, Garages and Pizza so far. The product a person uses is the **Open World
 Editor**; the project is **Effortless Open Worlds**. "Town" is the word for a world of type Town only.
 
 The README is the front page (under 12,000 characters, held by `readme.test.mjs`) and `docs/` the public detail, every page of
@@ -139,6 +139,7 @@ description of itself, and the names outside the repository listed above. A new 
 | the street, the graph beside a view, the pages of a view | [notes/the-street-and-the-stops.md](notes/the-street-and-the-stops.md) |
 | the Fair's turns (queue, check, ride, exit) and its board (a design, 2026-12-22) | [notes/the-fair-turns-and-its-board.md](notes/the-fair-turns-and-its-board.md) |
 | the HermiT validator, who vouches for a line, Ask HermiT (2026-12-24) | [notes/the-validator.md](notes/the-validator.md) |
+| a Pizza world, the Pizzeria, the Class tree (2026-12-25) | [notes/the-pizzeria.md](notes/the-pizzeria.md) |
 | the header, Save and Undo, the editors, files taken in | [notes/project-rules.md](notes/project-rules.md) |
 | names, the namespace, standing alone | [notes/names-and-standing-alone.md](notes/names-and-standing-alone.md) |
 | (what is gone: the hand-written model, the four tabs) | [notes/history.md](notes/history.md) |

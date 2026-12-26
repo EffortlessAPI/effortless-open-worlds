@@ -8,7 +8,8 @@
 //                 class whose members cover the whole base) or as scattered pieces of its own picture, and its price on the menu (price)
 //   PizzaCrust    what the pizza stands on (base), drawn thin (thin) or deep (deep); a kind of base (baseKind) waits on the shelf of bases, with the
 //                 pizzas it is the base of (baseOf)
-//   ClosedCrust   the closure: whether the pizza's toppings are all stated (closed), and the two classes that turn on it (vegetarian, nonVegetarian)
+//   ClosedCrust   the closure: the kind of link a crust closes (closes: has topping), whether the world holds that closure of a pizza (the toppings stated
+//                 are all it has), the two classes that turn on it (vegetarian, nonVegetarian) and the toppings the world counts as vegetarian (vegetarianTopping)
 //   ToppingTray   every topping (topping), in the tub of each most specific class the world puts it in, the classes laid out as the tree they are
 //                 (the classes under `topping`), with what one costs (price) and the pizzas it is a topping of (toppingOf: read from the topping's own end)
 //   MenuBadges    the classes the world works out that a pizza is in, each a badge; the ones the catalog names get a mark of their own
@@ -21,7 +22,7 @@
 //   IngredientList  everything in a pizza (ingredient): its base and its toppings, and whatever those are made of; and from the other end, what a
 //                 topping or a base is an ingredient of (ingredientOf)
 //   ColdCase      whatever is ice cream (dessert): it stands in the cold case, and a topping can be dropped on it
-//   Clashes       the contradictions the world found (its checks): drawn on whoever they are about
+//   Clashes       the contradictions the world found (its checks): drawn on whoever they are about; and the classes the world says nothing can be
 //
 // Each individual is drawn as ONE thing, the first of: pizza, base, topping, spiciness level, country, dessert. Whatever is none of them is carried: kept
 // in the world as it is, listed at the side, never drawn as something it is not. A kind of fact no widget reads is carried too.
@@ -36,7 +37,7 @@ export function pizzeriaPlan(view, bindings) {
   const W = {
     pie: roles('PizzaPie', ['pizza', 'topping', 'toppingKind', 'spread', 'sauce', 'price']),
     crust: roles('PizzaCrust', ['base', 'baseOf', 'baseKind', 'thin', 'deep']),
-    closure: roles('ClosedCrust', ['closed', 'vegetarian', 'nonVegetarian']),
+    closure: roles('ClosedCrust', ['closes', 'vegetarian', 'nonVegetarian', 'vegetarianTopping']),
     tray: roles('ToppingTray', ['topping', 'toppingOf', 'price']),
     badges: roles('MenuBadges', ['pizza', 'cheesy', 'meaty', 'spicy', 'interesting', 'italian']),
     spice: roles('SpiceRack', ['level', 'heat', 'spiciness', 'spicy']),
@@ -60,7 +61,6 @@ export function pizzeriaPlan(view, bindings) {
   const valueOf = (property, id) => { if (!property) return null; const v = view.values.filter((x) => x.property === property && x.individual === id); return v.length ? v[v.length - 1] : null; };
   const text = (property, id) => { const v = valueOf(property, id); return v == null || v.value == null || v.value === '' ? null : String(v.value); };
   const number = (property, id) => { const t = text(property, id); return t == null || Number.isNaN(Number(t)) ? null : Number(t); };
-  const yes = (property, id) => text(property, id) === 'true';
   const face = (id) => ({ id, label: who.get(id)?.label ?? id, image: who.get(id)?.image ?? null });
   const classLabel = (c) => classRows.get(c)?.label ?? definitions.get(c)?.Label ?? c;
   // The world's own place for a fact, for the explainer: the cell that says it holds.
@@ -99,10 +99,10 @@ export function pizzeriaPlan(view, bindings) {
   const narrowest = (id) => { const mine = [...(memberships.get(id)?.keys() ?? [])].filter((c) => treeIds.has(c)); return mine.filter((c) => !mine.some((o) => o !== c && isUnder(o, c))); };
   const isUnder = (c, ancestor) => { for (let at = classRows.get(c)?.subClassOf; at; at = classRows.get(at)?.subClassOf) if (at === ancestor) return true; return false; };
   const toppings = toppingIds.map((id) => {
-    const kinds = narrowest(id), level = levelOf(id), spicyLine = lineOf(id, W.spice.spicy);
+    const kinds = narrowest(id), level = levelOf(id), spicyLine = lineOf(id, W.spice.spicy), vegLine = lineOf(id, W.closure.vegetarianTopping);
     return { ...face(id), kinds: kinds.map((c) => ({ class: c, label: classLabel(c), stated: lineOf(id, c)?.stated === true, at: cellOf(lineOf(id, c)) })),
       spread: text(W.pie.spread, id), sauce: is(id, W.pie.sauce), level: level ? { id: level.id, label: level.label, heat: level.heat } : null,
-      spicy: !!spicyLine, spicyAt: cellOf(spicyLine), price: number(W.tray.price, id),
+      spicy: !!spicyLine, spicyAt: cellOf(spicyLine), vegetarian: !!vegLine, vegetarianAt: cellOf(vegLine), price: number(W.tray.price, id),
       // (which pizzas it is a topping of, read from the topping's own end: the world's inverse of has topping, never the pizzas' links turned round here)
       on: linksOf(W.tray.toppingOf, id).map((l) => l.object), partOf: linksOf(W.ingredients.ingredientOf, id).map((l) => l.object), clashes: clashesOf.get(id) ?? [] };
   });
@@ -115,12 +115,17 @@ export function pizzeriaPlan(view, bindings) {
   const countries = countryIds.map((id) => ({ ...face(id), of: [] }));
 
   // The classes the world works out, each a badge on whoever is in it: the ones another widget draws in its own way (the oven's, the closure's) are that widget's.
-  const drawnElsewhere = new Set([W.oven.baking, W.oven.baked, W.closure.vegetarian, W.closure.nonVegetarian].filter(Boolean));
+  const drawnElsewhere = new Set([W.oven.baking, W.oven.baked, W.closure.vegetarian, W.closure.nonVegetarian, W.closure.vegetarianTopping, W.spice.spicy].filter(Boolean));
   const markOf = new Map(['cheesy', 'meaty', 'spicy', 'interesting', 'italian'].map((r) => [W.badges[r], r]).filter(([c]) => c));
   const badgesOf = (id) => (W.badges.pizza ? [...(memberships.get(id)?.values() ?? [])].filter((m) => definitions.has(m.class) && !drawnElsewhere.has(m.class))
     .sort((a, b) => (definitions.get(a.class).SortOrder ?? 0) - (definitions.get(b.class).SortOrder ?? 0))
     .map((m) => ({ class: m.class, label: m.words || classLabel(m.class), mark: markOf.get(m.class) ?? null, meaning: definitions.get(m.class).Meaning ?? '', at: cellOf(m) })) : []);
 
+  // The closures the world holds of the kind of link a crust closes: of whom the links stated are all there are.
+  const closedOf = new Set((view.closed ?? []).filter((c) => c.property === W.closure.closes).map((c) => c.individual));
+  // The classes nothing can be (a kind of two classes that share no member): the world's own finding, with the pairs that make it so.
+  const impossible = W.clashes ? (view.unsatisfiable ?? []).map((u) => ({ class: u.class, label: classLabel(u.class), because: (u.because ?? []).map((pair) => pair.map((c) => ({ id: c, label: classLabel(c) }))),
+    at: u.at?.table && u.at?.field ? { table: u.at.table, field: u.at.field, key: u.at.key } : null })) : [];
   const pizzas = pizzaIds.map((id) => {
     const on = linksOf(W.pie.topping, id).filter((l) => toppingById.has(l.object)).map((l) => ({ id: l.object, stated: l.stated === true }));
     const stands = linksOf(W.crust.base, id).filter((l) => baseById.has(l.object)).map((l) => ({ id: l.object, stated: l.stated === true }));
@@ -130,7 +135,7 @@ export function pizzeriaPlan(view, bindings) {
     const wentIn = text(W.oven.wentIn, id);
     return { ...face(id), toppings: on, bases: stands, base: stands.length ? baseById.get(stands[stands.length - 1].id).kind : null, from,
       // (the closure, as the world says it: its toppings are all stated or they are not; and the two classes that turn on it, each only when the world says so)
-      closed: W.closure.closed ? yes(W.closure.closed, id) : null,
+      closed: W.closure.closes ? closedOf.has(id) : null,
       vegetarian: veg ? { label: veg.words || classLabel(veg.class), meaning: definitions.get(veg.class)?.Meaning ?? '', at: cellOf(veg) } : null,
       nonVegetarian: nonVeg ? { label: nonVeg.words || classLabel(nonVeg.class), meaning: definitions.get(nonVeg.class)?.Meaning ?? '', at: cellOf(nonVeg) } : null,
       badges: badgesOf(id), price: number(W.pie.price, id), priceAt: (() => { const v = valueOf(W.pie.price, id); return v?.at?.field ? { table: v.at.table, field: v.at.field, key: v.at.key } : null; })(),
@@ -149,7 +154,7 @@ export function pizzeriaPlan(view, bindings) {
     const k = kinds.get(f.property) ?? { property: f.property, words: f.words || f.property, count: 0 };
     k.count += 1; kinds.set(f.property, k);
   }
-  return { clock: view.clock ?? null, terms: W, pizzas, bases, toppings, tubs, levels, countries, desserts, clashes, carried, carriedKinds: [...kinds.values()],
+  return { clock: view.clock ?? null, terms: W, pizzas, bases, toppings, tubs, levels, countries, desserts, clashes, impossible, carried, carriedKinds: [...kinds.values()],
     none: !pizzas.length && !bases.length && !toppings.length && !levels.length && !countries.length && !desserts.length, drawn: [...taken] };
 }
 

@@ -1198,6 +1198,30 @@
       "portrait": {
         "emoji": "🎓"
       }
+    },
+    {
+      "id": "ClassTree",
+      "label": "Class tree",
+      "name": "Class tree",
+      "portrait": {
+        "emoji": "🌳"
+      }
+    },
+    {
+      "id": "ClassBranches",
+      "label": "Class branches",
+      "name": "Class branches",
+      "portrait": {
+        "emoji": "🌿"
+      }
+    },
+    {
+      "id": "ClassMembers",
+      "label": "Class members",
+      "name": "Class members",
+      "portrait": {
+        "emoji": "👥"
+      }
     }
   ],
   "facts": [
@@ -6613,11 +6637,6 @@
     ],
     [
       "ClosedCrust",
-      "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#hasOnlyTheToppingsStated"
-    ],
-    [
-      "ClosedCrust",
       "supportsTerm",
       "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#VegetarianPizza"
     ],
@@ -6625,11 +6644,6 @@
       "ClosedCrust",
       "supportsTerm",
       "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#NonVegetarianPizza"
-    ],
-    [
-      "ClosedCrust",
-      "binds",
-      "closed=hasOnlyTheToppingsStated"
     ],
     [
       "ClosedCrust",
@@ -7075,6 +7089,116 @@
       "IngredientList",
       "binds",
       "ingredientOf=isIngredientOf"
+    ],
+    [
+      "ClosedCrust",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#hasTopping"
+    ],
+    [
+      "ClosedCrust",
+      "binds",
+      "closes=hasTopping"
+    ],
+    [
+      "ClosedCrust",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#VegetarianTopping"
+    ],
+    [
+      "ClosedCrust",
+      "binds",
+      "vegetarianTopping=VegetarianTopping"
+    ],
+    [
+      "ClassTree",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "ClassTree",
+      "hasPage",
+      "/class-tree/"
+    ],
+    [
+      "ClassTree",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "ClassTree",
+      "reads",
+      "facts"
+    ],
+    [
+      "ClassTree",
+      "writes",
+      "facts"
+    ],
+    [
+      "ClassTree",
+      "hasDescription",
+      "Every class as the tree it is: who is stated to be in it, who the rules put there, and which classes share no member."
+    ],
+    [
+      "ClassTree",
+      "shows",
+      "Pizza"
+    ],
+    [
+      "ClassTree",
+      "shows",
+      "Town"
+    ],
+    [
+      "ClassTree",
+      "shows",
+      "Administration"
+    ],
+    [
+      "ClassTree",
+      "shows",
+      "Process"
+    ],
+    [
+      "ClassTree",
+      "shows",
+      "Garages"
+    ],
+    [
+      "ClassBranches",
+      "isA",
+      "Widget"
+    ],
+    [
+      "ClassMembers",
+      "isA",
+      "Widget"
+    ],
+    [
+      "ClassTree",
+      "implements",
+      "ClassBranches"
+    ],
+    [
+      "ClassTree",
+      "implements",
+      "ClassMembers"
+    ],
+    [
+      "ClassTree",
+      "implements",
+      "Clashes"
+    ],
+    [
+      "PizzaLessons",
+      "uses",
+      "ClassBranches"
+    ],
+    [
+      "PizzaLessons",
+      "uses",
+      "ClassMembers"
     ]
   ],
   "rules": {

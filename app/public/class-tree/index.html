@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/ticket.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Class tree</title>
+<link rel="stylesheet" href="class-tree.css">
+<script>if (self !== top) { document.documentElement.classList.add('in-frame'); }</script>
+</head>
+<!-- The Class tree, a visualizer of a world of any type: every class under the class it is a kind of, who is stated to be in each and who the rules put
+     there, the classes that share no member, the classes the world works out (with what makes somebody one) and the classes nothing can be. It reads the
+     world's own answer (GET /api/world) and names no class and no kind of fact: plan.js lays the classes out as the tree the world states, class-tree.js
+     draws it. Every gesture is one change of the world (POST /api/world/edit): somebody dragged onto a class is stated to be of it, the cross on a stated
+     member takes that back, a + makes a new member or a new kind of the class. Which of its three widgets it draws is the catalog's (GET
+     /api/visualizers/ClassTree). Every word it shows is a WorldTexts row (class-tree-*). -->
+<body>
+<header class="top">
+  <h1 id="title"></h1>
+  <p id="world-name" class="world-name"></p>
+  <p id="lede" class="lede"></p>
+  <div id="show" class="show" role="group" hidden>
+    <button type="button" data-show="all" aria-pressed="true"></button>
+    <button type="button" data-show="stated" aria-pressed="false"></button>
+  </div>
+</header>
+<p id="note" class="note" role="status" hidden></p>
+<p id="message" class="message" role="status"></p>
+<main>
+  <section id="clashes" class="clashes" role="alert" hidden></section>
+  <div id="tree" class="tree"></div>
+  <!-- Whoever the world puts in no class at all: listed, never put in one. -->
+  <aside id="carried" class="unknowns tree-carried" aria-label="In no class" hidden><div id="carried-things"></div></aside>
+</main>
+<p id="drop-hint" class="drop-hint" role="status" hidden></p>
+<!-- The explainer of the world's tables: a concluded member's "why" opens its rule and the values it came from, down to what was stated. -->
+<script src="/world-tables/explainer/rulebook-explainer-dag/embedded-graph.js"></script>
+<script src="/world-tables/explainer/rulebook-explainer-dag/dag-resolver.js"></script>
+<script src="/world-tables/explainer/rulebook-explainer-dag/routing.js"></script>
+<script src="/world-tables/explainer/rulebook-explainer-dag/explainer-dag.js"></script>
+<script type="module" src="class-tree.js"></script>
+</body>
+</html>

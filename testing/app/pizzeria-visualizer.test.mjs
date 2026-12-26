@@ -48,7 +48,7 @@ test('The Open Crust: what a pizza is, is what the world concludes of what is on
     assert.deepEqual(membersOf(world, 'ThinAndCrispyPizza'), ['Margherita']);
     assert.deepEqual(membersOf(world, 'DeepPanPizza'), ['Firecracker']);
     // The class tree: a jalapeño is stated a pepper topping, and is a vegetable topping, a topping and food by the Subclass rule.
-    assert.deepEqual(classesOf(world, 'Jalapeno'), ['Food', 'PepperTopping', 'PizzaTopping', 'SpicyTopping', 'VegetableTopping']);
+    assert.deepEqual(classesOf(world, 'Jalapeno'), ['Food', 'PepperTopping', 'PizzaTopping', 'SpicyTopping', 'VegetableTopping', 'VegetarianTopping']);
     // Inverse, subproperty and transitive: is a topping of, and has ingredient over both has topping and has base.
     assert.ok(world.links.some((l) => l.subject === 'Mozzarella' && l.property === 'isToppingOf' && l.object === 'Margherita' && !l.stated));
     assert.deepEqual(world.links.filter((l) => l.subject === 'Margherita' && l.property === 'hasIngredient').map((l) => l.object).sort(), ['Mozzarella', 'ThinCrust', 'TomatoSauce']);
@@ -61,7 +61,10 @@ test('The Open Crust: what a pizza is, is what the world concludes of what is on
     assert.equal(Number(valueOf(world, 'Firecracker', 'secondsToReady')), 420);
     // THE OPEN WORLD. The margherita has no meat on it and the world does not call it vegetarian: nobody has said those are all its toppings.
     assert.deepEqual(membersOf(world, 'VegetarianPizza'), [], 'no meat stated is not enough');
-    assert.deepEqual(membersOf(world, 'NonVegetarianPizza'), ['Firecracker']);
+    assert.deepEqual(membersOf(world, 'NonVegetarianPizza'), ['Firecracker'], 'one meat topping is proof enough, crust open or not');
+    assert.deepEqual(world.closed, [], 'no crust is closed as the world starts');
+    assert.deepEqual(membersOf(world, 'VegetarianTopping'), ['Jalapeno', 'Mozzarella', 'TomatoSauce'], 'a union: a sauce, a cheese, a vegetable, a herb or a fruit topping');
+    assert.deepEqual(world.unsatisfiable.map((u) => [u.class, u.because]), [['CheesyVegetableTopping', [['CheeseTopping', 'VegetableTopping']]]], 'a class of two classes that share no member can have no member, and the world says so');
 
     const p = pizzeriaPlan(world, widgets);
     assert.deepEqual(p.pizzas.map((x) => x.id), ['Margherita', 'Firecracker']);
@@ -83,7 +86,8 @@ test('The Open Crust: what a pizza is, is what the world concludes of what is on
       ['PepperTopping', 2, ['Jalapeno']], ['MeatTopping', 1, ['Pepperoni']], ['FishTopping', 1, []], ['HerbTopping', 1, []], ['FruitTopping', 1, []]]);
     assert.deepEqual(p.tubs.find((t) => t.class === 'CheeseTopping').disjointWith.sort(), ['FishTopping', 'FruitTopping', 'HerbTopping', 'MeatTopping', 'SauceTopping', 'VegetableTopping'], 'the classes a tub shares no member with are the world\'s own checks');
     assert.deepEqual(p.toppings.find((t) => t.id === 'Jalapeno').on, ['Firecracker']);
-    assert.deepEqual(p.toppings.map((t) => [t.id, t.level?.id, t.spicy]), [['TomatoSauce', 'Mild', false], ['Mozzarella', 'Mild', false], ['Pepperoni', 'Medium', false], ['Jalapeno', 'Hot', true]]);
+    assert.deepEqual(p.toppings.map((t) => [t.id, t.level?.id, t.spicy, t.vegetarian]), [['TomatoSauce', 'Mild', false, true], ['Mozzarella', 'Mild', false, true], ['Pepperoni', 'Medium', false, false], ['Jalapeno', 'Hot', true, true]]);
+    assert.deepEqual(p.impossible.map((u) => [u.class, u.because.map((pair) => pair.map((c) => c.id))]), [['CheesyVegetableTopping', [['CheeseTopping', 'VegetableTopping']]]]);
     assert.deepEqual(p.levels.map((l) => [l.id, l.heat]), [['Mild', 1], ['Medium', 2], ['Hot', 3]], 'the levels in the order of their heat, whatever order the world lists them in');
     assert.deepEqual(p.bases.map((b) => [b.id, b.kind, b.minutes, b.under]), [['ThinCrust', 'thin', 6, ['Margherita']], ['DeepPan', 'deep', 12, ['Firecracker']]]);
     assert.deepEqual(p.desserts.map((d) => d.id), ['Sundae']);
@@ -96,15 +100,22 @@ test('The Open Crust: what a pizza is, is what the world concludes of what is on
     assert.equal(pieces.length, 16);
     assert.ok(pieces.every((q) => Math.hypot(q.x, q.y) <= 60.1));
 
-    // The closure is one fact, and with it the world calls the margherita vegetarian; taken back, it does not.
-    const closed = (await change(app, { op: 'state', subject: 'Margherita', property: widgets.ClosedCrust.roles.closed, value: true })).view;
+    // The closure is one change ({ op: 'close' }: the toppings stated of the margherita are all it has), and with it the world calls the margherita
+    // vegetarian; taken back, it does not. No fact about a topping changed: what changed is that the world may now count on there being no other.
+    const closes = widgets.ClosedCrust.roles.closes;
+    assert.equal(closes, 'hasTopping');
+    const closed = (await change(app, { op: 'close', subject: 'Margherita', property: closes, on: true })).view;
+    assert.deepEqual(closed.closed, [{ individual: 'Margherita', property: 'hasTopping' }]);
     assert.deepEqual(membersOf(closed, 'VegetarianPizza'), ['Margherita']);
+    assert.equal(closed.totals.CountOfStatedFacts, world.totals.CountOfStatedFacts, 'a closure states no fact of its own');
     assert.ok(pizzeriaPlan(closed, widgets).pizzas[0].closed && pizzeriaPlan(closed, widgets).pizzas[0].vegetarian);
     // (a closed crust with meat under it is no vegetarian pizza)
-    const meat = (await change(app, { op: 'state', subject: 'Firecracker', property: widgets.ClosedCrust.roles.closed, value: true })).view;
+    const meat = (await change(app, { op: 'close', subject: 'Firecracker', property: closes, on: true })).view;
     assert.deepEqual(membersOf(meat, 'VegetarianPizza'), ['Margherita']);
-    const reopened = (await change(app, { op: 'unstate', subject: 'Margherita', property: widgets.ClosedCrust.roles.closed, value: true })).view;
+    assert.deepEqual(membersOf(meat, 'NonVegetarianPizza'), ['Firecracker']);
+    const reopened = (await change(app, { op: 'close', subject: 'Margherita', property: closes, on: false })).view;
     assert.deepEqual(membersOf(reopened, 'VegetarianPizza'), []);
+    assert.equal(pizzeriaPlan(reopened, widgets).pizzas[0].closed, false);
   } finally { app.stop(); }
 });
 
@@ -154,15 +165,19 @@ test('on the page: a pizza wears what the world concludes, the crust is the clos
     assert.equal(await page.run('document.querySelector("[data-pizza=Margherita] .pie").classList.contains("closed")'), false);
     assert.equal(await page.run('!!document.querySelector("[data-pizza=Margherita] .badge.unknown-veg") && !document.querySelector("[data-pizza=Margherita] .badge.veg, [data-pizza=Margherita] .badge.nonveg")'), true);
     assert.equal(await page.run('!!document.querySelector("[data-pizza=Firecracker] .badge.nonveg")'), true);
+    // The class nothing can be is said under the tubs, in the world's words; the toppings the world counts as vegetarian wear the leaf.
+    assert.match(await page.run('document.querySelector("[data-impossible=CheesyVegetableTopping]").textContent'), /Nothing can be a Cheesy vegetable topping: a Cheese topping and a Vegetable topping share no member/);
+    assert.deepEqual(await page.run('[...document.querySelectorAll("#tray .topping")].filter((c) => c.querySelector(".veg-mark")).map((c) => c.dataset.topping).sort()'), ['Jalapeno', 'Mozzarella', 'TomatoSauce']);
     await shot(page, 'pizzeria.png');
 
-    // GESTURE: the crust closed (its button). One fact: these are all its toppings. The crust is drawn whole and the world calls it vegetarian.
+    // GESTURE: the crust closed (its button). One change: the toppings stated are all it has. The crust is drawn whole and the world calls it vegetarian.
     const before = (await worldOf(app)).totals.CountOfStatedFacts;
     await page.run('document.querySelector("[data-close=Margherita]").click()');
     await page.until('document.querySelector("[data-pizza=Margherita] .badge.veg")', 'the vegetarian badge');
     assert.equal(await page.run('document.querySelector("[data-pizza=Margherita] .pie").classList.contains("closed")'), true);
     let world = await worldOf(app);
-    assert.equal(world.totals.CountOfStatedFacts, before + 1, 'closing the crust states one fact');
+    assert.deepEqual(world.closed, [{ individual: 'Margherita', property: 'hasTopping' }], 'closing the crust is the one closure, of has topping');
+    assert.equal(world.totals.CountOfStatedFacts, before, 'and states no fact about a topping');
     assert.deepEqual(membersOf(world, 'VegetarianPizza'), ['Margherita']);
     assert.match(await page.run('document.querySelector("[data-pizza=Margherita] .badge.veg").dataset.erDag'), /^Individuals\.IsVegetarianPizza$/);
     await new Promise((r) => setTimeout(r, 1000));
@@ -174,10 +189,10 @@ test('on the page: a pizza wears what the world concludes, the crust is the clos
     await page.until('window.pizzeria.plan().pizzas[0].toppings.some((t) => t.id === "Pepperoni")', 'pepperoni on the margherita');
     world = await worldOf(app);
     assert.ok(stated(world, 'Margherita', 'hasTopping', 'Pepperoni'));
-    assert.equal(world.totals.CountOfStatedFacts, before + 2, 'the drop states one fact');
+    assert.equal(world.totals.CountOfStatedFacts, before + 1, 'the drop states one fact');
     // (the crust is still closed, and with meat under it the world no longer calls the margherita vegetarian: the page follows, it keeps no badge of its own)
     assert.deepEqual(membersOf(world, 'VegetarianPizza'), []);
-    assert.deepEqual(await badges('Margherita'), ['Cheesy', 'Meaty', 'Interesting', 'Thin and crispy', 'Closed']);
+    assert.deepEqual(await badges('Margherita'), ['Cheesy', 'Meaty', 'Interesting', 'Thin and crispy']);
     assert.equal(await page.run('!!document.querySelector("[data-pizza=Margherita] .badge.nonveg") && !document.querySelector("[data-pizza=Margherita] .badge.veg")'), true);
     assert.equal(await page.run('document.querySelectorAll("[data-pizza=Margherita] .pie .piece[data-piece=Pepperoni]").length') > 0, true);
     // GESTURE: the cross on a stated topping takes that fact back.

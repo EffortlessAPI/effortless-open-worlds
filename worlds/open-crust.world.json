@@ -6,7 +6,7 @@
   "description": "A small pizzeria with two pizzas on the counter, a margherita and the house Firecracker, four toppings, two bases and a sundae in the cold case. Only what is on each pizza is stated. That a pizza is cheesy, meaty, spicy or interesting, that a topping is spicy and when a pizza comes out of the oven are the world's own conclusions. The margherita has no meat on it, and the world still does not call it vegetarian: nobody has said those are all its toppings.",
   "source": "The pizzeria, its menu and its pictures are invented for this project; the names of the pizzas and toppings are ordinary food words. Every picture is a drawing made for this world.",
   "picture": { "emoji": "🍕" },
-  "views": ["Pizzeria", "Graph", "OntologyEditor"],
+  "views": ["Pizzeria", "Graph", "OntologyEditor", "Validator"],
   "classes": [
     { "id": "Food", "label": "Food" },
     { "id": "Pizza", "label": "Pizza", "subClassOf": "Food", "disjointWith": ["PizzaBase", "PizzaTopping", "IceCream"] },
@@ -39,7 +39,6 @@
     { "id": "spreadsAs", "label": "spreads over the base in the colour", "kind": "value", "datatype": "string", "single": true },
     { "id": "price", "label": "costs", "kind": "value", "datatype": "number", "single": true },
     { "id": "menuPrice", "label": "is on the menu at", "kind": "value", "datatype": "number", "single": true, "domain": "Pizza", "formula": "=SUM({{hasBase.price}}) + SUM({{hasTopping.price}})" },
-    { "id": "hasOnlyTheToppingsStated", "label": "has only the toppings stated", "kind": "value", "datatype": "boolean", "single": true, "domain": "Pizza" },
     { "id": "bakeMinutes", "label": "bakes in this many minutes", "kind": "value", "datatype": "integer", "single": true },
     { "id": "wentInAt", "label": "went into the oven at", "kind": "value", "datatype": "datetime", "single": true, "domain": "Pizza" },
     { "id": "readyAt", "label": "is ready at", "kind": "value", "datatype": "datetime", "single": true, "formula": "=DATEADD({{wentInAt}}, {{hasBase.bakeMinutes}} * 60, \"seconds\")" },
@@ -68,9 +67,10 @@
     { "ClassDefinitionId": "RealItalianPizza", "Label": "Real Italian", "Meaning": "A pizza that comes from Italy.", "IntersectionOf": "Pizza", "OnProperty": "hasCountryOfOrigin", "HasValue": "Italy", "SortOrder": 47 },
     { "ClassDefinitionId": "PizzaInTheOven", "Label": "In the oven", "Meaning": "A pizza that went into the oven and is not ready yet, by the pizzeria's own clock.", "IntersectionOf": "Pizza", "OnProperty": "isBaking", "HasValue": "true", "SortOrder": 48 },
     { "ClassDefinitionId": "BakedPizza", "Label": "Baked", "Meaning": "A pizza whose time in the oven is up, by the pizzeria's own clock.", "IntersectionOf": "Pizza", "OnProperty": "isBaked", "HasValue": "true", "SortOrder": 49 },
-    { "ClassDefinitionId": "NonVegetarianPizza", "Label": "Not vegetarian", "Meaning": "A pizza with at least one meat topping.", "IntersectionOf": "Pizza", "OnProperty": "hasTopping", "SomeValuesFrom": "MeatTopping", "SortOrder": 50 },
-    { "ClassDefinitionId": "ClosedPizza", "Label": "Closed", "Meaning": "A pizza whose toppings are all stated: somebody said it has no other.", "IntersectionOf": "Pizza", "OnProperty": "hasOnlyTheToppingsStated", "HasValue": "true", "SortOrder": 51 },
-    { "ClassDefinitionId": "VegetarianPizza", "Label": "Vegetarian", "Meaning": "A pizza whose toppings are all stated, none of them meat. Until somebody says those are all its toppings, the world cannot tell.", "IntersectionOf": "ClosedPizza", "NotIn": "NonVegetarianPizza", "IsClosedWorld": true, "SortOrder": 52 }
+    { "ClassDefinitionId": "VegetarianTopping", "Label": "Vegetarian topping", "Meaning": "A sauce, a cheese, a vegetable, a herb or a fruit topping: every kind of topping but meat and fish, said as the classes it may be.", "UnionOf": "SauceTopping, CheeseTopping, VegetableTopping, HerbTopping, FruitTopping", "SortOrder": 50 },
+    { "ClassDefinitionId": "VegetarianPizza", "Label": "Vegetarian", "Meaning": "A pizza whose toppings are all vegetarian toppings. The world says so only of a pizza whose crust is closed: the toppings stated are then all it has. With the crust open it may have a topping nobody stated, so the world cannot tell.", "IntersectionOf": "Pizza", "OnProperty": "hasTopping", "AllValuesFrom": "VegetarianTopping", "SortOrder": 51 },
+    { "ClassDefinitionId": "NonVegetarianPizza", "Label": "Not vegetarian", "Meaning": "A pizza proven not to be vegetarian: it has a topping that is a meat or a fish. One such topping is enough, whether the crust is closed or not.", "IntersectionOf": "Pizza", "NotIn": "VegetarianPizza", "SortOrder": 52 },
+    { "ClassDefinitionId": "CheesyVegetableTopping", "Label": "Cheesy vegetable topping", "Meaning": "A topping that is a cheese topping and a vegetable topping at once. The two classes share no member, so nothing can ever be one.", "IntersectionOf": "CheeseTopping, VegetableTopping", "SortOrder": 53 }
   ],
   "individuals": [
     { "id": "Margherita", "label": "Margherita", "name": "Margherita", "portrait": { "svg": "<svg viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"29\" fill=\"#d9a05b\"/><circle cx=\"32\" cy=\"32\" r=\"23\" fill=\"#c9412b\"/><circle cx=\"24\" cy=\"24\" r=\"6\" fill=\"#fdf4d8\"/><circle cx=\"40\" cy=\"27\" r=\"6\" fill=\"#fdf4d8\"/><circle cx=\"30\" cy=\"41\" r=\"6\" fill=\"#fdf4d8\"/><circle cx=\"43\" cy=\"41\" r=\"6\" fill=\"#fdf4d8\"/><circle cx=\"21\" cy=\"36\" r=\"6\" fill=\"#fdf4d8\"/><circle cx=\"33\" cy=\"30\" r=\"3.2\" fill=\"#3f9b4f\"/></svg>" } },
@@ -132,9 +132,9 @@
     ["Sundae", "isA", "IceCream"]
   ],
   "rules": { "inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true },
-  "uses": { "hasIngredient": true, "isIngredientOf": true, "hasTopping": true, "isToppingOf": true, "hasBase": true, "isBaseOf": true, "hasSpiciness": true, "hasCountryOfOrigin": true, "heat": true, "spreadsAs": true, "price": true, "menuPrice": true, "hasOnlyTheToppingsStated": true, "bakeMinutes": true, "wentInAt": true, "readyAt": true, "secondsToReady": true, "isBaking": true, "isBaked": true },
+  "uses": { "hasIngredient": true, "isIngredientOf": true, "hasTopping": true, "isToppingOf": true, "hasBase": true, "isBaseOf": true, "hasSpiciness": true, "hasCountryOfOrigin": true, "heat": true, "spreadsAs": true, "price": true, "menuPrice": true, "bakeMinutes": true, "wentInAt": true, "readyAt": true, "secondsToReady": true, "isBaking": true, "isBaked": true },
   "groups": [
-    { "label": "Pizzas", "picks": ["hasTopping", "isToppingOf", "hasBase", "isBaseOf", "hasIngredient", "isIngredientOf", "hasOnlyTheToppingsStated", "rule:inverse", "rule:subproperty", "rule:transitive", "rule:domain"] },
+    { "label": "Pizzas", "picks": ["hasTopping", "isToppingOf", "hasBase", "isBaseOf", "hasIngredient", "isIngredientOf", "rule:inverse", "rule:subproperty", "rule:transitive", "rule:domain"] },
     { "label": "Toppings", "picks": ["hasSpiciness", "heat", "spreadsAs", "price", "rule:subclass", "rule:disjoint"] },
     { "label": "The menu", "picks": ["menuPrice", "hasCountryOfOrigin"] },
     { "label": "The oven", "picks": ["bakeMinutes", "wentInAt", "readyAt", "secondsToReady", "isBaking", "isBaked"] }
