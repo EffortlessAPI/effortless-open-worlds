@@ -49,6 +49,11 @@ A line leaves this file when it is committed, pushed and green in `testing/test-
   comparing two versions says nothing of a closure stated in one and not in the other (`app/lib/compare.mjs` reports an individual
   only when it is in one version alone); the conversation has no tool that states one; and only the Pizzeria draws one (the graph
   beside a stop and the Board show what follows from it, and a broken one as a contradiction, and have no switch for it).
+- **`testing/answer-keys` is of 2026-12-19.** It still names the tables of before the rename (`town_texts.json`), and lacks every field added since
+  (`Statements.IsOnRecord`, `OnRecordUnit`, `Properties.CountOfStatedFacts` among them). Nothing in this repository reads it: it is the answer key of
+  the platform's conformance harness (effortless-rulebooks `orchestration/regenerate-answer-keys.sh`, graded by `scripts/run-conformance.py`, whose
+  record `tools/results.mjs` publishes as "Graded 2026-12-18" in `docs/checks.md`). Bringing it level writes every computed value of the stored
+  rulebook again and the instant they are as of, then a build and a grading of every engine: to be run when nobody else is changing the rulebook.
 - **Scale past 1,025 individuals in one ancestor line**: at 2,049 Postgres and the OWL rules take half a minute
   (`docs/checks.md`, Scale).
 
@@ -81,8 +86,6 @@ The review's findings and what changed are the last sections of the note. Open:
 - **HermiT could vouch for a class whose definition OWL 2 DL can say** (Big school: a least number of links; Arrived: a value on record). Today every
   defined class is the engines' to vouch for. The work is the catalog tool's (`rulebook-to-ontology` writes the file HermiT reads): the note says which
   definitions it could carry and what a least number needs (the individuals declared different).
-- **The Town Hall's worked-out values name no class they are about**, so a person's point of view (and card) lists "candidates with the most votes 0",
-  a number of the hall's. The Family Fair's formulas each say their `domain`; the Town Hall's world file should, with its tests run after.
 - **A door cannot be dragged onto another** to state a link between two things that are not the middle: stating is the ring on a concluded line, a blank,
   the State a fact popup and the card.
 - **The validator's parts are not tested by leaving one out of the catalog** (the page reads the catalog once, from a file).
@@ -109,14 +112,25 @@ From `series/29-open-world-shorts/REVIEW-second-cuts.md` in the videos repositor
   workings). A card folds them behind a row; the words under a picture and the lists beside the graph still write each as a number. (A moment is a time
   of day in every list since 2026-12-25: `moments-as-a-person-reads-them`.)
 - **The OWL text's header comment** tells the reader "Change the rulebook, not this file" in a tab whose button is Apply the text, and the tab
-  opens on it.
-- **A world's Turtle carries another world's classes** (the kitchen's file has `towns:BigSchool`), and every world's file has a `dcterms:source`
-  naming an outside writer's page (see "Nothing borrowed" in `CLAUDE.md`).
+  opens on it. The words are the catalog tool's (`rulebook-to-ontology`, `ontology_owl.py`, where the file's first lines are written; `shapes.py`
+  says the same of the shapes): the app's copy under `app/platform/` is the tool's runtime and is never edited, so it is a change of the tool, its
+  publish and a build here. Right for a build's output, wrong for a world's text, which the platform takes back in.
+- **A world's Turtle carries another world's classes** (the kitchen's file has `towns:BigSchool`): the export writes every row of the rulebook, and
+  it goes with moving each domain's terms into its own namespace (the Pizza section above says the same).
+- **Every world's Turtle has a `dcterms:source` naming the article the platform began from.** The writer reads the stored rulebook's `__meta__`
+  `source_article`, the platform's credit (`notes/names-and-standing-alone.md`), and writes it into the file of every world, the Corner Kitchen's
+  among them, whose own `source` says nothing is taken from any other work. `app/lib/owl.mjs` hands the writer the rows: a world's file should say
+  the world's own source. Not decided: what the file of a world that states no source says, and whether a world of the first model keeps the credit.
 - **The Kitchen: what the driver said is not a fact of its own.** Since 2026-12-25 the van's phone says what the world holds of a call (the manager has
   been asked, the driver has been called) and the sign under it the delivery's facts, so the answer is the due time somebody then states
   (`kitchen-call-says-facts`). A kind of fact for the driver's words ("the driver said ...") is a new term, and a new term of the kitchen waits for the
   kitchen's own namespace (`CLAUDE.md`, "A domain's terms live in a namespace of the domain").
-- **The Street's header clock** does not agree with the day the street is drawing (8:54 PM in the header over a morning).
+- **The Street's header clock** does not agree with the day the street is drawing (8:54 PM in the header over a morning) when the Street's day
+  is taken in hand: its picker's Morning, Day, Evening and Night, its speeds, and a film's `jump`, `setPace` and `resume` run a day of the
+  Street's own (a day a minute, the walk to school given more of it than the clock gives), and the header shows the world's clock. Left alone
+  the Street follows the world's clock and the two agree. To agree always, a time picked on the Street has to BE the world's clock (one change
+  of the world, which a film's hooks do not make today: they leave the world unchanged on purpose), and a pace the world's clock speed. That is
+  the Street's day redone on the world's clock, with its 26 tests; not begun.
 - **"Every delivery of the dish has a time" is the Kitchen's plan's to say, not yet the world's.** The Manager's desk says "Not known" for a dish
   whose supplier has no due time (`kitchen-call-says-facts`): `plan.js` reads it off the deliveries (`timed`). A class of the world would say it on
   every engine; it is a new term, and waits for the kitchen's own namespace.

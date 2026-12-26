@@ -1589,6 +1589,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/town-hall-values-name-their-class.test.mjs": {
+   "green": true,
+   "seconds": 8,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/town-hall-visualizer.test.mjs": {
    "green": true,
    "seconds": 35,
