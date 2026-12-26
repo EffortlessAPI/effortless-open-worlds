@@ -482,7 +482,7 @@ function makeVan(s) {
   const ask = mk('g', { class: 'van-call', 'data-call': s.id, transform: 'translate(0 -96)' }, g);
   mk('rect', { x: -70, y: -11, width: 140, height: 22, rx: 11 }, ask);
   const at = mk('text', { y: 4 }, ask); at.textContent = `\u{1F4DE} ${words('kitchen-ask-manager')}`;
-  ask.addEventListener('click', (e) => { e.stopPropagation(); edit([{ op: 'state', subject: s.id, property: plan.terms.asked, value: true }]).catch((err) => { console.error(err); say(err.message); }); });
+  ask.addEventListener('click', (e) => { e.stopPropagation(); if (ask.dataset.says !== 'ask') return; edit([{ op: 'state', subject: s.id, property: plan.terms.asked, value: true }]).catch((err) => { console.error(err); say(err.message); }); });      // (once asked or called, the phone only says so)
   mk('title', {}, g);
   return { g, role: 'van', body, wheels, sign: sg, strip, ask };
 }
@@ -543,17 +543,23 @@ function paintSigns() {
     const dueText = sp.due ? words('kitchen-van-due', { time: timeOf(sp.due) }) : words('kitchen-van-nodue');
     const stateText = state === 'arrived' ? words('kitchen-van-arrived') : state === 'late' ? words('kitchen-van-late', { minutes: sp.minutesLate })
       : state === 'ahead' ? words('kitchen-van-ahead', { minutes: minutesAhead(sp) }) : '';
-    // the manager's call, when Mara has asked for one: the phone rings on the sign for three seconds, then the driver's answer (the world says it has been called; the answer is words)
-    const calling = sp.called && !sp.arrived && !sp.left;
+    // The call, as the world says it: Mara asks the manager (has been asked), the manager calls (has been called). The phone that hangs from the sign says which
+    // of the two the world holds; while a call is new it rings on the sign for three seconds. The sign itself only ever says the delivery's facts (when it is due,
+    // how late it is): what a driver answers is the due time somebody then states, and it is on the sign at the next look. Until 2026-12-25 asking showed
+    // nothing, and after a call the sign read an answer of the page's own ("Right around the corner"), whatever the world said.
+    const waiting = !sp.arrived && !sp.left;
+    const calling = sp.called && waiting;
     if (calling && !callSeen.has(sp.id)) callSeen.set(sp.id, Date.now());
     if (!calling) callSeen.delete(sp.id);
     const ringing = calling && Date.now() - callSeen.get(sp.id) < 3000;
     if (ringing) setTimeout(paintSigns, 3100);
     t.sign.classList.toggle('calling', ringing);
     t.sign.classList.toggle('answered', calling && !ringing);
-    t.sign.querySelector('.van-sign-due').textContent = !calling ? dueText : ringing ? `\u{1F4DE} ${words('kitchen-call-ring')}` : words('kitchen-call-reply');
-    t.sign.querySelector('.van-sign-state').textContent = !calling ? stateText : ringing ? '' : words('kitchen-call-late');
-    t.ask.style.display = !sp.asked && !sp.called && !sp.arrived && !sp.left && (sp.soon || sp.late) ? '' : 'none';
+    t.sign.querySelector('.van-sign-due').textContent = ringing ? `\u{1F4DE} ${words('kitchen-call-ring')}` : dueText;
+    t.sign.querySelector('.van-sign-state').textContent = ringing ? '' : stateText;
+    const says = !waiting || ringing ? null : sp.called ? 'called' : sp.asked ? 'asked' : sp.soon || sp.late ? 'ask' : null;
+    t.ask.style.display = says ? '' : 'none';
+    if (says) { t.ask.dataset.says = says; t.ask.querySelector('text').textContent = `\u{1F4DE} ${words(says === 'ask' ? 'kitchen-ask-manager' : `kitchen-call-${says}`)}`; } else delete t.ask.dataset.says;
   }
 }
 // The wall clock: the world's now, moved on at the clock's speed since it was read.

@@ -56,6 +56,9 @@ export function kitchenPlan(view, bindings) {
   const dishes = dishIds.map((id) => ({ ...face(id), kind: is(id, T.soup) ? 'soup' : is(id, T.main) ? 'main' : is(id, T.dessert) ? 'dessert' : 'dish',
     table: valueOf(T.table, id), cookedBy: objects(T.cookedBy, id).filter(among(cookIds)), needs: objects(T.needs, id).filter(among(ingredientIds)),
     dependsOn: objects(T.dependsOn, id).filter(among(supplierIds)), atRisk: !!T.atRisk && is(id, T.atRisk), warned: !!T.warned && is(id, T.warned),
+    // (whether the world's clock has something to say of every delivery the dish depends on: each has arrived or has a due time. Where one has neither, nothing
+    // says the dish is on track, and a board says "not known" of it. The world has no class for this yet: a new one waits for the kitchen's own namespace.)
+    timed: objects(T.dependsOn, id).filter(among(supplierIds)).length > 0 && objects(T.dependsOn, id).filter(among(supplierIds)).every((x) => (!!T.arrived && valueOf(T.arrived, x) === 'true') || (!!T.secondsLate && number(T.secondsLate, x) != null)),
     // (the table's time, on the world's clock: when it is to be served, how many minutes it takes to make, how far past that it is (negative: time left))
     servedBy: T.served ? valueOf(T.served, id) : null, takes: T.takes ? number(T.takes, id) : null, secondsPast: T.secondsPast ? number(T.secondsPast, id) : null, minutesPast: T.minutesPast ? number(T.minutesPast, id) : null, pastServe: !!T.pastServe && valueOf(T.pastServe, id) === 'true', served: !!T.done && valueOf(T.done, id) === 'true' }));
   const cooks = cookIds.map((id) => ({ ...face(id), kind: is(id, T.chef) ? 'chef' : is(id, T.lineCook) ? 'lineCook' : 'cook', station: valueOf(T.station, id),

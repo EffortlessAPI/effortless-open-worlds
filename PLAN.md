@@ -105,10 +105,14 @@ From `series/29-open-world-shorts/REVIEW-second-cuts.md` in the videos repositor
 - **A world's Turtle carries another world's classes** (the kitchen's file has `towns:BigSchool`), and every world's file has a `dcterms:source`
   naming an outside writer's page (see "Nothing borrowed" in `CLAUDE.md`).
 - **The database grid** clips a cell it is showing ("almonds, a tre") and shows a fragment of a column beside the frozen one.
-- **The Kitchen**: when the manager is asked to call a driver, the van's sign shows no answer (the page texts `kitchen-call-ring` and
-  `kitchen-call-reply` exist); say what "asked" is meant to show and show it.
+- **The Kitchen: what the driver said is not a fact of its own.** Since 2026-12-25 the van's phone says what the world holds of a call (the manager has
+  been asked, the driver has been called) and the sign under it the delivery's facts, so the answer is the due time somebody then states
+  (`kitchen-call-says-facts`). A kind of fact for the driver's words ("the driver said ...") is a new term, and a new term of the kitchen waits for the
+  kitchen's own namespace (`CLAUDE.md`, "A domain's terms live in a namespace of the domain").
 - **The Street's header clock** does not agree with the day the street is drawing (8:54 PM in the header over a morning).
-- **The Manager's desk says "On track"** for a dish whose supplier has no due time; in an open world it should say nothing until it is known.
+- **"Every delivery of the dish has a time" is the Kitchen's plan's to say, not yet the world's.** The Manager's desk says "Not known" for a dish
+  whose supplier has no due time (`kitchen-call-says-facts`): `plan.js` reads it off the deliveries (`timed`). A class of the world would say it on
+  every engine; it is a new term, and waits for the kitchen's own namespace.
 
 ## Asked of the owner, not answered
 

@@ -1,6 +1,6 @@
 // Two levels of trouble on the Kitchen's tickets (owner, 2026-12-23, on the film "One Late Van"): a delivery inside its warning window puts the dishes that depend on it
 // "at risk" (yellow: the world's class WarnedDish), once it is past due they are "late" (red); each ticket counts down the minutes left to serve it (and goes on
-// past nought: minutes over); and Mara can ask the manager to call the driver (one fact, has been called), which rings on the van's sign and is answered there.
+// past nought: minutes over); and Mara can ask the manager to call the driver (one fact, has been called), which rings on the van's sign; what the sign says after it is the delivery's facts (kitchen-call-says-facts.test.mjs).
 // Run: node --test testing/app/kitchen-warning-and-call.test.mjs        (port 44074)
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -34,18 +34,19 @@ test('at risk is yellow inside the warning window and late is red after it; tick
     assert.equal((await ticket('RoastChicken')).cls, '', 'the chicken depends on nothing late or near');
     assert.equal(await page.run(`document.querySelector('.cook[data-cook=Mara]').classList.contains('warned')`), true, 'Mara is nervous');
     assert.equal(await page.run(`getComputedStyle(document.querySelector('.van[data-supplier=GreenAcre] .van-call')).display`), 'inline', 'the phone is there');
-    // ask the manager: one fact, and the sign rings, then the driver answers
+    // ask the manager: one fact; the manager's call rings on the sign
     await page.run(`document.querySelector('.van[data-supplier=GreenAcre] .van-call').dispatchEvent(new MouseEvent('click', { bubbles: true })); true`);
-    // the phone only asks the manager (one fact, has been asked); the call itself is the manager's, from the board
-    await page.until(`getComputedStyle(document.querySelector('.van[data-supplier=GreenAcre] .van-call')).display === 'none'`, 'the phone put away once asked');
+    // the phone only asks the manager (one fact, has been asked), and then says so; the call itself is the manager's, from the board (kitchen-call-says-facts.test.mjs)
+    await page.until(`document.querySelector('.van[data-supplier=GreenAcre] .van-call').dataset.says === 'asked'`, 'the phone saying the manager was asked');
     assert.ok((await app.api('GET', '/api/world')).values.some((v) => v.individual === 'GreenAcre' && v.property === 'wasAsked' && String(v.value) === 'true'), 'the manager has been asked, in the world');
     assert.ok(!(await app.api('GET', '/api/world')).values.some((v) => v.individual === 'GreenAcre' && v.property === 'wasCalled'), 'and nobody has called yet');
     await app.api('POST', '/api/world/edit', { ops: [{ op: 'state', subject: 'GreenAcre', property: 'wasCalled', value: true }] });
     await page.until(`document.querySelector('.van[data-supplier=GreenAcre] .van-sign').classList.contains('calling')`, 'the phone ringing');
     assert.match(await page.run(`document.querySelector('.van[data-supplier=GreenAcre] .van-sign-due').textContent`), /Calling the driver/);
     await page.until(`document.querySelector('.van[data-supplier=GreenAcre] .van-sign').classList.contains('answered')`, 'the answer');
-    assert.match(await page.run(`document.querySelector('.van[data-supplier=GreenAcre] .van-sign-due').textContent`), /around the corner/);
-    assert.equal(await page.run(`document.querySelector('.van[data-supplier=GreenAcre] .van-sign-state').textContent`), 'just a few minutes late', 'and says how late');
+    assert.equal(await page.run(`document.querySelector('.van[data-supplier=GreenAcre] .van-sign-due').textContent`), 'due 5:30 PM', 'after the call the sign says the delivery\'s facts');
+    assert.equal(await page.run(`document.querySelector('.van[data-supplier=GreenAcre] .van-sign-state').textContent`), '10 min to go', 'and how long it has, as the world works it out');
+    assert.match(await page.run(`document.querySelector('.van[data-supplier=GreenAcre] .van-call text').textContent`), /Driver called/, 'the phone says the driver was called');
     assert.deepEqual(await page.errors(), [], 'nothing threw');
     assert.ok((await app.api('GET', '/api/world')).values.some((v) => v.individual === 'GreenAcre' && v.property === 'wasCalled' && String(v.value) === 'true'), 'stated in the world');
     await at('17:40');   // ten minutes late: red

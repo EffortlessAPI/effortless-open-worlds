@@ -205,3 +205,18 @@ picture, the Board, the Workflow and the two desks call in place of a `postMessa
 talks only to the page around it. It holds no connection open, so it costs none of the browser's six per site. A change made outside the browser (the
 conversation, a call to the API, another person's engine) is still found by the view's own look: the server has no way to say so, and one that holds a
 connection open per page would need the count of open pages kept under the browser's limit. Test: `world-changes-across-pages`.
+
+## What a call says in the Kitchen, and "Not known" on the Manager's desk (2026-12-25)
+
+Found by the frame-by-frame review of the films ("Who was really late": the words quote the driver and the van's sign shows no answer). Asking the manager
+showed nothing, and after the manager's call the sign and the Manager's row read "Right around the corner, just a few minutes late", words of the page's
+own, whatever the world said of the van. Now the phone that hangs from a van's sign says what the world holds of the call (`data-says`: `ask`, the button;
+`asked`, "Manager asked"; `called`, "Driver called"; rows `kitchen-call-*`), a new call still rings on the sign for three seconds, and the sign's two lines
+are always the delivery's facts (its due time, how late it is). What a driver answers is the due time somebody states after the call; the sign has it at
+the next look. The Manager's row rings the same way and then says the delivery's facts beside its Called button. The driver's words as a fact of their own
+would be a new kind of fact of the kitchen, which waits for the kitchen's namespace (PLAN.md).
+
+The Manager's desk said "On track" of every dish the world did not call late or at risk. It says so now only where each delivery the dish depends on
+has arrived or has a due time (`timed` in the Kitchen's `plan.js`), and "Not known" (`manager-not-known`) otherwise, a dish that depends on no
+delivery among them: nothing says it is on track. The wording was not the owner's choice: "Not known" is what the app says elsewhere (the validator, the
+Street's lot, the Pizzeria). Test: `kitchen-call-says-facts`.

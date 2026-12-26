@@ -875,6 +875,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/kitchen-call-says-facts.test.mjs": {
+   "green": true,
+   "seconds": 20,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/kitchen-delivery-clock.test.mjs": {
    "green": true,
    "seconds": 27,

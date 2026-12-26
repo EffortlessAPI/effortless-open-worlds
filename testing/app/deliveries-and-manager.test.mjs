@@ -66,7 +66,7 @@ test('the Manager lists the tickets with what is at risk and the deliveries with
     await page.run('document.querySelector("[data-call=GreenAcre]").click()');
     await page.until('document.querySelector("[data-call=GreenAcre]").disabled', 'called');
     await page.until('/Calling the driver/.test(document.querySelector(".delivery[data-delivery=GreenAcre] [data-call-words]").textContent)', 'the call ringing on the row');
-    await page.until('/around the corner/.test(document.querySelector(".delivery[data-delivery=GreenAcre] [data-call-words]").textContent)', 'and the answer');
+    await page.until('!document.querySelector(".delivery[data-delivery=GreenAcre] [data-call-words]")', 'and the ringing over: the row says the delivery\'s facts (kitchen-call-says-facts.test.mjs)', 8000);
     assert.equal(String(await valueOf(port, 'GreenAcre', 'wasCalled')), 'true', 'the call is a fact of the world');
     await page.run('document.querySelector("[data-arrived=GreenAcre]").click()');
     await page.until('document.querySelectorAll("#tickets tr.late").length === 0', 'nothing at risk once the supplier arrived');

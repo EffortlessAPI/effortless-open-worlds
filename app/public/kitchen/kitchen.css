@@ -186,12 +186,15 @@ html.in-frame #message:empty { display: none; }
 /* the phone: ask the manager, and the call on the van's sign */
 .van-call { cursor: pointer; }
 .van-call rect { fill: #fff; stroke: #1c2a3a; stroke-width: 2; }
-.van-call:hover rect { fill: #1c2a3a; } .van-call:hover text { fill: #fff; }
+.van-call[data-says="ask"]:hover rect { fill: #1c2a3a; } .van-call[data-says="ask"]:hover text { fill: #fff; }
+/* (once the manager has been asked, or has called, the phone is no button: it says what the world holds of the call) */
+.van-call[data-says="asked"], .van-call[data-says="called"] { cursor: default; }
+.van-call[data-says="asked"] rect { fill: #2d6cc0; stroke: #2d6cc0; } .van-call[data-says="asked"] text { fill: #fff; }
+.van-call[data-says="called"] rect { fill: #e8f1ff; stroke: #2d6cc0; } .van-call[data-says="called"] text { fill: #1f4f8a; }
 .van-call text { font: 800 12px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; }
 .van-sign.calling .van-sign-board { fill: #e8f1ff; stroke: #2d6cc0; animation: ring 0.5s ease-in-out infinite alternate; }
 .van-sign.answered .van-sign-board { fill: #eef7ff; stroke: #2d6cc0; }
-.van-sign.calling .van-sign-due, .van-sign.answered .van-sign-due { font-size: 13px; fill: #1f4f8a; }
-.van-sign.answered .van-sign-state { fill: #1f4f8a; font-size: 13px; }
+.van-sign.calling .van-sign-due { font-size: 13px; fill: #1f4f8a; }
 @keyframes ring { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
 
 /* a dish that has been served has gone out: its ticket stays on the pass, quiet */
