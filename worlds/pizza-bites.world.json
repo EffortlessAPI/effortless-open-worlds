@@ -36,7 +36,7 @@
     { "id": "crustEdge", "label": "has a crust whose edge is a", "kind": "value", "datatype": "string", "single": true, "domain": "Pizza" },
     { "id": "isFor", "label": "is for", "kind": "link", "single": true, "domain": "Pizza", "range": "Guest" },
     { "id": "promisedBy", "label": "is promised by", "kind": "value", "datatype": "datetime", "single": true, "domain": "Pizza" },
-    { "id": "secondsLate", "label": "is ready this many seconds after its promised time", "kind": "value", "datatype": "integer", "single": true, "formula": "=DATETIME_DIFF({{readyAt}}, {{promisedBy}}, \"seconds\")" },
+    { "id": "secondsLate", "label": "is ready this many seconds after its promised time", "kind": "value", "datatype": "integer", "single": true, "formula": "=DATETIME_DIFF({{readyAt}}, {{promisedBy}}, \"seconds\")", "working": true },
     { "id": "isReadyLate", "label": "is ready after its promised time", "kind": "value", "datatype": "boolean", "single": true, "formula": "={{secondsLate}} > 0" },
     { "id": "isReadyOnTime", "label": "is ready by its promised time", "kind": "value", "datatype": "boolean", "single": true, "formula": "={{secondsLate}} <= 0" },
     { "id": "mustGoInBy", "label": "must go into the oven by", "kind": "value", "datatype": "datetime", "single": true, "formula": "=DATEADD({{promisedBy}}, 0 - {{hasBase.bakeMinutes}} * 60, \"seconds\")" },

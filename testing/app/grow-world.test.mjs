@@ -187,6 +187,21 @@ test('on the page: the gear offers the growth with what it brings, one press gro
     assert.equal(await page.run('!!document.querySelector("[data-pizza=PriyasPizza] .price") && document.querySelectorAll("[data-pizza=LeosPizza] .badges .badge").length >= 5'), true, 'a price and the new badges on a pizza made at home');
     assert.equal(await page.run('document.querySelectorAll(".pie .rope").length'), 11, 'every pizza of Rocco\'s has his rope');
     await page.until(`!${bar}.querySelector(".grow-box")`, 'no offer left in the gear');
+    // Sal's pizza went into the oven before the world had one, and nothing says the deck oven bakes it. The world is right, and the page says so: the deck
+    // oven is empty, and the pizza stands in a strip of its own that says it is in no oven the world names.
+    assert.equal(await page.run('document.querySelector("[data-oven=DeckOven] .room").textContent'), '0 of 4 baking');
+    assert.equal(await page.run('document.querySelectorAll("[data-oven=DeckOven] .in-oven").length'), 0);
+    assert.deepEqual(await page.run('[...document.querySelectorAll("#oven .no-oven .in-oven")].map((c) => c.dataset.inOven)'), ['SalsPizza']);
+    assert.equal(await page.run('document.querySelector("#oven .no-oven h3").textContent.trim()'), 'In no oven the world names');
+    assert.match(await page.run('document.querySelector("#oven .no-oven").title'), /nothing says which oven bakes/);
+    await shot(page, 'grown-oven.png', { width: 1400, height: 1200 });
+    // GESTURE: that pizza dropped on the deck oven says the missing fact, and the oven then counts it.
+    assert.equal(await page.run('window.pizzeria.wouldSay("pizza", "SalsPizza", "[data-oven=DeckOven]")'), "Deck oven bakes Sal's pizza");
+    await change(app, { op: 'state', subject: 'DeckOven', property: 'bakes', object: 'SalsPizza' });
+    await page.until('document.querySelector("[data-oven=DeckOven] .in-oven[data-in-oven=SalsPizza]") && !document.querySelector("#oven .no-oven")', 'Sal\'s pizza in the deck oven, and no strip left');
+    assert.equal(await page.run('document.querySelector("[data-oven=DeckOven] .room").textContent'), '1 of 4 baking');
+    assert.equal(await page.run('window.pizzeria.wouldSay("pizza", "SalsPizza", "[data-oven=DeckOven]")'), null, 'said once: a second drop says nothing');
+    await shot(page, 'grown-oven-said.png', { width: 1400, height: 1200 });
     assert.deepEqual(await page.errors(), []);
     await shot(page, 'grown.png', { width: 1400, height: 1200 });
     await page.size(360, 800);

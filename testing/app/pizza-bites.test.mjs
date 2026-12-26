@@ -152,6 +152,11 @@ test('on the page: the rope is on the pizzas the world says have it, loose at it
     assert.deepEqual(await page.run('[...document.querySelectorAll("#table .guest")].map((g) => [g.dataset.guest, !!g.querySelector(".veg-mark")])'), [['Priya', true], ['Leo', false], ['Sal', false]]);
     assert.deepEqual(await page.run('[...document.querySelectorAll("[data-pizza=PriyasPizza] .badges .badge")].map((b) => b.textContent.replace(/[^A-Za-z\' ]/g, "").trim())'), ["Rocco's", 'Cheesy', 'Interesting']);
     assert.equal(await page.run('document.querySelector("#carried").hidden'), true, 'nothing of the world is left undrawn');
+    // The words under the picture say no working and no "false" (the card's two rulings, in the shared notes: visualizer-notes.test.mjs).
+    const notes = await page.run('document.querySelector(".world-notes").innerText');
+    assert.match(notes, /Priya's pizza/);
+    assert.doesNotMatch(notes, /false|seconds past|this many seconds|-\d/, 'no "false", no helper seconds, no negative number');
+    assert.match(notes, /must go into the oven by 11:54(:00)? AM/, 'what a reader can use is still there');
     await shot(page, 'pizza-bites.png', { width: 1400, height: 1200 });
 
     // GESTURE: the gap pressed. One change: the crust is closed, the rope is tied, and the world calls the pizza vegetarian.

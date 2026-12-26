@@ -7914,6 +7914,8 @@
       {"WorldTextId": "pizzeria-oven-more", "Text": "{oven} holds {holds} pizzas at once", "Name": "pizzeria-oven-more"},
       {"WorldTextId": "pizzeria-oven-fewer", "Text": "{oven} holds {holds} pizzas at once", "Name": "pizzeria-oven-fewer"},
       {"WorldTextId": "pizzeria-choose-oven", "Text": "Which oven does {pizza} go into?", "Name": "pizzeria-choose-oven"},
+      {"WorldTextId": "pizzeria-oven-none", "Text": "In no oven the world names", "Name": "pizzeria-oven-none"},
+      {"WorldTextId": "pizzeria-oven-none-title", "Text": "These went into the oven, and nothing says which oven bakes them. Drag one onto an oven to say which.", "Name": "pizzeria-oven-none-title"},
       {"WorldTextId": "class-tree-title", "Text": "Class tree", "Name": "class-tree-title"},
       {"WorldTextId": "class-tree-lede", "Text": "Every class under the class it is a kind of. A solid name was stated to be in the class; a dashed one the world worked out. Drag somebody onto a class to say they are of it.", "Name": "class-tree-lede"},
       {"WorldTextId": "class-tree-none", "Text": "{world} has no classes for the Class tree to draw.", "Name": "class-tree-none"},

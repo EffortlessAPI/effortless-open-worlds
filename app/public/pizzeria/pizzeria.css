@@ -202,6 +202,9 @@ main { position: relative; }
 .oven-room .room { font-size: .8rem; font-weight: 600; color: #5c4c3a; font-variant-numeric: tabular-nums; cursor: help; white-space: nowrap; }
 .oven-room.full .room { color: #b5441c; }
 .oven-room.picked h3 > b, .oven-room.lit h3 > b { color: var(--tomato); }
+/* (pizzas that went into the oven and that no oven of the world's is said to bake: a strip of their own, dashed, under the words that say so) */
+.oven-room.no-oven h3 > b { font-size: .78rem; font-weight: 600; color: var(--quiet); }
+.oven-room.no-oven .mouth { border-style: dashed; border-color: #a08c6f; }
 .holds-step { display: inline-flex; gap: 3px; }
 .holds-step button { width: 24px; height: 24px; border-radius: 50%; border: 1px solid #c9b594; background: #fff; line-height: 1; padding: 0; font-weight: 700; }
 .holds-step button:disabled { opacity: .4; cursor: default; }

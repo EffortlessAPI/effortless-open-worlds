@@ -10,6 +10,7 @@ import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
+import { defaultSections } from '../../app/public/street/widgets/notes.js';
 
 function world(file) {
   const hubPath = path.join(tempDir('notes-'), 'effortless-rulebook.json');
@@ -44,4 +45,32 @@ test('the Street hands the same notes its own two sections', { timeout: 180000 }
     assert.ok(await page.run(`!!document.querySelector('.world-notes li[data-lives~="Otto"]')`), 'a line lights the people it is about');
     assert.deepEqual(await page.errors(), []);
   } finally { await page.close(); app.stop(); }
+});
+
+// The words under a picture follow the card's two rulings (notes/the-fair-turns-and-its-board.md, "A turn's card reads as a person reads it"): a kind of
+// fact the world marks as a working (Properties.IsAWorking: helper arithmetic, "seconds past its last moment to go in -1440") is not listed, and neither is
+// a yes/no the world works out as no (in an open world a fact is true or not known: a list never says "false"). Until 2026-12-26 the notes wrote both
+// under every picture. What is stated, a yes the world works out, and every other worked-out value are still said.
+test('the words under a picture leave out a working, and a yes/no the world works out as no', () => {
+  const formula = '=DATETIME_DIFF(NOW(), {{mustGoInBy}}, "seconds")';
+  const view = {
+    classes: [{ id: 'Pizza', label: 'Pizza' }], individuals: [{ id: 'Pie', label: 'A pie' }], isA: [{ individual: 'Pie', class: 'Pizza' }], links: [], clock: null,
+    properties: [{ PropertyId: 'secondsPastStart', Datatype: 'xsd:integer', ValueFormula: formula, IsAWorking: true }, { PropertyId: 'hasMissedItsStart', Datatype: 'xsd:boolean', ValueFormula: '={{secondsPastStart}} > 0' },
+      { PropertyId: 'isBaking', Datatype: 'xsd:boolean', ValueFormula: '={{secondsToReady}} > 0' }, { PropertyId: 'bakeMinutes', Datatype: 'xsd:integer' }, { PropertyId: 'isJuggler', Datatype: 'xsd:boolean' },
+      { PropertyId: 'menuPrice', Datatype: 'xsd:decimal', ValueFormula: '=SUM({{hasTopping.price}})' }],
+    values: [{ individual: 'Pie', property: 'secondsPastStart', words: 'seconds past its last moment to go in', value: -1440, derived: true },
+      { individual: 'Pie', property: 'hasMissedItsStart', words: 'has missed its last moment to go in', value: false, derived: true },
+      { individual: 'Pie', property: 'isBaking', words: 'is baking', value: true, derived: true },
+      { individual: 'Pie', property: 'menuPrice', words: 'is on the menu at', value: 8.5, derived: true },
+      { individual: 'Pie', property: 'bakeMinutes', words: 'bakes in this many minutes', value: 6 },
+      { individual: 'Pie', property: 'isJuggler', words: 'is a juggler', value: false }],
+  };
+  const [section] = defaultSections(view, (key) => key);
+  const said = section.lines[0].said;
+  assert.doesNotMatch(said, /seconds past its last moment/, 'a working is not listed');
+  assert.doesNotMatch(said, /has missed its last moment/, 'a yes/no the world works out as no is not listed');
+  assert.match(said, /is baking true/, 'a yes the world works out is');
+  assert.match(said, /is on the menu at 8\.5/, 'and so is any other value it works out');
+  assert.match(said, /bakes in this many minutes 6/, 'and what is stated');
+  assert.match(said, /is a juggler false/, 'a no somebody stated is theirs to say');
 });

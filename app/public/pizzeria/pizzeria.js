@@ -17,6 +17,7 @@
 //   a guest dragged onto a pizza (or picked)                         <pizza> is for <guest>
 //   a pizza put in an oven the world has                             <pizza> went into the oven at <the world's now>, and <oven> bakes <pizza>, in one change
 //   one more, or one fewer, at once in an oven                       <oven> holds <n> pizzas at once
+//   a pizza in the oven that no oven is said to bake, dragged onto one  <oven> bakes <pizza>
 //
 // Shared with the Street, never copied: the drawing helpers (../street/scene/svg.js), one individual's card (../street/scene/card.js), the world's bar and
 // the three counts (worldbar.js, factsbar.js), picking and the edit pencils (pick.js), a drag that states a fact, the lists beside a button and the explainer's
@@ -324,7 +325,10 @@ function oven() {
     const step = o.holds != null && t.room.holds ? `<span class="holds-step"><button type="button" data-holds="${esc(o.id)}" data-to="${o.holds - 1}" ${o.holds <= 1 ? 'disabled' : ''} title="${esc(words('pizzeria-oven-fewer', { oven: o.label, holds: o.holds - 1 }))}" aria-label="${esc(words('pizzeria-oven-fewer', { oven: o.label, holds: o.holds - 1 }))}">−</button>`
       + `<button type="button" data-holds="${esc(o.id)}" data-to="${o.holds + 1}" title="${esc(words('pizzeria-oven-more', { oven: o.label, holds: o.holds + 1 }))}" aria-label="${esc(words('pizzeria-oven-more', { oven: o.label, holds: o.holds + 1 }))}">+</button></span>` : '';
     return `<div class="oven-room thing${o.full ? ' full' : ''}${o.clashes.length ? ' clash' : ''}" data-thing="${esc(o.id)}" data-oven="${esc(o.id)}" data-drop="oven"><h3>${face(o.image, o.label)}<b>${esc(o.label)}</b>${room}${full}${step}</h3>${mouth(its)}</div>`;
-  }).join('') + (rest.length ? mouth(rest) : '');
+  }).join('')
+    // (a pizza that went into the oven and that no oven of the world's is said to bake: the world is right to count it in none, so it stands apart under
+    // words that say so; dropped on an oven, the missing fact is said)
+    + (rest.length ? `<div class="oven-room no-oven" title="${esc(words('pizzeria-oven-none-title'))}"><h3><b>${esc(words('pizzeria-oven-none'))}</b></h3>${mouth(rest)}</div>` : '');
 }
 // What is ice cream stands on the counter in the cold case, beside the pizzas: no pizza, and a topping can still be dropped on it (the world then has something to say).
 const dessertCard = (d) => `<article class="dessert thing${d.clashes.length ? ' clash' : ''}" data-thing="${esc(d.id)}" data-dessert="${esc(d.id)}" data-drop="dessert"><h3>${esc(d.label)}</h3>`
@@ -437,6 +441,11 @@ function dropOf(src, target) {
       const o = ovenFor(to.oven);
       if (o?.full) return { ops: [], says: fullWords(o) };
       return { ops: bakeOps(src.id, o?.id), says: `${labelOf(src.id)} ${propertyWords(t.oven.wentIn)} ${clockTime(worldNow(), { seconds: false })}${o ? `: ${factWords(o.id, t.room.bakes, src.id)}` : ''}` };
+    }
+    // (a pizza already in the oven, in none of the world's ovens, dropped on one of them: that oven bakes it, the one fact that was missing)
+    if (to.drop === 'oven' && p?.oven?.wentIn && to.oven && t.room.bakes && !p.bakedIn.length) {
+      const o = ovenFor(to.oven);
+      return o?.full ? { ops: [], says: fullWords(o) } : fact(o.id, t.room.bakes, src.id);
     }
     if (to.drop === 'counter' && src.from === 'oven') return { ops: takeOutOps(src.id), says: words('pizzeria-take-out-title', { pizza: labelOf(src.id) }) };
   }
