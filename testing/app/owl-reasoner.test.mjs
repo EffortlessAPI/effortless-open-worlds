@@ -322,13 +322,16 @@ for (const engine of ['typescript', 'postgres', 'owl']) {
 }
 
 // The figures the documents publish (README, docs/ontologists.md, docs/checks.md), written by this test, never typed: testing/results/owl-reasoner.json.
-// Written only when the three walks above all passed and the run was the default one (no WALKS, STEPS or SEED in the environment): a narrowed or
-// reseeded debugging run is a different measurement and must not replace the published figure. "differing" is 0 because a difference fails the walk.
-test('the walk\'s figures are written for the documents (default seed and size only)', { skip }, () => {
+// Only a run of the default walk counts (no WALKS, STEPS or SEED in the environment) with all three walks above passed: a narrowed or reseeded
+// debugging run is a different measurement. "differing" is 0 because a difference fails the walk. The file is written only with RECORD_RESULTS=1;
+// any other such run holds its figures to the recorded ones (the walk is seeded, so one model gives the same figures every time) and fails when
+// they moved, so a change to the model cannot leave the published figures behind unnoticed, and no plain run rewrites the file.
+test('the walk\'s figures are the recorded ones, or are recorded with RECORD_RESULTS=1 (default seed and size only)', { skip }, () => {
   const narrowed = ['WALKS', 'STEPS', 'SEED'].filter((name) => process.env[name] !== undefined);
-  if (narrowed.length) { console.log(`not writing testing/results/owl-reasoner.json: ${narrowed.join(', ')} set, so this is not the published walk`); return; }
+  if (narrowed.length) { console.log(`not comparing with testing/results/owl-reasoner.json: ${narrowed.join(', ')} set, so this is not the published walk`); return; }
   const engines = ['typescript', 'postgres', 'owl'];
   const missing = engines.filter((e) => !walked[e]);
-  if (missing.length) { console.log(`not writing testing/results/owl-reasoner.json: no passing walk for ${missing.join(', ')} (a filtered or failed run)`); return; }
-  recordOwlReasoner({ engines: Object.fromEntries(engines.map((e) => [e, walked[e]])), seed: SEED });
+  if (missing.length) { console.log(`not comparing with testing/results/owl-reasoner.json: no passing walk for ${missing.join(', ')} (a filtered or failed run)`); return; }
+  const moved = recordOwlReasoner({ engines: Object.fromEntries(engines.map((e) => [e, walked[e]])), seed: SEED });
+  assert.deepEqual(moved, [], 'the walk no longer gives the published figures: record them (RECORD_RESULTS=1 node --test testing/app/owl-reasoner.test.mjs) and write the documents (node tools/write-results.mjs)');
 });

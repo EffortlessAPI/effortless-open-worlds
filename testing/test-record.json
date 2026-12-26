@@ -1176,6 +1176,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/results-written-when-asked.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/rounds.test.mjs": {
    "green": true,
    "seconds": 51,

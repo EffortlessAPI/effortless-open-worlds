@@ -48,6 +48,7 @@
 //
 // Run: node --test testing/scale/scale.test.mjs          (SCALE_SIZES=9,65,129,257 is the default; the limit is 10 s times SPEED_FACTOR)
 //      SCALE_BIG=1 node --test testing/scale/scale.test.mjs   (the world of 1,025; a few minutes)
+//      RECORD_RESULTS=1 in front of either writes the published figures (testing/results/scale.json), then: node tools/write-results.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -147,6 +148,7 @@ for (const n of SIZES) {
       }
       // The figures the documents publish (docs/checks.md "Scale", the README), written here and never typed: testing/results/scale.json keeps one
       // entry per size, each with its own date, commit and machine. Everything above passed, so the engines said the same (enginesAgreed).
+      // Written only with RECORD_RESULTS=1 (tools/results.mjs): a plain run measures and leaves the file as it is.
       recordScale(n, { individuals: n, conclusions, changeSeconds: Math.round(changeS * 100) / 100, engineSeconds, firstAskSeconds, enginesAgreed: true, speedFactor: SPEED_FACTOR, ...(cellsCompared ? { owlCellsComparedWithTypeScript: cellsCompared, differingCells: 0 } : {}) });
     } finally { app.stop(); }
   });

@@ -4,7 +4,8 @@
 // "56,426 values" stale against the harness's own grades, and the scale result in no committed file. This test fails when a document's marked
 // figures (between <!--results:begin NAME--> and <!--results:end NAME--> markers, or inline as <!--r:KEY-->...<!--/r-->) differ from what the
 // writer would put there from testing/results/*.json: change a figure by hand and this goes red; run `node tools/write-results.mjs` and it is green.
-// A figure changes by running the test that measures it (owl-reasoner.test.mjs, scale.test.mjs) or `node tools/write-results.mjs --collect`.
+// A figure changes by running the test that measures it with RECORD_RESULTS=1 (owl-reasoner.test.mjs, scale.test.mjs; a plain run writes nothing)
+// or by `node tools/write-results.mjs --collect`.
 //
 // Run: node --test testing/app/results-figures.test.mjs
 import test from 'node:test';

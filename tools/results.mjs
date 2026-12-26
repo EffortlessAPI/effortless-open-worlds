@@ -10,6 +10,12 @@
 // Files (testing/results/):
 //   owl-reasoner.json   written by testing/app/owl-reasoner.test.mjs (its walk against HermiT), only by a passing run with the default seed and size
 //   scale.json          written by testing/scale/scale.test.mjs, one entry per size, merged with what is there
+//
+// The two tests write their file only when asked: RECORD_RESULTS=1 in the environment. Any other run measures and leaves the file as it is
+// (each measurement names the day and the commit, so a plain run on a new commit used to rewrite the file, the documents no longer matched it,
+// and results-figures.test.mjs went red on every full run). Without it, owl-reasoner.test.mjs holds its walk's figures (which are the same on
+// every run of one model, the walk being seeded) to the recorded ones and fails when they moved: then record them and write the documents.
+//   RECORD_RESULTS=1 node --test testing/app/owl-reasoner.test.mjs && node tools/write-results.mjs
 //   conformance.json    made by `node tools/write-results.mjs --collect` from testing/_conformance_grades.json (the harness's last grades; not regraded)
 //   session-tests.json  made by --collect from session-tests/*/results.json
 //   tests.json          made by --collect from testing/test-record.json (how many tests pass in each file, and how long the whole suite takes)
@@ -28,6 +34,8 @@ export const PROJECT = path.resolve(path.dirname(fileURLToPath(import.meta.url))
 export const RESULTS = path.join(PROJECT, 'testing/results');
 export const HUB = 'effortless-rulebook/effortless-rulebook.json';
 export const SCALE_LIMIT_SECONDS = 10;
+// A test writes its figures to testing/results/ only when this is set (above).
+export const recording = () => process.env.RECORD_RESULTS === '1';
 
 // ------------------------------------------------------------------ the files
 export function readResult(name) {
@@ -71,19 +79,33 @@ export const hermitTools = () => ({
 });
 
 // owl-reasoner.json: what the walk compared, per engine and in all. `engines` is { name: { walks, stepsPerWalk, firstSeed, ...tally } }.
+// Returns what moved against the recorded figures when not recording (an empty list when nothing did), and writes the file when recording.
 export function recordOwlReasoner({ engines, seed }) {
+  if (!recording()) {
+    const have = readResult('owl-reasoner');
+    const moved = [];
+    if (have.seed !== seed) moved.push(`seed: recorded ${have.seed}, this run ${seed}`);
+    for (const [name, figures] of Object.entries(engines)) for (const [k, v] of Object.entries(figures)) {
+      if (have.engines?.[name]?.[k] !== v) moved.push(`${name} ${k}: recorded ${have.engines?.[name]?.[k]}, this run ${v}`);
+    }
+    return moved;
+  }
   const keys = ['states', 'sameFactsAtFirstAsking', 'factsComparedInThose', 'selfLinksStatedAndAskedAgain', 'exactlyTheSameOnceStated', 'factsThatFollowedOnceStated', 'moreToConclude', 'contradictionsBothFound', 'refusedAsOutsideOwl2Dl', 'differing'];
   const totals = Object.fromEntries(keys.map((k) => [k, Object.values(engines).reduce((sum, e) => sum + e[k], 0)]));
   writeResult('owl-reasoner', null, JSON.stringify({ ...stamp(hermitTools()), seed, engines, totals }, null, 2));
+  return [];
 }
 
 // scale.json: one entry per size, replacing that size's entry and keeping the others (each says its own date).
+// Timings differ from run to run, so a run that is not recording only measures (its own assertions hold the limits). Returns whether it wrote.
 export function recordScale(size, figures) {
+  if (!recording()) return false;
   const have = fs.existsSync(path.join(RESULTS, 'scale.json')) ? readResult('scale') : { sizes: {}, notes: [] };
   const psql = run('psql', ['-d', 'postgres', '-qAt', '-c', 'show server_version']);
   have.sizes[String(size)] = { ...stamp({ postgres: psql }), ...figures };
   have.sizes = Object.fromEntries(Object.entries(have.sizes).sort((a, b) => Number(a[0]) - Number(b[0])));
   writeResult('scale', have);
+  return true;
 }
 
 // ------------------------------------------------------------------ collecting the three that are made from other files
