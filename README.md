@@ -89,10 +89,10 @@ the world what holds and draws the answer; it decides nothing. Formulas run on t
 HermiT, engine and scale figures: written by tests into [`testing/results/`](testing/results/), never typed ([every test](docs/checks.md)).
 
 <!--results:begin hermit-->
-- **Against HermiT**, a reasoner that knows nothing of this project. On 2026-12-25 it read the OWL of 133 random small worlds (at most twelve
-  individuals, random axioms and rules). In 116 it and the rulebook held the same facts at once. In 3 it also
-  concluded links from a thing to itself, which this rulebook never does; stated, they left the two agreeing in 2.
-  6 were contradictions both found, 7 were refused by HermiT as outside OWL 2 DL, 0 differed: small worlds only
+- **Against HermiT**, a reasoner that knows nothing of this project. On 2026-12-25 it read the OWL of 127 random small worlds (at most twelve
+  individuals, random axioms and rules). In 112 it and the rulebook held the same facts at once. In 2 it also
+  concluded links from a thing to itself, which this rulebook never does; stated, they left the two agreeing in 1.
+  5 were contradictions both found, 7 were refused by HermiT as outside OWL 2 DL, 0 differed: small worlds only
   ([the limits](docs/ontologists.md#checked-against-hermit)). The defined classes are also held to HermiT, at every
   setting, on every built-in world.
 <!--results:end hermit-->

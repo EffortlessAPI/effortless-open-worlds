@@ -104,11 +104,11 @@ nothing of this project, and what it entails is held against what the rulebook c
   transitive, an inverse, a subproperty, a chain), added the way the ontology form adds a row. Every state it reaches is
   small: her page's opening world and the people and facts the walk adds to it, at most twelve individuals.
   <!--results:begin hermit-walk-->
-On 2026-12-25 (commit e26fe2a, seed 20261201; 3 walks of up to 30 steps on TypeScript, 1 walk of up to 30 steps on Postgres, 1 walk of up to 12 steps on the OWL engine; ROBOT 1.9.11) it compared 133 states (90 on TypeScript, 31 on Postgres, 12 on the OWL engine), 1,848 facts in all.
-In 116 HermiT and the rulebook held exactly the same facts at the first asking. In 3 HermiT also concluded links from a
-thing to itself; Ask HermiT stated them on a copy and asked again, and in 2 of those the two then held exactly the same facts
-(1 fact HermiT had drawn from a self link held here too once the link was stated). In 2 states the rulebook said its
-rounds did not reach everything, and every fact HermiT held beyond it was one the rulebook named as still to come. 6 states were contradictions
+On 2026-12-25 (commit 7647ec0, seed 20261201; 3 walks of up to 30 steps on TypeScript, 1 walk of up to 30 steps on Postgres, 1 walk of up to 12 steps on the OWL engine; ROBOT 1.9.11) it compared 127 states (87 on TypeScript, 29 on Postgres, 11 on the OWL engine), 1,794 facts in all.
+In 112 HermiT and the rulebook held exactly the same facts at the first asking. In 2 HermiT also concluded links from a
+thing to itself; Ask HermiT stated them on a copy and asked again, and in 1 of those the two then held exactly the same facts
+(0 facts HermiT had drawn from a self link held here too once the link was stated). In 2 states the rulebook said its
+rounds did not reach everything, and every fact HermiT held beyond it was one the rulebook named as still to come. 5 states were contradictions
 both found, and in 7 HermiT refused the file as outside OWL 2 DL. In 0 did the two differ.
 <!--results:end hermit-walk-->
   That is what the walk shows: no difference beyond the
@@ -274,7 +274,7 @@ things were added, each marked as an addition wherever it shows, and each a rule
 - **It does not scale, and is not meant to.** Fourteen individuals are 1336 candidate facts and 3872 rule applications; a
   fifteenth adds 248 and 1020. Four of the fourteen are the seed's homes: a candidate a stated fact rules out (a house as
   somebody's parent: a House is no Person) is not kept, so a home costs far less than another person would. The count grows with the cube of the cast for each chain and each transitive property.
-  The rulebook file is about <!--r:rulebook-mb-->8<!--/r--> MB because the build bakes every computed value of every candidate into it (the answer key
+  The rulebook file is about <!--r:rulebook-mb-->9<!--/r--> MB because the build bakes every computed value of every candidate into it (the answer key
   the conformance harness grades against); its stored rows are a quarter of that. This is a teaching ontology.
 - **One world in memory per running designer.** On the published site each person who signs in has a designer of
   their own; on one machine every world opened runs in the site itself ([Worlds and versions](worlds-and-versions.md)).
