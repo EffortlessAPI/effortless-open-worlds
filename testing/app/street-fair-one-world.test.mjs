@@ -1,5 +1,8 @@
 // What the sixth cut of the Max film showed on the Family Fair's Street (2026-12-22), each a bug of the app:
 //  1. the "Schools and buildings" cards named a class by its id ("A EmptyBuilding and a Ferris wheel"): a class is shown by its label, with the article that agrees ("An Empty building");
+//     (2026-12-25: the Fair's rides are no longer called Empty building at all. An Empty building is a building nobody attends, the Fair keeps no "attends", and since 247d3e5
+//     a class defined over a kind of fact the world does not hold is no part of the world on any page: core/state.mjs worldNow. That membership, of a class this world has no
+//     row for, was where the id came from. What is still held here is the card itself: every class on it by its label, the article agreeing, on a class the test names.)
 //  2. the Quills' house drew four of its five people: the fifth stood in the corner of another (corners were told apart by object, not by place), under Max, whose name plate
 //     showed the ends of his name ("'Max(");
 //  3. the Street's three counts and the Fair's, of one world at one moment, said different things.
@@ -27,17 +30,19 @@ test('the Street on the Family Fair: classes by their labels, everybody of a hou
   try {
     await app.api('POST', '/api/world/edit', { ops: [{ op: 'view', id: 'Street', on: true }] });
     await app.api('PATCH', '/api/world-admin/tables/Things/rows/Ride', { SubClassOf: 'Building' });
+    // (a class whose label begins with a vowel and is not its id, for the article: the Fair has none of its own since its rides are no Empty building)
+    await app.api('PATCH', '/api/world-admin/tables/Things/rows/FerrisWheel', { Label: 'Observation wheel' });
     const street = await openPage(`http://127.0.0.1:${port}/street/`);
     let streetChips;
     try {
       await street.size(1500, 1400);
       await street.until('(() => { const s = window.street?.plan()?.structures ?? []; return s.filter((x) => x.kind === "building").length === 3 && window.street.layout(); })()', 'the street');
       const types = await street.run('window.street.plan().structures.filter((s) => s.kind === "building").map((s) => s.types)');
-      assert.ok(types.length === 3 && types.every((t) => t.includes('Empty building') && !t.includes('EmptyBuilding')), `a class is shown by its label: ${JSON.stringify(types)}`);
+      assert.deepEqual(types.map((t) => [...t].sort()).sort(), [['Carousel', 'Ride'], ['Observation wheel', 'Ride'], ['Ride', 'Roller coaster']], 'a class is shown by its label, and a ride is what the Fair says it is: no Empty building, a class of a kind the Fair does not keep');
       const text = await street.run('document.body.innerText');
-      assert.match(text, /An Empty building and a Ferris wheel and a Ride, drawn as a building/, 'the card says it with the article that agrees');
-      assert.doesNotMatch(text, /EmptyBuilding/, 'no class id on the page');
-      assert.doesNotMatch(text, /\bA Empty/, 'a / an agrees with the word');
+      assert.match(text, /An Observation wheel and a Ride, drawn as a building/, 'the card says it with the article that agrees');
+      assert.doesNotMatch(text, /EmptyBuilding|FerrisWheel|RollerCoaster/, 'no class id on the page');
+      assert.doesNotMatch(text, /\bA Observation/, 'a / an agrees with the word');
       // Everybody of the house stands in a place of their own: five people, five places.
       const nests = await street.run('(() => { const h = window.street.layout().houses[0]; return h.members.map((m) => [m, h.nests[m].x, h.nests[m].y]); })()');
       assert.equal(nests.length, 5, 'five people live in the Quills\' house');
