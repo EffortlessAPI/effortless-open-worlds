@@ -413,6 +413,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/fair-board-explainer.test.mjs": {
+   "green": true,
+   "seconds": 5,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/fair-board-gesture.test.mjs": {
    "green": true,
    "seconds": 4,

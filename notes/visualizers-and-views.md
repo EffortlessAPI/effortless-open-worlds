@@ -184,3 +184,12 @@ plate), and Max, kept off for his height and dropped on the car, stood over the 
 (coaster, tent) with rings of `17 * size + RING_PAD`; a seated rider's ring never goes below the name plate (`PLATE_TOP`); a person the world turns away, who is
 still on the ride's side of the fence, is placed under their sign at once (`want.turned`), and the line starts beyond the turned-away signs. Test:
 `fair-riders-seat-apart`.
+
+## The Fair's Dashboard opens the explainer (2026-12-25)
+
+Found by the frame-by-frame review of the films: the Dashboard marked its worked-out values for the explainer (`data-er-dag` on the value itself) and its
+page loaded no explainer, so nothing could be pressed. `app/public/fair/index.html` now loads the explainer of the world's tables, `board.js` puts the small
+i (`whyIcon` of `street/scene/dropfact.js`, handed in by the page as `why`) after each value that has a place in the tables, and `fair.js` calls
+`explainMarks` after each drawing of the Dashboard. A value and its i are one `.marked` span, so they stay on one line in a tile. The world's counts are
+fixed at the top right of every picture; on the Dashboard, the one face that scrolls, they are `position: absolute` (`html.face-board`) and scroll away
+with the page's head. Test: `fair-board-explainer`.

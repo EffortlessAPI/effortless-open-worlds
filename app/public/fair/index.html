@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Fair</title>
+<link rel="stylesheet" href="/world-tables/explainer/rulebook-explainer-dag/dag.css">
 <link rel="stylesheet" href="fair.css">
 <script>if (self !== top) { document.documentElement.classList.add('in-frame'); }</script>
 </head>
@@ -33,6 +34,11 @@
   <!-- What each person has ridden (hasRidden): concluded by the world when a turn is through the exit. -->
   <p id="ridden" class="ridden" hidden></p>
 </main>
+<!-- The explainer of the world's tables: the i after a value the Dashboard shows opens its rule and the values it came from, down to what was stated. -->
+<script src="/world-tables/explainer/rulebook-explainer-dag/embedded-graph.js"></script>
+<script src="/world-tables/explainer/rulebook-explainer-dag/dag-resolver.js"></script>
+<script src="/world-tables/explainer/rulebook-explainer-dag/routing.js"></script>
+<script src="/world-tables/explainer/rulebook-explainer-dag/explainer-dag.js"></script>
 <script type="module" src="fair.js"></script>
 </body>
 </html>

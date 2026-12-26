@@ -28,6 +28,7 @@ import { worldNowOf } from '../street/scene/clock.js';
 import { countdownRing, passed } from '../street/scene/countdown.js';
 import { fairPlan, SEATS } from './plan.js';
 import { makeBoard } from './board.js';
+import { explainMarks, whyIcon } from '../street/scene/dropfact.js';
 import { clockTime } from '../time-words.js';
 
 const $ = (id) => document.getElementById(id);
@@ -984,19 +985,22 @@ function carriedList() {
 // (?face=board) so a film and F5 land on it. A pick is one pick on both, and on the graph beside the stop; a rule switched on the board is the gear's op.
 let face = new URLSearchParams(location.search).get('face') === 'board' ? 'board' : 'picture';
 const WorldTools = await loadTools();
-const Board = makeBoard({ root: $('board'), words: (k, v) => words(k, v), heldBy: (v, ruleId) => WorldTools.picks(v).byId.get(`rule:${ruleId}`)?.heldBy ?? [], onPick: (id, rule) => {
+// (the explainer every page of the world opens, on the Dashboard's worked-out values: dropfact.js; its marks are taken after each drawing of the Dashboard)
+const explain = () => explainMarks(async (method, url) => { const res = await fetch(url, { method, headers: headers() }); const json = await res.json(); if (!res.ok) throw new Error(json.error || `${url} answered ${res.status}`); return json; }).catch((e) => console.error(e));
+const Board = makeBoard({ root: $('board'), words: (k, v) => words(k, v), why: (at) => whyIcon(at, words('explain-icon')), heldBy: (v, ruleId) => WorldTools.picks(v).byId.get(`rule:${ruleId}`)?.heldBy ?? [], onPick: (id, rule) => {
   if (rule) edit([{ op: 'rule', rule: rule.rule, on: rule.on }]).catch((err) => { console.error(err); say(err.message); });
-  else { Pick.pick(id); if (face === 'board' && plan) Board.render(view, plan, Pick.picked()); }
+  else { Pick.pick(id); if (face === 'board' && plan) { Board.render(view, plan, Pick.picked()); explain(); } }
 } });
 function setFace(next) {
   face = next === 'board' ? 'board' : 'picture';
   document.querySelector('main .scene').hidden = face === 'board';
   $('board').hidden = face !== 'board';
+  document.documentElement.classList.toggle('face-board', face === 'board');      // (fair.css: on the Dashboard the world's counts scroll away with the page's head)
   for (const b of document.querySelectorAll('#faces [data-face]')) b.setAttribute('aria-selected', String(b.dataset.face === face));
   const u = new URL(location.href);
   if (face === 'board') u.searchParams.set('face', 'board'); else u.searchParams.delete('face');
   history.replaceState(null, '', u);
-  if (face === 'board' && plan) Board.render(view, plan, Pick.picked());
+  if (face === 'board' && plan) { Board.render(view, plan, Pick.picked()); explain(); }
 }
 for (const b of document.querySelectorAll('#faces [data-face]')) b.addEventListener('click', () => setFace(b.dataset.face));
 setInterval(() => { if (face === 'board') Board.tick(); }, 1000);
@@ -1011,7 +1015,7 @@ async function look() {
   Card.lookAgain();
   Facts.render();
   for (const b of document.querySelectorAll('#faces [data-face]')) { b.textContent = words(`fair-face-${b.dataset.face}`); b.title = words('fair-face-title'); }
-  if (face === 'board') Board.render(view, p, Pick.picked());
+  if (face === 'board') { Board.render(view, p, Pick.picked()); explain(); }
   if (key === seen) return;
   Bar.lookAgain();                                   // (the world changed: the bar's counts and who could join with it)
   notesInto(document.querySelector('main'), view, { words, onPick: (id) => Pick.pick(id) });      // (what the world holds, in words, under the picture: widgets/notes.js)
