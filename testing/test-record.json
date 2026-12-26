@@ -966,6 +966,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/moments-as-a-person-reads-them.test.mjs": {
+   "green": true,
+   "seconds": 13,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/more-has-no-two-apps.test.mjs": {
    "green": true,
    "seconds": 2,

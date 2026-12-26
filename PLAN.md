@@ -97,8 +97,9 @@ world's words. Open:
 
 From `series/29-open-world-shorts/REVIEW-second-cuts.md` in the videos repository; each is on screen in a film and no film can work round it.
 
-- **Times and durations as a person says them** in lists, cards and tags (5:30 PM, 10 minutes late), not as stored ("2026-12-21T17:30:00+00:00",
-  "seconds past its serving time -4800").
+- **A working's seconds in the lists** ("seconds past its serving time -4800", "seconds past its due time 600": the kinds of fact a world marks as
+  workings). A card folds them behind a row; the words under a picture and the lists beside the graph still write each as a number. (A moment is a time
+  of day in every list since 2026-12-25: `moments-as-a-person-reads-them`.)
 - **The OWL text's header comment** tells the reader "Change the rulebook, not this file" in a tab whose button is Apply the text, and the tab
   opens on it.
 - **A world's Turtle carries another world's classes** (the kitchen's file has `towns:BigSchool`), and every world's file has a `dcterms:source`

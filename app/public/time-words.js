@@ -44,6 +44,11 @@ export function momentWords(v, now, { seconds = true } = {}) {
   return `${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(now == null || d.getUTCFullYear() !== new Date(instantMs(now)).getUTCFullYear() ? { year: 'numeric' } : {}), timeZone: 'UTC' })}, ${clockTime(ms, { seconds })}`;
 }
 
+// A value of the world as a list, a line or a note says it: a moment (a kind of fact whose Datatype is xsd:dateTime) as a person reads it beside the world's
+// clock, anything else as the world spells it. Every list of facts writes a value through this (the words under a picture, the lists of the counts, the
+// lists beside the graph): until 2026-12-25 they wrote the instant as it is stored.
+export const valueWords = (value, datatype, now) => (datatype === 'xsd:dateTime' && Number.isFinite(instantMs(value)) ? momentWords(value, now) : String(value ?? ''));
+
 // How long, in the largest two units that say it: "15 s", "1 min 30 s", "2 min", "1 h 5 min". `words(key, { n })` is the page's own rows.
 export function durationWords(seconds, words) {
   const n = Math.round(Math.abs(Number(seconds)));

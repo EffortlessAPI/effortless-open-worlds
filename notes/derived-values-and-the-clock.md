@@ -59,3 +59,12 @@ same evening, then CLEARED by the Fair page: below).
   generated runtime as FORMULA_NOW). `node --test testing/app/witness-clock.test.mjs`.
 - `node --test testing/app/world-clock.test.mjs` (three engines at one clock, stopped, wound, sped; `derive`; the town file; Discuss),
   `testing/app/fair-heights.test.mjs` (the timed ride).
+
+## A moment is a time of day in every list (2026-12-25)
+
+Found by the frame-by-frame review of the films: the cards, the pictures and the world's clock wrote a moment on a 12-hour clock, and the lists wrote it as
+stored ("is due at 2026-12-21T17:30:00+00:00"): the words under a picture (`street/widgets/notes.js`), the lists of the counts (`street/scene/factsbar.js`)
+and the lists and lines beside the graph (`graph.js`: the stated list, the concluded values, the line under whoever is picked). Each now writes a value
+through `valueWords` of `app/public/time-words.js` (the graph through its own `timeOfDay`, the same module): a kind of fact whose Datatype is `xsd:dateTime`
+is said as `momentWords` says it, anything else as the world spells it. What a list takes back is still the value as the page read it (`f.value`), never
+the words. Not done: a working's seconds (PLAN.md). Test: `moments-as-a-person-reads-them`.

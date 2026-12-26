@@ -21,6 +21,7 @@
 //   readAt    () => the instant (ms) the page's look at the world is read as of (the page's own, when it keeps its clock steady: clock.js steadyReadAt), so a count in
 //             the lists moves on with the page's clock and its own counts; none given, the moment the lists were drawn from a new look
 import { passed, countsDown, countAt, clockText } from './countdown.js';
+import { valueWords } from '../../time-words.js';
 
 const STYLE = 'world-facts-style';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -85,11 +86,13 @@ export function factsBar({ tools, words, view, readAt = null, picked = () => nul
         const n = Math.max(0, Math.ceil(from - gone)); shownLeft.set(at, n);
         return `<span class="count-down" data-key="${esc(at)}" data-left="${from}" data-seconds="${n}">${clockText(n)}</span>`;
       };
+      // (what a fact says of its subject: who, which class, or a value as a person reads it; a moment as a time of day, time-words.js)
+      const said = (f) => (f.kind === 'value' ? valueWords(f.value, (v.properties || []).find((p) => p.PropertyId === f.property)?.Datatype ?? null, v.clock?.now ?? null) : f.objectLabel);
       const more = (f) => (kind === 'follows' ? f.rules.map((r) => `${r.label}: ${r.explanation}`).join(' ') : kind === 'defined' ? f.definition?.Meaning ?? '' : '');
       const plus = kind === 'stated' && edit?.plus ? `<button type="button" class="fact-plus" data-stated-plus title="${esc(words('fact-pop-title'))}" aria-label="${esc(words('fact-pop-title'))}">+</button>` : '';
       const trash = (f) => (kind === 'stated' && edit?.unstate ? `<button type="button" class="trash" data-unstate="${esc(f.key)}" title="${esc(words('fact-trash'))}" aria-label="${esc(words('fact-trash'))}">${tools.TRASH}</button>` : '');
       put(box, `<div class="facts-head"><b>${esc(words(title))}</b><span class="ss-count">${rows.length}</span>${plus}${chips}<button type="button" class="x" data-facts-close aria-label="${esc(words('close'))}">×</button></div>` +
-        (rows.length ? `<ul>${rows.map((f) => `<li class="fact ${kind}${pinned.has(f.key) ? ' pinned' : ''}" data-fact="${esc(f.key)}" data-rules="${esc(f.rules.map((r) => r.id).join(' '))}"><span class="f-line"><span class="f-text"><b>${esc(f.subjectLabel)}</b> ${esc(f.words)} <b>${counts(f) ?? esc(f.objectLabel)}</b></span>${by(f)}` +
+        (rows.length ? `<ul>${rows.map((f) => `<li class="fact ${kind}${pinned.has(f.key) ? ' pinned' : ''}" data-fact="${esc(f.key)}" data-rules="${esc(f.rules.map((r) => r.id).join(' '))}"><span class="f-line"><span class="f-text"><b>${esc(f.subjectLabel)}</b> ${esc(f.words)} <b>${counts(f) ?? esc(said(f))}</b></span>${by(f)}` +
           `${trash(f)}</span>${more(f) ? `<small class="f-why">${esc(more(f))}</small>` : ''}</li>`).join('')}</ul>`
           : kind === 'follows' ? `<p class="none">${esc(words('none-concluded'))}</p>` : ''));
     }

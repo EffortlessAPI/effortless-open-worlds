@@ -7,6 +7,7 @@
 //   (said: HTML; tag: a word in a pill after the name; lights: the ids a line is about, which the page lights with it: data-lives), or the default
 import { esc } from '../scene/svg.js';
 import { countsDown, clockText } from '../scene/countdown.js';
+import { valueWords } from '../../time-words.js';
 
 const STYLE = 'world-notes-style';
 
@@ -18,6 +19,7 @@ export function defaultSections(view, words) {
   const classLabel = (id) => classes.find((c) => c.id === id)?.label ?? view.isA.find((m) => m.class === id)?.words ?? id;
   const groups = new Map();
   const formulaOf = (property) => (view.properties || []).find((p) => p.PropertyId === property)?.ValueFormula ?? '';
+  const datatypeOf = (property) => (view.properties || []).find((p) => p.PropertyId === property)?.Datatype ?? null;      // (a moment is said as a time of day: time-words.js)
   for (const i of view.individuals) {
     const mine = [...new Set(view.isA.filter((m) => m.individual === i.id).map((m) => m.class))];
     const narrow = mine.filter((c) => !mine.some((o) => o !== c && broader(o).has(c))).sort((a, b) => (order.get(a) ?? 1e9) - (order.get(b) ?? 1e9));
@@ -26,7 +28,7 @@ export function defaultSections(view, words) {
     const facts = [
       ...view.links.filter((l) => l.subject === i.id).map((l) => ({ text: `${l.words || l.property} ${label(l.object)}`, stated: l.stated, rules: l.rules })),
       // (a count of seconds the world works out from NOW() is said as a clock reads it, as the train's tag and the lists say it: countdown.js)
-      ...view.values.filter((v) => v.individual === i.id).map((v) => ({ text: `${v.words || v.property} ${v.derived && /^\d+$/.test(String(v.value)) && countsDown(formulaOf(v.property)) ? clockText(Number(v.value)) : v.value}`, stated: !v.derived, rules: [] })),
+      ...view.values.filter((v) => v.individual === i.id).map((v) => ({ text: `${v.words || v.property} ${v.derived && /^\d+$/.test(String(v.value)) && countsDown(formulaOf(v.property)) ? clockText(Number(v.value)) : valueWords(v.value, datatypeOf(v.property), view.clock?.now ?? null)}`, stated: !v.derived, rules: [] })),
     ];
     const said = facts.map((f) => (f.stated ? esc(f.text) : `<i title="${esc((f.rules || []).map((r) => r.label ?? r).join(', '))}">${esc(f.text)}</i>`)).join(' · ');
     groups.get(key).push({ id: i.id, label: i.label ?? i.id, said });

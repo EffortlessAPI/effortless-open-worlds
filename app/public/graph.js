@@ -267,6 +267,8 @@
   // What an individual says in a property whose values are not individuals: the current value of each.
   // A moment is shown as a person reads it, as the Fair's Dashboard shows its moments: a 12-hour time of day on the world's day (2:59:55 PM), the day too on another.
   const timeOfDay = (p, value) => (p.instant && Number.isFinite(TW.instantMs(value)) ? TW.momentWords(value, V.clock?.now ?? null) : String(value));
+  // (a value in a list or a line, by its kind of fact: a moment as a time of day, anything else as the world spells it)
+  const valueSaid = (property, value) => { const p = kind('value').find((x) => x.Property === property); return p ? timeOfDay(p, value) : String(value); };
   const valuesOf = (id) => { const mine = V.values.filter((v) => String(v.individual) === String(id)); return kind('value').filter((p) => isDefined(p.Property)).map((p) => { const v = mine.find((x) => x.property === p.Property); return { p, value: v?.value ?? null, at: v?.at ?? null }; }); };
 
   // ---- which kinds of fact are part of the world's ontology now (a row per property; its switch is the stored rulebook's
@@ -597,7 +599,7 @@
       const id = row.id, [x, y] = pos[id], r = radius[id];
       const classes = row.isClass ? [] : classesOf(id).filter((c) => c.state !== 'off');
       // What is said of them that is a value, not a link to somebody.
-      const values = row.isClass ? [] : valuesOf(id).filter((v) => !isBlank(v.value)).map((v) => [v.p.Wording, v.value]);
+      const values = row.isClass ? [] : valuesOf(id).filter((v) => !isBlank(v.value)).map((v) => [v.p.Wording, timeOfDay(v.p, v.value)]);
       const known = [...classes.map((c) => (c.state === 'defined' ? `${WorldTools.isWording(c.c.Wording, className(c.c))} ${className(c.c)}` : classText(c.c))), ...values.map((v) => v.join(' '))];
       // Beside a stop, whoever is picked shows their values beside them (her page draws each as a node of its own).
       if (GRAPH && selected === id && values.length) {
@@ -807,7 +809,7 @@
       // A value the world works out by its formula (a derived value) follows too, and is counted so (owner, 2026-12-20: the Fair's ride times belong
       // in the lists): its formula on hover, the explainer's mark on the value, a yes or no in words.
       ...V.values.filter((v) => isDefined(v.property) && v.derived).map((v) => {
-        const s = String(v.individual), p = kind('value').find((x) => x.Property === v.property), shown = p?.boolean ? T(String(v.value) === 'true' ? 'derived-yes' : 'derived-no') : String(v.value);
+        const s = String(v.individual), p = kind('value').find((x) => x.Property === v.property), shown = p?.boolean ? T(String(v.value) === 'true' ? 'derived-yes' : 'derived-no') : p ? timeOfDay(p, v.value) : String(v.value);
         // (a count of seconds from NOW() counts down here too, as a clock reads it: the same count as a card's, CD.countsDown)
         const count = p?.number && CD.countsDown(p.formula) && /^\d+$/.test(shown) ? counted(`${s}|${v.property}`, shown) : null;
         const said = count ? triple(nameOf(s), v.words, CD.clockText(count.n), s, null).replace(esc(CD.clockText(count.n)), `<span class="count-down" data-key="${esc(`${s}|${v.property}`)}" data-left="${count.from}" data-seconds="${count.n}">${CD.clockText(count.n)}</span>`) : triple(nameOf(s), v.words, shown, s, null);
@@ -823,7 +825,7 @@
       const key = factId(sid, property, oid ?? value);
       saidOps.set(key, oid ? { op: 'unstate', subject: sid, property, object: oid } : { op: 'unstate', subject: sid, property, value });
       return { sort: `${nameOf(sid)} ${wording} ${oid ? nameOf(oid) : value}`,
-        html: `<li data-light="fact:${esc(key)}" title="${esc(T('stated-tag'))}">${triple(nameOf(sid), wording, oid ? nameOf(oid) : String(value), sid, oid)}` +
+        html: `<li data-light="fact:${esc(key)}" title="${esc(T('stated-tag'))}">${triple(nameOf(sid), wording, oid ? nameOf(oid) : valueSaid(property, value), sid, oid)}` +
           `<button type="button" class="trash" data-unstate-said="${esc(key)}" title="${esc(T('fact-trash'))}" aria-label="${esc(T('fact-trash'))}">${Tools.TRASH}</button></li>` };
     };
     const stated = [...F.facts.filter((f) => f.state === 'stated').map((f) => said(f.s, f.p.Wording, null, f.p.Property, f.o)),
