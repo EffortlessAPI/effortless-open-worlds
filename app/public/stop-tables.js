@@ -94,6 +94,10 @@
     $('model').innerHTML = `<div class="tablehead" id="table-${esc(shown)}"><h3>${esc(shown)}</h3><p>${esc(t.description || '')}</p>` +
       `<p class="table-count">${esc(T('tables-rows', { count: rows.length }))}${left ? ` · ${esc(T('tables-hidden', { count: left }))}` : ''} · ${esc(T('tables-computed-by', { engine: V.computedBy }))}</p></div>` +
       `<div class="gridwrap" data-scroll-key="tables:${esc(shown)}"><table class="rows" data-table="${esc(shown)}"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+    // (the first column stays in place while the rest scroll under it: the grid comes to rest only where a column starts at its edge, so none is ever half
+    // covered. The edge is the first column's own width, said to the grid's rule: sdlaf.css .gridwrap.snaps. tables-no-column-fragment.test.mjs)
+    const wrap = $('model').querySelector('.gridwrap'), first = wrap.querySelector('thead th');
+    if (first) { wrap.style.setProperty('--frozen', `${first.getBoundingClientRect().width}px`); wrap.classList.add('snaps'); }
     window.RulebookAdmin.restoreScroll($('model'));
   }
   async function load() {

@@ -1477,6 +1477,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/tables-no-column-fragment.test.mjs": {
+   "green": true,
+   "seconds": 6,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/take-versions.test.mjs": {
    "green": true,
    "seconds": 5,

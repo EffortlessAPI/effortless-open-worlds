@@ -112,7 +112,6 @@ From `series/29-open-world-shorts/REVIEW-second-cuts.md` in the videos repositor
   opens on it.
 - **A world's Turtle carries another world's classes** (the kitchen's file has `towns:BigSchool`), and every world's file has a `dcterms:source`
   naming an outside writer's page (see "Nothing borrowed" in `CLAUDE.md`).
-- **The database grid** clips a cell it is showing ("almonds, a tre") and shows a fragment of a column beside the frozen one.
 - **The Kitchen: what the driver said is not a fact of its own.** Since 2026-12-25 the van's phone says what the world holds of a call (the manager has
   been asked, the driver has been called) and the sign under it the delivery's facts, so the answer is the due time somebody then states
   (`kitchen-call-says-facts`). A kind of fact for the driver's words ("the driver said ...") is a new term, and a new term of the kitchen waits for the
