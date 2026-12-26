@@ -5,8 +5,8 @@ A line leaves this file when it is committed, pushed and green in `testing/test-
 
 ## Needs the owner's yes (production)
 
-- **Publish the site.** The copy's image of 2026-12-24 is in the registry and named in `effortless-app.json`
-  (`//image/southpark-town-copy:2026-12-24a`, built from the code of that morning: the server in `app/routes/`, shutdown that closes
+- **Publish the site.** The copy's image of 2026-12-26 is in the registry and named in `effortless-app.json`
+  (`//image/southpark-town-copy:2026-12-26a`, built from the code of that morning: the server in `app/routes/`, shutdown that closes
   the copies). The site itself is on the release before 2026-12-22 until it is published, and an image and a site of different
   builds do not work together: publish from the Publish tab. After more work on the app or a build, the image is made again
   (`world-copy/publish-image.sh <tag>`, then the tag in `effortless-app.json`) before the publish.
