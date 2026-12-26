@@ -184,7 +184,7 @@ test('the garage worlds are of type Garages: every term is under the garages nam
 // 2026-12-25: a pizza world is of type Pizza from its first day, and every term of it is pizza: (a domain's terms live in a namespace of the domain).
 test('the pizza worlds are of type Pizza: every term is under the pizza namespace (none under towns), the catalog binds only pizza terms, and the published page is the export', { timeout: 20 * 60 * 1000 }, async () => {
   const doc = JSON.parse(fs.readFileSync(committedHub(), 'utf8'));
-  for (const id of ['open-crust', 'open-crust-menu']) {
+  for (const id of ['open-crust', 'open-crust-menu', 'pizza-bites', 'roccos-rope-crust']) {
     assert.equal(doc.WorldTemplates.data.find((t) => t.WorldTemplateId === id).WorldType, 'Pizza', `${id} is a world template of type Pizza`);
     assert.equal(readWorldFile(fs.readFileSync(path.join(PROJECT, 'worlds', `${id}.world.json`), 'utf8')).type, 'Pizza', `${id}.world.json says its type is Pizza`);
   }
@@ -194,7 +194,8 @@ test('the pizza worlds are of type Pizza: every term is under the pizza namespac
   const terms = catalog.facts.filter(([s, p]) => widgets.includes(s) && ['requiresTerm', 'supportsTerm'].includes(p)).map((f) => f[2]);
   assert.ok(terms.length > 30);
   for (const iri of terms) assert.ok(iri.startsWith(PIZZA), `${iri}: a term of the pizza namespace`);
-  const app = await world(44126, 'open-crust-menu');
+  // (the published page is the biggest Pizza world's export: the shop, which has every term of the type; tools/publish-namespace.py WORLDS)
+  const app = await world(44126, 'roccos-rope-crust');
   try {
     const { text, disposition } = await turtleOf(44126);
     assert.match(disposition, /filename="pizza\.ttl"/);
@@ -209,7 +210,7 @@ test('the pizza worlds are of type Pizza: every term is under the pizza namespac
     // Every term the catalog binds for the Pizzeria is a term the world's export defines.
     // (two kinds of class are never written as OWL, so the export has no term for them: one the world defines over the facts in hand, closed world, and one
     // defined on a value a formula works out, the oven's two: a reasoner computes no value)
-    const menu = JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds', 'open-crust-menu.world.json'), 'utf8')), worked = new Set(menu.properties.filter((p) => p.formula).map((p) => p.id));
+    const menu = JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds', 'roccos-rope-crust.world.json'), 'utf8')), worked = new Set(menu.properties.filter((p) => p.formula).map((p) => p.id));
     const notOwl = new Set(menu.definitions.filter((d) => d.IsClosedWorld === true || worked.has(d.OnProperty)).map((d) => d.ClassDefinitionId));
     for (const iri of terms) if (!notOwl.has(iri.slice(PIZZA.length))) assert.match(text, new RegExp(`^pizza:${iri.slice(PIZZA.length)} a `, 'm'), `${iri} is a term of the world`);
     const published = path.join(PROJECT, 'docs', 'ns', 'pizza', 'pizza.ttl');

@@ -97,6 +97,8 @@ a courthouse, who teaches whom).
   own clock**: `ClockInstant` (the time it showed when it was last set), `ClockSetAt` (the time outside when it was
   set), `ClockIsRunning` and `ClockSpeed` (world seconds per second outside). A world without them has the build's.
 - **`portraits`**: optional. More faces than there are people: each can be added to the world later with one click.
+- **`growsInto`**: optional. The built-in worlds this one can grow into, each by its id (`["roccos-rope-crust"]`): a bigger world of the same terms.
+  See "Growing a world" below.
 - **`views`**: optional. The views the world is shown in, in order: ids of visualizers of the platform's catalog (`["Workflow",
   "Board", "Docs"]`), each a tab of the line of views. Left out, the world is shown in the ones the catalog suggests for its type
   (every visualizer that `shows` it, the one it `opensIn` first). A view the catalog does not have is kept and says so.
@@ -198,6 +200,25 @@ In OWL (the world's Turtle file) a union is `owl:unionOf`, "only" `owl:allValues
 about that file, concludes what the world's tables conclude (`testing/tables/class-expressions.test.mjs`, on
 `testing/fixtures/pizza-lesson.world.json`).
 
+### Growing a world (`growsInto`)
+
+A small world can be a part of a bigger one: the same terms, fewer of them. Pizza Bites has four classes of topping, two bases and no spiciness; Rocco's
+Rope Crust has the whole ontology. A person builds on the small world, and then grows it: one change, `{ "op": "grow", "into": "roccos-rope-crust" }` of
+`POST /api/world/edit`, offered at the top of the gear with what it would bring (`GET /api/world/grows`). Undo takes it back and Save keeps it.
+
+- **Kept as it was**: every individual, every fact in the order it was said and who said it, every closure, the world's name, clock, views and settings.
+- **Brought in**: every class, kind of fact, axiom and definition the bigger world has and this one lacks; its individuals, with what it states of them;
+  a rule it has on. Where both worlds hold one individual (a topping), the bigger world's facts about it come too, except a value or a link with one
+  current value that this world states already.
+- **A term is one term.** A class, a kind of fact, an axiom or a definition that both worlds have under one id says the same in both: the same broader
+  class, the same kind, datatype, domain, range and formula, the same definition. If one differs, nothing is grown, and each difference is named
+  ("the range of hasTopping is Food here and PizzaTopping in Rocco's Rope Crust"). Two things are no difference, because the bigger world only says more
+  there: the classes a class shares no member with (a small world cannot name a class it lacks), and a union, which in the small world is the bigger
+  world's union over the classes the small world has. A world grows into a world of its own type.
+
+So a world written to grow uses the bigger world's ids and says each term the way the bigger world does. `app/lib/grow.mjs` is the whole of it, over the
+two worlds as files; it knows no type of world and no term. `testing/app/grow-world.test.mjs` holds it.
+
 ### A chain through a class
 
 A chain axiom may say the class it goes through: `{ "kind": "chain", "property": "isRiding", "first": "hasTurn",
@@ -285,7 +306,7 @@ One of:
   Street, the Board, the Garage, the Workflow, the Fair, the Railway and the Kitchen. Every world opens in every one of them; what a visualizer cannot draw is listed
   beside it as carried. Rosa's Garage (`rosas-garage.world.json`) is made for the Garage, A Brake Job (`brake-job.world.json`) for the
   Workflow, Family Fair (`family-fair.world.json`) for the Fair, The Valley Line (`valley-line.world.json`) for the Railway and The Corner
-  Kitchen (`corner-kitchen.world.json`) for the Kitchen and The Open Crust (`open-crust.world.json`) for the Pizzeria: open any of them on the Street too, and see the same facts carried there.
+  Kitchen (`corner-kitchen.world.json`) for the Kitchen, and The Open Crust (`open-crust.world.json`), Pizza Bites (`pizza-bites.world.json`) and Rocco's Rope Crust (`roccos-rope-crust.world.json`) for the Pizzeria: open any of them on the Street too, and see the same facts carried there.
 
 ## What makes a good world
 

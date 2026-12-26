@@ -61,6 +61,36 @@ class the world works out stands under the first class its definition names. A s
 the mark of the rule that put it there. "Stated only" takes what the world worked out off the tree. A class that can have no member is struck
 through, in the world's words.
 
+## Rocco's worlds, the rope crust, and a world that grows (2026-12-26)
+
+Owner, 2026-12-25: a series about the Pizza ontology. A dad, Rocco Greco, makes pizza for friends and family and later opens his own shop, Rocco's Rope
+Crust; the edge of the dough is twisted like a rope all the way round. "We should be able to start with the Pizza-Bites world that doesn't have everything,
+build a bunch of pizzas and facts, and then upgrade them to the bigger world"; the small world is "a much more scaled down version, for like a family dinner
+with each person ordering their own pizza ... more pedagogically consumable. But then the full pizza world can have the full ontology."
+
+- **Two more worlds, beside the Open Crust pair, which is unchanged.** Rebranding the 34-individual menu would have broken "one ontology, two sizes" for
+  The Open Crust and the tests that name its pizzas. `roccos-rope-crust.world.json` (35) is the menu's ontology with Rocco's own menu and the terms the
+  series adds: `Guest`, `VegetarianGuest`, `isFor`, `promisedBy` and the values worked out from it, `Oven`, `bakes`, `holds`, `crustEdge`.
+  `pizza-bites.world.json` (12) is a part of it: every term it has is the shop's term under the same id. The Pizza namespace is published from the shop
+  (`tools/publish-namespace.py`), which is the one world with every term the catalog binds.
+- **Pizza Bites is the first film's world**: Leo, Grandpa Sal and Priya from next door (Rocco is narrated, not an individual), a pizza each, promised for
+  noon; thin bakes 6 minutes and deep pan 12; the clock runs from 11:30; Sal's went in at 11:28. Twelve individuals is the most a world reasons step by
+  step, so there is no oven individual here: an oven that holds so many is the shop's (`DeckOven`, `FullOven`), and comes with growing.
+- **The rope is data, and its ends are the closure.** A pizza states `crustEdge` `rope`; `RoccosPizza` is defined over it; the catalog's widget
+  `RopeCrust` binds the class and the value. `plan.js` reads which fact makes a pizza one from the class's own definition (`ropeSays`), so the page holds
+  no "rope" of its own, and the twist button states that fact or takes it back. Open, the rope has a gap with two loose ends; closed, a knot
+  (`rope()` in `pizzeria.js`, `ropeStrands` in `plan.js`). Pressing the gap or the knot is `{ op: 'close' }`, the button's change.
+- **Late is the world's, in two ways.** In the oven: `secondsLate` is ready-at less the promise, and `OnTimePizza` / `LatePizza` follow. On the counter:
+  `mustGoInBy` is the promise less the base's bake time, `PastItsStart` reads the clock, and `TooLatePizza` is past its start and neither in the oven nor
+  baked (closed world, like the Kitchen's late supplier). A base stated on a pizza that has one takes its place (`hasBase` has one current value).
+- **A topping stated on a closed pizza leaves it closed.** The closure is over the toppings stated, so a new one contradicts nothing: the pizza is
+  proven not vegetarian, and `WrongForItsGuest` when it is for a vegetarian guest.
+- **Growing is the platform's** (`app/lib/grow.mjs`, `{ op: 'grow', into }`, the gear's top; `worlds/README.md`, "Growing a world"). It brings the
+  bigger world's individuals and facts as well as its terms, because the richer world is not visible without them: a base to swap to, a topping's
+  spiciness and price. The pizzas a person made come first on the counter.
+- Tests: `pizza-bites.test.mjs` (the film's story on the world's answer and on the page), `pizza-bites-engines-and-hermit.test.mjs`,
+  `grow-world.test.mjs`.
+
 ## What the page may not do
 
 It never works out a class. Vegetarian, spicy, cheesy, a clash, a class nothing can be: each is read from `GET /api/world`. With the Domain and

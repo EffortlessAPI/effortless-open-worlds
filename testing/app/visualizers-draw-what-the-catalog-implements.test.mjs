@@ -26,6 +26,7 @@ const PICTURES = [
   { visualizer: 'FamilyTree', template: 'linden-family', plan: familyTreePlan },
   { visualizer: 'Workflow', template: 'brake-job', plan: readWorld },
   { visualizer: 'Pizzeria', template: 'open-crust', plan: pizzeriaPlan },
+  { visualizer: 'Pizzeria', template: 'pizza-bites', plan: pizzeriaPlan },      // (the rope crust, the guests, the promised time: each left out in turn)
   { visualizer: 'ClassTree', template: 'open-crust', plan: classTreePlan },
 ];
 function visitor(origin) {

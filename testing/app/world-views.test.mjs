@@ -115,8 +115,9 @@ test('a world file says its views, and they come back from it', () => {
 // to be exactly the same 3 or 5 ... the initial template should demonstrate a small collection"). A world made for one picture opens in it, and says its
 // own picture; a plain World opens on the Street. Every id is a visualizer of the catalog, and the lists are not all one list.
 const MADE_FOR = { 'rosas-garage': 'Garage', 'brake-job': 'Workflow', 'family-fair': 'Fair', 'valley-line': 'Railway', 'corner-kitchen': 'Kitchen',
-  'linden-family': 'FamilyTree', 'town-hall': 'TownHall', administration: 'Board', 'anns-brakes': 'Garage', 'valley-line-day-one': 'Railway', 'four-generations': 'FamilyTree', 'open-crust': 'Pizzeria', 'open-crust-menu': 'Pizzeria' };
+  'linden-family': 'FamilyTree', 'town-hall': 'TownHall', administration: 'Board', 'anns-brakes': 'Garage', 'valley-line-day-one': 'Railway', 'four-generations': 'FamilyTree', 'open-crust': 'Pizzeria', 'open-crust-menu': 'Pizzeria', 'pizza-bites': 'Pizzeria', 'roccos-rope-crust': 'Pizzeria' };
 const PICTURE = { 'rosas-garage': '🔧', 'brake-job': '🧭', 'family-fair': '🎡', 'valley-line': '🚂', 'corner-kitchen': '🍳', 'linden-family': '🌳', 'town-hall': '🏛️', administration: '🗂️', 'anns-brakes': '🧾', 'valley-line-day-one': '🚂', 'four-generations': '🌳', 'open-crust': '🍕', 'open-crust-menu': '🍕' };
+const DRAWN = new Set(['pizza-bites', 'roccos-rope-crust']);
 test('every built-in world names 3 to 7 views (its picture first, and the Graph), and a world made for one picture says its own picture', () => {
   const hubPath = path.join(tempDir('world-views-built-in-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
@@ -131,7 +132,11 @@ test('every built-in world names 3 to 7 views (its picture first, and the Graph)
     for (const v of file.views) assert.ok(known.has(v), `${name}: ${v} is no visualizer of the catalog`);
     assert.equal(worldRows(file, hubPath).__meta__.find((r) => r.MetaKey === 'world-views').JsonValue, JSON.stringify(file.views), `${name}: laid as its world-views`);
     lists.add(JSON.stringify(file.views.slice(1)));
-    if (MADE_FOR[id]) {
+    if (DRAWN.has(id)) {
+      // (a picture drawn for the world, not an emoji: Rocco's pizza with its rope crust)
+      assert.match(file.picture.svg, /^<svg viewBox="0 0 64 64">/, `${name}: its own drawing`);
+      assert.equal(worldFile((() => { const ws = new Workspace(hubPath); ws.replaceAll(worldRows(file, hubPath)); return ws; })()).picture.svg, file.picture.svg, `${name}: its drawing goes out in its file again`);
+    } else if (MADE_FOR[id]) {
       assert.deepEqual(file.picture, { emoji: PICTURE[id] }, `${name}: its own picture`);
       assert.equal(worldFile((() => { const ws = new Workspace(hubPath); ws.replaceAll(worldRows(file, hubPath)); return ws; })()).picture.emoji, PICTURE[id], `${name}: its picture goes out in its file again`);
     } else assert.equal(file.picture, undefined, `${name} states no picture: it is shown with its type's`);

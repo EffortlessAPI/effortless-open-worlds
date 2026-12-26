@@ -43,6 +43,8 @@ idea; Four Generations is the one made to be large ([Worlds and versions](worlds
 | Town Hall | Town | An election day: wards, a council, a tied race, polls that close at three, and a sidewalk rule that passes only if its champion is elected. |
 | The Open Crust | Pizza | Two pizzas, four toppings, two bases and a sundae. Cheesy, meaty, spicy and interesting are worked out from what is on each pizza, and the margherita is not called vegetarian until somebody says those are all its toppings. |
 | The Open Crust, the whole menu | Pizza | The same pizzeria with eight pizzas and eighteen toppings: 34 individuals, reasoned from the world's tables. |
+| Pizza Bites | Pizza | Rocco's kitchen half an hour before lunch: three pizzas, each for somebody and promised for noon, four toppings, two bases. Vegetarian waits for a crust tied shut, and whether a pizza makes noon is worked out on the world's clock. 12 individuals. It grows into Rocco's Rope Crust. |
+| Rocco's Rope Crust | Pizza | Rocco's shop: eight pizzas with his rope crust, eighteen toppings, a deck oven that holds four, and the whole Pizza ontology. 35 individuals. |
 | A Brake Job | Process | Six steps of one repair and the skills each needs: "comes before" is concluded from "leads to". |
 | The Platform | Administration | The catalog of visualizers, widgets, stories and engines. |
 
@@ -116,6 +118,21 @@ is in opens the explainer, which shows the rule and the values behind it down to
 The small world has 12 individuals, which is the most the stored rulebook reasons step by step. The whole menu has 34 and is reasoned
 from its tables. They are one ontology in two sizes. **Class tree** shows either of them, or any other world, as its classes: who was
 stated to be in each, and who the rules put there.
+
+### Rocco's two worlds, and a world that grows
+
+Pizza Bites and Rocco's Rope Crust are one ontology at two sizes, made for a series about Rocco Greco, who makes pizza for his family and then opens a
+shop. Every pizza he makes has the edge of its crust twisted like a rope. That is a fact of the world (`crustEdge` is `rope`), and "Rocco's" is a class
+the world works out from it. The Pizzeria draws the rope on a pizza the world puts in that class. The rope's two ends are the closure: loose, with a gap
+between them, while the crust is open; tied in a knot once it is closed. Pressing the gap closes the crust.
+
+Pizza Bites adds a guest for each pizza and a time it is promised for. A pizza in the oven is on time or late by when it is ready. A pizza still on the
+counter cannot make its time once the last moment it could go in has passed, and the world says so when its clock gets there, with nothing touched. A
+pizza for a vegetarian guest that is proven not vegetarian is wrong for its guest.
+
+A person can build on Pizza Bites and then grow it into the shop from the gear: every class, kind of fact, axiom, definition and individual the shop has
+and the kitchen lacks comes in as one change, and everything the kitchen had stays as it was. `worlds/README.md`, "Growing a world", says what has to
+agree for a world to grow, and it works for any two worlds of one type.
 
 ## Values worked out by a formula, and the world's clock
 

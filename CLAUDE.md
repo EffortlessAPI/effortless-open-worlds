@@ -36,6 +36,8 @@ it linked from the README. `notes/` is working notes for whoever changes the cod
 - **A saved world is read in today's words**: when the platform renames something a saved version's rows say (a page's address,
   a table), an entry of `app/lib/upgrades.mjs` brings those rows level as they are read; nothing is written back. A page, a route
   or a file of before gets no alias anywhere (`one-app.test.mjs`).
+- **A world can grow into a bigger one of the same terms** (`growsInto` in its file, `{ op: 'grow', into }`, `app/lib/grow.mjs`): everything it had is
+  kept, what the bigger world has is brought, and a term the two say differently refuses it by name. Never merge a differing term.
 - **Open world**: a fact is TRUE or not known, never FALSE. No rule concludes a self link (decided; do not offer to change it).
   "Only" is concluded of an individual where a closure is stated (`Things.ClosedProperties`, a world file's `closed`), and an
   open world's "not" (`NotIn` without `IsClosedWorld`) only where it is proven: `worlds/README.md`, "Classes the world works out".
