@@ -78,4 +78,14 @@ app.get('/api/houses/compare', route(async (req) => {
   const who = whoIs(req);
   return answer(req, 'houses', await houseAsked(who, req.query.a), await houseAsked(who, req.query.b));
 }));
+// What follows in one house: the count of its own version's conclusions, as its world's tables count them (the number the comparison of two versions says
+// for that version). Home asks it for each house after it is drawn: it costs a world computed, so it is never part of home's own answer, and it is kept by
+// the hash of the version's rows (lib/compare.mjs). Until 2026-12-25 a house's card said the stored rulebook's count, which concludes nothing for a kind
+// of fact a world brings: two versions of A Brake Job with different rules both read "10 more follow" where 25 and 33 follow.
+app.get('/api/houses/follows', route(async (req) => {
+  if (!FRONT) throw new Error('A house is asked what follows at the front, where people sign in');
+  const engine = await engineAsked(req), house = await houseAsked(whoIs(req), req.query.house);
+  const said = await comparer.follows({ v: house, engineId: engine.id, lay: LAY.houses });
+  return { house: house.says.key, hash: house.hash, engine: engine.id, stated: said.stated, concluded: said.concluded };
+}));
 }

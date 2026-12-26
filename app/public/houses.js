@@ -124,11 +124,14 @@ window.Houses = function ({ T, esc, texts }) {
   }
   // What a house says, in a line each: who and how much, the rules, and what changed since the version it was saved from.
   // compare: the address of the comparison of this version with the one it was saved from (the line that says what changed since is then the way to it).
-  function saysLines(v, { compare = null } = {}) {
+  // follows: how many conclusions follow in this version, when the page knows (home asks GET /api/houses/follows).
+  function saysLines(v, { compare = null, follows = null } = {}) {
     const people = v.data.people.filter((p) => p.kind !== 'place').length;
     const who = whoIsIn(v, people);
     const stated = v.data.facts === 1 ? T('worlds-facts-one') : T('worlds-facts', { stated: v.data.facts });
-    const follow = v.data.concluded == null ? '' : v.data.concluded === 1 ? T('worlds-follow-one') : T('worlds-follow', { count: v.data.concluded });
+    // (what follows is the count of the version's own world, which the page asks for house by house: `follows`, null until its answer is there. The card
+    // then says nothing of it, never the stored rulebook's count, which is not what follows in a world that brings kinds of fact of its own.)
+    const follow = follows == null ? '' : follows === 1 ? T('worlds-follow-one') : T('worlds-follow', { count: follows });
     const rules = [rulesLine(v), ...settingsOf(v)].join(' · ');
     const rulesHover = v.rules.all.map((r) => `${r.on ? '✓' : '–'} ${r.label}`).join('\n');
     const factsHover = v.data.kinds.map((k) => `${k.count} × ${k.label}`).join('\n');

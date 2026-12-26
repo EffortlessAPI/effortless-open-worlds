@@ -331,5 +331,17 @@ export function createComparer({ hubPath, liveHub, defaultEngine, projectDir, wo
   const plain = ({ rows, ...item }) => item;          // (an item's rows are how it is tried alone, here: a page reads the rest)
   const holdingsOf = (world, A, B) => holdings(world, [...A.properties, ...B.properties].find((p) => p.PropertyKind === 'type')?.PropertyId ?? 'isA');
 
-  return { compare };
+  // What one version says on its own: how many facts it states and how many follow, as the world's tables count them (the count every page of the world
+  // shows, and the comparison's own for that version). Computed as a world of a comparison is (the version's facts under its own rules), in the same line,
+  // and kept the same way: by the hash of the rows it was laid as. v: { rows }; lay: how the version is laid whole.
+  async function follows({ v, engineId, lay }) {
+    return inTurn(async () => {
+      benchNow();
+      pinned = new Date(Math.floor(Date.now() / 1000) * 1000).toISOString();
+      const w = await worldOf({ facts: v, rules: v, lay }, engineId);
+      return { hash: w.hash, stated: w.totals.CountOfStatedFacts, concluded: w.totals.CountOfConclusions };
+    });
+  }
+
+  return { compare, follows };
 }

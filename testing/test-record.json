@@ -875,6 +875,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/house-says-what-follows.test.mjs": {
+   "green": true,
+   "seconds": 10,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/join-new-by-name.test.mjs": {
    "green": true,
    "seconds": 6,

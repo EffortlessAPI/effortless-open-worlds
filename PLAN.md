@@ -97,8 +97,8 @@ The review's findings and what changed are the last sections of the note. Open:
 Built and pushed: the answer on each engine, the page, Compare at home and on the versions page, and a version said in its own
 world's words. Open:
 
-- **A house's "N more follow" is the stored rulebook's count**, which concludes nothing for a kind of fact a world brings (the Town
-  Hall's card says 16, its pages 74): the tables' count, asked for lazily.
+- **A built-in world's card at home says nothing of what follows.** A person's house says its own version's count since 2026-12-25
+  (`GET /api/houses/follows`, `house-says-what-follows`); a world nobody saved has no house to ask for.
 - The comparison on a published front (it is computed by the front, in the schema `world_tables_compare`): not yet seen on a stage.
 
 ## Found by a frame-by-frame review of five films of the app (2026-12-24), the app's to fix once

@@ -190,7 +190,7 @@
       <div class="house-body">
         <p class="when" title="${esc(h.savedAt ? draw.exactly(h.savedAt) : '')}">${esc(draw.savedLine(h))}</p>
         ${inEngine(h) ? `<p class="engine-mark">${esc(T('home-in-engine'))}</p>` : ''}${parkedIn(h) ? `<p class="engine-mark parked">${esc(T('home-in-engine-unsaved'))}</p>` : ''}
-        ${draw.saysLines(h, { compare: h.since?.key ? compareAt(h.since.key, h.key) : null })}
+        ${draw.saysLines(h, { compare: h.since?.key ? compareAt(h.since.key, h.key) : null, follows: FOLLOWS.get(h.hash) ?? null })}
         ${draw.engineSwitch(HOME.engines, picked.get(h.key) ?? h.engine ?? HOME.defaultEngine, `data-of="${esc(h.key)}" data-run`)}
       </div>
     </article>`;
@@ -329,11 +329,31 @@
     else if (el.hasAttribute('data-view')) drop.view = el.checked;
     drawDrop();
   });
+  // What follows in each house: asked house by house once home is drawn (a world computed for each, so never part of home's own answer), and kept by the
+  // hash of the version's rows, which names what it says: a house saved again under another hash is asked again, and nothing kept here can go stale.
+  // The card of a house says nothing of what follows until its answer is there.
+  const FOLLOWS = new Map();
+  let askingFollows = false;
+  async function askFollows() {
+    if (askingFollows) return;
+    askingFollows = true;
+    try {
+      for (;;) {
+        const next = HOME.worlds.flatMap((t) => t.houses).find((h) => h.hash && !FOLLOWS.has(h.hash));
+        if (!next) break;
+        let said = null;
+        try { said = (await api('GET', `/api/houses/follows?house=${encodeURIComponent(next.key)}`)).concluded; } catch (e) { console.error(e); }
+        FOLLOWS.set(next.hash, said);          // (a house whose world could not be computed says nothing of what follows: it is not asked again until the page is)
+        if (said != null && !document.querySelector('details.house-more[open]') && !document.activeElement?.matches('input') && !dragged) render();
+      }
+    } finally { askingFollows = false; }
+  }
   async function load() {
     HOME = await api('GET', '/api/home');
     ENGINE = HOME.engine; drawEngine();
     if (drop && (!find(drop.from) || !find(drop.into))) drop = null;
     render();
+    askFollows();
   }
   // A house opened: the copy is started and handed its world, then world.html shows it.
   async function open(what, words) {

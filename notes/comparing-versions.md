@@ -143,9 +143,13 @@ How the page says things, decided while looking at it at 1920 by 1080:
 
 Still open, and said in `PLAN.md`:
 
-- **"N more follow" on a house's card is the stored rulebook's count** (`Graphs.CountOfConclusions`), which concludes nothing for a
-  kind of fact a world brings: the Town Hall's card says 16 where its pages say 74. The true figure is the tables' own, which costs
-  a world computed for every house at home (about half a second each on TypeScript): to be asked for lazily, not at every look.
+- **"N more follow" on a house's card is its own version's count** (2026-12-25; a critic of the films: June's and Today's cards of A
+  Brake Job both read "10 more follow" where the comparison says 25 and 33). It was the stored rulebook's count (`Graphs.CountOfConclusions`),
+  which concludes nothing for a kind of fact a world brings. The true figure is the tables' own and costs a world computed, so home asks it
+  house by house after it is drawn (`GET /api/houses/follows`, `follows` of `lib/compare.mjs`: the version's facts under its own rules, in the
+  comparison's own line), and both the server and the page keep it by the hash of the version's rows, which names what the version says: there is
+  nothing to refresh. Until its answer is there a card says nothing of what follows. A built-in world's card (nobody's house) says nothing of it
+  (PLAN.md). Test: `house-says-what-follows`.
 - A house of a template (a built-in world nobody saved) cannot be compared: only a person's own houses are dragged.
 - On a published front the comparison is computed by the front itself (its engines, its database's schema `world_tables_compare`),
   not by a person's copy. Not yet seen on a stage.
