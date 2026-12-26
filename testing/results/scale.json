@@ -3,7 +3,7 @@
   "sizes": {
     "9": {
       "measuredOn": "2026-12-25",
-      "commit": "e26fe2a",
+      "commit": "7647ec0",
       "workingTreeChanged": true,
       "machine": "Apple M4 Pro, 14 cores, 48 GB",
       "tools": {
@@ -12,24 +12,24 @@
         "postgres": "18.7 (Postgres.app)"
       },
       "individuals": 9,
-      "conclusions": 29,
-      "changeSeconds": 0.34,
+      "conclusions": 45,
+      "changeSeconds": 0.38,
       "engineSeconds": {
         "typescript": 0.01,
-        "postgres": 0.88,
-        "owl": 1.84
+        "postgres": 0.86,
+        "owl": 1.67
       },
       "firstAskSeconds": {
-        "typescript": 0.6,
-        "postgres": 7.5,
-        "owl": 1.4
+        "typescript": 0.5,
+        "postgres": 11.7,
+        "owl": 1.7
       },
       "enginesAgreed": true,
       "speedFactor": 1
     },
     "65": {
       "measuredOn": "2026-12-25",
-      "commit": "e26fe2a",
+      "commit": "7647ec0",
       "workingTreeChanged": true,
       "machine": "Apple M4 Pro, 14 cores, 48 GB",
       "tools": {
@@ -38,24 +38,24 @@
         "postgres": "18.7 (Postgres.app)"
       },
       "individuals": 65,
-      "conclusions": 476,
-      "changeSeconds": 0.29,
+      "conclusions": 604,
+      "changeSeconds": 0.28,
       "engineSeconds": {
         "typescript": 0.01,
-        "postgres": 0.73,
-        "owl": 1.16
+        "postgres": 0.52,
+        "owl": 0.81
       },
       "firstAskSeconds": {
-        "typescript": 0.9,
-        "postgres": 2.5,
-        "owl": 1.5
+        "typescript": 0.4,
+        "postgres": 2.2,
+        "owl": 0.9
       },
       "enginesAgreed": true,
       "speedFactor": 1
     },
     "129": {
       "measuredOn": "2026-12-25",
-      "commit": "e26fe2a",
+      "commit": "7647ec0",
       "workingTreeChanged": true,
       "machine": "Apple M4 Pro, 14 cores, 48 GB",
       "tools": {
@@ -64,24 +64,24 @@
         "postgres": "18.7 (Postgres.app)"
       },
       "individuals": 129,
-      "conclusions": 1468,
-      "changeSeconds": 0.39,
+      "conclusions": 1724,
+      "changeSeconds": 0.32,
       "engineSeconds": {
         "typescript": 0.01,
-        "postgres": 0.88,
-        "owl": 1.08
+        "postgres": 0.7,
+        "owl": 0.94
       },
       "firstAskSeconds": {
-        "typescript": 0.6,
-        "postgres": 2.7,
-        "owl": 1
+        "typescript": 0.4,
+        "postgres": 3,
+        "owl": 0.9
       },
       "enginesAgreed": true,
       "speedFactor": 1
     },
     "257": {
       "measuredOn": "2026-12-25",
-      "commit": "e26fe2a",
+      "commit": "7647ec0",
       "workingTreeChanged": true,
       "machine": "Apple M4 Pro, 14 cores, 48 GB",
       "tools": {
@@ -90,17 +90,17 @@
         "postgres": "18.7 (Postgres.app)"
       },
       "individuals": 257,
-      "conclusions": 4988,
-      "changeSeconds": 0.55,
+      "conclusions": 5500,
+      "changeSeconds": 0.51,
       "engineSeconds": {
-        "typescript": 0.1,
-        "postgres": 1.33,
-        "owl": 1.53
+        "typescript": 0.03,
+        "postgres": 1.18,
+        "owl": 1.46
       },
       "firstAskSeconds": {
-        "typescript": 0.7,
-        "postgres": 4.3,
-        "owl": 1.5
+        "typescript": 0.6,
+        "postgres": 5.8,
+        "owl": 1.9
       },
       "enginesAgreed": true,
       "speedFactor": 1

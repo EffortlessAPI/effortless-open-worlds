@@ -97,10 +97,10 @@ transitive property, whose conclusions then grow with the square of the size.
 <!--results:begin scale-->
 | Individuals | Conclusions | The change | TypeScript | Postgres | OWL rules | Measured |
 |---:|---:|---:|---:|---:|---:|---|
-| 9 | 29 | 0.3 s | under 0.05 s | 0.9 s | 1.8 s | 2026-12-25 (e26fe2a) |
-| 65 | 476 | 0.3 s | under 0.05 s | 0.7 s | 1.2 s | 2026-12-25 (e26fe2a) |
-| 129 | 1,468 | 0.4 s | under 0.05 s | 0.9 s | 1.1 s | 2026-12-25 (e26fe2a) |
-| 257 | 4,988 | 0.6 s | 0.1 s | 1.3 s | 1.5 s | 2026-12-25 (e26fe2a) |
+| 9 | 45 | 0.4 s | under 0.05 s | 0.9 s | 1.7 s | 2026-12-25 (7647ec0) |
+| 65 | 604 | 0.3 s | under 0.05 s | 0.5 s | 0.8 s | 2026-12-25 (7647ec0) |
+| 129 | 1,724 | 0.3 s | under 0.05 s | 0.7 s | 0.9 s | 2026-12-25 (7647ec0) |
+| 257 | 5,500 | 0.5 s | under 0.05 s | 1.2 s | 1.5 s | 2026-12-25 (7647ec0) |
 | 513 | 18,172 | 0.8 s | 0.1 s | 2.3 s | 2.5 s | 2026-12-23 |
 | 1,025 | 69,116 | 2.0 s | 0.9 s | 7.2 s | 7.7 s | 2026-12-23 |
 | 2,049 | 269,308 | 7.0 s | 3.6 s | 26.7 s | 29.5 s | 2026-12-23 |
