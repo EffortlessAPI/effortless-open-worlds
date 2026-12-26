@@ -728,7 +728,8 @@
         "CountOfConclusions": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#countOfConclusions",
         "CountOfContradictions": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#countOfContradictions",
         "CountOfViolations": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#countOfViolations",
-        "IsConsistent": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isConsistent"
+        "IsConsistent": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#isConsistent",
+        "CountOfUnsatisfiableClasses": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#countOfUnsatisfiableClasses"
       }
     },
     "IsGrandparentOfPaths": {
@@ -871,6 +872,18 @@
         "FlagField": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#flagField"
       }
     },
+    "ERBClassChecks": {
+      "class": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#ERBClassChecks",
+      "keyField": "ERBClassCheckId",
+      "fields": {
+        "ERBClassCheckId": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#eRBClassCheckId",
+        "Kind": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#kind",
+        "Class": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#class",
+        "Terms": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#terms",
+        "TableName": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#tableName",
+        "FlagField": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#flagField"
+      }
+    },
     "ERBReasoningGaps": {
       "class": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#ERBReasoningGaps",
       "keyField": "ERBReasoningGapId",
@@ -899,15 +912,17 @@
         "CompareValue": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#compareValue",
         "CompareOp": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#compareOp",
         "CompareToValue": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#compareToValue",
-        "NotIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#notIn"
+        "NotIn": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#notIn",
+        "UnionOf": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#unionOf",
+        "AllValuesFrom": "https://example.org/effortless-open-worlds-with-a-rulebook-underneath#allValuesFrom"
       }
     }
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 430,
+    "derivedFields": 431,
     "fromAbsence": 241,
-    "neverFromAbsence": 189,
+    "neverFromAbsence": 190,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "AttendsLinks",
       "HasHomeLinks",

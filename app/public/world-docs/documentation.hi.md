@@ -866,13 +866,14 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Count of Contradictions | individuals contradiction count जोड़ is parent of links contradiction count के रूप में गणना किया जाता है। | _How many times two disjoint properties, or two disjoint classes, both hold._ |
 | Count of Violations | 0 के रूप में गणना किया जाता है। | _How many times an irreflexive property holds of a thing and itself, or an asymmetric one both ways._ |
 | Is Consistent | तब सत्य, जब निम्नलिखित सभी सही हैं: count of contradictions 0 है और count of violations 0 है। | _TRUE when nothing that must not hold does._ |
+| Count of Unsatisfiable Classes | 0 के रूप में गणना किया जाता है। | _How many classes can have no member (each a kind of two disjoint classes)._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Keeps House At is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Keeps House At Links Conclusion Count ƒ | Keeps House At Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T21:38:02+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 48 | 0 | 0 | true |
+| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Keeps House At is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Keeps House At Links Conclusion Count ƒ | Keeps House At Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Unsatisfiable Classes ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-26T00:08:43+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 48 | 0 | 0 | true | 0 |
 
 _ƒ परिकलित स्तंभ को चिह्नित करता है।_
 
@@ -1040,7 +1041,7 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | पद | विवरण | व्याख्यात्मक टिप्पणी |
 |------|-------------|-------------------|
 | **ERB Check Source** | Where each thing that must not hold is reported: the contract for whoever lists them. | — |
-| Kind | एक परिभाषित विशेषता। | _disjoint, disjoint-classes, irreflexive or asymmetric._ |
+| Kind | एक परिभाषित विशेषता। | _disjoint, disjoint-classes, closure, irreflexive or asymmetric._ |
 | Terms | एक परिभाषित विशेषता। | _The property, the two properties or the two classes the check is about._ |
 | Table Name | एक परिभाषित विशेषता। | _The table whose rows can fail it._ |
 | Subject Field | एक परिभाषित विशेषता। | _The field holding the first individual._ |
@@ -1056,6 +1057,15 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | disjoint-classes | House, Person | Individuals | IndividualId | — | IsHouseAndPerson |
 
 </details>
+
+| पद | विवरण | व्याख्यात्मक टिप्पणी |
+|------|-------------|-------------------|
+| **ERB Class Check** | What the tables say of a class beyond its members: that it can have no member, and who is proven not to be one (an open world keeps that apart from not being known to be one). The contract for whoever lists either. | — |
+| Kind | एक परिभाषित विशेषता। | _unsatisfiable: the class can have no member (a field of the one row of Reasoning). proven-not: who is PROVEN not to be a member (a field of Individuals; blank where it is merely not known)._ |
+| Class | एक परिभाषित विशेषता। | _The class._ |
+| Terms | एक परिभाषित विशेषता। | _unsatisfiable: the disjoint classes it is a kind of, two by two._ |
+| Table Name | एक परिभाषित विशेषता। | _The table whose rows say it._ |
+| Flag Field | एक परिभाषित विशेषता। | _The yes/no field that is TRUE on a row that says it._ |
 
 | पद | विवरण | व्याख्यात्मक टिप्पणी |
 |------|-------------|-------------------|
@@ -1080,16 +1090,18 @@ _ƒ परिकलित स्तंभ को चिह्नित करत
 | Compare Value | एक परिभाषित विशेषता। | _A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end._ |
 | Compare Op | एक परिभाषित विशेषता। | _How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values._ |
 | Compare to Value | एक परिभाषित विशेषता। | _A value property of the individual at the property's other end (minHeight)._ |
-| Not in | एक परिभाषित विशेषता। | _The classes a member is concluded NOT to be of, over the facts in hand (comma-separated; closed world only)._ |
+| Not in | एक परिभाषित विशेषता। | _The classes a member is NOT of (comma-separated). With IsClosedWorld: not concluded to be one, over the facts in hand. Without: PROVEN not to be one (OWL's complement)._ |
+| Union of | एक परिभाषित विशेषता। | _The classes a member is of at least one of (comma-separated)._ |
+| All Values From | एक परिभाषित विशेषता। | _The class EVERY value of the property must be of; concluded only of an individual whose values of the property are closed._ |
 
 <details open>
 <summary>उदाहरण डेटा</summary>
 
-| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Compare Value | Compare Op | Compare to Value | Not in |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — | — | — | — | — |
-| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — | — | — | — | — |
-| Empty building | Building | attends | true | — | — | — | — | — | 0 | true | — | — | — | — |
+| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Compare Value | Compare Op | Compare to Value | Not in | Union of | All Values From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — | — | — | — | — | — | — |
+| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — | — | — | — | — | — | — |
+| Empty building | Building | attends | true | — | — | — | — | — | 0 | true | — | — | — | — | — | — |
 
 </details>
 
@@ -1511,76 +1523,77 @@ _सभी कथन व्यावसायिक क्षेत्र का
 | **DR-358 Count of Contradictions** | reasoning का “count of contradictions” individuals contradiction count जोड़ is parent of links contradiction count के रूप में गणना किया जाता है। |
 | **DR-359 Count of Violations** | reasoning का “count of violations” 0 के रूप में गणना किया जाता है। |
 | **DR-360 Is Consistent** | यदि निम्नलिखित सभी सही हैं: count of contradictions 0 है और count of violations 0 है, तो reasoning “consistent” माना जाता है। |
-| **DR-361 Name** | is grandparent of paths का “name” path start label, उसके बाद “ is grandparent of ”, उसके बाद path end label, उसके बाद “ through ”, उसके बाद middle label के रूप में गणना किया जाता है। |
-| **DR-362 Path Start** | is grandparent of paths का “path start” लिंक किए गए “upper” का “subject” है। |
-| **DR-363 Middle** | is grandparent of paths का “middle” लिंक किए गए “upper” का “object” है। |
-| **DR-364 Lower Start** | is grandparent of paths का “lower start” लिंक किए गए “lower” का “subject” है। |
-| **DR-365 Path End** | is grandparent of paths का “path end” लिंक किए गए “lower” का “object” है। |
-| **DR-366 Upper Holds** | is grandparent of paths का “upper holds” तब सत्य होता है, जब लिंक किए गए “upper” का “parent of holds” है। |
-| **DR-367 Lower Holds** | is grandparent of paths का “lower holds” तब सत्य होता है, जब लिंक किए गए “lower” का “parent of holds” है। |
-| **DR-368 Meets** | यदि निम्नलिखित सभी सही हैं: middle lower start है और path start path end नहीं है, तो is grandparent of paths “” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-369 Chain is on** | is grandparent of paths का “chain is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
-| **DR-370 Holds** | यदि निम्नलिखित सभी सही हैं: “meets” ध्वज लगा हुआ है, “chain is on” ध्वज लगा हुआ है, “upper holds” ध्वज लगा हुआ है और “lower holds” ध्वज लगा हुआ है, तो is grandparent of paths “” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-371 Is Grandparent of is in** | is grandparent of paths का “is grandparent of is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “grandparent of is in” है। |
-| **DR-372 Is Grandparent of Holds** | यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और “grandparent of is in” ध्वज लगा हुआ है, तो is grandparent of paths “grandparent of holds” माना जाता है। |
-| **DR-373 Path Start Label** | is grandparent of paths का “path start label” लिंक किए गए “upper” का “subject label” है। |
-| **DR-374 Middle Label** | is grandparent of paths का “middle label” लिंक किए गए “upper” का “object label” है। |
-| **DR-375 Path End Label** | is grandparent of paths का “path end label” लिंक किए गए “lower” का “object label” है। |
-| **DR-376 Name** | spouse home path का “name” path start label, उसके बाद “ lives at their spouse's home ”, उसके बाद path end label, उसके बाद “ through ”, उसके बाद middle label के रूप में गणना किया जाता है। |
-| **DR-377 Path Start** | spouse home path का “path start” लिंक किए गए “upper” का “subject” है। |
-| **DR-378 Middle** | spouse home path का “middle” लिंक किए गए “upper” का “object” है। |
-| **DR-379 Lower Start** | spouse home path का “lower start” लिंक किए गए “lower” का “subject” है। |
-| **DR-380 Path End** | spouse home path का “path end” लिंक किए गए “lower” का “object” है। |
-| **DR-381 Upper Holds** | spouse home path का “upper holds” तब सत्य होता है, जब लिंक किए गए “upper” का “spouse of holds” है। |
-| **DR-382 Lower Holds** | spouse home path का “lower holds” तब सत्य होता है, जब लिंक किए गए “lower” का “home holds” रखता है। |
-| **DR-383 Meets** | यदि निम्नलिखित सभी सही हैं: middle lower start है और path start path end नहीं है, तो spouse home path “” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-384 Chain is on** | spouse home path का “chain is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
-| **DR-385 Start is Has No Home Stated** | spouse home path का “start is has no home stated” तब सत्य होता है, जब लिंक किए गए “path start” का “has no home stated” है। |
-| **DR-386 Holds** | यदि निम्नलिखित सभी सही हैं: “meets” ध्वज लगा हुआ है, “chain is on” ध्वज लगा हुआ है, “upper holds” ध्वज लगा हुआ है, “lower holds” ध्वज लगा हुआ है और “start is has no home stated” ध्वज लगा हुआ है, तो spouse home path “” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-387 Spouse Home is in** | spouse home path का “spouse home is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “in” है। |
-| **DR-388 Spouse Home Holds** | यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और “spouse home is in” ध्वज लगा हुआ है, तो spouse home path “spouse home holds” के रूप में दर्ज किया जाता है। |
-| **DR-389 Keeps House At is in** | spouse home path का “keeps house at is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “in” है। |
-| **DR-390 Subproperty is on** | spouse home path का “subproperty is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
-| **DR-391 Keeps House At Holds** | यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है, “keeps house at is in” ध्वज लगा हुआ है, “spouse home is in” ध्वज लगा हुआ है, “subproperty is on” ध्वज लगा हुआ है और path start path end नहीं है, तो spouse home path “house at holds” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-392 Lives At is in** | spouse home path का “lives at is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “in” है। |
-| **DR-393 Lives At Holds** | यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है, “keeps house at is in” ध्वज लगा हुआ है, “lives at is in” ध्वज लगा हुआ है, “spouse home is in” ध्वज लगा हुआ है, “subproperty is on” ध्वज लगा हुआ है और path start path end नहीं है, तो spouse home path “at holds” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-394 Path Start Label** | spouse home path का “path start label” लिंक किए गए “upper” का “subject label” है। |
-| **DR-395 Middle Label** | spouse home path का “middle label” लिंक किए गए “upper” का “object label” है। |
-| **DR-396 Path End Label** | spouse home path का “path end label” लिंक किए गए “lower” का “object label” है। |
-| **DR-397 Name** | parent home path का “name” path start label, उसके बाद “ lives at a parent's home ”, उसके बाद path end label, उसके बाद “ through ”, उसके बाद middle label के रूप में गणना किया जाता है। |
-| **DR-398 Path Start** | parent home path का “path start” लिंक किए गए “upper” का “object” है। |
-| **DR-399 Middle** | parent home path का “middle” लिंक किए गए “upper” का “subject” है। |
-| **DR-400 Lower Start** | parent home path का “lower start” लिंक किए गए “lower” का “subject” है। |
-| **DR-401 Path End** | parent home path का “path end” लिंक किए गए “lower” का “object” है। |
-| **DR-402 Upper Holds** | parent home path का “upper holds” तब सत्य होता है, जब लिंक किए गए “upper” का “child of holds reversed” है। |
-| **DR-403 Lower Holds** | parent home path का “lower holds” तब सत्य होता है, जब लिंक किए गए “lower” का “keeps house at holds” है। |
-| **DR-404 Meets** | यदि निम्नलिखित सभी सही हैं: middle lower start है और path start path end नहीं है, तो parent home path “” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-405 Chain is on** | parent home path का “chain is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
-| **DR-406 Start is Child At Home** | parent home path का “start is child at home” तब सत्य होता है, जब लिंक किए गए “path start” का “child at home” है। |
-| **DR-407 Holds** | यदि निम्नलिखित सभी सही हैं: “meets” ध्वज लगा हुआ है, “chain is on” ध्वज लगा हुआ है, “upper holds” ध्वज लगा हुआ है, “lower holds” ध्वज लगा हुआ है और “start is child at home” ध्वज लगा हुआ है, तो parent home path “” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-408 Parent Home is in** | parent home path का “parent home is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “in” है। |
-| **DR-409 Parent Home Holds** | यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और “parent home is in” ध्वज लगा हुआ है, तो parent home path “parent home holds” के रूप में दर्ज किया जाता है। |
-| **DR-410 Lives At is in** | parent home path का “lives at is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “in” है। |
-| **DR-411 Subproperty is on** | parent home path का “subproperty is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
-| **DR-412 Lives At Holds** | यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है, “lives at is in” ध्वज लगा हुआ है, “parent home is in” ध्वज लगा हुआ है, “subproperty is on” ध्वज लगा हुआ है और path start path end नहीं है, तो parent home path “at holds” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-413 Path Start Label** | parent home path का “path start label” लिंक किए गए “upper” का “object label” है। |
-| **DR-414 Middle Label** | parent home path का “middle label” लिंक किए गए “upper” का “subject label” है। |
-| **DR-415 Path End Label** | parent home path का “path end label” लिंक किए गए “lower” का “object label” है। |
-| **DR-416 Name** | teaches at path का “name” path start label, उसके बाद “ teaches at ”, उसके बाद path end label, उसके बाद “ through ”, उसके बाद middle label के रूप में गणना किया जाता है। |
-| **DR-417 Path Start** | teaches at path का “path start” लिंक किए गए “upper” का “subject” है। |
-| **DR-418 Middle** | teaches at path का “middle” लिंक किए गए “upper” का “object” है। |
-| **DR-419 Lower Start** | teaches at path का “lower start” लिंक किए गए “lower” का “subject” है। |
-| **DR-420 Path End** | teaches at path का “path end” लिंक किए गए “lower” का “object” है। |
-| **DR-421 Upper Holds** | teaches at path का “upper holds” तब सत्य होता है, जब लिंक किए गए “upper” का “teaches holds” है। |
-| **DR-422 Lower Holds** | teaches at path का “lower holds” तब सत्य होता है, जब लिंक किए गए “lower” का “attends holds” है। |
-| **DR-423 Meets** | यदि निम्नलिखित सभी सही हैं: middle lower start है और path start path end नहीं है, तो teaches at path “” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-424 Chain is on** | teaches at path का “chain is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
-| **DR-425 Holds** | यदि निम्नलिखित सभी सही हैं: “meets” ध्वज लगा हुआ है, “chain is on” ध्वज लगा हुआ है, “upper holds” ध्वज लगा हुआ है और “lower holds” ध्वज लगा हुआ है, तो teaches at path “” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-426 Teaches At is in** | teaches at path का “teaches at is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “in” है। |
-| **DR-427 Teaches At Holds** | यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और “teaches at is in” ध्वज लगा हुआ है, तो teaches at path “at holds” की शर्त पूरी करने वाला माना जाता है। |
-| **DR-428 Path Start Label** | teaches at path का “path start label” लिंक किए गए “upper” का “subject label” है। |
-| **DR-429 Middle Label** | teaches at path का “middle label” लिंक किए गए “upper” का “object label” है। |
-| **DR-430 Path End Label** | teaches at path का “path end label” लिंक किए गए “lower” का “object label” है। |
+| **DR-361 Count of Unsatisfiable Classes** | reasoning का “count of unsatisfiable classes” 0 के रूप में गणना किया जाता है। |
+| **DR-362 Name** | is grandparent of paths का “name” path start label, उसके बाद “ is grandparent of ”, उसके बाद path end label, उसके बाद “ through ”, उसके बाद middle label के रूप में गणना किया जाता है। |
+| **DR-363 Path Start** | is grandparent of paths का “path start” लिंक किए गए “upper” का “subject” है। |
+| **DR-364 Middle** | is grandparent of paths का “middle” लिंक किए गए “upper” का “object” है। |
+| **DR-365 Lower Start** | is grandparent of paths का “lower start” लिंक किए गए “lower” का “subject” है। |
+| **DR-366 Path End** | is grandparent of paths का “path end” लिंक किए गए “lower” का “object” है। |
+| **DR-367 Upper Holds** | is grandparent of paths का “upper holds” तब सत्य होता है, जब लिंक किए गए “upper” का “parent of holds” है। |
+| **DR-368 Lower Holds** | is grandparent of paths का “lower holds” तब सत्य होता है, जब लिंक किए गए “lower” का “parent of holds” है। |
+| **DR-369 Meets** | यदि निम्नलिखित सभी सही हैं: middle lower start है और path start path end नहीं है, तो is grandparent of paths “” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-370 Chain is on** | is grandparent of paths का “chain is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-371 Holds** | यदि निम्नलिखित सभी सही हैं: “meets” ध्वज लगा हुआ है, “chain is on” ध्वज लगा हुआ है, “upper holds” ध्वज लगा हुआ है और “lower holds” ध्वज लगा हुआ है, तो is grandparent of paths “” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-372 Is Grandparent of is in** | is grandparent of paths का “is grandparent of is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “grandparent of is in” है। |
+| **DR-373 Is Grandparent of Holds** | यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और “grandparent of is in” ध्वज लगा हुआ है, तो is grandparent of paths “grandparent of holds” माना जाता है। |
+| **DR-374 Path Start Label** | is grandparent of paths का “path start label” लिंक किए गए “upper” का “subject label” है। |
+| **DR-375 Middle Label** | is grandparent of paths का “middle label” लिंक किए गए “upper” का “object label” है। |
+| **DR-376 Path End Label** | is grandparent of paths का “path end label” लिंक किए गए “lower” का “object label” है। |
+| **DR-377 Name** | spouse home path का “name” path start label, उसके बाद “ lives at their spouse's home ”, उसके बाद path end label, उसके बाद “ through ”, उसके बाद middle label के रूप में गणना किया जाता है। |
+| **DR-378 Path Start** | spouse home path का “path start” लिंक किए गए “upper” का “subject” है। |
+| **DR-379 Middle** | spouse home path का “middle” लिंक किए गए “upper” का “object” है। |
+| **DR-380 Lower Start** | spouse home path का “lower start” लिंक किए गए “lower” का “subject” है। |
+| **DR-381 Path End** | spouse home path का “path end” लिंक किए गए “lower” का “object” है। |
+| **DR-382 Upper Holds** | spouse home path का “upper holds” तब सत्य होता है, जब लिंक किए गए “upper” का “spouse of holds” है। |
+| **DR-383 Lower Holds** | spouse home path का “lower holds” तब सत्य होता है, जब लिंक किए गए “lower” का “home holds” रखता है। |
+| **DR-384 Meets** | यदि निम्नलिखित सभी सही हैं: middle lower start है और path start path end नहीं है, तो spouse home path “” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-385 Chain is on** | spouse home path का “chain is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-386 Start is Has No Home Stated** | spouse home path का “start is has no home stated” तब सत्य होता है, जब लिंक किए गए “path start” का “has no home stated” है। |
+| **DR-387 Holds** | यदि निम्नलिखित सभी सही हैं: “meets” ध्वज लगा हुआ है, “chain is on” ध्वज लगा हुआ है, “upper holds” ध्वज लगा हुआ है, “lower holds” ध्वज लगा हुआ है और “start is has no home stated” ध्वज लगा हुआ है, तो spouse home path “” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-388 Spouse Home is in** | spouse home path का “spouse home is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “in” है। |
+| **DR-389 Spouse Home Holds** | यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और “spouse home is in” ध्वज लगा हुआ है, तो spouse home path “spouse home holds” के रूप में दर्ज किया जाता है। |
+| **DR-390 Keeps House At is in** | spouse home path का “keeps house at is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “in” है। |
+| **DR-391 Subproperty is on** | spouse home path का “subproperty is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-392 Keeps House At Holds** | यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है, “keeps house at is in” ध्वज लगा हुआ है, “spouse home is in” ध्वज लगा हुआ है, “subproperty is on” ध्वज लगा हुआ है और path start path end नहीं है, तो spouse home path “house at holds” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-393 Lives At is in** | spouse home path का “lives at is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “in” है। |
+| **DR-394 Lives At Holds** | यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है, “keeps house at is in” ध्वज लगा हुआ है, “lives at is in” ध्वज लगा हुआ है, “spouse home is in” ध्वज लगा हुआ है, “subproperty is on” ध्वज लगा हुआ है और path start path end नहीं है, तो spouse home path “at holds” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-395 Path Start Label** | spouse home path का “path start label” लिंक किए गए “upper” का “subject label” है। |
+| **DR-396 Middle Label** | spouse home path का “middle label” लिंक किए गए “upper” का “object label” है। |
+| **DR-397 Path End Label** | spouse home path का “path end label” लिंक किए गए “lower” का “object label” है। |
+| **DR-398 Name** | parent home path का “name” path start label, उसके बाद “ lives at a parent's home ”, उसके बाद path end label, उसके बाद “ through ”, उसके बाद middle label के रूप में गणना किया जाता है। |
+| **DR-399 Path Start** | parent home path का “path start” लिंक किए गए “upper” का “object” है। |
+| **DR-400 Middle** | parent home path का “middle” लिंक किए गए “upper” का “subject” है। |
+| **DR-401 Lower Start** | parent home path का “lower start” लिंक किए गए “lower” का “subject” है। |
+| **DR-402 Path End** | parent home path का “path end” लिंक किए गए “lower” का “object” है। |
+| **DR-403 Upper Holds** | parent home path का “upper holds” तब सत्य होता है, जब लिंक किए गए “upper” का “child of holds reversed” है। |
+| **DR-404 Lower Holds** | parent home path का “lower holds” तब सत्य होता है, जब लिंक किए गए “lower” का “keeps house at holds” है। |
+| **DR-405 Meets** | यदि निम्नलिखित सभी सही हैं: middle lower start है और path start path end नहीं है, तो parent home path “” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-406 Chain is on** | parent home path का “chain is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-407 Start is Child At Home** | parent home path का “start is child at home” तब सत्य होता है, जब लिंक किए गए “path start” का “child at home” है। |
+| **DR-408 Holds** | यदि निम्नलिखित सभी सही हैं: “meets” ध्वज लगा हुआ है, “chain is on” ध्वज लगा हुआ है, “upper holds” ध्वज लगा हुआ है, “lower holds” ध्वज लगा हुआ है और “start is child at home” ध्वज लगा हुआ है, तो parent home path “” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-409 Parent Home is in** | parent home path का “parent home is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “in” है। |
+| **DR-410 Parent Home Holds** | यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और “parent home is in” ध्वज लगा हुआ है, तो parent home path “parent home holds” के रूप में दर्ज किया जाता है। |
+| **DR-411 Lives At is in** | parent home path का “lives at is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “in” है। |
+| **DR-412 Subproperty is on** | parent home path का “subproperty is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-413 Lives At Holds** | यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है, “lives at is in” ध्वज लगा हुआ है, “parent home is in” ध्वज लगा हुआ है, “subproperty is on” ध्वज लगा हुआ है और path start path end नहीं है, तो parent home path “at holds” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-414 Path Start Label** | parent home path का “path start label” लिंक किए गए “upper” का “object label” है। |
+| **DR-415 Middle Label** | parent home path का “middle label” लिंक किए गए “upper” का “subject label” है। |
+| **DR-416 Path End Label** | parent home path का “path end label” लिंक किए गए “lower” का “object label” है। |
+| **DR-417 Name** | teaches at path का “name” path start label, उसके बाद “ teaches at ”, उसके बाद path end label, उसके बाद “ through ”, उसके बाद middle label के रूप में गणना किया जाता है। |
+| **DR-418 Path Start** | teaches at path का “path start” लिंक किए गए “upper” का “subject” है। |
+| **DR-419 Middle** | teaches at path का “middle” लिंक किए गए “upper” का “object” है। |
+| **DR-420 Lower Start** | teaches at path का “lower start” लिंक किए गए “lower” का “subject” है। |
+| **DR-421 Path End** | teaches at path का “path end” लिंक किए गए “lower” का “object” है। |
+| **DR-422 Upper Holds** | teaches at path का “upper holds” तब सत्य होता है, जब लिंक किए गए “upper” का “teaches holds” है। |
+| **DR-423 Lower Holds** | teaches at path का “lower holds” तब सत्य होता है, जब लिंक किए गए “lower” का “attends holds” है। |
+| **DR-424 Meets** | यदि निम्नलिखित सभी सही हैं: middle lower start है और path start path end नहीं है, तो teaches at path “” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-425 Chain is on** | teaches at path का “chain is on” तब सत्य होता है, जब लिंक किए गए “reasoning” का “on” है। |
+| **DR-426 Holds** | यदि निम्नलिखित सभी सही हैं: “meets” ध्वज लगा हुआ है, “chain is on” ध्वज लगा हुआ है, “upper holds” ध्वज लगा हुआ है और “lower holds” ध्वज लगा हुआ है, तो teaches at path “” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-427 Teaches At is in** | teaches at path का “teaches at is in” तब सत्य होता है, जब लिंक किए गए “reasoning” का “in” है। |
+| **DR-428 Teaches At Holds** | यदि निम्नलिखित सभी सही हैं: “holds” ध्वज लगा हुआ है और “teaches at is in” ध्वज लगा हुआ है, तो teaches at path “at holds” की शर्त पूरी करने वाला माना जाता है। |
+| **DR-429 Path Start Label** | teaches at path का “path start label” लिंक किए गए “upper” का “subject label” है। |
+| **DR-430 Middle Label** | teaches at path का “middle label” लिंक किए गए “upper” का “object label” है। |
+| **DR-431 Path End Label** | teaches at path का “path end label” लिंक किए गए “lower” का “object label” है। |
 
 ## 5 स्कीमा तक अनुरेखणीयता
 
@@ -1949,6 +1962,7 @@ _व्यंजक स्तंभ दस्तावेज़ीकरण स�
 | **Reasoning.CountOfContradictions** | सूत्र | `IndividualsContradictionCount + IsParentOfLinksContradictionCount` |
 | **Reasoning.CountOfViolations** | सूत्र | `0` |
 | **Reasoning.IsConsistent** | सूत्र | `And(CountOfContradictions = 0, CountOfViolations = 0)` |
+| **Reasoning.CountOfUnsatisfiableClasses** | सूत्र | `0` |
 | **IsGrandparentOfPaths.Name** | सूत्र | `Concat(PathStartLabel, " is grandparent of ", PathEndLabel, " through ", MiddleLabel)` |
 | **IsGrandparentOfPaths.PathStart** | संदर्भ-मान | `Lookup(IsParentOfLinks.Subject via Upper)` |
 | **IsGrandparentOfPaths.Middle** | संदर्भ-मान | `Lookup(IsParentOfLinks.Object via Upper)` |

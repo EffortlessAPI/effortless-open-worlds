@@ -866,13 +866,14 @@ _ƒ đánh dấu cột được tính._
 | Count of Contradictions | Được tính bằng individuals contradiction count cộng is parent of links contradiction count. | _How many times two disjoint properties, or two disjoint classes, both hold._ |
 | Count of Violations | Được tính bằng 0. | _How many times an irreflexive property holds of a thing and itself, or an asymmetric one both ways._ |
 | Is Consistent | Đúng khi tất cả các điều kiện sau đều đúng: count of contradictions là 0 và count of violations là 0. | _TRUE when nothing that must not hold does._ |
+| Count of Unsatisfiable Classes | Được tính bằng 0. | _How many classes can have no member (each a kind of two disjoint classes)._ |
 
 <details open>
 <summary>Dữ liệu mẫu</summary>
 
-| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Keeps House At is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Keeps House At Links Conclusion Count ƒ | Keeps House At Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T21:38:02+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 48 | 0 | 0 | true |
+| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Keeps House At is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Keeps House At Links Conclusion Count ƒ | Keeps House At Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Unsatisfiable Classes ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-26T00:08:43+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 48 | 0 | 0 | true | 0 |
 
 _ƒ đánh dấu cột được tính._
 
@@ -1040,7 +1041,7 @@ _ƒ đánh dấu cột được tính._
 | Thuật ngữ | Mô tả | Ghi chú diễn giải |
 |------|-------------|-------------------|
 | **ERB Check Source** | Where each thing that must not hold is reported: the contract for whoever lists them. | — |
-| Kind | Thuộc tính đã được định nghĩa. | _disjoint, disjoint-classes, irreflexive or asymmetric._ |
+| Kind | Thuộc tính đã được định nghĩa. | _disjoint, disjoint-classes, closure, irreflexive or asymmetric._ |
 | Terms | Thuộc tính đã được định nghĩa. | _The property, the two properties or the two classes the check is about._ |
 | Table Name | Thuộc tính đã được định nghĩa. | _The table whose rows can fail it._ |
 | Subject Field | Thuộc tính đã được định nghĩa. | _The field holding the first individual._ |
@@ -1056,6 +1057,15 @@ _ƒ đánh dấu cột được tính._
 | disjoint-classes | House, Person | Individuals | IndividualId | — | IsHouseAndPerson |
 
 </details>
+
+| Thuật ngữ | Mô tả | Ghi chú diễn giải |
+|------|-------------|-------------------|
+| **ERB Class Check** | What the tables say of a class beyond its members: that it can have no member, and who is proven not to be one (an open world keeps that apart from not being known to be one). The contract for whoever lists either. | — |
+| Kind | Thuộc tính đã được định nghĩa. | _unsatisfiable: the class can have no member (a field of the one row of Reasoning). proven-not: who is PROVEN not to be a member (a field of Individuals; blank where it is merely not known)._ |
+| Class | Thuộc tính đã được định nghĩa. | _The class._ |
+| Terms | Thuộc tính đã được định nghĩa. | _unsatisfiable: the disjoint classes it is a kind of, two by two._ |
+| Table Name | Thuộc tính đã được định nghĩa. | _The table whose rows say it._ |
+| Flag Field | Thuộc tính đã được định nghĩa. | _The yes/no field that is TRUE on a row that says it._ |
 
 | Thuật ngữ | Mô tả | Ghi chú diễn giải |
 |------|-------------|-------------------|
@@ -1080,16 +1090,18 @@ _ƒ đánh dấu cột được tính._
 | Compare Value | Thuộc tính đã được định nghĩa. | _A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end._ |
 | Compare Op | Thuộc tính đã được định nghĩa. | _How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values._ |
 | Compare to Value | Thuộc tính đã được định nghĩa. | _A value property of the individual at the property's other end (minHeight)._ |
-| Not in | Thuộc tính đã được định nghĩa. | _The classes a member is concluded NOT to be of, over the facts in hand (comma-separated; closed world only)._ |
+| Not in | Thuộc tính đã được định nghĩa. | _The classes a member is NOT of (comma-separated). With IsClosedWorld: not concluded to be one, over the facts in hand. Without: PROVEN not to be one (OWL's complement)._ |
+| Union of | Thuộc tính đã được định nghĩa. | _The classes a member is of at least one of (comma-separated)._ |
+| All Values From | Thuộc tính đã được định nghĩa. | _The class EVERY value of the property must be of; concluded only of an individual whose values of the property are closed._ |
 
 <details open>
 <summary>Dữ liệu mẫu</summary>
 
-| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Compare Value | Compare Op | Compare to Value | Not in |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — | — | — | — | — |
-| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — | — | — | — | — |
-| Empty building | Building | attends | true | — | — | — | — | — | 0 | true | — | — | — | — |
+| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Compare Value | Compare Op | Compare to Value | Not in | Union of | All Values From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — | — | — | — | — | — | — |
+| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — | — | — | — | — | — | — |
+| Empty building | Building | attends | true | — | — | — | — | — | 0 | true | — | — | — | — | — | — |
 
 </details>
 
@@ -1510,76 +1522,77 @@ nhưng còn vụng — đó là gợi ý cho một lượt biên tập lại (kh
 | **DR-358 Count of Contradictions** | Trường “count of contradictions” của mỗi reasoning được tính bằng individuals contradiction count cộng is parent of links contradiction count. |
 | **DR-359 Count of Violations** | Trường “count of violations” của mỗi reasoning được tính bằng 0. |
 | **DR-360 Is Consistent** | Mỗi reasoning được coi là “consistent” nếu tất cả các điều kiện sau đều đúng: count of contradictions là 0 và count of violations là 0. |
-| **DR-361 Name** | Trường “name” của mỗi is grandparent of paths được tính bằng path start label, tiếp theo là “ is grandparent of ”, tiếp theo là path end label, tiếp theo là “ through ”, tiếp theo là middle label. |
-| **DR-362 Path Start** | Trường “path start” của mỗi is grandparent of paths là trường “subject” của bản ghi liên kết qua trường “upper”. |
-| **DR-363 Middle** | Trường “middle” của mỗi is grandparent of paths là trường “object” của bản ghi liên kết qua trường “upper”. |
-| **DR-364 Lower Start** | Trường “lower start” của mỗi is grandparent of paths là trường “subject” của bản ghi liên kết qua trường “lower”. |
-| **DR-365 Path End** | Trường “path end” của mỗi is grandparent of paths là trường “object” của bản ghi liên kết qua trường “lower”. |
-| **DR-366 Upper Holds** | Trường “upper holds” của mỗi is grandparent of paths có giá trị đúng khi bản ghi liên kết qua trường “upper” là “parent of holds”. |
-| **DR-367 Lower Holds** | Trường “lower holds” của mỗi is grandparent of paths có giá trị đúng khi bản ghi liên kết qua trường “lower” là “parent of holds”. |
-| **DR-368 Meets** | Mỗi is grandparent of paths được đánh dấu là “meets” nếu tất cả các điều kiện sau đều đúng: middle là lower start và path start khác path end. |
-| **DR-369 Chain is on** | Trường “chain is on” của mỗi is grandparent of paths có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-370 Holds** | Mỗi is grandparent of paths được đánh dấu là “holds” nếu tất cả các điều kiện sau đều đúng: cờ “meets” được bật, cờ “chain is on” được bật, cờ “upper holds” được bật và cờ “lower holds” được bật. |
-| **DR-371 Is Grandparent of is in** | Trường “is grandparent of is in” của mỗi is grandparent of paths có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “grandparent of is in”. |
-| **DR-372 Is Grandparent of Holds** | Mỗi is grandparent of paths được coi là “grandparent of holds” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và cờ “grandparent of is in” được bật. |
-| **DR-373 Path Start Label** | Trường “path start label” của mỗi is grandparent of paths là trường “subject label” của bản ghi liên kết qua trường “upper”. |
-| **DR-374 Middle Label** | Trường “middle label” của mỗi is grandparent of paths là trường “object label” của bản ghi liên kết qua trường “upper”. |
-| **DR-375 Path End Label** | Trường “path end label” của mỗi is grandparent of paths là trường “object label” của bản ghi liên kết qua trường “lower”. |
-| **DR-376 Name** | Trường “name” của mỗi spouse home path được tính bằng path start label, tiếp theo là “ lives at their spouse's home ”, tiếp theo là path end label, tiếp theo là “ through ”, tiếp theo là middle label. |
-| **DR-377 Path Start** | Trường “path start” của mỗi spouse home path là trường “subject” của bản ghi liên kết qua trường “upper”. |
-| **DR-378 Middle** | Trường “middle” của mỗi spouse home path là trường “object” của bản ghi liên kết qua trường “upper”. |
-| **DR-379 Lower Start** | Trường “lower start” của mỗi spouse home path là trường “subject” của bản ghi liên kết qua trường “lower”. |
-| **DR-380 Path End** | Trường “path end” của mỗi spouse home path là trường “object” của bản ghi liên kết qua trường “lower”. |
-| **DR-381 Upper Holds** | Trường “upper holds” của mỗi spouse home path có giá trị đúng khi bản ghi liên kết qua trường “upper” là “spouse of holds”. |
-| **DR-382 Lower Holds** | Trường “lower holds” của mỗi spouse home path có giá trị đúng khi bản ghi liên kết qua trường “lower” có “home holds”. |
-| **DR-383 Meets** | Mỗi spouse home path được đánh dấu là “meets” nếu tất cả các điều kiện sau đều đúng: middle là lower start và path start khác path end. |
-| **DR-384 Chain is on** | Trường “chain is on” của mỗi spouse home path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-385 Start is Has No Home Stated** | Trường “start is has no home stated” của mỗi spouse home path có giá trị đúng khi bản ghi liên kết qua trường “path start” là “has no home stated”. |
-| **DR-386 Holds** | Mỗi spouse home path được đánh dấu là “holds” nếu tất cả các điều kiện sau đều đúng: cờ “meets” được bật, cờ “chain is on” được bật, cờ “upper holds” được bật, cờ “lower holds” được bật và cờ “start is has no home stated” được bật. |
-| **DR-387 Spouse Home is in** | Trường “spouse home is in” của mỗi spouse home path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
-| **DR-388 Spouse Home Holds** | Mỗi spouse home path được đánh dấu là “spouse home holds” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và cờ “spouse home is in” được bật. |
-| **DR-389 Keeps House At is in** | Trường “keeps house at is in” của mỗi spouse home path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
-| **DR-390 Subproperty is on** | Trường “subproperty is on” của mỗi spouse home path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-391 Keeps House At Holds** | Mỗi spouse home path được coi là thỏa điều kiện “keeps house at holds” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật, cờ “keeps house at is in” được bật, cờ “spouse home is in” được bật, cờ “subproperty is on” được bật và path start khác path end. |
-| **DR-392 Lives At is in** | Trường “lives at is in” của mỗi spouse home path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
-| **DR-393 Lives At Holds** | Mỗi spouse home path được coi là thỏa điều kiện “lives at holds” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật, cờ “keeps house at is in” được bật, cờ “lives at is in” được bật, cờ “spouse home is in” được bật, cờ “subproperty is on” được bật và path start khác path end. |
-| **DR-394 Path Start Label** | Trường “path start label” của mỗi spouse home path là trường “subject label” của bản ghi liên kết qua trường “upper”. |
-| **DR-395 Middle Label** | Trường “middle label” của mỗi spouse home path là trường “object label” của bản ghi liên kết qua trường “upper”. |
-| **DR-396 Path End Label** | Trường “path end label” của mỗi spouse home path là trường “object label” của bản ghi liên kết qua trường “lower”. |
-| **DR-397 Name** | Trường “name” của mỗi parent home path được tính bằng path start label, tiếp theo là “ lives at a parent's home ”, tiếp theo là path end label, tiếp theo là “ through ”, tiếp theo là middle label. |
-| **DR-398 Path Start** | Trường “path start” của mỗi parent home path là trường “object” của bản ghi liên kết qua trường “upper”. |
-| **DR-399 Middle** | Trường “middle” của mỗi parent home path là trường “subject” của bản ghi liên kết qua trường “upper”. |
-| **DR-400 Lower Start** | Trường “lower start” của mỗi parent home path là trường “subject” của bản ghi liên kết qua trường “lower”. |
-| **DR-401 Path End** | Trường “path end” của mỗi parent home path là trường “object” của bản ghi liên kết qua trường “lower”. |
-| **DR-402 Upper Holds** | Trường “upper holds” của mỗi parent home path có giá trị đúng khi bản ghi liên kết qua trường “upper” là “child of holds reversed”. |
-| **DR-403 Lower Holds** | Trường “lower holds” của mỗi parent home path có giá trị đúng khi bản ghi liên kết qua trường “lower” thỏa điều kiện “keeps house at holds”. |
-| **DR-404 Meets** | Mỗi parent home path được đánh dấu là “meets” nếu tất cả các điều kiện sau đều đúng: middle là lower start và path start khác path end. |
-| **DR-405 Chain is on** | Trường “chain is on” của mỗi parent home path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-406 Start is Child At Home** | Trường “start is child at home” của mỗi parent home path có giá trị đúng khi bản ghi liên kết qua trường “path start” là “child at home”. |
-| **DR-407 Holds** | Mỗi parent home path được đánh dấu là “holds” nếu tất cả các điều kiện sau đều đúng: cờ “meets” được bật, cờ “chain is on” được bật, cờ “upper holds” được bật, cờ “lower holds” được bật và cờ “start is child at home” được bật. |
-| **DR-408 Parent Home is in** | Trường “parent home is in” của mỗi parent home path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
-| **DR-409 Parent Home Holds** | Mỗi parent home path được đánh dấu là “parent home holds” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và cờ “parent home is in” được bật. |
-| **DR-410 Lives At is in** | Trường “lives at is in” của mỗi parent home path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
-| **DR-411 Subproperty is on** | Trường “subproperty is on” của mỗi parent home path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-412 Lives At Holds** | Mỗi parent home path được coi là thỏa điều kiện “lives at holds” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật, cờ “lives at is in” được bật, cờ “parent home is in” được bật, cờ “subproperty is on” được bật và path start khác path end. |
-| **DR-413 Path Start Label** | Trường “path start label” của mỗi parent home path là trường “object label” của bản ghi liên kết qua trường “upper”. |
-| **DR-414 Middle Label** | Trường “middle label” của mỗi parent home path là trường “subject label” của bản ghi liên kết qua trường “upper”. |
-| **DR-415 Path End Label** | Trường “path end label” của mỗi parent home path là trường “object label” của bản ghi liên kết qua trường “lower”. |
-| **DR-416 Name** | Trường “name” của mỗi teaches at path được tính bằng path start label, tiếp theo là “ teaches at ”, tiếp theo là path end label, tiếp theo là “ through ”, tiếp theo là middle label. |
-| **DR-417 Path Start** | Trường “path start” của mỗi teaches at path là trường “subject” của bản ghi liên kết qua trường “upper”. |
-| **DR-418 Middle** | Trường “middle” của mỗi teaches at path là trường “object” của bản ghi liên kết qua trường “upper”. |
-| **DR-419 Lower Start** | Trường “lower start” của mỗi teaches at path là trường “subject” của bản ghi liên kết qua trường “lower”. |
-| **DR-420 Path End** | Trường “path end” của mỗi teaches at path là trường “object” của bản ghi liên kết qua trường “lower”. |
-| **DR-421 Upper Holds** | Trường “upper holds” của mỗi teaches at path có giá trị đúng khi bản ghi liên kết qua trường “upper” thỏa điều kiện “teaches holds”. |
-| **DR-422 Lower Holds** | Trường “lower holds” của mỗi teaches at path có giá trị đúng khi bản ghi liên kết qua trường “lower” thỏa điều kiện “attends holds”. |
-| **DR-423 Meets** | Mỗi teaches at path được đánh dấu là “meets” nếu tất cả các điều kiện sau đều đúng: middle là lower start và path start khác path end. |
-| **DR-424 Chain is on** | Trường “chain is on” của mỗi teaches at path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
-| **DR-425 Holds** | Mỗi teaches at path được đánh dấu là “holds” nếu tất cả các điều kiện sau đều đúng: cờ “meets” được bật, cờ “chain is on” được bật, cờ “upper holds” được bật và cờ “lower holds” được bật. |
-| **DR-426 Teaches At is in** | Trường “teaches at is in” của mỗi teaches at path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
-| **DR-427 Teaches At Holds** | Mỗi teaches at path được coi là thỏa điều kiện “teaches at holds” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và cờ “teaches at is in” được bật. |
-| **DR-428 Path Start Label** | Trường “path start label” của mỗi teaches at path là trường “subject label” của bản ghi liên kết qua trường “upper”. |
-| **DR-429 Middle Label** | Trường “middle label” của mỗi teaches at path là trường “object label” của bản ghi liên kết qua trường “upper”. |
-| **DR-430 Path End Label** | Trường “path end label” của mỗi teaches at path là trường “object label” của bản ghi liên kết qua trường “lower”. |
+| **DR-361 Count of Unsatisfiable Classes** | Trường “count of unsatisfiable classes” của mỗi reasoning được tính bằng 0. |
+| **DR-362 Name** | Trường “name” của mỗi is grandparent of paths được tính bằng path start label, tiếp theo là “ is grandparent of ”, tiếp theo là path end label, tiếp theo là “ through ”, tiếp theo là middle label. |
+| **DR-363 Path Start** | Trường “path start” của mỗi is grandparent of paths là trường “subject” của bản ghi liên kết qua trường “upper”. |
+| **DR-364 Middle** | Trường “middle” của mỗi is grandparent of paths là trường “object” của bản ghi liên kết qua trường “upper”. |
+| **DR-365 Lower Start** | Trường “lower start” của mỗi is grandparent of paths là trường “subject” của bản ghi liên kết qua trường “lower”. |
+| **DR-366 Path End** | Trường “path end” của mỗi is grandparent of paths là trường “object” của bản ghi liên kết qua trường “lower”. |
+| **DR-367 Upper Holds** | Trường “upper holds” của mỗi is grandparent of paths có giá trị đúng khi bản ghi liên kết qua trường “upper” là “parent of holds”. |
+| **DR-368 Lower Holds** | Trường “lower holds” của mỗi is grandparent of paths có giá trị đúng khi bản ghi liên kết qua trường “lower” là “parent of holds”. |
+| **DR-369 Meets** | Mỗi is grandparent of paths được đánh dấu là “meets” nếu tất cả các điều kiện sau đều đúng: middle là lower start và path start khác path end. |
+| **DR-370 Chain is on** | Trường “chain is on” của mỗi is grandparent of paths có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-371 Holds** | Mỗi is grandparent of paths được đánh dấu là “holds” nếu tất cả các điều kiện sau đều đúng: cờ “meets” được bật, cờ “chain is on” được bật, cờ “upper holds” được bật và cờ “lower holds” được bật. |
+| **DR-372 Is Grandparent of is in** | Trường “is grandparent of is in” của mỗi is grandparent of paths có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “grandparent of is in”. |
+| **DR-373 Is Grandparent of Holds** | Mỗi is grandparent of paths được coi là “grandparent of holds” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và cờ “grandparent of is in” được bật. |
+| **DR-374 Path Start Label** | Trường “path start label” của mỗi is grandparent of paths là trường “subject label” của bản ghi liên kết qua trường “upper”. |
+| **DR-375 Middle Label** | Trường “middle label” của mỗi is grandparent of paths là trường “object label” của bản ghi liên kết qua trường “upper”. |
+| **DR-376 Path End Label** | Trường “path end label” của mỗi is grandparent of paths là trường “object label” của bản ghi liên kết qua trường “lower”. |
+| **DR-377 Name** | Trường “name” của mỗi spouse home path được tính bằng path start label, tiếp theo là “ lives at their spouse's home ”, tiếp theo là path end label, tiếp theo là “ through ”, tiếp theo là middle label. |
+| **DR-378 Path Start** | Trường “path start” của mỗi spouse home path là trường “subject” của bản ghi liên kết qua trường “upper”. |
+| **DR-379 Middle** | Trường “middle” của mỗi spouse home path là trường “object” của bản ghi liên kết qua trường “upper”. |
+| **DR-380 Lower Start** | Trường “lower start” của mỗi spouse home path là trường “subject” của bản ghi liên kết qua trường “lower”. |
+| **DR-381 Path End** | Trường “path end” của mỗi spouse home path là trường “object” của bản ghi liên kết qua trường “lower”. |
+| **DR-382 Upper Holds** | Trường “upper holds” của mỗi spouse home path có giá trị đúng khi bản ghi liên kết qua trường “upper” là “spouse of holds”. |
+| **DR-383 Lower Holds** | Trường “lower holds” của mỗi spouse home path có giá trị đúng khi bản ghi liên kết qua trường “lower” có “home holds”. |
+| **DR-384 Meets** | Mỗi spouse home path được đánh dấu là “meets” nếu tất cả các điều kiện sau đều đúng: middle là lower start và path start khác path end. |
+| **DR-385 Chain is on** | Trường “chain is on” của mỗi spouse home path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-386 Start is Has No Home Stated** | Trường “start is has no home stated” của mỗi spouse home path có giá trị đúng khi bản ghi liên kết qua trường “path start” là “has no home stated”. |
+| **DR-387 Holds** | Mỗi spouse home path được đánh dấu là “holds” nếu tất cả các điều kiện sau đều đúng: cờ “meets” được bật, cờ “chain is on” được bật, cờ “upper holds” được bật, cờ “lower holds” được bật và cờ “start is has no home stated” được bật. |
+| **DR-388 Spouse Home is in** | Trường “spouse home is in” của mỗi spouse home path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
+| **DR-389 Spouse Home Holds** | Mỗi spouse home path được đánh dấu là “spouse home holds” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và cờ “spouse home is in” được bật. |
+| **DR-390 Keeps House At is in** | Trường “keeps house at is in” của mỗi spouse home path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
+| **DR-391 Subproperty is on** | Trường “subproperty is on” của mỗi spouse home path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-392 Keeps House At Holds** | Mỗi spouse home path được coi là thỏa điều kiện “keeps house at holds” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật, cờ “keeps house at is in” được bật, cờ “spouse home is in” được bật, cờ “subproperty is on” được bật và path start khác path end. |
+| **DR-393 Lives At is in** | Trường “lives at is in” của mỗi spouse home path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
+| **DR-394 Lives At Holds** | Mỗi spouse home path được coi là thỏa điều kiện “lives at holds” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật, cờ “keeps house at is in” được bật, cờ “lives at is in” được bật, cờ “spouse home is in” được bật, cờ “subproperty is on” được bật và path start khác path end. |
+| **DR-395 Path Start Label** | Trường “path start label” của mỗi spouse home path là trường “subject label” của bản ghi liên kết qua trường “upper”. |
+| **DR-396 Middle Label** | Trường “middle label” của mỗi spouse home path là trường “object label” của bản ghi liên kết qua trường “upper”. |
+| **DR-397 Path End Label** | Trường “path end label” của mỗi spouse home path là trường “object label” của bản ghi liên kết qua trường “lower”. |
+| **DR-398 Name** | Trường “name” của mỗi parent home path được tính bằng path start label, tiếp theo là “ lives at a parent's home ”, tiếp theo là path end label, tiếp theo là “ through ”, tiếp theo là middle label. |
+| **DR-399 Path Start** | Trường “path start” của mỗi parent home path là trường “object” của bản ghi liên kết qua trường “upper”. |
+| **DR-400 Middle** | Trường “middle” của mỗi parent home path là trường “subject” của bản ghi liên kết qua trường “upper”. |
+| **DR-401 Lower Start** | Trường “lower start” của mỗi parent home path là trường “subject” của bản ghi liên kết qua trường “lower”. |
+| **DR-402 Path End** | Trường “path end” của mỗi parent home path là trường “object” của bản ghi liên kết qua trường “lower”. |
+| **DR-403 Upper Holds** | Trường “upper holds” của mỗi parent home path có giá trị đúng khi bản ghi liên kết qua trường “upper” là “child of holds reversed”. |
+| **DR-404 Lower Holds** | Trường “lower holds” của mỗi parent home path có giá trị đúng khi bản ghi liên kết qua trường “lower” thỏa điều kiện “keeps house at holds”. |
+| **DR-405 Meets** | Mỗi parent home path được đánh dấu là “meets” nếu tất cả các điều kiện sau đều đúng: middle là lower start và path start khác path end. |
+| **DR-406 Chain is on** | Trường “chain is on” của mỗi parent home path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-407 Start is Child At Home** | Trường “start is child at home” của mỗi parent home path có giá trị đúng khi bản ghi liên kết qua trường “path start” là “child at home”. |
+| **DR-408 Holds** | Mỗi parent home path được đánh dấu là “holds” nếu tất cả các điều kiện sau đều đúng: cờ “meets” được bật, cờ “chain is on” được bật, cờ “upper holds” được bật, cờ “lower holds” được bật và cờ “start is child at home” được bật. |
+| **DR-409 Parent Home is in** | Trường “parent home is in” của mỗi parent home path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
+| **DR-410 Parent Home Holds** | Mỗi parent home path được đánh dấu là “parent home holds” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và cờ “parent home is in” được bật. |
+| **DR-411 Lives At is in** | Trường “lives at is in” của mỗi parent home path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
+| **DR-412 Subproperty is on** | Trường “subproperty is on” của mỗi parent home path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-413 Lives At Holds** | Mỗi parent home path được coi là thỏa điều kiện “lives at holds” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật, cờ “lives at is in” được bật, cờ “parent home is in” được bật, cờ “subproperty is on” được bật và path start khác path end. |
+| **DR-414 Path Start Label** | Trường “path start label” của mỗi parent home path là trường “object label” của bản ghi liên kết qua trường “upper”. |
+| **DR-415 Middle Label** | Trường “middle label” của mỗi parent home path là trường “subject label” của bản ghi liên kết qua trường “upper”. |
+| **DR-416 Path End Label** | Trường “path end label” của mỗi parent home path là trường “object label” của bản ghi liên kết qua trường “lower”. |
+| **DR-417 Name** | Trường “name” của mỗi teaches at path được tính bằng path start label, tiếp theo là “ teaches at ”, tiếp theo là path end label, tiếp theo là “ through ”, tiếp theo là middle label. |
+| **DR-418 Path Start** | Trường “path start” của mỗi teaches at path là trường “subject” của bản ghi liên kết qua trường “upper”. |
+| **DR-419 Middle** | Trường “middle” của mỗi teaches at path là trường “object” của bản ghi liên kết qua trường “upper”. |
+| **DR-420 Lower Start** | Trường “lower start” của mỗi teaches at path là trường “subject” của bản ghi liên kết qua trường “lower”. |
+| **DR-421 Path End** | Trường “path end” của mỗi teaches at path là trường “object” của bản ghi liên kết qua trường “lower”. |
+| **DR-422 Upper Holds** | Trường “upper holds” của mỗi teaches at path có giá trị đúng khi bản ghi liên kết qua trường “upper” thỏa điều kiện “teaches holds”. |
+| **DR-423 Lower Holds** | Trường “lower holds” của mỗi teaches at path có giá trị đúng khi bản ghi liên kết qua trường “lower” thỏa điều kiện “attends holds”. |
+| **DR-424 Meets** | Mỗi teaches at path được đánh dấu là “meets” nếu tất cả các điều kiện sau đều đúng: middle là lower start và path start khác path end. |
+| **DR-425 Chain is on** | Trường “chain is on” của mỗi teaches at path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “on”. |
+| **DR-426 Holds** | Mỗi teaches at path được đánh dấu là “holds” nếu tất cả các điều kiện sau đều đúng: cờ “meets” được bật, cờ “chain is on” được bật, cờ “upper holds” được bật và cờ “lower holds” được bật. |
+| **DR-427 Teaches At is in** | Trường “teaches at is in” của mỗi teaches at path có giá trị đúng khi bản ghi liên kết qua trường “reasoning” là “in”. |
+| **DR-428 Teaches At Holds** | Mỗi teaches at path được coi là thỏa điều kiện “teaches at holds” nếu tất cả các điều kiện sau đều đúng: cờ “holds” được bật và cờ “teaches at is in” được bật. |
+| **DR-429 Path Start Label** | Trường “path start label” của mỗi teaches at path là trường “subject label” của bản ghi liên kết qua trường “upper”. |
+| **DR-430 Middle Label** | Trường “middle label” của mỗi teaches at path là trường “object label” của bản ghi liên kết qua trường “upper”. |
+| **DR-431 Path End Label** | Trường “path end label” của mỗi teaches at path là trường “object label” của bản ghi liên kết qua trường “lower”. |
 
 ## 5 Truy vết đến lược đồ
 
@@ -1948,6 +1961,7 @@ cùng một logic mà bộ quy tắc lưu trữ, được viết cho người đ
 | **Reasoning.CountOfContradictions** | công thức | `IndividualsContradictionCount + IsParentOfLinksContradictionCount` |
 | **Reasoning.CountOfViolations** | công thức | `0` |
 | **Reasoning.IsConsistent** | công thức | `And(CountOfContradictions = 0, CountOfViolations = 0)` |
+| **Reasoning.CountOfUnsatisfiableClasses** | công thức | `0` |
 | **IsGrandparentOfPaths.Name** | công thức | `Concat(PathStartLabel, " is grandparent of ", PathEndLabel, " through ", MiddleLabel)` |
 | **IsGrandparentOfPaths.PathStart** | tra cứu | `Lookup(IsParentOfLinks.Subject via Upper)` |
 | **IsGrandparentOfPaths.Middle** | tra cứu | `Lookup(IsParentOfLinks.Object via Upper)` |

@@ -89,7 +89,7 @@
         "MetaKey": "type-namespaces",
         "ValueType": "object",
         "StringValue": null,
-        "JsonValue": "{\"Town\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/towns#\", \"prefix\": \"towns\"}, \"Administration\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/administration#\", \"prefix\": \"admin\"}, \"Process\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/process#\", \"prefix\": \"process\"}}",
+        "JsonValue": "{\"Town\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/towns#\", \"prefix\": \"towns\"}, \"Administration\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/administration#\", \"prefix\": \"admin\"}, \"Process\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/process#\", \"prefix\": \"process\"}, \"Garages\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/garages#\", \"prefix\": \"garages\"}, \"Pizza\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#\", \"prefix\": \"pizza\"}}",
         "Name": "type-namespaces"
       },
       {
@@ -1040,6 +1040,13 @@
         "Description": "For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals."
       },
       {
+        "name": "ClosedProperties",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "For an individual: the PropertyIds, separated by ', ', of the kinds of link whose facts stated of it are all it has (a closure: these are all of this pizza's toppings). An open world concludes \"only\" (a definition's AllValuesFrom) and \"none\" of an individual only where this is said; a link of such a kind that holds of it and that nobody stated is a contradiction. In OWL the individual is typed \"the property only to these\", the values stated. Blank: it may have more than is said. Blank for classes."
+      },
+      {
         "name": "PortraitName",
         "datatype": "string",
         "type": "lookup",
@@ -1156,6 +1163,7 @@
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "PortraitName": "Otto Miller",
         "PortraitPage": "world:bremen-musician-town",
         "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Belder%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbald%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%236b7a5a%26quot%3B%2C%26quot%3Bglasses%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f6e7db%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%236b7a5a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2029%20Q12.5%2021%2018.5%2019%20L18.5%2031%20Z%20M48.5%2029%20Q51.5%2021%2045.5%2019%20L45.5%2031%20Z%22%20fill%3D%22%23c9c9cf%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M21%2024.5%20h8%20M35%2024.5%20h8%22%20stroke%3D%22%23c9c9cf%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M22%2034.5%20q2%201.4%204%200%20M38%2034.5%20q2%201.4%204%200%22%20stroke%3D%22%2300000033%22%20stroke-width%3D%221%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%232b2b33%22%20stroke-width%3D%221.3%22%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Cpath%20d%3D%22M30.1%2030%20h3.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E",
@@ -1181,6 +1189,7 @@
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "PortraitName": "Martin Miller",
         "PortraitPage": "world:bremen-musician-town",
         "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bshort%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%235a3a22%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%233b6fb6%26quot%3B%2C%26quot%3Bbeard%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%233b6fb6%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M18.5%2033%20Q32%2054.5%2045.5%2033%20Q32%2043%2018.5%2033%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E",
@@ -1206,6 +1215,7 @@
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "PortraitName": "Clara Miller",
         "PortraitPage": "world:bremen-musician-town",
         "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbun%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%238a5a2b%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f6d3b3%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%23b65b8a%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2210.5%22%20r%3D%226%22%20fill%3D%22%238a5a2b%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%23b65b8a%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f6d3b3%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%238a5a2b%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E",
@@ -1231,6 +1241,7 @@
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "PortraitName": "Donny \"Donkey\" Miller",
         "PortraitPage": "world:bremen-musician-town",
         "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Bchild%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bshort%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%235a3a22%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%238f8a86%26quot%3B%2C%26quot%3Bears%26quot%3B%3A%26quot%3Bdonkey%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f6e7db%22%2F%3E%3Cpath%20d%3D%22M19%2018%20L13%20-2%20L25%2012%20Z%20M45%2018%20L51%20-2%20L39%2012%20Z%22%20fill%3D%22%238f8a86%22%2F%3E%3Cpath%20d%3D%22M19%2015%20L15.5%203%20L22.5%2012%20Z%20M45%2015%20L48.5%203%20L41.5%2012%20Z%22%20fill%3D%22%23e9c9c2%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2053%2026%2050%20L38%2050%20Q56%2053%2058%2064%20Z%22%20fill%3D%22%238f8a86%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2243%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2231%22%20r%3D%2217%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15%2028%20Q15%2011%2032%2012%20Q49%2011%2049%2028%20Q45%2020%2032%2020%20Q19%2020%2015%2028%20Z%22%20fill%3D%22%235a3a22%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M27%2040%20Q32%2044.5%2037%2040%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E",
@@ -1256,6 +1267,7 @@
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "PortraitName": "Dax \"Dog\" Bennett",
         "PortraitPage": "world:bremen-musician-town",
         "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Bchild%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bcurly%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%232b1d14%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23a56b43%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%23c98a2b%26quot%3B%2C%26quot%3Bears%26quot%3B%3A%26quot%3Bdog%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2053%2026%2050%20L38%2050%20Q56%2053%2058%2064%20Z%22%20fill%3D%22%23c98a2b%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2243%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23a56b43%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23a56b43%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23a56b43%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2231%22%20r%3D%2217%22%20fill%3D%22%23a56b43%22%2F%3E%3Cpath%20d%3D%22M16%2019%20Q6%2021%2010%2041%20Q16%2037%2018%2025%20Z%20M48%2019%20Q58%2021%2054%2041%20Q48%2037%2046%2025%20Z%22%20fill%3D%22%238a5a2b%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2218%22%20r%3D%226.5%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2216%22%20r%3D%226.5%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2218%22%20r%3D%226.5%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2216%22%20r%3D%226.5%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%2218%22%20r%3D%226.5%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2226%22%20r%3D%225%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2226%22%20r%3D%225%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2236%22%20rx%3D%222.4%22%20ry%3D%221.7%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M27%2040%20Q32%2044.5%2037%2040%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E",
@@ -1281,6 +1293,7 @@
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "PortraitName": "Cleo \"Cat\" Carter",
         "PortraitPage": "world:bremen-musician-town",
         "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Bchild%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Blong%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%231b1b1f%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23e9b98f%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%233a3a40%26quot%3B%2C%26quot%3Bears%26quot%3B%3A%26quot%3Bcat%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23dbe9f6%22%2F%3E%3Cpath%20d%3D%22M17%2020%20L16%204%20L29%2013%20Z%20M47%2020%20L48%204%20L35%2013%20Z%22%20fill%3D%22%233a3a40%22%2F%3E%3Cpath%20d%3D%22M19%2017%20L18.5%208%20L26%2013%20Z%20M45%2017%20L45.5%208%20L38%2013%20Z%22%20fill%3D%22%23f2a9b5%22%2F%3E%3Cpath%20d%3D%22M13%2029%20Q11%2053%2018%2057%20L46%2057%20Q53%2053%2051%2029%20Z%22%20fill%3D%22%231b1b1f%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2053%2026%2050%20L38%2050%20Q56%2053%2058%2064%20Z%22%20fill%3D%22%233a3a40%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2243%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23e9b98f%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23e9b98f%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23e9b98f%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2231%22%20r%3D%2217%22%20fill%3D%22%23e9b98f%22%2F%3E%3Cpath%20d%3D%22M15%2028%20Q15%2011%2032%2012%20Q49%2011%2049%2028%20Q45%2020%2032%2020%20Q19%2020%2015%2028%20Z%22%20fill%3D%22%231b1b1f%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M30.6%2035.5%20L33.4%2035.5%20L32%2037.4%20Z%22%20fill%3D%22%23f2a9b5%22%2F%3E%3Cpath%20d%3D%22M24%2037%20h-8%20M24%2039%20h-7%20M40%2037%20h8%20M40%2039%20h7%22%20stroke%3D%22%2322201f%22%20stroke-width%3D%22.6%22%2F%3E%3Cpath%20d%3D%22M27%2040%20Q32%2044.5%2037%2040%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E",
@@ -1306,6 +1319,7 @@
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "PortraitName": "Rory \"Rooster\" Carter",
         "PortraitPage": "world:bremen-musician-town",
         "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Bchild%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bspiky%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%23d8552b%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23c98d62%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%23b6423b%26quot%3B%2C%26quot%3Bears%26quot%3B%3A%26quot%3Brooster%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f6e7db%22%2F%3E%3Cpath%20d%3D%22M24%2014%20Q24%202%2029%209%20Q32%20-1%2035%209%20Q40%202%2040%2014%20Z%22%20fill%3D%22%23d83a2b%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2053%2026%2050%20L38%2050%20Q56%2053%2058%2064%20Z%22%20fill%3D%22%23b6423b%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2243%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23c98d62%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23c98d62%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23c98d62%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2231%22%20r%3D%2217%22%20fill%3D%22%23c98d62%22%2F%3E%3Cpath%20d%3D%22M15%2027%20L17%208%20L24%2017%20L27%206%20L32%2016%20L37%206%20L40%2017%20L47%208%20L49%2027%20Q32%2023%2015%2027%20Z%22%20fill%3D%22%23d8552b%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M29.5%2035%20L34.5%2035%20L32%2039%20Z%22%20fill%3D%22%23e8a52b%22%2F%3E%3Cpath%20d%3D%22M27%2040%20Q32%2044.5%2037%2040%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E",
@@ -1331,6 +1345,7 @@
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "PortraitName": "Diane Carter",
         "PortraitPage": "world:bremen-musician-town",
         "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbun%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%23c9953c%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23c98d62%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%232f8f9b%26quot%3B%2C%26quot%3Bglasses%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23dbe9f6%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2210.5%22%20r%3D%226%22%20fill%3D%22%23c9953c%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%232f8f9b%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23c98d62%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23c98d62%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23c98d62%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23c98d62%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%23c9953c%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%232b2b33%22%20stroke-width%3D%221.3%22%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Cpath%20d%3D%22M30.1%2030%20h3.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E",
@@ -1356,6 +1371,7 @@
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "PortraitName": "14 Old Mill Rd",
         "PortraitPage": "world:bremen-musician-town",
         "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8F%A0%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8F%A0%3C%2Ftext%3E%3C%2Fsvg%3E",
@@ -1381,6 +1397,7 @@
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "PortraitName": "12 Old Mill Rd",
         "PortraitPage": "world:bremen-musician-town",
         "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8F%A0%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8F%A0%3C%2Ftext%3E%3C%2Fsvg%3E",
@@ -1406,6 +1423,7 @@
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "PortraitName": "16 Old Mill Rd",
         "PortraitPage": "world:bremen-musician-town",
         "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8F%A0%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8F%A0%3C%2Ftext%3E%3C%2Fsvg%3E",
@@ -1431,6 +1449,7 @@
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "PortraitName": "3 Market Sq",
         "PortraitPage": "world:bremen-musician-town",
         "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8F%A0%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8F%A0%3C%2Ftext%3E%3C%2Fsvg%3E",
@@ -1456,6 +1475,7 @@
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "PortraitName": "Bremen Elementary",
         "PortraitPage": "world:bremen-musician-town",
         "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bbuilding%26quot%3B%3A%26quot%3Bschool%26quot%3B%2C%26quot%3Bcolor%26quot%3B%3A%26quot%3B%23b5651d%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23dbe9f6%22%2F%3E%3Crect%20y%3D%2252%22%20width%3D%2264%22%20height%3D%2212%22%20fill%3D%22%23b9d3a8%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%2222%22%20width%3D%2246%22%20height%3D%2231%22%20fill%3D%22%23b5651d%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%2218%22%20width%3D%2250%22%20height%3D%225%22%20fill%3D%22%2300000033%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%228%22%20fill%3D%22%23e9f4ff%22%2F%3E%3Crect%20x%3D%2223%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%228%22%20fill%3D%22%23e9f4ff%22%2F%3E%3Crect%20x%3D%2237%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%228%22%20fill%3D%22%23e9f4ff%22%2F%3E%3Crect%20x%3D%2246%22%20y%3D%2228%22%20width%3D%227%22%20height%3D%228%22%20fill%3D%22%23e9f4ff%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%2213%22%20fill%3D%22%235a3a22%22%2F%3E%3Cpath%20d%3D%22M32%2018%20V5%22%20stroke%3D%22%23555%22%20stroke-width%3D%221.4%22%2F%3E%3Cpath%20d%3D%22M32%205%20L42%208.5%20L32%2012%20Z%22%20fill%3D%22%23d83a2b%22%2F%3E%3C%2Fsvg%3E",
@@ -1481,6 +1501,7 @@
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "PortraitName": "Town Square Bandstand",
         "PortraitPage": "world:bremen-musician-town",
         "PortraitImage": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bbuilding%26quot%3B%3A%26quot%3Bhall%26quot%3B%2C%26quot%3Bcolor%26quot%3B%3A%26quot%3B%23e8dcc0%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23dbe9f6%22%2F%3E%3Crect%20y%3D%2252%22%20width%3D%2264%22%20height%3D%2212%22%20fill%3D%22%23b9d3a8%22%2F%3E%3Cpath%20d%3D%22M8%2026%20L32%2010%20L56%2026%20Z%22%20fill%3D%22%23e8dcc0%22%20stroke%3D%22%2300000022%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%2226%22%20width%3D%2242%22%20height%3D%2227%22%20fill%3D%22%23e8dcc0%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%2228%22%20width%3D%223.4%22%20height%3D%2224%22%20fill%3D%22%23ffffffaa%22%2F%3E%3Crect%20x%3D%2226%22%20y%3D%2228%22%20width%3D%223.4%22%20height%3D%2224%22%20fill%3D%22%23ffffffaa%22%2F%3E%3Crect%20x%3D%2235%22%20y%3D%2228%22%20width%3D%223.4%22%20height%3D%2224%22%20fill%3D%22%23ffffffaa%22%2F%3E%3Crect%20x%3D%2244%22%20y%3D%2228%22%20width%3D%223.4%22%20height%3D%2224%22%20fill%3D%22%23ffffffaa%22%2F%3E%3Crect%20x%3D%2228%22%20y%3D%2240%22%20width%3D%228%22%20height%3D%2213%22%20fill%3D%22%235a3a22%22%2F%3E%3C%2Fsvg%3E",
@@ -1506,6 +1527,7 @@
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "PortraitName": null,
         "PortraitPage": null,
         "PortraitImage": null,
@@ -1531,6 +1553,7 @@
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "PortraitName": null,
         "PortraitPage": null,
         "PortraitImage": null,
@@ -1556,6 +1579,7 @@
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "PortraitName": null,
         "PortraitPage": null,
         "PortraitImage": null,
@@ -1581,6 +1605,7 @@
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": "student",
+        "ClosedProperties": null,
         "PortraitName": null,
         "PortraitPage": null,
         "PortraitImage": null,
@@ -1606,6 +1631,7 @@
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "PortraitName": null,
         "PortraitPage": null,
         "PortraitImage": null,
@@ -1631,6 +1657,7 @@
         "IsCarried": true,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "PortraitName": null,
         "PortraitPage": null,
         "PortraitImage": null,
@@ -1656,6 +1683,7 @@
         "IsCarried": true,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "PortraitName": null,
         "PortraitPage": null,
         "PortraitImage": null,
@@ -3195,7 +3223,7 @@
     ]
   },
   "ClassDefinitions": {
-    "Description": "Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and three things OWL cannot say: MinCountFrom names the setting that holds the number, MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends), and CompareValue, CompareOp and CompareToValue compare a value of the member with a value of what the property links it to (too short to ride: riding a ride whose minimum height is more than one's height). The platform writes each row as a formula of the world's tables (the build step worldtables: ontology-to-rulebook with reasoning). A world may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the world with it before it is kept. No page and no engine holds a definition anywhere else.",
+    "Description": "Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and three things OWL cannot say: MinCountFrom names the setting that holds the number, MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends), and CompareValue, CompareOp and CompareToValue compare a value of the member with a value of what the property links it to (too short to ride: riding a ride whose minimum height is more than one's height). A row may also be a union (UnionOf), say that every value of the property is of a class (AllValuesFrom, concluded only of an individual whose links of the property are closed: Things.ClosedProperties), and say what a member is not (NotIn: proven not to be one in an open world, or, with IsClosedWorld, not concluded to be one over the facts in hand). The platform writes each row as a formula of the world's tables (the build step worldtables: ontology-to-rulebook with reasoning). A world may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the world with it before it is kept. No page and no engine holds a definition anywhere else.",
     "schema": [
       {
         "name": "ClassDefinitionId",
@@ -3315,7 +3343,21 @@
         "datatype": "string",
         "type": "raw",
         "nullable": true,
-        "Description": "The classes a member must NOT be of, comma-separated, as the world concludes them over the facts in hand (on the ride: still riding and none of TooShortToRide, TooTallToRide, NoStartTime). A closed-world reading (an open world concludes no absence), so a row that says this says IsClosedWorld too, and something a member IS (IntersectionOf or OnProperty); it is never written as OWL."
+        "Description": "The classes a member must NOT be of, comma-separated. With IsClosedWorld: not concluded to be one, over the facts in hand (on the ride: still riding and none of TooShortToRide, TooTallToRide, NoStartTime); never written as OWL. Without IsClosedWorld it is OWL's complement (owl:complementOf): a member is PROVEN not to be one (it is of a class disjoint with it, or what the class is defined as fails for certain: a non-vegetarian pizza has a topping that is a meat), never merely not known to be one; a class nothing could ever prove that of is refused. Either way the row says something a member IS too (IntersectionOf, UnionOf or OnProperty)."
+      },
+      {
+        "name": "UnionOf",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "The classes a member is of AT LEAST ONE of, comma-separated (owl:unionOf): a vegetarian topping is a cheese topping or a vegetable topping. With IntersectionOf and a restriction, if the row has them: a member meets all of it."
+      },
+      {
+        "name": "AllValuesFrom",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "The restriction is every value of a class (owl:allValuesFrom): every link of OnProperty the member has is to a member of this class (which may be a defined class): a vegetarian pizza has only vegetarian toppings. In an open world that is concluded of an individual only when its links of the property are closed (Things.ClosedProperties: the ones stated are all it has); one with no such link, closed, is a member. OnProperty is a kind of link, read its own way."
       },
       {
         "name": "SwitchField",
@@ -3380,6 +3422,8 @@
         "CompareOp": null,
         "CompareToValue": null,
         "NotIn": null,
+        "UnionOf": null,
+        "AllValuesFrom": null,
         "SwitchField": "BigSchoolIsOn",
         "Badge": "big",
         "PickGroup": "school",
@@ -3405,6 +3449,8 @@
         "CompareOp": null,
         "CompareToValue": null,
         "NotIn": null,
+        "UnionOf": null,
+        "AllValuesFrom": null,
         "SwitchField": "BigSchoolStudentIsOn",
         "Badge": "bus",
         "PickGroup": "school",
@@ -3430,6 +3476,8 @@
         "CompareOp": null,
         "CompareToValue": null,
         "NotIn": null,
+        "UnionOf": null,
+        "AllValuesFrom": null,
         "SwitchField": "EmptyBuildingIsOn",
         "Badge": "empty",
         "PickGroup": "school",
@@ -3455,6 +3503,8 @@
         "CompareOp": null,
         "CompareToValue": null,
         "NotIn": null,
+        "UnionOf": null,
+        "AllValuesFrom": null,
         "SwitchField": "HasNoHomeStatedIsOn",
         "Badge": null,
         "PickGroup": "home",
@@ -3480,6 +3530,8 @@
         "CompareOp": null,
         "CompareToValue": null,
         "NotIn": null,
+        "UnionOf": null,
+        "AllValuesFrom": null,
         "SwitchField": "NotAParentIsOn",
         "Badge": null,
         "PickGroup": "home",
@@ -3505,6 +3557,8 @@
         "CompareOp": null,
         "CompareToValue": null,
         "NotIn": null,
+        "UnionOf": null,
+        "AllValuesFrom": null,
         "SwitchField": "ChildAtHomeIsOn",
         "Badge": null,
         "PickGroup": "home",
@@ -3530,6 +3584,8 @@
         "CompareOp": null,
         "CompareToValue": null,
         "NotIn": null,
+        "UnionOf": null,
+        "AllValuesFrom": null,
         "SwitchField": null,
         "Badge": null,
         "PickGroup": "person",
@@ -297964,6 +298020,16 @@
         "Name": "world-in-Process"
       },
       {
+        "PageTextId": "world-in-Garages",
+        "Text": "in the garage",
+        "Name": "world-in-Garages"
+      },
+      {
+        "PageTextId": "world-in-Pizza",
+        "Text": "in the pizzeria",
+        "Name": "world-in-Pizza"
+      },
+      {
         "PageTextId": "worlds-facts",
         "Text": "{stated} facts stated",
         "Name": "worlds-facts"
@@ -299336,6 +299402,11 @@
         "WorldTextId": "check-disjoint-classes",
         "Text": "{name} is both a {a} and a {b}, which share no member",
         "Name": "check-disjoint-classes"
+      },
+      {
+        "WorldTextId": "check-closure",
+        "Text": "{name} {kind} {other}, which nobody stated: the {kind} facts stated of {name} were said to be all there are",
+        "Name": "check-closure"
       },
       {
         "WorldTextId": "concluded-tag",
@@ -303781,6 +303852,311 @@
         "WorldTextId": "street-unknowns-item",
         "Text": "Nothing is known about {name} yet. Click to say something about them.",
         "Name": "street-unknowns-item"
+      },
+      {
+        "WorldTextId": "pizzeria-title",
+        "Text": "The Pizzeria",
+        "Name": "pizzeria-title"
+      },
+      {
+        "WorldTextId": "pizzeria-lede",
+        "Text": "Every pizza from above. Drag a topping onto one, close its crust when those are all its toppings, and read what the world works out.",
+        "Name": "pizzeria-lede"
+      },
+      {
+        "WorldTextId": "pizzeria-none",
+        "Text": "{world} has no pizza, topping or base for the Pizzeria to draw. What it holds is listed at the side.",
+        "Name": "pizzeria-none"
+      },
+      {
+        "WorldTextId": "pizzeria-counter",
+        "Text": "On the counter",
+        "Name": "pizzeria-counter"
+      },
+      {
+        "WorldTextId": "pizzeria-new-pizza",
+        "Text": "A new pizza",
+        "Name": "pizzeria-new-pizza"
+      },
+      {
+        "WorldTextId": "pizzeria-new-thing",
+        "Text": "A new {class}",
+        "Name": "pizzeria-new-thing"
+      },
+      {
+        "WorldTextId": "pizzeria-new-thing-ask",
+        "Text": "What is the new {class} called?",
+        "Name": "pizzeria-new-thing-ask"
+      },
+      {
+        "WorldTextId": "pizzeria-no-base",
+        "Text": "No base stated",
+        "Name": "pizzeria-no-base"
+      },
+      {
+        "WorldTextId": "pizzeria-no-toppings",
+        "Text": "No toppings stated yet",
+        "Name": "pizzeria-no-toppings"
+      },
+      {
+        "WorldTextId": "pizzeria-add-topping",
+        "Text": "Topping",
+        "Name": "pizzeria-add-topping"
+      },
+      {
+        "WorldTextId": "pizzeria-choose-topping",
+        "Text": "Which topping goes on {pizza}?",
+        "Name": "pizzeria-choose-topping"
+      },
+      {
+        "WorldTextId": "pizzeria-set-base",
+        "Text": "Base",
+        "Name": "pizzeria-set-base"
+      },
+      {
+        "WorldTextId": "pizzeria-choose-base",
+        "Text": "Which base is {pizza} on?",
+        "Name": "pizzeria-choose-base"
+      },
+      {
+        "WorldTextId": "pizzeria-set-country",
+        "Text": "Origin",
+        "Name": "pizzeria-set-country"
+      },
+      {
+        "WorldTextId": "pizzeria-choose-country",
+        "Text": "Where does {pizza} come from?",
+        "Name": "pizzeria-choose-country"
+      },
+      {
+        "WorldTextId": "pizzeria-take-off",
+        "Text": "Take {topping} off {pizza}",
+        "Name": "pizzeria-take-off"
+      },
+      {
+        "WorldTextId": "pizzeria-concluded",
+        "Text": "Nobody stated this. The world works it out.",
+        "Name": "pizzeria-concluded"
+      },
+      {
+        "WorldTextId": "pizzeria-ingredients",
+        "Text": "Everything in it:",
+        "Name": "pizzeria-ingredients"
+      },
+      {
+        "WorldTextId": "pizzeria-price",
+        "Text": "{price}",
+        "Name": "pizzeria-price"
+      },
+      {
+        "WorldTextId": "pizzeria-crust-open",
+        "Text": "Crust open",
+        "Name": "pizzeria-crust-open"
+      },
+      {
+        "WorldTextId": "pizzeria-crust-closed",
+        "Text": "Crust closed",
+        "Name": "pizzeria-crust-closed"
+      },
+      {
+        "WorldTextId": "pizzeria-crust-open-why",
+        "Text": "Nobody has said these are all the toppings of {pizza}. It may have one the world has not been told about.",
+        "Name": "pizzeria-crust-open-why"
+      },
+      {
+        "WorldTextId": "pizzeria-crust-closed-why",
+        "Text": "These are all the toppings of {pizza}. The world can count on there being no other.",
+        "Name": "pizzeria-crust-closed-why"
+      },
+      {
+        "WorldTextId": "pizzeria-close",
+        "Text": "Close the crust",
+        "Name": "pizzeria-close"
+      },
+      {
+        "WorldTextId": "pizzeria-close-title",
+        "Text": "Say that these are all the toppings of {pizza}",
+        "Name": "pizzeria-close-title"
+      },
+      {
+        "WorldTextId": "pizzeria-open",
+        "Text": "Open the crust",
+        "Name": "pizzeria-open"
+      },
+      {
+        "WorldTextId": "pizzeria-open-title",
+        "Text": "Take back that these are all the toppings of {pizza}",
+        "Name": "pizzeria-open-title"
+      },
+      {
+        "WorldTextId": "pizzeria-veg-unknown",
+        "Text": "Vegetarian? Not known",
+        "Name": "pizzeria-veg-unknown"
+      },
+      {
+        "WorldTextId": "pizzeria-veg-unknown-why",
+        "Text": "No meat or fish is stated on {pizza}, and the world still cannot call it vegetarian: its crust is open, so it may have a topping nobody stated. Close the crust and the world can tell.",
+        "Name": "pizzeria-veg-unknown-why"
+      },
+      {
+        "WorldTextId": "pizzeria-oven",
+        "Text": "The oven",
+        "Name": "pizzeria-oven"
+      },
+      {
+        "WorldTextId": "pizzeria-oven-empty",
+        "Text": "Nothing is in the oven. Drag a pizza here, or press its oven button.",
+        "Name": "pizzeria-oven-empty"
+      },
+      {
+        "WorldTextId": "pizzeria-oven-unknown",
+        "Text": "Went in at {time}. When it is ready is not known.",
+        "Name": "pizzeria-oven-unknown"
+      },
+      {
+        "WorldTextId": "pizzeria-bake",
+        "Text": "Into the oven",
+        "Name": "pizzeria-bake"
+      },
+      {
+        "WorldTextId": "pizzeria-bake-title",
+        "Text": "Say that {pizza} went into the oven at {time}",
+        "Name": "pizzeria-bake-title"
+      },
+      {
+        "WorldTextId": "pizzeria-baking",
+        "Text": "Ready at {time}, {left} to go",
+        "Name": "pizzeria-baking"
+      },
+      {
+        "WorldTextId": "pizzeria-baked",
+        "Text": "Baked since {time}",
+        "Name": "pizzeria-baked"
+      },
+      {
+        "WorldTextId": "pizzeria-take-out",
+        "Text": "Take out",
+        "Name": "pizzeria-take-out"
+      },
+      {
+        "WorldTextId": "pizzeria-take-out-title",
+        "Text": "Take back that {pizza} went into the oven",
+        "Name": "pizzeria-take-out-title"
+      },
+      {
+        "WorldTextId": "pizzeria-tray",
+        "Text": "Toppings",
+        "Name": "pizzeria-tray"
+      },
+      {
+        "WorldTextId": "pizzeria-tray-hint",
+        "Text": "Each topping sits in the tub of its class. Drag one onto a pizza, or into another tub to say it is of that class too.",
+        "Name": "pizzeria-tray-hint"
+      },
+      {
+        "WorldTextId": "pizzeria-tub-empty",
+        "Text": "none yet",
+        "Name": "pizzeria-tub-empty"
+      },
+      {
+        "WorldTextId": "pizzeria-disjoint",
+        "Text": "Shares no member with: {classes}",
+        "Name": "pizzeria-disjoint"
+      },
+      {
+        "WorldTextId": "pizzeria-stated-member",
+        "Text": "{name} is stated to be a {class}",
+        "Name": "pizzeria-stated-member"
+      },
+      {
+        "WorldTextId": "pizzeria-concluded-member",
+        "Text": "The world works out that {name} is a {class}",
+        "Name": "pizzeria-concluded-member"
+      },
+      {
+        "WorldTextId": "pizzeria-bases",
+        "Text": "Bases",
+        "Name": "pizzeria-bases"
+      },
+      {
+        "WorldTextId": "pizzeria-base-minutes",
+        "Text": "{minutes} min",
+        "Name": "pizzeria-base-minutes"
+      },
+      {
+        "WorldTextId": "pizzeria-rack",
+        "Text": "Spiciness",
+        "Name": "pizzeria-rack"
+      },
+      {
+        "WorldTextId": "pizzeria-rack-hint",
+        "Text": "A topping has one of these. Drag a level onto a topping.",
+        "Name": "pizzeria-rack-hint"
+      },
+      {
+        "WorldTextId": "pizzeria-countries",
+        "Text": "Countries",
+        "Name": "pizzeria-countries"
+      },
+      {
+        "WorldTextId": "pizzeria-cold",
+        "Text": "Cold case",
+        "Name": "pizzeria-cold"
+      },
+      {
+        "WorldTextId": "pizzeria-cold-hint",
+        "Text": "No pizza. See what the world says when a topping lands on it.",
+        "Name": "pizzeria-cold-hint"
+      },
+      {
+        "WorldTextId": "pizzeria-clash",
+        "Text": "{name} cannot be a {a} and a {b} at once: the two classes share no member.",
+        "Name": "pizzeria-clash"
+      },
+      {
+        "WorldTextId": "pizzeria-clash-one",
+        "Text": "The world contradicts itself",
+        "Name": "pizzeria-clash-one"
+      },
+      {
+        "WorldTextId": "pizzeria-clash-many",
+        "Text": "The world contradicts itself in {count} places",
+        "Name": "pizzeria-clash-many"
+      },
+      {
+        "WorldTextId": "pizzeria-clash-how",
+        "Text": "Take back one of the facts that led here, or use Undo.",
+        "Name": "pizzeria-clash-how"
+      },
+      {
+        "WorldTextId": "pizzeria-drop-already",
+        "Text": "{fact} is stated already",
+        "Name": "pizzeria-drop-already"
+      },
+      {
+        "WorldTextId": "pizzeria-carried",
+        "Text": "Not drawn here",
+        "Name": "pizzeria-carried"
+      },
+      {
+        "WorldTextId": "pizzeria-carried-title",
+        "Text": "In the world, and of no kind the Pizzeria draws",
+        "Name": "pizzeria-carried-title"
+      },
+      {
+        "WorldTextId": "pizzeria-carried-item",
+        "Text": "{name}: open the card",
+        "Name": "pizzeria-carried-item"
+      },
+      {
+        "WorldTextId": "pizzeria-carried-kinds",
+        "Text": "Kinds of fact not drawn",
+        "Name": "pizzeria-carried-kinds"
+      },
+      {
+        "WorldTextId": "pizzeria-carried-kinds-title",
+        "Text": "Kinds of fact the world holds that the Pizzeria has no drawing for, with how many of each",
+        "Name": "pizzeria-carried-kinds-title"
       }
     ]
   },
@@ -304810,7 +305186,7 @@
         "IsDefault": false,
         "IsRandom": false,
         "SortOrder": 2,
-        "WorldType": "Town",
+        "WorldType": "Garages",
         "Name": "Rosa's Garage"
       },
       {
@@ -304898,7 +305274,7 @@
         "IsDefault": false,
         "IsRandom": false,
         "SortOrder": 8,
-        "WorldType": "Town",
+        "WorldType": "Garages",
         "Name": "Ann's Brakes"
       },
       {
@@ -304911,6 +305287,28 @@
         "SortOrder": 0,
         "WorldType": "Town",
         "Name": "Four Generations"
+      },
+      {
+        "WorldTemplateId": "open-crust",
+        "Label": "The Open Crust",
+        "Description": "A small pizzeria: two pizzas, four toppings, two bases and a sundae. What is on each pizza is stated; that one is cheesy, meaty, spicy or interesting is worked out, and the margherita is not called vegetarian until its crust is closed. Shown on the Pizzeria, and on every other visualizer with what it cannot draw carried.",
+        "File": "open-crust.world.json",
+        "IsDefault": false,
+        "IsRandom": false,
+        "SortOrder": -2,
+        "WorldType": "Pizza",
+        "Name": "The Open Crust"
+      },
+      {
+        "WorldTemplateId": "open-crust-menu",
+        "Label": "The Open Crust, the whole menu",
+        "Description": "The same pizzeria on a full evening: eight pizzas, eighteen toppings in their classes, two countries, and a plain crust that is vegetarian with nothing on it. 34 individuals, so the world is reasoned from its tables. Shown on the Pizzeria, and on every other visualizer with what it cannot draw carried.",
+        "File": "open-crust-menu.world.json",
+        "IsDefault": false,
+        "IsRandom": false,
+        "SortOrder": -1,
+        "WorldType": "Pizza",
+        "Name": "The Open Crust, the whole menu"
       }
     ]
   },

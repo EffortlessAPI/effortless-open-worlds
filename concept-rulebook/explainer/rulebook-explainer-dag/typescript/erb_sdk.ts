@@ -176,6 +176,8 @@ export interface ThingsRow {
   is_out_of_ontology: boolean | null;
   /** For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals. */
   badge: string | null;
+  /** For an individual: the PropertyIds, separated by ', ', of the kinds of link whose facts stated of it are all it has (a closure: these are all of this pizza's toppings). An open world concludes "only" (a definition's AllValuesFrom) and "none" of an individual only where this is said; a link of such a kind that holds of it and that nobody stated is a contradiction. In OWL the individual is typed "the property only to these", the values stated. Blank: it may have more than is said. Blank for classes. */
+  closed_properties: string | null;
   _erb_errors?: Record<string, string>;
 }
 
@@ -189,6 +191,7 @@ const thingsFieldTypes: Record<string, FieldType> = {
   is_carried: "*bool",
   is_out_of_ontology: "*bool",
   badge: "*string",
+  closed_properties: "*string",
 };
 
 /** Computes every calculated field of the row in dependency order. */
@@ -1074,6 +1077,8 @@ export interface ERBTablesRow {
   is_out_of_ontology: boolean | null;
   /** For a class: For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals. */
   badge: string | null;
+  /** For a class: For an individual: the PropertyIds, separated by ', ', of the kinds of link whose facts stated of it are all it has (a closure: these are all of this pizza's toppings). An open world concludes "only" (a definition's AllValuesFrom) and "none" of an individual only where this is said; a link of such a kind that holds of it and that nobody stated is a contradiction. In OWL the individual is typed "the property only to these", the values stated. Blank: it may have more than is said. Blank for classes. */
+  closed_properties: string | null;
   /** For a property: Offered in the page's Add fact form. */
   is_user_addable: boolean | null;
   /** For a property: The symmetric rule makes this link true in both directions. */
@@ -1129,6 +1134,7 @@ const eRBTablesFieldTypes: Record<string, FieldType> = {
   is_carried: "*bool",
   is_out_of_ontology: "*bool",
   badge: "*string",
+  closed_properties: "*string",
   is_user_addable: "*bool",
   is_symmetric: "*bool",
   is_transitive: "*bool",
@@ -1286,8 +1292,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "Things", file: "things", rulebookRows: 14, fields: thingsFieldTypes,
-    columns: { thing_id: "ThingId", label: "Label", sort_order: "SortOrder", portrait: "Portrait", sub_class_of: "SubClassOf", disjoint_with: "DisjointWith", is_carried: "IsCarried", is_out_of_ontology: "IsOutOfOntology", badge: "Badge" },
-    stored: ["thing_id", "label", "sort_order", "portrait", "sub_class_of", "disjoint_with", "is_carried", "is_out_of_ontology", "badge"],
+    columns: { thing_id: "ThingId", label: "Label", sort_order: "SortOrder", portrait: "Portrait", sub_class_of: "SubClassOf", disjoint_with: "DisjointWith", is_carried: "IsCarried", is_out_of_ontology: "IsOutOfOntology", badge: "Badge", closed_properties: "ClosedProperties" },
+    stored: ["thing_id", "label", "sort_order", "portrait", "sub_class_of", "disjoint_with", "is_carried", "is_out_of_ontology", "badge", "closed_properties"],
     compute: (row: any) => computeThings(row as ThingsRow),
     calcs: [],
     lookups: [],
@@ -1469,13 +1475,13 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "ERBTables", file: "erb_tables", rulebookRows: 28, fields: eRBTablesFieldTypes,
-    columns: { erb_table_id: "ERBTableId", table_name: "TableName", description: "Description", is_meta_table: "IsMetaTable", is_tenant_scoped: "IsTenantScoped", tenant_parent_table: "TenantParentTable", tenant_parent_field: "TenantParentField", sort_order: "SortOrder", label: "Label", portrait: "Portrait", sub_class_of: "SubClassOf", disjoint_with: "DisjointWith", is_carried: "IsCarried", is_out_of_ontology: "IsOutOfOntology", badge: "Badge", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", pick_group: "PickGroup", inverse_wording: "InverseWording", lineage: "Lineage", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", value_formula: "ValueFormula", is_a_working: "IsAWorking", inverse_of: "InverseOf", sub_property_of: "SubPropertyOf", chain_first: "ChainFirst", chain_second: "ChainSecond", chain_from: "ChainFrom" },
-    stored: ["erb_table_id", "table_name", "description", "is_meta_table", "is_tenant_scoped", "tenant_parent_table", "tenant_parent_field", "sort_order", "label", "portrait", "sub_class_of", "disjoint_with", "is_carried", "is_out_of_ontology", "badge", "is_user_addable", "is_symmetric", "is_transitive", "pick_group", "inverse_wording", "lineage", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "value_formula", "is_a_working", "inverse_of", "sub_property_of", "chain_first", "chain_second", "chain_from"],
+    columns: { erb_table_id: "ERBTableId", table_name: "TableName", description: "Description", is_meta_table: "IsMetaTable", is_tenant_scoped: "IsTenantScoped", tenant_parent_table: "TenantParentTable", tenant_parent_field: "TenantParentField", sort_order: "SortOrder", label: "Label", portrait: "Portrait", sub_class_of: "SubClassOf", disjoint_with: "DisjointWith", is_carried: "IsCarried", is_out_of_ontology: "IsOutOfOntology", badge: "Badge", closed_properties: "ClosedProperties", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", pick_group: "PickGroup", inverse_wording: "InverseWording", lineage: "Lineage", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", value_formula: "ValueFormula", is_a_working: "IsAWorking", inverse_of: "InverseOf", sub_property_of: "SubPropertyOf", chain_first: "ChainFirst", chain_second: "ChainSecond", chain_from: "ChainFrom" },
+    stored: ["erb_table_id", "table_name", "description", "is_meta_table", "is_tenant_scoped", "tenant_parent_table", "tenant_parent_field", "sort_order", "label", "portrait", "sub_class_of", "disjoint_with", "is_carried", "is_out_of_ontology", "badge", "closed_properties", "is_user_addable", "is_symmetric", "is_transitive", "pick_group", "inverse_wording", "lineage", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "value_formula", "is_a_working", "inverse_of", "sub_property_of", "chain_first", "chain_second", "chain_from"],
     compute: (row: any) => computeERBTables(row as ERBTablesRow),
     calcs: [],
     lookups: [],
     aggregations: [] },
-  { name: "ERBFields", file: "erb_fields", rulebookRows: 156, fields: eRBFieldsFieldTypes,
+  { name: "ERBFields", file: "erb_fields", rulebookRows: 158, fields: eRBFieldsFieldTypes,
     columns: { erb_field_id: "ERBFieldId", erb_table: "ERBTable", field_name: "FieldName", field_type: "FieldType", datatype: "Datatype", is_primary_key: "IsPrimaryKey", description: "Description", label: "Label", is_user_addable: "IsUserAddable", is_symmetric: "IsSymmetric", is_transitive: "IsTransitive", is_out_of_ontology: "IsOutOfOntology", is_carried: "IsCarried", pick_group: "PickGroup", inverse_wording: "InverseWording", lineage: "Lineage", sort_order: "SortOrder", value_node_label: "ValueNodeLabel", current_value_wording: "CurrentValueWording", input_name: "InputName", record_kind: "RecordKind", record_order: "RecordOrder", value_formula: "ValueFormula", is_a_working: "IsAWorking", inverse_of: "InverseOf", sub_property_of: "SubPropertyOf", chain_first: "ChainFirst", chain_second: "ChainSecond", disjoint_with: "DisjointWith", chain_from: "ChainFrom" },
     stored: ["erb_field_id", "erb_table", "field_name", "field_type", "datatype", "is_primary_key", "description", "label", "is_user_addable", "is_symmetric", "is_transitive", "is_out_of_ontology", "is_carried", "pick_group", "inverse_wording", "lineage", "sort_order", "value_node_label", "current_value_wording", "input_name", "record_kind", "record_order", "value_formula", "is_a_working", "inverse_of", "sub_property_of", "chain_first", "chain_second", "disjoint_with", "chain_from"],
     compute: (row: any) => computeERBFields(row as ERBFieldsRow),

@@ -866,13 +866,14 @@ _ƒ menandai kolom terhitung._
 | Count of Contradictions | Dihitung sebagai individuals contradiction count ditambah is parent of links contradiction count. | _How many times two disjoint properties, or two disjoint classes, both hold._ |
 | Count of Violations | Dihitung sebagai 0. | _How many times an irreflexive property holds of a thing and itself, or an asymmetric one both ways._ |
 | Is Consistent | Bernilai benar jika semua kondisi berikut terpenuhi: count of contradictions adalah 0 dan count of violations adalah 0. | _TRUE when nothing that must not hold does._ |
+| Count of Unsatisfiable Classes | Dihitung sebagai 0. | _How many classes can have no member (each a kind of two disjoint classes)._ |
 
 <details open>
 <summary>Contoh data</summary>
 
-| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Keeps House At is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Keeps House At Links Conclusion Count ƒ | Keeps House At Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T21:38:02+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 48 | 0 | 0 | true |
+| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Keeps House At is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Keeps House At Links Conclusion Count ƒ | Keeps House At Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Unsatisfiable Classes ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-26T00:08:43+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 48 | 0 | 0 | true | 0 |
 
 _ƒ menandai kolom terhitung._
 
@@ -1040,7 +1041,7 @@ _ƒ menandai kolom terhitung._
 | Istilah | Deskripsi | Catatan Naratif |
 |------|-------------|-------------------|
 | **ERB Check Source** | Where each thing that must not hold is reported: the contract for whoever lists them. | — |
-| Kind | Atribut terdefinisi. | _disjoint, disjoint-classes, irreflexive or asymmetric._ |
+| Kind | Atribut terdefinisi. | _disjoint, disjoint-classes, closure, irreflexive or asymmetric._ |
 | Terms | Atribut terdefinisi. | _The property, the two properties or the two classes the check is about._ |
 | Table Name | Atribut terdefinisi. | _The table whose rows can fail it._ |
 | Subject Field | Atribut terdefinisi. | _The field holding the first individual._ |
@@ -1056,6 +1057,15 @@ _ƒ menandai kolom terhitung._
 | disjoint-classes | House, Person | Individuals | IndividualId | — | IsHouseAndPerson |
 
 </details>
+
+| Istilah | Deskripsi | Catatan Naratif |
+|------|-------------|-------------------|
+| **ERB Class Check** | What the tables say of a class beyond its members: that it can have no member, and who is proven not to be one (an open world keeps that apart from not being known to be one). The contract for whoever lists either. | — |
+| Kind | Atribut terdefinisi. | _unsatisfiable: the class can have no member (a field of the one row of Reasoning). proven-not: who is PROVEN not to be a member (a field of Individuals; blank where it is merely not known)._ |
+| Class | Atribut terdefinisi. | _The class._ |
+| Terms | Atribut terdefinisi. | _unsatisfiable: the disjoint classes it is a kind of, two by two._ |
+| Table Name | Atribut terdefinisi. | _The table whose rows say it._ |
+| Flag Field | Atribut terdefinisi. | _The yes/no field that is TRUE on a row that says it._ |
 
 | Istilah | Deskripsi | Catatan Naratif |
 |------|-------------|-------------------|
@@ -1080,16 +1090,18 @@ _ƒ menandai kolom terhitung._
 | Compare Value | Atribut terdefinisi. | _A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end._ |
 | Compare Op | Atribut terdefinisi. | _How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values._ |
 | Compare to Value | Atribut terdefinisi. | _A value property of the individual at the property's other end (minHeight)._ |
-| Not in | Atribut terdefinisi. | _The classes a member is concluded NOT to be of, over the facts in hand (comma-separated; closed world only)._ |
+| Not in | Atribut terdefinisi. | _The classes a member is NOT of (comma-separated). With IsClosedWorld: not concluded to be one, over the facts in hand. Without: PROVEN not to be one (OWL's complement)._ |
+| Union of | Atribut terdefinisi. | _The classes a member is of at least one of (comma-separated)._ |
+| All Values From | Atribut terdefinisi. | _The class EVERY value of the property must be of; concluded only of an individual whose values of the property are closed._ |
 
 <details open>
 <summary>Contoh data</summary>
 
-| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Compare Value | Compare Op | Compare to Value | Not in |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — | — | — | — | — |
-| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — | — | — | — | — |
-| Empty building | Building | attends | true | — | — | — | — | — | 0 | true | — | — | — | — |
+| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Compare Value | Compare Op | Compare to Value | Not in | Union of | All Values From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — | — | — | — | — | — | — |
+| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — | — | — | — | — | — | — |
+| Empty building | Building | attends | true | — | — | — | — | — | 0 | true | — | — | — | — | — | — |
 
 </details>
 
@@ -1510,76 +1522,77 @@ tetapi kaku — isyarat untuk penyuntingan ulang yang opsional, bukan suatu caca
 | **DR-358 Count of Contradictions** | Untuk setiap reasoning, count of contradictions dihitung sebagai individuals contradiction count ditambah is parent of links contradiction count. |
 | **DR-359 Count of Violations** | Untuk setiap reasoning, count of violations dihitung sebagai 0. |
 | **DR-360 Is Consistent** | Setiap reasoning dianggap “consistent” jika semua kondisi berikut terpenuhi: count of contradictions adalah 0 dan count of violations adalah 0. |
-| **DR-361 Name** | Untuk setiap is grandparent of paths, name dihitung sebagai path start label, diikuti “ is grandparent of ”, diikuti path end label, diikuti “ through ”, diikuti middle label. |
-| **DR-362 Path Start** | Untuk setiap is grandparent of paths, path start adalah subject dari upper yang tertaut pada is grandparent of paths tersebut. |
-| **DR-363 Middle** | Untuk setiap is grandparent of paths, middle adalah object dari upper yang tertaut pada is grandparent of paths tersebut. |
-| **DR-364 Lower Start** | Untuk setiap is grandparent of paths, lower start adalah subject dari lower yang tertaut pada is grandparent of paths tersebut. |
-| **DR-365 Path End** | Untuk setiap is grandparent of paths, path end adalah object dari lower yang tertaut pada is grandparent of paths tersebut. |
-| **DR-366 Upper Holds** | Untuk setiap is grandparent of paths, upper holds bernilai benar jika upper yang tertaut pada is grandparent of paths tersebut tergolong “parent of holds”. |
-| **DR-367 Lower Holds** | Untuk setiap is grandparent of paths, lower holds bernilai benar jika lower yang tertaut pada is grandparent of paths tersebut tergolong “parent of holds”. |
-| **DR-368 Meets** | Setiap is grandparent of paths dianggap memenuhi kondisi “meets” jika semua kondisi berikut terpenuhi: middle adalah lower start dan path start bukan path end. |
-| **DR-369 Chain is on** | Untuk setiap is grandparent of paths, chain is on bernilai benar jika reasoning yang tertaut pada is grandparent of paths tersebut tergolong “on”. |
-| **DR-370 Holds** | Setiap is grandparent of paths dianggap memenuhi kondisi “holds” jika semua kondisi berikut terpenuhi: penanda “meets” aktif, penanda “chain is on” aktif, penanda “upper holds” aktif, dan penanda “lower holds” aktif. |
-| **DR-371 Is Grandparent of is in** | Untuk setiap is grandparent of paths, is grandparent of is in bernilai benar jika reasoning yang tertaut pada is grandparent of paths tersebut tergolong “grandparent of is in”. |
-| **DR-372 Is Grandparent of Holds** | Setiap is grandparent of paths dianggap “grandparent of holds” jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan penanda “grandparent of is in” aktif. |
-| **DR-373 Path Start Label** | Untuk setiap is grandparent of paths, path start label adalah subject label dari upper yang tertaut pada is grandparent of paths tersebut. |
-| **DR-374 Middle Label** | Untuk setiap is grandparent of paths, middle label adalah object label dari upper yang tertaut pada is grandparent of paths tersebut. |
-| **DR-375 Path End Label** | Untuk setiap is grandparent of paths, path end label adalah object label dari lower yang tertaut pada is grandparent of paths tersebut. |
-| **DR-376 Name** | Untuk setiap spouse home path, name dihitung sebagai path start label, diikuti “ lives at their spouse's home ”, diikuti path end label, diikuti “ through ”, diikuti middle label. |
-| **DR-377 Path Start** | Untuk setiap spouse home path, path start adalah subject dari upper yang tertaut pada spouse home path tersebut. |
-| **DR-378 Middle** | Untuk setiap spouse home path, middle adalah object dari upper yang tertaut pada spouse home path tersebut. |
-| **DR-379 Lower Start** | Untuk setiap spouse home path, lower start adalah subject dari lower yang tertaut pada spouse home path tersebut. |
-| **DR-380 Path End** | Untuk setiap spouse home path, path end adalah object dari lower yang tertaut pada spouse home path tersebut. |
-| **DR-381 Upper Holds** | Untuk setiap spouse home path, upper holds bernilai benar jika upper yang tertaut pada spouse home path tersebut tergolong “spouse of holds”. |
-| **DR-382 Lower Holds** | Untuk setiap spouse home path, lower holds bernilai benar jika lower yang tertaut pada spouse home path tersebut memiliki “home holds”. |
-| **DR-383 Meets** | Setiap spouse home path dianggap memenuhi kondisi “meets” jika semua kondisi berikut terpenuhi: middle adalah lower start dan path start bukan path end. |
-| **DR-384 Chain is on** | Untuk setiap spouse home path, chain is on bernilai benar jika reasoning yang tertaut pada spouse home path tersebut tergolong “on”. |
-| **DR-385 Start is Has No Home Stated** | Untuk setiap spouse home path, start is has no home stated bernilai benar jika path start yang tertaut pada spouse home path tersebut tergolong “has no home stated”. |
-| **DR-386 Holds** | Setiap spouse home path dianggap memenuhi kondisi “holds” jika semua kondisi berikut terpenuhi: penanda “meets” aktif, penanda “chain is on” aktif, penanda “upper holds” aktif, penanda “lower holds” aktif, dan penanda “start is has no home stated” aktif. |
-| **DR-387 Spouse Home is in** | Untuk setiap spouse home path, spouse home is in bernilai benar jika reasoning yang tertaut pada spouse home path tersebut tergolong “in”. |
-| **DR-388 Spouse Home Holds** | Setiap spouse home path ditandai sebagai “spouse home holds” jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan penanda “spouse home is in” aktif. |
-| **DR-389 Keeps House At is in** | Untuk setiap spouse home path, keeps house at is in bernilai benar jika reasoning yang tertaut pada spouse home path tersebut tergolong “in”. |
-| **DR-390 Subproperty is on** | Untuk setiap spouse home path, subproperty is on bernilai benar jika reasoning yang tertaut pada spouse home path tersebut tergolong “on”. |
-| **DR-391 Keeps House At Holds** | Setiap spouse home path dianggap memenuhi kondisi “keeps house at holds” jika semua kondisi berikut terpenuhi: penanda “holds” aktif, penanda “keeps house at is in” aktif, penanda “spouse home is in” aktif, penanda “subproperty is on” aktif, dan path start bukan path end. |
-| **DR-392 Lives At is in** | Untuk setiap spouse home path, lives at is in bernilai benar jika reasoning yang tertaut pada spouse home path tersebut tergolong “in”. |
-| **DR-393 Lives At Holds** | Setiap spouse home path dianggap memenuhi kondisi “lives at holds” jika semua kondisi berikut terpenuhi: penanda “holds” aktif, penanda “keeps house at is in” aktif, penanda “lives at is in” aktif, penanda “spouse home is in” aktif, penanda “subproperty is on” aktif, dan path start bukan path end. |
-| **DR-394 Path Start Label** | Untuk setiap spouse home path, path start label adalah subject label dari upper yang tertaut pada spouse home path tersebut. |
-| **DR-395 Middle Label** | Untuk setiap spouse home path, middle label adalah object label dari upper yang tertaut pada spouse home path tersebut. |
-| **DR-396 Path End Label** | Untuk setiap spouse home path, path end label adalah object label dari lower yang tertaut pada spouse home path tersebut. |
-| **DR-397 Name** | Untuk setiap parent home path, name dihitung sebagai path start label, diikuti “ lives at a parent's home ”, diikuti path end label, diikuti “ through ”, diikuti middle label. |
-| **DR-398 Path Start** | Untuk setiap parent home path, path start adalah object dari upper yang tertaut pada parent home path tersebut. |
-| **DR-399 Middle** | Untuk setiap parent home path, middle adalah subject dari upper yang tertaut pada parent home path tersebut. |
-| **DR-400 Lower Start** | Untuk setiap parent home path, lower start adalah subject dari lower yang tertaut pada parent home path tersebut. |
-| **DR-401 Path End** | Untuk setiap parent home path, path end adalah object dari lower yang tertaut pada parent home path tersebut. |
-| **DR-402 Upper Holds** | Untuk setiap parent home path, upper holds bernilai benar jika upper yang tertaut pada parent home path tersebut tergolong “child of holds reversed”. |
-| **DR-403 Lower Holds** | Untuk setiap parent home path, lower holds bernilai benar jika lower yang tertaut pada parent home path tersebut memenuhi kondisi “keeps house at holds”. |
-| **DR-404 Meets** | Setiap parent home path dianggap memenuhi kondisi “meets” jika semua kondisi berikut terpenuhi: middle adalah lower start dan path start bukan path end. |
-| **DR-405 Chain is on** | Untuk setiap parent home path, chain is on bernilai benar jika reasoning yang tertaut pada parent home path tersebut tergolong “on”. |
-| **DR-406 Start is Child At Home** | Untuk setiap parent home path, start is child at home bernilai benar jika path start yang tertaut pada parent home path tersebut tergolong “child at home”. |
-| **DR-407 Holds** | Setiap parent home path dianggap memenuhi kondisi “holds” jika semua kondisi berikut terpenuhi: penanda “meets” aktif, penanda “chain is on” aktif, penanda “upper holds” aktif, penanda “lower holds” aktif, dan penanda “start is child at home” aktif. |
-| **DR-408 Parent Home is in** | Untuk setiap parent home path, parent home is in bernilai benar jika reasoning yang tertaut pada parent home path tersebut tergolong “in”. |
-| **DR-409 Parent Home Holds** | Setiap parent home path ditandai sebagai “parent home holds” jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan penanda “parent home is in” aktif. |
-| **DR-410 Lives At is in** | Untuk setiap parent home path, lives at is in bernilai benar jika reasoning yang tertaut pada parent home path tersebut tergolong “in”. |
-| **DR-411 Subproperty is on** | Untuk setiap parent home path, subproperty is on bernilai benar jika reasoning yang tertaut pada parent home path tersebut tergolong “on”. |
-| **DR-412 Lives At Holds** | Setiap parent home path dianggap memenuhi kondisi “lives at holds” jika semua kondisi berikut terpenuhi: penanda “holds” aktif, penanda “lives at is in” aktif, penanda “parent home is in” aktif, penanda “subproperty is on” aktif, dan path start bukan path end. |
-| **DR-413 Path Start Label** | Untuk setiap parent home path, path start label adalah object label dari upper yang tertaut pada parent home path tersebut. |
-| **DR-414 Middle Label** | Untuk setiap parent home path, middle label adalah subject label dari upper yang tertaut pada parent home path tersebut. |
-| **DR-415 Path End Label** | Untuk setiap parent home path, path end label adalah object label dari lower yang tertaut pada parent home path tersebut. |
-| **DR-416 Name** | Untuk setiap teaches at path, name dihitung sebagai path start label, diikuti “ teaches at ”, diikuti path end label, diikuti “ through ”, diikuti middle label. |
-| **DR-417 Path Start** | Untuk setiap teaches at path, path start adalah subject dari upper yang tertaut pada teaches at path tersebut. |
-| **DR-418 Middle** | Untuk setiap teaches at path, middle adalah object dari upper yang tertaut pada teaches at path tersebut. |
-| **DR-419 Lower Start** | Untuk setiap teaches at path, lower start adalah subject dari lower yang tertaut pada teaches at path tersebut. |
-| **DR-420 Path End** | Untuk setiap teaches at path, path end adalah object dari lower yang tertaut pada teaches at path tersebut. |
-| **DR-421 Upper Holds** | Untuk setiap teaches at path, upper holds bernilai benar jika upper yang tertaut pada teaches at path tersebut memenuhi kondisi “teaches holds”. |
-| **DR-422 Lower Holds** | Untuk setiap teaches at path, lower holds bernilai benar jika lower yang tertaut pada teaches at path tersebut memenuhi kondisi “attends holds”. |
-| **DR-423 Meets** | Setiap teaches at path dianggap memenuhi kondisi “meets” jika semua kondisi berikut terpenuhi: middle adalah lower start dan path start bukan path end. |
-| **DR-424 Chain is on** | Untuk setiap teaches at path, chain is on bernilai benar jika reasoning yang tertaut pada teaches at path tersebut tergolong “on”. |
-| **DR-425 Holds** | Setiap teaches at path dianggap memenuhi kondisi “holds” jika semua kondisi berikut terpenuhi: penanda “meets” aktif, penanda “chain is on” aktif, penanda “upper holds” aktif, dan penanda “lower holds” aktif. |
-| **DR-426 Teaches At is in** | Untuk setiap teaches at path, teaches at is in bernilai benar jika reasoning yang tertaut pada teaches at path tersebut tergolong “in”. |
-| **DR-427 Teaches At Holds** | Setiap teaches at path dianggap memenuhi kondisi “teaches at holds” jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan penanda “teaches at is in” aktif. |
-| **DR-428 Path Start Label** | Untuk setiap teaches at path, path start label adalah subject label dari upper yang tertaut pada teaches at path tersebut. |
-| **DR-429 Middle Label** | Untuk setiap teaches at path, middle label adalah object label dari upper yang tertaut pada teaches at path tersebut. |
-| **DR-430 Path End Label** | Untuk setiap teaches at path, path end label adalah object label dari lower yang tertaut pada teaches at path tersebut. |
+| **DR-361 Count of Unsatisfiable Classes** | Untuk setiap reasoning, count of unsatisfiable classes dihitung sebagai 0. |
+| **DR-362 Name** | Untuk setiap is grandparent of paths, name dihitung sebagai path start label, diikuti “ is grandparent of ”, diikuti path end label, diikuti “ through ”, diikuti middle label. |
+| **DR-363 Path Start** | Untuk setiap is grandparent of paths, path start adalah subject dari upper yang tertaut pada is grandparent of paths tersebut. |
+| **DR-364 Middle** | Untuk setiap is grandparent of paths, middle adalah object dari upper yang tertaut pada is grandparent of paths tersebut. |
+| **DR-365 Lower Start** | Untuk setiap is grandparent of paths, lower start adalah subject dari lower yang tertaut pada is grandparent of paths tersebut. |
+| **DR-366 Path End** | Untuk setiap is grandparent of paths, path end adalah object dari lower yang tertaut pada is grandparent of paths tersebut. |
+| **DR-367 Upper Holds** | Untuk setiap is grandparent of paths, upper holds bernilai benar jika upper yang tertaut pada is grandparent of paths tersebut tergolong “parent of holds”. |
+| **DR-368 Lower Holds** | Untuk setiap is grandparent of paths, lower holds bernilai benar jika lower yang tertaut pada is grandparent of paths tersebut tergolong “parent of holds”. |
+| **DR-369 Meets** | Setiap is grandparent of paths dianggap memenuhi kondisi “meets” jika semua kondisi berikut terpenuhi: middle adalah lower start dan path start bukan path end. |
+| **DR-370 Chain is on** | Untuk setiap is grandparent of paths, chain is on bernilai benar jika reasoning yang tertaut pada is grandparent of paths tersebut tergolong “on”. |
+| **DR-371 Holds** | Setiap is grandparent of paths dianggap memenuhi kondisi “holds” jika semua kondisi berikut terpenuhi: penanda “meets” aktif, penanda “chain is on” aktif, penanda “upper holds” aktif, dan penanda “lower holds” aktif. |
+| **DR-372 Is Grandparent of is in** | Untuk setiap is grandparent of paths, is grandparent of is in bernilai benar jika reasoning yang tertaut pada is grandparent of paths tersebut tergolong “grandparent of is in”. |
+| **DR-373 Is Grandparent of Holds** | Setiap is grandparent of paths dianggap “grandparent of holds” jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan penanda “grandparent of is in” aktif. |
+| **DR-374 Path Start Label** | Untuk setiap is grandparent of paths, path start label adalah subject label dari upper yang tertaut pada is grandparent of paths tersebut. |
+| **DR-375 Middle Label** | Untuk setiap is grandparent of paths, middle label adalah object label dari upper yang tertaut pada is grandparent of paths tersebut. |
+| **DR-376 Path End Label** | Untuk setiap is grandparent of paths, path end label adalah object label dari lower yang tertaut pada is grandparent of paths tersebut. |
+| **DR-377 Name** | Untuk setiap spouse home path, name dihitung sebagai path start label, diikuti “ lives at their spouse's home ”, diikuti path end label, diikuti “ through ”, diikuti middle label. |
+| **DR-378 Path Start** | Untuk setiap spouse home path, path start adalah subject dari upper yang tertaut pada spouse home path tersebut. |
+| **DR-379 Middle** | Untuk setiap spouse home path, middle adalah object dari upper yang tertaut pada spouse home path tersebut. |
+| **DR-380 Lower Start** | Untuk setiap spouse home path, lower start adalah subject dari lower yang tertaut pada spouse home path tersebut. |
+| **DR-381 Path End** | Untuk setiap spouse home path, path end adalah object dari lower yang tertaut pada spouse home path tersebut. |
+| **DR-382 Upper Holds** | Untuk setiap spouse home path, upper holds bernilai benar jika upper yang tertaut pada spouse home path tersebut tergolong “spouse of holds”. |
+| **DR-383 Lower Holds** | Untuk setiap spouse home path, lower holds bernilai benar jika lower yang tertaut pada spouse home path tersebut memiliki “home holds”. |
+| **DR-384 Meets** | Setiap spouse home path dianggap memenuhi kondisi “meets” jika semua kondisi berikut terpenuhi: middle adalah lower start dan path start bukan path end. |
+| **DR-385 Chain is on** | Untuk setiap spouse home path, chain is on bernilai benar jika reasoning yang tertaut pada spouse home path tersebut tergolong “on”. |
+| **DR-386 Start is Has No Home Stated** | Untuk setiap spouse home path, start is has no home stated bernilai benar jika path start yang tertaut pada spouse home path tersebut tergolong “has no home stated”. |
+| **DR-387 Holds** | Setiap spouse home path dianggap memenuhi kondisi “holds” jika semua kondisi berikut terpenuhi: penanda “meets” aktif, penanda “chain is on” aktif, penanda “upper holds” aktif, penanda “lower holds” aktif, dan penanda “start is has no home stated” aktif. |
+| **DR-388 Spouse Home is in** | Untuk setiap spouse home path, spouse home is in bernilai benar jika reasoning yang tertaut pada spouse home path tersebut tergolong “in”. |
+| **DR-389 Spouse Home Holds** | Setiap spouse home path ditandai sebagai “spouse home holds” jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan penanda “spouse home is in” aktif. |
+| **DR-390 Keeps House At is in** | Untuk setiap spouse home path, keeps house at is in bernilai benar jika reasoning yang tertaut pada spouse home path tersebut tergolong “in”. |
+| **DR-391 Subproperty is on** | Untuk setiap spouse home path, subproperty is on bernilai benar jika reasoning yang tertaut pada spouse home path tersebut tergolong “on”. |
+| **DR-392 Keeps House At Holds** | Setiap spouse home path dianggap memenuhi kondisi “keeps house at holds” jika semua kondisi berikut terpenuhi: penanda “holds” aktif, penanda “keeps house at is in” aktif, penanda “spouse home is in” aktif, penanda “subproperty is on” aktif, dan path start bukan path end. |
+| **DR-393 Lives At is in** | Untuk setiap spouse home path, lives at is in bernilai benar jika reasoning yang tertaut pada spouse home path tersebut tergolong “in”. |
+| **DR-394 Lives At Holds** | Setiap spouse home path dianggap memenuhi kondisi “lives at holds” jika semua kondisi berikut terpenuhi: penanda “holds” aktif, penanda “keeps house at is in” aktif, penanda “lives at is in” aktif, penanda “spouse home is in” aktif, penanda “subproperty is on” aktif, dan path start bukan path end. |
+| **DR-395 Path Start Label** | Untuk setiap spouse home path, path start label adalah subject label dari upper yang tertaut pada spouse home path tersebut. |
+| **DR-396 Middle Label** | Untuk setiap spouse home path, middle label adalah object label dari upper yang tertaut pada spouse home path tersebut. |
+| **DR-397 Path End Label** | Untuk setiap spouse home path, path end label adalah object label dari lower yang tertaut pada spouse home path tersebut. |
+| **DR-398 Name** | Untuk setiap parent home path, name dihitung sebagai path start label, diikuti “ lives at a parent's home ”, diikuti path end label, diikuti “ through ”, diikuti middle label. |
+| **DR-399 Path Start** | Untuk setiap parent home path, path start adalah object dari upper yang tertaut pada parent home path tersebut. |
+| **DR-400 Middle** | Untuk setiap parent home path, middle adalah subject dari upper yang tertaut pada parent home path tersebut. |
+| **DR-401 Lower Start** | Untuk setiap parent home path, lower start adalah subject dari lower yang tertaut pada parent home path tersebut. |
+| **DR-402 Path End** | Untuk setiap parent home path, path end adalah object dari lower yang tertaut pada parent home path tersebut. |
+| **DR-403 Upper Holds** | Untuk setiap parent home path, upper holds bernilai benar jika upper yang tertaut pada parent home path tersebut tergolong “child of holds reversed”. |
+| **DR-404 Lower Holds** | Untuk setiap parent home path, lower holds bernilai benar jika lower yang tertaut pada parent home path tersebut memenuhi kondisi “keeps house at holds”. |
+| **DR-405 Meets** | Setiap parent home path dianggap memenuhi kondisi “meets” jika semua kondisi berikut terpenuhi: middle adalah lower start dan path start bukan path end. |
+| **DR-406 Chain is on** | Untuk setiap parent home path, chain is on bernilai benar jika reasoning yang tertaut pada parent home path tersebut tergolong “on”. |
+| **DR-407 Start is Child At Home** | Untuk setiap parent home path, start is child at home bernilai benar jika path start yang tertaut pada parent home path tersebut tergolong “child at home”. |
+| **DR-408 Holds** | Setiap parent home path dianggap memenuhi kondisi “holds” jika semua kondisi berikut terpenuhi: penanda “meets” aktif, penanda “chain is on” aktif, penanda “upper holds” aktif, penanda “lower holds” aktif, dan penanda “start is child at home” aktif. |
+| **DR-409 Parent Home is in** | Untuk setiap parent home path, parent home is in bernilai benar jika reasoning yang tertaut pada parent home path tersebut tergolong “in”. |
+| **DR-410 Parent Home Holds** | Setiap parent home path ditandai sebagai “parent home holds” jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan penanda “parent home is in” aktif. |
+| **DR-411 Lives At is in** | Untuk setiap parent home path, lives at is in bernilai benar jika reasoning yang tertaut pada parent home path tersebut tergolong “in”. |
+| **DR-412 Subproperty is on** | Untuk setiap parent home path, subproperty is on bernilai benar jika reasoning yang tertaut pada parent home path tersebut tergolong “on”. |
+| **DR-413 Lives At Holds** | Setiap parent home path dianggap memenuhi kondisi “lives at holds” jika semua kondisi berikut terpenuhi: penanda “holds” aktif, penanda “lives at is in” aktif, penanda “parent home is in” aktif, penanda “subproperty is on” aktif, dan path start bukan path end. |
+| **DR-414 Path Start Label** | Untuk setiap parent home path, path start label adalah object label dari upper yang tertaut pada parent home path tersebut. |
+| **DR-415 Middle Label** | Untuk setiap parent home path, middle label adalah subject label dari upper yang tertaut pada parent home path tersebut. |
+| **DR-416 Path End Label** | Untuk setiap parent home path, path end label adalah object label dari lower yang tertaut pada parent home path tersebut. |
+| **DR-417 Name** | Untuk setiap teaches at path, name dihitung sebagai path start label, diikuti “ teaches at ”, diikuti path end label, diikuti “ through ”, diikuti middle label. |
+| **DR-418 Path Start** | Untuk setiap teaches at path, path start adalah subject dari upper yang tertaut pada teaches at path tersebut. |
+| **DR-419 Middle** | Untuk setiap teaches at path, middle adalah object dari upper yang tertaut pada teaches at path tersebut. |
+| **DR-420 Lower Start** | Untuk setiap teaches at path, lower start adalah subject dari lower yang tertaut pada teaches at path tersebut. |
+| **DR-421 Path End** | Untuk setiap teaches at path, path end adalah object dari lower yang tertaut pada teaches at path tersebut. |
+| **DR-422 Upper Holds** | Untuk setiap teaches at path, upper holds bernilai benar jika upper yang tertaut pada teaches at path tersebut memenuhi kondisi “teaches holds”. |
+| **DR-423 Lower Holds** | Untuk setiap teaches at path, lower holds bernilai benar jika lower yang tertaut pada teaches at path tersebut memenuhi kondisi “attends holds”. |
+| **DR-424 Meets** | Setiap teaches at path dianggap memenuhi kondisi “meets” jika semua kondisi berikut terpenuhi: middle adalah lower start dan path start bukan path end. |
+| **DR-425 Chain is on** | Untuk setiap teaches at path, chain is on bernilai benar jika reasoning yang tertaut pada teaches at path tersebut tergolong “on”. |
+| **DR-426 Holds** | Setiap teaches at path dianggap memenuhi kondisi “holds” jika semua kondisi berikut terpenuhi: penanda “meets” aktif, penanda “chain is on” aktif, penanda “upper holds” aktif, dan penanda “lower holds” aktif. |
+| **DR-427 Teaches At is in** | Untuk setiap teaches at path, teaches at is in bernilai benar jika reasoning yang tertaut pada teaches at path tersebut tergolong “in”. |
+| **DR-428 Teaches At Holds** | Setiap teaches at path dianggap memenuhi kondisi “teaches at holds” jika semua kondisi berikut terpenuhi: penanda “holds” aktif dan penanda “teaches at is in” aktif. |
+| **DR-429 Path Start Label** | Untuk setiap teaches at path, path start label adalah subject label dari upper yang tertaut pada teaches at path tersebut. |
+| **DR-430 Middle Label** | Untuk setiap teaches at path, middle label adalah object label dari upper yang tertaut pada teaches at path tersebut. |
+| **DR-431 Path End Label** | Untuk setiap teaches at path, path end label adalah object label dari lower yang tertaut pada teaches at path tersebut. |
 
 ## 5 Ketertelusuran ke Skema
 
@@ -1948,6 +1961,7 @@ logika yang sama dengan yang disimpan dalam buku aturan, ditulis untuk pembaca b
 | **Reasoning.CountOfContradictions** | rumus | `IndividualsContradictionCount + IsParentOfLinksContradictionCount` |
 | **Reasoning.CountOfViolations** | rumus | `0` |
 | **Reasoning.IsConsistent** | rumus | `And(CountOfContradictions = 0, CountOfViolations = 0)` |
+| **Reasoning.CountOfUnsatisfiableClasses** | rumus | `0` |
 | **IsGrandparentOfPaths.Name** | rumus | `Concat(PathStartLabel, " is grandparent of ", PathEndLabel, " through ", MiddleLabel)` |
 | **IsGrandparentOfPaths.PathStart** | pencarian | `Lookup(IsParentOfLinks.Subject via Upper)` |
 | **IsGrandparentOfPaths.Middle** | pencarian | `Lookup(IsParentOfLinks.Object via Upper)` |

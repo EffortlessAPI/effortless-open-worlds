@@ -866,13 +866,14 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Count of Contradictions | Hesaplanan değer: “individuals contradiction count” alanı artı “is parent of links contradiction count” alanı. | _How many times two disjoint properties, or two disjoint classes, both hold._ |
 | Count of Violations | Hesaplanan değer: 0. | _How many times an irreflexive property holds of a thing and itself, or an asymmetric one both ways._ |
 | Is Consistent | Doğru olma koşulu: “count of contradictions” alanı 0 değerine eşit ve “count of violations” alanı 0 değerine eşit. | _TRUE when nothing that must not hold does._ |
+| Count of Unsatisfiable Classes | Hesaplanan değer: 0. | _How many classes can have no member (each a kind of two disjoint classes)._ |
 
 <details open>
 <summary>Örnek veri</summary>
 
-| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Keeps House At is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Keeps House At Links Conclusion Count ƒ | Keeps House At Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T21:38:02+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 48 | 0 | 0 | true |
+| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Keeps House At is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Keeps House At Links Conclusion Count ƒ | Keeps House At Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Unsatisfiable Classes ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-26T00:08:43+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 48 | 0 | 0 | true | 0 |
 
 _ƒ, hesaplanan bir sütunu gösterir._
 
@@ -1040,7 +1041,7 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Terim | Açıklama | Açıklayıcı Not |
 |------|-------------|-------------------|
 | **ERB Check Source** | Where each thing that must not hold is reported: the contract for whoever lists them. | — |
-| Kind | Tanımlı bir öznitelik. | _disjoint, disjoint-classes, irreflexive or asymmetric._ |
+| Kind | Tanımlı bir öznitelik. | _disjoint, disjoint-classes, closure, irreflexive or asymmetric._ |
 | Terms | Tanımlı bir öznitelik. | _The property, the two properties or the two classes the check is about._ |
 | Table Name | Tanımlı bir öznitelik. | _The table whose rows can fail it._ |
 | Subject Field | Tanımlı bir öznitelik. | _The field holding the first individual._ |
@@ -1056,6 +1057,15 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | disjoint-classes | House, Person | Individuals | IndividualId | — | IsHouseAndPerson |
 
 </details>
+
+| Terim | Açıklama | Açıklayıcı Not |
+|------|-------------|-------------------|
+| **ERB Class Check** | What the tables say of a class beyond its members: that it can have no member, and who is proven not to be one (an open world keeps that apart from not being known to be one). The contract for whoever lists either. | — |
+| Kind | Tanımlı bir öznitelik. | _unsatisfiable: the class can have no member (a field of the one row of Reasoning). proven-not: who is PROVEN not to be a member (a field of Individuals; blank where it is merely not known)._ |
+| Class | Tanımlı bir öznitelik. | _The class._ |
+| Terms | Tanımlı bir öznitelik. | _unsatisfiable: the disjoint classes it is a kind of, two by two._ |
+| Table Name | Tanımlı bir öznitelik. | _The table whose rows say it._ |
+| Flag Field | Tanımlı bir öznitelik. | _The yes/no field that is TRUE on a row that says it._ |
 
 | Terim | Açıklama | Açıklayıcı Not |
 |------|-------------|-------------------|
@@ -1080,16 +1090,18 @@ _ƒ, hesaplanan bir sütunu gösterir._
 | Compare Value | Tanımlı bir öznitelik. | _A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end._ |
 | Compare Op | Tanımlı bir öznitelik. | _How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values._ |
 | Compare to Value | Tanımlı bir öznitelik. | _A value property of the individual at the property's other end (minHeight)._ |
-| Not in | Tanımlı bir öznitelik. | _The classes a member is concluded NOT to be of, over the facts in hand (comma-separated; closed world only)._ |
+| Not in | Tanımlı bir öznitelik. | _The classes a member is NOT of (comma-separated). With IsClosedWorld: not concluded to be one, over the facts in hand. Without: PROVEN not to be one (OWL's complement)._ |
+| Union of | Tanımlı bir öznitelik. | _The classes a member is of at least one of (comma-separated)._ |
+| All Values From | Tanımlı bir öznitelik. | _The class EVERY value of the property must be of; concluded only of an individual whose values of the property are closed._ |
 
 <details open>
 <summary>Örnek veri</summary>
 
-| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Compare Value | Compare Op | Compare to Value | Not in |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — | — | — | — | — |
-| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — | — | — | — | — |
-| Empty building | Building | attends | true | — | — | — | — | — | 0 | true | — | — | — | — |
+| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Compare Value | Compare Op | Compare to Value | Not in | Union of | All Values From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — | — | — | — | — | — | — |
+| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — | — | — | — | — | — | — |
+| Empty building | Building | attends | true | — | — | — | — | — | 0 | true | — | — | — | — | — | — |
 
 </details>
 
@@ -1510,76 +1522,77 @@ bir işarettir, kusur değildir._
 | **DR-358 Count of Contradictions** | “reasoning” kaydının “count of contradictions” alanı, “individuals contradiction count” alanı artı “is parent of links contradiction count” alanı olarak hesaplanır. |
 | **DR-359 Count of Violations** | “reasoning” kaydının “count of violations” alanı, 0 olarak hesaplanır. |
 | **DR-360 Is Consistent** | “reasoning” kaydı, “count of contradictions” alanı 0 değerine eşit ve “count of violations” alanı 0 değerine eşit ise “consistent” sayılır. |
-| **DR-361 Name** | “is grandparent of paths” kaydının “name” alanı, “path start label” alanı, ardından “ is grandparent of ”, ardından “path end label” alanı, ardından “ through ”, ardından “middle label” alanı olarak hesaplanır. |
-| **DR-362 Path Start** | “is grandparent of paths” kaydının “path start” alanı, “upper” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
-| **DR-363 Middle** | “is grandparent of paths” kaydının “middle” alanı, “upper” alanı üzerinden bağlı kaydın “object” alanından alınır. |
-| **DR-364 Lower Start** | “is grandparent of paths” kaydının “lower start” alanı, “lower” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
-| **DR-365 Path End** | “is grandparent of paths” kaydının “path end” alanı, “lower” alanı üzerinden bağlı kaydın “object” alanından alınır. |
-| **DR-366 Upper Holds** | “is grandparent of paths” kaydının “upper holds” alanı, “upper” alanı üzerinden bağlı kayıt “parent of holds” ise doğrudur. |
-| **DR-367 Lower Holds** | “is grandparent of paths” kaydının “lower holds” alanı, “lower” alanı üzerinden bağlı kayıt “parent of holds” ise doğrudur. |
-| **DR-368 Meets** | “is grandparent of paths” kaydı, “middle” alanı “lower start” alanı değerine eşit ve “path start” alanı “path end” alanı değerine eşit değil ise “meets” koşulunu sağlamış sayılır. |
-| **DR-369 Chain is on** | “is grandparent of paths” kaydının “chain is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-370 Holds** | “is grandparent of paths” kaydı, “meets” bayrağı etkin, “chain is on” bayrağı etkin, “upper holds” bayrağı etkin ve “lower holds” bayrağı etkin ise “holds” koşulunu sağlamış sayılır. |
-| **DR-371 Is Grandparent of is in** | “is grandparent of paths” kaydının “is grandparent of is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “grandparent of is in” ise doğrudur. |
-| **DR-372 Is Grandparent of Holds** | “is grandparent of paths” kaydı, “holds” bayrağı etkin ve “grandparent of is in” bayrağı etkin ise “grandparent of holds” sayılır. |
-| **DR-373 Path Start Label** | “is grandparent of paths” kaydının “path start label” alanı, “upper” alanı üzerinden bağlı kaydın “subject label” alanından alınır. |
-| **DR-374 Middle Label** | “is grandparent of paths” kaydının “middle label” alanı, “upper” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
-| **DR-375 Path End Label** | “is grandparent of paths” kaydının “path end label” alanı, “lower” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
-| **DR-376 Name** | “spouse home path” kaydının “name” alanı, “path start label” alanı, ardından “ lives at their spouse's home ”, ardından “path end label” alanı, ardından “ through ”, ardından “middle label” alanı olarak hesaplanır. |
-| **DR-377 Path Start** | “spouse home path” kaydının “path start” alanı, “upper” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
-| **DR-378 Middle** | “spouse home path” kaydının “middle” alanı, “upper” alanı üzerinden bağlı kaydın “object” alanından alınır. |
-| **DR-379 Lower Start** | “spouse home path” kaydının “lower start” alanı, “lower” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
-| **DR-380 Path End** | “spouse home path” kaydının “path end” alanı, “lower” alanı üzerinden bağlı kaydın “object” alanından alınır. |
-| **DR-381 Upper Holds** | “spouse home path” kaydının “upper holds” alanı, “upper” alanı üzerinden bağlı kayıt “spouse of holds” ise doğrudur. |
-| **DR-382 Lower Holds** | “spouse home path” kaydının “lower holds” alanı, “lower” alanı üzerinden bağlı kayıt “home holds” sahibi ise doğrudur. |
-| **DR-383 Meets** | “spouse home path” kaydı, “middle” alanı “lower start” alanı değerine eşit ve “path start” alanı “path end” alanı değerine eşit değil ise “meets” koşulunu sağlamış sayılır. |
-| **DR-384 Chain is on** | “spouse home path” kaydının “chain is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-385 Start is Has No Home Stated** | “spouse home path” kaydının “start is has no home stated” alanı, “path start” alanı üzerinden bağlı kayıt “has no home stated” ise doğrudur. |
-| **DR-386 Holds** | “spouse home path” kaydı, “meets” bayrağı etkin, “chain is on” bayrağı etkin, “upper holds” bayrağı etkin, “lower holds” bayrağı etkin ve “start is has no home stated” bayrağı etkin ise “holds” koşulunu sağlamış sayılır. |
-| **DR-387 Spouse Home is in** | “spouse home path” kaydının “spouse home is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
-| **DR-388 Spouse Home Holds** | “spouse home path” kaydı, “holds” bayrağı etkin ve “spouse home is in” bayrağı etkin ise “spouse home holds” olarak işaretlenir. |
-| **DR-389 Keeps House At is in** | “spouse home path” kaydının “keeps house at is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
-| **DR-390 Subproperty is on** | “spouse home path” kaydının “subproperty is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-391 Keeps House At Holds** | “spouse home path” kaydı, “holds” bayrağı etkin, “keeps house at is in” bayrağı etkin, “spouse home is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “path start” alanı “path end” alanı değerine eşit değil ise “keeps house at holds” koşulunu sağlamış sayılır. |
-| **DR-392 Lives At is in** | “spouse home path” kaydının “lives at is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
-| **DR-393 Lives At Holds** | “spouse home path” kaydı, “holds” bayrağı etkin, “keeps house at is in” bayrağı etkin, “lives at is in” bayrağı etkin, “spouse home is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “path start” alanı “path end” alanı değerine eşit değil ise “lives at holds” koşulunu sağlamış sayılır. |
-| **DR-394 Path Start Label** | “spouse home path” kaydının “path start label” alanı, “upper” alanı üzerinden bağlı kaydın “subject label” alanından alınır. |
-| **DR-395 Middle Label** | “spouse home path” kaydının “middle label” alanı, “upper” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
-| **DR-396 Path End Label** | “spouse home path” kaydının “path end label” alanı, “lower” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
-| **DR-397 Name** | “parent home path” kaydının “name” alanı, “path start label” alanı, ardından “ lives at a parent's home ”, ardından “path end label” alanı, ardından “ through ”, ardından “middle label” alanı olarak hesaplanır. |
-| **DR-398 Path Start** | “parent home path” kaydının “path start” alanı, “upper” alanı üzerinden bağlı kaydın “object” alanından alınır. |
-| **DR-399 Middle** | “parent home path” kaydının “middle” alanı, “upper” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
-| **DR-400 Lower Start** | “parent home path” kaydının “lower start” alanı, “lower” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
-| **DR-401 Path End** | “parent home path” kaydının “path end” alanı, “lower” alanı üzerinden bağlı kaydın “object” alanından alınır. |
-| **DR-402 Upper Holds** | “parent home path” kaydının “upper holds” alanı, “upper” alanı üzerinden bağlı kayıt “child of holds reversed” ise doğrudur. |
-| **DR-403 Lower Holds** | “parent home path” kaydının “lower holds” alanı, “lower” alanı üzerinden bağlı kayıt “keeps house at holds” olarak işaretli ise doğrudur. |
-| **DR-404 Meets** | “parent home path” kaydı, “middle” alanı “lower start” alanı değerine eşit ve “path start” alanı “path end” alanı değerine eşit değil ise “meets” koşulunu sağlamış sayılır. |
-| **DR-405 Chain is on** | “parent home path” kaydının “chain is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-406 Start is Child At Home** | “parent home path” kaydının “start is child at home” alanı, “path start” alanı üzerinden bağlı kayıt “child at home” ise doğrudur. |
-| **DR-407 Holds** | “parent home path” kaydı, “meets” bayrağı etkin, “chain is on” bayrağı etkin, “upper holds” bayrağı etkin, “lower holds” bayrağı etkin ve “start is child at home” bayrağı etkin ise “holds” koşulunu sağlamış sayılır. |
-| **DR-408 Parent Home is in** | “parent home path” kaydının “parent home is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
-| **DR-409 Parent Home Holds** | “parent home path” kaydı, “holds” bayrağı etkin ve “parent home is in” bayrağı etkin ise “parent home holds” olarak işaretlenir. |
-| **DR-410 Lives At is in** | “parent home path” kaydının “lives at is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
-| **DR-411 Subproperty is on** | “parent home path” kaydının “subproperty is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-412 Lives At Holds** | “parent home path” kaydı, “holds” bayrağı etkin, “lives at is in” bayrağı etkin, “parent home is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “path start” alanı “path end” alanı değerine eşit değil ise “lives at holds” koşulunu sağlamış sayılır. |
-| **DR-413 Path Start Label** | “parent home path” kaydının “path start label” alanı, “upper” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
-| **DR-414 Middle Label** | “parent home path” kaydının “middle label” alanı, “upper” alanı üzerinden bağlı kaydın “subject label” alanından alınır. |
-| **DR-415 Path End Label** | “parent home path” kaydının “path end label” alanı, “lower” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
-| **DR-416 Name** | “teaches at path” kaydının “name” alanı, “path start label” alanı, ardından “ teaches at ”, ardından “path end label” alanı, ardından “ through ”, ardından “middle label” alanı olarak hesaplanır. |
-| **DR-417 Path Start** | “teaches at path” kaydının “path start” alanı, “upper” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
-| **DR-418 Middle** | “teaches at path” kaydının “middle” alanı, “upper” alanı üzerinden bağlı kaydın “object” alanından alınır. |
-| **DR-419 Lower Start** | “teaches at path” kaydının “lower start” alanı, “lower” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
-| **DR-420 Path End** | “teaches at path” kaydının “path end” alanı, “lower” alanı üzerinden bağlı kaydın “object” alanından alınır. |
-| **DR-421 Upper Holds** | “teaches at path” kaydının “upper holds” alanı, “upper” alanı üzerinden bağlı kayıt “teaches holds” olarak işaretli ise doğrudur. |
-| **DR-422 Lower Holds** | “teaches at path” kaydının “lower holds” alanı, “lower” alanı üzerinden bağlı kayıt “attends holds” olarak işaretli ise doğrudur. |
-| **DR-423 Meets** | “teaches at path” kaydı, “middle” alanı “lower start” alanı değerine eşit ve “path start” alanı “path end” alanı değerine eşit değil ise “meets” koşulunu sağlamış sayılır. |
-| **DR-424 Chain is on** | “teaches at path” kaydının “chain is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
-| **DR-425 Holds** | “teaches at path” kaydı, “meets” bayrağı etkin, “chain is on” bayrağı etkin, “upper holds” bayrağı etkin ve “lower holds” bayrağı etkin ise “holds” koşulunu sağlamış sayılır. |
-| **DR-426 Teaches At is in** | “teaches at path” kaydının “teaches at is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
-| **DR-427 Teaches At Holds** | “teaches at path” kaydı, “holds” bayrağı etkin ve “teaches at is in” bayrağı etkin ise “teaches at holds” koşulunu sağlamış sayılır. |
-| **DR-428 Path Start Label** | “teaches at path” kaydının “path start label” alanı, “upper” alanı üzerinden bağlı kaydın “subject label” alanından alınır. |
-| **DR-429 Middle Label** | “teaches at path” kaydının “middle label” alanı, “upper” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
-| **DR-430 Path End Label** | “teaches at path” kaydının “path end label” alanı, “lower” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
+| **DR-361 Count of Unsatisfiable Classes** | “reasoning” kaydının “count of unsatisfiable classes” alanı, 0 olarak hesaplanır. |
+| **DR-362 Name** | “is grandparent of paths” kaydının “name” alanı, “path start label” alanı, ardından “ is grandparent of ”, ardından “path end label” alanı, ardından “ through ”, ardından “middle label” alanı olarak hesaplanır. |
+| **DR-363 Path Start** | “is grandparent of paths” kaydının “path start” alanı, “upper” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
+| **DR-364 Middle** | “is grandparent of paths” kaydının “middle” alanı, “upper” alanı üzerinden bağlı kaydın “object” alanından alınır. |
+| **DR-365 Lower Start** | “is grandparent of paths” kaydının “lower start” alanı, “lower” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
+| **DR-366 Path End** | “is grandparent of paths” kaydının “path end” alanı, “lower” alanı üzerinden bağlı kaydın “object” alanından alınır. |
+| **DR-367 Upper Holds** | “is grandparent of paths” kaydının “upper holds” alanı, “upper” alanı üzerinden bağlı kayıt “parent of holds” ise doğrudur. |
+| **DR-368 Lower Holds** | “is grandparent of paths” kaydının “lower holds” alanı, “lower” alanı üzerinden bağlı kayıt “parent of holds” ise doğrudur. |
+| **DR-369 Meets** | “is grandparent of paths” kaydı, “middle” alanı “lower start” alanı değerine eşit ve “path start” alanı “path end” alanı değerine eşit değil ise “meets” koşulunu sağlamış sayılır. |
+| **DR-370 Chain is on** | “is grandparent of paths” kaydının “chain is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-371 Holds** | “is grandparent of paths” kaydı, “meets” bayrağı etkin, “chain is on” bayrağı etkin, “upper holds” bayrağı etkin ve “lower holds” bayrağı etkin ise “holds” koşulunu sağlamış sayılır. |
+| **DR-372 Is Grandparent of is in** | “is grandparent of paths” kaydının “is grandparent of is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “grandparent of is in” ise doğrudur. |
+| **DR-373 Is Grandparent of Holds** | “is grandparent of paths” kaydı, “holds” bayrağı etkin ve “grandparent of is in” bayrağı etkin ise “grandparent of holds” sayılır. |
+| **DR-374 Path Start Label** | “is grandparent of paths” kaydının “path start label” alanı, “upper” alanı üzerinden bağlı kaydın “subject label” alanından alınır. |
+| **DR-375 Middle Label** | “is grandparent of paths” kaydının “middle label” alanı, “upper” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
+| **DR-376 Path End Label** | “is grandparent of paths” kaydının “path end label” alanı, “lower” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
+| **DR-377 Name** | “spouse home path” kaydının “name” alanı, “path start label” alanı, ardından “ lives at their spouse's home ”, ardından “path end label” alanı, ardından “ through ”, ardından “middle label” alanı olarak hesaplanır. |
+| **DR-378 Path Start** | “spouse home path” kaydının “path start” alanı, “upper” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
+| **DR-379 Middle** | “spouse home path” kaydının “middle” alanı, “upper” alanı üzerinden bağlı kaydın “object” alanından alınır. |
+| **DR-380 Lower Start** | “spouse home path” kaydının “lower start” alanı, “lower” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
+| **DR-381 Path End** | “spouse home path” kaydının “path end” alanı, “lower” alanı üzerinden bağlı kaydın “object” alanından alınır. |
+| **DR-382 Upper Holds** | “spouse home path” kaydının “upper holds” alanı, “upper” alanı üzerinden bağlı kayıt “spouse of holds” ise doğrudur. |
+| **DR-383 Lower Holds** | “spouse home path” kaydının “lower holds” alanı, “lower” alanı üzerinden bağlı kayıt “home holds” sahibi ise doğrudur. |
+| **DR-384 Meets** | “spouse home path” kaydı, “middle” alanı “lower start” alanı değerine eşit ve “path start” alanı “path end” alanı değerine eşit değil ise “meets” koşulunu sağlamış sayılır. |
+| **DR-385 Chain is on** | “spouse home path” kaydının “chain is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-386 Start is Has No Home Stated** | “spouse home path” kaydının “start is has no home stated” alanı, “path start” alanı üzerinden bağlı kayıt “has no home stated” ise doğrudur. |
+| **DR-387 Holds** | “spouse home path” kaydı, “meets” bayrağı etkin, “chain is on” bayrağı etkin, “upper holds” bayrağı etkin, “lower holds” bayrağı etkin ve “start is has no home stated” bayrağı etkin ise “holds” koşulunu sağlamış sayılır. |
+| **DR-388 Spouse Home is in** | “spouse home path” kaydının “spouse home is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-389 Spouse Home Holds** | “spouse home path” kaydı, “holds” bayrağı etkin ve “spouse home is in” bayrağı etkin ise “spouse home holds” olarak işaretlenir. |
+| **DR-390 Keeps House At is in** | “spouse home path” kaydının “keeps house at is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-391 Subproperty is on** | “spouse home path” kaydının “subproperty is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-392 Keeps House At Holds** | “spouse home path” kaydı, “holds” bayrağı etkin, “keeps house at is in” bayrağı etkin, “spouse home is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “path start” alanı “path end” alanı değerine eşit değil ise “keeps house at holds” koşulunu sağlamış sayılır. |
+| **DR-393 Lives At is in** | “spouse home path” kaydının “lives at is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-394 Lives At Holds** | “spouse home path” kaydı, “holds” bayrağı etkin, “keeps house at is in” bayrağı etkin, “lives at is in” bayrağı etkin, “spouse home is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “path start” alanı “path end” alanı değerine eşit değil ise “lives at holds” koşulunu sağlamış sayılır. |
+| **DR-395 Path Start Label** | “spouse home path” kaydının “path start label” alanı, “upper” alanı üzerinden bağlı kaydın “subject label” alanından alınır. |
+| **DR-396 Middle Label** | “spouse home path” kaydının “middle label” alanı, “upper” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
+| **DR-397 Path End Label** | “spouse home path” kaydının “path end label” alanı, “lower” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
+| **DR-398 Name** | “parent home path” kaydının “name” alanı, “path start label” alanı, ardından “ lives at a parent's home ”, ardından “path end label” alanı, ardından “ through ”, ardından “middle label” alanı olarak hesaplanır. |
+| **DR-399 Path Start** | “parent home path” kaydının “path start” alanı, “upper” alanı üzerinden bağlı kaydın “object” alanından alınır. |
+| **DR-400 Middle** | “parent home path” kaydının “middle” alanı, “upper” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
+| **DR-401 Lower Start** | “parent home path” kaydının “lower start” alanı, “lower” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
+| **DR-402 Path End** | “parent home path” kaydının “path end” alanı, “lower” alanı üzerinden bağlı kaydın “object” alanından alınır. |
+| **DR-403 Upper Holds** | “parent home path” kaydının “upper holds” alanı, “upper” alanı üzerinden bağlı kayıt “child of holds reversed” ise doğrudur. |
+| **DR-404 Lower Holds** | “parent home path” kaydının “lower holds” alanı, “lower” alanı üzerinden bağlı kayıt “keeps house at holds” olarak işaretli ise doğrudur. |
+| **DR-405 Meets** | “parent home path” kaydı, “middle” alanı “lower start” alanı değerine eşit ve “path start” alanı “path end” alanı değerine eşit değil ise “meets” koşulunu sağlamış sayılır. |
+| **DR-406 Chain is on** | “parent home path” kaydının “chain is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-407 Start is Child At Home** | “parent home path” kaydının “start is child at home” alanı, “path start” alanı üzerinden bağlı kayıt “child at home” ise doğrudur. |
+| **DR-408 Holds** | “parent home path” kaydı, “meets” bayrağı etkin, “chain is on” bayrağı etkin, “upper holds” bayrağı etkin, “lower holds” bayrağı etkin ve “start is child at home” bayrağı etkin ise “holds” koşulunu sağlamış sayılır. |
+| **DR-409 Parent Home is in** | “parent home path” kaydının “parent home is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-410 Parent Home Holds** | “parent home path” kaydı, “holds” bayrağı etkin ve “parent home is in” bayrağı etkin ise “parent home holds” olarak işaretlenir. |
+| **DR-411 Lives At is in** | “parent home path” kaydının “lives at is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-412 Subproperty is on** | “parent home path” kaydının “subproperty is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-413 Lives At Holds** | “parent home path” kaydı, “holds” bayrağı etkin, “lives at is in” bayrağı etkin, “parent home is in” bayrağı etkin, “subproperty is on” bayrağı etkin ve “path start” alanı “path end” alanı değerine eşit değil ise “lives at holds” koşulunu sağlamış sayılır. |
+| **DR-414 Path Start Label** | “parent home path” kaydının “path start label” alanı, “upper” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
+| **DR-415 Middle Label** | “parent home path” kaydının “middle label” alanı, “upper” alanı üzerinden bağlı kaydın “subject label” alanından alınır. |
+| **DR-416 Path End Label** | “parent home path” kaydının “path end label” alanı, “lower” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
+| **DR-417 Name** | “teaches at path” kaydının “name” alanı, “path start label” alanı, ardından “ teaches at ”, ardından “path end label” alanı, ardından “ through ”, ardından “middle label” alanı olarak hesaplanır. |
+| **DR-418 Path Start** | “teaches at path” kaydının “path start” alanı, “upper” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
+| **DR-419 Middle** | “teaches at path” kaydının “middle” alanı, “upper” alanı üzerinden bağlı kaydın “object” alanından alınır. |
+| **DR-420 Lower Start** | “teaches at path” kaydının “lower start” alanı, “lower” alanı üzerinden bağlı kaydın “subject” alanından alınır. |
+| **DR-421 Path End** | “teaches at path” kaydının “path end” alanı, “lower” alanı üzerinden bağlı kaydın “object” alanından alınır. |
+| **DR-422 Upper Holds** | “teaches at path” kaydının “upper holds” alanı, “upper” alanı üzerinden bağlı kayıt “teaches holds” olarak işaretli ise doğrudur. |
+| **DR-423 Lower Holds** | “teaches at path” kaydının “lower holds” alanı, “lower” alanı üzerinden bağlı kayıt “attends holds” olarak işaretli ise doğrudur. |
+| **DR-424 Meets** | “teaches at path” kaydı, “middle” alanı “lower start” alanı değerine eşit ve “path start” alanı “path end” alanı değerine eşit değil ise “meets” koşulunu sağlamış sayılır. |
+| **DR-425 Chain is on** | “teaches at path” kaydının “chain is on” alanı, “reasoning” alanı üzerinden bağlı kayıt “on” ise doğrudur. |
+| **DR-426 Holds** | “teaches at path” kaydı, “meets” bayrağı etkin, “chain is on” bayrağı etkin, “upper holds” bayrağı etkin ve “lower holds” bayrağı etkin ise “holds” koşulunu sağlamış sayılır. |
+| **DR-427 Teaches At is in** | “teaches at path” kaydının “teaches at is in” alanı, “reasoning” alanı üzerinden bağlı kayıt “in” ise doğrudur. |
+| **DR-428 Teaches At Holds** | “teaches at path” kaydı, “holds” bayrağı etkin ve “teaches at is in” bayrağı etkin ise “teaches at holds” koşulunu sağlamış sayılır. |
+| **DR-429 Path Start Label** | “teaches at path” kaydının “path start label” alanı, “upper” alanı üzerinden bağlı kaydın “subject label” alanından alınır. |
+| **DR-430 Middle Label** | “teaches at path” kaydının “middle label” alanı, “upper” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
+| **DR-431 Path End Label** | “teaches at path” kaydının “path end label” alanı, “lower” alanı üzerinden bağlı kaydın “object label” alanından alınır. |
 
 ## 5 Şemaya İzlenebilirlik
 
@@ -1948,6 +1961,7 @@ kural kitabının sakladığı mantığın aynısı, iş okuru için yazılmış
 | **Reasoning.CountOfContradictions** | formül | `IndividualsContradictionCount + IsParentOfLinksContradictionCount` |
 | **Reasoning.CountOfViolations** | formül | `0` |
 | **Reasoning.IsConsistent** | formül | `And(CountOfContradictions = 0, CountOfViolations = 0)` |
+| **Reasoning.CountOfUnsatisfiableClasses** | formül | `0` |
 | **IsGrandparentOfPaths.Name** | formül | `Concat(PathStartLabel, " is grandparent of ", PathEndLabel, " through ", MiddleLabel)` |
 | **IsGrandparentOfPaths.PathStart** | arama | `Lookup(IsParentOfLinks.Subject via Upper)` |
 | **IsGrandparentOfPaths.Middle** | arama | `Lookup(IsParentOfLinks.Object via Upper)` |

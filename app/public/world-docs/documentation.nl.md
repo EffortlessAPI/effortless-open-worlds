@@ -866,13 +866,14 @@ _ƒ markeert een berekende kolom._
 | Count of Contradictions | Berekend als de individuals contradiction count plus de is parent of links contradiction count. | _How many times two disjoint properties, or two disjoint classes, both hold._ |
 | Count of Violations | Berekend als 0. | _How many times an irreflexive property holds of a thing and itself, or an asymmetric one both ways._ |
 | Is Consistent | Waar wanneer al het volgende geldt: de count of contradictions 0 is en de count of violations 0 is. | _TRUE when nothing that must not hold does._ |
+| Count of Unsatisfiable Classes | Berekend als 0. | _How many classes can have no member (each a kind of two disjoint classes)._ |
 
 <details open>
 <summary>Voorbeeldgegevens</summary>
 
-| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Keeps House At is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Keeps House At Links Conclusion Count ƒ | Keeps House At Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T21:38:02+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 48 | 0 | 0 | true |
+| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Keeps House At is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Keeps House At Links Conclusion Count ƒ | Keeps House At Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Unsatisfiable Classes ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-26T00:08:43+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 48 | 0 | 0 | true | 0 |
 
 _ƒ markeert een berekende kolom._
 
@@ -1040,7 +1041,7 @@ _ƒ markeert een berekende kolom._
 | Term | Beschrijving | Toelichting |
 |------|-------------|-------------------|
 | **ERB Check Source** | Where each thing that must not hold is reported: the contract for whoever lists them. | — |
-| Kind | Een gedefinieerd attribuut. | _disjoint, disjoint-classes, irreflexive or asymmetric._ |
+| Kind | Een gedefinieerd attribuut. | _disjoint, disjoint-classes, closure, irreflexive or asymmetric._ |
 | Terms | Een gedefinieerd attribuut. | _The property, the two properties or the two classes the check is about._ |
 | Table Name | Een gedefinieerd attribuut. | _The table whose rows can fail it._ |
 | Subject Field | Een gedefinieerd attribuut. | _The field holding the first individual._ |
@@ -1056,6 +1057,15 @@ _ƒ markeert een berekende kolom._
 | disjoint-classes | House, Person | Individuals | IndividualId | — | IsHouseAndPerson |
 
 </details>
+
+| Term | Beschrijving | Toelichting |
+|------|-------------|-------------------|
+| **ERB Class Check** | What the tables say of a class beyond its members: that it can have no member, and who is proven not to be one (an open world keeps that apart from not being known to be one). The contract for whoever lists either. | — |
+| Kind | Een gedefinieerd attribuut. | _unsatisfiable: the class can have no member (a field of the one row of Reasoning). proven-not: who is PROVEN not to be a member (a field of Individuals; blank where it is merely not known)._ |
+| Class | Een gedefinieerd attribuut. | _The class._ |
+| Terms | Een gedefinieerd attribuut. | _unsatisfiable: the disjoint classes it is a kind of, two by two._ |
+| Table Name | Een gedefinieerd attribuut. | _The table whose rows say it._ |
+| Flag Field | Een gedefinieerd attribuut. | _The yes/no field that is TRUE on a row that says it._ |
 
 | Term | Beschrijving | Toelichting |
 |------|-------------|-------------------|
@@ -1080,16 +1090,18 @@ _ƒ markeert een berekende kolom._
 | Compare Value | Een gedefinieerd attribuut. | _A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end._ |
 | Compare Op | Een gedefinieerd attribuut. | _How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values._ |
 | Compare to Value | Een gedefinieerd attribuut. | _A value property of the individual at the property's other end (minHeight)._ |
-| Not in | Een gedefinieerd attribuut. | _The classes a member is concluded NOT to be of, over the facts in hand (comma-separated; closed world only)._ |
+| Not in | Een gedefinieerd attribuut. | _The classes a member is NOT of (comma-separated). With IsClosedWorld: not concluded to be one, over the facts in hand. Without: PROVEN not to be one (OWL's complement)._ |
+| Union of | Een gedefinieerd attribuut. | _The classes a member is of at least one of (comma-separated)._ |
+| All Values From | Een gedefinieerd attribuut. | _The class EVERY value of the property must be of; concluded only of an individual whose values of the property are closed._ |
 
 <details open>
 <summary>Voorbeeldgegevens</summary>
 
-| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Compare Value | Compare Op | Compare to Value | Not in |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — | — | — | — | — |
-| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — | — | — | — | — |
-| Empty building | Building | attends | true | — | — | — | — | — | 0 | true | — | — | — | — |
+| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Compare Value | Compare Op | Compare to Value | Not in | Union of | All Values From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — | — | — | — | — | — | — |
+| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — | — | — | — | — | — | — |
+| Empty building | Building | attends | true | — | — | — | — | — | 0 | true | — | — | — | — | — | — |
 
 </details>
 
@@ -1511,76 +1523,77 @@ formulering trouw maar houterig is — een signaal voor optionele herformulering
 | **DR-358 Count of Contradictions** | Een reasoning: count of contradictions wordt berekend als de individuals contradiction count plus de is parent of links contradiction count. |
 | **DR-359 Count of Violations** | Een reasoning: count of violations wordt berekend als 0. |
 | **DR-360 Is Consistent** | Een reasoning geldt als consistent als al het volgende geldt: de count of contradictions 0 is en de count of violations 0 is. |
-| **DR-361 Name** | Een is grandparent of paths: name wordt berekend als de path start label, gevolgd door ‘ is grandparent of ’, gevolgd door de path end label, gevolgd door ‘ through ’, gevolgd door de middle label. |
-| **DR-362 Path Start** | Een is grandparent of paths: path start is de subject van de gekoppelde upper. |
-| **DR-363 Middle** | Een is grandparent of paths: middle is de object van de gekoppelde upper. |
-| **DR-364 Lower Start** | Een is grandparent of paths: lower start is de subject van de gekoppelde lower. |
-| **DR-365 Path End** | Een is grandparent of paths: path end is de object van de gekoppelde lower. |
-| **DR-366 Upper Holds** | Een is grandparent of paths: upper holds is waar wanneer de gekoppelde upper is een parent of holds. |
-| **DR-367 Lower Holds** | Een is grandparent of paths: lower holds is waar wanneer de gekoppelde lower is een parent of holds. |
-| **DR-368 Meets** | Een is grandparent of paths geldt als voldoend aan: als al het volgende geldt: de middle de lower start is en de path start niet de path end is. |
-| **DR-369 Chain is on** | Een is grandparent of paths: chain is on geldt wanneer de gekoppelde reasoning is on. |
-| **DR-370 Holds** | Een is grandparent of paths geldt als voldoend aan: als al het volgende geldt: de vlag ‘meets’ is gezet; de vlag ‘chain is on’ is gezet; de vlag ‘upper holds’ is gezet; en de vlag ‘lower holds’ is gezet. |
-| **DR-371 Is Grandparent of is in** | Een is grandparent of paths: is grandparent of is in is waar wanneer de gekoppelde reasoning is een grandparent of is in. |
-| **DR-372 Is Grandparent of Holds** | Een is grandparent of paths geldt als een grandparent of holds als al het volgende geldt: de vlag ‘holds’ is gezet en de vlag ‘grandparent of is in’ is gezet. |
-| **DR-373 Path Start Label** | Een is grandparent of paths: path start label is de subject label van de gekoppelde upper. |
-| **DR-374 Middle Label** | Een is grandparent of paths: middle label is de object label van de gekoppelde upper. |
-| **DR-375 Path End Label** | Een is grandparent of paths: path end label is de object label van de gekoppelde lower. |
-| **DR-376 Name** | Een spouse home path: name wordt berekend als de path start label, gevolgd door ‘ lives at their spouse's home ’, gevolgd door de path end label, gevolgd door ‘ through ’, gevolgd door de middle label. |
-| **DR-377 Path Start** | Een spouse home path: path start is de subject van de gekoppelde upper. |
-| **DR-378 Middle** | Een spouse home path: middle is de object van de gekoppelde upper. |
-| **DR-379 Lower Start** | Een spouse home path: lower start is de subject van de gekoppelde lower. |
-| **DR-380 Path End** | Een spouse home path: path end is de object van de gekoppelde lower. |
-| **DR-381 Upper Holds** | Een spouse home path: upper holds is waar wanneer de gekoppelde upper is een spouse of holds. |
-| **DR-382 Lower Holds** | Een spouse home path: lower holds is waar wanneer de gekoppelde lower heeft een home holds. |
-| **DR-383 Meets** | Een spouse home path geldt als voldoend aan: als al het volgende geldt: de middle de lower start is en de path start niet de path end is. |
-| **DR-384 Chain is on** | Een spouse home path: chain is on geldt wanneer de gekoppelde reasoning is on. |
-| **DR-385 Start is Has No Home Stated** | Een spouse home path: start is has no home stated geldt wanneer de gekoppelde path start is has no home stated. |
-| **DR-386 Holds** | Een spouse home path geldt als voldoend aan: als al het volgende geldt: de vlag ‘meets’ is gezet; de vlag ‘chain is on’ is gezet; de vlag ‘upper holds’ is gezet; de vlag ‘lower holds’ is gezet; en de vlag ‘start is has no home stated’ is gezet. |
-| **DR-387 Spouse Home is in** | Een spouse home path: spouse home is in geldt wanneer de gekoppelde reasoning is in. |
-| **DR-388 Spouse Home Holds** | Een spouse home path is gemarkeerd als spouse home holds als al het volgende geldt: de vlag ‘holds’ is gezet en de vlag ‘spouse home is in’ is gezet. |
-| **DR-389 Keeps House At is in** | Een spouse home path: keeps house at is in geldt wanneer de gekoppelde reasoning is in. |
-| **DR-390 Subproperty is on** | Een spouse home path: subproperty is on geldt wanneer de gekoppelde reasoning is on. |
-| **DR-391 Keeps House At Holds** | Een spouse home path geldt als voldoend aan: house at holds als al het volgende geldt: de vlag ‘holds’ is gezet; de vlag ‘keeps house at is in’ is gezet; de vlag ‘spouse home is in’ is gezet; de vlag ‘subproperty is on’ is gezet; en de path start niet de path end is. |
-| **DR-392 Lives At is in** | Een spouse home path: lives at is in geldt wanneer de gekoppelde reasoning is in. |
-| **DR-393 Lives At Holds** | Een spouse home path geldt als voldoend aan: at holds als al het volgende geldt: de vlag ‘holds’ is gezet; de vlag ‘keeps house at is in’ is gezet; de vlag ‘lives at is in’ is gezet; de vlag ‘spouse home is in’ is gezet; de vlag ‘subproperty is on’ is gezet; en de path start niet de path end is. |
-| **DR-394 Path Start Label** | Een spouse home path: path start label is de subject label van de gekoppelde upper. |
-| **DR-395 Middle Label** | Een spouse home path: middle label is de object label van de gekoppelde upper. |
-| **DR-396 Path End Label** | Een spouse home path: path end label is de object label van de gekoppelde lower. |
-| **DR-397 Name** | Een parent home path: name wordt berekend als de path start label, gevolgd door ‘ lives at a parent's home ’, gevolgd door de path end label, gevolgd door ‘ through ’, gevolgd door de middle label. |
-| **DR-398 Path Start** | Een parent home path: path start is de object van de gekoppelde upper. |
-| **DR-399 Middle** | Een parent home path: middle is de subject van de gekoppelde upper. |
-| **DR-400 Lower Start** | Een parent home path: lower start is de subject van de gekoppelde lower. |
-| **DR-401 Path End** | Een parent home path: path end is de object van de gekoppelde lower. |
-| **DR-402 Upper Holds** | Een parent home path: upper holds is waar wanneer de gekoppelde upper is child of holds reversed. |
-| **DR-403 Lower Holds** | Een parent home path: lower holds is waar wanneer de gekoppelde lower is keeps house at holds. |
-| **DR-404 Meets** | Een parent home path geldt als voldoend aan: als al het volgende geldt: de middle de lower start is en de path start niet de path end is. |
-| **DR-405 Chain is on** | Een parent home path: chain is on geldt wanneer de gekoppelde reasoning is on. |
-| **DR-406 Start is Child At Home** | Een parent home path: start is child at home is waar wanneer de gekoppelde path start is een child at home. |
-| **DR-407 Holds** | Een parent home path geldt als voldoend aan: als al het volgende geldt: de vlag ‘meets’ is gezet; de vlag ‘chain is on’ is gezet; de vlag ‘upper holds’ is gezet; de vlag ‘lower holds’ is gezet; en de vlag ‘start is child at home’ is gezet. |
-| **DR-408 Parent Home is in** | Een parent home path: parent home is in geldt wanneer de gekoppelde reasoning is in. |
-| **DR-409 Parent Home Holds** | Een parent home path is gemarkeerd als parent home holds als al het volgende geldt: de vlag ‘holds’ is gezet en de vlag ‘parent home is in’ is gezet. |
-| **DR-410 Lives At is in** | Een parent home path: lives at is in geldt wanneer de gekoppelde reasoning is in. |
-| **DR-411 Subproperty is on** | Een parent home path: subproperty is on geldt wanneer de gekoppelde reasoning is on. |
-| **DR-412 Lives At Holds** | Een parent home path geldt als voldoend aan: at holds als al het volgende geldt: de vlag ‘holds’ is gezet; de vlag ‘lives at is in’ is gezet; de vlag ‘parent home is in’ is gezet; de vlag ‘subproperty is on’ is gezet; en de path start niet de path end is. |
-| **DR-413 Path Start Label** | Een parent home path: path start label is de object label van de gekoppelde upper. |
-| **DR-414 Middle Label** | Een parent home path: middle label is de subject label van de gekoppelde upper. |
-| **DR-415 Path End Label** | Een parent home path: path end label is de object label van de gekoppelde lower. |
-| **DR-416 Name** | Een teaches at path: name wordt berekend als de path start label, gevolgd door ‘ teaches at ’, gevolgd door de path end label, gevolgd door ‘ through ’, gevolgd door de middle label. |
-| **DR-417 Path Start** | Een teaches at path: path start is de subject van de gekoppelde upper. |
-| **DR-418 Middle** | Een teaches at path: middle is de object van de gekoppelde upper. |
-| **DR-419 Lower Start** | Een teaches at path: lower start is de subject van de gekoppelde lower. |
-| **DR-420 Path End** | Een teaches at path: path end is de object van de gekoppelde lower. |
-| **DR-421 Upper Holds** | Een teaches at path: upper holds is waar wanneer de gekoppelde upper is teaches holds. |
-| **DR-422 Lower Holds** | Een teaches at path: lower holds is waar wanneer de gekoppelde lower is attends holds. |
-| **DR-423 Meets** | Een teaches at path geldt als voldoend aan: als al het volgende geldt: de middle de lower start is en de path start niet de path end is. |
-| **DR-424 Chain is on** | Een teaches at path: chain is on geldt wanneer de gekoppelde reasoning is on. |
-| **DR-425 Holds** | Een teaches at path geldt als voldoend aan: als al het volgende geldt: de vlag ‘meets’ is gezet; de vlag ‘chain is on’ is gezet; de vlag ‘upper holds’ is gezet; en de vlag ‘lower holds’ is gezet. |
-| **DR-426 Teaches At is in** | Een teaches at path: teaches at is in geldt wanneer de gekoppelde reasoning is in. |
-| **DR-427 Teaches At Holds** | Een teaches at path geldt als voldoend aan: at holds als al het volgende geldt: de vlag ‘holds’ is gezet en de vlag ‘teaches at is in’ is gezet. |
-| **DR-428 Path Start Label** | Een teaches at path: path start label is de subject label van de gekoppelde upper. |
-| **DR-429 Middle Label** | Een teaches at path: middle label is de object label van de gekoppelde upper. |
-| **DR-430 Path End Label** | Een teaches at path: path end label is de object label van de gekoppelde lower. |
+| **DR-361 Count of Unsatisfiable Classes** | Een reasoning: count of unsatisfiable classes wordt berekend als 0. |
+| **DR-362 Name** | Een is grandparent of paths: name wordt berekend als de path start label, gevolgd door ‘ is grandparent of ’, gevolgd door de path end label, gevolgd door ‘ through ’, gevolgd door de middle label. |
+| **DR-363 Path Start** | Een is grandparent of paths: path start is de subject van de gekoppelde upper. |
+| **DR-364 Middle** | Een is grandparent of paths: middle is de object van de gekoppelde upper. |
+| **DR-365 Lower Start** | Een is grandparent of paths: lower start is de subject van de gekoppelde lower. |
+| **DR-366 Path End** | Een is grandparent of paths: path end is de object van de gekoppelde lower. |
+| **DR-367 Upper Holds** | Een is grandparent of paths: upper holds is waar wanneer de gekoppelde upper is een parent of holds. |
+| **DR-368 Lower Holds** | Een is grandparent of paths: lower holds is waar wanneer de gekoppelde lower is een parent of holds. |
+| **DR-369 Meets** | Een is grandparent of paths geldt als voldoend aan: als al het volgende geldt: de middle de lower start is en de path start niet de path end is. |
+| **DR-370 Chain is on** | Een is grandparent of paths: chain is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-371 Holds** | Een is grandparent of paths geldt als voldoend aan: als al het volgende geldt: de vlag ‘meets’ is gezet; de vlag ‘chain is on’ is gezet; de vlag ‘upper holds’ is gezet; en de vlag ‘lower holds’ is gezet. |
+| **DR-372 Is Grandparent of is in** | Een is grandparent of paths: is grandparent of is in is waar wanneer de gekoppelde reasoning is een grandparent of is in. |
+| **DR-373 Is Grandparent of Holds** | Een is grandparent of paths geldt als een grandparent of holds als al het volgende geldt: de vlag ‘holds’ is gezet en de vlag ‘grandparent of is in’ is gezet. |
+| **DR-374 Path Start Label** | Een is grandparent of paths: path start label is de subject label van de gekoppelde upper. |
+| **DR-375 Middle Label** | Een is grandparent of paths: middle label is de object label van de gekoppelde upper. |
+| **DR-376 Path End Label** | Een is grandparent of paths: path end label is de object label van de gekoppelde lower. |
+| **DR-377 Name** | Een spouse home path: name wordt berekend als de path start label, gevolgd door ‘ lives at their spouse's home ’, gevolgd door de path end label, gevolgd door ‘ through ’, gevolgd door de middle label. |
+| **DR-378 Path Start** | Een spouse home path: path start is de subject van de gekoppelde upper. |
+| **DR-379 Middle** | Een spouse home path: middle is de object van de gekoppelde upper. |
+| **DR-380 Lower Start** | Een spouse home path: lower start is de subject van de gekoppelde lower. |
+| **DR-381 Path End** | Een spouse home path: path end is de object van de gekoppelde lower. |
+| **DR-382 Upper Holds** | Een spouse home path: upper holds is waar wanneer de gekoppelde upper is een spouse of holds. |
+| **DR-383 Lower Holds** | Een spouse home path: lower holds is waar wanneer de gekoppelde lower heeft een home holds. |
+| **DR-384 Meets** | Een spouse home path geldt als voldoend aan: als al het volgende geldt: de middle de lower start is en de path start niet de path end is. |
+| **DR-385 Chain is on** | Een spouse home path: chain is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-386 Start is Has No Home Stated** | Een spouse home path: start is has no home stated geldt wanneer de gekoppelde path start is has no home stated. |
+| **DR-387 Holds** | Een spouse home path geldt als voldoend aan: als al het volgende geldt: de vlag ‘meets’ is gezet; de vlag ‘chain is on’ is gezet; de vlag ‘upper holds’ is gezet; de vlag ‘lower holds’ is gezet; en de vlag ‘start is has no home stated’ is gezet. |
+| **DR-388 Spouse Home is in** | Een spouse home path: spouse home is in geldt wanneer de gekoppelde reasoning is in. |
+| **DR-389 Spouse Home Holds** | Een spouse home path is gemarkeerd als spouse home holds als al het volgende geldt: de vlag ‘holds’ is gezet en de vlag ‘spouse home is in’ is gezet. |
+| **DR-390 Keeps House At is in** | Een spouse home path: keeps house at is in geldt wanneer de gekoppelde reasoning is in. |
+| **DR-391 Subproperty is on** | Een spouse home path: subproperty is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-392 Keeps House At Holds** | Een spouse home path geldt als voldoend aan: house at holds als al het volgende geldt: de vlag ‘holds’ is gezet; de vlag ‘keeps house at is in’ is gezet; de vlag ‘spouse home is in’ is gezet; de vlag ‘subproperty is on’ is gezet; en de path start niet de path end is. |
+| **DR-393 Lives At is in** | Een spouse home path: lives at is in geldt wanneer de gekoppelde reasoning is in. |
+| **DR-394 Lives At Holds** | Een spouse home path geldt als voldoend aan: at holds als al het volgende geldt: de vlag ‘holds’ is gezet; de vlag ‘keeps house at is in’ is gezet; de vlag ‘lives at is in’ is gezet; de vlag ‘spouse home is in’ is gezet; de vlag ‘subproperty is on’ is gezet; en de path start niet de path end is. |
+| **DR-395 Path Start Label** | Een spouse home path: path start label is de subject label van de gekoppelde upper. |
+| **DR-396 Middle Label** | Een spouse home path: middle label is de object label van de gekoppelde upper. |
+| **DR-397 Path End Label** | Een spouse home path: path end label is de object label van de gekoppelde lower. |
+| **DR-398 Name** | Een parent home path: name wordt berekend als de path start label, gevolgd door ‘ lives at a parent's home ’, gevolgd door de path end label, gevolgd door ‘ through ’, gevolgd door de middle label. |
+| **DR-399 Path Start** | Een parent home path: path start is de object van de gekoppelde upper. |
+| **DR-400 Middle** | Een parent home path: middle is de subject van de gekoppelde upper. |
+| **DR-401 Lower Start** | Een parent home path: lower start is de subject van de gekoppelde lower. |
+| **DR-402 Path End** | Een parent home path: path end is de object van de gekoppelde lower. |
+| **DR-403 Upper Holds** | Een parent home path: upper holds is waar wanneer de gekoppelde upper is child of holds reversed. |
+| **DR-404 Lower Holds** | Een parent home path: lower holds is waar wanneer de gekoppelde lower is keeps house at holds. |
+| **DR-405 Meets** | Een parent home path geldt als voldoend aan: als al het volgende geldt: de middle de lower start is en de path start niet de path end is. |
+| **DR-406 Chain is on** | Een parent home path: chain is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-407 Start is Child At Home** | Een parent home path: start is child at home is waar wanneer de gekoppelde path start is een child at home. |
+| **DR-408 Holds** | Een parent home path geldt als voldoend aan: als al het volgende geldt: de vlag ‘meets’ is gezet; de vlag ‘chain is on’ is gezet; de vlag ‘upper holds’ is gezet; de vlag ‘lower holds’ is gezet; en de vlag ‘start is child at home’ is gezet. |
+| **DR-409 Parent Home is in** | Een parent home path: parent home is in geldt wanneer de gekoppelde reasoning is in. |
+| **DR-410 Parent Home Holds** | Een parent home path is gemarkeerd als parent home holds als al het volgende geldt: de vlag ‘holds’ is gezet en de vlag ‘parent home is in’ is gezet. |
+| **DR-411 Lives At is in** | Een parent home path: lives at is in geldt wanneer de gekoppelde reasoning is in. |
+| **DR-412 Subproperty is on** | Een parent home path: subproperty is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-413 Lives At Holds** | Een parent home path geldt als voldoend aan: at holds als al het volgende geldt: de vlag ‘holds’ is gezet; de vlag ‘lives at is in’ is gezet; de vlag ‘parent home is in’ is gezet; de vlag ‘subproperty is on’ is gezet; en de path start niet de path end is. |
+| **DR-414 Path Start Label** | Een parent home path: path start label is de object label van de gekoppelde upper. |
+| **DR-415 Middle Label** | Een parent home path: middle label is de subject label van de gekoppelde upper. |
+| **DR-416 Path End Label** | Een parent home path: path end label is de object label van de gekoppelde lower. |
+| **DR-417 Name** | Een teaches at path: name wordt berekend als de path start label, gevolgd door ‘ teaches at ’, gevolgd door de path end label, gevolgd door ‘ through ’, gevolgd door de middle label. |
+| **DR-418 Path Start** | Een teaches at path: path start is de subject van de gekoppelde upper. |
+| **DR-419 Middle** | Een teaches at path: middle is de object van de gekoppelde upper. |
+| **DR-420 Lower Start** | Een teaches at path: lower start is de subject van de gekoppelde lower. |
+| **DR-421 Path End** | Een teaches at path: path end is de object van de gekoppelde lower. |
+| **DR-422 Upper Holds** | Een teaches at path: upper holds is waar wanneer de gekoppelde upper is teaches holds. |
+| **DR-423 Lower Holds** | Een teaches at path: lower holds is waar wanneer de gekoppelde lower is attends holds. |
+| **DR-424 Meets** | Een teaches at path geldt als voldoend aan: als al het volgende geldt: de middle de lower start is en de path start niet de path end is. |
+| **DR-425 Chain is on** | Een teaches at path: chain is on geldt wanneer de gekoppelde reasoning is on. |
+| **DR-426 Holds** | Een teaches at path geldt als voldoend aan: als al het volgende geldt: de vlag ‘meets’ is gezet; de vlag ‘chain is on’ is gezet; de vlag ‘upper holds’ is gezet; en de vlag ‘lower holds’ is gezet. |
+| **DR-427 Teaches At is in** | Een teaches at path: teaches at is in geldt wanneer de gekoppelde reasoning is in. |
+| **DR-428 Teaches At Holds** | Een teaches at path geldt als voldoend aan: at holds als al het volgende geldt: de vlag ‘holds’ is gezet en de vlag ‘teaches at is in’ is gezet. |
+| **DR-429 Path Start Label** | Een teaches at path: path start label is de subject label van de gekoppelde upper. |
+| **DR-430 Middle Label** | Een teaches at path: middle label is de object label van de gekoppelde upper. |
+| **DR-431 Path End Label** | Een teaches at path: path end label is de object label van de gekoppelde lower. |
 
 ## 5 Herleidbaarheid naar het schema
 
@@ -1949,6 +1962,7 @@ dezelfde logica die het regelboek opslaat, geschreven voor een zakelijke lezer._
 | **Reasoning.CountOfContradictions** | formule | `IndividualsContradictionCount + IsParentOfLinksContradictionCount` |
 | **Reasoning.CountOfViolations** | formule | `0` |
 | **Reasoning.IsConsistent** | formule | `And(CountOfContradictions = 0, CountOfViolations = 0)` |
+| **Reasoning.CountOfUnsatisfiableClasses** | formule | `0` |
 | **IsGrandparentOfPaths.Name** | formule | `Concat(PathStartLabel, " is grandparent of ", PathEndLabel, " through ", MiddleLabel)` |
 | **IsGrandparentOfPaths.PathStart** | opzoekwaarde | `Lookup(IsParentOfLinks.Subject via Upper)` |
 | **IsGrandparentOfPaths.Middle** | opzoekwaarde | `Lookup(IsParentOfLinks.Object via Upper)` |

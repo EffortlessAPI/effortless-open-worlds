@@ -38087,6 +38087,16 @@ effortless-open-worlds:world-in-Process a effortless-open-worlds:PageTexts ;
     effortless-open-worlds:pageTextId "world-in-Process" ;
     effortless-open-worlds:text "in the process" .
 
+effortless-open-worlds:world-in-Garages a effortless-open-worlds:PageTexts ;
+    erb:key "world-in-Garages" ;
+    effortless-open-worlds:pageTextId "world-in-Garages" ;
+    effortless-open-worlds:text "in the garage" .
+
+effortless-open-worlds:world-in-Pizza a effortless-open-worlds:PageTexts ;
+    erb:key "world-in-Pizza" ;
+    effortless-open-worlds:pageTextId "world-in-Pizza" ;
+    effortless-open-worlds:text "in the pizzeria" .
+
 effortless-open-worlds:worlds-facts a effortless-open-worlds:PageTexts ;
     erb:key "worlds-facts" ;
     effortless-open-worlds:pageTextId "worlds-facts" ;
@@ -60600,7 +60610,7 @@ effortless-open-worlds:rosas-garage a effortless-open-worlds:WorldTemplates ;
     effortless-open-worlds:isDefault false ;
     effortless-open-worlds:isRandom false ;
     effortless-open-worlds:sortOrder 2 ;
-    effortless-open-worlds:worldType "Town" .
+    effortless-open-worlds:worldType "Garages" .
 
 effortless-open-worlds:brake-job a effortless-open-worlds:WorldTemplates ;
     erb:key "brake-job" ;
@@ -60688,7 +60698,7 @@ effortless-open-worlds:anns-brakes a effortless-open-worlds:WorldTemplates ;
     effortless-open-worlds:isDefault false ;
     effortless-open-worlds:isRandom false ;
     effortless-open-worlds:sortOrder 8 ;
-    effortless-open-worlds:worldType "Town" .
+    effortless-open-worlds:worldType "Garages" .
 
 effortless-open-worlds:four-generations a effortless-open-worlds:WorldTemplates ;
     erb:key "four-generations" ;
@@ -60700,6 +60710,28 @@ effortless-open-worlds:four-generations a effortless-open-worlds:WorldTemplates 
     effortless-open-worlds:isRandom false ;
     effortless-open-worlds:sortOrder 0 ;
     effortless-open-worlds:worldType "Town" .
+
+effortless-open-worlds:open-crust a effortless-open-worlds:WorldTemplates ;
+    erb:key "open-crust" ;
+    effortless-open-worlds:worldTemplateId "open-crust" ;
+    effortless-open-worlds:label "The Open Crust" ;
+    effortless-open-worlds:description "A small pizzeria: two pizzas, four toppings, two bases and a sundae. What is on each pizza is stated; that one is cheesy, meaty, spicy or interesting is worked out, and the margherita is not called vegetarian until its crust is closed. Shown on the Pizzeria, and on every other visualizer with what it cannot draw carried." ;
+    effortless-open-worlds:file "open-crust.world.json" ;
+    effortless-open-worlds:isDefault false ;
+    effortless-open-worlds:isRandom false ;
+    effortless-open-worlds:sortOrder -2 ;
+    effortless-open-worlds:worldType "Pizza" .
+
+effortless-open-worlds:open-crust-menu a effortless-open-worlds:WorldTemplates ;
+    erb:key "open-crust-menu" ;
+    effortless-open-worlds:worldTemplateId "open-crust-menu" ;
+    effortless-open-worlds:label "The Open Crust, the whole menu" ;
+    effortless-open-worlds:description "The same pizzeria on a full evening: eight pizzas, eighteen toppings in their classes, two countries, and a plain crust that is vegetarian with nothing on it. 34 individuals, so the world is reasoned from its tables. Shown on the Pizzeria, and on every other visualizer with what it cannot draw carried." ;
+    effortless-open-worlds:file "open-crust-menu.world.json" ;
+    effortless-open-worlds:isDefault false ;
+    effortless-open-worlds:isRandom false ;
+    effortless-open-worlds:sortOrder -1 ;
+    effortless-open-worlds:worldType "Pizza" .
 
 # === Individuals: WorldTexts ===
 
@@ -60777,6 +60809,11 @@ effortless-open-worlds:check-disjoint-classes a effortless-open-worlds:WorldText
     erb:key "check-disjoint-classes" ;
     effortless-open-worlds:worldTextId "check-disjoint-classes" ;
     effortless-open-worlds:text "{name} is both a {a} and a {b}, which share no member" .
+
+effortless-open-worlds:check-closure a effortless-open-worlds:WorldTexts ;
+    erb:key "check-closure" ;
+    effortless-open-worlds:worldTextId "check-closure" ;
+    effortless-open-worlds:text "{name} {kind} {other}, which nobody stated: the {kind} facts stated of {name} were said to be all there are" .
 
 effortless-open-worlds:concluded-tag a effortless-open-worlds:WorldTexts ;
     erb:key "concluded-tag" ;
@@ -65222,3 +65259,308 @@ effortless-open-worlds:street-unknowns-item a effortless-open-worlds:WorldTexts 
     erb:key "street-unknowns-item" ;
     effortless-open-worlds:worldTextId "street-unknowns-item" ;
     effortless-open-worlds:text "Nothing is known about {name} yet. Click to say something about them." .
+
+effortless-open-worlds:pizzeria-title a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-title" ;
+    effortless-open-worlds:worldTextId "pizzeria-title" ;
+    effortless-open-worlds:text "The Pizzeria" .
+
+effortless-open-worlds:pizzeria-lede a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-lede" ;
+    effortless-open-worlds:worldTextId "pizzeria-lede" ;
+    effortless-open-worlds:text "Every pizza from above. Drag a topping onto one, close its crust when those are all its toppings, and read what the world works out." .
+
+effortless-open-worlds:pizzeria-none a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-none" ;
+    effortless-open-worlds:worldTextId "pizzeria-none" ;
+    effortless-open-worlds:text "{world} has no pizza, topping or base for the Pizzeria to draw. What it holds is listed at the side." .
+
+effortless-open-worlds:pizzeria-counter a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-counter" ;
+    effortless-open-worlds:worldTextId "pizzeria-counter" ;
+    effortless-open-worlds:text "On the counter" .
+
+effortless-open-worlds:pizzeria-new-pizza a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-new-pizza" ;
+    effortless-open-worlds:worldTextId "pizzeria-new-pizza" ;
+    effortless-open-worlds:text "A new pizza" .
+
+effortless-open-worlds:pizzeria-new-thing a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-new-thing" ;
+    effortless-open-worlds:worldTextId "pizzeria-new-thing" ;
+    effortless-open-worlds:text "A new {class}" .
+
+effortless-open-worlds:pizzeria-new-thing-ask a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-new-thing-ask" ;
+    effortless-open-worlds:worldTextId "pizzeria-new-thing-ask" ;
+    effortless-open-worlds:text "What is the new {class} called?" .
+
+effortless-open-worlds:pizzeria-no-base a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-no-base" ;
+    effortless-open-worlds:worldTextId "pizzeria-no-base" ;
+    effortless-open-worlds:text "No base stated" .
+
+effortless-open-worlds:pizzeria-no-toppings a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-no-toppings" ;
+    effortless-open-worlds:worldTextId "pizzeria-no-toppings" ;
+    effortless-open-worlds:text "No toppings stated yet" .
+
+effortless-open-worlds:pizzeria-add-topping a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-add-topping" ;
+    effortless-open-worlds:worldTextId "pizzeria-add-topping" ;
+    effortless-open-worlds:text "Topping" .
+
+effortless-open-worlds:pizzeria-choose-topping a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-choose-topping" ;
+    effortless-open-worlds:worldTextId "pizzeria-choose-topping" ;
+    effortless-open-worlds:text "Which topping goes on {pizza}?" .
+
+effortless-open-worlds:pizzeria-set-base a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-set-base" ;
+    effortless-open-worlds:worldTextId "pizzeria-set-base" ;
+    effortless-open-worlds:text "Base" .
+
+effortless-open-worlds:pizzeria-choose-base a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-choose-base" ;
+    effortless-open-worlds:worldTextId "pizzeria-choose-base" ;
+    effortless-open-worlds:text "Which base is {pizza} on?" .
+
+effortless-open-worlds:pizzeria-set-country a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-set-country" ;
+    effortless-open-worlds:worldTextId "pizzeria-set-country" ;
+    effortless-open-worlds:text "Origin" .
+
+effortless-open-worlds:pizzeria-choose-country a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-choose-country" ;
+    effortless-open-worlds:worldTextId "pizzeria-choose-country" ;
+    effortless-open-worlds:text "Where does {pizza} come from?" .
+
+effortless-open-worlds:pizzeria-take-off a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-take-off" ;
+    effortless-open-worlds:worldTextId "pizzeria-take-off" ;
+    effortless-open-worlds:text "Take {topping} off {pizza}" .
+
+effortless-open-worlds:pizzeria-concluded a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-concluded" ;
+    effortless-open-worlds:worldTextId "pizzeria-concluded" ;
+    effortless-open-worlds:text "Nobody stated this. The world works it out." .
+
+effortless-open-worlds:pizzeria-ingredients a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-ingredients" ;
+    effortless-open-worlds:worldTextId "pizzeria-ingredients" ;
+    effortless-open-worlds:text "Everything in it:" .
+
+effortless-open-worlds:pizzeria-price a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-price" ;
+    effortless-open-worlds:worldTextId "pizzeria-price" ;
+    effortless-open-worlds:text "{price}" .
+
+effortless-open-worlds:pizzeria-crust-open a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-crust-open" ;
+    effortless-open-worlds:worldTextId "pizzeria-crust-open" ;
+    effortless-open-worlds:text "Crust open" .
+
+effortless-open-worlds:pizzeria-crust-closed a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-crust-closed" ;
+    effortless-open-worlds:worldTextId "pizzeria-crust-closed" ;
+    effortless-open-worlds:text "Crust closed" .
+
+effortless-open-worlds:pizzeria-crust-open-why a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-crust-open-why" ;
+    effortless-open-worlds:worldTextId "pizzeria-crust-open-why" ;
+    effortless-open-worlds:text "Nobody has said these are all the toppings of {pizza}. It may have one the world has not been told about." .
+
+effortless-open-worlds:pizzeria-crust-closed-why a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-crust-closed-why" ;
+    effortless-open-worlds:worldTextId "pizzeria-crust-closed-why" ;
+    effortless-open-worlds:text "These are all the toppings of {pizza}. The world can count on there being no other." .
+
+effortless-open-worlds:pizzeria-close a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-close" ;
+    effortless-open-worlds:worldTextId "pizzeria-close" ;
+    effortless-open-worlds:text "Close the crust" .
+
+effortless-open-worlds:pizzeria-close-title a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-close-title" ;
+    effortless-open-worlds:worldTextId "pizzeria-close-title" ;
+    effortless-open-worlds:text "Say that these are all the toppings of {pizza}" .
+
+effortless-open-worlds:pizzeria-open a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-open" ;
+    effortless-open-worlds:worldTextId "pizzeria-open" ;
+    effortless-open-worlds:text "Open the crust" .
+
+effortless-open-worlds:pizzeria-open-title a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-open-title" ;
+    effortless-open-worlds:worldTextId "pizzeria-open-title" ;
+    effortless-open-worlds:text "Take back that these are all the toppings of {pizza}" .
+
+effortless-open-worlds:pizzeria-veg-unknown a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-veg-unknown" ;
+    effortless-open-worlds:worldTextId "pizzeria-veg-unknown" ;
+    effortless-open-worlds:text "Vegetarian? Not known" .
+
+effortless-open-worlds:pizzeria-veg-unknown-why a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-veg-unknown-why" ;
+    effortless-open-worlds:worldTextId "pizzeria-veg-unknown-why" ;
+    effortless-open-worlds:text "No meat or fish is stated on {pizza}, and the world still cannot call it vegetarian: its crust is open, so it may have a topping nobody stated. Close the crust and the world can tell." .
+
+effortless-open-worlds:pizzeria-oven a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-oven" ;
+    effortless-open-worlds:worldTextId "pizzeria-oven" ;
+    effortless-open-worlds:text "The oven" .
+
+effortless-open-worlds:pizzeria-oven-empty a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-oven-empty" ;
+    effortless-open-worlds:worldTextId "pizzeria-oven-empty" ;
+    effortless-open-worlds:text "Nothing is in the oven. Drag a pizza here, or press its oven button." .
+
+effortless-open-worlds:pizzeria-oven-unknown a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-oven-unknown" ;
+    effortless-open-worlds:worldTextId "pizzeria-oven-unknown" ;
+    effortless-open-worlds:text "Went in at {time}. When it is ready is not known." .
+
+effortless-open-worlds:pizzeria-bake a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-bake" ;
+    effortless-open-worlds:worldTextId "pizzeria-bake" ;
+    effortless-open-worlds:text "Into the oven" .
+
+effortless-open-worlds:pizzeria-bake-title a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-bake-title" ;
+    effortless-open-worlds:worldTextId "pizzeria-bake-title" ;
+    effortless-open-worlds:text "Say that {pizza} went into the oven at {time}" .
+
+effortless-open-worlds:pizzeria-baking a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-baking" ;
+    effortless-open-worlds:worldTextId "pizzeria-baking" ;
+    effortless-open-worlds:text "Ready at {time}, {left} to go" .
+
+effortless-open-worlds:pizzeria-baked a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-baked" ;
+    effortless-open-worlds:worldTextId "pizzeria-baked" ;
+    effortless-open-worlds:text "Baked since {time}" .
+
+effortless-open-worlds:pizzeria-take-out a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-take-out" ;
+    effortless-open-worlds:worldTextId "pizzeria-take-out" ;
+    effortless-open-worlds:text "Take out" .
+
+effortless-open-worlds:pizzeria-take-out-title a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-take-out-title" ;
+    effortless-open-worlds:worldTextId "pizzeria-take-out-title" ;
+    effortless-open-worlds:text "Take back that {pizza} went into the oven" .
+
+effortless-open-worlds:pizzeria-tray a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-tray" ;
+    effortless-open-worlds:worldTextId "pizzeria-tray" ;
+    effortless-open-worlds:text "Toppings" .
+
+effortless-open-worlds:pizzeria-tray-hint a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-tray-hint" ;
+    effortless-open-worlds:worldTextId "pizzeria-tray-hint" ;
+    effortless-open-worlds:text "Each topping sits in the tub of its class. Drag one onto a pizza, or into another tub to say it is of that class too." .
+
+effortless-open-worlds:pizzeria-tub-empty a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-tub-empty" ;
+    effortless-open-worlds:worldTextId "pizzeria-tub-empty" ;
+    effortless-open-worlds:text "none yet" .
+
+effortless-open-worlds:pizzeria-disjoint a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-disjoint" ;
+    effortless-open-worlds:worldTextId "pizzeria-disjoint" ;
+    effortless-open-worlds:text "Shares no member with: {classes}" .
+
+effortless-open-worlds:pizzeria-stated-member a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-stated-member" ;
+    effortless-open-worlds:worldTextId "pizzeria-stated-member" ;
+    effortless-open-worlds:text "{name} is stated to be a {class}" .
+
+effortless-open-worlds:pizzeria-concluded-member a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-concluded-member" ;
+    effortless-open-worlds:worldTextId "pizzeria-concluded-member" ;
+    effortless-open-worlds:text "The world works out that {name} is a {class}" .
+
+effortless-open-worlds:pizzeria-bases a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-bases" ;
+    effortless-open-worlds:worldTextId "pizzeria-bases" ;
+    effortless-open-worlds:text "Bases" .
+
+effortless-open-worlds:pizzeria-base-minutes a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-base-minutes" ;
+    effortless-open-worlds:worldTextId "pizzeria-base-minutes" ;
+    effortless-open-worlds:text "{minutes} min" .
+
+effortless-open-worlds:pizzeria-rack a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-rack" ;
+    effortless-open-worlds:worldTextId "pizzeria-rack" ;
+    effortless-open-worlds:text "Spiciness" .
+
+effortless-open-worlds:pizzeria-rack-hint a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-rack-hint" ;
+    effortless-open-worlds:worldTextId "pizzeria-rack-hint" ;
+    effortless-open-worlds:text "A topping has one of these. Drag a level onto a topping." .
+
+effortless-open-worlds:pizzeria-countries a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-countries" ;
+    effortless-open-worlds:worldTextId "pizzeria-countries" ;
+    effortless-open-worlds:text "Countries" .
+
+effortless-open-worlds:pizzeria-cold a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-cold" ;
+    effortless-open-worlds:worldTextId "pizzeria-cold" ;
+    effortless-open-worlds:text "Cold case" .
+
+effortless-open-worlds:pizzeria-cold-hint a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-cold-hint" ;
+    effortless-open-worlds:worldTextId "pizzeria-cold-hint" ;
+    effortless-open-worlds:text "No pizza. See what the world says when a topping lands on it." .
+
+effortless-open-worlds:pizzeria-clash a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-clash" ;
+    effortless-open-worlds:worldTextId "pizzeria-clash" ;
+    effortless-open-worlds:text "{name} cannot be a {a} and a {b} at once: the two classes share no member." .
+
+effortless-open-worlds:pizzeria-clash-one a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-clash-one" ;
+    effortless-open-worlds:worldTextId "pizzeria-clash-one" ;
+    effortless-open-worlds:text "The world contradicts itself" .
+
+effortless-open-worlds:pizzeria-clash-many a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-clash-many" ;
+    effortless-open-worlds:worldTextId "pizzeria-clash-many" ;
+    effortless-open-worlds:text "The world contradicts itself in {count} places" .
+
+effortless-open-worlds:pizzeria-clash-how a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-clash-how" ;
+    effortless-open-worlds:worldTextId "pizzeria-clash-how" ;
+    effortless-open-worlds:text "Take back one of the facts that led here, or use Undo." .
+
+effortless-open-worlds:pizzeria-drop-already a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-drop-already" ;
+    effortless-open-worlds:worldTextId "pizzeria-drop-already" ;
+    effortless-open-worlds:text "{fact} is stated already" .
+
+effortless-open-worlds:pizzeria-carried a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-carried" ;
+    effortless-open-worlds:worldTextId "pizzeria-carried" ;
+    effortless-open-worlds:text "Not drawn here" .
+
+effortless-open-worlds:pizzeria-carried-title a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-carried-title" ;
+    effortless-open-worlds:worldTextId "pizzeria-carried-title" ;
+    effortless-open-worlds:text "In the world, and of no kind the Pizzeria draws" .
+
+effortless-open-worlds:pizzeria-carried-item a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-carried-item" ;
+    effortless-open-worlds:worldTextId "pizzeria-carried-item" ;
+    effortless-open-worlds:text "{name}: open the card" .
+
+effortless-open-worlds:pizzeria-carried-kinds a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-carried-kinds" ;
+    effortless-open-worlds:worldTextId "pizzeria-carried-kinds" ;
+    effortless-open-worlds:text "Kinds of fact not drawn" .
+
+effortless-open-worlds:pizzeria-carried-kinds-title a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-carried-kinds-title" ;
+    effortless-open-worlds:worldTextId "pizzeria-carried-kinds-title" ;
+    effortless-open-worlds:text "Kinds of fact the world holds that the Pizzeria has no drawing for, with how many of each" .

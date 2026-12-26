@@ -551,6 +551,8 @@ export interface ThingsRow {
   is_out_of_ontology: boolean | null;
   /** For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals. */
   badge: string | null;
+  /** For an individual: the PropertyIds, separated by ', ', of the kinds of link whose facts stated of it are all it has (a closure: these are all of this pizza's toppings). An open world concludes "only" (a definition's AllValuesFrom) and "none" of an individual only where this is said; a link of such a kind that holds of it and that nobody stated is a contradiction. In OWL the individual is typed "the property only to these", the values stated. Blank: it may have more than is said. Blank for classes. */
+  closed_properties: string | null;
   /** Order 1. The name the portrait goes by. */
   portrait_name: string | null;
   /** Order 1. Where the portrait comes from. */
@@ -591,6 +593,7 @@ const thingsFieldTypes: Record<string, FieldType> = {
   is_carried: "*bool",
   is_out_of_ontology: "*bool",
   badge: "*string",
+  closed_properties: "*string",
   portrait_name: "*string",
   portrait_page: "*string",
   portrait_image: "*string",
@@ -908,7 +911,7 @@ export function loadPropertyAxiomsRows(file: string): PropertyAxiomsRow[] {
 
 // =============================================================================
 // CLASSDEFINITIONS TABLE
-// Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and three things OWL cannot say: MinCountFrom names the setting that holds the number, MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends), and CompareValue, CompareOp and CompareToValue compare a value of the member with a value of what the property links it to (too short to ride: riding a ride whose minimum height is more than one's height). The platform writes each row as a formula of the world's tables (the build step worldtables: ontology-to-rulebook with reasoning). A world may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the world with it before it is kept. No page and no engine holds a definition anywhere else.
+// Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and three things OWL cannot say: MinCountFrom names the setting that holds the number, MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends), and CompareValue, CompareOp and CompareToValue compare a value of the member with a value of what the property links it to (too short to ride: riding a ride whose minimum height is more than one's height). A row may also be a union (UnionOf), say that every value of the property is of a class (AllValuesFrom, concluded only of an individual whose links of the property are closed: Things.ClosedProperties), and say what a member is not (NotIn: proven not to be one in an open world, or, with IsClosedWorld, not concluded to be one over the facts in hand). The platform writes each row as a formula of the world's tables (the build step worldtables: ontology-to-rulebook with reasoning). A world may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the world with it before it is kept. No page and no engine holds a definition anywhere else.
 // =============================================================================
 
 /** A row in the ClassDefinitions table. */
@@ -945,8 +948,12 @@ export interface ClassDefinitionsRow {
   compare_op: string | null;
   /** The value property of what the property links the member to that the member's CompareValue is compared with (minHeight). */
   compare_to_value: string | null;
-  /** The classes a member must NOT be of, comma-separated, as the world concludes them over the facts in hand (on the ride: still riding and none of TooShortToRide, TooTallToRide, NoStartTime). A closed-world reading (an open world concludes no absence), so a row that says this says IsClosedWorld too, and something a member IS (IntersectionOf or OnProperty); it is never written as OWL. */
+  /** The classes a member must NOT be of, comma-separated. With IsClosedWorld: not concluded to be one, over the facts in hand (on the ride: still riding and none of TooShortToRide, TooTallToRide, NoStartTime); never written as OWL. Without IsClosedWorld it is OWL's complement (owl:complementOf): a member is PROVEN not to be one (it is of a class disjoint with it, or what the class is defined as fails for certain: a non-vegetarian pizza has a topping that is a meat), never merely not known to be one; a class nothing could ever prove that of is refused. Either way the row says something a member IS too (IntersectionOf, UnionOf or OnProperty). */
   not_in: string | null;
+  /** The classes a member is of AT LEAST ONE of, comma-separated (owl:unionOf): a vegetarian topping is a cheese topping or a vegetable topping. With IntersectionOf and a restriction, if the row has them: a member meets all of it. */
+  union_of: string | null;
+  /** The restriction is every value of a class (owl:allValuesFrom): every link of OnProperty the member has is to a member of this class (which may be a defined class): a vegetarian pizza has only vegetarian toppings. In an open world that is concluded of an individual only when its links of the property are closed (Things.ClosedProperties: the ones stated are all it has); one with no such link, closed, is a member. OnProperty is a kind of link, read its own way. */
+  all_values_from: string | null;
   /** The field of the one Graphs row that says whether the pages show this class (BigSchoolIsOn). The class is computed from the facts whatever the switch says; only the pages read the switch. Blank: always shown. */
   switch_field: string | null;
   /** The marker somebody or something of this class wears on the graph and on the street (big, bus, empty); blank for none. */
@@ -980,6 +987,8 @@ const classDefinitionsFieldTypes: Record<string, FieldType> = {
   compare_op: "*string",
   compare_to_value: "*string",
   not_in: "*string",
+  union_of: "*string",
+  all_values_from: "*string",
   switch_field: "*string",
   badge: "*string",
   pick_group: "*string",
@@ -4267,8 +4276,8 @@ export const erbTables: TableSpec[] = [
       { field: "rule_enabled", target: "rules", ret: "is_enabled", key: "rule", match: "rule_id" },],
     aggregations: [] },
   { name: "Things", file: "things", rulebookRows: 21, fields: thingsFieldTypes,
-    columns: { thing_id: "ThingId", label: "Label", kind: "Kind", sort_order: "SortOrder", portrait: "Portrait", sub_class_of: "SubClassOf", disjoint_with: "DisjointWith", is_carried: "IsCarried", is_out_of_ontology: "IsOutOfOntology", badge: "Badge", portrait_name: "PortraitName", portrait_page: "PortraitPage", portrait_image: "PortraitImage", name: "Name", node_key: "NodeKey", count_of_children: "CountOfChildren", count_of_grandchildren: "CountOfGrandchildren", count_of_descendants: "CountOfDescendants", count_as_place: "CountAsPlace", count_as_subject: "CountAsSubject", count_as_object: "CountAsObject", is_in_graph: "IsInGraph", node_kind: "NodeKind" },
-    stored: ["thing_id", "label", "kind", "sort_order", "portrait", "sub_class_of", "disjoint_with", "is_carried", "is_out_of_ontology", "badge"],
+    columns: { thing_id: "ThingId", label: "Label", kind: "Kind", sort_order: "SortOrder", portrait: "Portrait", sub_class_of: "SubClassOf", disjoint_with: "DisjointWith", is_carried: "IsCarried", is_out_of_ontology: "IsOutOfOntology", badge: "Badge", closed_properties: "ClosedProperties", portrait_name: "PortraitName", portrait_page: "PortraitPage", portrait_image: "PortraitImage", name: "Name", node_key: "NodeKey", count_of_children: "CountOfChildren", count_of_grandchildren: "CountOfGrandchildren", count_of_descendants: "CountOfDescendants", count_as_place: "CountAsPlace", count_as_subject: "CountAsSubject", count_as_object: "CountAsObject", is_in_graph: "IsInGraph", node_kind: "NodeKind" },
+    stored: ["thing_id", "label", "kind", "sort_order", "portrait", "sub_class_of", "disjoint_with", "is_carried", "is_out_of_ontology", "badge", "closed_properties"],
     compute: (row: any) => computeThings(row as ThingsRow),
     calcs: [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, thingsFieldTypes, "name", () => { tc.name = calcThingsName(tc as ThingsRow); }) },
@@ -4320,8 +4329,8 @@ export const erbTables: TableSpec[] = [
     lookups: [],
     aggregations: [] },
   { name: "ClassDefinitions", file: "class_definitions", rulebookRows: 7, fields: classDefinitionsFieldTypes,
-    columns: { class_definition_id: "ClassDefinitionId", label: "Label", meaning: "Meaning", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", min_count: "MinCount", min_count_from: "MinCountFrom", on_class: "OnClass", max_count: "MaxCount", is_closed_world: "IsClosedWorld", compare_value: "CompareValue", compare_op: "CompareOp", compare_to_value: "CompareToValue", not_in: "NotIn", switch_field: "SwitchField", badge: "Badge", pick_group: "PickGroup", is_carried: "IsCarried", sort_order: "SortOrder", name: "Name" },
-    stored: ["class_definition_id", "label", "meaning", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "min_count", "min_count_from", "on_class", "max_count", "is_closed_world", "compare_value", "compare_op", "compare_to_value", "not_in", "switch_field", "badge", "pick_group", "is_carried", "sort_order"],
+    columns: { class_definition_id: "ClassDefinitionId", label: "Label", meaning: "Meaning", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", min_count: "MinCount", min_count_from: "MinCountFrom", on_class: "OnClass", max_count: "MaxCount", is_closed_world: "IsClosedWorld", compare_value: "CompareValue", compare_op: "CompareOp", compare_to_value: "CompareToValue", not_in: "NotIn", union_of: "UnionOf", all_values_from: "AllValuesFrom", switch_field: "SwitchField", badge: "Badge", pick_group: "PickGroup", is_carried: "IsCarried", sort_order: "SortOrder", name: "Name" },
+    stored: ["class_definition_id", "label", "meaning", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "min_count", "min_count_from", "on_class", "max_count", "is_closed_world", "compare_value", "compare_op", "compare_to_value", "not_in", "union_of", "all_values_from", "switch_field", "badge", "pick_group", "is_carried", "sort_order"],
     compute: (row: any) => computeClassDefinitions(row as ClassDefinitionsRow),
     calcs: [
       { field: "name", deps: ["class_definition_id"], run: (tc: any) => calcGuard(tc, classDefinitionsFieldTypes, "name", () => { tc.name = calcClassDefinitionsName(tc as ClassDefinitionsRow); }) },],
@@ -4560,7 +4569,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["layout_slot_id"], run: (tc: any) => calcGuard(tc, layoutSlotsFieldTypes, "name", () => { tc.name = calcLayoutSlotsName(tc as LayoutSlotsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "PageTexts", file: "page_texts", rulebookRows: 728, fields: pageTextsFieldTypes,
+  { name: "PageTexts", file: "page_texts", rulebookRows: 730, fields: pageTextsFieldTypes,
     columns: { page_text_id: "PageTextId", text: "Text", name: "Name" },
     stored: ["page_text_id", "text"],
     compute: (row: any) => computePageTexts(row as PageTextsRow),
@@ -4568,7 +4577,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["page_text_id"], run: (tc: any) => calcGuard(tc, pageTextsFieldTypes, "name", () => { tc.name = calcPageTextsName(tc as PageTextsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "WorldTexts", file: "world_texts", rulebookRows: 904, fields: worldTextsFieldTypes,
+  { name: "WorldTexts", file: "world_texts", rulebookRows: 966, fields: worldTextsFieldTypes,
     columns: { world_text_id: "WorldTextId", text: "Text", name: "Name" },
     stored: ["world_text_id", "text"],
     compute: (row: any) => computeWorldTexts(row as WorldTextsRow),
@@ -4616,7 +4625,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, streetFeaturesFieldTypes, "name", () => { tc.name = calcStreetFeaturesName(tc as StreetFeaturesRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "WorldTemplates", file: "world_templates", rulebookRows: 17, fields: worldTemplatesFieldTypes,
+  { name: "WorldTemplates", file: "world_templates", rulebookRows: 19, fields: worldTemplatesFieldTypes,
     columns: { world_template_id: "WorldTemplateId", label: "Label", description: "Description", file: "File", is_default: "IsDefault", is_random: "IsRandom", sort_order: "SortOrder", world_type: "WorldType", name: "Name" },
     stored: ["world_template_id", "label", "description", "file", "is_default", "is_random", "sort_order", "world_type"],
     compute: (row: any) => computeWorldTemplates(row as WorldTemplatesRow),

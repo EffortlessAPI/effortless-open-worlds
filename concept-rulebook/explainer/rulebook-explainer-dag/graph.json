@@ -89,7 +89,7 @@
         "MetaKey": "type-namespaces",
         "ValueType": "object",
         "StringValue": null,
-        "JsonValue": "{\"Town\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/towns#\", \"prefix\": \"towns\"}, \"Administration\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/administration#\", \"prefix\": \"admin\"}, \"Process\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/process#\", \"prefix\": \"process\"}}",
+        "JsonValue": "{\"Town\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/towns#\", \"prefix\": \"towns\"}, \"Administration\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/administration#\", \"prefix\": \"admin\"}, \"Process\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/process#\", \"prefix\": \"process\"}, \"Garages\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/garages#\", \"prefix\": \"garages\"}, \"Pizza\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#\", \"prefix\": \"pizza\"}}",
         "Name": "type-namespaces"
       },
       {
@@ -265,6 +265,13 @@
         "type": "raw",
         "nullable": true,
         "Description": "For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals."
+      },
+      {
+        "name": "ClosedProperties",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "For an individual: the PropertyIds, separated by ', ', of the kinds of link whose facts stated of it are all it has (a closure: these are all of this pizza's toppings). An open world concludes \"only\" (a definition's AllValuesFrom) and \"none\" of an individual only where this is said; a link of such a kind that holds of it and that nobody stated is a contradiction. In OWL the individual is typed \"the property only to these\", the values stated. Blank: it may have more than is said. Blank for classes."
       }
     ],
     "data": [
@@ -277,7 +284,8 @@
         "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
-        "Badge": null
+        "Badge": null,
+        "ClosedProperties": null
       },
       {
         "ThingId": "Martin",
@@ -288,7 +296,8 @@
         "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
-        "Badge": null
+        "Badge": null,
+        "ClosedProperties": null
       },
       {
         "ThingId": "Clara",
@@ -299,7 +308,8 @@
         "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
-        "Badge": null
+        "Badge": null,
+        "ClosedProperties": null
       },
       {
         "ThingId": "Donny",
@@ -310,7 +320,8 @@
         "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
-        "Badge": null
+        "Badge": null,
+        "ClosedProperties": null
       },
       {
         "ThingId": "Dax",
@@ -321,7 +332,8 @@
         "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
-        "Badge": null
+        "Badge": null,
+        "ClosedProperties": null
       },
       {
         "ThingId": "Cleo",
@@ -332,7 +344,8 @@
         "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
-        "Badge": null
+        "Badge": null,
+        "ClosedProperties": null
       },
       {
         "ThingId": "Rory",
@@ -343,7 +356,8 @@
         "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
-        "Badge": null
+        "Badge": null,
+        "ClosedProperties": null
       },
       {
         "ThingId": "MsCarter",
@@ -354,7 +368,8 @@
         "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
-        "Badge": null
+        "Badge": null,
+        "ClosedProperties": null
       },
       {
         "ThingId": "Home14OldMillRd",
@@ -365,7 +380,8 @@
         "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
-        "Badge": null
+        "Badge": null,
+        "ClosedProperties": null
       },
       {
         "ThingId": "Home12OldMillRd",
@@ -376,7 +392,8 @@
         "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
-        "Badge": null
+        "Badge": null,
+        "ClosedProperties": null
       },
       {
         "ThingId": "Home16OldMillRd",
@@ -387,7 +404,8 @@
         "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
-        "Badge": null
+        "Badge": null,
+        "ClosedProperties": null
       },
       {
         "ThingId": "Home3MarketSq",
@@ -398,7 +416,8 @@
         "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
-        "Badge": null
+        "Badge": null,
+        "ClosedProperties": null
       },
       {
         "ThingId": "BremenElementary",
@@ -409,7 +428,8 @@
         "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
-        "Badge": null
+        "Badge": null,
+        "ClosedProperties": null
       },
       {
         "ThingId": "TownBandstand",
@@ -420,7 +440,8 @@
         "DisjointWith": null,
         "IsCarried": false,
         "IsOutOfOntology": null,
-        "Badge": null
+        "Badge": null,
+        "ClosedProperties": null
       }
     ]
   },
@@ -1736,6 +1757,13 @@
         "Description": "For a class: For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals."
       },
       {
+        "name": "ClosedProperties",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": true,
+        "Description": "For a class: For an individual: the PropertyIds, separated by ', ', of the kinds of link whose facts stated of it are all it has (a closure: these are all of this pizza's toppings). An open world concludes \"only\" (a definition's AllValuesFrom) and \"none\" of an individual only where this is said; a link of such a kind that holds of it and that nobody stated is a contradiction. In OWL the individual is typed \"the property only to these\", the values stated. Blank: it may have more than is said. Blank for classes."
+      },
+      {
         "name": "IsUserAddable",
         "datatype": "boolean",
         "type": "raw",
@@ -1879,6 +1907,7 @@
         "IsCarried": null,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
         "IsTransitive": null,
@@ -1914,6 +1943,7 @@
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
         "IsTransitive": null,
@@ -1949,6 +1979,7 @@
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
         "IsTransitive": null,
@@ -1984,6 +2015,7 @@
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
         "IsTransitive": null,
@@ -2019,6 +2051,7 @@
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": "student",
+        "ClosedProperties": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
         "IsTransitive": null,
@@ -2054,6 +2087,7 @@
         "IsCarried": false,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
         "IsTransitive": null,
@@ -2089,6 +2123,7 @@
         "IsCarried": true,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
         "IsTransitive": null,
@@ -2124,6 +2159,7 @@
         "IsCarried": true,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
         "IsTransitive": null,
@@ -2159,6 +2195,7 @@
         "IsCarried": false,
         "IsOutOfOntology": false,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": true,
         "IsSymmetric": false,
         "IsTransitive": false,
@@ -2194,6 +2231,7 @@
         "IsCarried": false,
         "IsOutOfOntology": false,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": true,
         "IsSymmetric": false,
         "IsTransitive": false,
@@ -2229,6 +2267,7 @@
         "IsCarried": false,
         "IsOutOfOntology": false,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": true,
         "IsSymmetric": true,
         "IsTransitive": false,
@@ -2264,6 +2303,7 @@
         "IsCarried": false,
         "IsOutOfOntology": false,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": true,
         "IsSymmetric": true,
         "IsTransitive": false,
@@ -2299,6 +2339,7 @@
         "IsCarried": false,
         "IsOutOfOntology": false,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": true,
         "IsSymmetric": false,
         "IsTransitive": false,
@@ -2334,6 +2375,7 @@
         "IsCarried": false,
         "IsOutOfOntology": true,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": false,
         "IsSymmetric": false,
         "IsTransitive": false,
@@ -2369,6 +2411,7 @@
         "IsCarried": false,
         "IsOutOfOntology": true,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": false,
         "IsSymmetric": false,
         "IsTransitive": true,
@@ -2404,6 +2447,7 @@
         "IsCarried": false,
         "IsOutOfOntology": false,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": true,
         "IsSymmetric": true,
         "IsTransitive": false,
@@ -2439,6 +2483,7 @@
         "IsCarried": false,
         "IsOutOfOntology": false,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": true,
         "IsSymmetric": false,
         "IsTransitive": false,
@@ -2474,6 +2519,7 @@
         "IsCarried": false,
         "IsOutOfOntology": false,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": false,
         "IsSymmetric": false,
         "IsTransitive": false,
@@ -2509,6 +2555,7 @@
         "IsCarried": false,
         "IsOutOfOntology": false,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": false,
         "IsSymmetric": false,
         "IsTransitive": false,
@@ -2544,6 +2591,7 @@
         "IsCarried": false,
         "IsOutOfOntology": false,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": false,
         "IsSymmetric": false,
         "IsTransitive": false,
@@ -2579,6 +2627,7 @@
         "IsCarried": true,
         "IsOutOfOntology": true,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": true,
         "IsSymmetric": false,
         "IsTransitive": false,
@@ -2614,6 +2663,7 @@
         "IsCarried": true,
         "IsOutOfOntology": true,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": true,
         "IsSymmetric": true,
         "IsTransitive": false,
@@ -2649,6 +2699,7 @@
         "IsCarried": true,
         "IsOutOfOntology": true,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": true,
         "IsSymmetric": false,
         "IsTransitive": false,
@@ -2684,6 +2735,7 @@
         "IsCarried": true,
         "IsOutOfOntology": true,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": true,
         "IsSymmetric": false,
         "IsTransitive": false,
@@ -2719,6 +2771,7 @@
         "IsCarried": false,
         "IsOutOfOntology": false,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": false,
         "IsSymmetric": false,
         "IsTransitive": false,
@@ -2754,6 +2807,7 @@
         "IsCarried": null,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
         "IsTransitive": null,
@@ -2789,6 +2843,7 @@
         "IsCarried": null,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
         "IsTransitive": null,
@@ -2824,6 +2879,7 @@
         "IsCarried": null,
         "IsOutOfOntology": null,
         "Badge": null,
+        "ClosedProperties": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
         "IsTransitive": null,
@@ -3325,6 +3381,38 @@
         "Datatype": "string",
         "IsPrimaryKey": false,
         "Description": "For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "Things.ClosedProperties",
+        "ERBTable": "Things",
+        "FieldName": "ClosedProperties",
+        "FieldType": "raw",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "For an individual: the PropertyIds, separated by ', ', of the kinds of link whose facts stated of it are all it has (a closure: these are all of this pizza's toppings). An open world concludes \"only\" (a definition's AllValuesFrom) and \"none\" of an individual only where this is said; a link of such a kind that holds of it and that nobody stated is a contradiction. In OWL the individual is typed \"the property only to these\", the values stated. Blank: it may have more than is said. Blank for classes.",
         "Label": null,
         "IsUserAddable": null,
         "IsSymmetric": null,
@@ -6493,6 +6581,38 @@
         "Datatype": "string",
         "IsPrimaryKey": false,
         "Description": "For a class: For a class: the marker whoever is one wears on the graph and on the street (student: a graduation cap); blank for none, and for individuals.",
+        "Label": null,
+        "IsUserAddable": null,
+        "IsSymmetric": null,
+        "IsTransitive": null,
+        "IsOutOfOntology": null,
+        "IsCarried": null,
+        "PickGroup": null,
+        "InverseWording": null,
+        "Lineage": null,
+        "SortOrder": null,
+        "ValueNodeLabel": null,
+        "CurrentValueWording": null,
+        "InputName": null,
+        "RecordKind": null,
+        "RecordOrder": null,
+        "ValueFormula": null,
+        "IsAWorking": null,
+        "InverseOf": null,
+        "SubPropertyOf": null,
+        "ChainFirst": null,
+        "ChainSecond": null,
+        "DisjointWith": null,
+        "ChainFrom": null
+      },
+      {
+        "ERBFieldId": "ERBTables.ClosedProperties",
+        "ERBTable": "ERBTables",
+        "FieldName": "ClosedProperties",
+        "FieldType": "raw",
+        "Datatype": "string",
+        "IsPrimaryKey": false,
+        "Description": "For a class: For an individual: the PropertyIds, separated by ', ', of the kinds of link whose facts stated of it are all it has (a closure: these are all of this pizza's toppings). An open world concludes \"only\" (a definition's AllValuesFrom) and \"none\" of an individual only where this is said; a link of such a kind that holds of it and that nobody stated is a contradiction. In OWL the individual is typed \"the property only to these\", the values stated. Blank: it may have more than is said. Blank for classes.",
         "Label": null,
         "IsUserAddable": null,
         "IsSymmetric": null,

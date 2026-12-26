@@ -171,15 +171,17 @@ const withRules = (rows, change) => ({ ...rows, Rules: rows.Rules.map((r) => ({ 
 //   started): absence concludes nothing in an open world;
 // - compares two values (CompareValue, CompareOp, CompareToValue across OnProperty: Family Fair's Too short to ride): OWL cannot compare two
 //   individuals' values;
-// - says the classes a member is NOT of (NotIn, a closed-world complement, only with IsClosedWorld: Family Fair's On the ride): OWL concludes no absence;
+// - says the classes a member is NOT of over the facts in hand (NotIn with IsClosedWorld, a closed-world complement: Family Fair's On the ride): OWL
+//   concludes no absence. (NotIn WITHOUT IsClosedWorld is OWL's own complement, proven and never assumed: it is written, like a union (UnionOf) and
+//   "every value is of the class" (AllValuesFrom).)
 // - reads a derived value (OnProperty a value worked out by a formula, the stored rulebook's Properties.ValueFormula: Still riding, Finished the
 //   ride): a reasoner computes no derived value, so it would conclude no member;
-// - or reads (IntersectionOf, OnClass, SomeValuesFrom, NotIn) a definition that is left out, at any depth (a busy ride is one at least two are on
+// - or reads (IntersectionOf, UnionOf, OnClass, SomeValuesFrom, AllValuesFrom, NotIn) a definition that is left out, at any depth (a busy ride is one at least two are on
 //   the ride: OnClass ReadyToRide).
 function leftOutOfOwl(defs, properties) {
   const derived = new Set(properties.filter((p) => !blank(p.ValueFormula)).map((p) => p.PropertyId));
-  const reads = (d) => [...listOf(d.IntersectionOf), ...listOf(d.NotIn), d.OnClass, d.SomeValuesFrom].filter((c) => !blank(c));
-  const out = new Set(Object.keys(defs).filter((n) => { const d = defs[n]; return !blank(d.MaxCount) || !blank(d.CompareOp) || listOf(d.NotIn).length > 0 || derived.has(d.OnProperty); }));
+  const reads = (d) => [...listOf(d.IntersectionOf), ...listOf(d.UnionOf), ...listOf(d.NotIn), d.OnClass, d.SomeValuesFrom, d.AllValuesFrom].filter((c) => !blank(c));
+  const out = new Set(Object.keys(defs).filter((n) => { const d = defs[n]; return !blank(d.MaxCount) || !blank(d.CompareOp) || (listOf(d.NotIn).length > 0 && d.IsClosedWorld === true) || derived.has(d.OnProperty); }));
   for (let grew = true; grew;) {
     grew = false;
     for (const n of Object.keys(defs)) if (!out.has(n) && reads(defs[n]).some((c) => out.has(c))) { out.add(n); grew = true; }
@@ -194,12 +196,16 @@ function leftOutOfOwl(defs, properties) {
 // for it: the platform writes it as the tables' formulas; the value itself is held elsewhere: every engine alike, testing/app/world-clock.test.mjs and
 // tables-engines.test.mjs; against a direct computation on random worlds, rulebook-to-ontology's tests/test_reasoning.py).
 // A member of a defined class is an individual that is:
-//   of every class of IntersectionOf, and of none of NotIn (each a plain class as it holds, or a defined class read by this evaluator again);
+//   of every class of IntersectionOf, of at least one of UnionOf, and of none of NotIn (each a plain class as it holds, or a defined class read by this
+//   evaluator again);
 //   and, with OnProperty a property that holds VALUES: has a value said equal to HasValue (a blank is no value: "false" needs false said), or, with
 //     MaxCount (closed world), has at most that many values said;
 //   and, with OnProperty a LINK (OnInverse: read from the other end): has links that hold to others that are of SomeValuesFrom or OnClass, are
 //     HasValue, and (CompareOp) whose CompareToValue its own CompareValue stands in CompareOp to (both said numbers: an unknown height is not too
 //     short); of those, at least MinCount (or the setting MinCountFrom names, or one), or, with MaxCount (closed world), at most MaxCount.
+// A definition that says "every value is of the class" (AllValuesFrom, concluded where the property is closed of the individual) or what a member is
+// PROVEN not to be (NotIn without IsClosedWorld) is OWL's own, and is not worked out here: its members are the reasoner's (facts.hermit: the tables were
+// held to that answer class for class before this is asked), read here only where a definition left out of the OWL reads it.
 function definitionsSay(defs, facts) {
   const kinds = new Map(facts.properties.map((p) => [p.PropertyId, p]));
   const derived = facts.derived ?? new Map();
@@ -219,12 +225,18 @@ function definitionsSay(defs, facts) {
   const of = (name) => {
     if (memo.has(name)) return memo.get(name);
     assert.ok(!working.has(name), `${name} is defined over itself`);
-    working.add(name);
     const d = defs[name], on = d.OnProperty;
+    if (!blank(d.AllValuesFrom) || (listOf(d.NotIn).length && d.IsClosedWorld !== true)) {
+      assert.ok(facts.hermit && name in facts.hermit, `${name} says "only", or an open world's "not": its members are the reasoner's, which was not asked about it`);
+      memo.set(name, new Set(facts.hermit[name]));
+      return memo.get(name);
+    }
+    working.add(name);
     const closed = !blank(d.MaxCount);
-    if (closed || listOf(d.NotIn).length) assert.equal(d.IsClosedWorld, true, `${name} counts at most, or says what a member is not, and is not said to be closed-world`);
+    if (closed) assert.equal(d.IsClosedWorld, true, `${name} counts at most, and is not said to be closed-world`);
     const isMember = (x) => {
       if (!listOf(d.IntersectionOf).every((c) => member(c, x)) || listOf(d.NotIn).some((c) => member(c, x))) return false;
+      if (listOf(d.UnionOf).length && !listOf(d.UnionOf).some((c) => member(c, x))) return false;
       if (blank(on)) return true;
       assert.ok(kinds.has(on), `${name} names the property ${on}, which the stored rulebook does not have`);
       if (kinds.get(on).PropertyKind !== 'object') {
@@ -324,6 +336,7 @@ async function definedAsHermitSays(t, tables, holding, from, where, { alsoWithou
   const says = definitionsSay(defs, {
     links: holding.links, classes: holding.classes, doc: holding.doc, properties, statements: holding.doc.Statements.data, derived: all.derived,
     individuals: holding.doc.Things.data.filter((thing) => thing.Kind === 'individual').map((thing) => thing.ThingId),
+    hermit: hermit.classes,
   });
   for (const name of leftOut) assert.deepEqual([...tables[name]].sort(), [...says(name)].sort(), `${where}: ${name} is what its definition says of the facts in hand`);
   return { members, hermit, leftOut: [...leftOut].reduce((n, name) => n + tables[name].size, 0) };

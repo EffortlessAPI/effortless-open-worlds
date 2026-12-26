@@ -46,6 +46,21 @@ is asked the same questions.
   (random towns, every rule, axioms the seed lacks; a few minutes; skipped with the reason when HermiT is not
   there). `python3 ../../scripts/tests/test_ontology_owl.py` and `test_owl_reasoner.py` hold the platform's side.
 
+## Closures and class expressions in the file, and classes HermiT says nothing can be (2026-12-25)
+
+- **A closure is written with the definitions and left out with them.** The file an ontologist opens (the download, the
+  OWL stop, `ontology/`) types each closed individual `p only {the values it states}` and declares the individuals
+  distinct. The file Ask HermiT holds the RULES against (`switched`) has neither definitions nor closures, as before: a
+  closure concludes nothing without a definition that reads it. Read back (`from_owl`), a file's closures are the
+  closures (`Things.ClosedProperties`); a file with none says nothing about them; a typing of that shape whose list is
+  not the values the file states is refused by name. `UnionOf`, `AllValuesFrom` and an open world's `NotIn` come back as
+  the row they were.
+- **HermiT's answer names the classes that can have no member** (`owl_reasoner.reason`, `unsatisfiable`). ROBOT stops at
+  such a class and writes no answer, so until this date a world with one was reported as "HermiT did not reason over the
+  file". Now the classes are kept as HermiT's finding and the individuals are asked about a second time with each such
+  class's own axioms left out (what it is a kind of, what it is defined as, what it is disjoint with). This file and
+  `effortless-rulebooks` `orchestration/owl_reasoner.py` are the same file.
+
 ## Each form out to a file format and back: Excel and LinkML (2026-12-06)
 
 `FORMS` in `app/routes/formats.mjs` is the one description of each form a catalog tool is handed (the ontology form, the

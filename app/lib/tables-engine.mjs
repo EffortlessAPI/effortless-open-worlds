@@ -339,6 +339,13 @@ export function createTablesEngine({ tables, ws, projectDir, workDir, effortless
         for (const row of computed[c.TableName]) if (row[c.FlagField] === true) checks.push({ kind: c.Kind, terms: c.Terms, subject: row[c.SubjectField], object: c.ObjectField ? row[c.ObjectField] : null, at: { table: c.TableName, key: row[keyOf(c.TableName)], field: c.FlagField } });
       }
       const world = computed.Reasoning[0];
+      // What the tables say of a class beyond its members (their ERBClassChecks rows, rulebook-to-ontology's contract): who is PROVEN not to be one (an
+      // open world keeps that apart from not being known to be one), and that nothing can be one (a kind of two disjoint classes).
+      const provenNot = [], unsatisfiable = [];
+      for (const c of model.ERBClassChecks?.data ?? []) {
+        if (c.Kind === 'proven-not') { for (const row of computed[c.TableName]) if (row[c.FlagField] === true) provenNot.push({ class: c.Class, individual: row[keyOf(c.TableName)], at: { table: c.TableName, key: row[keyOf(c.TableName)], field: c.FlagField } }); }
+        else if (c.Kind === 'unsatisfiable' && world[c.FlagField] === true) unsatisfiable.push({ class: c.Class, because: String(c.Terms ?? '').split('; ').filter(Boolean).map((pair) => pair.split(', ')), at: { table: c.TableName, key: world[keyOf(c.TableName)], field: c.FlagField } });
+      }
       const totals = Object.fromEntries(['CountOfStatedFacts', 'CountOfConclusions', 'CountOfContradictions', 'CountOfViolations', 'IsConsistent'].map((f) => [f, world[f]]));
       // (how many members each class has, stated, concluded or defined: <Class>MemberCount of the one Reasoning row, rulebook-to-ontology's; the Fair's board)
       totals.members = Object.fromEntries(model.ERBFactSources.data.filter((s) => s.Kind === 'class').map((s) => [s.Term, `${s.Term[0].toUpperCase()}${s.Term.slice(1)}MemberCount`])
@@ -354,7 +361,7 @@ export function createTablesEngine({ tables, ws, projectDir, workDir, effortless
       // fields, so a page can show the time moving between looks; null in a world with no clock)
       const clock = 'WorldNow' in world ? { now: world.WorldNow ?? null, at: at ?? null, instant: world.ClockInstant ?? null, setAt: world.ClockSetAt ?? null,
         running: world.ClockIsRunning === true, speed: world.ClockSpeed ?? null, nowAt: { table: 'Reasoning', key: world[keyOf('Reasoning')], field: 'WorldNow' } } : null;
-      return { ms, by, fields, madeBy, rowsAt: version, links, classes, values, checks, totals, totalsAt, clock, kinds, checkKinds, schema, gaps: model.ERBReasoningGaps.data.map((g) => ({ axiom: g.Axiom, why: g.Why })) };
+      return { ms, by, fields, madeBy, rowsAt: version, links, classes, values, checks, provenNot, unsatisfiable, totals, totalsAt, clock, kinds, checkKinds, schema, gaps: model.ERBReasoningGaps.data.map((g) => ({ axiom: g.Axiom, why: g.Why })) };
     },
     // Every table of the tables with every computed value, for a page that lists them (rows), with its fields too (view).
     // (at: the instant the engine's NOW() was pinned to for these rows, null while the world's clock is stopped or it has none: the explainer's

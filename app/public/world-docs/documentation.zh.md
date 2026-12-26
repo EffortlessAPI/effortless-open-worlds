@@ -865,13 +865,14 @@ _ƒ 表示计算列。_
 | Count of Contradictions | 按 individuals contradiction count加is parent of links contradiction count 计算。 | _How many times two disjoint properties, or two disjoint classes, both hold._ |
 | Count of Violations | 按 0 计算。 | _How many times an irreflexive property holds of a thing and itself, or an asymmetric one both ways._ |
 | Is Consistent | 当以下全部成立:count of contradictions为0且count of violations为0时为真。 | _TRUE when nothing that must not hold does._ |
+| Count of Unsatisfiable Classes | 按 0 计算。 | _How many classes can have no member (each a kind of two disjoint classes)._ |
 
 <details open>
 <summary>示例数据</summary>
 
-| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Keeps House At is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Keeps House At Links Conclusion Count ƒ | Keeps House At Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T21:38:02+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 48 | 0 | 0 | true |
+| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Keeps House At is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Keeps House At Links Conclusion Count ƒ | Keeps House At Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Unsatisfiable Classes ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-26T00:08:43+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 48 | 0 | 0 | true | 0 |
 
 _ƒ 表示计算列。_
 
@@ -1039,7 +1040,7 @@ _ƒ 表示计算列。_
 | 术语 | 描述 | 补充说明 |
 |------|-------------|-------------------|
 | **ERB Check Source** | Where each thing that must not hold is reported: the contract for whoever lists them. | — |
-| Kind | 一个已定义的属性。 | _disjoint, disjoint-classes, irreflexive or asymmetric._ |
+| Kind | 一个已定义的属性。 | _disjoint, disjoint-classes, closure, irreflexive or asymmetric._ |
 | Terms | 一个已定义的属性。 | _The property, the two properties or the two classes the check is about._ |
 | Table Name | 一个已定义的属性。 | _The table whose rows can fail it._ |
 | Subject Field | 一个已定义的属性。 | _The field holding the first individual._ |
@@ -1055,6 +1056,15 @@ _ƒ 表示计算列。_
 | disjoint-classes | House, Person | Individuals | IndividualId | — | IsHouseAndPerson |
 
 </details>
+
+| 术语 | 描述 | 补充说明 |
+|------|-------------|-------------------|
+| **ERB Class Check** | What the tables say of a class beyond its members: that it can have no member, and who is proven not to be one (an open world keeps that apart from not being known to be one). The contract for whoever lists either. | — |
+| Kind | 一个已定义的属性。 | _unsatisfiable: the class can have no member (a field of the one row of Reasoning). proven-not: who is PROVEN not to be a member (a field of Individuals; blank where it is merely not known)._ |
+| Class | 一个已定义的属性。 | _The class._ |
+| Terms | 一个已定义的属性。 | _unsatisfiable: the disjoint classes it is a kind of, two by two._ |
+| Table Name | 一个已定义的属性。 | _The table whose rows say it._ |
+| Flag Field | 一个已定义的属性。 | _The yes/no field that is TRUE on a row that says it._ |
 
 | 术语 | 描述 | 补充说明 |
 |------|-------------|-------------------|
@@ -1079,16 +1089,18 @@ _ƒ 表示计算列。_
 | Compare Value | 一个已定义的属性。 | _A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end._ |
 | Compare Op | 一个已定义的属性。 | _How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values._ |
 | Compare to Value | 一个已定义的属性。 | _A value property of the individual at the property's other end (minHeight)._ |
-| Not in | 一个已定义的属性。 | _The classes a member is concluded NOT to be of, over the facts in hand (comma-separated; closed world only)._ |
+| Not in | 一个已定义的属性。 | _The classes a member is NOT of (comma-separated). With IsClosedWorld: not concluded to be one, over the facts in hand. Without: PROVEN not to be one (OWL's complement)._ |
+| Union of | 一个已定义的属性。 | _The classes a member is of at least one of (comma-separated)._ |
+| All Values From | 一个已定义的属性。 | _The class EVERY value of the property must be of; concluded only of an individual whose values of the property are closed._ |
 
 <details open>
 <summary>示例数据</summary>
 
-| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Compare Value | Compare Op | Compare to Value | Not in |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — | — | — | — | — |
-| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — | — | — | — | — |
-| Empty building | Building | attends | true | — | — | — | — | — | 0 | true | — | — | — | — |
+| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Compare Value | Compare Op | Compare to Value | Not in | Union of | All Values From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — | — | — | — | — | — | — |
+| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — | — | — | — | — | — | — |
+| Empty building | Building | attends | true | — | — | — | — | — | 0 | true | — | — | — | — | — | — |
 
 </details>
 
@@ -1507,76 +1519,77 @@ _所有语句都表达业务领域中的真理;它们既不是过程,也不是�
 | **DR-358 Count of Contradictions** | reasoning的“count of contradictions”按 individuals contradiction count加is parent of links contradiction count 计算。 |
 | **DR-359 Count of Violations** | reasoning的“count of violations”按 0 计算。 |
 | **DR-360 Is Consistent** | 当以下全部成立:count of contradictions为0且count of violations为0时,reasoning被视为“Consistent”。 |
-| **DR-361 Name** | is grandparent of paths的“name”按 path start label,接着是“ is grandparent of ”,接着是path end label,接着是“ through ”,接着是middle label 计算。 |
-| **DR-362 Path Start** | is grandparent of paths的“path start”是所关联的“upper”的“subject”。 |
-| **DR-363 Middle** | is grandparent of paths的“middle”是所关联的“upper”的“object”。 |
-| **DR-364 Lower Start** | is grandparent of paths的“lower start”是所关联的“lower”的“subject”。 |
-| **DR-365 Path End** | is grandparent of paths的“path end”是所关联的“lower”的“object”。 |
-| **DR-366 Upper Holds** | is grandparent of paths的“upper holds”在所关联的“upper”是“Parent of Holds”时为真。 |
-| **DR-367 Lower Holds** | is grandparent of paths的“lower holds”在所关联的“lower”是“Parent of Holds”时为真。 |
-| **DR-368 Meets** | 当以下全部成立:middle为lower start且path start不为path end时,is grandparent of paths被视为满足“”。 |
-| **DR-369 Chain is on** | is grandparent of paths的“chain is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-370 Holds** | 当以下全部成立:标志“meets”已设置、标志“chain is on”已设置、标志“upper holds”已设置,且标志“lower holds”已设置时,is grandparent of paths被视为满足“”。 |
-| **DR-371 Is Grandparent of is in** | is grandparent of paths的“is grandparent of is in”在所关联的“reasoning”是“Grandparent of is in”时为真。 |
-| **DR-372 Is Grandparent of Holds** | 当以下全部成立:标志“holds”已设置且标志“grandparent of is in”已设置时,is grandparent of paths被视为“Grandparent of Holds”。 |
-| **DR-373 Path Start Label** | is grandparent of paths的“path start label”是所关联的“upper”的“subject label”。 |
-| **DR-374 Middle Label** | is grandparent of paths的“middle label”是所关联的“upper”的“object label”。 |
-| **DR-375 Path End Label** | is grandparent of paths的“path end label”是所关联的“lower”的“object label”。 |
-| **DR-376 Name** | spouse home path的“name”按 path start label,接着是“ lives at their spouse's home ”,接着是path end label,接着是“ through ”,接着是middle label 计算。 |
-| **DR-377 Path Start** | spouse home path的“path start”是所关联的“upper”的“subject”。 |
-| **DR-378 Middle** | spouse home path的“middle”是所关联的“upper”的“object”。 |
-| **DR-379 Lower Start** | spouse home path的“lower start”是所关联的“lower”的“subject”。 |
-| **DR-380 Path End** | spouse home path的“path end”是所关联的“lower”的“object”。 |
-| **DR-381 Upper Holds** | spouse home path的“upper holds”在所关联的“upper”是“Spouse of Holds”时为真。 |
-| **DR-382 Lower Holds** | spouse home path的“lower holds”在所关联的“lower”具有“Home Holds”时为真。 |
-| **DR-383 Meets** | 当以下全部成立:middle为lower start且path start不为path end时,spouse home path被视为满足“”。 |
-| **DR-384 Chain is on** | spouse home path的“chain is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-385 Start is Has No Home Stated** | spouse home path的“start is has no home stated”在所关联的“path start”是“Has No Home Stated”时为真。 |
-| **DR-386 Holds** | 当以下全部成立:标志“meets”已设置、标志“chain is on”已设置、标志“upper holds”已设置、标志“lower holds”已设置,且标志“start is has no home stated”已设置时,spouse home path被视为满足“”。 |
-| **DR-387 Spouse Home is in** | spouse home path的“spouse home is in”在所关联的“reasoning”是“In”时为真。 |
-| **DR-388 Spouse Home Holds** | 当以下全部成立:标志“holds”已设置且标志“spouse home is in”已设置时,spouse home path被标记为“Spouse Home Holds”。 |
-| **DR-389 Keeps House At is in** | spouse home path的“keeps house at is in”在所关联的“reasoning”是“In”时为真。 |
-| **DR-390 Subproperty is on** | spouse home path的“subproperty is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-391 Keeps House At Holds** | 当以下全部成立:标志“holds”已设置、标志“keeps house at is in”已设置、标志“spouse home is in”已设置、标志“subproperty is on”已设置,且path start不为path end时,spouse home path被视为满足“House At Holds”。 |
-| **DR-392 Lives At is in** | spouse home path的“lives at is in”在所关联的“reasoning”是“In”时为真。 |
-| **DR-393 Lives At Holds** | 当以下全部成立:标志“holds”已设置、标志“keeps house at is in”已设置、标志“lives at is in”已设置、标志“spouse home is in”已设置、标志“subproperty is on”已设置,且path start不为path end时,spouse home path被视为满足“At Holds”。 |
-| **DR-394 Path Start Label** | spouse home path的“path start label”是所关联的“upper”的“subject label”。 |
-| **DR-395 Middle Label** | spouse home path的“middle label”是所关联的“upper”的“object label”。 |
-| **DR-396 Path End Label** | spouse home path的“path end label”是所关联的“lower”的“object label”。 |
-| **DR-397 Name** | parent home path的“name”按 path start label,接着是“ lives at a parent's home ”,接着是path end label,接着是“ through ”,接着是middle label 计算。 |
-| **DR-398 Path Start** | parent home path的“path start”是所关联的“upper”的“object”。 |
-| **DR-399 Middle** | parent home path的“middle”是所关联的“upper”的“subject”。 |
-| **DR-400 Lower Start** | parent home path的“lower start”是所关联的“lower”的“subject”。 |
-| **DR-401 Path End** | parent home path的“path end”是所关联的“lower”的“object”。 |
-| **DR-402 Upper Holds** | parent home path的“upper holds”在所关联的“upper”是“Child of Holds Reversed”时为真。 |
-| **DR-403 Lower Holds** | parent home path的“lower holds”在所关联的“lower”是“Keeps House At Holds”时为真。 |
-| **DR-404 Meets** | 当以下全部成立:middle为lower start且path start不为path end时,parent home path被视为满足“”。 |
-| **DR-405 Chain is on** | parent home path的“chain is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-406 Start is Child At Home** | parent home path的“start is child at home”在所关联的“path start”是“Child At Home”时为真。 |
-| **DR-407 Holds** | 当以下全部成立:标志“meets”已设置、标志“chain is on”已设置、标志“upper holds”已设置、标志“lower holds”已设置,且标志“start is child at home”已设置时,parent home path被视为满足“”。 |
-| **DR-408 Parent Home is in** | parent home path的“parent home is in”在所关联的“reasoning”是“In”时为真。 |
-| **DR-409 Parent Home Holds** | 当以下全部成立:标志“holds”已设置且标志“parent home is in”已设置时,parent home path被标记为“Parent Home Holds”。 |
-| **DR-410 Lives At is in** | parent home path的“lives at is in”在所关联的“reasoning”是“In”时为真。 |
-| **DR-411 Subproperty is on** | parent home path的“subproperty is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-412 Lives At Holds** | 当以下全部成立:标志“holds”已设置、标志“lives at is in”已设置、标志“parent home is in”已设置、标志“subproperty is on”已设置,且path start不为path end时,parent home path被视为满足“At Holds”。 |
-| **DR-413 Path Start Label** | parent home path的“path start label”是所关联的“upper”的“object label”。 |
-| **DR-414 Middle Label** | parent home path的“middle label”是所关联的“upper”的“subject label”。 |
-| **DR-415 Path End Label** | parent home path的“path end label”是所关联的“lower”的“object label”。 |
-| **DR-416 Name** | teaches at path的“name”按 path start label,接着是“ teaches at ”,接着是path end label,接着是“ through ”,接着是middle label 计算。 |
-| **DR-417 Path Start** | teaches at path的“path start”是所关联的“upper”的“subject”。 |
-| **DR-418 Middle** | teaches at path的“middle”是所关联的“upper”的“object”。 |
-| **DR-419 Lower Start** | teaches at path的“lower start”是所关联的“lower”的“subject”。 |
-| **DR-420 Path End** | teaches at path的“path end”是所关联的“lower”的“object”。 |
-| **DR-421 Upper Holds** | teaches at path的“upper holds”在所关联的“upper”是“Teaches Holds”时为真。 |
-| **DR-422 Lower Holds** | teaches at path的“lower holds”在所关联的“lower”是“Attends Holds”时为真。 |
-| **DR-423 Meets** | 当以下全部成立:middle为lower start且path start不为path end时,teaches at path被视为满足“”。 |
-| **DR-424 Chain is on** | teaches at path的“chain is on”在所关联的“reasoning”是“On”时为真。 |
-| **DR-425 Holds** | 当以下全部成立:标志“meets”已设置、标志“chain is on”已设置、标志“upper holds”已设置,且标志“lower holds”已设置时,teaches at path被视为满足“”。 |
-| **DR-426 Teaches At is in** | teaches at path的“teaches at is in”在所关联的“reasoning”是“In”时为真。 |
-| **DR-427 Teaches At Holds** | 当以下全部成立:标志“holds”已设置且标志“teaches at is in”已设置时,teaches at path被视为满足“At Holds”。 |
-| **DR-428 Path Start Label** | teaches at path的“path start label”是所关联的“upper”的“subject label”。 |
-| **DR-429 Middle Label** | teaches at path的“middle label”是所关联的“upper”的“object label”。 |
-| **DR-430 Path End Label** | teaches at path的“path end label”是所关联的“lower”的“object label”。 |
+| **DR-361 Count of Unsatisfiable Classes** | reasoning的“count of unsatisfiable classes”按 0 计算。 |
+| **DR-362 Name** | is grandparent of paths的“name”按 path start label,接着是“ is grandparent of ”,接着是path end label,接着是“ through ”,接着是middle label 计算。 |
+| **DR-363 Path Start** | is grandparent of paths的“path start”是所关联的“upper”的“subject”。 |
+| **DR-364 Middle** | is grandparent of paths的“middle”是所关联的“upper”的“object”。 |
+| **DR-365 Lower Start** | is grandparent of paths的“lower start”是所关联的“lower”的“subject”。 |
+| **DR-366 Path End** | is grandparent of paths的“path end”是所关联的“lower”的“object”。 |
+| **DR-367 Upper Holds** | is grandparent of paths的“upper holds”在所关联的“upper”是“Parent of Holds”时为真。 |
+| **DR-368 Lower Holds** | is grandparent of paths的“lower holds”在所关联的“lower”是“Parent of Holds”时为真。 |
+| **DR-369 Meets** | 当以下全部成立:middle为lower start且path start不为path end时,is grandparent of paths被视为满足“”。 |
+| **DR-370 Chain is on** | is grandparent of paths的“chain is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-371 Holds** | 当以下全部成立:标志“meets”已设置、标志“chain is on”已设置、标志“upper holds”已设置,且标志“lower holds”已设置时,is grandparent of paths被视为满足“”。 |
+| **DR-372 Is Grandparent of is in** | is grandparent of paths的“is grandparent of is in”在所关联的“reasoning”是“Grandparent of is in”时为真。 |
+| **DR-373 Is Grandparent of Holds** | 当以下全部成立:标志“holds”已设置且标志“grandparent of is in”已设置时,is grandparent of paths被视为“Grandparent of Holds”。 |
+| **DR-374 Path Start Label** | is grandparent of paths的“path start label”是所关联的“upper”的“subject label”。 |
+| **DR-375 Middle Label** | is grandparent of paths的“middle label”是所关联的“upper”的“object label”。 |
+| **DR-376 Path End Label** | is grandparent of paths的“path end label”是所关联的“lower”的“object label”。 |
+| **DR-377 Name** | spouse home path的“name”按 path start label,接着是“ lives at their spouse's home ”,接着是path end label,接着是“ through ”,接着是middle label 计算。 |
+| **DR-378 Path Start** | spouse home path的“path start”是所关联的“upper”的“subject”。 |
+| **DR-379 Middle** | spouse home path的“middle”是所关联的“upper”的“object”。 |
+| **DR-380 Lower Start** | spouse home path的“lower start”是所关联的“lower”的“subject”。 |
+| **DR-381 Path End** | spouse home path的“path end”是所关联的“lower”的“object”。 |
+| **DR-382 Upper Holds** | spouse home path的“upper holds”在所关联的“upper”是“Spouse of Holds”时为真。 |
+| **DR-383 Lower Holds** | spouse home path的“lower holds”在所关联的“lower”具有“Home Holds”时为真。 |
+| **DR-384 Meets** | 当以下全部成立:middle为lower start且path start不为path end时,spouse home path被视为满足“”。 |
+| **DR-385 Chain is on** | spouse home path的“chain is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-386 Start is Has No Home Stated** | spouse home path的“start is has no home stated”在所关联的“path start”是“Has No Home Stated”时为真。 |
+| **DR-387 Holds** | 当以下全部成立:标志“meets”已设置、标志“chain is on”已设置、标志“upper holds”已设置、标志“lower holds”已设置,且标志“start is has no home stated”已设置时,spouse home path被视为满足“”。 |
+| **DR-388 Spouse Home is in** | spouse home path的“spouse home is in”在所关联的“reasoning”是“In”时为真。 |
+| **DR-389 Spouse Home Holds** | 当以下全部成立:标志“holds”已设置且标志“spouse home is in”已设置时,spouse home path被标记为“Spouse Home Holds”。 |
+| **DR-390 Keeps House At is in** | spouse home path的“keeps house at is in”在所关联的“reasoning”是“In”时为真。 |
+| **DR-391 Subproperty is on** | spouse home path的“subproperty is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-392 Keeps House At Holds** | 当以下全部成立:标志“holds”已设置、标志“keeps house at is in”已设置、标志“spouse home is in”已设置、标志“subproperty is on”已设置,且path start不为path end时,spouse home path被视为满足“House At Holds”。 |
+| **DR-393 Lives At is in** | spouse home path的“lives at is in”在所关联的“reasoning”是“In”时为真。 |
+| **DR-394 Lives At Holds** | 当以下全部成立:标志“holds”已设置、标志“keeps house at is in”已设置、标志“lives at is in”已设置、标志“spouse home is in”已设置、标志“subproperty is on”已设置,且path start不为path end时,spouse home path被视为满足“At Holds”。 |
+| **DR-395 Path Start Label** | spouse home path的“path start label”是所关联的“upper”的“subject label”。 |
+| **DR-396 Middle Label** | spouse home path的“middle label”是所关联的“upper”的“object label”。 |
+| **DR-397 Path End Label** | spouse home path的“path end label”是所关联的“lower”的“object label”。 |
+| **DR-398 Name** | parent home path的“name”按 path start label,接着是“ lives at a parent's home ”,接着是path end label,接着是“ through ”,接着是middle label 计算。 |
+| **DR-399 Path Start** | parent home path的“path start”是所关联的“upper”的“object”。 |
+| **DR-400 Middle** | parent home path的“middle”是所关联的“upper”的“subject”。 |
+| **DR-401 Lower Start** | parent home path的“lower start”是所关联的“lower”的“subject”。 |
+| **DR-402 Path End** | parent home path的“path end”是所关联的“lower”的“object”。 |
+| **DR-403 Upper Holds** | parent home path的“upper holds”在所关联的“upper”是“Child of Holds Reversed”时为真。 |
+| **DR-404 Lower Holds** | parent home path的“lower holds”在所关联的“lower”是“Keeps House At Holds”时为真。 |
+| **DR-405 Meets** | 当以下全部成立:middle为lower start且path start不为path end时,parent home path被视为满足“”。 |
+| **DR-406 Chain is on** | parent home path的“chain is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-407 Start is Child At Home** | parent home path的“start is child at home”在所关联的“path start”是“Child At Home”时为真。 |
+| **DR-408 Holds** | 当以下全部成立:标志“meets”已设置、标志“chain is on”已设置、标志“upper holds”已设置、标志“lower holds”已设置,且标志“start is child at home”已设置时,parent home path被视为满足“”。 |
+| **DR-409 Parent Home is in** | parent home path的“parent home is in”在所关联的“reasoning”是“In”时为真。 |
+| **DR-410 Parent Home Holds** | 当以下全部成立:标志“holds”已设置且标志“parent home is in”已设置时,parent home path被标记为“Parent Home Holds”。 |
+| **DR-411 Lives At is in** | parent home path的“lives at is in”在所关联的“reasoning”是“In”时为真。 |
+| **DR-412 Subproperty is on** | parent home path的“subproperty is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-413 Lives At Holds** | 当以下全部成立:标志“holds”已设置、标志“lives at is in”已设置、标志“parent home is in”已设置、标志“subproperty is on”已设置,且path start不为path end时,parent home path被视为满足“At Holds”。 |
+| **DR-414 Path Start Label** | parent home path的“path start label”是所关联的“upper”的“object label”。 |
+| **DR-415 Middle Label** | parent home path的“middle label”是所关联的“upper”的“subject label”。 |
+| **DR-416 Path End Label** | parent home path的“path end label”是所关联的“lower”的“object label”。 |
+| **DR-417 Name** | teaches at path的“name”按 path start label,接着是“ teaches at ”,接着是path end label,接着是“ through ”,接着是middle label 计算。 |
+| **DR-418 Path Start** | teaches at path的“path start”是所关联的“upper”的“subject”。 |
+| **DR-419 Middle** | teaches at path的“middle”是所关联的“upper”的“object”。 |
+| **DR-420 Lower Start** | teaches at path的“lower start”是所关联的“lower”的“subject”。 |
+| **DR-421 Path End** | teaches at path的“path end”是所关联的“lower”的“object”。 |
+| **DR-422 Upper Holds** | teaches at path的“upper holds”在所关联的“upper”是“Teaches Holds”时为真。 |
+| **DR-423 Lower Holds** | teaches at path的“lower holds”在所关联的“lower”是“Attends Holds”时为真。 |
+| **DR-424 Meets** | 当以下全部成立:middle为lower start且path start不为path end时,teaches at path被视为满足“”。 |
+| **DR-425 Chain is on** | teaches at path的“chain is on”在所关联的“reasoning”是“On”时为真。 |
+| **DR-426 Holds** | 当以下全部成立:标志“meets”已设置、标志“chain is on”已设置、标志“upper holds”已设置,且标志“lower holds”已设置时,teaches at path被视为满足“”。 |
+| **DR-427 Teaches At is in** | teaches at path的“teaches at is in”在所关联的“reasoning”是“In”时为真。 |
+| **DR-428 Teaches At Holds** | 当以下全部成立:标志“holds”已设置且标志“teaches at is in”已设置时,teaches at path被视为满足“At Holds”。 |
+| **DR-429 Path Start Label** | teaches at path的“path start label”是所关联的“upper”的“subject label”。 |
+| **DR-430 Middle Label** | teaches at path的“middle label”是所关联的“upper”的“object label”。 |
+| **DR-431 Path End Label** | teaches at path的“path end label”是所关联的“lower”的“object label”。 |
 
 ## 5 到模式的可追溯性
 
@@ -1945,6 +1958,7 @@ _表达式列是规则在 文档 记法中的定义——
 | **Reasoning.CountOfContradictions** | 公式 | `IndividualsContradictionCount + IsParentOfLinksContradictionCount` |
 | **Reasoning.CountOfViolations** | 公式 | `0` |
 | **Reasoning.IsConsistent** | 公式 | `And(CountOfContradictions = 0, CountOfViolations = 0)` |
+| **Reasoning.CountOfUnsatisfiableClasses** | 公式 | `0` |
 | **IsGrandparentOfPaths.Name** | 公式 | `Concat(PathStartLabel, " is grandparent of ", PathEndLabel, " through ", MiddleLabel)` |
 | **IsGrandparentOfPaths.PathStart** | 查找 | `Lookup(IsParentOfLinks.Subject via Upper)` |
 | **IsGrandparentOfPaths.Middle** | 查找 | `Lookup(IsParentOfLinks.Object via Upper)` |

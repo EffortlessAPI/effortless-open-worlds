@@ -865,13 +865,14 @@ _ƒ تدل على عمود محسوب._
 | Count of Contradictions | يُحسب على النحو الآتي: حقل «individuals contradiction count» زائد حقل «is parent of links contradiction count». | _How many times two disjoint properties, or two disjoint classes, both hold._ |
 | Count of Violations | يُحسب على النحو الآتي: 0. | _How many times an irreflexive property holds of a thing and itself, or an asymmetric one both ways._ |
 | Is Consistent | صحيح إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «count of contradictions» يساوي 0 وحقل «count of violations» يساوي 0. | _TRUE when nothing that must not hold does._ |
+| Count of Unsatisfiable Classes | يُحسب على النحو الآتي: 0. | _How many classes can have no member (each a kind of two disjoint classes)._ |
 
 <details open>
 <summary>بيانات توضيحية</summary>
 
-| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Keeps House At is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Keeps House At Links Conclusion Count ƒ | Keeps House At Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T21:38:02+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 48 | 0 | 0 | true |
+| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Keeps House At is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Keeps House At Links Conclusion Count ƒ | Keeps House At Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Unsatisfiable Classes ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-26T00:08:43+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 48 | 0 | 0 | true | 0 |
 
 _ƒ تدل على عمود محسوب._
 
@@ -1039,7 +1040,7 @@ _ƒ تدل على عمود محسوب._
 | المصطلح | الوصف | تعليق توضيحي |
 |------|-------------|-------------------|
 | **ERB Check Source** | Where each thing that must not hold is reported: the contract for whoever lists them. | — |
-| Kind | سمة معرّفة. | _disjoint, disjoint-classes, irreflexive or asymmetric._ |
+| Kind | سمة معرّفة. | _disjoint, disjoint-classes, closure, irreflexive or asymmetric._ |
 | Terms | سمة معرّفة. | _The property, the two properties or the two classes the check is about._ |
 | Table Name | سمة معرّفة. | _The table whose rows can fail it._ |
 | Subject Field | سمة معرّفة. | _The field holding the first individual._ |
@@ -1055,6 +1056,15 @@ _ƒ تدل على عمود محسوب._
 | disjoint-classes | House, Person | Individuals | IndividualId | — | IsHouseAndPerson |
 
 </details>
+
+| المصطلح | الوصف | تعليق توضيحي |
+|------|-------------|-------------------|
+| **ERB Class Check** | What the tables say of a class beyond its members: that it can have no member, and who is proven not to be one (an open world keeps that apart from not being known to be one). The contract for whoever lists either. | — |
+| Kind | سمة معرّفة. | _unsatisfiable: the class can have no member (a field of the one row of Reasoning). proven-not: who is PROVEN not to be a member (a field of Individuals; blank where it is merely not known)._ |
+| Class | سمة معرّفة. | _The class._ |
+| Terms | سمة معرّفة. | _unsatisfiable: the disjoint classes it is a kind of, two by two._ |
+| Table Name | سمة معرّفة. | _The table whose rows say it._ |
+| Flag Field | سمة معرّفة. | _The yes/no field that is TRUE on a row that says it._ |
 
 | المصطلح | الوصف | تعليق توضيحي |
 |------|-------------|-------------------|
@@ -1079,16 +1089,18 @@ _ƒ تدل على عمود محسوب._
 | Compare Value | سمة معرّفة. | _A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end._ |
 | Compare Op | سمة معرّفة. | _How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values._ |
 | Compare to Value | سمة معرّفة. | _A value property of the individual at the property's other end (minHeight)._ |
-| Not in | سمة معرّفة. | _The classes a member is concluded NOT to be of, over the facts in hand (comma-separated; closed world only)._ |
+| Not in | سمة معرّفة. | _The classes a member is NOT of (comma-separated). With IsClosedWorld: not concluded to be one, over the facts in hand. Without: PROVEN not to be one (OWL's complement)._ |
+| Union of | سمة معرّفة. | _The classes a member is of at least one of (comma-separated)._ |
+| All Values From | سمة معرّفة. | _The class EVERY value of the property must be of; concluded only of an individual whose values of the property are closed._ |
 
 <details open>
 <summary>بيانات توضيحية</summary>
 
-| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Compare Value | Compare Op | Compare to Value | Not in |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — | — | — | — | — |
-| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — | — | — | — | — |
-| Empty building | Building | attends | true | — | — | — | — | — | 0 | true | — | — | — | — |
+| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Compare Value | Compare Op | Compare to Value | Not in | Union of | All Values From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — | — | — | — | — | — | — |
+| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — | — | — | — | — | — | — |
+| Empty building | Building | attends | true | — | — | — | — | — | 0 | true | — | — | — | — | — | — |
 
 </details>
 
@@ -1508,76 +1520,77 @@ _جميع العبارات تعبّر عن حقيقة في مجال العمل؛
 | **DR-358 Count of Contradictions** | حقل «count of contradictions» في سجل «reasoning» يُحسب على النحو الآتي: حقل «individuals contradiction count» زائد حقل «is parent of links contradiction count». |
 | **DR-359 Count of Violations** | حقل «count of violations» في سجل «reasoning» يُحسب على النحو الآتي: 0. |
 | **DR-360 Is Consistent** | يُصنّف سجل «reasoning» على أنه «consistent» إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «count of contradictions» يساوي 0 وحقل «count of violations» يساوي 0. |
-| **DR-361 Name** | حقل «name» في سجل «is grandparent of paths» يُحسب على النحو الآتي: حقل «path start label»، ثم « is grandparent of »، ثم حقل «path end label»، ثم « through »، ثم حقل «middle label». |
-| **DR-362 Path Start** | حقل «path start» في سجل «is grandparent of paths» يأخذ قيمة حقل «subject» من السجل المرتبط به عبر حقل «upper». |
-| **DR-363 Middle** | حقل «middle» في سجل «is grandparent of paths» يأخذ قيمة حقل «object» من السجل المرتبط به عبر حقل «upper». |
-| **DR-364 Lower Start** | حقل «lower start» في سجل «is grandparent of paths» يأخذ قيمة حقل «subject» من السجل المرتبط به عبر حقل «lower». |
-| **DR-365 Path End** | حقل «path end» في سجل «is grandparent of paths» يأخذ قيمة حقل «object» من السجل المرتبط به عبر حقل «lower». |
-| **DR-366 Upper Holds** | حقل «upper holds» في سجل «is grandparent of paths» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «upper» مصنّفًا على أنه «parent of holds». |
-| **DR-367 Lower Holds** | حقل «lower holds» في سجل «is grandparent of paths» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «lower» مصنّفًا على أنه «parent of holds». |
-| **DR-368 Meets** | يُعدّ سجل «is grandparent of paths» محققًا لشرط «meets» إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «middle» يساوي حقل «lower start» وحقل «path start» لا يساوي حقل «path end». |
-| **DR-369 Chain is on** | حقل «chain is on» في سجل «is grandparent of paths» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
-| **DR-370 Holds** | يُعدّ سجل «is grandparent of paths» محققًا لشرط «holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «meets» مفعّلة، وعلامة «chain is on» مفعّلة، وعلامة «upper holds» مفعّلة، وعلامة «lower holds» مفعّلة. |
-| **DR-371 Is Grandparent of is in** | حقل «is grandparent of is in» في سجل «is grandparent of paths» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «grandparent of is in». |
-| **DR-372 Is Grandparent of Holds** | يُصنّف سجل «is grandparent of paths» على أنه «grandparent of holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وعلامة «grandparent of is in» مفعّلة. |
-| **DR-373 Path Start Label** | حقل «path start label» في سجل «is grandparent of paths» يأخذ قيمة حقل «subject label» من السجل المرتبط به عبر حقل «upper». |
-| **DR-374 Middle Label** | حقل «middle label» في سجل «is grandparent of paths» يأخذ قيمة حقل «object label» من السجل المرتبط به عبر حقل «upper». |
-| **DR-375 Path End Label** | حقل «path end label» في سجل «is grandparent of paths» يأخذ قيمة حقل «object label» من السجل المرتبط به عبر حقل «lower». |
-| **DR-376 Name** | حقل «name» في سجل «spouse home path» يُحسب على النحو الآتي: حقل «path start label»، ثم « lives at their spouse's home »، ثم حقل «path end label»، ثم « through »، ثم حقل «middle label». |
-| **DR-377 Path Start** | حقل «path start» في سجل «spouse home path» يأخذ قيمة حقل «subject» من السجل المرتبط به عبر حقل «upper». |
-| **DR-378 Middle** | حقل «middle» في سجل «spouse home path» يأخذ قيمة حقل «object» من السجل المرتبط به عبر حقل «upper». |
-| **DR-379 Lower Start** | حقل «lower start» في سجل «spouse home path» يأخذ قيمة حقل «subject» من السجل المرتبط به عبر حقل «lower». |
-| **DR-380 Path End** | حقل «path end» في سجل «spouse home path» يأخذ قيمة حقل «object» من السجل المرتبط به عبر حقل «lower». |
-| **DR-381 Upper Holds** | حقل «upper holds» في سجل «spouse home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «upper» مصنّفًا على أنه «spouse of holds». |
-| **DR-382 Lower Holds** | حقل «lower holds» في سجل «spouse home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «lower» حائزًا على «home holds». |
-| **DR-383 Meets** | يُعدّ سجل «spouse home path» محققًا لشرط «meets» إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «middle» يساوي حقل «lower start» وحقل «path start» لا يساوي حقل «path end». |
-| **DR-384 Chain is on** | حقل «chain is on» في سجل «spouse home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
-| **DR-385 Start is Has No Home Stated** | حقل «start is has no home stated» في سجل «spouse home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «path start» مصنّفًا على أنه «has no home stated». |
-| **DR-386 Holds** | يُعدّ سجل «spouse home path» محققًا لشرط «holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «meets» مفعّلة، وعلامة «chain is on» مفعّلة، وعلامة «upper holds» مفعّلة، وعلامة «lower holds» مفعّلة، وعلامة «start is has no home stated» مفعّلة. |
-| **DR-387 Spouse Home is in** | حقل «spouse home is in» في سجل «spouse home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
-| **DR-388 Spouse Home Holds** | يوسم سجل «spouse home path» بعلامة «spouse home holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وعلامة «spouse home is in» مفعّلة. |
-| **DR-389 Keeps House At is in** | حقل «keeps house at is in» في سجل «spouse home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
-| **DR-390 Subproperty is on** | حقل «subproperty is on» في سجل «spouse home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
-| **DR-391 Keeps House At Holds** | يُعدّ سجل «spouse home path» محققًا لشرط «keeps house at holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة، وعلامة «keeps house at is in» مفعّلة، وعلامة «spouse home is in» مفعّلة، وعلامة «subproperty is on» مفعّلة، وحقل «path start» لا يساوي حقل «path end». |
-| **DR-392 Lives At is in** | حقل «lives at is in» في سجل «spouse home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
-| **DR-393 Lives At Holds** | يُعدّ سجل «spouse home path» محققًا لشرط «lives at holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة، وعلامة «keeps house at is in» مفعّلة، وعلامة «lives at is in» مفعّلة، وعلامة «spouse home is in» مفعّلة، وعلامة «subproperty is on» مفعّلة، وحقل «path start» لا يساوي حقل «path end». |
-| **DR-394 Path Start Label** | حقل «path start label» في سجل «spouse home path» يأخذ قيمة حقل «subject label» من السجل المرتبط به عبر حقل «upper». |
-| **DR-395 Middle Label** | حقل «middle label» في سجل «spouse home path» يأخذ قيمة حقل «object label» من السجل المرتبط به عبر حقل «upper». |
-| **DR-396 Path End Label** | حقل «path end label» في سجل «spouse home path» يأخذ قيمة حقل «object label» من السجل المرتبط به عبر حقل «lower». |
-| **DR-397 Name** | حقل «name» في سجل «parent home path» يُحسب على النحو الآتي: حقل «path start label»، ثم « lives at a parent's home »، ثم حقل «path end label»، ثم « through »، ثم حقل «middle label». |
-| **DR-398 Path Start** | حقل «path start» في سجل «parent home path» يأخذ قيمة حقل «object» من السجل المرتبط به عبر حقل «upper». |
-| **DR-399 Middle** | حقل «middle» في سجل «parent home path» يأخذ قيمة حقل «subject» من السجل المرتبط به عبر حقل «upper». |
-| **DR-400 Lower Start** | حقل «lower start» في سجل «parent home path» يأخذ قيمة حقل «subject» من السجل المرتبط به عبر حقل «lower». |
-| **DR-401 Path End** | حقل «path end» في سجل «parent home path» يأخذ قيمة حقل «object» من السجل المرتبط به عبر حقل «lower». |
-| **DR-402 Upper Holds** | حقل «upper holds» في سجل «parent home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «upper» مصنّفًا على أنه «child of holds reversed». |
-| **DR-403 Lower Holds** | حقل «lower holds» في سجل «parent home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «lower» موسومًا بعلامة «keeps house at holds». |
-| **DR-404 Meets** | يُعدّ سجل «parent home path» محققًا لشرط «meets» إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «middle» يساوي حقل «lower start» وحقل «path start» لا يساوي حقل «path end». |
-| **DR-405 Chain is on** | حقل «chain is on» في سجل «parent home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
-| **DR-406 Start is Child At Home** | حقل «start is child at home» في سجل «parent home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «path start» مصنّفًا على أنه «child at home». |
-| **DR-407 Holds** | يُعدّ سجل «parent home path» محققًا لشرط «holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «meets» مفعّلة، وعلامة «chain is on» مفعّلة، وعلامة «upper holds» مفعّلة، وعلامة «lower holds» مفعّلة، وعلامة «start is child at home» مفعّلة. |
-| **DR-408 Parent Home is in** | حقل «parent home is in» في سجل «parent home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
-| **DR-409 Parent Home Holds** | يوسم سجل «parent home path» بعلامة «parent home holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وعلامة «parent home is in» مفعّلة. |
-| **DR-410 Lives At is in** | حقل «lives at is in» في سجل «parent home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
-| **DR-411 Subproperty is on** | حقل «subproperty is on» في سجل «parent home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
-| **DR-412 Lives At Holds** | يُعدّ سجل «parent home path» محققًا لشرط «lives at holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة، وعلامة «lives at is in» مفعّلة، وعلامة «parent home is in» مفعّلة، وعلامة «subproperty is on» مفعّلة، وحقل «path start» لا يساوي حقل «path end». |
-| **DR-413 Path Start Label** | حقل «path start label» في سجل «parent home path» يأخذ قيمة حقل «object label» من السجل المرتبط به عبر حقل «upper». |
-| **DR-414 Middle Label** | حقل «middle label» في سجل «parent home path» يأخذ قيمة حقل «subject label» من السجل المرتبط به عبر حقل «upper». |
-| **DR-415 Path End Label** | حقل «path end label» في سجل «parent home path» يأخذ قيمة حقل «object label» من السجل المرتبط به عبر حقل «lower». |
-| **DR-416 Name** | حقل «name» في سجل «teaches at path» يُحسب على النحو الآتي: حقل «path start label»، ثم « teaches at »، ثم حقل «path end label»، ثم « through »، ثم حقل «middle label». |
-| **DR-417 Path Start** | حقل «path start» في سجل «teaches at path» يأخذ قيمة حقل «subject» من السجل المرتبط به عبر حقل «upper». |
-| **DR-418 Middle** | حقل «middle» في سجل «teaches at path» يأخذ قيمة حقل «object» من السجل المرتبط به عبر حقل «upper». |
-| **DR-419 Lower Start** | حقل «lower start» في سجل «teaches at path» يأخذ قيمة حقل «subject» من السجل المرتبط به عبر حقل «lower». |
-| **DR-420 Path End** | حقل «path end» في سجل «teaches at path» يأخذ قيمة حقل «object» من السجل المرتبط به عبر حقل «lower». |
-| **DR-421 Upper Holds** | حقل «upper holds» في سجل «teaches at path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «upper» موسومًا بعلامة «teaches holds». |
-| **DR-422 Lower Holds** | حقل «lower holds» في سجل «teaches at path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «lower» موسومًا بعلامة «attends holds». |
-| **DR-423 Meets** | يُعدّ سجل «teaches at path» محققًا لشرط «meets» إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «middle» يساوي حقل «lower start» وحقل «path start» لا يساوي حقل «path end». |
-| **DR-424 Chain is on** | حقل «chain is on» في سجل «teaches at path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
-| **DR-425 Holds** | يُعدّ سجل «teaches at path» محققًا لشرط «holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «meets» مفعّلة، وعلامة «chain is on» مفعّلة، وعلامة «upper holds» مفعّلة، وعلامة «lower holds» مفعّلة. |
-| **DR-426 Teaches At is in** | حقل «teaches at is in» في سجل «teaches at path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
-| **DR-427 Teaches At Holds** | يُعدّ سجل «teaches at path» محققًا لشرط «teaches at holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وعلامة «teaches at is in» مفعّلة. |
-| **DR-428 Path Start Label** | حقل «path start label» في سجل «teaches at path» يأخذ قيمة حقل «subject label» من السجل المرتبط به عبر حقل «upper». |
-| **DR-429 Middle Label** | حقل «middle label» في سجل «teaches at path» يأخذ قيمة حقل «object label» من السجل المرتبط به عبر حقل «upper». |
-| **DR-430 Path End Label** | حقل «path end label» في سجل «teaches at path» يأخذ قيمة حقل «object label» من السجل المرتبط به عبر حقل «lower». |
+| **DR-361 Count of Unsatisfiable Classes** | حقل «count of unsatisfiable classes» في سجل «reasoning» يُحسب على النحو الآتي: 0. |
+| **DR-362 Name** | حقل «name» في سجل «is grandparent of paths» يُحسب على النحو الآتي: حقل «path start label»، ثم « is grandparent of »، ثم حقل «path end label»، ثم « through »، ثم حقل «middle label». |
+| **DR-363 Path Start** | حقل «path start» في سجل «is grandparent of paths» يأخذ قيمة حقل «subject» من السجل المرتبط به عبر حقل «upper». |
+| **DR-364 Middle** | حقل «middle» في سجل «is grandparent of paths» يأخذ قيمة حقل «object» من السجل المرتبط به عبر حقل «upper». |
+| **DR-365 Lower Start** | حقل «lower start» في سجل «is grandparent of paths» يأخذ قيمة حقل «subject» من السجل المرتبط به عبر حقل «lower». |
+| **DR-366 Path End** | حقل «path end» في سجل «is grandparent of paths» يأخذ قيمة حقل «object» من السجل المرتبط به عبر حقل «lower». |
+| **DR-367 Upper Holds** | حقل «upper holds» في سجل «is grandparent of paths» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «upper» مصنّفًا على أنه «parent of holds». |
+| **DR-368 Lower Holds** | حقل «lower holds» في سجل «is grandparent of paths» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «lower» مصنّفًا على أنه «parent of holds». |
+| **DR-369 Meets** | يُعدّ سجل «is grandparent of paths» محققًا لشرط «meets» إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «middle» يساوي حقل «lower start» وحقل «path start» لا يساوي حقل «path end». |
+| **DR-370 Chain is on** | حقل «chain is on» في سجل «is grandparent of paths» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
+| **DR-371 Holds** | يُعدّ سجل «is grandparent of paths» محققًا لشرط «holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «meets» مفعّلة، وعلامة «chain is on» مفعّلة، وعلامة «upper holds» مفعّلة، وعلامة «lower holds» مفعّلة. |
+| **DR-372 Is Grandparent of is in** | حقل «is grandparent of is in» في سجل «is grandparent of paths» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «grandparent of is in». |
+| **DR-373 Is Grandparent of Holds** | يُصنّف سجل «is grandparent of paths» على أنه «grandparent of holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وعلامة «grandparent of is in» مفعّلة. |
+| **DR-374 Path Start Label** | حقل «path start label» في سجل «is grandparent of paths» يأخذ قيمة حقل «subject label» من السجل المرتبط به عبر حقل «upper». |
+| **DR-375 Middle Label** | حقل «middle label» في سجل «is grandparent of paths» يأخذ قيمة حقل «object label» من السجل المرتبط به عبر حقل «upper». |
+| **DR-376 Path End Label** | حقل «path end label» في سجل «is grandparent of paths» يأخذ قيمة حقل «object label» من السجل المرتبط به عبر حقل «lower». |
+| **DR-377 Name** | حقل «name» في سجل «spouse home path» يُحسب على النحو الآتي: حقل «path start label»، ثم « lives at their spouse's home »، ثم حقل «path end label»، ثم « through »، ثم حقل «middle label». |
+| **DR-378 Path Start** | حقل «path start» في سجل «spouse home path» يأخذ قيمة حقل «subject» من السجل المرتبط به عبر حقل «upper». |
+| **DR-379 Middle** | حقل «middle» في سجل «spouse home path» يأخذ قيمة حقل «object» من السجل المرتبط به عبر حقل «upper». |
+| **DR-380 Lower Start** | حقل «lower start» في سجل «spouse home path» يأخذ قيمة حقل «subject» من السجل المرتبط به عبر حقل «lower». |
+| **DR-381 Path End** | حقل «path end» في سجل «spouse home path» يأخذ قيمة حقل «object» من السجل المرتبط به عبر حقل «lower». |
+| **DR-382 Upper Holds** | حقل «upper holds» في سجل «spouse home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «upper» مصنّفًا على أنه «spouse of holds». |
+| **DR-383 Lower Holds** | حقل «lower holds» في سجل «spouse home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «lower» حائزًا على «home holds». |
+| **DR-384 Meets** | يُعدّ سجل «spouse home path» محققًا لشرط «meets» إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «middle» يساوي حقل «lower start» وحقل «path start» لا يساوي حقل «path end». |
+| **DR-385 Chain is on** | حقل «chain is on» في سجل «spouse home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
+| **DR-386 Start is Has No Home Stated** | حقل «start is has no home stated» في سجل «spouse home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «path start» مصنّفًا على أنه «has no home stated». |
+| **DR-387 Holds** | يُعدّ سجل «spouse home path» محققًا لشرط «holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «meets» مفعّلة، وعلامة «chain is on» مفعّلة، وعلامة «upper holds» مفعّلة، وعلامة «lower holds» مفعّلة، وعلامة «start is has no home stated» مفعّلة. |
+| **DR-388 Spouse Home is in** | حقل «spouse home is in» في سجل «spouse home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
+| **DR-389 Spouse Home Holds** | يوسم سجل «spouse home path» بعلامة «spouse home holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وعلامة «spouse home is in» مفعّلة. |
+| **DR-390 Keeps House At is in** | حقل «keeps house at is in» في سجل «spouse home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
+| **DR-391 Subproperty is on** | حقل «subproperty is on» في سجل «spouse home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
+| **DR-392 Keeps House At Holds** | يُعدّ سجل «spouse home path» محققًا لشرط «keeps house at holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة، وعلامة «keeps house at is in» مفعّلة، وعلامة «spouse home is in» مفعّلة، وعلامة «subproperty is on» مفعّلة، وحقل «path start» لا يساوي حقل «path end». |
+| **DR-393 Lives At is in** | حقل «lives at is in» في سجل «spouse home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
+| **DR-394 Lives At Holds** | يُعدّ سجل «spouse home path» محققًا لشرط «lives at holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة، وعلامة «keeps house at is in» مفعّلة، وعلامة «lives at is in» مفعّلة، وعلامة «spouse home is in» مفعّلة، وعلامة «subproperty is on» مفعّلة، وحقل «path start» لا يساوي حقل «path end». |
+| **DR-395 Path Start Label** | حقل «path start label» في سجل «spouse home path» يأخذ قيمة حقل «subject label» من السجل المرتبط به عبر حقل «upper». |
+| **DR-396 Middle Label** | حقل «middle label» في سجل «spouse home path» يأخذ قيمة حقل «object label» من السجل المرتبط به عبر حقل «upper». |
+| **DR-397 Path End Label** | حقل «path end label» في سجل «spouse home path» يأخذ قيمة حقل «object label» من السجل المرتبط به عبر حقل «lower». |
+| **DR-398 Name** | حقل «name» في سجل «parent home path» يُحسب على النحو الآتي: حقل «path start label»، ثم « lives at a parent's home »، ثم حقل «path end label»، ثم « through »، ثم حقل «middle label». |
+| **DR-399 Path Start** | حقل «path start» في سجل «parent home path» يأخذ قيمة حقل «object» من السجل المرتبط به عبر حقل «upper». |
+| **DR-400 Middle** | حقل «middle» في سجل «parent home path» يأخذ قيمة حقل «subject» من السجل المرتبط به عبر حقل «upper». |
+| **DR-401 Lower Start** | حقل «lower start» في سجل «parent home path» يأخذ قيمة حقل «subject» من السجل المرتبط به عبر حقل «lower». |
+| **DR-402 Path End** | حقل «path end» في سجل «parent home path» يأخذ قيمة حقل «object» من السجل المرتبط به عبر حقل «lower». |
+| **DR-403 Upper Holds** | حقل «upper holds» في سجل «parent home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «upper» مصنّفًا على أنه «child of holds reversed». |
+| **DR-404 Lower Holds** | حقل «lower holds» في سجل «parent home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «lower» موسومًا بعلامة «keeps house at holds». |
+| **DR-405 Meets** | يُعدّ سجل «parent home path» محققًا لشرط «meets» إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «middle» يساوي حقل «lower start» وحقل «path start» لا يساوي حقل «path end». |
+| **DR-406 Chain is on** | حقل «chain is on» في سجل «parent home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
+| **DR-407 Start is Child At Home** | حقل «start is child at home» في سجل «parent home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «path start» مصنّفًا على أنه «child at home». |
+| **DR-408 Holds** | يُعدّ سجل «parent home path» محققًا لشرط «holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «meets» مفعّلة، وعلامة «chain is on» مفعّلة، وعلامة «upper holds» مفعّلة، وعلامة «lower holds» مفعّلة، وعلامة «start is child at home» مفعّلة. |
+| **DR-409 Parent Home is in** | حقل «parent home is in» في سجل «parent home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
+| **DR-410 Parent Home Holds** | يوسم سجل «parent home path» بعلامة «parent home holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وعلامة «parent home is in» مفعّلة. |
+| **DR-411 Lives At is in** | حقل «lives at is in» في سجل «parent home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
+| **DR-412 Subproperty is on** | حقل «subproperty is on» في سجل «parent home path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
+| **DR-413 Lives At Holds** | يُعدّ سجل «parent home path» محققًا لشرط «lives at holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة، وعلامة «lives at is in» مفعّلة، وعلامة «parent home is in» مفعّلة، وعلامة «subproperty is on» مفعّلة، وحقل «path start» لا يساوي حقل «path end». |
+| **DR-414 Path Start Label** | حقل «path start label» في سجل «parent home path» يأخذ قيمة حقل «object label» من السجل المرتبط به عبر حقل «upper». |
+| **DR-415 Middle Label** | حقل «middle label» في سجل «parent home path» يأخذ قيمة حقل «subject label» من السجل المرتبط به عبر حقل «upper». |
+| **DR-416 Path End Label** | حقل «path end label» في سجل «parent home path» يأخذ قيمة حقل «object label» من السجل المرتبط به عبر حقل «lower». |
+| **DR-417 Name** | حقل «name» في سجل «teaches at path» يُحسب على النحو الآتي: حقل «path start label»، ثم « teaches at »، ثم حقل «path end label»، ثم « through »، ثم حقل «middle label». |
+| **DR-418 Path Start** | حقل «path start» في سجل «teaches at path» يأخذ قيمة حقل «subject» من السجل المرتبط به عبر حقل «upper». |
+| **DR-419 Middle** | حقل «middle» في سجل «teaches at path» يأخذ قيمة حقل «object» من السجل المرتبط به عبر حقل «upper». |
+| **DR-420 Lower Start** | حقل «lower start» في سجل «teaches at path» يأخذ قيمة حقل «subject» من السجل المرتبط به عبر حقل «lower». |
+| **DR-421 Path End** | حقل «path end» في سجل «teaches at path» يأخذ قيمة حقل «object» من السجل المرتبط به عبر حقل «lower». |
+| **DR-422 Upper Holds** | حقل «upper holds» في سجل «teaches at path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «upper» موسومًا بعلامة «teaches holds». |
+| **DR-423 Lower Holds** | حقل «lower holds» في سجل «teaches at path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «lower» موسومًا بعلامة «attends holds». |
+| **DR-424 Meets** | يُعدّ سجل «teaches at path» محققًا لشرط «meets» إذا تحقق أنّ جميع الشروط الآتية متحققة: حقل «middle» يساوي حقل «lower start» وحقل «path start» لا يساوي حقل «path end». |
+| **DR-425 Chain is on** | حقل «chain is on» في سجل «teaches at path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «on». |
+| **DR-426 Holds** | يُعدّ سجل «teaches at path» محققًا لشرط «holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «meets» مفعّلة، وعلامة «chain is on» مفعّلة، وعلامة «upper holds» مفعّلة، وعلامة «lower holds» مفعّلة. |
+| **DR-427 Teaches At is in** | حقل «teaches at is in» في سجل «teaches at path» يكون صحيحًا عندما يكون السجل المرتبط به عبر حقل «reasoning» مصنّفًا على أنه «in». |
+| **DR-428 Teaches At Holds** | يُعدّ سجل «teaches at path» محققًا لشرط «teaches at holds» إذا تحقق أنّ جميع الشروط الآتية متحققة: علامة «holds» مفعّلة وعلامة «teaches at is in» مفعّلة. |
+| **DR-429 Path Start Label** | حقل «path start label» في سجل «teaches at path» يأخذ قيمة حقل «subject label» من السجل المرتبط به عبر حقل «upper». |
+| **DR-430 Middle Label** | حقل «middle label» في سجل «teaches at path» يأخذ قيمة حقل «object label» من السجل المرتبط به عبر حقل «upper». |
+| **DR-431 Path End Label** | حقل «path end label» في سجل «teaches at path» يأخذ قيمة حقل «object label» من السجل المرتبط به عبر حقل «lower». |
 
 ## 5 التتبّع إلى المخطط
 
@@ -1946,6 +1959,7 @@ _عمود التعبير هو تعريف القاعدة بترميز التوث�
 | **Reasoning.CountOfContradictions** | صيغة | `IndividualsContradictionCount + IsParentOfLinksContradictionCount` |
 | **Reasoning.CountOfViolations** | صيغة | `0` |
 | **Reasoning.IsConsistent** | صيغة | `And(CountOfContradictions = 0, CountOfViolations = 0)` |
+| **Reasoning.CountOfUnsatisfiableClasses** | صيغة | `0` |
 | **IsGrandparentOfPaths.Name** | صيغة | `Concat(PathStartLabel, " is grandparent of ", PathEndLabel, " through ", MiddleLabel)` |
 | **IsGrandparentOfPaths.PathStart** | بحث | `Lookup(IsParentOfLinks.Subject via Upper)` |
 | **IsGrandparentOfPaths.Middle** | بحث | `Lookup(IsParentOfLinks.Object via Upper)` |

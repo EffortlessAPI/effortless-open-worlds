@@ -187,6 +187,15 @@ no others: the random walk below finds no other in the states it reaches, and it
   engine and is never written as OWL, which cannot conclude absence and has no comparison across a link. Ask HermiT
   leaves defined classes out of what it compares; [`world-tables.test.mjs`](../testing/tables/world-tables.test.mjs)
   holds the definitions OWL can say to HermiT and the others to what they say ([Formats](formats.md)).
+- **"Only" and "not" in an open world.** A class defined with `owl:allValuesFrom` ("a vegetarian pizza has only vegetarian
+  toppings") is concluded of an individual only where its links are closed: somebody stated that the links stated are all
+  it has. In the file the individual is typed `hasTopping only {the values stated}`, so HermiT concludes the same, and a
+  link a rule concludes of a closed individual that nobody stated is a contradiction on both sides. A class defined with
+  `owl:complementOf` has as members the individuals proven not to be of the other class (through disjoint classes, or a
+  definition that fails for certain), and the world tells "proven not" apart from "not known". A class that is a kind of
+  two disjoint classes is listed as one nothing can be, as HermiT lists it. The world's tables are held to HermiT on each
+  ([`class-expressions.test.mjs`](../testing/tables/class-expressions.test.mjs)); what a world file says is in
+  [`worlds/README.md`](../worlds/README.md).
 - **Different names, different things.** Every individual is a row with its own `ThingId`, and the rules treat two
   rows as two things; OWL assumes nothing of the kind unless told. The file Ask HermiT reads has no axiom that counts
   or limits values, so no entailment depends on it there; the file the defined classes are checked with declares the

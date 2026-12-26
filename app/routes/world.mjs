@@ -2,6 +2,7 @@
 // as what it is (POST /api/world/edit: changeWorld).
 import { syncCandidates } from '../lib/candidates.mjs';
 import { dropOrphans } from '../lib/layworld.mjs';
+import { closedProperties } from '../lib/worldfile.mjs';
 import { ws, explainer, tables, tablesEngine, engineOf, engineIdOf, worldTexts, metaList, worldRow } from '../core/rows.mjs';
 import { route, write, takeFiles, worldNow } from '../core/state.mjs';
 import { rowAdd, rowChange } from './admin.mjs';
@@ -13,6 +14,7 @@ import { changeViews, bringPortrait } from './views.mjs';
 //   { op: 'state' | 'unstate', subject, property, object }      a link between two individuals
 //   { op: 'state' | 'unstate', subject, property, value }       a value
 //   (subjectNamed in place of subject: somebody by that name, made by an earlier op of the same change; objectNamed in place of object: the same, or a newcomer)
+//   { op: 'close', subject, property, on }      a closure: the links of that kind stated of the subject are all it has (on: false takes it back)
 //   { op: 'rule', rule, on }    { op: 'property', property, on }    { op: 'set', values: { <a field of the world row>: value } }
 //   { op: 'join', label, portrait? }    { op: 'leave', id }    { op: 'rename', id, label }    { op: 'portrait', id, portrait }
 //   { op: 'clock', running?, speed?, at?, by? }    the world's clock run or stopped, sped up or slowed, set to the instant `at`, or wound on (or back) by `by` seconds
@@ -82,6 +84,16 @@ async function changeWorld(req, ops) {
         : f.object == null ? ws.rows('Statements').find((r) => r.IsStated && r.Subject === f.subject && r.Property === f.prop.PropertyId && r.ObjectThing == null && sameValue(r.ObjectValue, f.value, f.prop.Datatype)) : null;
       if (!row) throw new Error(`"${ws.get('Things', f.subject)?.Label ?? f.subject} ${f.prop.Label} ${f.object != null ? ws.get('Things', f.object)?.Label ?? f.object : f.value}" is not stated: there is nothing to take back`);
       ws.patch('Statements', row.StatementId, { IsStated: false });
+    } else if (op.op === 'close') {
+      // A closure, stated or taken back (Things.ClosedProperties): "these are all of this pizza's toppings". It is a statement about one individual and
+      // one kind of link, and what lets an open world conclude "only" and "none" of it (a definition's AllValuesFrom; an open-world NotIn). Nothing here
+      // decides what follows: the tables read the row.
+      const who = individual(op.subject ?? (() => { throw new Error("A closure is said of somebody or something in the world: send subject"); })());
+      const kind = ws.need('Properties', String(op.property));
+      if (kind.PropertyKind !== 'object') throw new Error(`${kind.Label} holds values: a closure says the links stated are all there are, so it is said of a kind of link`);
+      if (!ws.table('Things').byName.ClosedProperties) throw new Error("This build's Things has no ClosedProperties to hold a closure");
+      const had = closedProperties(ws.need('Things', who)), has = op.on === false ? had.filter((p) => p !== kind.PropertyId) : [...new Set([...had, kind.PropertyId])];
+      ws.patch('Things', who, { ClosedProperties: has.length ? has.join(', ') : null });
     } else if (op.op === 'view') await changeViews(op);
     else if (op.op === 'rule') explainer.switchRule(ws.need('Rules', String(op.rule)).RuleId, op.on === true);
     else if (op.op === 'property') ws.patch('Properties', ws.need('Properties', String(op.property)).PropertyId, { IsOutOfOntology: op.on !== true });
@@ -145,6 +157,8 @@ async function changeWorld(req, ops) {
         for (const row of ws.rows('Statements').filter((r) => r.Property === key && r.IsStated)) ws.patch('Statements', row.StatementId, { IsStated: false });
         ws.remove(table, key);
         dropOrphans(ws, ['PropertyAxioms', 'VocabularyLinks', 'ScenarioPicks'].filter((n) => ws.tables[n]));
+        // (and the closures said of it: a kind of fact that is gone is closed of nobody)
+        for (const t of ws.rows('Things')) { const had = closedProperties(t); if (had.includes(key)) ws.patch('Things', t.ThingId, { ClosedProperties: had.filter((p) => p !== key).join(', ') || null }); }
       }
       else ws.remove(table, key);
       const synced = syncCandidates(ws, next.candidate);
@@ -230,7 +244,7 @@ async function changeWorld(req, ops) {
       // Whoever leaves takes the rows that name them (explainer.removeThings), and the candidate rows follow the cast.
       explainer.removeThings([individual(op.id)]);
       next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
-    } else throw new Error(`Unknown change ${JSON.stringify(op.op)}: it is state, unstate, rule, property, set, clock, derive, join, class, rename, portrait, picture, home, leave, or add, change, remove (a row of one of the ontology's tables)`);
+    } else throw new Error(`Unknown change ${JSON.stringify(op.op)}: it is state, unstate, close, rule, property, set, clock, derive, join, class, rename, portrait, picture, home, leave, or add, change, remove (a row of one of the ontology's tables)`);
   }
   // The candidate rows follow what is stated now (candidates.mjs: none for a fact a stated fact rules out, a house as somebody's parent; they come back when
   // that fact is taken back).

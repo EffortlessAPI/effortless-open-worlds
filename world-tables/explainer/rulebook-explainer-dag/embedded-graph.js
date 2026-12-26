@@ -1182,7 +1182,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "CountOfConclusions", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many facts hold that nobody stated, each counted once.", "formula": "={{AttendsLinksConclusionCount}} + {{HasHomeLinksConclusionCount}} + {{IndividualsConclusionCount}} + {{IsAncestorOfLinksConclusionCount}} + {{IsClassmateOfLinksConclusionCount}} + {{IsFriendOfLinksConclusionCount}} + {{IsGrandparentOfLinksConclusionCount}} + {{IsParentOfLinksConclusionCount}} + {{IsSiblingOfLinksConclusionCount}} + {{IsSpouseOfLinksConclusionCount}} + {{KeepsHouseAtLinksConclusionCount}} + {{LivesAtLinksConclusionCount}} + {{ParentHomeLinksConclusionCount}} + {{PlaysAtLinksConclusionCount}} + {{SpouseHomeLinksConclusionCount}} + {{TeachesAtLinksConclusionCount}} + {{TeachesLinksConclusionCount}}"},
       {"name": "CountOfContradictions", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many times two disjoint properties, or two disjoint classes, both hold.", "formula": "={{IndividualsContradictionCount}} + {{IsParentOfLinksContradictionCount}}"},
       {"name": "CountOfViolations", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many times an irreflexive property holds of a thing and itself, or an asymmetric one both ways.", "formula": "=0"},
-      {"name": "IsConsistent", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when nothing that must not hold does.", "formula": "=AND({{CountOfContradictions}} = 0, {{CountOfViolations}} = 0)"}
+      {"name": "IsConsistent", "datatype": "boolean", "type": "calculated", "nullable": true, "Description": "TRUE when nothing that must not hold does.", "formula": "=AND({{CountOfContradictions}} = 0, {{CountOfViolations}} = 0)"},
+      {"name": "CountOfUnsatisfiableClasses", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many classes can have no member (each a kind of two disjoint classes).", "formula": "=0"}
     ],
     "data": [
       {"ReasoningId": "world", "InverseIsOn": true, "SymmetricIsOn": true, "SubpropertyIsOn": true, "ChainIsOn": true, "TransitiveIsOn": true, "DomainRangeIsOn": true, "SubclassIsOn": true, "DisjointIsOn": true, "AttendsIsIn": true, "HasHomeIsIn": true, "IsAncestorOfIsIn": false, "IsChildOfIsIn": true, "IsClassmateOfIsIn": false, "IsFriendOfIsIn": true, "IsGrandparentOfIsIn": false, "IsParentOfIsIn": true, "IsSiblingOfIsIn": true, "IsSpouseOfIsIn": true, "KeepsHouseAtIsIn": true, "LivesAtIsIn": true, "ParentHomeIsIn": true, "PlaysAtIsIn": false, "SpouseHomeIsIn": true, "TeachesIsIn": false, "TeachesAtIsIn": false, "BandstandClassIsIn": true, "BigSchoolClassIsIn": true, "BigSchoolStudentClassIsIn": true, "BuildingClassIsIn": true, "ChildAtHomeClassIsIn": true, "EmptyBuildingClassIsIn": true, "HasNoHomeStatedClassIsIn": true, "HouseClassIsIn": true, "JugglesClassIsIn": true, "NotAParentClassIsIn": true, "PersonClassIsIn": true, "SchoolClassIsIn": true, "StudentClassIsIn": true, "TeacherClassIsIn": true, "ClockInstant": "2026-12-20T12:00:00Z", "ClockSetAt": "2026-12-20T12:00:00Z", "ClockIsRunning": true, "ClockSpeed": 1, "BigSchoolMinSize": 3}
@@ -1361,7 +1362,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
     "Description": "Where each thing that must not hold is reported: the contract for whoever lists them.",
     "schema": [
       {"name": "ERBCheckSourceId", "datatype": "string", "type": "raw", "nullable": true, "Description": "One place a check can fail."},
-      {"name": "Kind", "datatype": "string", "type": "raw", "nullable": true, "Description": "disjoint, disjoint-classes, irreflexive or asymmetric."},
+      {"name": "Kind", "datatype": "string", "type": "raw", "nullable": true, "Description": "disjoint, disjoint-classes, closure, irreflexive or asymmetric."},
       {"name": "Terms", "datatype": "string", "type": "raw", "nullable": true, "Description": "The property, the two properties or the two classes the check is about."},
       {"name": "TableName", "datatype": "string", "type": "raw", "nullable": true, "Description": "The table whose rows can fail it."},
       {"name": "SubjectField", "datatype": "string", "type": "raw", "nullable": true, "Description": "The field holding the first individual."},
@@ -1372,6 +1373,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"ERBCheckSourceId": "disjoint:isParentOf, isSpouseOf:IsParentOfLinks:IsParentOfClashesIsSpouseOf", "Kind": "disjoint", "Terms": "isParentOf, isSpouseOf", "TableName": "IsParentOfLinks", "SubjectField": "Subject", "ObjectField": "Object", "FlagField": "IsParentOfClashesIsSpouseOf"},
       {"ERBCheckSourceId": "disjoint-classes:House, Person:Individuals:IsHouseAndPerson", "Kind": "disjoint-classes", "Terms": "House, Person", "TableName": "Individuals", "SubjectField": "IndividualId", "ObjectField": null, "FlagField": "IsHouseAndPerson"}
     ]
+  },
+  "ERBClassChecks": {
+    "Description": "What the tables say of a class beyond its members: that it can have no member, and who is proven not to be one (an open world keeps that apart from not being known to be one). The contract for whoever lists either.",
+    "schema": [
+      {"name": "ERBClassCheckId", "datatype": "string", "type": "raw", "nullable": true, "Description": "One thing said of a class beyond who is a member."},
+      {"name": "Kind", "datatype": "string", "type": "raw", "nullable": true, "Description": "unsatisfiable: the class can have no member (a field of the one row of Reasoning). proven-not: who is PROVEN not to be a member (a field of Individuals; blank where it is merely not known)."},
+      {"name": "Class", "datatype": "string", "type": "raw", "nullable": true, "Description": "The class."},
+      {"name": "Terms", "datatype": "string", "type": "raw", "nullable": true, "Description": "unsatisfiable: the disjoint classes it is a kind of, two by two."},
+      {"name": "TableName", "datatype": "string", "type": "raw", "nullable": true, "Description": "The table whose rows say it."},
+      {"name": "FlagField", "datatype": "string", "type": "raw", "nullable": true, "Description": "The yes/no field that is TRUE on a row that says it."}
+    ],
+    "data": []
   },
   "ERBReasoningGaps": {
     "Description": "What the ontology says that no formula here reads: listed, never dropped, never claimed.",
@@ -1400,16 +1413,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"name": "CompareValue", "datatype": "string", "type": "raw", "nullable": true, "Description": "A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end."},
       {"name": "CompareOp", "datatype": "string", "type": "raw", "nullable": true, "Description": "How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values."},
       {"name": "CompareToValue", "datatype": "string", "type": "raw", "nullable": true, "Description": "A value property of the individual at the property's other end (minHeight)."},
-      {"name": "NotIn", "datatype": "string", "type": "raw", "nullable": true, "Description": "The classes a member is concluded NOT to be of, over the facts in hand (comma-separated; closed world only)."}
+      {"name": "NotIn", "datatype": "string", "type": "raw", "nullable": true, "Description": "The classes a member is NOT of (comma-separated). With IsClosedWorld: not concluded to be one, over the facts in hand. Without: PROVEN not to be one (OWL's complement)."},
+      {"name": "UnionOf", "datatype": "string", "type": "raw", "nullable": true, "Description": "The classes a member is of at least one of (comma-separated)."},
+      {"name": "AllValuesFrom", "datatype": "string", "type": "raw", "nullable": true, "Description": "The class EVERY value of the property must be of; concluded only of an individual whose values of the property are closed."}
     ],
     "data": [
-      {"ClassDefinitionId": "BigSchool", "Label": "Big school", "IntersectionOf": "School", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": "Reasoning.BigSchoolMinSize", "OnClass": "Student", "MaxCount": null, "IsClosedWorld": null, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "NotIn": null},
-      {"ClassDefinitionId": "BigSchoolStudent", "Label": "At a big school", "IntersectionOf": null, "OnProperty": "attends", "OnInverse": null, "HasValue": null, "SomeValuesFrom": "BigSchool", "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": null, "IsClosedWorld": null, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "NotIn": null},
-      {"ClassDefinitionId": "EmptyBuilding", "Label": "Empty building", "IntersectionOf": "Building", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": 0, "IsClosedWorld": true, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "NotIn": null},
-      {"ClassDefinitionId": "HasNoHomeStated", "Label": "Has no home stated", "IntersectionOf": "Person", "OnProperty": "hasHome", "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": 0, "IsClosedWorld": true, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "NotIn": null},
-      {"ClassDefinitionId": "NotAParent", "Label": "Not a parent", "IntersectionOf": "Person", "OnProperty": "isParentOf", "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": 0, "IsClosedWorld": true, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "NotIn": null},
-      {"ClassDefinitionId": "ChildAtHome", "Label": "Child at home", "IntersectionOf": "HasNoHomeStated, NotAParent", "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": null, "IsClosedWorld": true, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "NotIn": null},
-      {"ClassDefinitionId": "Juggles", "Label": "Juggler", "IntersectionOf": null, "OnProperty": "isJuggler", "OnInverse": null, "HasValue": "true", "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": null, "IsClosedWorld": null, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "NotIn": null}
+      {"ClassDefinitionId": "BigSchool", "Label": "Big school", "IntersectionOf": "School", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": "Reasoning.BigSchoolMinSize", "OnClass": "Student", "MaxCount": null, "IsClosedWorld": null, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "NotIn": null, "UnionOf": null, "AllValuesFrom": null},
+      {"ClassDefinitionId": "BigSchoolStudent", "Label": "At a big school", "IntersectionOf": null, "OnProperty": "attends", "OnInverse": null, "HasValue": null, "SomeValuesFrom": "BigSchool", "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": null, "IsClosedWorld": null, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "NotIn": null, "UnionOf": null, "AllValuesFrom": null},
+      {"ClassDefinitionId": "EmptyBuilding", "Label": "Empty building", "IntersectionOf": "Building", "OnProperty": "attends", "OnInverse": true, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": 0, "IsClosedWorld": true, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "NotIn": null, "UnionOf": null, "AllValuesFrom": null},
+      {"ClassDefinitionId": "HasNoHomeStated", "Label": "Has no home stated", "IntersectionOf": "Person", "OnProperty": "hasHome", "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": 0, "IsClosedWorld": true, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "NotIn": null, "UnionOf": null, "AllValuesFrom": null},
+      {"ClassDefinitionId": "NotAParent", "Label": "Not a parent", "IntersectionOf": "Person", "OnProperty": "isParentOf", "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": 0, "IsClosedWorld": true, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "NotIn": null, "UnionOf": null, "AllValuesFrom": null},
+      {"ClassDefinitionId": "ChildAtHome", "Label": "Child at home", "IntersectionOf": "HasNoHomeStated, NotAParent", "OnProperty": null, "OnInverse": null, "HasValue": null, "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": null, "IsClosedWorld": true, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "NotIn": null, "UnionOf": null, "AllValuesFrom": null},
+      {"ClassDefinitionId": "Juggles", "Label": "Juggler", "IntersectionOf": null, "OnProperty": "isJuggler", "OnInverse": null, "HasValue": "true", "SomeValuesFrom": null, "MinCount": null, "MinCountFrom": null, "OnClass": null, "MaxCount": null, "IsClosedWorld": null, "CompareValue": null, "CompareOp": null, "CompareToValue": null, "NotIn": null, "UnionOf": null, "AllValuesFrom": null}
     ]
   }
 }, languages: [
@@ -13673,6 +13688,15 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
           ]
         }
       },
+      "Reasoning.CountOfUnsatisfiableClasses": {
+        "table": "Reasoning",
+        "field": "CountOfUnsatisfiableClasses",
+        "kind": "formula",
+        "rule": "A reasoning's count of unsatisfiable classes is computed as 0.",
+        "mechanical": false,
+        "refs": [],
+        "structure": null
+      },
       "IsGrandparentOfPaths.Name": {
         "table": "IsGrandparentOfPaths",
         "field": "Name",
@@ -15908,6 +15932,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "TeachesAtPaths": "teaches at path",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
+      "ERBClassChecks": "ERB class check",
       "ERBReasoningGaps": "ERB reasoning gap",
       "ClassDefinitions": "class definition"
     }
@@ -28515,6 +28540,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Count of contradictions يساوي 0 وcount of violations يساوي 0"
       },
+      "Reasoning.CountOfUnsatisfiableClasses": {
+        "table": "Reasoning",
+        "field": "CountOfUnsatisfiableClasses",
+        "kind": "formula",
+        "rule": "حقل «count of unsatisfiable classes» في سجل «reasoning» يُحسب على النحو الآتي: 0.",
+        "mechanical": false,
+        "refs": [],
+        "structure": null,
+        "plain": "0"
+      },
       "IsGrandparentOfPaths.Name": {
         "table": "IsGrandparentOfPaths",
         "field": "Name",
@@ -30820,6 +30855,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "TeachesAtPaths": "teaches at path",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
+      "ERBClassChecks": "ERB class check",
       "ERBReasoningGaps": "ERB reasoning gap",
       "ClassDefinitions": "class definition"
     }
@@ -43427,6 +43463,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Count of Contradictions gleich 0 ist und Count of Violations gleich 0 ist"
       },
+      "Reasoning.CountOfUnsatisfiableClasses": {
+        "table": "Reasoning",
+        "field": "CountOfUnsatisfiableClasses",
+        "kind": "formula",
+        "rule": "Ein Reasoning: Count of Unsatisfiable Classes wird berechnet als 0.",
+        "mechanical": false,
+        "refs": [],
+        "structure": null,
+        "plain": "0"
+      },
       "IsGrandparentOfPaths.Name": {
         "table": "IsGrandparentOfPaths",
         "field": "Name",
@@ -45732,6 +45778,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "TeachesAtPaths": "Teaches At Path",
       "ERBFactSources": "ERB Fact Source",
       "ERBCheckSources": "ERB Check Source",
+      "ERBClassChecks": "ERB Class Check",
       "ERBReasoningGaps": "ERB Reasoning Gap",
       "ClassDefinitions": "Class Definition"
     }
@@ -58339,6 +58386,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Count of contradictions es igual a 0 y count of violations es igual a 0"
       },
+      "Reasoning.CountOfUnsatisfiableClasses": {
+        "table": "Reasoning",
+        "field": "CountOfUnsatisfiableClasses",
+        "kind": "formula",
+        "rule": "Un reasoning: count of unsatisfiable classes se calcula como 0.",
+        "mechanical": false,
+        "refs": [],
+        "structure": null,
+        "plain": "0"
+      },
       "IsGrandparentOfPaths.Name": {
         "table": "IsGrandparentOfPaths",
         "field": "Name",
@@ -60644,6 +60701,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "TeachesAtPaths": "teaches at path",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
+      "ERBClassChecks": "ERB class check",
       "ERBReasoningGaps": "ERB reasoning gap",
       "ClassDefinitions": "class definition"
     }
@@ -73251,6 +73309,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Count of contradictions est égal à 0 et count of violations est égal à 0"
       },
+      "Reasoning.CountOfUnsatisfiableClasses": {
+        "table": "Reasoning",
+        "field": "CountOfUnsatisfiableClasses",
+        "kind": "formula",
+        "rule": "Un reasoning : count of unsatisfiable classes est calculé comme 0.",
+        "mechanical": false,
+        "refs": [],
+        "structure": null,
+        "plain": "0"
+      },
       "IsGrandparentOfPaths.Name": {
         "table": "IsGrandparentOfPaths",
         "field": "Name",
@@ -75556,6 +75624,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "TeachesAtPaths": "teaches at path",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
+      "ERBClassChecks": "ERB class check",
       "ERBReasoningGaps": "ERB reasoning gap",
       "ClassDefinitions": "class definition"
     }
@@ -88163,6 +88232,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Count of contradictions 0 के बराबर है और count of violations 0 के बराबर है"
       },
+      "Reasoning.CountOfUnsatisfiableClasses": {
+        "table": "Reasoning",
+        "field": "CountOfUnsatisfiableClasses",
+        "kind": "formula",
+        "rule": "reasoning का “count of unsatisfiable classes” 0 के रूप में गणना किया जाता है।",
+        "mechanical": false,
+        "refs": [],
+        "structure": null,
+        "plain": "0"
+      },
       "IsGrandparentOfPaths.Name": {
         "table": "IsGrandparentOfPaths",
         "field": "Name",
@@ -90468,6 +90547,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "TeachesAtPaths": "teaches at path",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
+      "ERBClassChecks": "ERB class check",
       "ERBReasoningGaps": "ERB reasoning gap",
       "ClassDefinitions": "class definition"
     }
@@ -103075,6 +103155,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Count of contradictions sama dengan 0 dan count of violations sama dengan 0"
       },
+      "Reasoning.CountOfUnsatisfiableClasses": {
+        "table": "Reasoning",
+        "field": "CountOfUnsatisfiableClasses",
+        "kind": "formula",
+        "rule": "Untuk setiap reasoning, count of unsatisfiable classes dihitung sebagai 0.",
+        "mechanical": false,
+        "refs": [],
+        "structure": null,
+        "plain": "0"
+      },
       "IsGrandparentOfPaths.Name": {
         "table": "IsGrandparentOfPaths",
         "field": "Name",
@@ -105380,6 +105470,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "TeachesAtPaths": "teaches at path",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
+      "ERBClassChecks": "ERB class check",
       "ERBReasoningGaps": "ERB reasoning gap",
       "ClassDefinitions": "class definition"
     }
@@ -117987,6 +118078,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Count of contradictions è uguale a 0 e count of violations è uguale a 0"
       },
+      "Reasoning.CountOfUnsatisfiableClasses": {
+        "table": "Reasoning",
+        "field": "CountOfUnsatisfiableClasses",
+        "kind": "formula",
+        "rule": "Un reasoning: count of unsatisfiable classes è calcolato come 0.",
+        "mechanical": false,
+        "refs": [],
+        "structure": null,
+        "plain": "0"
+      },
       "IsGrandparentOfPaths.Name": {
         "table": "IsGrandparentOfPaths",
         "field": "Name",
@@ -120292,6 +120393,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "TeachesAtPaths": "teaches at path",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
+      "ERBClassChecks": "ERB class check",
       "ERBReasoningGaps": "ERB reasoning gap",
       "ClassDefinitions": "class definition"
     }
@@ -132899,6 +133001,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Count of contradictions が 0 と等しいおよびcount of violations が 0 と等しい"
       },
+      "Reasoning.CountOfUnsatisfiableClasses": {
+        "table": "Reasoning",
+        "field": "CountOfUnsatisfiableClasses",
+        "kind": "formula",
+        "rule": "reasoningの「count of unsatisfiable classes」は 0 として計算されます。",
+        "mechanical": false,
+        "refs": [],
+        "structure": null,
+        "plain": "0"
+      },
       "IsGrandparentOfPaths.Name": {
         "table": "IsGrandparentOfPaths",
         "field": "Name",
@@ -135204,6 +135316,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "TeachesAtPaths": "teaches at path",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
+      "ERBClassChecks": "ERB class check",
       "ERBReasoningGaps": "ERB reasoning gap",
       "ClassDefinitions": "class definition"
     }
@@ -147811,6 +147924,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Count of contradictions 값이 0 값과 같음 및 count of violations 값이 0 값과 같음"
       },
+      "Reasoning.CountOfUnsatisfiableClasses": {
+        "table": "Reasoning",
+        "field": "CountOfUnsatisfiableClasses",
+        "kind": "formula",
+        "rule": "‘reasoning’ 레코드의 ‘count of unsatisfiable classes’ 값은 다음과 같이 계산됩니다: 0.",
+        "mechanical": false,
+        "refs": [],
+        "structure": null,
+        "plain": "0"
+      },
       "IsGrandparentOfPaths.Name": {
         "table": "IsGrandparentOfPaths",
         "field": "Name",
@@ -150116,6 +150239,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "TeachesAtPaths": "teaches at path",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
+      "ERBClassChecks": "ERB class check",
       "ERBReasoningGaps": "ERB reasoning gap",
       "ClassDefinitions": "class definition"
     }
@@ -162723,6 +162847,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Count of contradictions is gelijk aan 0 en count of violations is gelijk aan 0"
       },
+      "Reasoning.CountOfUnsatisfiableClasses": {
+        "table": "Reasoning",
+        "field": "CountOfUnsatisfiableClasses",
+        "kind": "formula",
+        "rule": "Een reasoning: count of unsatisfiable classes wordt berekend als 0.",
+        "mechanical": false,
+        "refs": [],
+        "structure": null,
+        "plain": "0"
+      },
       "IsGrandparentOfPaths.Name": {
         "table": "IsGrandparentOfPaths",
         "field": "Name",
@@ -165028,6 +165162,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "TeachesAtPaths": "teaches at path",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
+      "ERBClassChecks": "ERB class check",
       "ERBReasoningGaps": "ERB reasoning gap",
       "ClassDefinitions": "class definition"
     }
@@ -177635,6 +177770,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Count of contradictions é igual a 0 e count of violations é igual a 0"
       },
+      "Reasoning.CountOfUnsatisfiableClasses": {
+        "table": "Reasoning",
+        "field": "CountOfUnsatisfiableClasses",
+        "kind": "formula",
+        "rule": "Um reasoning: count of unsatisfiable classes é calculado como 0.",
+        "mechanical": false,
+        "refs": [],
+        "structure": null,
+        "plain": "0"
+      },
       "IsGrandparentOfPaths.Name": {
         "table": "IsGrandparentOfPaths",
         "field": "Name",
@@ -179940,6 +180085,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "TeachesAtPaths": "teaches at path",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
+      "ERBClassChecks": "ERB class check",
       "ERBReasoningGaps": "ERB reasoning gap",
       "ClassDefinitions": "class definition"
     }
@@ -192547,6 +192693,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Count of contradictions равно 0 и count of violations равно 0"
       },
+      "Reasoning.CountOfUnsatisfiableClasses": {
+        "table": "Reasoning",
+        "field": "CountOfUnsatisfiableClasses",
+        "kind": "formula",
+        "rule": "Reasoning: «count of unsatisfiable classes» вычисляется как 0.",
+        "mechanical": false,
+        "refs": [],
+        "structure": null,
+        "plain": "0"
+      },
       "IsGrandparentOfPaths.Name": {
         "table": "IsGrandparentOfPaths",
         "field": "Name",
@@ -194852,6 +195008,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "TeachesAtPaths": "teaches at path",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
+      "ERBClassChecks": "ERB class check",
       "ERBReasoningGaps": "ERB reasoning gap",
       "ClassDefinitions": "class definition"
     }
@@ -207459,6 +207616,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Count of contradictions, 0 değerine eşit ve count of violations, 0 değerine eşit"
       },
+      "Reasoning.CountOfUnsatisfiableClasses": {
+        "table": "Reasoning",
+        "field": "CountOfUnsatisfiableClasses",
+        "kind": "formula",
+        "rule": "“reasoning” kaydının “count of unsatisfiable classes” alanı, 0 olarak hesaplanır.",
+        "mechanical": false,
+        "refs": [],
+        "structure": null,
+        "plain": "0"
+      },
       "IsGrandparentOfPaths.Name": {
         "table": "IsGrandparentOfPaths",
         "field": "Name",
@@ -209764,6 +209931,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "TeachesAtPaths": "teaches at path",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
+      "ERBClassChecks": "ERB class check",
       "ERBReasoningGaps": "ERB reasoning gap",
       "ClassDefinitions": "class definition"
     }
@@ -222371,6 +222539,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Count of contradictions bằng 0 và count of violations bằng 0"
       },
+      "Reasoning.CountOfUnsatisfiableClasses": {
+        "table": "Reasoning",
+        "field": "CountOfUnsatisfiableClasses",
+        "kind": "formula",
+        "rule": "Trường “count of unsatisfiable classes” của mỗi reasoning được tính bằng 0.",
+        "mechanical": false,
+        "refs": [],
+        "structure": null,
+        "plain": "0"
+      },
       "IsGrandparentOfPaths.Name": {
         "table": "IsGrandparentOfPaths",
         "field": "Name",
@@ -224676,6 +224854,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "TeachesAtPaths": "teaches at path",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
+      "ERBClassChecks": "ERB class check",
       "ERBReasoningGaps": "ERB reasoning gap",
       "ClassDefinitions": "class definition"
     }
@@ -237283,6 +237462,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         },
         "plain": "Count of contradictions等于0且count of violations等于0"
       },
+      "Reasoning.CountOfUnsatisfiableClasses": {
+        "table": "Reasoning",
+        "field": "CountOfUnsatisfiableClasses",
+        "kind": "formula",
+        "rule": "reasoning的“count of unsatisfiable classes”按 0 计算。",
+        "mechanical": false,
+        "refs": [],
+        "structure": null,
+        "plain": "0"
+      },
       "IsGrandparentOfPaths.Name": {
         "table": "IsGrandparentOfPaths",
         "field": "Name",
@@ -239588,8 +239777,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "TeachesAtPaths": "teaches at path",
       "ERBFactSources": "ERB fact source",
       "ERBCheckSources": "ERB check source",
+      "ERBClassChecks": "ERB class check",
       "ERBReasoningGaps": "ERB reasoning gap",
       "ClassDefinitions": "class definition"
     }
   }
-}, stamp: "715f25d7dfe05d35" };
+}, stamp: "c01727590185620b" };

@@ -713,6 +713,15 @@ RETURNS TEXT AS $$
   SELECT (SELECT badge FROM things WHERE thing_id = p_thing_id);
 $$ LANGUAGE sql STABLE;
 
+-- get_things_closed_properties
+-- Helper function: Get ClosedProperties from Things by ThingId
+-- Used for join-free cross-table references in aggregations
+
+CREATE OR REPLACE FUNCTION get_things_closed_properties(p_thing_id TEXT)
+RETURNS TEXT AS $$
+  SELECT (SELECT closed_properties FROM things WHERE thing_id = p_thing_id);
+$$ LANGUAGE sql STABLE;
+
 -- calc_properties_name
 -- Field: Properties.Name
 -- Type: calculated | DataType: string | Returns: TEXT

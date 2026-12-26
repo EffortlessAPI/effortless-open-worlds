@@ -75,68 +75,68 @@ VALUES ('subclass', 'subclass', 'subclass rule', 9) ON CONFLICT (firing_kind_id)
 -- ----------------------------------------------------------------------------
 -- Things: Every individual and class the page can draw.
 -- ----------------------------------------------------------------------------
-INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge)
-VALUES ('Otto', 'Otto', 'individual', 1, 'Otto', NULL, NULL, FALSE, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge, closed_properties)
+VALUES ('Otto', 'Otto', 'individual', 1, 'Otto', NULL, NULL, FALSE, NULL, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge, closed_properties = EXCLUDED.closed_properties;
 
-INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge)
-VALUES ('Martin', 'Martin', 'individual', 2, 'Martin', NULL, NULL, FALSE, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge, closed_properties)
+VALUES ('Martin', 'Martin', 'individual', 2, 'Martin', NULL, NULL, FALSE, NULL, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge, closed_properties = EXCLUDED.closed_properties;
 
-INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge)
-VALUES ('Clara', 'Clara', 'individual', 3, 'Clara', NULL, NULL, FALSE, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge, closed_properties)
+VALUES ('Clara', 'Clara', 'individual', 3, 'Clara', NULL, NULL, FALSE, NULL, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge, closed_properties = EXCLUDED.closed_properties;
 
-INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge)
-VALUES ('Donny', 'Donny', 'individual', 4, 'Donny', NULL, NULL, FALSE, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge, closed_properties)
+VALUES ('Donny', 'Donny', 'individual', 4, 'Donny', NULL, NULL, FALSE, NULL, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge, closed_properties = EXCLUDED.closed_properties;
 
-INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge)
-VALUES ('Dax', 'Dax', 'individual', 5, 'Dax', NULL, NULL, FALSE, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge, closed_properties)
+VALUES ('Dax', 'Dax', 'individual', 5, 'Dax', NULL, NULL, FALSE, NULL, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge, closed_properties = EXCLUDED.closed_properties;
 
-INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge)
-VALUES ('Cleo', 'Cleo', 'individual', 6, 'Cleo', NULL, NULL, FALSE, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge, closed_properties)
+VALUES ('Cleo', 'Cleo', 'individual', 6, 'Cleo', NULL, NULL, FALSE, NULL, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge, closed_properties = EXCLUDED.closed_properties;
 
-INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge)
-VALUES ('Rory', 'Rory', 'individual', 7, 'Rory', NULL, NULL, FALSE, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge, closed_properties)
+VALUES ('Rory', 'Rory', 'individual', 7, 'Rory', NULL, NULL, FALSE, NULL, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge, closed_properties = EXCLUDED.closed_properties;
 
-INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge)
-VALUES ('MsCarter', 'Ms. Carter', 'individual', 8, 'MsCarter', NULL, NULL, FALSE, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge, closed_properties)
+VALUES ('MsCarter', 'Ms. Carter', 'individual', 8, 'MsCarter', NULL, NULL, FALSE, NULL, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge, closed_properties = EXCLUDED.closed_properties;
 
-INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge)
-VALUES ('Home14OldMillRd', '14 Old Mill Rd', 'individual', 9, 'Home14OldMillRd', NULL, NULL, FALSE, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge, closed_properties)
+VALUES ('Home14OldMillRd', '14 Old Mill Rd', 'individual', 9, 'Home14OldMillRd', NULL, NULL, FALSE, NULL, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge, closed_properties = EXCLUDED.closed_properties;
 
-INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge)
-VALUES ('Home12OldMillRd', '12 Old Mill Rd', 'individual', 10, 'Home12OldMillRd', NULL, NULL, FALSE, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge, closed_properties)
+VALUES ('Home12OldMillRd', '12 Old Mill Rd', 'individual', 10, 'Home12OldMillRd', NULL, NULL, FALSE, NULL, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge, closed_properties = EXCLUDED.closed_properties;
 
-INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge)
-VALUES ('Home16OldMillRd', '16 Old Mill Rd', 'individual', 11, 'Home16OldMillRd', NULL, NULL, FALSE, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge, closed_properties)
+VALUES ('Home16OldMillRd', '16 Old Mill Rd', 'individual', 11, 'Home16OldMillRd', NULL, NULL, FALSE, NULL, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge, closed_properties = EXCLUDED.closed_properties;
 
-INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge)
-VALUES ('Home3MarketSq', '3 Market Sq', 'individual', 12, 'Home3MarketSq', NULL, NULL, FALSE, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge, closed_properties)
+VALUES ('Home3MarketSq', '3 Market Sq', 'individual', 12, 'Home3MarketSq', NULL, NULL, FALSE, NULL, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge, closed_properties = EXCLUDED.closed_properties;
 
-INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge)
-VALUES ('BremenElementary', 'Bremen Elementary', 'individual', 13, 'BremenElementary', NULL, NULL, FALSE, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge, closed_properties)
+VALUES ('BremenElementary', 'Bremen Elementary', 'individual', 13, 'BremenElementary', NULL, NULL, FALSE, NULL, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge, closed_properties = EXCLUDED.closed_properties;
 
-INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge)
-VALUES ('TownBandstand', 'Town Square Bandstand', 'individual', 14, 'TownBandstand', NULL, NULL, FALSE, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge, closed_properties)
+VALUES ('TownBandstand', 'Town Square Bandstand', 'individual', 14, 'TownBandstand', NULL, NULL, FALSE, NULL, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge, closed_properties = EXCLUDED.closed_properties;
 
-INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge)
-VALUES ('Person', 'Person', 'class', 8, NULL, NULL, NULL, FALSE, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge, closed_properties)
+VALUES ('Person', 'Person', 'class', 8, NULL, NULL, NULL, FALSE, NULL, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge, closed_properties = EXCLUDED.closed_properties;
 
-INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge)
-VALUES ('Building', 'Building', 'class', 9, NULL, NULL, NULL, FALSE, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge, closed_properties)
+VALUES ('Building', 'Building', 'class', 9, NULL, NULL, NULL, FALSE, NULL, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge, closed_properties = EXCLUDED.closed_properties;
 
-INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge)
-VALUES ('School', 'School', 'class', 10, NULL, 'Building', NULL, FALSE, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge, closed_properties)
+VALUES ('School', 'School', 'class', 10, NULL, 'Building', NULL, FALSE, NULL, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge, closed_properties = EXCLUDED.closed_properties;
 
-INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge)
-VALUES ('Student', 'Student', 'class', 11, NULL, 'Person', NULL, FALSE, NULL, 'student') ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge, closed_properties)
+VALUES ('Student', 'Student', 'class', 11, NULL, 'Person', NULL, FALSE, NULL, 'student', NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge, closed_properties = EXCLUDED.closed_properties;
 
-INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge)
-VALUES ('House', 'House', 'class', 24, NULL, NULL, 'Person', FALSE, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge, closed_properties)
+VALUES ('House', 'House', 'class', 24, NULL, NULL, 'Person', FALSE, NULL, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge, closed_properties = EXCLUDED.closed_properties;
 
-INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge)
-VALUES ('Teacher', 'Teacher', 'class', 39, NULL, NULL, NULL, TRUE, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge, closed_properties)
+VALUES ('Teacher', 'Teacher', 'class', 39, NULL, NULL, NULL, TRUE, NULL, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge, closed_properties = EXCLUDED.closed_properties;
 
-INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge)
-VALUES ('Bandstand', 'Bandstand', 'class', 40, NULL, NULL, NULL, TRUE, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge;
+INSERT INTO things (thing_id, label, kind, sort_order, portrait, sub_class_of, disjoint_with, is_carried, is_out_of_ontology, badge, closed_properties)
+VALUES ('Bandstand', 'Bandstand', 'class', 40, NULL, NULL, NULL, TRUE, NULL, NULL, NULL) ON CONFLICT (thing_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, sort_order = EXCLUDED.sort_order, portrait = EXCLUDED.portrait, sub_class_of = EXCLUDED.sub_class_of, disjoint_with = EXCLUDED.disjoint_with, is_carried = EXCLUDED.is_carried, is_out_of_ontology = EXCLUDED.is_out_of_ontology, badge = EXCLUDED.badge, closed_properties = EXCLUDED.closed_properties;
 
 -- ----------------------------------------------------------------------------
 -- Portraits: The pictures of the town's people and places, including those of people a reader may add.
@@ -460,28 +460,28 @@ INSERT INTO property_axioms (property_axiom_id, kind, property, first, second, t
 VALUES ('subproperty:spouseHome~keepsHouseAt', 'subproperty', 'spouseHome', 'keepsHouseAt', NULL, NULL, NULL, NULL) ON CONFLICT (property_axiom_id) DO UPDATE SET kind = EXCLUDED.kind, property = EXCLUDED.property, first = EXCLUDED.first, second = EXCLUDED.second, through = EXCLUDED.through, "from" = EXCLUDED."from", is_carried = EXCLUDED.is_carried;
 
 -- ----------------------------------------------------------------------------
--- ClassDefinitions: Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and three things OWL cannot say: MinCountFrom names the setting that holds the number, MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends), and CompareValue, CompareOp and CompareToValue compare a value of the member with a value of what the property links it to (too short to ride: riding a ride whose minimum height is more than one's height). The platform writes each row as a formula of the world's tables (the build step worldtables: ontology-to-rulebook with reasoning). A world may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the world with it before it is kept. No page and no engine holds a definition anywhere else.
+-- ClassDefinitions: Classes that are defined, never stated: who is one follows from other facts (a big school is a school with at least so many students who attend it). A row has what OWL's owl:equivalentClass has, the classes it is the intersection of and at most one restriction of one property (a value, some value of a class, a least number), and three things OWL cannot say: MinCountFrom names the setting that holds the number, MaxCount with IsClosedWorld counts over the facts in hand (a school nobody attends), and CompareValue, CompareOp and CompareToValue compare a value of the member with a value of what the property links it to (too short to ride: riding a ride whose minimum height is more than one's height). A row may also be a union (UnionOf), say that every value of the property is of a class (AllValuesFrom, concluded only of an individual whose links of the property are closed: Things.ClosedProperties), and say what a member is not (NotIn: proven not to be one in an open world, or, with IsClosedWorld, not concluded to be one over the facts in hand). The platform writes each row as a formula of the world's tables (the build step worldtables: ontology-to-rulebook with reasoning). A world may write a definition of its own or change one of these (IsCarried): the conversation and a page do it as a row, and the platform computes the world with it before it is kept. No page and no engine holds a definition anywhere else.
 -- ----------------------------------------------------------------------------
-INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, compare_value, compare_op, compare_to_value, not_in, switch_field, badge, pick_group, is_carried, sort_order)
-VALUES ('BigSchool', 'Big school', 'A school that at least so many students attend; how many is the world''s setting.', 'School', 'attends', TRUE, NULL, NULL, NULL, 'Graphs.BigSchoolMinSize', 'Student', NULL, NULL, NULL, NULL, NULL, NULL, 'BigSchoolIsOn', 'big', 'school', NULL, 1) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, compare_value = EXCLUDED.compare_value, compare_op = EXCLUDED.compare_op, compare_to_value = EXCLUDED.compare_to_value, not_in = EXCLUDED.not_in, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
+INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, compare_value, compare_op, compare_to_value, not_in, union_of, all_values_from, switch_field, badge, pick_group, is_carried, sort_order)
+VALUES ('BigSchool', 'Big school', 'A school that at least so many students attend; how many is the world''s setting.', 'School', 'attends', TRUE, NULL, NULL, NULL, 'Graphs.BigSchoolMinSize', 'Student', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'BigSchoolIsOn', 'big', 'school', NULL, 1) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, compare_value = EXCLUDED.compare_value, compare_op = EXCLUDED.compare_op, compare_to_value = EXCLUDED.compare_to_value, not_in = EXCLUDED.not_in, union_of = EXCLUDED.union_of, all_values_from = EXCLUDED.all_values_from, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, compare_value, compare_op, compare_to_value, not_in, switch_field, badge, pick_group, is_carried, sort_order)
-VALUES ('BigSchoolStudent', 'At a big school', 'Somebody who attends a big school.', NULL, 'attends', NULL, NULL, 'BigSchool', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'BigSchoolStudentIsOn', 'bus', 'school', NULL, 2) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, compare_value = EXCLUDED.compare_value, compare_op = EXCLUDED.compare_op, compare_to_value = EXCLUDED.compare_to_value, not_in = EXCLUDED.not_in, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
+INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, compare_value, compare_op, compare_to_value, not_in, union_of, all_values_from, switch_field, badge, pick_group, is_carried, sort_order)
+VALUES ('BigSchoolStudent', 'At a big school', 'Somebody who attends a big school.', NULL, 'attends', NULL, NULL, 'BigSchool', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'BigSchoolStudentIsOn', 'bus', 'school', NULL, 2) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, compare_value = EXCLUDED.compare_value, compare_op = EXCLUDED.compare_op, compare_to_value = EXCLUDED.compare_to_value, not_in = EXCLUDED.not_in, union_of = EXCLUDED.union_of, all_values_from = EXCLUDED.all_values_from, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, compare_value, compare_op, compare_to_value, not_in, switch_field, badge, pick_group, is_carried, sort_order)
-VALUES ('EmptyBuilding', 'Empty building', 'A building nobody attends, as far as the world''s facts say. A school is a building.', 'Building', 'attends', TRUE, NULL, NULL, NULL, NULL, NULL, 0, TRUE, NULL, NULL, NULL, NULL, 'EmptyBuildingIsOn', 'empty', 'school', NULL, 3) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, compare_value = EXCLUDED.compare_value, compare_op = EXCLUDED.compare_op, compare_to_value = EXCLUDED.compare_to_value, not_in = EXCLUDED.not_in, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
+INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, compare_value, compare_op, compare_to_value, not_in, union_of, all_values_from, switch_field, badge, pick_group, is_carried, sort_order)
+VALUES ('EmptyBuilding', 'Empty building', 'A building nobody attends, as far as the world''s facts say. A school is a building.', 'Building', 'attends', TRUE, NULL, NULL, NULL, NULL, NULL, 0, TRUE, NULL, NULL, NULL, NULL, NULL, NULL, 'EmptyBuildingIsOn', 'empty', 'school', NULL, 3) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, compare_value = EXCLUDED.compare_value, compare_op = EXCLUDED.compare_op, compare_to_value = EXCLUDED.compare_to_value, not_in = EXCLUDED.not_in, union_of = EXCLUDED.union_of, all_values_from = EXCLUDED.all_values_from, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, compare_value, compare_op, compare_to_value, not_in, switch_field, badge, pick_group, is_carried, sort_order)
-VALUES ('HasNoHomeStated', 'Has no home stated', 'A person of whom no home is stated: counted over the facts in hand (closed world). Such a person lives at the home their spouse states (lives at their spouse''s home), and, a child at home, at each home a parent keeps house at.', 'Person', 'hasHome', NULL, NULL, NULL, NULL, NULL, NULL, 0, TRUE, NULL, NULL, NULL, NULL, 'HasNoHomeStatedIsOn', NULL, 'home', NULL, 4) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, compare_value = EXCLUDED.compare_value, compare_op = EXCLUDED.compare_op, compare_to_value = EXCLUDED.compare_to_value, not_in = EXCLUDED.not_in, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
+INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, compare_value, compare_op, compare_to_value, not_in, union_of, all_values_from, switch_field, badge, pick_group, is_carried, sort_order)
+VALUES ('HasNoHomeStated', 'Has no home stated', 'A person of whom no home is stated: counted over the facts in hand (closed world). Such a person lives at the home their spouse states (lives at their spouse''s home), and, a child at home, at each home a parent keeps house at.', 'Person', 'hasHome', NULL, NULL, NULL, NULL, NULL, NULL, 0, TRUE, NULL, NULL, NULL, NULL, NULL, NULL, 'HasNoHomeStatedIsOn', NULL, 'home', NULL, 4) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, compare_value = EXCLUDED.compare_value, compare_op = EXCLUDED.compare_op, compare_to_value = EXCLUDED.compare_to_value, not_in = EXCLUDED.not_in, union_of = EXCLUDED.union_of, all_values_from = EXCLUDED.all_values_from, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, compare_value, compare_op, compare_to_value, not_in, switch_field, badge, pick_group, is_carried, sort_order)
-VALUES ('NotAParent', 'Not a parent', 'A person who is nobody''s parent, as far as the facts in hand say (closed world): a child who has a family of their own lives with it, not with their own parents.', 'Person', 'isParentOf', NULL, NULL, NULL, NULL, NULL, NULL, 0, TRUE, NULL, NULL, NULL, NULL, 'NotAParentIsOn', NULL, 'home', NULL, 5) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, compare_value = EXCLUDED.compare_value, compare_op = EXCLUDED.compare_op, compare_to_value = EXCLUDED.compare_to_value, not_in = EXCLUDED.not_in, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
+INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, compare_value, compare_op, compare_to_value, not_in, union_of, all_values_from, switch_field, badge, pick_group, is_carried, sort_order)
+VALUES ('NotAParent', 'Not a parent', 'A person who is nobody''s parent, as far as the facts in hand say (closed world): a child who has a family of their own lives with it, not with their own parents.', 'Person', 'isParentOf', NULL, NULL, NULL, NULL, NULL, NULL, 0, TRUE, NULL, NULL, NULL, NULL, NULL, NULL, 'NotAParentIsOn', NULL, 'home', NULL, 5) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, compare_value = EXCLUDED.compare_value, compare_op = EXCLUDED.compare_op, compare_to_value = EXCLUDED.compare_to_value, not_in = EXCLUDED.not_in, union_of = EXCLUDED.union_of, all_values_from = EXCLUDED.all_values_from, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, compare_value, compare_op, compare_to_value, not_in, switch_field, badge, pick_group, is_carried, sort_order)
-VALUES ('ChildAtHome', 'Child at home', 'A person with no home stated who is nobody''s parent (closed world): they live at the home of each of their parents.', 'HasNoHomeStated, NotAParent', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, TRUE, NULL, NULL, NULL, NULL, 'ChildAtHomeIsOn', NULL, 'home', NULL, 6) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, compare_value = EXCLUDED.compare_value, compare_op = EXCLUDED.compare_op, compare_to_value = EXCLUDED.compare_to_value, not_in = EXCLUDED.not_in, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
+INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, compare_value, compare_op, compare_to_value, not_in, union_of, all_values_from, switch_field, badge, pick_group, is_carried, sort_order)
+VALUES ('ChildAtHome', 'Child at home', 'A person with no home stated who is nobody''s parent (closed world): they live at the home of each of their parents.', 'HasNoHomeStated, NotAParent', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, TRUE, NULL, NULL, NULL, NULL, NULL, NULL, 'ChildAtHomeIsOn', NULL, 'home', NULL, 6) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, compare_value = EXCLUDED.compare_value, compare_op = EXCLUDED.compare_op, compare_to_value = EXCLUDED.compare_to_value, not_in = EXCLUDED.not_in, union_of = EXCLUDED.union_of, all_values_from = EXCLUDED.all_values_from, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
 
-INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, compare_value, compare_op, compare_to_value, not_in, switch_field, badge, pick_group, is_carried, sort_order)
-VALUES ('Juggles', 'Juggler', 'Somebody of whom is juggler is stated true: they juggle beside the park in the afternoon.', NULL, 'isJuggler', NULL, 'true', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'person', NULL, 7) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, compare_value = EXCLUDED.compare_value, compare_op = EXCLUDED.compare_op, compare_to_value = EXCLUDED.compare_to_value, not_in = EXCLUDED.not_in, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
+INSERT INTO class_definitions (class_definition_id, label, meaning, intersection_of, on_property, on_inverse, has_value, some_values_from, min_count, min_count_from, on_class, max_count, is_closed_world, compare_value, compare_op, compare_to_value, not_in, union_of, all_values_from, switch_field, badge, pick_group, is_carried, sort_order)
+VALUES ('Juggles', 'Juggler', 'Somebody of whom is juggler is stated true: they juggle beside the park in the afternoon.', NULL, 'isJuggler', NULL, 'true', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'person', NULL, 7) ON CONFLICT (class_definition_id) DO UPDATE SET label = EXCLUDED.label, meaning = EXCLUDED.meaning, intersection_of = EXCLUDED.intersection_of, on_property = EXCLUDED.on_property, on_inverse = EXCLUDED.on_inverse, has_value = EXCLUDED.has_value, some_values_from = EXCLUDED.some_values_from, min_count = EXCLUDED.min_count, min_count_from = EXCLUDED.min_count_from, on_class = EXCLUDED.on_class, max_count = EXCLUDED.max_count, is_closed_world = EXCLUDED.is_closed_world, compare_value = EXCLUDED.compare_value, compare_op = EXCLUDED.compare_op, compare_to_value = EXCLUDED.compare_to_value, not_in = EXCLUDED.not_in, union_of = EXCLUDED.union_of, all_values_from = EXCLUDED.all_values_from, switch_field = EXCLUDED.switch_field, badge = EXCLUDED.badge, pick_group = EXCLUDED.pick_group, is_carried = EXCLUDED.is_carried, sort_order = EXCLUDED.sort_order;
 
 -- ----------------------------------------------------------------------------
 -- PickGroups: The groups of the world's panel: the stories its picks (links, rules, classes the world works out) are listed under. A property, a rule and a defined class each name their group (PickGroup).
@@ -18262,6 +18262,12 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('world-in-Process', 'in the process') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
+VALUES ('world-in-Garages', 'in the garage') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('world-in-Pizza', 'in the pizzeria') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
 VALUES ('worlds-facts', '{stated} facts stated') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
@@ -19070,6 +19076,9 @@ VALUES ('contradiction', 'Contradiction: {sentence}.') ON CONFLICT (world_text_i
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('check-disjoint-classes', '{name} is both a {a} and a {b}, which share no member') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('check-closure', '{name} {kind} {other}, which nobody stated: the {kind} facts stated of {name} were said to be all there are') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('concluded-tag', 'concluded') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -21738,6 +21747,189 @@ VALUES ('street-unknowns-title', 'Nothing is known about them yet: no link, no s
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('street-unknowns-item', 'Nothing is known about {name} yet. Click to say something about them.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-title', 'The Pizzeria') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-lede', 'Every pizza from above. Drag a topping onto one, close its crust when those are all its toppings, and read what the world works out.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-none', '{world} has no pizza, topping or base for the Pizzeria to draw. What it holds is listed at the side.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-counter', 'On the counter') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-new-pizza', 'A new pizza') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-new-thing', 'A new {class}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-new-thing-ask', 'What is the new {class} called?') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-no-base', 'No base stated') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-no-toppings', 'No toppings stated yet') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-add-topping', 'Topping') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-choose-topping', 'Which topping goes on {pizza}?') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-set-base', 'Base') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-choose-base', 'Which base is {pizza} on?') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-set-country', 'Origin') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-choose-country', 'Where does {pizza} come from?') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-take-off', 'Take {topping} off {pizza}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-concluded', 'Nobody stated this. The world works it out.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-ingredients', 'Everything in it:') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-price', '{price}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-crust-open', 'Crust open') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-crust-closed', 'Crust closed') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-crust-open-why', 'Nobody has said these are all the toppings of {pizza}. It may have one the world has not been told about.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-crust-closed-why', 'These are all the toppings of {pizza}. The world can count on there being no other.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-close', 'Close the crust') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-close-title', 'Say that these are all the toppings of {pizza}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-open', 'Open the crust') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-open-title', 'Take back that these are all the toppings of {pizza}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-veg-unknown', 'Vegetarian? Not known') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-veg-unknown-why', 'No meat or fish is stated on {pizza}, and the world still cannot call it vegetarian: its crust is open, so it may have a topping nobody stated. Close the crust and the world can tell.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-oven', 'The oven') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-oven-empty', 'Nothing is in the oven. Drag a pizza here, or press its oven button.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-oven-unknown', 'Went in at {time}. When it is ready is not known.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-bake', 'Into the oven') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-bake-title', 'Say that {pizza} went into the oven at {time}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-baking', 'Ready at {time}, {left} to go') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-baked', 'Baked since {time}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-take-out', 'Take out') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-take-out-title', 'Take back that {pizza} went into the oven') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-tray', 'Toppings') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-tray-hint', 'Each topping sits in the tub of its class. Drag one onto a pizza, or into another tub to say it is of that class too.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-tub-empty', 'none yet') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-disjoint', 'Shares no member with: {classes}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-stated-member', '{name} is stated to be a {class}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-concluded-member', 'The world works out that {name} is a {class}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-bases', 'Bases') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-base-minutes', '{minutes} min') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-rack', 'Spiciness') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-rack-hint', 'A topping has one of these. Drag a level onto a topping.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-countries', 'Countries') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-cold', 'Cold case') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-cold-hint', 'No pizza. See what the world says when a topping lands on it.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-clash', '{name} cannot be a {a} and a {b} at once: the two classes share no member.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-clash-one', 'The world contradicts itself') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-clash-many', 'The world contradicts itself in {count} places') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-clash-how', 'Take back one of the facts that led here, or use Undo.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-drop-already', '{fact} is stated already') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-carried', 'Not drawn here') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-carried-title', 'In the world, and of no kind the Pizzeria draws') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-carried-item', '{name}: open the card') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-carried-kinds', 'Kinds of fact not drawn') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-carried-kinds-title', 'Kinds of fact the world holds that the Pizzeria has no drawing for, with how many of each') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
 -- ----------------------------------------------------------------------------
 -- Engines: The execution engines the page can be computed by. Each is a build output of this rulebook.
 -- ----------------------------------------------------------------------------
@@ -21940,7 +22132,7 @@ INSERT INTO world_templates (world_template_id, label, description, file, is_def
 VALUES ('administration', 'The Platform', 'The platform described as a world of its own type: which visualizers show which kinds of world, which widgets each implements, which stories plug words into which widgets, and which engines compute them.', 'administration.world.json', FALSE, FALSE, 9, 'Administration') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('rosas-garage', 'Rosa''s Garage', 'A repair shop with two bays: two mechanics, two customers, a car and a truck waiting to be fixed, and the lift they share. Shown on the Garage, and on the Street and the Board with what they cannot draw carried.', 'rosas-garage.world.json', FALSE, FALSE, 2, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('rosas-garage', 'Rosa''s Garage', 'A repair shop with two bays: two mechanics, two customers, a car and a truck waiting to be fixed, and the lift they share. Shown on the Garage, and on the Street and the Board with what they cannot draw carried.', 'rosas-garage.world.json', FALSE, FALSE, 2, 'Garages') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
 VALUES ('brake-job', 'A Brake Job', 'No street and no houses: the steps of one brake job from the car coming in to the invoice, which step leads to which, and the skills each step needs. Shown on the Workflow, and on the Street and the Board with what they cannot draw carried.', 'brake-job.world.json', FALSE, FALSE, 7, 'Process') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
@@ -21964,10 +22156,16 @@ INSERT INTO world_templates (world_template_id, label, description, file, is_def
 VALUES ('valley-line-day-one', 'The Valley Line, day one', 'The Valley Line on the morning it opens, still to be built: two stations, one stretch of track, a train due out at 9:40 by the valley''s own clock, an old freight engine with no platform, and every rule switched off. Grow the railway one rule and one station at a time. Shown on the Railway, and on every other visualizer with what it cannot draw carried.', 'valley-line-day-one.world.json', FALSE, FALSE, 4, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('anns-brakes', 'Ann''s Brakes', 'Rosa''s Garage at a quarter to twelve: Ann was quoted fifteen minutes for her brakes and her car is still up on the lift, and the brake job is four steps on a board, the invoice last. How late the job is, who is fuming, a test drive ticked too early and a car ready to go are the world''s own conclusions, on its own clock. Shown on the Garage and the Workflow, and on every other visualizer with what it cannot draw carried.', 'anns-brakes.world.json', FALSE, FALSE, 8, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('anns-brakes', 'Ann''s Brakes', 'Rosa''s Garage at a quarter to twelve: Ann was quoted fifteen minutes for her brakes and her car is still up on the lift, and the brake job is four steps on a board, the invoice last. How late the job is, who is fuming, a test drive ticked too early and a car ready to go are the world''s own conclusions, on its own clock. Shown on the Garage and the Workflow, and on every other visualizer with what it cannot draw carried.', 'anns-brakes.world.json', FALSE, FALSE, 8, 'Garages') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
 VALUES ('four-generations', 'Four Generations', 'One family over four generations: 53 people and their school. Only who is whose parent, who is married and who goes to school is stated; bring grandparent and ancestor in and every one is the world''s conclusion, on every engine. The built-in world that shows the platform at a size no small example reaches: 54 individuals, with no row kept for a fact that might be concluded. Shown on the Family Tree, the Graph and the Board.', 'four-generations.world.json', FALSE, FALSE, 0, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+
+INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
+VALUES ('open-crust', 'The Open Crust', 'A small pizzeria: two pizzas, four toppings, two bases and a sundae. What is on each pizza is stated; that one is cheesy, meaty, spicy or interesting is worked out, and the margherita is not called vegetarian until its crust is closed. Shown on the Pizzeria, and on every other visualizer with what it cannot draw carried.', 'open-crust.world.json', FALSE, FALSE, -2, 'Pizza') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+
+INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
+VALUES ('open-crust-menu', 'The Open Crust, the whole menu', 'The same pizzeria on a full evening: eight pizzas, eighteen toppings in their classes, two countries, and a plain crust that is vegetarian with nothing on it. 34 individuals, so the world is reasoned from its tables. Shown on the Pizzeria, and on every other visualizer with what it cannot draw carried.', 'open-crust-menu.world.json', FALSE, FALSE, -1, 'Pizza') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 -- ----------------------------------------------------------------------------
 -- ERBRoles: A named role that users hold. Its default CRUD and default row filter apply to every table unless an ERBRoleTablePermissions row overrides them. Each role becomes a database role and gets its own schema of permitted views.

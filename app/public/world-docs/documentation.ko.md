@@ -865,13 +865,14 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Count of Contradictions | 다음과 같이 계산됩니다: ‘individuals contradiction count’ 더하기 ‘is parent of links contradiction count’. | _How many times two disjoint properties, or two disjoint classes, both hold._ |
 | Count of Violations | 다음과 같이 계산됩니다: 0. | _How many times an irreflexive property holds of a thing and itself, or an asymmetric one both ways._ |
 | Is Consistent | 다음 모두에 해당하는 경우(‘count of contradictions’ 값이 0인 경우 및 ‘count of violations’ 값이 0인 경우)에 참입니다. | _TRUE when nothing that must not hold does._ |
+| Count of Unsatisfiable Classes | 다음과 같이 계산됩니다: 0. | _How many classes can have no member (each a kind of two disjoint classes)._ |
 
 <details open>
 <summary>예시 데이터</summary>
 
-| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Keeps House At is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Keeps House At Links Conclusion Count ƒ | Keeps House At Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T21:38:02+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 48 | 0 | 0 | true |
+| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Keeps House At is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Keeps House At Links Conclusion Count ƒ | Keeps House At Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Unsatisfiable Classes ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-26T00:08:43+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 48 | 0 | 0 | true | 0 |
 
 _ƒ 표시는 계산된 열을 나타냅니다._
 
@@ -1039,7 +1040,7 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | 용어 | 설명 | 부연 설명 |
 |------|-------------|-------------------|
 | **ERB Check Source** | Where each thing that must not hold is reported: the contract for whoever lists them. | — |
-| Kind | 정의된 속성입니다. | _disjoint, disjoint-classes, irreflexive or asymmetric._ |
+| Kind | 정의된 속성입니다. | _disjoint, disjoint-classes, closure, irreflexive or asymmetric._ |
 | Terms | 정의된 속성입니다. | _The property, the two properties or the two classes the check is about._ |
 | Table Name | 정의된 속성입니다. | _The table whose rows can fail it._ |
 | Subject Field | 정의된 속성입니다. | _The field holding the first individual._ |
@@ -1055,6 +1056,15 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | disjoint-classes | House, Person | Individuals | IndividualId | — | IsHouseAndPerson |
 
 </details>
+
+| 용어 | 설명 | 부연 설명 |
+|------|-------------|-------------------|
+| **ERB Class Check** | What the tables say of a class beyond its members: that it can have no member, and who is proven not to be one (an open world keeps that apart from not being known to be one). The contract for whoever lists either. | — |
+| Kind | 정의된 속성입니다. | _unsatisfiable: the class can have no member (a field of the one row of Reasoning). proven-not: who is PROVEN not to be a member (a field of Individuals; blank where it is merely not known)._ |
+| Class | 정의된 속성입니다. | _The class._ |
+| Terms | 정의된 속성입니다. | _unsatisfiable: the disjoint classes it is a kind of, two by two._ |
+| Table Name | 정의된 속성입니다. | _The table whose rows say it._ |
+| Flag Field | 정의된 속성입니다. | _The yes/no field that is TRUE on a row that says it._ |
 
 | 용어 | 설명 | 부연 설명 |
 |------|-------------|-------------------|
@@ -1079,16 +1089,18 @@ _ƒ 표시는 계산된 열을 나타냅니다._
 | Compare Value | 정의된 속성입니다. | _A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end._ |
 | Compare Op | 정의된 속성입니다. | _How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values._ |
 | Compare to Value | 정의된 속성입니다. | _A value property of the individual at the property's other end (minHeight)._ |
-| Not in | 정의된 속성입니다. | _The classes a member is concluded NOT to be of, over the facts in hand (comma-separated; closed world only)._ |
+| Not in | 정의된 속성입니다. | _The classes a member is NOT of (comma-separated). With IsClosedWorld: not concluded to be one, over the facts in hand. Without: PROVEN not to be one (OWL's complement)._ |
+| Union of | 정의된 속성입니다. | _The classes a member is of at least one of (comma-separated)._ |
+| All Values From | 정의된 속성입니다. | _The class EVERY value of the property must be of; concluded only of an individual whose values of the property are closed._ |
 
 <details open>
 <summary>예시 데이터</summary>
 
-| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Compare Value | Compare Op | Compare to Value | Not in |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — | — | — | — | — |
-| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — | — | — | — | — |
-| Empty building | Building | attends | true | — | — | — | — | — | 0 | true | — | — | — | — |
+| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Compare Value | Compare Op | Compare to Value | Not in | Union of | All Values From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — | — | — | — | — | — | — |
+| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — | — | — | — | — | — | — |
+| Empty building | Building | attends | true | — | — | — | — | — | 0 | true | — | — | — | — | — | — |
 
 </details>
 
@@ -1509,76 +1521,77 @@ _모든 문장은 비즈니스 영역에서 성립하는 사실을 서술하며,
 | **DR-358 Count of Contradictions** | ‘reasoning’ 레코드의 ‘count of contradictions’ 값은 다음과 같이 계산됩니다: ‘individuals contradiction count’ 더하기 ‘is parent of links contradiction count’. |
 | **DR-359 Count of Violations** | ‘reasoning’ 레코드의 ‘count of violations’ 값은 다음과 같이 계산됩니다: 0. |
 | **DR-360 Is Consistent** | 다음 모두에 해당하는 경우(‘count of contradictions’ 값이 0인 경우 및 ‘count of violations’ 값이 0인 경우), ‘reasoning’ 레코드는 ‘consistent’에 해당하는 것으로 간주됩니다. |
-| **DR-361 Name** | ‘is grandparent of paths’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘path start label’, 이어서 “ is grandparent of ”, 이어서 ‘path end label’, 이어서 “ through ”, 이어서 ‘middle label’. |
-| **DR-362 Path Start** | ‘is grandparent of paths’ 레코드의 ‘path start’ 값은 연결된 ‘upper’ 레코드의 ‘subject’ 값입니다. |
-| **DR-363 Middle** | ‘is grandparent of paths’ 레코드의 ‘middle’ 값은 연결된 ‘upper’ 레코드의 ‘object’ 값입니다. |
-| **DR-364 Lower Start** | ‘is grandparent of paths’ 레코드의 ‘lower start’ 값은 연결된 ‘lower’ 레코드의 ‘subject’ 값입니다. |
-| **DR-365 Path End** | ‘is grandparent of paths’ 레코드의 ‘path end’ 값은 연결된 ‘lower’ 레코드의 ‘object’ 값입니다. |
-| **DR-366 Upper Holds** | ‘is grandparent of paths’ 레코드의 ‘upper holds’ 값은 연결된 ‘upper’ 레코드가 ‘parent of holds’에 해당하는 경우에 참입니다. |
-| **DR-367 Lower Holds** | ‘is grandparent of paths’ 레코드의 ‘lower holds’ 값은 연결된 ‘lower’ 레코드가 ‘parent of holds’에 해당하는 경우에 참입니다. |
-| **DR-368 Meets** | 다음 모두에 해당하는 경우(‘middle’ 값이 ‘lower start’인 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우), ‘is grandparent of paths’ 레코드는 ‘meets’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-369 Chain is on** | ‘is grandparent of paths’ 레코드의 ‘chain is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-370 Holds** | 다음 모두에 해당하는 경우(‘meets’ 플래그가 설정된 경우, ‘chain is on’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우 및 ‘lower holds’ 플래그가 설정된 경우), ‘is grandparent of paths’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-371 Is Grandparent of is in** | ‘is grandparent of paths’ 레코드의 ‘is grandparent of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘grandparent of is in’에 해당하는 경우에 참입니다. |
-| **DR-372 Is Grandparent of Holds** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘grandparent of is in’ 플래그가 설정된 경우), ‘is grandparent of paths’ 레코드는 ‘grandparent of holds’에 해당하는 것으로 간주됩니다. |
-| **DR-373 Path Start Label** | ‘is grandparent of paths’ 레코드의 ‘path start label’ 값은 연결된 ‘upper’ 레코드의 ‘subject label’ 값입니다. |
-| **DR-374 Middle Label** | ‘is grandparent of paths’ 레코드의 ‘middle label’ 값은 연결된 ‘upper’ 레코드의 ‘object label’ 값입니다. |
-| **DR-375 Path End Label** | ‘is grandparent of paths’ 레코드의 ‘path end label’ 값은 연결된 ‘lower’ 레코드의 ‘object label’ 값입니다. |
-| **DR-376 Name** | ‘spouse home path’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘path start label’, 이어서 “ lives at their spouse's home ”, 이어서 ‘path end label’, 이어서 “ through ”, 이어서 ‘middle label’. |
-| **DR-377 Path Start** | ‘spouse home path’ 레코드의 ‘path start’ 값은 연결된 ‘upper’ 레코드의 ‘subject’ 값입니다. |
-| **DR-378 Middle** | ‘spouse home path’ 레코드의 ‘middle’ 값은 연결된 ‘upper’ 레코드의 ‘object’ 값입니다. |
-| **DR-379 Lower Start** | ‘spouse home path’ 레코드의 ‘lower start’ 값은 연결된 ‘lower’ 레코드의 ‘subject’ 값입니다. |
-| **DR-380 Path End** | ‘spouse home path’ 레코드의 ‘path end’ 값은 연결된 ‘lower’ 레코드의 ‘object’ 값입니다. |
-| **DR-381 Upper Holds** | ‘spouse home path’ 레코드의 ‘upper holds’ 값은 연결된 ‘upper’ 레코드가 ‘spouse of holds’에 해당하는 경우에 참입니다. |
-| **DR-382 Lower Holds** | ‘spouse home path’ 레코드의 ‘lower holds’ 값은 연결된 ‘lower’ 레코드가 ‘home holds’ 항목이 있는 경우에 참입니다. |
-| **DR-383 Meets** | 다음 모두에 해당하는 경우(‘middle’ 값이 ‘lower start’인 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우), ‘spouse home path’ 레코드는 ‘meets’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-384 Chain is on** | ‘spouse home path’ 레코드의 ‘chain is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-385 Start is Has No Home Stated** | ‘spouse home path’ 레코드의 ‘start is has no home stated’ 값은 연결된 ‘path start’ 레코드가 ‘has no home stated’에 해당하는 경우에 참입니다. |
-| **DR-386 Holds** | 다음 모두에 해당하는 경우(‘meets’ 플래그가 설정된 경우, ‘chain is on’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우, ‘lower holds’ 플래그가 설정된 경우 및 ‘start is has no home stated’ 플래그가 설정된 경우), ‘spouse home path’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-387 Spouse Home is in** | ‘spouse home path’ 레코드의 ‘spouse home is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
-| **DR-388 Spouse Home Holds** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘spouse home is in’ 플래그가 설정된 경우), ‘spouse home path’ 레코드는 ‘spouse home holds’에 해당하는 것으로 표시됩니다. |
-| **DR-389 Keeps House At is in** | ‘spouse home path’ 레코드의 ‘keeps house at is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
-| **DR-390 Subproperty is on** | ‘spouse home path’ 레코드의 ‘subproperty is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-391 Keeps House At Holds** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우, ‘keeps house at is in’ 플래그가 설정된 경우, ‘spouse home is in’ 플래그가 설정된 경우, ‘subproperty is on’ 플래그가 설정된 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우), ‘spouse home path’ 레코드는 ‘keeps house at holds’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-392 Lives At is in** | ‘spouse home path’ 레코드의 ‘lives at is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
-| **DR-393 Lives At Holds** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우, ‘keeps house at is in’ 플래그가 설정된 경우, ‘lives at is in’ 플래그가 설정된 경우, ‘spouse home is in’ 플래그가 설정된 경우, ‘subproperty is on’ 플래그가 설정된 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우), ‘spouse home path’ 레코드는 ‘lives at holds’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-394 Path Start Label** | ‘spouse home path’ 레코드의 ‘path start label’ 값은 연결된 ‘upper’ 레코드의 ‘subject label’ 값입니다. |
-| **DR-395 Middle Label** | ‘spouse home path’ 레코드의 ‘middle label’ 값은 연결된 ‘upper’ 레코드의 ‘object label’ 값입니다. |
-| **DR-396 Path End Label** | ‘spouse home path’ 레코드의 ‘path end label’ 값은 연결된 ‘lower’ 레코드의 ‘object label’ 값입니다. |
-| **DR-397 Name** | ‘parent home path’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘path start label’, 이어서 “ lives at a parent's home ”, 이어서 ‘path end label’, 이어서 “ through ”, 이어서 ‘middle label’. |
-| **DR-398 Path Start** | ‘parent home path’ 레코드의 ‘path start’ 값은 연결된 ‘upper’ 레코드의 ‘object’ 값입니다. |
-| **DR-399 Middle** | ‘parent home path’ 레코드의 ‘middle’ 값은 연결된 ‘upper’ 레코드의 ‘subject’ 값입니다. |
-| **DR-400 Lower Start** | ‘parent home path’ 레코드의 ‘lower start’ 값은 연결된 ‘lower’ 레코드의 ‘subject’ 값입니다. |
-| **DR-401 Path End** | ‘parent home path’ 레코드의 ‘path end’ 값은 연결된 ‘lower’ 레코드의 ‘object’ 값입니다. |
-| **DR-402 Upper Holds** | ‘parent home path’ 레코드의 ‘upper holds’ 값은 연결된 ‘upper’ 레코드가 ‘child of holds reversed’에 해당하는 경우에 참입니다. |
-| **DR-403 Lower Holds** | ‘parent home path’ 레코드의 ‘lower holds’ 값은 연결된 ‘lower’ 레코드가 ‘keeps house at holds’에 해당하는 경우에 참입니다. |
-| **DR-404 Meets** | 다음 모두에 해당하는 경우(‘middle’ 값이 ‘lower start’인 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우), ‘parent home path’ 레코드는 ‘meets’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-405 Chain is on** | ‘parent home path’ 레코드의 ‘chain is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-406 Start is Child At Home** | ‘parent home path’ 레코드의 ‘start is child at home’ 값은 연결된 ‘path start’ 레코드가 ‘child at home’에 해당하는 경우에 참입니다. |
-| **DR-407 Holds** | 다음 모두에 해당하는 경우(‘meets’ 플래그가 설정된 경우, ‘chain is on’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우, ‘lower holds’ 플래그가 설정된 경우 및 ‘start is child at home’ 플래그가 설정된 경우), ‘parent home path’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-408 Parent Home is in** | ‘parent home path’ 레코드의 ‘parent home is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
-| **DR-409 Parent Home Holds** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘parent home is in’ 플래그가 설정된 경우), ‘parent home path’ 레코드는 ‘parent home holds’에 해당하는 것으로 표시됩니다. |
-| **DR-410 Lives At is in** | ‘parent home path’ 레코드의 ‘lives at is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
-| **DR-411 Subproperty is on** | ‘parent home path’ 레코드의 ‘subproperty is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-412 Lives At Holds** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우, ‘lives at is in’ 플래그가 설정된 경우, ‘parent home is in’ 플래그가 설정된 경우, ‘subproperty is on’ 플래그가 설정된 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우), ‘parent home path’ 레코드는 ‘lives at holds’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-413 Path Start Label** | ‘parent home path’ 레코드의 ‘path start label’ 값은 연결된 ‘upper’ 레코드의 ‘object label’ 값입니다. |
-| **DR-414 Middle Label** | ‘parent home path’ 레코드의 ‘middle label’ 값은 연결된 ‘upper’ 레코드의 ‘subject label’ 값입니다. |
-| **DR-415 Path End Label** | ‘parent home path’ 레코드의 ‘path end label’ 값은 연결된 ‘lower’ 레코드의 ‘object label’ 값입니다. |
-| **DR-416 Name** | ‘teaches at path’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘path start label’, 이어서 “ teaches at ”, 이어서 ‘path end label’, 이어서 “ through ”, 이어서 ‘middle label’. |
-| **DR-417 Path Start** | ‘teaches at path’ 레코드의 ‘path start’ 값은 연결된 ‘upper’ 레코드의 ‘subject’ 값입니다. |
-| **DR-418 Middle** | ‘teaches at path’ 레코드의 ‘middle’ 값은 연결된 ‘upper’ 레코드의 ‘object’ 값입니다. |
-| **DR-419 Lower Start** | ‘teaches at path’ 레코드의 ‘lower start’ 값은 연결된 ‘lower’ 레코드의 ‘subject’ 값입니다. |
-| **DR-420 Path End** | ‘teaches at path’ 레코드의 ‘path end’ 값은 연결된 ‘lower’ 레코드의 ‘object’ 값입니다. |
-| **DR-421 Upper Holds** | ‘teaches at path’ 레코드의 ‘upper holds’ 값은 연결된 ‘upper’ 레코드가 ‘teaches holds’에 해당하는 경우에 참입니다. |
-| **DR-422 Lower Holds** | ‘teaches at path’ 레코드의 ‘lower holds’ 값은 연결된 ‘lower’ 레코드가 ‘attends holds’에 해당하는 경우에 참입니다. |
-| **DR-423 Meets** | 다음 모두에 해당하는 경우(‘middle’ 값이 ‘lower start’인 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우), ‘teaches at path’ 레코드는 ‘meets’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-424 Chain is on** | ‘teaches at path’ 레코드의 ‘chain is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
-| **DR-425 Holds** | 다음 모두에 해당하는 경우(‘meets’ 플래그가 설정된 경우, ‘chain is on’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우 및 ‘lower holds’ 플래그가 설정된 경우), ‘teaches at path’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-426 Teaches At is in** | ‘teaches at path’ 레코드의 ‘teaches at is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
-| **DR-427 Teaches At Holds** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘teaches at is in’ 플래그가 설정된 경우), ‘teaches at path’ 레코드는 ‘teaches at holds’ 조건에 해당하는 것으로 간주됩니다. |
-| **DR-428 Path Start Label** | ‘teaches at path’ 레코드의 ‘path start label’ 값은 연결된 ‘upper’ 레코드의 ‘subject label’ 값입니다. |
-| **DR-429 Middle Label** | ‘teaches at path’ 레코드의 ‘middle label’ 값은 연결된 ‘upper’ 레코드의 ‘object label’ 값입니다. |
-| **DR-430 Path End Label** | ‘teaches at path’ 레코드의 ‘path end label’ 값은 연결된 ‘lower’ 레코드의 ‘object label’ 값입니다. |
+| **DR-361 Count of Unsatisfiable Classes** | ‘reasoning’ 레코드의 ‘count of unsatisfiable classes’ 값은 다음과 같이 계산됩니다: 0. |
+| **DR-362 Name** | ‘is grandparent of paths’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘path start label’, 이어서 “ is grandparent of ”, 이어서 ‘path end label’, 이어서 “ through ”, 이어서 ‘middle label’. |
+| **DR-363 Path Start** | ‘is grandparent of paths’ 레코드의 ‘path start’ 값은 연결된 ‘upper’ 레코드의 ‘subject’ 값입니다. |
+| **DR-364 Middle** | ‘is grandparent of paths’ 레코드의 ‘middle’ 값은 연결된 ‘upper’ 레코드의 ‘object’ 값입니다. |
+| **DR-365 Lower Start** | ‘is grandparent of paths’ 레코드의 ‘lower start’ 값은 연결된 ‘lower’ 레코드의 ‘subject’ 값입니다. |
+| **DR-366 Path End** | ‘is grandparent of paths’ 레코드의 ‘path end’ 값은 연결된 ‘lower’ 레코드의 ‘object’ 값입니다. |
+| **DR-367 Upper Holds** | ‘is grandparent of paths’ 레코드의 ‘upper holds’ 값은 연결된 ‘upper’ 레코드가 ‘parent of holds’에 해당하는 경우에 참입니다. |
+| **DR-368 Lower Holds** | ‘is grandparent of paths’ 레코드의 ‘lower holds’ 값은 연결된 ‘lower’ 레코드가 ‘parent of holds’에 해당하는 경우에 참입니다. |
+| **DR-369 Meets** | 다음 모두에 해당하는 경우(‘middle’ 값이 ‘lower start’인 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우), ‘is grandparent of paths’ 레코드는 ‘meets’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-370 Chain is on** | ‘is grandparent of paths’ 레코드의 ‘chain is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-371 Holds** | 다음 모두에 해당하는 경우(‘meets’ 플래그가 설정된 경우, ‘chain is on’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우 및 ‘lower holds’ 플래그가 설정된 경우), ‘is grandparent of paths’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-372 Is Grandparent of is in** | ‘is grandparent of paths’ 레코드의 ‘is grandparent of is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘grandparent of is in’에 해당하는 경우에 참입니다. |
+| **DR-373 Is Grandparent of Holds** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘grandparent of is in’ 플래그가 설정된 경우), ‘is grandparent of paths’ 레코드는 ‘grandparent of holds’에 해당하는 것으로 간주됩니다. |
+| **DR-374 Path Start Label** | ‘is grandparent of paths’ 레코드의 ‘path start label’ 값은 연결된 ‘upper’ 레코드의 ‘subject label’ 값입니다. |
+| **DR-375 Middle Label** | ‘is grandparent of paths’ 레코드의 ‘middle label’ 값은 연결된 ‘upper’ 레코드의 ‘object label’ 값입니다. |
+| **DR-376 Path End Label** | ‘is grandparent of paths’ 레코드의 ‘path end label’ 값은 연결된 ‘lower’ 레코드의 ‘object label’ 값입니다. |
+| **DR-377 Name** | ‘spouse home path’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘path start label’, 이어서 “ lives at their spouse's home ”, 이어서 ‘path end label’, 이어서 “ through ”, 이어서 ‘middle label’. |
+| **DR-378 Path Start** | ‘spouse home path’ 레코드의 ‘path start’ 값은 연결된 ‘upper’ 레코드의 ‘subject’ 값입니다. |
+| **DR-379 Middle** | ‘spouse home path’ 레코드의 ‘middle’ 값은 연결된 ‘upper’ 레코드의 ‘object’ 값입니다. |
+| **DR-380 Lower Start** | ‘spouse home path’ 레코드의 ‘lower start’ 값은 연결된 ‘lower’ 레코드의 ‘subject’ 값입니다. |
+| **DR-381 Path End** | ‘spouse home path’ 레코드의 ‘path end’ 값은 연결된 ‘lower’ 레코드의 ‘object’ 값입니다. |
+| **DR-382 Upper Holds** | ‘spouse home path’ 레코드의 ‘upper holds’ 값은 연결된 ‘upper’ 레코드가 ‘spouse of holds’에 해당하는 경우에 참입니다. |
+| **DR-383 Lower Holds** | ‘spouse home path’ 레코드의 ‘lower holds’ 값은 연결된 ‘lower’ 레코드가 ‘home holds’ 항목이 있는 경우에 참입니다. |
+| **DR-384 Meets** | 다음 모두에 해당하는 경우(‘middle’ 값이 ‘lower start’인 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우), ‘spouse home path’ 레코드는 ‘meets’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-385 Chain is on** | ‘spouse home path’ 레코드의 ‘chain is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-386 Start is Has No Home Stated** | ‘spouse home path’ 레코드의 ‘start is has no home stated’ 값은 연결된 ‘path start’ 레코드가 ‘has no home stated’에 해당하는 경우에 참입니다. |
+| **DR-387 Holds** | 다음 모두에 해당하는 경우(‘meets’ 플래그가 설정된 경우, ‘chain is on’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우, ‘lower holds’ 플래그가 설정된 경우 및 ‘start is has no home stated’ 플래그가 설정된 경우), ‘spouse home path’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-388 Spouse Home is in** | ‘spouse home path’ 레코드의 ‘spouse home is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
+| **DR-389 Spouse Home Holds** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘spouse home is in’ 플래그가 설정된 경우), ‘spouse home path’ 레코드는 ‘spouse home holds’에 해당하는 것으로 표시됩니다. |
+| **DR-390 Keeps House At is in** | ‘spouse home path’ 레코드의 ‘keeps house at is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
+| **DR-391 Subproperty is on** | ‘spouse home path’ 레코드의 ‘subproperty is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-392 Keeps House At Holds** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우, ‘keeps house at is in’ 플래그가 설정된 경우, ‘spouse home is in’ 플래그가 설정된 경우, ‘subproperty is on’ 플래그가 설정된 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우), ‘spouse home path’ 레코드는 ‘keeps house at holds’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-393 Lives At is in** | ‘spouse home path’ 레코드의 ‘lives at is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
+| **DR-394 Lives At Holds** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우, ‘keeps house at is in’ 플래그가 설정된 경우, ‘lives at is in’ 플래그가 설정된 경우, ‘spouse home is in’ 플래그가 설정된 경우, ‘subproperty is on’ 플래그가 설정된 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우), ‘spouse home path’ 레코드는 ‘lives at holds’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-395 Path Start Label** | ‘spouse home path’ 레코드의 ‘path start label’ 값은 연결된 ‘upper’ 레코드의 ‘subject label’ 값입니다. |
+| **DR-396 Middle Label** | ‘spouse home path’ 레코드의 ‘middle label’ 값은 연결된 ‘upper’ 레코드의 ‘object label’ 값입니다. |
+| **DR-397 Path End Label** | ‘spouse home path’ 레코드의 ‘path end label’ 값은 연결된 ‘lower’ 레코드의 ‘object label’ 값입니다. |
+| **DR-398 Name** | ‘parent home path’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘path start label’, 이어서 “ lives at a parent's home ”, 이어서 ‘path end label’, 이어서 “ through ”, 이어서 ‘middle label’. |
+| **DR-399 Path Start** | ‘parent home path’ 레코드의 ‘path start’ 값은 연결된 ‘upper’ 레코드의 ‘object’ 값입니다. |
+| **DR-400 Middle** | ‘parent home path’ 레코드의 ‘middle’ 값은 연결된 ‘upper’ 레코드의 ‘subject’ 값입니다. |
+| **DR-401 Lower Start** | ‘parent home path’ 레코드의 ‘lower start’ 값은 연결된 ‘lower’ 레코드의 ‘subject’ 값입니다. |
+| **DR-402 Path End** | ‘parent home path’ 레코드의 ‘path end’ 값은 연결된 ‘lower’ 레코드의 ‘object’ 값입니다. |
+| **DR-403 Upper Holds** | ‘parent home path’ 레코드의 ‘upper holds’ 값은 연결된 ‘upper’ 레코드가 ‘child of holds reversed’에 해당하는 경우에 참입니다. |
+| **DR-404 Lower Holds** | ‘parent home path’ 레코드의 ‘lower holds’ 값은 연결된 ‘lower’ 레코드가 ‘keeps house at holds’에 해당하는 경우에 참입니다. |
+| **DR-405 Meets** | 다음 모두에 해당하는 경우(‘middle’ 값이 ‘lower start’인 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우), ‘parent home path’ 레코드는 ‘meets’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-406 Chain is on** | ‘parent home path’ 레코드의 ‘chain is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-407 Start is Child At Home** | ‘parent home path’ 레코드의 ‘start is child at home’ 값은 연결된 ‘path start’ 레코드가 ‘child at home’에 해당하는 경우에 참입니다. |
+| **DR-408 Holds** | 다음 모두에 해당하는 경우(‘meets’ 플래그가 설정된 경우, ‘chain is on’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우, ‘lower holds’ 플래그가 설정된 경우 및 ‘start is child at home’ 플래그가 설정된 경우), ‘parent home path’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-409 Parent Home is in** | ‘parent home path’ 레코드의 ‘parent home is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
+| **DR-410 Parent Home Holds** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘parent home is in’ 플래그가 설정된 경우), ‘parent home path’ 레코드는 ‘parent home holds’에 해당하는 것으로 표시됩니다. |
+| **DR-411 Lives At is in** | ‘parent home path’ 레코드의 ‘lives at is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
+| **DR-412 Subproperty is on** | ‘parent home path’ 레코드의 ‘subproperty is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-413 Lives At Holds** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우, ‘lives at is in’ 플래그가 설정된 경우, ‘parent home is in’ 플래그가 설정된 경우, ‘subproperty is on’ 플래그가 설정된 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우), ‘parent home path’ 레코드는 ‘lives at holds’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-414 Path Start Label** | ‘parent home path’ 레코드의 ‘path start label’ 값은 연결된 ‘upper’ 레코드의 ‘object label’ 값입니다. |
+| **DR-415 Middle Label** | ‘parent home path’ 레코드의 ‘middle label’ 값은 연결된 ‘upper’ 레코드의 ‘subject label’ 값입니다. |
+| **DR-416 Path End Label** | ‘parent home path’ 레코드의 ‘path end label’ 값은 연결된 ‘lower’ 레코드의 ‘object label’ 값입니다. |
+| **DR-417 Name** | ‘teaches at path’ 레코드의 ‘name’ 값은 다음과 같이 계산됩니다: ‘path start label’, 이어서 “ teaches at ”, 이어서 ‘path end label’, 이어서 “ through ”, 이어서 ‘middle label’. |
+| **DR-418 Path Start** | ‘teaches at path’ 레코드의 ‘path start’ 값은 연결된 ‘upper’ 레코드의 ‘subject’ 값입니다. |
+| **DR-419 Middle** | ‘teaches at path’ 레코드의 ‘middle’ 값은 연결된 ‘upper’ 레코드의 ‘object’ 값입니다. |
+| **DR-420 Lower Start** | ‘teaches at path’ 레코드의 ‘lower start’ 값은 연결된 ‘lower’ 레코드의 ‘subject’ 값입니다. |
+| **DR-421 Path End** | ‘teaches at path’ 레코드의 ‘path end’ 값은 연결된 ‘lower’ 레코드의 ‘object’ 값입니다. |
+| **DR-422 Upper Holds** | ‘teaches at path’ 레코드의 ‘upper holds’ 값은 연결된 ‘upper’ 레코드가 ‘teaches holds’에 해당하는 경우에 참입니다. |
+| **DR-423 Lower Holds** | ‘teaches at path’ 레코드의 ‘lower holds’ 값은 연결된 ‘lower’ 레코드가 ‘attends holds’에 해당하는 경우에 참입니다. |
+| **DR-424 Meets** | 다음 모두에 해당하는 경우(‘middle’ 값이 ‘lower start’인 경우 및 ‘path start’ 값이 ‘path end’ 이외의 값인 경우), ‘teaches at path’ 레코드는 ‘meets’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-425 Chain is on** | ‘teaches at path’ 레코드의 ‘chain is on’ 값은 연결된 ‘reasoning’ 레코드가 ‘on’에 해당하는 경우에 참입니다. |
+| **DR-426 Holds** | 다음 모두에 해당하는 경우(‘meets’ 플래그가 설정된 경우, ‘chain is on’ 플래그가 설정된 경우, ‘upper holds’ 플래그가 설정된 경우 및 ‘lower holds’ 플래그가 설정된 경우), ‘teaches at path’ 레코드는 ‘holds’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-427 Teaches At is in** | ‘teaches at path’ 레코드의 ‘teaches at is in’ 값은 연결된 ‘reasoning’ 레코드가 ‘in’에 해당하는 경우에 참입니다. |
+| **DR-428 Teaches At Holds** | 다음 모두에 해당하는 경우(‘holds’ 플래그가 설정된 경우 및 ‘teaches at is in’ 플래그가 설정된 경우), ‘teaches at path’ 레코드는 ‘teaches at holds’ 조건에 해당하는 것으로 간주됩니다. |
+| **DR-429 Path Start Label** | ‘teaches at path’ 레코드의 ‘path start label’ 값은 연결된 ‘upper’ 레코드의 ‘subject label’ 값입니다. |
+| **DR-430 Middle Label** | ‘teaches at path’ 레코드의 ‘middle label’ 값은 연결된 ‘upper’ 레코드의 ‘object label’ 값입니다. |
+| **DR-431 Path End Label** | ‘teaches at path’ 레코드의 ‘path end label’ 값은 연결된 ‘lower’ 레코드의 ‘object label’ 값입니다. |
 
 ## 5 스키마 추적성
 
@@ -1947,6 +1960,7 @@ _표현식 열은 문서 표기법으로 적은 규칙의 정의입니다.
 | **Reasoning.CountOfContradictions** | 수식 | `IndividualsContradictionCount + IsParentOfLinksContradictionCount` |
 | **Reasoning.CountOfViolations** | 수식 | `0` |
 | **Reasoning.IsConsistent** | 수식 | `And(CountOfContradictions = 0, CountOfViolations = 0)` |
+| **Reasoning.CountOfUnsatisfiableClasses** | 수식 | `0` |
 | **IsGrandparentOfPaths.Name** | 수식 | `Concat(PathStartLabel, " is grandparent of ", PathEndLabel, " through ", MiddleLabel)` |
 | **IsGrandparentOfPaths.PathStart** | 조회 | `Lookup(IsParentOfLinks.Subject via Upper)` |
 | **IsGrandparentOfPaths.Middle** | 조회 | `Lookup(IsParentOfLinks.Object via Upper)` |

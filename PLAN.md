@@ -38,8 +38,12 @@ A line leaves this file when it is committed, pushed and green in `testing/test-
   (the world says Dax wears the image at an address and his card still shows the portrait before), `save-flow` (a text typed on a
   stop is not taken in before Save) and `explainer-badge-waits` (the hover card stays open after the pointer leaves). Not explained;
   each file's log is the run's `test-logs`. `card-values-readable` failed there once (a date box 6 px too narrow: fonts).
-- **The generic import does not reason over class expressions**: the Pizza ontology through `ontology-to-rulebook` concludes none
-  of its 163 classifications (`session-tests/pizza-imported/`, with what the tool would need, construct by construct).
+- **The generic import does not reason over nested class expressions**: the Pizza ontology through `ontology-to-rulebook` concludes
+  none of its 163 classifications (`session-tests/pizza-imported/`, construct by construct). Since 2026-12-25 a world says a union,
+  "only" with a closure, an open world's complement and a nested restriction as rows, held to HermiT (`worlds/README.md`), and the
+  tool reads those shapes from a file when every filler is a named class. Still open: the Pizza file's own shape, where a filler is
+  itself an expression (`hasTopping only (Cheese or Vegetable)`), a closure stated of a class and not of an individual, and
+  `rdfs:subClassOf` of a restriction. The numbers in that folder's README were not measured again.
 - **Scale past 1,025 individuals in one ancestor line**: at 2,049 Postgres and the OWL rules take half a minute
   (`docs/checks.md`, Scale).
 

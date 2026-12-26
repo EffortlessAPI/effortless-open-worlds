@@ -9,6 +9,7 @@ import { syncCandidates, isDerivedEntry } from '../lib/candidates.mjs';
 import { hiddenInRows } from '../lib/world-kinds.mjs';
 import { contentHash, NAME_KEY, VERSION_KEY } from '../lib/versions.mjs';
 import { layWorld, layWorldInto } from '../lib/layworld.mjs';
+import { closedProperties } from '../lib/worldfile.mjs';
 import { rulebookWithRows, storedRows, layOut, hashOnDisk } from '../lib/hub.mjs';
 import { PROJECT, HUB, CONCEPT_FILE, TABLES_EDITOR_PG_PORT, TABLES_EDITOR_DIR, TABLES_EDITOR_FILE, AS_WORLD } from './env.mjs';
 import { versions, edits, ws, engines, explainer, concepts, tables, tablesEngine, runningEngine, runOn, engineOf, engineIdOf, fill, saidByTables,
@@ -549,7 +550,12 @@ async function worldNow(req) {
   return {
     individuals: inOrder(things.filter((t) => t.Kind === 'individual')).map((t) => ({ id: t.ThingId, label: t.Label, sortOrder: t.SortOrder, portrait: t.Portrait ?? null, image: t.PortraitImage || null, portraitName: t.PortraitName ?? null, portraitPage: t.PortraitPage ?? null })),
     classes: inOrder(things.filter((t) => t.Kind === 'class')).map((t) => ({ id: t.ThingId, label: t.Label, badge: t.Badge ?? null, carried: t.IsCarried === true, subClassOf: t.SubClassOf ?? null, in: t.IsOutOfOntology !== true })),
-    links: facts.links, isA: facts.classes, values: facts.values, checks: facts.checks, totals: facts.totals, totalsAt: facts.totalsAt, kinds: facts.kinds, checkKinds: facts.checkKinds, gaps: facts.gaps, schema: facts.schema,
+    links: facts.links, isA: facts.classes, values: facts.values, checks: facts.checks,
+    // (closed: the closures stated, each { individual, property }: the links of that kind stated of the individual are all it has (Things.ClosedProperties).
+    // provenNot: who the tables PROVE is not of a class, for the classes some definition's open-world NotIn reads: what an open world keeps apart from "not
+    // known to be one". unsatisfiable: the classes nothing can be, each with the disjoint classes it is a kind of.)
+    closed: inOrder(ws.rows('Things').filter((t) => t.Kind === 'individual')).flatMap((t) => closedProperties(t).filter((p) => !hidden.properties.has(p)).map((property) => ({ individual: t.ThingId, property }))),
+    provenNot: facts.provenNot.filter((m) => !hidden.classes.has(m.class) && !hidden.definitions.has(m.class)), unsatisfiable: facts.unsatisfiable.filter((u) => !hidden.classes.has(u.class) && !hidden.definitions.has(u.class)), totals: facts.totals, totalsAt: facts.totalsAt, kinds: facts.kinds, checkKinds: facts.checkKinds, gaps: facts.gaps, schema: facts.schema,
     portraits: inOrder(ws.rows('Portraits')),
     world: { ...worldRow() },
     definitions: inOrder(ws.rows('ClassDefinitions').filter((d) => !hidden.definitions.has(d.ClassDefinitionId))), properties: inOrder(ws.rows('Properties').filter((p) => !hidden.properties.has(p.PropertyId))), rules: inOrder(ws.rows('Rules')),

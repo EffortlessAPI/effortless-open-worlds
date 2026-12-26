@@ -2113,6 +2113,7 @@ const reasoningFieldTypes = {
     count_of_contradictions: "*int",
     count_of_violations: "*int",
     is_consistent: "*bool",
+    count_of_unsatisfiable_classes: "*int",
 };
 /** Computes the WorldNow calculated field.
  *  The world's now: the clock's time, and while it runs, as many of the world's seconds more as have passed outside it since it was set, times its speed. Every NOW() of a derived value reads it.
@@ -2150,6 +2151,12 @@ export function calcReasoningCountOfViolations(tc) {
 export function calcReasoningIsConsistent(tc) {
     return toBoolPtr(erbAnd(erbBool3(erbEq(vInt(tc.count_of_contradictions), vI(0))), erbBool3(erbEq(vInt(tc.count_of_violations), vI(0)))));
 }
+/** Computes the CountOfUnsatisfiableClasses calculated field.
+ *  How many classes can have no member (each a kind of two disjoint classes).
+ *  Formula: =0 */
+export function calcReasoningCountOfUnsatisfiableClasses(tc) {
+    return toIntPtr(erbInteger(vI(0)));
+}
 /** Computes every calculated field of the row in dependency order. */
 export function computeReasoning(tc) {
     // Level 1
@@ -2158,6 +2165,7 @@ export function computeReasoning(tc) {
     calcGuard(tc, reasoningFieldTypes, "count_of_conclusions", () => { tc.count_of_conclusions = calcReasoningCountOfConclusions(tc); });
     calcGuard(tc, reasoningFieldTypes, "count_of_contradictions", () => { tc.count_of_contradictions = calcReasoningCountOfContradictions(tc); });
     calcGuard(tc, reasoningFieldTypes, "count_of_violations", () => { tc.count_of_violations = calcReasoningCountOfViolations(tc); });
+    calcGuard(tc, reasoningFieldTypes, "count_of_unsatisfiable_classes", () => { tc.count_of_unsatisfiable_classes = calcReasoningCountOfUnsatisfiableClasses(tc); });
     // Level 2
     calcGuard(tc, reasoningFieldTypes, "is_consistent", () => { tc.is_consistent = calcReasoningIsConsistent(tc); });
     return tc;
@@ -2475,6 +2483,22 @@ export function computeERBCheckSources(tc) {
 export function loadERBCheckSourcesRows(file) {
     return loadRows(file, { fields: eRBCheckSourcesFieldTypes });
 }
+const eRBClassChecksFieldTypes = {
+    erb_class_check_id: "*string",
+    kind: "*string",
+    class: "*string",
+    terms: "*string",
+    table_name: "*string",
+    flag_field: "*string",
+};
+/** Computes every calculated field of the row in dependency order. */
+export function computeERBClassChecks(tc) {
+    return tc;
+}
+/** Reads ERBClassChecks rows from a JSON array file. */
+export function loadERBClassChecksRows(file) {
+    return loadRows(file, { fields: eRBClassChecksFieldTypes });
+}
 const eRBReasoningGapsFieldTypes = {
     erb_reasoning_gap_id: "*string",
     axiom: "*string",
@@ -2505,6 +2529,8 @@ const classDefinitionsFieldTypes = {
     compare_op: "*string",
     compare_to_value: "*string",
     not_in: "*string",
+    union_of: "*string",
+    all_values_from: "*string",
 };
 /** Computes every calculated field of the row in dependency order. */
 export function computeClassDefinitions(tc) {
@@ -2515,7 +2541,7 @@ export function loadClassDefinitionsRows(file) {
     return loadRows(file, { fields: classDefinitionsFieldTypes });
 }
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 200;
+export const calculatedFieldCount = 201;
 /** Every table, in rulebook order. */
 export const erbTables = [
     { name: "__meta__", file: "__meta__", rulebookRows: 7, fields: __meta__FieldTypes,
@@ -3031,7 +3057,7 @@ export const erbTables = [
         lookups: [],
         aggregations: [] },
     { name: "Reasoning", file: "reasoning", rulebookRows: 1, fields: reasoningFieldTypes,
-        columns: { reasoning_id: "ReasoningId", inverse_is_on: "InverseIsOn", symmetric_is_on: "SymmetricIsOn", subproperty_is_on: "SubpropertyIsOn", chain_is_on: "ChainIsOn", transitive_is_on: "TransitiveIsOn", domain_range_is_on: "DomainRangeIsOn", subclass_is_on: "SubclassIsOn", disjoint_is_on: "DisjointIsOn", attends_is_in: "AttendsIsIn", has_home_is_in: "HasHomeIsIn", is_ancestor_of_is_in: "IsAncestorOfIsIn", is_child_of_is_in: "IsChildOfIsIn", is_classmate_of_is_in: "IsClassmateOfIsIn", is_friend_of_is_in: "IsFriendOfIsIn", is_grandparent_of_is_in: "IsGrandparentOfIsIn", is_parent_of_is_in: "IsParentOfIsIn", is_sibling_of_is_in: "IsSiblingOfIsIn", is_spouse_of_is_in: "IsSpouseOfIsIn", keeps_house_at_is_in: "KeepsHouseAtIsIn", lives_at_is_in: "LivesAtIsIn", parent_home_is_in: "ParentHomeIsIn", plays_at_is_in: "PlaysAtIsIn", spouse_home_is_in: "SpouseHomeIsIn", teaches_is_in: "TeachesIsIn", teaches_at_is_in: "TeachesAtIsIn", bandstand_class_is_in: "BandstandClassIsIn", big_school_class_is_in: "BigSchoolClassIsIn", big_school_student_class_is_in: "BigSchoolStudentClassIsIn", building_class_is_in: "BuildingClassIsIn", child_at_home_class_is_in: "ChildAtHomeClassIsIn", empty_building_class_is_in: "EmptyBuildingClassIsIn", has_no_home_stated_class_is_in: "HasNoHomeStatedClassIsIn", house_class_is_in: "HouseClassIsIn", juggles_class_is_in: "JugglesClassIsIn", not_a_parent_class_is_in: "NotAParentClassIsIn", person_class_is_in: "PersonClassIsIn", school_class_is_in: "SchoolClassIsIn", student_class_is_in: "StudentClassIsIn", teacher_class_is_in: "TeacherClassIsIn", clock_instant: "ClockInstant", clock_set_at: "ClockSetAt", clock_is_running: "ClockIsRunning", clock_speed: "ClockSpeed", world_now: "WorldNow", big_school_min_size: "BigSchoolMinSize", attends_links_conclusion_count: "AttendsLinksConclusionCount", attends_links_stated_count: "AttendsLinksStatedCount", has_home_links_conclusion_count: "HasHomeLinksConclusionCount", has_home_links_stated_count: "HasHomeLinksStatedCount", individuals_conclusion_count: "IndividualsConclusionCount", individuals_contradiction_count: "IndividualsContradictionCount", individuals_stated_count: "IndividualsStatedCount", is_ancestor_of_links_conclusion_count: "IsAncestorOfLinksConclusionCount", is_ancestor_of_links_stated_count: "IsAncestorOfLinksStatedCount", is_classmate_of_links_conclusion_count: "IsClassmateOfLinksConclusionCount", is_classmate_of_links_stated_count: "IsClassmateOfLinksStatedCount", is_friend_of_links_conclusion_count: "IsFriendOfLinksConclusionCount", is_friend_of_links_stated_count: "IsFriendOfLinksStatedCount", is_grandparent_of_links_conclusion_count: "IsGrandparentOfLinksConclusionCount", is_grandparent_of_links_stated_count: "IsGrandparentOfLinksStatedCount", is_parent_of_links_conclusion_count: "IsParentOfLinksConclusionCount", is_parent_of_links_contradiction_count: "IsParentOfLinksContradictionCount", is_parent_of_links_stated_count: "IsParentOfLinksStatedCount", is_sibling_of_links_conclusion_count: "IsSiblingOfLinksConclusionCount", is_sibling_of_links_stated_count: "IsSiblingOfLinksStatedCount", is_spouse_of_links_conclusion_count: "IsSpouseOfLinksConclusionCount", is_spouse_of_links_stated_count: "IsSpouseOfLinksStatedCount", keeps_house_at_links_conclusion_count: "KeepsHouseAtLinksConclusionCount", keeps_house_at_links_stated_count: "KeepsHouseAtLinksStatedCount", lives_at_links_conclusion_count: "LivesAtLinksConclusionCount", lives_at_links_stated_count: "LivesAtLinksStatedCount", parent_home_links_conclusion_count: "ParentHomeLinksConclusionCount", parent_home_links_stated_count: "ParentHomeLinksStatedCount", plays_at_links_conclusion_count: "PlaysAtLinksConclusionCount", plays_at_links_stated_count: "PlaysAtLinksStatedCount", spouse_home_links_conclusion_count: "SpouseHomeLinksConclusionCount", spouse_home_links_stated_count: "SpouseHomeLinksStatedCount", teaches_at_links_conclusion_count: "TeachesAtLinksConclusionCount", teaches_at_links_stated_count: "TeachesAtLinksStatedCount", teaches_links_conclusion_count: "TeachesLinksConclusionCount", teaches_links_stated_count: "TeachesLinksStatedCount", bandstand_member_count: "BandstandMemberCount", big_school_member_count: "BigSchoolMemberCount", big_school_student_member_count: "BigSchoolStudentMemberCount", building_member_count: "BuildingMemberCount", child_at_home_member_count: "ChildAtHomeMemberCount", empty_building_member_count: "EmptyBuildingMemberCount", has_no_home_stated_member_count: "HasNoHomeStatedMemberCount", house_member_count: "HouseMemberCount", juggles_member_count: "JugglesMemberCount", not_a_parent_member_count: "NotAParentMemberCount", person_member_count: "PersonMemberCount", school_member_count: "SchoolMemberCount", student_member_count: "StudentMemberCount", teacher_member_count: "TeacherMemberCount", count_of_stated_facts: "CountOfStatedFacts", count_of_conclusions: "CountOfConclusions", count_of_contradictions: "CountOfContradictions", count_of_violations: "CountOfViolations", is_consistent: "IsConsistent" },
+        columns: { reasoning_id: "ReasoningId", inverse_is_on: "InverseIsOn", symmetric_is_on: "SymmetricIsOn", subproperty_is_on: "SubpropertyIsOn", chain_is_on: "ChainIsOn", transitive_is_on: "TransitiveIsOn", domain_range_is_on: "DomainRangeIsOn", subclass_is_on: "SubclassIsOn", disjoint_is_on: "DisjointIsOn", attends_is_in: "AttendsIsIn", has_home_is_in: "HasHomeIsIn", is_ancestor_of_is_in: "IsAncestorOfIsIn", is_child_of_is_in: "IsChildOfIsIn", is_classmate_of_is_in: "IsClassmateOfIsIn", is_friend_of_is_in: "IsFriendOfIsIn", is_grandparent_of_is_in: "IsGrandparentOfIsIn", is_parent_of_is_in: "IsParentOfIsIn", is_sibling_of_is_in: "IsSiblingOfIsIn", is_spouse_of_is_in: "IsSpouseOfIsIn", keeps_house_at_is_in: "KeepsHouseAtIsIn", lives_at_is_in: "LivesAtIsIn", parent_home_is_in: "ParentHomeIsIn", plays_at_is_in: "PlaysAtIsIn", spouse_home_is_in: "SpouseHomeIsIn", teaches_is_in: "TeachesIsIn", teaches_at_is_in: "TeachesAtIsIn", bandstand_class_is_in: "BandstandClassIsIn", big_school_class_is_in: "BigSchoolClassIsIn", big_school_student_class_is_in: "BigSchoolStudentClassIsIn", building_class_is_in: "BuildingClassIsIn", child_at_home_class_is_in: "ChildAtHomeClassIsIn", empty_building_class_is_in: "EmptyBuildingClassIsIn", has_no_home_stated_class_is_in: "HasNoHomeStatedClassIsIn", house_class_is_in: "HouseClassIsIn", juggles_class_is_in: "JugglesClassIsIn", not_a_parent_class_is_in: "NotAParentClassIsIn", person_class_is_in: "PersonClassIsIn", school_class_is_in: "SchoolClassIsIn", student_class_is_in: "StudentClassIsIn", teacher_class_is_in: "TeacherClassIsIn", clock_instant: "ClockInstant", clock_set_at: "ClockSetAt", clock_is_running: "ClockIsRunning", clock_speed: "ClockSpeed", world_now: "WorldNow", big_school_min_size: "BigSchoolMinSize", attends_links_conclusion_count: "AttendsLinksConclusionCount", attends_links_stated_count: "AttendsLinksStatedCount", has_home_links_conclusion_count: "HasHomeLinksConclusionCount", has_home_links_stated_count: "HasHomeLinksStatedCount", individuals_conclusion_count: "IndividualsConclusionCount", individuals_contradiction_count: "IndividualsContradictionCount", individuals_stated_count: "IndividualsStatedCount", is_ancestor_of_links_conclusion_count: "IsAncestorOfLinksConclusionCount", is_ancestor_of_links_stated_count: "IsAncestorOfLinksStatedCount", is_classmate_of_links_conclusion_count: "IsClassmateOfLinksConclusionCount", is_classmate_of_links_stated_count: "IsClassmateOfLinksStatedCount", is_friend_of_links_conclusion_count: "IsFriendOfLinksConclusionCount", is_friend_of_links_stated_count: "IsFriendOfLinksStatedCount", is_grandparent_of_links_conclusion_count: "IsGrandparentOfLinksConclusionCount", is_grandparent_of_links_stated_count: "IsGrandparentOfLinksStatedCount", is_parent_of_links_conclusion_count: "IsParentOfLinksConclusionCount", is_parent_of_links_contradiction_count: "IsParentOfLinksContradictionCount", is_parent_of_links_stated_count: "IsParentOfLinksStatedCount", is_sibling_of_links_conclusion_count: "IsSiblingOfLinksConclusionCount", is_sibling_of_links_stated_count: "IsSiblingOfLinksStatedCount", is_spouse_of_links_conclusion_count: "IsSpouseOfLinksConclusionCount", is_spouse_of_links_stated_count: "IsSpouseOfLinksStatedCount", keeps_house_at_links_conclusion_count: "KeepsHouseAtLinksConclusionCount", keeps_house_at_links_stated_count: "KeepsHouseAtLinksStatedCount", lives_at_links_conclusion_count: "LivesAtLinksConclusionCount", lives_at_links_stated_count: "LivesAtLinksStatedCount", parent_home_links_conclusion_count: "ParentHomeLinksConclusionCount", parent_home_links_stated_count: "ParentHomeLinksStatedCount", plays_at_links_conclusion_count: "PlaysAtLinksConclusionCount", plays_at_links_stated_count: "PlaysAtLinksStatedCount", spouse_home_links_conclusion_count: "SpouseHomeLinksConclusionCount", spouse_home_links_stated_count: "SpouseHomeLinksStatedCount", teaches_at_links_conclusion_count: "TeachesAtLinksConclusionCount", teaches_at_links_stated_count: "TeachesAtLinksStatedCount", teaches_links_conclusion_count: "TeachesLinksConclusionCount", teaches_links_stated_count: "TeachesLinksStatedCount", bandstand_member_count: "BandstandMemberCount", big_school_member_count: "BigSchoolMemberCount", big_school_student_member_count: "BigSchoolStudentMemberCount", building_member_count: "BuildingMemberCount", child_at_home_member_count: "ChildAtHomeMemberCount", empty_building_member_count: "EmptyBuildingMemberCount", has_no_home_stated_member_count: "HasNoHomeStatedMemberCount", house_member_count: "HouseMemberCount", juggles_member_count: "JugglesMemberCount", not_a_parent_member_count: "NotAParentMemberCount", person_member_count: "PersonMemberCount", school_member_count: "SchoolMemberCount", student_member_count: "StudentMemberCount", teacher_member_count: "TeacherMemberCount", count_of_stated_facts: "CountOfStatedFacts", count_of_conclusions: "CountOfConclusions", count_of_contradictions: "CountOfContradictions", count_of_violations: "CountOfViolations", is_consistent: "IsConsistent", count_of_unsatisfiable_classes: "CountOfUnsatisfiableClasses" },
         stored: ["reasoning_id", "inverse_is_on", "symmetric_is_on", "subproperty_is_on", "chain_is_on", "transitive_is_on", "domain_range_is_on", "subclass_is_on", "disjoint_is_on", "attends_is_in", "has_home_is_in", "is_ancestor_of_is_in", "is_child_of_is_in", "is_classmate_of_is_in", "is_friend_of_is_in", "is_grandparent_of_is_in", "is_parent_of_is_in", "is_sibling_of_is_in", "is_spouse_of_is_in", "keeps_house_at_is_in", "lives_at_is_in", "parent_home_is_in", "plays_at_is_in", "spouse_home_is_in", "teaches_is_in", "teaches_at_is_in", "bandstand_class_is_in", "big_school_class_is_in", "big_school_student_class_is_in", "building_class_is_in", "child_at_home_class_is_in", "empty_building_class_is_in", "has_no_home_stated_class_is_in", "house_class_is_in", "juggles_class_is_in", "not_a_parent_class_is_in", "person_class_is_in", "school_class_is_in", "student_class_is_in", "teacher_class_is_in", "clock_instant", "clock_set_at", "clock_is_running", "clock_speed", "big_school_min_size"],
         compute: (row) => computeReasoning(row),
         calcs: [
@@ -3040,6 +3066,7 @@ export const erbTables = [
             { field: "count_of_conclusions", deps: ["attends_links_conclusion_count", "has_home_links_conclusion_count", "individuals_conclusion_count", "is_ancestor_of_links_conclusion_count", "is_classmate_of_links_conclusion_count", "is_friend_of_links_conclusion_count", "is_grandparent_of_links_conclusion_count", "is_parent_of_links_conclusion_count", "is_sibling_of_links_conclusion_count", "is_spouse_of_links_conclusion_count", "keeps_house_at_links_conclusion_count", "lives_at_links_conclusion_count", "parent_home_links_conclusion_count", "plays_at_links_conclusion_count", "spouse_home_links_conclusion_count", "teaches_at_links_conclusion_count", "teaches_links_conclusion_count"], run: (tc) => calcGuard(tc, reasoningFieldTypes, "count_of_conclusions", () => { tc.count_of_conclusions = calcReasoningCountOfConclusions(tc); }) },
             { field: "count_of_contradictions", deps: ["individuals_contradiction_count", "is_parent_of_links_contradiction_count"], run: (tc) => calcGuard(tc, reasoningFieldTypes, "count_of_contradictions", () => { tc.count_of_contradictions = calcReasoningCountOfContradictions(tc); }) },
             { field: "count_of_violations", deps: [], run: (tc) => calcGuard(tc, reasoningFieldTypes, "count_of_violations", () => { tc.count_of_violations = calcReasoningCountOfViolations(tc); }) },
+            { field: "count_of_unsatisfiable_classes", deps: [], run: (tc) => calcGuard(tc, reasoningFieldTypes, "count_of_unsatisfiable_classes", () => { tc.count_of_unsatisfiable_classes = calcReasoningCountOfUnsatisfiableClasses(tc); }) },
             { field: "is_consistent", deps: ["count_of_contradictions", "count_of_violations"], run: (tc) => calcGuard(tc, reasoningFieldTypes, "is_consistent", () => { tc.is_consistent = calcReasoningIsConsistent(tc); }) },
         ],
         lookups: [],
@@ -3215,6 +3242,13 @@ export const erbTables = [
         calcs: [],
         lookups: [],
         aggregations: [] },
+    { name: "ERBClassChecks", file: "erb_class_checks", rulebookRows: 0, fields: eRBClassChecksFieldTypes,
+        columns: { erb_class_check_id: "ERBClassCheckId", kind: "Kind", class: "Class", terms: "Terms", table_name: "TableName", flag_field: "FlagField" },
+        stored: ["erb_class_check_id", "kind", "class", "terms", "table_name", "flag_field"],
+        compute: (row) => computeERBClassChecks(row),
+        calcs: [],
+        lookups: [],
+        aggregations: [] },
     { name: "ERBReasoningGaps", file: "erb_reasoning_gaps", rulebookRows: 0, fields: eRBReasoningGapsFieldTypes,
         columns: { erb_reasoning_gap_id: "ERBReasoningGapId", axiom: "Axiom", why: "Why" },
         stored: ["erb_reasoning_gap_id", "axiom", "why"],
@@ -3223,8 +3257,8 @@ export const erbTables = [
         lookups: [],
         aggregations: [] },
     { name: "ClassDefinitions", file: "class_definitions", rulebookRows: 7, fields: classDefinitionsFieldTypes,
-        columns: { class_definition_id: "ClassDefinitionId", label: "Label", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", min_count: "MinCount", min_count_from: "MinCountFrom", on_class: "OnClass", max_count: "MaxCount", is_closed_world: "IsClosedWorld", compare_value: "CompareValue", compare_op: "CompareOp", compare_to_value: "CompareToValue", not_in: "NotIn" },
-        stored: ["class_definition_id", "label", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "min_count", "min_count_from", "on_class", "max_count", "is_closed_world", "compare_value", "compare_op", "compare_to_value", "not_in"],
+        columns: { class_definition_id: "ClassDefinitionId", label: "Label", intersection_of: "IntersectionOf", on_property: "OnProperty", on_inverse: "OnInverse", has_value: "HasValue", some_values_from: "SomeValuesFrom", min_count: "MinCount", min_count_from: "MinCountFrom", on_class: "OnClass", max_count: "MaxCount", is_closed_world: "IsClosedWorld", compare_value: "CompareValue", compare_op: "CompareOp", compare_to_value: "CompareToValue", not_in: "NotIn", union_of: "UnionOf", all_values_from: "AllValuesFrom" },
+        stored: ["class_definition_id", "label", "intersection_of", "on_property", "on_inverse", "has_value", "some_values_from", "min_count", "min_count_from", "on_class", "max_count", "is_closed_world", "compare_value", "compare_op", "compare_to_value", "not_in", "union_of", "all_values_from"],
         compute: (row) => computeClassDefinitions(row),
         calcs: [],
         lookups: [],

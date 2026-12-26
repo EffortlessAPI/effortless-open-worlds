@@ -69,6 +69,8 @@ a courthouse, who teaches whom).
   under a picture; `name` is the full name.
 - **`facts`**: `[subject, property, object]`, in the order they were said. The object is an individual's id for a
   link, a class's id for `isA`, and a number, `true`/`false` or text for a value.
+- **`closed`** (optional): `[individual, property]`, each a closure: the links of that kind stated of the individual are
+  all it has. **`definitions`** (optional): the classes the world works out. Both are under "Classes the world works out" below.
 - **`classes`** and **`properties`**: ONLY the ones the platform does not have (see below). They are the carried
   kinds. A property is `"kind": "link"` (between two individuals; `"symmetric": true` says it holds both ways, which
   is kept as a statement about the kind: no rule concludes anything for a kind the platform does not model) or
@@ -124,6 +126,77 @@ height boards, each in force from a moment (and until the next went up), and a t
 its own check: `SUM({{hasRideBoard.minHeight}}, {{hasRideBoard.inForceFrom}} <= {{checkDoneAt}}) - SUM({{hasRideBoard.minHeight}},
 {{hasRideBoard.inForceUntil}} <= {{checkDoneAt}})`, so a board put up later never changes a turn already checked. Stop the clock
 and every turn stands in its stage, speed it up and they move faster, wind it back and a rider is on the ride again.
+
+### Classes the world works out (`definitions`), and closing what is said (`closed`)
+
+A world may define classes: nobody is stated to be one, and who is one follows from the other facts. Each is a row of
+`definitions`, with the columns of the rulebook's `ClassDefinitions` table:
+
+```json
+"definitions": [
+  { "ClassDefinitionId": "VegetarianTopping", "Label": "Vegetarian topping", "UnionOf": "CheeseTopping, VegetableTopping" },
+  { "ClassDefinitionId": "VegetarianPizza", "Label": "Vegetarian pizza", "IntersectionOf": "Pizza",
+    "OnProperty": "hasTopping", "AllValuesFrom": "VegetarianTopping" },
+  { "ClassDefinitionId": "NonVegetarianPizza", "Label": "Non-vegetarian pizza", "IntersectionOf": "Pizza", "NotIn": "VegetarianPizza" },
+  { "ClassDefinitionId": "SpicyTopping", "Label": "Spicy topping", "OnProperty": "hasSpiciness", "HasValue": "Hot" },
+  { "ClassDefinitionId": "SpicyPizza", "Label": "Spicy pizza", "IntersectionOf": "Pizza", "OnProperty": "hasTopping", "SomeValuesFrom": "SpicyTopping" }
+],
+"closed": [["Margherita", "hasTopping"], ["American", "hasTopping"]]
+```
+
+| Column | A member is |
+| --- | --- |
+| `IntersectionOf` | of every one of these classes (a list separated by commas) |
+| `UnionOf` | of at least one of these classes (`owl:unionOf`) |
+| `OnProperty` with `HasValue` | something that has the property to that individual, or with that value |
+| `OnProperty` with `SomeValuesFrom` | something that has the property to at least one member of the class (which may be a defined class: that is how a restriction is nested, as two rows) |
+| `OnProperty` with `AllValuesFrom` | something whose every link of the property is to a member of the class (`owl:allValuesFrom`), **and whose links of the property are closed** (below) |
+| `OnProperty` with `MinCount` (or `MinCountFrom`, a setting) and `OnClass` | something that has the property to at least so many members of the class |
+| `OnInverse: true` | the same, with the property read from its other end (who attends it); never with `AllValuesFrom` |
+| `NotIn` | PROVEN not to be of these classes (`owl:complementOf`): see below |
+| `NotIn` with `IsClosedWorld: true` | not concluded to be of them, over the facts in hand (never OWL) |
+| `MaxCount` with `IsClosedWorld: true` | something with at most so many, counted over the facts in hand (never OWL) |
+| `CompareValue`, `CompareOp`, `CompareToValue` | something whose own value compares so with the value at the other end of the property (never OWL) |
+
+A row has one thing to say of its property; a second is a second row and an `IntersectionOf`. `Label`, `Meaning` (a sentence), `SortOrder`,
+`Badge`, `PickGroup` and `SwitchField` say how a page shows the class.
+
+**A closure: `"closed": [[individual, property], ...]`.** In an open world the facts stated may not be all there are. The
+Margherita is stated to have mozzarella and tomato, and it may have a topping nobody mentioned, so the world does not
+call it a vegetarian pizza. A closure says, of one individual and one kind of link, that the links stated are all it has:
+`["Margherita", "hasTopping"]` reads "these are all of the Margherita's toppings". From then on a definition's
+`AllValuesFrom` can be concluded of it: with every topping a vegetarian topping, it is a vegetarian pizza. An
+individual with no link of the kind at all, closed, has "only" members of any class (as in OWL). The closure is said of
+the property by its own id, and it is the facts **stated** that are all there are: a link of that kind that a rule
+concludes and nobody stated is a contradiction (a check of kind `closure`), as a reasoner says of the same OWL.
+
+**What `NotIn` proves in an open world.** Without `IsClosedWorld`, a member is one the world can PROVE is not of the
+class. Not being known to be one proves nothing. The world proves it when the individual is of a class that is disjoint
+with it (`disjointWith`, the Disjoint rule on), or with a class it is a kind of; or when the class is defined and its
+definition fails for certain: the individual is proven not of a class of its `IntersectionOf`, proven of none of its
+`UnionOf`, has a link to something proven not of the class its `AllValuesFrom` names, or (for `SomeValuesFrom`) its
+links are closed and every one is to something proven not of the class. So a non-vegetarian pizza is a pizza with a
+topping that is a meat, where meat is `disjointWith` cheese and vegetable; an open pizza with only cheese on it is
+neither a vegetarian pizza nor a non-vegetarian one. A `NotIn` of a class that nothing could ever prove that of is
+refused when the world is laid, in words.
+
+**What a page is told** (`GET /api/world`): `closed` lists the closures stated, `{ individual, property }`; `provenNot`
+lists who is proven not of a class, `{ class, individual, at }`, for the classes some `NotIn` reads (so a page can tell
+"proven not" from "not known"); `unsatisfiable` lists the classes nothing can be, `{ class, because }` (below). A
+closure is stated or taken back with one change: `POST /api/world/edit` with
+`{ "ops": [{ "op": "close", "subject": "Margherita", "property": "hasTopping", "on": true }] }` (`"on": false` takes it back).
+
+**A class nothing can be.** A class that is a kind of two classes that are `disjointWith` each other can have no member
+(the OWL Pizza tutorial's cheesey vegetable topping). A class has one `subClassOf`, so the second is said as a
+definition: `{ "ClassDefinitionId": "CheeseyVegetableTopping", "IntersectionOf": "CheeseTopping, VegetableTopping" }`.
+The world lists it in `unsatisfiable` and stays consistent; something stated to be both is the contradiction the two
+disjoint classes report.
+
+In OWL (the world's Turtle file) a union is `owl:unionOf`, "only" `owl:allValuesFrom`, an open world's `NotIn`
+`owl:complementOf`, and a closure types the individual `hasTopping only {Mozzarella, Tomato}` (`owl:allValuesFrom` of an
+`owl:oneOf` of the values stated; `owl:Nothing` when none is), with the individuals declared distinct. HermiT, asked
+about that file, concludes what the world's tables conclude (`testing/tables/class-expressions.test.mjs`, on
+`testing/fixtures/pizza-lesson.world.json`).
 
 ### A chain through a class
 

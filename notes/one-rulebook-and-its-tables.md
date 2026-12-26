@@ -35,6 +35,35 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
   Fair's Too short to ride is `isRiding` with `heightCm` `<` `minHeight`); a blank on either end never makes a member, and
   OWL cannot say it, so it is never written as OWL and a file read back keeps the row (`reasoning.py` `comparable`).
   A new defined class is a row there, never a formula typed anywhere.
+- **Union, "only" with a closure, and an open world's "not" (2026-12-25; the class expressions the OWL Pizza tutorial teaches).**
+  Three more things a `ClassDefinitions` row says, each OWL's own, written as OWL and held to HermiT
+  (`testing/tables/class-expressions.test.mjs` on `testing/fixtures/pizza-lesson.world.json`; `rulebook-to-ontology`
+  `tests/test_class_expressions.py`; the tool from v2026.12.25.1737):
+  - `UnionOf`: a member is of at least one of the classes.
+  - `AllValuesFrom` with `OnProperty`: every link of the property is to a member of the class. **Decided: in an open world
+    this is concluded of an individual only where a closure is stated.** A closure is a statement about one individual
+    and one kind of link, "the links stated are all it has": `Things.ClosedProperties` (a list of property ids on the
+    individual's row), a world file's `"closed": [[individual, property]]`, one change of the world
+    (`{ op: 'close', subject, property, on }`). The tables hold it as a stored yes/no field of `Individuals`
+    (`<Property>IsClosed`), so closing a pizza changes a row and no formula. It is the STATED links that are all there are:
+    a link of the kind that a rule concludes and nobody stated is a contradiction (`ERBCheckSources` kind `closure`). That
+    reading was chosen over "the links that hold are all there are" because it is what the OWL says: the individual typed
+    `hasTopping only {the values stated}`, a file written from the stored rows alone, about which HermiT concludes the same.
+    A column on `Things` was chosen over a table of closures and over a fact of a made-up property: one row to patch, and it
+    goes with the individual when it leaves.
+  - `NotIn` **without** `IsClosedWorld` is OWL's complement. **Decided: it concludes only what is proven**, which is what
+    HermiT concludes. The tables write `NotIs<Class>` on `Individuals`: of a class disjoint with it or with a class it is a
+    kind of; or, the class being defined, its definition fails for certain (not of a class of its intersection, of none of
+    its union, a link to something proven not of the class "only" names, or, for "some", the property closed and every link
+    to something proven not of the class). A count, a value, a comparison and a closed-world definition prove nothing. A
+    `NotIn` of a class nothing could ever prove that of is refused in words. With `IsClosedWorld`, `NotIn` is what it was.
+  - What the tables say of a class beyond its members is their `ERBClassChecks` rows: `proven-not` (the field above) and
+    `unsatisfiable` (a class that is a kind of two disjoint classes, or defined as both: a field of the one Reasoning row,
+    counted in `CountOfUnsatisfiableClasses`; the world stays consistent, as HermiT says). `GET /api/world` gives them as
+    `provenNot` and `unsatisfiable`, and the closures stated as `closed`.
+  - A class has one `SubClassOf`, so "a kind of two classes" is a definition's `IntersectionOf` (the tutorial's cheesey
+    vegetable topping). A restriction inside a restriction is two rows (a spicy pizza has some topping that is a spicy
+    topping; a spicy topping has the spiciness Hot): nothing new was needed, and the test holds it.
 - **The tables are a form of the running app too** (`FORMS.tables` in `app/routes/formats.mjs`, `app/lib/tables.mjs`): written
   from the live rows by the platform on request (the same call as the build step; `GET /api/tables/rulebook.json`),
   kept nowhere. Excel and LinkML go out and come back for it through the same loop as the other three forms (the jobs

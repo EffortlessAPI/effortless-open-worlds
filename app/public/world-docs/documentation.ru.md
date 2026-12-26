@@ -866,13 +866,14 @@ _ƒ обозначает вычисляемый столбец._
 | Count of Contradictions | Вычисляется как individuals contradiction count плюс is parent of links contradiction count. | _How many times two disjoint properties, or two disjoint classes, both hold._ |
 | Count of Violations | Вычисляется как 0. | _How many times an irreflexive property holds of a thing and itself, or an asymmetric one both ways._ |
 | Is Consistent | Истинно, когда выполняется всё следующее: count of contradictions равно 0 и count of violations равно 0. | _TRUE when nothing that must not hold does._ |
+| Count of Unsatisfiable Classes | Вычисляется как 0. | _How many classes can have no member (each a kind of two disjoint classes)._ |
 
 <details open>
 <summary>Примеры данных</summary>
 
-| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Keeps House At is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Keeps House At Links Conclusion Count ƒ | Keeps House At Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T21:38:02+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 48 | 0 | 0 | true |
+| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Keeps House At is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Keeps House At Links Conclusion Count ƒ | Keeps House At Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Unsatisfiable Classes ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-26T00:08:43+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 48 | 0 | 0 | true | 0 |
 
 _ƒ обозначает вычисляемый столбец._
 
@@ -1040,7 +1041,7 @@ _ƒ обозначает вычисляемый столбец._
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
 | **ERB Check Source** | Where each thing that must not hold is reported: the contract for whoever lists them. | — |
-| Kind | Определённый атрибут. | _disjoint, disjoint-classes, irreflexive or asymmetric._ |
+| Kind | Определённый атрибут. | _disjoint, disjoint-classes, closure, irreflexive or asymmetric._ |
 | Terms | Определённый атрибут. | _The property, the two properties or the two classes the check is about._ |
 | Table Name | Определённый атрибут. | _The table whose rows can fail it._ |
 | Subject Field | Определённый атрибут. | _The field holding the first individual._ |
@@ -1056,6 +1057,15 @@ _ƒ обозначает вычисляемый столбец._
 | disjoint-classes | House, Person | Individuals | IndividualId | — | IsHouseAndPerson |
 
 </details>
+
+| Термин | Описание | Пояснение |
+|------|-------------|-------------------|
+| **ERB Class Check** | What the tables say of a class beyond its members: that it can have no member, and who is proven not to be one (an open world keeps that apart from not being known to be one). The contract for whoever lists either. | — |
+| Kind | Определённый атрибут. | _unsatisfiable: the class can have no member (a field of the one row of Reasoning). proven-not: who is PROVEN not to be a member (a field of Individuals; blank where it is merely not known)._ |
+| Class | Определённый атрибут. | _The class._ |
+| Terms | Определённый атрибут. | _unsatisfiable: the disjoint classes it is a kind of, two by two._ |
+| Table Name | Определённый атрибут. | _The table whose rows say it._ |
+| Flag Field | Определённый атрибут. | _The yes/no field that is TRUE on a row that says it._ |
 
 | Термин | Описание | Пояснение |
 |------|-------------|-------------------|
@@ -1080,16 +1090,18 @@ _ƒ обозначает вычисляемый столбец._
 | Compare Value | Определённый атрибут. | _A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end._ |
 | Compare Op | Определённый атрибут. | _How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values._ |
 | Compare to Value | Определённый атрибут. | _A value property of the individual at the property's other end (minHeight)._ |
-| Not in | Определённый атрибут. | _The classes a member is concluded NOT to be of, over the facts in hand (comma-separated; closed world only)._ |
+| Not in | Определённый атрибут. | _The classes a member is NOT of (comma-separated). With IsClosedWorld: not concluded to be one, over the facts in hand. Without: PROVEN not to be one (OWL's complement)._ |
+| Union of | Определённый атрибут. | _The classes a member is of at least one of (comma-separated)._ |
+| All Values From | Определённый атрибут. | _The class EVERY value of the property must be of; concluded only of an individual whose values of the property are closed._ |
 
 <details open>
 <summary>Примеры данных</summary>
 
-| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Compare Value | Compare Op | Compare to Value | Not in |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — | — | — | — | — |
-| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — | — | — | — | — |
-| Empty building | Building | attends | true | — | — | — | — | — | 0 | true | — | — | — | — |
+| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Compare Value | Compare Op | Compare to Value | Not in | Union of | All Values From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — | — | — | — | — | — | — |
+| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — | — | — | — | — | — | — |
+| Empty building | Building | attends | true | — | — | — | — | — | 0 | true | — | — | — | — | — | — |
 
 </details>
 
@@ -1511,76 +1523,77 @@ _Все утверждения выражают истины предметно�
 | **DR-358 Count of Contradictions** | Reasoning: «count of contradictions» вычисляется как individuals contradiction count плюс is parent of links contradiction count. |
 | **DR-359 Count of Violations** | Reasoning: «count of violations» вычисляется как 0. |
 | **DR-360 Is Consistent** | Reasoning считается «consistent», если выполняется всё следующее: count of contradictions равно 0 и count of violations равно 0. |
-| **DR-361 Name** | Is grandparent of paths: «name» вычисляется как path start label, затем « is grandparent of », затем path end label, затем « through », затем middle label. |
-| **DR-362 Path Start** | Is grandparent of paths: «path start» — это «subject» связанного «upper». |
-| **DR-363 Middle** | Is grandparent of paths: «middle» — это «object» связанного «upper». |
-| **DR-364 Lower Start** | Is grandparent of paths: «lower start» — это «subject» связанного «lower». |
-| **DR-365 Path End** | Is grandparent of paths: «path end» — это «object» связанного «lower». |
-| **DR-366 Upper Holds** | Is grandparent of paths: «upper holds» истинно, когда связанный «upper» является «parent of holds». |
-| **DR-367 Lower Holds** | Is grandparent of paths: «lower holds» истинно, когда связанный «lower» является «parent of holds». |
-| **DR-368 Meets** | Is grandparent of paths считается удовлетворяющим условию «», если выполняется всё следующее: middle равно lower start и path start не равно path end. |
-| **DR-369 Chain is on** | Is grandparent of paths: «chain is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-370 Holds** | Is grandparent of paths считается удовлетворяющим условию «», если выполняется всё следующее: признак «meets» установлен; признак «chain is on» установлен; признак «upper holds» установлен; и признак «lower holds» установлен. |
-| **DR-371 Is Grandparent of is in** | Is grandparent of paths: «is grandparent of is in» истинно, когда связанный «reasoning» является «grandparent of is in». |
-| **DR-372 Is Grandparent of Holds** | Is grandparent of paths считается «grandparent of holds», если выполняется всё следующее: признак «holds» установлен и признак «grandparent of is in» установлен. |
-| **DR-373 Path Start Label** | Is grandparent of paths: «path start label» — это «subject label» связанного «upper». |
-| **DR-374 Middle Label** | Is grandparent of paths: «middle label» — это «object label» связанного «upper». |
-| **DR-375 Path End Label** | Is grandparent of paths: «path end label» — это «object label» связанного «lower». |
-| **DR-376 Name** | Spouse home path: «name» вычисляется как path start label, затем « lives at their spouse's home », затем path end label, затем « through », затем middle label. |
-| **DR-377 Path Start** | Spouse home path: «path start» — это «subject» связанного «upper». |
-| **DR-378 Middle** | Spouse home path: «middle» — это «object» связанного «upper». |
-| **DR-379 Lower Start** | Spouse home path: «lower start» — это «subject» связанного «lower». |
-| **DR-380 Path End** | Spouse home path: «path end» — это «object» связанного «lower». |
-| **DR-381 Upper Holds** | Spouse home path: «upper holds» истинно, когда связанный «upper» является «spouse of holds». |
-| **DR-382 Lower Holds** | Spouse home path: «lower holds» истинно, когда связанный «lower» имеет «home holds». |
-| **DR-383 Meets** | Spouse home path считается удовлетворяющим условию «», если выполняется всё следующее: middle равно lower start и path start не равно path end. |
-| **DR-384 Chain is on** | Spouse home path: «chain is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-385 Start is Has No Home Stated** | Spouse home path: «start is has no home stated» истинно, когда связанный «path start» является «has no home stated». |
-| **DR-386 Holds** | Spouse home path считается удовлетворяющим условию «», если выполняется всё следующее: признак «meets» установлен; признак «chain is on» установлен; признак «upper holds» установлен; признак «lower holds» установлен; и признак «start is has no home stated» установлен. |
-| **DR-387 Spouse Home is in** | Spouse home path: «spouse home is in» истинно, когда связанный «reasoning» является «in». |
-| **DR-388 Spouse Home Holds** | Spouse home path помечается как «spouse home holds», если выполняется всё следующее: признак «holds» установлен и признак «spouse home is in» установлен. |
-| **DR-389 Keeps House At is in** | Spouse home path: «keeps house at is in» истинно, когда связанный «reasoning» является «in». |
-| **DR-390 Subproperty is on** | Spouse home path: «subproperty is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-391 Keeps House At Holds** | Spouse home path считается удовлетворяющим условию «house at holds», если выполняется всё следующее: признак «holds» установлен; признак «keeps house at is in» установлен; признак «spouse home is in» установлен; признак «subproperty is on» установлен; и path start не равно path end. |
-| **DR-392 Lives At is in** | Spouse home path: «lives at is in» истинно, когда связанный «reasoning» является «in». |
-| **DR-393 Lives At Holds** | Spouse home path считается удовлетворяющим условию «at holds», если выполняется всё следующее: признак «holds» установлен; признак «keeps house at is in» установлен; признак «lives at is in» установлен; признак «spouse home is in» установлен; признак «subproperty is on» установлен; и path start не равно path end. |
-| **DR-394 Path Start Label** | Spouse home path: «path start label» — это «subject label» связанного «upper». |
-| **DR-395 Middle Label** | Spouse home path: «middle label» — это «object label» связанного «upper». |
-| **DR-396 Path End Label** | Spouse home path: «path end label» — это «object label» связанного «lower». |
-| **DR-397 Name** | Parent home path: «name» вычисляется как path start label, затем « lives at a parent's home », затем path end label, затем « through », затем middle label. |
-| **DR-398 Path Start** | Parent home path: «path start» — это «object» связанного «upper». |
-| **DR-399 Middle** | Parent home path: «middle» — это «subject» связанного «upper». |
-| **DR-400 Lower Start** | Parent home path: «lower start» — это «subject» связанного «lower». |
-| **DR-401 Path End** | Parent home path: «path end» — это «object» связанного «lower». |
-| **DR-402 Upper Holds** | Parent home path: «upper holds» истинно, когда связанный «upper» является «child of holds reversed». |
-| **DR-403 Lower Holds** | Parent home path: «lower holds» истинно, когда связанный «lower» является «keeps house at holds». |
-| **DR-404 Meets** | Parent home path считается удовлетворяющим условию «», если выполняется всё следующее: middle равно lower start и path start не равно path end. |
-| **DR-405 Chain is on** | Parent home path: «chain is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-406 Start is Child At Home** | Parent home path: «start is child at home» истинно, когда связанный «path start» является «child at home». |
-| **DR-407 Holds** | Parent home path считается удовлетворяющим условию «», если выполняется всё следующее: признак «meets» установлен; признак «chain is on» установлен; признак «upper holds» установлен; признак «lower holds» установлен; и признак «start is child at home» установлен. |
-| **DR-408 Parent Home is in** | Parent home path: «parent home is in» истинно, когда связанный «reasoning» является «in». |
-| **DR-409 Parent Home Holds** | Parent home path помечается как «parent home holds», если выполняется всё следующее: признак «holds» установлен и признак «parent home is in» установлен. |
-| **DR-410 Lives At is in** | Parent home path: «lives at is in» истинно, когда связанный «reasoning» является «in». |
-| **DR-411 Subproperty is on** | Parent home path: «subproperty is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-412 Lives At Holds** | Parent home path считается удовлетворяющим условию «at holds», если выполняется всё следующее: признак «holds» установлен; признак «lives at is in» установлен; признак «parent home is in» установлен; признак «subproperty is on» установлен; и path start не равно path end. |
-| **DR-413 Path Start Label** | Parent home path: «path start label» — это «object label» связанного «upper». |
-| **DR-414 Middle Label** | Parent home path: «middle label» — это «subject label» связанного «upper». |
-| **DR-415 Path End Label** | Parent home path: «path end label» — это «object label» связанного «lower». |
-| **DR-416 Name** | Teaches at path: «name» вычисляется как path start label, затем « teaches at », затем path end label, затем « through », затем middle label. |
-| **DR-417 Path Start** | Teaches at path: «path start» — это «subject» связанного «upper». |
-| **DR-418 Middle** | Teaches at path: «middle» — это «object» связанного «upper». |
-| **DR-419 Lower Start** | Teaches at path: «lower start» — это «subject» связанного «lower». |
-| **DR-420 Path End** | Teaches at path: «path end» — это «object» связанного «lower». |
-| **DR-421 Upper Holds** | Teaches at path: «upper holds» истинно, когда связанный «upper» является «teaches holds». |
-| **DR-422 Lower Holds** | Teaches at path: «lower holds» истинно, когда связанный «lower» является «attends holds». |
-| **DR-423 Meets** | Teaches at path считается удовлетворяющим условию «», если выполняется всё следующее: middle равно lower start и path start не равно path end. |
-| **DR-424 Chain is on** | Teaches at path: «chain is on» истинно, когда связанный «reasoning» является «on». |
-| **DR-425 Holds** | Teaches at path считается удовлетворяющим условию «», если выполняется всё следующее: признак «meets» установлен; признак «chain is on» установлен; признак «upper holds» установлен; и признак «lower holds» установлен. |
-| **DR-426 Teaches At is in** | Teaches at path: «teaches at is in» истинно, когда связанный «reasoning» является «in». |
-| **DR-427 Teaches At Holds** | Teaches at path считается удовлетворяющим условию «at holds», если выполняется всё следующее: признак «holds» установлен и признак «teaches at is in» установлен. |
-| **DR-428 Path Start Label** | Teaches at path: «path start label» — это «subject label» связанного «upper». |
-| **DR-429 Middle Label** | Teaches at path: «middle label» — это «object label» связанного «upper». |
-| **DR-430 Path End Label** | Teaches at path: «path end label» — это «object label» связанного «lower». |
+| **DR-361 Count of Unsatisfiable Classes** | Reasoning: «count of unsatisfiable classes» вычисляется как 0. |
+| **DR-362 Name** | Is grandparent of paths: «name» вычисляется как path start label, затем « is grandparent of », затем path end label, затем « through », затем middle label. |
+| **DR-363 Path Start** | Is grandparent of paths: «path start» — это «subject» связанного «upper». |
+| **DR-364 Middle** | Is grandparent of paths: «middle» — это «object» связанного «upper». |
+| **DR-365 Lower Start** | Is grandparent of paths: «lower start» — это «subject» связанного «lower». |
+| **DR-366 Path End** | Is grandparent of paths: «path end» — это «object» связанного «lower». |
+| **DR-367 Upper Holds** | Is grandparent of paths: «upper holds» истинно, когда связанный «upper» является «parent of holds». |
+| **DR-368 Lower Holds** | Is grandparent of paths: «lower holds» истинно, когда связанный «lower» является «parent of holds». |
+| **DR-369 Meets** | Is grandparent of paths считается удовлетворяющим условию «», если выполняется всё следующее: middle равно lower start и path start не равно path end. |
+| **DR-370 Chain is on** | Is grandparent of paths: «chain is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-371 Holds** | Is grandparent of paths считается удовлетворяющим условию «», если выполняется всё следующее: признак «meets» установлен; признак «chain is on» установлен; признак «upper holds» установлен; и признак «lower holds» установлен. |
+| **DR-372 Is Grandparent of is in** | Is grandparent of paths: «is grandparent of is in» истинно, когда связанный «reasoning» является «grandparent of is in». |
+| **DR-373 Is Grandparent of Holds** | Is grandparent of paths считается «grandparent of holds», если выполняется всё следующее: признак «holds» установлен и признак «grandparent of is in» установлен. |
+| **DR-374 Path Start Label** | Is grandparent of paths: «path start label» — это «subject label» связанного «upper». |
+| **DR-375 Middle Label** | Is grandparent of paths: «middle label» — это «object label» связанного «upper». |
+| **DR-376 Path End Label** | Is grandparent of paths: «path end label» — это «object label» связанного «lower». |
+| **DR-377 Name** | Spouse home path: «name» вычисляется как path start label, затем « lives at their spouse's home », затем path end label, затем « through », затем middle label. |
+| **DR-378 Path Start** | Spouse home path: «path start» — это «subject» связанного «upper». |
+| **DR-379 Middle** | Spouse home path: «middle» — это «object» связанного «upper». |
+| **DR-380 Lower Start** | Spouse home path: «lower start» — это «subject» связанного «lower». |
+| **DR-381 Path End** | Spouse home path: «path end» — это «object» связанного «lower». |
+| **DR-382 Upper Holds** | Spouse home path: «upper holds» истинно, когда связанный «upper» является «spouse of holds». |
+| **DR-383 Lower Holds** | Spouse home path: «lower holds» истинно, когда связанный «lower» имеет «home holds». |
+| **DR-384 Meets** | Spouse home path считается удовлетворяющим условию «», если выполняется всё следующее: middle равно lower start и path start не равно path end. |
+| **DR-385 Chain is on** | Spouse home path: «chain is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-386 Start is Has No Home Stated** | Spouse home path: «start is has no home stated» истинно, когда связанный «path start» является «has no home stated». |
+| **DR-387 Holds** | Spouse home path считается удовлетворяющим условию «», если выполняется всё следующее: признак «meets» установлен; признак «chain is on» установлен; признак «upper holds» установлен; признак «lower holds» установлен; и признак «start is has no home stated» установлен. |
+| **DR-388 Spouse Home is in** | Spouse home path: «spouse home is in» истинно, когда связанный «reasoning» является «in». |
+| **DR-389 Spouse Home Holds** | Spouse home path помечается как «spouse home holds», если выполняется всё следующее: признак «holds» установлен и признак «spouse home is in» установлен. |
+| **DR-390 Keeps House At is in** | Spouse home path: «keeps house at is in» истинно, когда связанный «reasoning» является «in». |
+| **DR-391 Subproperty is on** | Spouse home path: «subproperty is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-392 Keeps House At Holds** | Spouse home path считается удовлетворяющим условию «house at holds», если выполняется всё следующее: признак «holds» установлен; признак «keeps house at is in» установлен; признак «spouse home is in» установлен; признак «subproperty is on» установлен; и path start не равно path end. |
+| **DR-393 Lives At is in** | Spouse home path: «lives at is in» истинно, когда связанный «reasoning» является «in». |
+| **DR-394 Lives At Holds** | Spouse home path считается удовлетворяющим условию «at holds», если выполняется всё следующее: признак «holds» установлен; признак «keeps house at is in» установлен; признак «lives at is in» установлен; признак «spouse home is in» установлен; признак «subproperty is on» установлен; и path start не равно path end. |
+| **DR-395 Path Start Label** | Spouse home path: «path start label» — это «subject label» связанного «upper». |
+| **DR-396 Middle Label** | Spouse home path: «middle label» — это «object label» связанного «upper». |
+| **DR-397 Path End Label** | Spouse home path: «path end label» — это «object label» связанного «lower». |
+| **DR-398 Name** | Parent home path: «name» вычисляется как path start label, затем « lives at a parent's home », затем path end label, затем « through », затем middle label. |
+| **DR-399 Path Start** | Parent home path: «path start» — это «object» связанного «upper». |
+| **DR-400 Middle** | Parent home path: «middle» — это «subject» связанного «upper». |
+| **DR-401 Lower Start** | Parent home path: «lower start» — это «subject» связанного «lower». |
+| **DR-402 Path End** | Parent home path: «path end» — это «object» связанного «lower». |
+| **DR-403 Upper Holds** | Parent home path: «upper holds» истинно, когда связанный «upper» является «child of holds reversed». |
+| **DR-404 Lower Holds** | Parent home path: «lower holds» истинно, когда связанный «lower» является «keeps house at holds». |
+| **DR-405 Meets** | Parent home path считается удовлетворяющим условию «», если выполняется всё следующее: middle равно lower start и path start не равно path end. |
+| **DR-406 Chain is on** | Parent home path: «chain is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-407 Start is Child At Home** | Parent home path: «start is child at home» истинно, когда связанный «path start» является «child at home». |
+| **DR-408 Holds** | Parent home path считается удовлетворяющим условию «», если выполняется всё следующее: признак «meets» установлен; признак «chain is on» установлен; признак «upper holds» установлен; признак «lower holds» установлен; и признак «start is child at home» установлен. |
+| **DR-409 Parent Home is in** | Parent home path: «parent home is in» истинно, когда связанный «reasoning» является «in». |
+| **DR-410 Parent Home Holds** | Parent home path помечается как «parent home holds», если выполняется всё следующее: признак «holds» установлен и признак «parent home is in» установлен. |
+| **DR-411 Lives At is in** | Parent home path: «lives at is in» истинно, когда связанный «reasoning» является «in». |
+| **DR-412 Subproperty is on** | Parent home path: «subproperty is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-413 Lives At Holds** | Parent home path считается удовлетворяющим условию «at holds», если выполняется всё следующее: признак «holds» установлен; признак «lives at is in» установлен; признак «parent home is in» установлен; признак «subproperty is on» установлен; и path start не равно path end. |
+| **DR-414 Path Start Label** | Parent home path: «path start label» — это «object label» связанного «upper». |
+| **DR-415 Middle Label** | Parent home path: «middle label» — это «subject label» связанного «upper». |
+| **DR-416 Path End Label** | Parent home path: «path end label» — это «object label» связанного «lower». |
+| **DR-417 Name** | Teaches at path: «name» вычисляется как path start label, затем « teaches at », затем path end label, затем « through », затем middle label. |
+| **DR-418 Path Start** | Teaches at path: «path start» — это «subject» связанного «upper». |
+| **DR-419 Middle** | Teaches at path: «middle» — это «object» связанного «upper». |
+| **DR-420 Lower Start** | Teaches at path: «lower start» — это «subject» связанного «lower». |
+| **DR-421 Path End** | Teaches at path: «path end» — это «object» связанного «lower». |
+| **DR-422 Upper Holds** | Teaches at path: «upper holds» истинно, когда связанный «upper» является «teaches holds». |
+| **DR-423 Lower Holds** | Teaches at path: «lower holds» истинно, когда связанный «lower» является «attends holds». |
+| **DR-424 Meets** | Teaches at path считается удовлетворяющим условию «», если выполняется всё следующее: middle равно lower start и path start не равно path end. |
+| **DR-425 Chain is on** | Teaches at path: «chain is on» истинно, когда связанный «reasoning» является «on». |
+| **DR-426 Holds** | Teaches at path считается удовлетворяющим условию «», если выполняется всё следующее: признак «meets» установлен; признак «chain is on» установлен; признак «upper holds» установлен; и признак «lower holds» установлен. |
+| **DR-427 Teaches At is in** | Teaches at path: «teaches at is in» истинно, когда связанный «reasoning» является «in». |
+| **DR-428 Teaches At Holds** | Teaches at path считается удовлетворяющим условию «at holds», если выполняется всё следующее: признак «holds» установлен и признак «teaches at is in» установлен. |
+| **DR-429 Path Start Label** | Teaches at path: «path start label» — это «subject label» связанного «upper». |
+| **DR-430 Middle Label** | Teaches at path: «middle label» — это «object label» связанного «upper». |
+| **DR-431 Path End Label** | Teaches at path: «path end label» — это «object label» связанного «lower». |
 
 ## 5 Прослеживаемость к схеме
 
@@ -1949,6 +1962,7 @@ _Колонка выражения — определение правила в 
 | **Reasoning.CountOfContradictions** | формула | `IndividualsContradictionCount + IsParentOfLinksContradictionCount` |
 | **Reasoning.CountOfViolations** | формула | `0` |
 | **Reasoning.IsConsistent** | формула | `And(CountOfContradictions = 0, CountOfViolations = 0)` |
+| **Reasoning.CountOfUnsatisfiableClasses** | формула | `0` |
 | **IsGrandparentOfPaths.Name** | формула | `Concat(PathStartLabel, " is grandparent of ", PathEndLabel, " through ", MiddleLabel)` |
 | **IsGrandparentOfPaths.PathStart** | подстановка | `Lookup(IsParentOfLinks.Subject via Upper)` |
 | **IsGrandparentOfPaths.Middle** | подстановка | `Lookup(IsParentOfLinks.Object via Upper)` |

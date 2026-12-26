@@ -866,13 +866,14 @@ _ƒ indica una colonna calcolata._
 | Count of Contradictions | Calcolato come l'individuals contradiction count più l'is parent of links contradiction count. | _How many times two disjoint properties, or two disjoint classes, both hold._ |
 | Count of Violations | Calcolato come 0. | _How many times an irreflexive property holds of a thing and itself, or an asymmetric one both ways._ |
 | Is Consistent | Vero quando vale tutto quanto segue: il count of contradictions è 0 e il count of violations è 0. | _TRUE when nothing that must not hold does._ |
+| Count of Unsatisfiable Classes | Calcolato come 0. | _How many classes can have no member (each a kind of two disjoint classes)._ |
 
 <details open>
 <summary>Dati di esempio</summary>
 
-| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Keeps House At is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Keeps House At Links Conclusion Count ƒ | Keeps House At Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T21:38:02+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 48 | 0 | 0 | true |
+| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Keeps House At is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Keeps House At Links Conclusion Count ƒ | Keeps House At Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Unsatisfiable Classes ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-26T00:08:43+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 48 | 0 | 0 | true | 0 |
 
 _ƒ indica una colonna calcolata._
 
@@ -1040,7 +1041,7 @@ _ƒ indica una colonna calcolata._
 | Termine | Descrizione | Commento narrativo |
 |------|-------------|-------------------|
 | **ERB Check Source** | Where each thing that must not hold is reported: the contract for whoever lists them. | — |
-| Kind | Un attributo definito. | _disjoint, disjoint-classes, irreflexive or asymmetric._ |
+| Kind | Un attributo definito. | _disjoint, disjoint-classes, closure, irreflexive or asymmetric._ |
 | Terms | Un attributo definito. | _The property, the two properties or the two classes the check is about._ |
 | Table Name | Un attributo definito. | _The table whose rows can fail it._ |
 | Subject Field | Un attributo definito. | _The field holding the first individual._ |
@@ -1056,6 +1057,15 @@ _ƒ indica una colonna calcolata._
 | disjoint-classes | House, Person | Individuals | IndividualId | — | IsHouseAndPerson |
 
 </details>
+
+| Termine | Descrizione | Commento narrativo |
+|------|-------------|-------------------|
+| **ERB Class Check** | What the tables say of a class beyond its members: that it can have no member, and who is proven not to be one (an open world keeps that apart from not being known to be one). The contract for whoever lists either. | — |
+| Kind | Un attributo definito. | _unsatisfiable: the class can have no member (a field of the one row of Reasoning). proven-not: who is PROVEN not to be a member (a field of Individuals; blank where it is merely not known)._ |
+| Class | Un attributo definito. | _The class._ |
+| Terms | Un attributo definito. | _unsatisfiable: the disjoint classes it is a kind of, two by two._ |
+| Table Name | Un attributo definito. | _The table whose rows say it._ |
+| Flag Field | Un attributo definito. | _The yes/no field that is TRUE on a row that says it._ |
 
 | Termine | Descrizione | Commento narrativo |
 |------|-------------|-------------------|
@@ -1080,16 +1090,18 @@ _ƒ indica una colonna calcolata._
 | Compare Value | Un attributo definito. | _A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end._ |
 | Compare Op | Un attributo definito. | _How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values._ |
 | Compare to Value | Un attributo definito. | _A value property of the individual at the property's other end (minHeight)._ |
-| Not in | Un attributo definito. | _The classes a member is concluded NOT to be of, over the facts in hand (comma-separated; closed world only)._ |
+| Not in | Un attributo definito. | _The classes a member is NOT of (comma-separated). With IsClosedWorld: not concluded to be one, over the facts in hand. Without: PROVEN not to be one (OWL's complement)._ |
+| Union of | Un attributo definito. | _The classes a member is of at least one of (comma-separated)._ |
+| All Values From | Un attributo definito. | _The class EVERY value of the property must be of; concluded only of an individual whose values of the property are closed._ |
 
 <details open>
 <summary>Dati di esempio</summary>
 
-| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Compare Value | Compare Op | Compare to Value | Not in |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — | — | — | — | — |
-| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — | — | — | — | — |
-| Empty building | Building | attends | true | — | — | — | — | — | 0 | true | — | — | — | — |
+| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Compare Value | Compare Op | Compare to Value | Not in | Union of | All Values From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — | — | — | — | — | — | — |
+| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — | — | — | — | — | — | — |
+| Empty building | Building | attends | true | — | — | — | — | — | 0 | true | — | — | — | — | — | — |
 
 </details>
 
@@ -1511,76 +1523,77 @@ legnosa — un segnale per una riscrittura opzionale, non un difetto._
 | **DR-358 Count of Contradictions** | Un reasoning: count of contradictions è calcolato come l'individuals contradiction count più l'is parent of links contradiction count. |
 | **DR-359 Count of Violations** | Un reasoning: count of violations è calcolato come 0. |
 | **DR-360 Is Consistent** | Un reasoning è considerato consistent se vale tutto quanto segue: il count of contradictions è 0 e il count of violations è 0. |
-| **DR-361 Name** | Un is grandparent of paths: name è calcolato come il path start label, seguito da « is grandparent of », seguito da il path end label, seguito da « through », seguito da il middle label. |
-| **DR-362 Path Start** | Un is grandparent of paths: path start è il subject del upper collegato. |
-| **DR-363 Middle** | Un is grandparent of paths: middle è il object del upper collegato. |
-| **DR-364 Lower Start** | Un is grandparent of paths: lower start è il subject del lower collegato. |
-| **DR-365 Path End** | Un is grandparent of paths: path end è il object del lower collegato. |
-| **DR-366 Upper Holds** | Un is grandparent of paths: upper holds è vero quando il upper collegato è un parent of holds. |
-| **DR-367 Lower Holds** | Un is grandparent of paths: lower holds è vero quando il lower collegato è un parent of holds. |
-| **DR-368 Meets** | Un is grandparent of paths è considerato come soddisfacente: se vale tutto quanto segue: il middle è il lower start e il path start non è il path end. |
-| **DR-369 Chain is on** | Un is grandparent of paths: chain is on è vero quando il reasoning collegato è on. |
-| **DR-370 Holds** | Un is grandparent of paths è considerato come soddisfacente: se vale tutto quanto segue: l'indicatore “meets” è attivo; l'indicatore “chain is on” è attivo; l'indicatore “upper holds” è attivo; e l'indicatore “lower holds” è attivo. |
-| **DR-371 Is Grandparent of is in** | Un is grandparent of paths: is grandparent of is in è vero quando il reasoning collegato è un grandparent of is in. |
-| **DR-372 Is Grandparent of Holds** | Un is grandparent of paths è considerato un grandparent of holds se vale tutto quanto segue: l'indicatore “holds” è attivo e l'indicatore “grandparent of is in” è attivo. |
-| **DR-373 Path Start Label** | Un is grandparent of paths: path start label è il subject label del upper collegato. |
-| **DR-374 Middle Label** | Un is grandparent of paths: middle label è il object label del upper collegato. |
-| **DR-375 Path End Label** | Un is grandparent of paths: path end label è il object label del lower collegato. |
-| **DR-376 Name** | Un spouse home path: name è calcolato come il path start label, seguito da « lives at their spouse's home », seguito da il path end label, seguito da « through », seguito da il middle label. |
-| **DR-377 Path Start** | Un spouse home path: path start è il subject del upper collegato. |
-| **DR-378 Middle** | Un spouse home path: middle è il object del upper collegato. |
-| **DR-379 Lower Start** | Un spouse home path: lower start è il subject del lower collegato. |
-| **DR-380 Path End** | Un spouse home path: path end è il object del lower collegato. |
-| **DR-381 Upper Holds** | Un spouse home path: upper holds è vero quando il upper collegato è un spouse of holds. |
-| **DR-382 Lower Holds** | Un spouse home path: lower holds è vero quando il lower collegato ha un home holds. |
-| **DR-383 Meets** | Un spouse home path è considerato come soddisfacente: se vale tutto quanto segue: il middle è il lower start e il path start non è il path end. |
-| **DR-384 Chain is on** | Un spouse home path: chain is on è vero quando il reasoning collegato è on. |
-| **DR-385 Start is Has No Home Stated** | Un spouse home path: start is has no home stated è vero quando il path start collegato è has no home stated. |
-| **DR-386 Holds** | Un spouse home path è considerato come soddisfacente: se vale tutto quanto segue: l'indicatore “meets” è attivo; l'indicatore “chain is on” è attivo; l'indicatore “upper holds” è attivo; l'indicatore “lower holds” è attivo; e l'indicatore “start is has no home stated” è attivo. |
-| **DR-387 Spouse Home is in** | Un spouse home path: spouse home is in è vero quando il reasoning collegato è in. |
-| **DR-388 Spouse Home Holds** | Un spouse home path è contrassegnato come spouse home holds se vale tutto quanto segue: l'indicatore “holds” è attivo e l'indicatore “spouse home is in” è attivo. |
-| **DR-389 Keeps House At is in** | Un spouse home path: keeps house at is in è vero quando il reasoning collegato è in. |
-| **DR-390 Subproperty is on** | Un spouse home path: subproperty is on è vero quando il reasoning collegato è on. |
-| **DR-391 Keeps House At Holds** | Un spouse home path è considerato come soddisfacente: house at holds se vale tutto quanto segue: l'indicatore “holds” è attivo; l'indicatore “keeps house at is in” è attivo; l'indicatore “spouse home is in” è attivo; l'indicatore “subproperty is on” è attivo; e il path start non è il path end. |
-| **DR-392 Lives At is in** | Un spouse home path: lives at is in è vero quando il reasoning collegato è in. |
-| **DR-393 Lives At Holds** | Un spouse home path è considerato come soddisfacente: at holds se vale tutto quanto segue: l'indicatore “holds” è attivo; l'indicatore “keeps house at is in” è attivo; l'indicatore “lives at is in” è attivo; l'indicatore “spouse home is in” è attivo; l'indicatore “subproperty is on” è attivo; e il path start non è il path end. |
-| **DR-394 Path Start Label** | Un spouse home path: path start label è il subject label del upper collegato. |
-| **DR-395 Middle Label** | Un spouse home path: middle label è il object label del upper collegato. |
-| **DR-396 Path End Label** | Un spouse home path: path end label è il object label del lower collegato. |
-| **DR-397 Name** | Un parent home path: name è calcolato come il path start label, seguito da « lives at a parent's home », seguito da il path end label, seguito da « through », seguito da il middle label. |
-| **DR-398 Path Start** | Un parent home path: path start è il object del upper collegato. |
-| **DR-399 Middle** | Un parent home path: middle è il subject del upper collegato. |
-| **DR-400 Lower Start** | Un parent home path: lower start è il subject del lower collegato. |
-| **DR-401 Path End** | Un parent home path: path end è il object del lower collegato. |
-| **DR-402 Upper Holds** | Un parent home path: upper holds è vero quando il upper collegato è child of holds reversed. |
-| **DR-403 Lower Holds** | Un parent home path: lower holds è vero quando il lower collegato è keeps house at holds. |
-| **DR-404 Meets** | Un parent home path è considerato come soddisfacente: se vale tutto quanto segue: il middle è il lower start e il path start non è il path end. |
-| **DR-405 Chain is on** | Un parent home path: chain is on è vero quando il reasoning collegato è on. |
-| **DR-406 Start is Child At Home** | Un parent home path: start is child at home è vero quando il path start collegato è un child at home. |
-| **DR-407 Holds** | Un parent home path è considerato come soddisfacente: se vale tutto quanto segue: l'indicatore “meets” è attivo; l'indicatore “chain is on” è attivo; l'indicatore “upper holds” è attivo; l'indicatore “lower holds” è attivo; e l'indicatore “start is child at home” è attivo. |
-| **DR-408 Parent Home is in** | Un parent home path: parent home is in è vero quando il reasoning collegato è in. |
-| **DR-409 Parent Home Holds** | Un parent home path è contrassegnato come parent home holds se vale tutto quanto segue: l'indicatore “holds” è attivo e l'indicatore “parent home is in” è attivo. |
-| **DR-410 Lives At is in** | Un parent home path: lives at is in è vero quando il reasoning collegato è in. |
-| **DR-411 Subproperty is on** | Un parent home path: subproperty is on è vero quando il reasoning collegato è on. |
-| **DR-412 Lives At Holds** | Un parent home path è considerato come soddisfacente: at holds se vale tutto quanto segue: l'indicatore “holds” è attivo; l'indicatore “lives at is in” è attivo; l'indicatore “parent home is in” è attivo; l'indicatore “subproperty is on” è attivo; e il path start non è il path end. |
-| **DR-413 Path Start Label** | Un parent home path: path start label è il object label del upper collegato. |
-| **DR-414 Middle Label** | Un parent home path: middle label è il subject label del upper collegato. |
-| **DR-415 Path End Label** | Un parent home path: path end label è il object label del lower collegato. |
-| **DR-416 Name** | Un teaches at path: name è calcolato come il path start label, seguito da « teaches at », seguito da il path end label, seguito da « through », seguito da il middle label. |
-| **DR-417 Path Start** | Un teaches at path: path start è il subject del upper collegato. |
-| **DR-418 Middle** | Un teaches at path: middle è il object del upper collegato. |
-| **DR-419 Lower Start** | Un teaches at path: lower start è il subject del lower collegato. |
-| **DR-420 Path End** | Un teaches at path: path end è il object del lower collegato. |
-| **DR-421 Upper Holds** | Un teaches at path: upper holds è vero quando il upper collegato è teaches holds. |
-| **DR-422 Lower Holds** | Un teaches at path: lower holds è vero quando il lower collegato è attends holds. |
-| **DR-423 Meets** | Un teaches at path è considerato come soddisfacente: se vale tutto quanto segue: il middle è il lower start e il path start non è il path end. |
-| **DR-424 Chain is on** | Un teaches at path: chain is on è vero quando il reasoning collegato è on. |
-| **DR-425 Holds** | Un teaches at path è considerato come soddisfacente: se vale tutto quanto segue: l'indicatore “meets” è attivo; l'indicatore “chain is on” è attivo; l'indicatore “upper holds” è attivo; e l'indicatore “lower holds” è attivo. |
-| **DR-426 Teaches At is in** | Un teaches at path: teaches at is in è vero quando il reasoning collegato è in. |
-| **DR-427 Teaches At Holds** | Un teaches at path è considerato come soddisfacente: at holds se vale tutto quanto segue: l'indicatore “holds” è attivo e l'indicatore “teaches at is in” è attivo. |
-| **DR-428 Path Start Label** | Un teaches at path: path start label è il subject label del upper collegato. |
-| **DR-429 Middle Label** | Un teaches at path: middle label è il object label del upper collegato. |
-| **DR-430 Path End Label** | Un teaches at path: path end label è il object label del lower collegato. |
+| **DR-361 Count of Unsatisfiable Classes** | Un reasoning: count of unsatisfiable classes è calcolato come 0. |
+| **DR-362 Name** | Un is grandparent of paths: name è calcolato come il path start label, seguito da « is grandparent of », seguito da il path end label, seguito da « through », seguito da il middle label. |
+| **DR-363 Path Start** | Un is grandparent of paths: path start è il subject del upper collegato. |
+| **DR-364 Middle** | Un is grandparent of paths: middle è il object del upper collegato. |
+| **DR-365 Lower Start** | Un is grandparent of paths: lower start è il subject del lower collegato. |
+| **DR-366 Path End** | Un is grandparent of paths: path end è il object del lower collegato. |
+| **DR-367 Upper Holds** | Un is grandparent of paths: upper holds è vero quando il upper collegato è un parent of holds. |
+| **DR-368 Lower Holds** | Un is grandparent of paths: lower holds è vero quando il lower collegato è un parent of holds. |
+| **DR-369 Meets** | Un is grandparent of paths è considerato come soddisfacente: se vale tutto quanto segue: il middle è il lower start e il path start non è il path end. |
+| **DR-370 Chain is on** | Un is grandparent of paths: chain is on è vero quando il reasoning collegato è on. |
+| **DR-371 Holds** | Un is grandparent of paths è considerato come soddisfacente: se vale tutto quanto segue: l'indicatore “meets” è attivo; l'indicatore “chain is on” è attivo; l'indicatore “upper holds” è attivo; e l'indicatore “lower holds” è attivo. |
+| **DR-372 Is Grandparent of is in** | Un is grandparent of paths: is grandparent of is in è vero quando il reasoning collegato è un grandparent of is in. |
+| **DR-373 Is Grandparent of Holds** | Un is grandparent of paths è considerato un grandparent of holds se vale tutto quanto segue: l'indicatore “holds” è attivo e l'indicatore “grandparent of is in” è attivo. |
+| **DR-374 Path Start Label** | Un is grandparent of paths: path start label è il subject label del upper collegato. |
+| **DR-375 Middle Label** | Un is grandparent of paths: middle label è il object label del upper collegato. |
+| **DR-376 Path End Label** | Un is grandparent of paths: path end label è il object label del lower collegato. |
+| **DR-377 Name** | Un spouse home path: name è calcolato come il path start label, seguito da « lives at their spouse's home », seguito da il path end label, seguito da « through », seguito da il middle label. |
+| **DR-378 Path Start** | Un spouse home path: path start è il subject del upper collegato. |
+| **DR-379 Middle** | Un spouse home path: middle è il object del upper collegato. |
+| **DR-380 Lower Start** | Un spouse home path: lower start è il subject del lower collegato. |
+| **DR-381 Path End** | Un spouse home path: path end è il object del lower collegato. |
+| **DR-382 Upper Holds** | Un spouse home path: upper holds è vero quando il upper collegato è un spouse of holds. |
+| **DR-383 Lower Holds** | Un spouse home path: lower holds è vero quando il lower collegato ha un home holds. |
+| **DR-384 Meets** | Un spouse home path è considerato come soddisfacente: se vale tutto quanto segue: il middle è il lower start e il path start non è il path end. |
+| **DR-385 Chain is on** | Un spouse home path: chain is on è vero quando il reasoning collegato è on. |
+| **DR-386 Start is Has No Home Stated** | Un spouse home path: start is has no home stated è vero quando il path start collegato è has no home stated. |
+| **DR-387 Holds** | Un spouse home path è considerato come soddisfacente: se vale tutto quanto segue: l'indicatore “meets” è attivo; l'indicatore “chain is on” è attivo; l'indicatore “upper holds” è attivo; l'indicatore “lower holds” è attivo; e l'indicatore “start is has no home stated” è attivo. |
+| **DR-388 Spouse Home is in** | Un spouse home path: spouse home is in è vero quando il reasoning collegato è in. |
+| **DR-389 Spouse Home Holds** | Un spouse home path è contrassegnato come spouse home holds se vale tutto quanto segue: l'indicatore “holds” è attivo e l'indicatore “spouse home is in” è attivo. |
+| **DR-390 Keeps House At is in** | Un spouse home path: keeps house at is in è vero quando il reasoning collegato è in. |
+| **DR-391 Subproperty is on** | Un spouse home path: subproperty is on è vero quando il reasoning collegato è on. |
+| **DR-392 Keeps House At Holds** | Un spouse home path è considerato come soddisfacente: house at holds se vale tutto quanto segue: l'indicatore “holds” è attivo; l'indicatore “keeps house at is in” è attivo; l'indicatore “spouse home is in” è attivo; l'indicatore “subproperty is on” è attivo; e il path start non è il path end. |
+| **DR-393 Lives At is in** | Un spouse home path: lives at is in è vero quando il reasoning collegato è in. |
+| **DR-394 Lives At Holds** | Un spouse home path è considerato come soddisfacente: at holds se vale tutto quanto segue: l'indicatore “holds” è attivo; l'indicatore “keeps house at is in” è attivo; l'indicatore “lives at is in” è attivo; l'indicatore “spouse home is in” è attivo; l'indicatore “subproperty is on” è attivo; e il path start non è il path end. |
+| **DR-395 Path Start Label** | Un spouse home path: path start label è il subject label del upper collegato. |
+| **DR-396 Middle Label** | Un spouse home path: middle label è il object label del upper collegato. |
+| **DR-397 Path End Label** | Un spouse home path: path end label è il object label del lower collegato. |
+| **DR-398 Name** | Un parent home path: name è calcolato come il path start label, seguito da « lives at a parent's home », seguito da il path end label, seguito da « through », seguito da il middle label. |
+| **DR-399 Path Start** | Un parent home path: path start è il object del upper collegato. |
+| **DR-400 Middle** | Un parent home path: middle è il subject del upper collegato. |
+| **DR-401 Lower Start** | Un parent home path: lower start è il subject del lower collegato. |
+| **DR-402 Path End** | Un parent home path: path end è il object del lower collegato. |
+| **DR-403 Upper Holds** | Un parent home path: upper holds è vero quando il upper collegato è child of holds reversed. |
+| **DR-404 Lower Holds** | Un parent home path: lower holds è vero quando il lower collegato è keeps house at holds. |
+| **DR-405 Meets** | Un parent home path è considerato come soddisfacente: se vale tutto quanto segue: il middle è il lower start e il path start non è il path end. |
+| **DR-406 Chain is on** | Un parent home path: chain is on è vero quando il reasoning collegato è on. |
+| **DR-407 Start is Child At Home** | Un parent home path: start is child at home è vero quando il path start collegato è un child at home. |
+| **DR-408 Holds** | Un parent home path è considerato come soddisfacente: se vale tutto quanto segue: l'indicatore “meets” è attivo; l'indicatore “chain is on” è attivo; l'indicatore “upper holds” è attivo; l'indicatore “lower holds” è attivo; e l'indicatore “start is child at home” è attivo. |
+| **DR-409 Parent Home is in** | Un parent home path: parent home is in è vero quando il reasoning collegato è in. |
+| **DR-410 Parent Home Holds** | Un parent home path è contrassegnato come parent home holds se vale tutto quanto segue: l'indicatore “holds” è attivo e l'indicatore “parent home is in” è attivo. |
+| **DR-411 Lives At is in** | Un parent home path: lives at is in è vero quando il reasoning collegato è in. |
+| **DR-412 Subproperty is on** | Un parent home path: subproperty is on è vero quando il reasoning collegato è on. |
+| **DR-413 Lives At Holds** | Un parent home path è considerato come soddisfacente: at holds se vale tutto quanto segue: l'indicatore “holds” è attivo; l'indicatore “lives at is in” è attivo; l'indicatore “parent home is in” è attivo; l'indicatore “subproperty is on” è attivo; e il path start non è il path end. |
+| **DR-414 Path Start Label** | Un parent home path: path start label è il object label del upper collegato. |
+| **DR-415 Middle Label** | Un parent home path: middle label è il subject label del upper collegato. |
+| **DR-416 Path End Label** | Un parent home path: path end label è il object label del lower collegato. |
+| **DR-417 Name** | Un teaches at path: name è calcolato come il path start label, seguito da « teaches at », seguito da il path end label, seguito da « through », seguito da il middle label. |
+| **DR-418 Path Start** | Un teaches at path: path start è il subject del upper collegato. |
+| **DR-419 Middle** | Un teaches at path: middle è il object del upper collegato. |
+| **DR-420 Lower Start** | Un teaches at path: lower start è il subject del lower collegato. |
+| **DR-421 Path End** | Un teaches at path: path end è il object del lower collegato. |
+| **DR-422 Upper Holds** | Un teaches at path: upper holds è vero quando il upper collegato è teaches holds. |
+| **DR-423 Lower Holds** | Un teaches at path: lower holds è vero quando il lower collegato è attends holds. |
+| **DR-424 Meets** | Un teaches at path è considerato come soddisfacente: se vale tutto quanto segue: il middle è il lower start e il path start non è il path end. |
+| **DR-425 Chain is on** | Un teaches at path: chain is on è vero quando il reasoning collegato è on. |
+| **DR-426 Holds** | Un teaches at path è considerato come soddisfacente: se vale tutto quanto segue: l'indicatore “meets” è attivo; l'indicatore “chain is on” è attivo; l'indicatore “upper holds” è attivo; e l'indicatore “lower holds” è attivo. |
+| **DR-427 Teaches At is in** | Un teaches at path: teaches at is in è vero quando il reasoning collegato è in. |
+| **DR-428 Teaches At Holds** | Un teaches at path è considerato come soddisfacente: at holds se vale tutto quanto segue: l'indicatore “holds” è attivo e l'indicatore “teaches at is in” è attivo. |
+| **DR-429 Path Start Label** | Un teaches at path: path start label è il subject label del upper collegato. |
+| **DR-430 Middle Label** | Un teaches at path: middle label è il object label del upper collegato. |
+| **DR-431 Path End Label** | Un teaches at path: path end label è il object label del lower collegato. |
 
 ## 5 Tracciabilità allo schema
 
@@ -1949,6 +1962,7 @@ la stessa logica che il libro delle regole memorizza, scritta per un lettore di 
 | **Reasoning.CountOfContradictions** | formula | `IndividualsContradictionCount + IsParentOfLinksContradictionCount` |
 | **Reasoning.CountOfViolations** | formula | `0` |
 | **Reasoning.IsConsistent** | formula | `And(CountOfContradictions = 0, CountOfViolations = 0)` |
+| **Reasoning.CountOfUnsatisfiableClasses** | formula | `0` |
 | **IsGrandparentOfPaths.Name** | formula | `Concat(PathStartLabel, " is grandparent of ", PathEndLabel, " through ", MiddleLabel)` |
 | **IsGrandparentOfPaths.PathStart** | ricerca | `Lookup(IsParentOfLinks.Subject via Upper)` |
 | **IsGrandparentOfPaths.Middle** | ricerca | `Lookup(IsParentOfLinks.Object via Upper)` |

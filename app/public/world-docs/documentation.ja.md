@@ -865,13 +865,14 @@ _ƒ は計算列を示します。_
 | Count of Contradictions | individuals contradiction count たす is parent of links contradiction count として計算。 | _How many times two disjoint properties, or two disjoint classes, both hold._ |
 | Count of Violations | 0 として計算。 | _How many times an irreflexive property holds of a thing and itself, or an asymmetric one both ways._ |
 | Is Consistent | 次のすべてが成り立つ: count of contradictions が 0 であるおよびcount of violations が 0 であるとき真。 | _TRUE when nothing that must not hold does._ |
+| Count of Unsatisfiable Classes | 0 として計算。 | _How many classes can have no member (each a kind of two disjoint classes)._ |
 
 <details open>
 <summary>サンプルデータ</summary>
 
-| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Keeps House At is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Keeps House At Links Conclusion Count ƒ | Keeps House At Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-25T21:38:02+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 48 | 0 | 0 | true |
+| Inverse is on | Symmetric is on | Subproperty is on | Chain is on | Transitive is on | Domain Range is on | Subclass is on | Disjoint is on | Attends is in | Has Home is in | Is Ancestor of is in | Is Child of is in | Is Classmate of is in | Is Friend of is in | Is Grandparent of is in | Is Parent of is in | Is Sibling of is in | Is Spouse of is in | Keeps House At is in | Lives At is in | Parent Home is in | Plays At is in | Spouse Home is in | Teaches is in | Teaches At is in | Bandstand Class is in | Big School Class is in | Big School Student Class is in | Building Class is in | Child At Home Class is in | Empty Building Class is in | Has No Home Stated Class is in | House Class is in | Juggles Class is in | Not a Parent Class is in | Person Class is in | School Class is in | Student Class is in | Teacher Class is in | Clock Instant | Clock Set At | Clock is Running | Clock Speed | World Now ƒ | Big School Min Size | Attends Links Conclusion Count ƒ | Attends Links Stated Count ƒ | Has Home Links Conclusion Count ƒ | Has Home Links Stated Count ƒ | Individuals Conclusion Count ƒ | Individuals Contradiction Count ƒ | Individuals Stated Count ƒ | Is Ancestor of Links Conclusion Count ƒ | Is Ancestor of Links Stated Count ƒ | Is Classmate of Links Conclusion Count ƒ | Is Classmate of Links Stated Count ƒ | Is Friend of Links Conclusion Count ƒ | Is Friend of Links Stated Count ƒ | Is Grandparent of Links Conclusion Count ƒ | Is Grandparent of Links Stated Count ƒ | Is Parent of Links Conclusion Count ƒ | Is Parent of Links Contradiction Count ƒ | Is Parent of Links Stated Count ƒ | Is Sibling of Links Conclusion Count ƒ | Is Sibling of Links Stated Count ƒ | Is Spouse of Links Conclusion Count ƒ | Is Spouse of Links Stated Count ƒ | Keeps House At Links Conclusion Count ƒ | Keeps House At Links Stated Count ƒ | Lives At Links Conclusion Count ƒ | Lives At Links Stated Count ƒ | Parent Home Links Conclusion Count ƒ | Parent Home Links Stated Count ƒ | Plays At Links Conclusion Count ƒ | Plays At Links Stated Count ƒ | Spouse Home Links Conclusion Count ƒ | Spouse Home Links Stated Count ƒ | Teaches At Links Conclusion Count ƒ | Teaches At Links Stated Count ƒ | Teaches Links Conclusion Count ƒ | Teaches Links Stated Count ƒ | Bandstand Member Count ƒ | Big School Member Count ƒ | Big School Student Member Count ƒ | Building Member Count ƒ | Child At Home Member Count ƒ | Empty Building Member Count ƒ | Has No Home Stated Member Count ƒ | House Member Count ƒ | Juggles Member Count ƒ | Not a Parent Member Count ƒ | Person Member Count ƒ | School Member Count ƒ | Student Member Count ƒ | Teacher Member Count ƒ | Count of Stated Facts ƒ | Count of Conclusions ƒ | Count of Contradictions ƒ | Count of Violations ƒ | Is Consistent ƒ | Count of Unsatisfiable Classes ƒ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| true | true | true | true | true | true | true | true | true | true | false | true | false | true | false | true | true | true | true | true | true | false | true | false | false | true | true | true | true | true | true | true | true | true | true | true | true | true | true | 2026-12-20T12:00:00Z | 2026-12-20T12:00:00Z | true | 1 | 2026-12-26T00:08:43+00:00 | 3 | 0 | 4 | 0 | 8 | 23 | 0 | 19 | 0 | 0 | 0 | 0 | 3 | 3 | 0 | 0 | 4 | 0 | 4 | 1 | 1 | 1 | 1 | 8 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 1 | 4 | 1 | 0 | 0 | 0 | 4 | 0 | 5 | 8 | 1 | 4 | 1 | 40 | 48 | 0 | 0 | true | 0 |
 
 _ƒ は計算列を示します。_
 
@@ -1039,7 +1040,7 @@ _ƒ は計算列を示します。_
 | 用語 | 説明 | 補足コメント |
 |------|-------------|-------------------|
 | **ERB Check Source** | Where each thing that must not hold is reported: the contract for whoever lists them. | — |
-| Kind | 定義済みの属性。 | _disjoint, disjoint-classes, irreflexive or asymmetric._ |
+| Kind | 定義済みの属性。 | _disjoint, disjoint-classes, closure, irreflexive or asymmetric._ |
 | Terms | 定義済みの属性。 | _The property, the two properties or the two classes the check is about._ |
 | Table Name | 定義済みの属性。 | _The table whose rows can fail it._ |
 | Subject Field | 定義済みの属性。 | _The field holding the first individual._ |
@@ -1055,6 +1056,15 @@ _ƒ は計算列を示します。_
 | disjoint-classes | House, Person | Individuals | IndividualId | — | IsHouseAndPerson |
 
 </details>
+
+| 用語 | 説明 | 補足コメント |
+|------|-------------|-------------------|
+| **ERB Class Check** | What the tables say of a class beyond its members: that it can have no member, and who is proven not to be one (an open world keeps that apart from not being known to be one). The contract for whoever lists either. | — |
+| Kind | 定義済みの属性。 | _unsatisfiable: the class can have no member (a field of the one row of Reasoning). proven-not: who is PROVEN not to be a member (a field of Individuals; blank where it is merely not known)._ |
+| Class | 定義済みの属性。 | _The class._ |
+| Terms | 定義済みの属性。 | _unsatisfiable: the disjoint classes it is a kind of, two by two._ |
+| Table Name | 定義済みの属性。 | _The table whose rows say it._ |
+| Flag Field | 定義済みの属性。 | _The yes/no field that is TRUE on a row that says it._ |
 
 | 用語 | 説明 | 補足コメント |
 |------|-------------|-------------------|
@@ -1079,16 +1089,18 @@ _ƒ は計算列を示します。_
 | Compare Value | 定義済みの属性。 | _A value property of the member (heightCm), compared with CompareToValue of the individual at the property's other end._ |
 | Compare Op | 定義済みの属性。 | _How the member's value must compare with the other end's: <, <=, > or >=. Never OWL, which cannot compare two values._ |
 | Compare to Value | 定義済みの属性。 | _A value property of the individual at the property's other end (minHeight)._ |
-| Not in | 定義済みの属性。 | _The classes a member is concluded NOT to be of, over the facts in hand (comma-separated; closed world only)._ |
+| Not in | 定義済みの属性。 | _The classes a member is NOT of (comma-separated). With IsClosedWorld: not concluded to be one, over the facts in hand. Without: PROVEN not to be one (OWL's complement)._ |
+| Union of | 定義済みの属性。 | _The classes a member is of at least one of (comma-separated)._ |
+| All Values From | 定義済みの属性。 | _The class EVERY value of the property must be of; concluded only of an individual whose values of the property are closed._ |
 
 <details open>
 <summary>サンプルデータ</summary>
 
-| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Compare Value | Compare Op | Compare to Value | Not in |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — | — | — | — | — |
-| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — | — | — | — | — |
-| Empty building | Building | attends | true | — | — | — | — | — | 0 | true | — | — | — | — |
+| Label | Intersection of | On Property | On Inverse | Has Value | Some Values From | Min Count | Min Count From | On Class | Max Count | Is Closed World | Compare Value | Compare Op | Compare to Value | Not in | Union of | All Values From |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Big school | School | attends | true | — | — | — | Reasoning.BigSchoolMinSize | Student | — | — | — | — | — | — | — | — |
+| At a big school | — | attends | — | — | BigSchool | — | — | — | — | — | — | — | — | — | — | — |
+| Empty building | Building | attends | true | — | — | — | — | — | 0 | true | — | — | — | — | — | — |
 
 </details>
 
@@ -1508,76 +1520,77 @@ _すべての文はビジネスドメインの真実を表し、手続きでも�
 | **DR-358 Count of Contradictions** | reasoningの「count of contradictions」は individuals contradiction count たす is parent of links contradiction count として計算されます。 |
 | **DR-359 Count of Violations** | reasoningの「count of violations」は 0 として計算されます。 |
 | **DR-360 Is Consistent** | 次のすべてが成り立つ: count of contradictions が 0 であるおよびcount of violations が 0 である場合、reasoningは「Consistent」と見なされます。 |
-| **DR-361 Name** | is grandparent of pathsの「name」は path start label、続いて 「 is grandparent of 」、続いて path end label、続いて 「 through 」、続いて middle label として計算されます。 |
-| **DR-362 Path Start** | is grandparent of pathsの「path start」は、リンクされた「upper」の「subject」です。 |
-| **DR-363 Middle** | is grandparent of pathsの「middle」は、リンクされた「upper」の「object」です。 |
-| **DR-364 Lower Start** | is grandparent of pathsの「lower start」は、リンクされた「lower」の「subject」です。 |
-| **DR-365 Path End** | is grandparent of pathsの「path end」は、リンクされた「lower」の「object」です。 |
-| **DR-366 Upper Holds** | is grandparent of pathsの「upper holds」は、リンクされた「upper」が「Parent of Holds」であるとき真になります。 |
-| **DR-367 Lower Holds** | is grandparent of pathsの「lower holds」は、リンクされた「lower」が「Parent of Holds」であるとき真になります。 |
-| **DR-368 Meets** | 次のすべてが成り立つ: middle が lower start であるおよびpath start が path end でない場合、is grandparent of pathsは「」を満たすと見なされます。 |
-| **DR-369 Chain is on** | is grandparent of pathsの「chain is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-370 Holds** | 次のすべてが成り立つ: フラグ「meets」が設定されている、フラグ「chain is on」が設定されている、フラグ「upper holds」が設定されている、およびフラグ「lower holds」が設定されている場合、is grandparent of pathsは「」を満たすと見なされます。 |
-| **DR-371 Is Grandparent of is in** | is grandparent of pathsの「is grandparent of is in」は、リンクされた「reasoning」が「Grandparent of is in」であるとき真になります。 |
-| **DR-372 Is Grandparent of Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「grandparent of is in」が設定されている場合、is grandparent of pathsは「Grandparent of Holds」と見なされます。 |
-| **DR-373 Path Start Label** | is grandparent of pathsの「path start label」は、リンクされた「upper」の「subject label」です。 |
-| **DR-374 Middle Label** | is grandparent of pathsの「middle label」は、リンクされた「upper」の「object label」です。 |
-| **DR-375 Path End Label** | is grandparent of pathsの「path end label」は、リンクされた「lower」の「object label」です。 |
-| **DR-376 Name** | spouse home pathの「name」は path start label、続いて 「 lives at their spouse's home 」、続いて path end label、続いて 「 through 」、続いて middle label として計算されます。 |
-| **DR-377 Path Start** | spouse home pathの「path start」は、リンクされた「upper」の「subject」です。 |
-| **DR-378 Middle** | spouse home pathの「middle」は、リンクされた「upper」の「object」です。 |
-| **DR-379 Lower Start** | spouse home pathの「lower start」は、リンクされた「lower」の「subject」です。 |
-| **DR-380 Path End** | spouse home pathの「path end」は、リンクされた「lower」の「object」です。 |
-| **DR-381 Upper Holds** | spouse home pathの「upper holds」は、リンクされた「upper」が「Spouse of Holds」であるとき真になります。 |
-| **DR-382 Lower Holds** | spouse home pathの「lower holds」は、リンクされた「lower」が「Home Holds」を持つとき真になります。 |
-| **DR-383 Meets** | 次のすべてが成り立つ: middle が lower start であるおよびpath start が path end でない場合、spouse home pathは「」を満たすと見なされます。 |
-| **DR-384 Chain is on** | spouse home pathの「chain is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-385 Start is Has No Home Stated** | spouse home pathの「start is has no home stated」は、リンクされた「path start」が「Has No Home Stated」であるとき真になります。 |
-| **DR-386 Holds** | 次のすべてが成り立つ: フラグ「meets」が設定されている、フラグ「chain is on」が設定されている、フラグ「upper holds」が設定されている、フラグ「lower holds」が設定されている、およびフラグ「start is has no home stated」が設定されている場合、spouse home pathは「」を満たすと見なされます。 |
-| **DR-387 Spouse Home is in** | spouse home pathの「spouse home is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-388 Spouse Home Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「spouse home is in」が設定されている場合、spouse home pathは「Spouse Home Holds」と記録されます。 |
-| **DR-389 Keeps House At is in** | spouse home pathの「keeps house at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-390 Subproperty is on** | spouse home pathの「subproperty is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-391 Keeps House At Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されている、フラグ「keeps house at is in」が設定されている、フラグ「spouse home is in」が設定されている、フラグ「subproperty is on」が設定されている、およびpath start が path end でない場合、spouse home pathは「House At Holds」を満たすと見なされます。 |
-| **DR-392 Lives At is in** | spouse home pathの「lives at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-393 Lives At Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されている、フラグ「keeps house at is in」が設定されている、フラグ「lives at is in」が設定されている、フラグ「spouse home is in」が設定されている、フラグ「subproperty is on」が設定されている、およびpath start が path end でない場合、spouse home pathは「At Holds」を満たすと見なされます。 |
-| **DR-394 Path Start Label** | spouse home pathの「path start label」は、リンクされた「upper」の「subject label」です。 |
-| **DR-395 Middle Label** | spouse home pathの「middle label」は、リンクされた「upper」の「object label」です。 |
-| **DR-396 Path End Label** | spouse home pathの「path end label」は、リンクされた「lower」の「object label」です。 |
-| **DR-397 Name** | parent home pathの「name」は path start label、続いて 「 lives at a parent's home 」、続いて path end label、続いて 「 through 」、続いて middle label として計算されます。 |
-| **DR-398 Path Start** | parent home pathの「path start」は、リンクされた「upper」の「object」です。 |
-| **DR-399 Middle** | parent home pathの「middle」は、リンクされた「upper」の「subject」です。 |
-| **DR-400 Lower Start** | parent home pathの「lower start」は、リンクされた「lower」の「subject」です。 |
-| **DR-401 Path End** | parent home pathの「path end」は、リンクされた「lower」の「object」です。 |
-| **DR-402 Upper Holds** | parent home pathの「upper holds」は、リンクされた「upper」が「Child of Holds Reversed」であるとき真になります。 |
-| **DR-403 Lower Holds** | parent home pathの「lower holds」は、リンクされた「lower」が「Keeps House At Holds」であるとき真になります。 |
-| **DR-404 Meets** | 次のすべてが成り立つ: middle が lower start であるおよびpath start が path end でない場合、parent home pathは「」を満たすと見なされます。 |
-| **DR-405 Chain is on** | parent home pathの「chain is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-406 Start is Child At Home** | parent home pathの「start is child at home」は、リンクされた「path start」が「Child At Home」であるとき真になります。 |
-| **DR-407 Holds** | 次のすべてが成り立つ: フラグ「meets」が設定されている、フラグ「chain is on」が設定されている、フラグ「upper holds」が設定されている、フラグ「lower holds」が設定されている、およびフラグ「start is child at home」が設定されている場合、parent home pathは「」を満たすと見なされます。 |
-| **DR-408 Parent Home is in** | parent home pathの「parent home is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-409 Parent Home Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「parent home is in」が設定されている場合、parent home pathは「Parent Home Holds」と記録されます。 |
-| **DR-410 Lives At is in** | parent home pathの「lives at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-411 Subproperty is on** | parent home pathの「subproperty is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-412 Lives At Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されている、フラグ「lives at is in」が設定されている、フラグ「parent home is in」が設定されている、フラグ「subproperty is on」が設定されている、およびpath start が path end でない場合、parent home pathは「At Holds」を満たすと見なされます。 |
-| **DR-413 Path Start Label** | parent home pathの「path start label」は、リンクされた「upper」の「object label」です。 |
-| **DR-414 Middle Label** | parent home pathの「middle label」は、リンクされた「upper」の「subject label」です。 |
-| **DR-415 Path End Label** | parent home pathの「path end label」は、リンクされた「lower」の「object label」です。 |
-| **DR-416 Name** | teaches at pathの「name」は path start label、続いて 「 teaches at 」、続いて path end label、続いて 「 through 」、続いて middle label として計算されます。 |
-| **DR-417 Path Start** | teaches at pathの「path start」は、リンクされた「upper」の「subject」です。 |
-| **DR-418 Middle** | teaches at pathの「middle」は、リンクされた「upper」の「object」です。 |
-| **DR-419 Lower Start** | teaches at pathの「lower start」は、リンクされた「lower」の「subject」です。 |
-| **DR-420 Path End** | teaches at pathの「path end」は、リンクされた「lower」の「object」です。 |
-| **DR-421 Upper Holds** | teaches at pathの「upper holds」は、リンクされた「upper」が「Teaches Holds」であるとき真になります。 |
-| **DR-422 Lower Holds** | teaches at pathの「lower holds」は、リンクされた「lower」が「Attends Holds」であるとき真になります。 |
-| **DR-423 Meets** | 次のすべてが成り立つ: middle が lower start であるおよびpath start が path end でない場合、teaches at pathは「」を満たすと見なされます。 |
-| **DR-424 Chain is on** | teaches at pathの「chain is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
-| **DR-425 Holds** | 次のすべてが成り立つ: フラグ「meets」が設定されている、フラグ「chain is on」が設定されている、フラグ「upper holds」が設定されている、およびフラグ「lower holds」が設定されている場合、teaches at pathは「」を満たすと見なされます。 |
-| **DR-426 Teaches At is in** | teaches at pathの「teaches at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
-| **DR-427 Teaches At Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「teaches at is in」が設定されている場合、teaches at pathは「At Holds」を満たすと見なされます。 |
-| **DR-428 Path Start Label** | teaches at pathの「path start label」は、リンクされた「upper」の「subject label」です。 |
-| **DR-429 Middle Label** | teaches at pathの「middle label」は、リンクされた「upper」の「object label」です。 |
-| **DR-430 Path End Label** | teaches at pathの「path end label」は、リンクされた「lower」の「object label」です。 |
+| **DR-361 Count of Unsatisfiable Classes** | reasoningの「count of unsatisfiable classes」は 0 として計算されます。 |
+| **DR-362 Name** | is grandparent of pathsの「name」は path start label、続いて 「 is grandparent of 」、続いて path end label、続いて 「 through 」、続いて middle label として計算されます。 |
+| **DR-363 Path Start** | is grandparent of pathsの「path start」は、リンクされた「upper」の「subject」です。 |
+| **DR-364 Middle** | is grandparent of pathsの「middle」は、リンクされた「upper」の「object」です。 |
+| **DR-365 Lower Start** | is grandparent of pathsの「lower start」は、リンクされた「lower」の「subject」です。 |
+| **DR-366 Path End** | is grandparent of pathsの「path end」は、リンクされた「lower」の「object」です。 |
+| **DR-367 Upper Holds** | is grandparent of pathsの「upper holds」は、リンクされた「upper」が「Parent of Holds」であるとき真になります。 |
+| **DR-368 Lower Holds** | is grandparent of pathsの「lower holds」は、リンクされた「lower」が「Parent of Holds」であるとき真になります。 |
+| **DR-369 Meets** | 次のすべてが成り立つ: middle が lower start であるおよびpath start が path end でない場合、is grandparent of pathsは「」を満たすと見なされます。 |
+| **DR-370 Chain is on** | is grandparent of pathsの「chain is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-371 Holds** | 次のすべてが成り立つ: フラグ「meets」が設定されている、フラグ「chain is on」が設定されている、フラグ「upper holds」が設定されている、およびフラグ「lower holds」が設定されている場合、is grandparent of pathsは「」を満たすと見なされます。 |
+| **DR-372 Is Grandparent of is in** | is grandparent of pathsの「is grandparent of is in」は、リンクされた「reasoning」が「Grandparent of is in」であるとき真になります。 |
+| **DR-373 Is Grandparent of Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「grandparent of is in」が設定されている場合、is grandparent of pathsは「Grandparent of Holds」と見なされます。 |
+| **DR-374 Path Start Label** | is grandparent of pathsの「path start label」は、リンクされた「upper」の「subject label」です。 |
+| **DR-375 Middle Label** | is grandparent of pathsの「middle label」は、リンクされた「upper」の「object label」です。 |
+| **DR-376 Path End Label** | is grandparent of pathsの「path end label」は、リンクされた「lower」の「object label」です。 |
+| **DR-377 Name** | spouse home pathの「name」は path start label、続いて 「 lives at their spouse's home 」、続いて path end label、続いて 「 through 」、続いて middle label として計算されます。 |
+| **DR-378 Path Start** | spouse home pathの「path start」は、リンクされた「upper」の「subject」です。 |
+| **DR-379 Middle** | spouse home pathの「middle」は、リンクされた「upper」の「object」です。 |
+| **DR-380 Lower Start** | spouse home pathの「lower start」は、リンクされた「lower」の「subject」です。 |
+| **DR-381 Path End** | spouse home pathの「path end」は、リンクされた「lower」の「object」です。 |
+| **DR-382 Upper Holds** | spouse home pathの「upper holds」は、リンクされた「upper」が「Spouse of Holds」であるとき真になります。 |
+| **DR-383 Lower Holds** | spouse home pathの「lower holds」は、リンクされた「lower」が「Home Holds」を持つとき真になります。 |
+| **DR-384 Meets** | 次のすべてが成り立つ: middle が lower start であるおよびpath start が path end でない場合、spouse home pathは「」を満たすと見なされます。 |
+| **DR-385 Chain is on** | spouse home pathの「chain is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-386 Start is Has No Home Stated** | spouse home pathの「start is has no home stated」は、リンクされた「path start」が「Has No Home Stated」であるとき真になります。 |
+| **DR-387 Holds** | 次のすべてが成り立つ: フラグ「meets」が設定されている、フラグ「chain is on」が設定されている、フラグ「upper holds」が設定されている、フラグ「lower holds」が設定されている、およびフラグ「start is has no home stated」が設定されている場合、spouse home pathは「」を満たすと見なされます。 |
+| **DR-388 Spouse Home is in** | spouse home pathの「spouse home is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-389 Spouse Home Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「spouse home is in」が設定されている場合、spouse home pathは「Spouse Home Holds」と記録されます。 |
+| **DR-390 Keeps House At is in** | spouse home pathの「keeps house at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-391 Subproperty is on** | spouse home pathの「subproperty is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-392 Keeps House At Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されている、フラグ「keeps house at is in」が設定されている、フラグ「spouse home is in」が設定されている、フラグ「subproperty is on」が設定されている、およびpath start が path end でない場合、spouse home pathは「House At Holds」を満たすと見なされます。 |
+| **DR-393 Lives At is in** | spouse home pathの「lives at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-394 Lives At Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されている、フラグ「keeps house at is in」が設定されている、フラグ「lives at is in」が設定されている、フラグ「spouse home is in」が設定されている、フラグ「subproperty is on」が設定されている、およびpath start が path end でない場合、spouse home pathは「At Holds」を満たすと見なされます。 |
+| **DR-395 Path Start Label** | spouse home pathの「path start label」は、リンクされた「upper」の「subject label」です。 |
+| **DR-396 Middle Label** | spouse home pathの「middle label」は、リンクされた「upper」の「object label」です。 |
+| **DR-397 Path End Label** | spouse home pathの「path end label」は、リンクされた「lower」の「object label」です。 |
+| **DR-398 Name** | parent home pathの「name」は path start label、続いて 「 lives at a parent's home 」、続いて path end label、続いて 「 through 」、続いて middle label として計算されます。 |
+| **DR-399 Path Start** | parent home pathの「path start」は、リンクされた「upper」の「object」です。 |
+| **DR-400 Middle** | parent home pathの「middle」は、リンクされた「upper」の「subject」です。 |
+| **DR-401 Lower Start** | parent home pathの「lower start」は、リンクされた「lower」の「subject」です。 |
+| **DR-402 Path End** | parent home pathの「path end」は、リンクされた「lower」の「object」です。 |
+| **DR-403 Upper Holds** | parent home pathの「upper holds」は、リンクされた「upper」が「Child of Holds Reversed」であるとき真になります。 |
+| **DR-404 Lower Holds** | parent home pathの「lower holds」は、リンクされた「lower」が「Keeps House At Holds」であるとき真になります。 |
+| **DR-405 Meets** | 次のすべてが成り立つ: middle が lower start であるおよびpath start が path end でない場合、parent home pathは「」を満たすと見なされます。 |
+| **DR-406 Chain is on** | parent home pathの「chain is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-407 Start is Child At Home** | parent home pathの「start is child at home」は、リンクされた「path start」が「Child At Home」であるとき真になります。 |
+| **DR-408 Holds** | 次のすべてが成り立つ: フラグ「meets」が設定されている、フラグ「chain is on」が設定されている、フラグ「upper holds」が設定されている、フラグ「lower holds」が設定されている、およびフラグ「start is child at home」が設定されている場合、parent home pathは「」を満たすと見なされます。 |
+| **DR-409 Parent Home is in** | parent home pathの「parent home is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-410 Parent Home Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「parent home is in」が設定されている場合、parent home pathは「Parent Home Holds」と記録されます。 |
+| **DR-411 Lives At is in** | parent home pathの「lives at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-412 Subproperty is on** | parent home pathの「subproperty is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-413 Lives At Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されている、フラグ「lives at is in」が設定されている、フラグ「parent home is in」が設定されている、フラグ「subproperty is on」が設定されている、およびpath start が path end でない場合、parent home pathは「At Holds」を満たすと見なされます。 |
+| **DR-414 Path Start Label** | parent home pathの「path start label」は、リンクされた「upper」の「object label」です。 |
+| **DR-415 Middle Label** | parent home pathの「middle label」は、リンクされた「upper」の「subject label」です。 |
+| **DR-416 Path End Label** | parent home pathの「path end label」は、リンクされた「lower」の「object label」です。 |
+| **DR-417 Name** | teaches at pathの「name」は path start label、続いて 「 teaches at 」、続いて path end label、続いて 「 through 」、続いて middle label として計算されます。 |
+| **DR-418 Path Start** | teaches at pathの「path start」は、リンクされた「upper」の「subject」です。 |
+| **DR-419 Middle** | teaches at pathの「middle」は、リンクされた「upper」の「object」です。 |
+| **DR-420 Lower Start** | teaches at pathの「lower start」は、リンクされた「lower」の「subject」です。 |
+| **DR-421 Path End** | teaches at pathの「path end」は、リンクされた「lower」の「object」です。 |
+| **DR-422 Upper Holds** | teaches at pathの「upper holds」は、リンクされた「upper」が「Teaches Holds」であるとき真になります。 |
+| **DR-423 Lower Holds** | teaches at pathの「lower holds」は、リンクされた「lower」が「Attends Holds」であるとき真になります。 |
+| **DR-424 Meets** | 次のすべてが成り立つ: middle が lower start であるおよびpath start が path end でない場合、teaches at pathは「」を満たすと見なされます。 |
+| **DR-425 Chain is on** | teaches at pathの「chain is on」は、リンクされた「reasoning」が「On」であるとき真になります。 |
+| **DR-426 Holds** | 次のすべてが成り立つ: フラグ「meets」が設定されている、フラグ「chain is on」が設定されている、フラグ「upper holds」が設定されている、およびフラグ「lower holds」が設定されている場合、teaches at pathは「」を満たすと見なされます。 |
+| **DR-427 Teaches At is in** | teaches at pathの「teaches at is in」は、リンクされた「reasoning」が「In」であるとき真になります。 |
+| **DR-428 Teaches At Holds** | 次のすべてが成り立つ: フラグ「holds」が設定されているおよびフラグ「teaches at is in」が設定されている場合、teaches at pathは「At Holds」を満たすと見なされます。 |
+| **DR-429 Path Start Label** | teaches at pathの「path start label」は、リンクされた「upper」の「subject label」です。 |
+| **DR-430 Middle Label** | teaches at pathの「middle label」は、リンクされた「upper」の「object label」です。 |
+| **DR-431 Path End Label** | teaches at pathの「path end label」は、リンクされた「lower」の「object label」です。 |
 
 ## 5 スキーマへのトレーサビリティ
 
@@ -1946,6 +1959,7 @@ _式の列は ドキュメント 記法によるルールの定義です —
 | **Reasoning.CountOfContradictions** | 数式 | `IndividualsContradictionCount + IsParentOfLinksContradictionCount` |
 | **Reasoning.CountOfViolations** | 数式 | `0` |
 | **Reasoning.IsConsistent** | 数式 | `And(CountOfContradictions = 0, CountOfViolations = 0)` |
+| **Reasoning.CountOfUnsatisfiableClasses** | 数式 | `0` |
 | **IsGrandparentOfPaths.Name** | 数式 | `Concat(PathStartLabel, " is grandparent of ", PathEndLabel, " through ", MiddleLabel)` |
 | **IsGrandparentOfPaths.PathStart** | 参照 | `Lookup(IsParentOfLinks.Subject via Upper)` |
 | **IsGrandparentOfPaths.Middle** | 参照 | `Lookup(IsParentOfLinks.Object via Upper)` |

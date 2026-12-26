@@ -4387,6 +4387,16 @@ RETURNS BOOLEAN AS $$
   SELECT ((COALESCE(COALESCE((calc_reasoning_count_of_contradictions(p_reasoning_id))::NUMERIC, 0) = 0, FALSE) AND COALESCE(COALESCE((calc_reasoning_count_of_violations(p_reasoning_id))::NUMERIC, 0) = 0, FALSE)));
 $$ LANGUAGE sql STABLE;
 
+-- calc_reasoning_count_of_unsatisfiable_classes
+-- Field: Reasoning.CountOfUnsatisfiableClasses
+-- Type: calculated | DataType: integer | Returns: INTEGER
+
+
+CREATE OR REPLACE FUNCTION calc_reasoning_count_of_unsatisfiable_classes(p_reasoning_id TEXT)
+RETURNS INTEGER AS $$
+  SELECT (0)::integer;
+$$ LANGUAGE sql STABLE;
+
 -- calc_is_grandparent_of_paths_path_start
 -- Field: IsGrandparentOfPaths.PathStart
 -- Type: lookup | DataType: string | Returns: TEXT
@@ -35140,6 +35150,12 @@ DROP TRIGGER IF EXISTS erb_memo_upd ON erb_check_sources;
 DROP TRIGGER IF EXISTS erb_memo_del ON erb_check_sources;
 DROP TRIGGER IF EXISTS erb_memo_trunc ON erb_check_sources;
 DROP TRIGGER IF EXISTS erb_memo_old ON erb_check_sources;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_class_checks;
+DROP TRIGGER IF EXISTS erb_memo_ins ON erb_class_checks;
+DROP TRIGGER IF EXISTS erb_memo_upd ON erb_class_checks;
+DROP TRIGGER IF EXISTS erb_memo_del ON erb_class_checks;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON erb_class_checks;
+DROP TRIGGER IF EXISTS erb_memo_old ON erb_class_checks;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON erb_reasoning_gaps;
 DROP TRIGGER IF EXISTS erb_memo_ins ON erb_reasoning_gaps;
 DROP TRIGGER IF EXISTS erb_memo_upd ON erb_reasoning_gaps;

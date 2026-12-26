@@ -235,7 +235,10 @@
       }
       const terms = String(c.terms).split(/,\s*/), s = String(c.subject), o = String(c.object);
       for (const t of terms) clashing.add(factId(s, t, o));
-      clashes.push({ s, o, at: c.at, sentence: `${nameOf(s)} ${worded(`check-${c.kind}-${terms.join('-')}`, terms.map((t) => links.get(t)?.Wording ?? t).join(' and '))} ${nameOf(o)}`, rules: ruled([c.kind]) });
+      // (a closure that is broken: a link of a kind whose stated facts were said to be all the subject has, that holds and that nobody stated)
+      const sentence = c.kind === 'closure' ? T('check-closure', { name: nameOf(s), kind: links.get(terms[0])?.Wording ?? terms[0], other: nameOf(o) })
+        : `${nameOf(s)} ${worded(`check-${c.kind}-${terms.join('-')}`, terms.map((t) => links.get(t)?.Wording ?? t).join(' and '))} ${nameOf(o)}`;
+      clashes.push({ s, o, at: c.at, sentence, rules: ruled([c.kind]) });
     }
     const facts = [];
     for (const l of V.links) {
@@ -916,17 +919,21 @@
   function classFormula(p) {
     const d = p.row, parts = [];
     if (!isBlank(d.IntersectionOf)) parts.push(d.IntersectionOf);
+    if (!isBlank(d.UnionOf)) parts.push(String(d.UnionOf).split(/,\s*/).join(' or '));
     if (!isBlank(d.OnProperty)) {
       const what = labelOfRel(d.OnProperty), n = isBlank(d.MinCountFrom) ? d.MinCount : world()[String(d.MinCountFrom).split('.').pop()];
       if (!isBlank(d.MinCountFrom) || !isBlank(d.MinCount)) parts.push(`≥ ${n ?? ''} ${d.OnClass || ''} that ${what} it`.replace(/\s+/g, ' '));
       else if (!isBlank(d.MaxCount)) parts.push(Number(d.MaxCount) === 0 ? `nobody that ${what} it` : `≤ ${d.MaxCount} that ${what} it`);
       else if (!isBlank(d.SomeValuesFrom)) parts.push(`${what} some ${d.SomeValuesFrom}`);
+      else if (!isBlank(d.AllValuesFrom)) parts.push(`${what} only ${d.AllValuesFrom}`);
       else if (!isBlank(d.HasValue)) parts.push(`${what} ${d.HasValue}`);
       else if (isBlank(d.CompareOp)) parts.push(`${what} something`);
     }
     const formula = parts.join(' with ');
-    // (NotIn: the classes a member is not concluded to be of, a closed-world complement: on the ride is riding and none of the red flags)
-    return isBlank(d.NotIn) ? formula : `${formula}, and none of ${String(d.NotIn).split(/,\s*/).join(', ')}`;
+    // (NotIn: the classes a member is not of. With IsClosedWorld, not concluded to be of them over the facts in hand: on the ride is riding and none of the
+    // red flags. Without, proven not to be of them: an open world's complement.)
+    if (isBlank(d.NotIn)) return formula;
+    return d.IsClosedWorld === true ? `${formula}, and none of ${String(d.NotIn).split(/,\s*/).join(', ')}` : `${formula}, and not ${String(d.NotIn).split(/,\s*/).join(', not ')}`;
   }
   function defineClass(p) {
     const d = p.row, lines = [];

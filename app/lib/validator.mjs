@@ -79,6 +79,7 @@ export function pointOfView(view, id, { questions = [] } = {}) {
     const terms = String(c.terms).split(/,\s*/);
     const sentence = c.object == null
       ? T('check-disjoint-classes', { name: nameOf(c.subject), a: nameOf(terms[0]), b: nameOf(terms[1]) })
+      : c.kind === 'closure' ? T('check-closure', { name: nameOf(c.subject), kind: property.get(terms[0])?.Label ?? terms[0], other: nameOf(c.object) })
       : `${nameOf(c.subject)} ${view.texts[`check-${c.kind}-${terms.join('-')}`] ?? terms.map((t) => property.get(t)?.Label ?? t).join(' and ')} ${nameOf(c.object)}`;
     // (which axiom found it, in the world's words: the rule by its label, the two kinds of fact or the two classes it holds apart)
     const rule = view.rules.find((r) => r.RuleId === c.kind)?.Label ?? c.kind;

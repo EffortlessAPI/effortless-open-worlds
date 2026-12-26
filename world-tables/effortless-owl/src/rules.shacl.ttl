@@ -7881,6 +7881,23 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_IsConsistent 
             }
         """ ;
     ] .
+effortless-open-worlds-with-a-rulebook-underneath-shapes:Reasoning_CountOfUnsatisfiableClasses a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Reasoning_CountOfUnsatisfiableClasses" ;
+        sh:construct """
+            PREFIX effortless-open-worlds-with-a-rulebook-underneath: <https://example.org/effortless-open-worlds-with-a-rulebook-underneath#>
+            CONSTRUCT {
+                $this effortless-open-worlds-with-a-rulebook-underneath:countOfUnsatisfiableClasses ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds-with-a-rulebook-underneath:Reasoning .
+                BIND(ROUND(0) AS ?_result)
+            }
+        """ ;
+    ] .
 
 # === Rules for SpouseHomeLinks ===
 effortless-open-worlds-with-a-rulebook-underneath-shapes:SpouseHomeLinks_Name a sh:NodeShape ;
@@ -9440,4 +9457,4 @@ effortless-open-worlds-with-a-rulebook-underneath-shapes:isAncestorOfEdge a sh:N
         """ ;
     ] .
 
-# Generated 430 SHACL rules
+# Generated 431 SHACL rules

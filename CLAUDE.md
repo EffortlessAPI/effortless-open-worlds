@@ -37,6 +37,8 @@ it linked from the README. `notes/` is working notes for whoever changes the cod
   a table), an entry of `app/lib/upgrades.mjs` brings those rows level as they are read; nothing is written back. A page, a route
   or a file of before gets no alias anywhere (`one-app.test.mjs`).
 - **Open world**: a fact is TRUE or not known, never FALSE. No rule concludes a self link (decided; do not offer to change it).
+  "Only" is concluded of an individual where a closure is stated (`Things.ClosedProperties`, a world file's `closed`), and an
+  open world's "not" (`NotIn` without `IsClosedWorld`) only where it is proven: `worlds/README.md`, "Classes the world works out".
 - **`app/platform/` is this repository's own Python** (the ontology form, its OWL writer, the live engines). Nothing outside the
   repository is read (`standalone.test.mjs`). The hosted Effortless tools are free and open: run them, never avoid them.
 

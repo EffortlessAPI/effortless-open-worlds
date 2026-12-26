@@ -37,6 +37,11 @@ effortless-open-worlds-with-a-rulebook-underneath:ERBCheckSources a owl:Class ;
     rdfs:label "ERBCheckSources" ;
     rdfs:comment "Where each thing that must not hold is reported: the contract for whoever lists them." .
 
+# === Class: ERBClassChecks ===
+effortless-open-worlds-with-a-rulebook-underneath:ERBClassChecks a owl:Class ;
+    rdfs:label "ERBClassChecks" ;
+    rdfs:comment "What the tables say of a class beyond its members: that it can have no member, and who is proven not to be one (an open world keeps that apart from not being known to be one). The contract for whoever lists either." .
+
 # === Class: ERBFactSources ===
 effortless-open-worlds-with-a-rulebook-underneath:ERBFactSources a owl:Class ;
     rdfs:label "ERBFactSources" ;
@@ -172,6 +177,12 @@ effortless-open-worlds-with-a-rulebook-underneath:Vocabularies a owl:Class ;
 # === Class: VocabularyLinks ===
 effortless-open-worlds-with-a-rulebook-underneath:VocabularyLinks a owl:Class ;
     rdfs:label "VocabularyLinks" .
+
+effortless-open-worlds-with-a-rulebook-underneath:allValuesFrom a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:ClassDefinitions ;
+    rdfs:range xsd:string ;
+    rdfs:label "AllValuesFrom" ;
+    rdfs:comment "The class EVERY value of the property must be of; concluded only of an individual whose values of the property are closed." .
 
 effortless-open-worlds-with-a-rulebook-underneath:attendsAsObjectCount a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
@@ -310,6 +321,12 @@ effortless-open-worlds-with-a-rulebook-underneath:childAtHomeMemberCount a owl:D
     rdfs:label "ChildAtHomeMemberCount" ;
     rdfs:comment "How many individuals are a ChildAtHome: stated, concluded or by its definition." .
 
+effortless-open-worlds-with-a-rulebook-underneath:class a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:ERBClassChecks ;
+    rdfs:range xsd:string ;
+    rdfs:label "Class" ;
+    rdfs:comment "The class." .
+
 effortless-open-worlds-with-a-rulebook-underneath:classDefinitionId a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:ClassDefinitions ;
     rdfs:range xsd:string ;
@@ -390,6 +407,12 @@ effortless-open-worlds-with-a-rulebook-underneath:countOfStatedFacts a owl:Datat
     rdfs:label "CountOfStatedFacts" ;
     rdfs:comment "How many facts are stated." .
 
+effortless-open-worlds-with-a-rulebook-underneath:countOfUnsatisfiableClasses a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
+    rdfs:range xsd:integer ;
+    rdfs:label "CountOfUnsatisfiableClasses" ;
+    rdfs:comment "How many classes can have no member (each a kind of two disjoint classes)." .
+
 effortless-open-worlds-with-a-rulebook-underneath:countOfViolations a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
     rdfs:range xsd:integer ;
@@ -427,6 +450,12 @@ effortless-open-worlds-with-a-rulebook-underneath:eRBCheckSourceId a owl:Datatyp
     rdfs:range xsd:string ;
     rdfs:label "ERBCheckSourceId" ;
     rdfs:comment "One place a check can fail." .
+
+effortless-open-worlds-with-a-rulebook-underneath:eRBClassCheckId a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:ERBClassChecks ;
+    rdfs:range xsd:string ;
+    rdfs:label "ERBClassCheckId" ;
+    rdfs:comment "One thing said of a class beyond who is a member." .
 
 effortless-open-worlds-with-a-rulebook-underneath:eRBFactSourceId a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:ERBFactSources ;
@@ -482,10 +511,8 @@ effortless-open-worlds-with-a-rulebook-underneath:fieldName a owl:DatatypeProper
     rdfs:label "FieldName" .
 
 effortless-open-worlds-with-a-rulebook-underneath:flagField a owl:DatatypeProperty ;
-    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:ERBCheckSources ;
     rdfs:range xsd:string ;
-    rdfs:label "FlagField" ;
-    rdfs:comment "The yes/no field that is TRUE on a row where the check fails." .
+    rdfs:label "FlagField" .
 
 effortless-open-worlds-with-a-rulebook-underneath:hasFavoriteColor a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
@@ -1750,7 +1777,7 @@ effortless-open-worlds-with-a-rulebook-underneath:notIn a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:ClassDefinitions ;
     rdfs:range xsd:string ;
     rdfs:label "NotIn" ;
-    rdfs:comment "The classes a member is concluded NOT to be of, over the facts in hand (comma-separated; closed world only)." .
+    rdfs:comment "The classes a member is NOT of (comma-separated). With IsClosedWorld: not concluded to be one, over the facts in hand. Without: PROVEN not to be one (OWL's complement)." .
 
 effortless-open-worlds-with-a-rulebook-underneath:object a owl:ObjectProperty ;
     rdfs:range effortless-open-worlds-with-a-rulebook-underneath:Individuals ;
@@ -2246,10 +2273,8 @@ effortless-open-worlds-with-a-rulebook-underneath:term a owl:DatatypeProperty ;
     rdfs:comment "The property or the class." .
 
 effortless-open-worlds-with-a-rulebook-underneath:terms a owl:DatatypeProperty ;
-    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:ERBCheckSources ;
     rdfs:range xsd:string ;
-    rdfs:label "Terms" ;
-    rdfs:comment "The property, the two properties or the two classes the check is about." .
+    rdfs:label "Terms" .
 
 effortless-open-worlds-with-a-rulebook-underneath:thing a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:VocabularyLinks ;
@@ -2269,6 +2294,12 @@ effortless-open-worlds-with-a-rulebook-underneath:typeOf a owl:DatatypeProperty 
     rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:ERBFields ;
     rdfs:range xsd:string ;
     rdfs:label "TypeOf" .
+
+effortless-open-worlds-with-a-rulebook-underneath:unionOf a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds-with-a-rulebook-underneath:ClassDefinitions ;
+    rdfs:range xsd:string ;
+    rdfs:label "UnionOf" ;
+    rdfs:comment "The classes a member is of at least one of (comma-separated)." .
 
 effortless-open-worlds-with-a-rulebook-underneath:upper a owl:ObjectProperty ;
     rdfs:label "Upper" .
@@ -2332,6 +2363,9 @@ effortless-open-worlds-with-a-rulebook-underneath:ERBCheckSources
     owl:hasKey ( erb:key ) .
 
 [] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:disjoint-isParentOf--isSpouseOf-IsParentOfLinks-IsParentOfClashesIsSpouseOf effortless-open-worlds-with-a-rulebook-underneath:disjoint-classes-House--Person-Individuals-IsHouseAndPerson ) .
+
+effortless-open-worlds-with-a-rulebook-underneath:ERBClassChecks
+    owl:hasKey ( erb:key ) .
 
 effortless-open-worlds-with-a-rulebook-underneath:ERBFactSources
     owl:hasKey ( erb:key ) .

@@ -75,6 +75,13 @@ predicate still reads a blank as FALSE (`erbBlankLogic=coerce`, kept on purpose:
 fires a rule, exactly as in her reasoner). `normalize()` in `app/lib/engines.mjs` keeps a blank boolean blank (null).
 `node --test testing/app/open-world.test.mjs` holds it on every engine.
 
+**"Not" and "only" in an open world (2026-12-25).** A class is still TRUE or not known, and beside it the tables may hold
+that an individual is PROVEN not of a class (`NotIs<Class>`, written only for a class some definition's open-world `NotIn`
+reads). That is a second positive fact, never the absence of the first: the open Margherita is neither a vegetarian pizza
+nor proven not one. "Only" (`AllValuesFrom`) is concluded where a closure is stated, never from the facts in hand alone.
+Both are in [one-rulebook-and-its-tables.md](one-rulebook-and-its-tables.md); never read a blank class as "is not one" in
+a page or a formula.
+
 ## Candidate rows are data, with one generator
 
 `Statements`, `Firings` and `DisjointChecks` hold every candidate over the cast.
