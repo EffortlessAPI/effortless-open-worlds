@@ -108,8 +108,6 @@ From `series/29-open-world-shorts/REVIEW-second-cuts.md` in the videos repositor
 - **The Kitchen**: when the manager is asked to call a driver, the van's sign shows no answer (the page texts `kitchen-call-ring` and
   `kitchen-call-reply` exist); say what "asked" is meant to show and show it.
 - **The Street's header clock** does not agree with the day the street is drawing (8:54 PM in the header over a morning).
-- **A visualizer's own Stated list leaves out a kind of fact it does not draw** (the Kitchen: only the count goes up), so a fact just stated is
-  not in the list beside the picture.
 - **The Manager's desk says "On track"** for a dish whose supplier has no due time; in an open world it should say nothing until it is known.
 
 ## Asked of the owner, not answered

@@ -1288,6 +1288,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/stated-list-holds-what-is-not-drawn.test.mjs": {
+   "green": true,
+   "seconds": 7,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/statement-edit.test.mjs": {
    "green": true,
    "seconds": 1,
