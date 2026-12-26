@@ -46,6 +46,19 @@
   parent link was taken away (12 s after this fix, and 7.4-8.2 s with rulebook-to-postgres's fixes of the same day). Never go back to
   replacing a table whole. `node --test testing/app/postgres-writes-what-changed.test.mjs`; `SCALE_BIG=1` of `testing/scale/scale.test.mjs`
   holds Postgres to ten seconds at 1,025.
+- **What a write costs on Postgres does not grow with the paths through the rules** (2026-12-25). The Street's homes (two chains to a house over
+  three kinds of home) took the tables from a few hundred paths of lookups to 3,237, and rulebook-to-postgres wrote a scan, with a temporary table
+  of its own, for every path: the tables' trigger function was 25,000 lines, each change made 1,240 temporary tables and planned 7,000 statements,
+  the commit dropped them, and the next change did it again. Postgres answered 16 to 20 s after a change here and 22 s on GitHub's runner, the
+  same for a world of 9 as for 257 (the scale test, four-generations and the family map's sixteen were red). The tool now writes one scan for each
+  lookup, all of them rows of one table (rulebook-to-postgres v2026.12.25.2119, its `MemoScanCountTests`): the same change is 0.07 s in the
+  database the first time a connection makes one and 0.01 s after, and at 1,025 the mirror's write went from 12.9 s to 1.6 s. A rule added to the
+  platform adds lookups, never paths: if Postgres is slow after a change again, time the first statement of a transaction and its commit
+  (`EXPLAIN ANALYZE` names the trigger) before looking anywhere else.
+- **The tables' Postgres part is one for every app** (2026-12-25). The command that makes it names the build's database (`erb_world_tables`), never
+  the app's: the part says which command made it, so while the command named the app's own database every app with another one (each test file)
+  deleted the part and made it again, sometimes under an app that was loading it ("spawn bash ENOENT").
+  `node --test testing/tables/postgres-part-is-shared.test.mjs`.
 - **Her page's record summary stands when its subject has left town** (2026-12-13). `recordSummary` (`lib/explainer.mjs`) summarises
   what is stated about the thing `PageTexts` `record-subject` names (Donny). Anybody can leave town now, Donny too; with him gone it
   threw, so tab 1 had nothing to show and the conversation's `describe_town` (which reads that page) answered with an error about

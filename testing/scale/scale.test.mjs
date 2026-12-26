@@ -40,6 +40,12 @@
 // table of touched keys has no statistics (2.4 s of a write, now 1.1 s); and a cached field's function looked at its cache twice per call,
 // a million calls in a full read (4.9 s, now 3.0 s). After both: 8.1 s after a change. SCALE_BIG holds Postgres to the limit as well.
 //
+// A fixed cost per change, whatever the size (2026-12-25). With the Street's homes in the tables (two chains to a house over three kinds of home)
+// Postgres answered a world of 9 in 16.3 s after a change and a world of 65 in 20.6 s here, and every size in 22 to 23 s on GitHub's runner: the
+// generated SQL found what a write empties with a scan for every path of lookups through the formulas (3,237 of them), each a temporary table
+// made and dropped in every transaction. rulebook-to-postgres v2026.12.25.2119 writes one scan for each lookup, in one table: 0.9 s at 9, 0.5 s at
+// 65, 0.7 s at 129 and 1.2 s at 257 after a change. notes/engines-and-reasoning.md says where to look if it comes back.
+//
 // Run: node --test testing/scale/scale.test.mjs          (SCALE_SIZES=9,65,129,257 is the default; the limit is 10 s times SPEED_FACTOR)
 //      SCALE_BIG=1 node --test testing/scale/scale.test.mjs   (the world of 1,025; a few minutes)
 import test from 'node:test';
