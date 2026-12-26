@@ -138,6 +138,9 @@ How the page says things, decided while looking at it at 1920 by 1080:
 - Headline lines that have one cause and are decided by the same differences are said together: the cause and what decides it once,
   the lines under it. Six lines of one election were six repetitions of "Decided by Tomas votes for June".
 - The four worlds stand under the two sides, beside the conclusions, so the whole of a small comparison is one screen.
+- The lines of one headline group stand as the page's columns do (2026-12-25): what holds in the first version on the left, what holds in the
+  second on the right. They were in the order of the classes' definitions, so a film read "Invoice: Waiting, in v3 only" left of "Invoice:
+  Ready, in v2 only" under columns v2 then v3. `compare-decides-in-the-pages-order`.
 - On the versions page every cell of what a version says is two lines, a longer one cut short and whole on hover: the rows stay as tall
   as each other (owner, 2026-12-11), which a list of kinds that wrapped did not.
 

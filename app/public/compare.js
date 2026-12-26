@@ -102,12 +102,15 @@
       const names = h.decidedBy.items.map((key) => itemName(items.get(key))).join(' · ');
       return `<span class="cmp-decided">${esc(T(h.decidedBy.how === 'alone' ? 'compare-decided-alone' : 'compare-decided-together', { items: names }))}</span>`;
     };
+    // (the lines of one group stand as the page's columns do: what holds in the first version, then what holds in the second; a line that holds in neither
+    // alone, a value that differs, after them. Among one side's lines the answer's own order is kept.)
+    const sideOrder = { a: 0, b: 1 }, inPageOrder = (group) => group.map((h, i) => [h, i]).sort(([x, i], [y, j]) => (sideOrder[x.holds] ?? 2) - (sideOrder[y.holds] ?? 2) || i - j).map(([h]) => h);
     // (lines that have one cause and are decided by the same differences are said together: the cause and what decides it once, the lines under it)
     const together = new Map();
     for (const h of R.headline) { const key = `${h.cause}|${JSON.stringify(h.decidedBy)}`; if (!together.has(key)) together.set(key, []); together.get(key).push(h); }
     const headline = `<section class="cmp-headline" id="headline"><h2>${esc(T('compare-headline-title'))}</h2>${R.headline.length
       ? [...together.values()].map((group) => `<div class="cmp-decides" data-cause="${esc(group[0].cause ?? 'unknown')}"><p class="cmp-why">${causeChip(group[0].cause)}${decided(group[0])}</p>
-          <ul class="cmp-lines heads">${group.map((h) => `<li class="cmp-line head" data-line="${esc(h.key)}" data-cause="${esc(h.cause ?? 'unknown')}"><span class="cmp-what">${esc(sentence(h))}</span>${chip(h.holds)}</li>`).join('')}</ul></div>`).join('')
+          <ul class="cmp-lines heads">${inPageOrder(group).map((h) => `<li class="cmp-line head" data-line="${esc(h.key)}" data-cause="${esc(h.cause ?? 'unknown')}"><span class="cmp-what">${esc(sentence(h))}</span>${chip(h.holds)}</li>`).join('')}</ul></div>`).join('')
       : `<p class="cmp-quiet">${esc(T('compare-headline-none'))}</p>`}</section>`;
 
     // the facts side and the rules side

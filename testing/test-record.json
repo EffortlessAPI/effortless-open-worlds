@@ -231,6 +231,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/compare-decides-in-the-pages-order.test.mjs": {
+   "green": true,
+   "seconds": 9,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/compare-houses.test.mjs": {
    "green": true,
    "seconds": 10,
