@@ -207,6 +207,10 @@ test('the line is one row of views with a + after the last: the + installs, the 
     await page.run(`document.querySelector('.line-view-menu [data-remove]').click()`);
     await page.until(`!(${tabs}).includes(${JSON.stringify(extra)}) && document.querySelector('#steps .step.here')`, 'removed, and on its neighbour');
     // Undo, from the header: the view comes back in the line.
+    // (once the header offers it. Removing a view goes to its neighbour's page, and that page draws its line of views before its header has asked what there
+    // is to undo: until then the button is disabled and says "Nothing to undo", and a click on it does nothing. The test clicked at once; here the header
+    // had usually answered by then, on GitHub's runner it had not, and the tab never came back: red every night until 2026-12-25.)
+    await page.until(`document.getElementById('undo') && !document.getElementById('undo').disabled`, 'the header offers Undo');
     await page.run(`document.getElementById('undo').click()`);
     await page.until(`(${tabs}).includes(${JSON.stringify(extra)})`, 'Undo: the tab is back');
     await shoot(page, 'line-after-undo.png');
