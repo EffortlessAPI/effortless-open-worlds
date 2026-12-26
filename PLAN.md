@@ -63,6 +63,14 @@ A line leaves this file when it is committed, pushed and green in `testing/test-
   world holds none of them and no page lists them: the export writes every row of the rulebook. The Garages export does the same.
   It goes with moving each domain's terms into its own namespace.
 - **A third picture**: the menu as a card for a projector, each pizza a line with the classes it earns.
+- **A world grows into a built-in world only** (`{ op: 'grow', into }`, `app/lib/grow.mjs`; 2026-12-26). A world file a person brings cannot be grown
+  into yet: the growth itself takes any two files, and the route reads its target from the rulebook's `WorldTemplates`.
+- **The Street's own gear does not offer a growth.** The offer is drawn by the world bar's gear (every other visualizer, and the Graph view). The
+  Street draws its gear itself, in its Ontology half.
+- **A growth is compared row by row.** Comparing two versions lists what a growth brought as its classes, kinds of fact and facts, with no line that
+  says the world grew into another.
+- **Pizza Bites has no oven of its own.** Twelve individuals are the film's cast, and an oven would be the thirteenth. The oven that holds so many
+  pizzas (`Oven`, `holds`, `FullOven`) is the shop's, and comes with growing.
 
 ## The HermiT validator (owner, 2026-12-24; built and reviewed by use: `notes/the-validator.md`)
 

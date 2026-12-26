@@ -819,6 +819,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/grow-world.test.mjs": {
+   "green": true,
+   "seconds": 14,
+   "pass": 6,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/hand-over-rolls-back-catalog.test.mjs": {
    "green": true,
    "seconds": 2,
@@ -1089,6 +1096,20 @@
    "green": true,
    "seconds": 23,
    "pass": 8,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/pizza-bites-engines-and-hermit.test.mjs": {
+   "green": true,
+   "seconds": 38,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/pizza-bites.test.mjs": {
+   "green": true,
+   "seconds": 20,
+   "pass": 5,
    "fail": 0,
    "skipped": 0
   },
