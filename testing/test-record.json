@@ -63,6 +63,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/brand-reads-on-every-band.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/build-says-when-it-did-not-run.test.mjs": {
    "green": true,
    "seconds": 0,

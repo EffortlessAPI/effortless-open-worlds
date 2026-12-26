@@ -151,7 +151,8 @@ body.world-open { margin: 0; height: 100vh; overflow: hidden; background: var(--
 /* Home on the front: the worlds of whoever is signed in, each a street of its own. */
 body.front .wrap { padding-top: 12px; }
 .front-band { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 18px; color: #fff; background: linear-gradient(100deg, #1d1670, #4534c4); }
-body.worlds a.front-brand, body.worlds a.front-brand b, body.worlds a.front-brand span { color: #fff; }
+/* (the name is white because of the band it stands on, on every page that draws the band: home, and the comparison of two versions, whose body is not .worlds) */
+header.front-band a.front-brand, header.front-band a.front-brand b, header.front-band a.front-brand span { color: #fff; }
 .front-brand { display: grid; text-decoration: none; line-height: 1.15; }
 .front-brand b { font-family: var(--display); font-size: 1.1rem; }
 .front-brand span { font-size: 0.74rem; opacity: 0.8; }
