@@ -44,6 +44,11 @@ A line leaves this file when it is committed, pushed and green in `testing/test-
   tool reads those shapes from a file when every filler is a named class. Still open: the Pizza file's own shape, where a filler is
   itself an expression (`hasTopping only (Cheese or Vegetable)`), a closure stated of a class and not of an individual, and
   `rdfs:subClassOf` of a restriction. The numbers in that folder's README were not measured again.
+- **A closure is not yet everywhere a fact is** (closures: `worlds/README.md`, "Classes the world works out"; 2026-12-25). It is
+  stated and taken back through `POST /api/world/edit` (`{ op: 'close' }`), the world file, the OWL file and the tables. Not yet:
+  comparing two versions says nothing of a closure stated in one and not in the other (`app/lib/compare.mjs` reports an individual
+  only when it is in one version alone); the conversation has no tool that states one; and only the Pizzeria draws one (the graph
+  beside a stop and the Board show what follows from it, and a broken one as a contradiction, and have no switch for it).
 - **Scale past 1,025 individuals in one ancestor line**: at 2,049 Postgres and the OWL rules take half a minute
   (`docs/checks.md`, Scale).
 
