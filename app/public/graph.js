@@ -1233,13 +1233,44 @@
     // The picks are the shared box's (./picks-box.js), the same the street's gear draws: the kinds of thing the world includes, the kinds of fact
     // it keeps, and in Advanced its rules and the classes it works out (owner, 2026-12-21: "the advanced version of the settings page has both the
     // settings AND the rules ... just one nice blue button"). Under them the setting a ticked pick reads, and Everyone leaves the world.
-    list.innerHTML = Picks.html(V) + settingsHtml();
+    list.innerHTML = growHtml() + Picks.html(V) + settingsHtml();
+    if (!list.hidden) askGrows();
     // Everyone leaves the world from here too (owner, 2026-12-18: "from the settings page as well as the add people pop up"): the same two-step ask as the plus's foot.
     const here = things().length;
     if (!here) gearLeaveArmed = false;
     if (here) list.insertAdjacentHTML('beforeend', gearLeaveArmed
       ? `<div class="join-foot armed"><span>${esc(T('leave-all-confirm', { count: here }))}</span><button type="button" class="small danger" id="props-leave-yes">${esc(T('leave-all-yes'))}</button><button type="button" class="small" id="props-leave-no">${esc(T('leave-all-cancel'))}</button></div>`
       : `<div class="join-foot"><a href="#" class="all-leave" id="props-leave-all" title="${esc(T('leave-all-title'))}">${esc(T('leave-all'))}</a></div>`);
+  }
+  // A world that can grow (owner, 2026-12-25: a small world grown into a bigger one of the same terms): the gear is the world's ontology, so the offer stands at
+  // its foot. Which worlds it can grow into is the world's own say (`growsInto` of GET /api/world, the world file's); what each would bring, or why it cannot,
+  // is the platform's answer (GET /api/world/grows), asked when the gear is open and the world has changed since. The gesture is one change,
+  // { op: 'grow', into }: Undo takes it back and Save keeps it. Nothing here knows a type of world or a term.
+  let GROWS = null, growsAt = null, growsAsked = false;
+  async function askGrows() {
+    if (!V.growsInto?.length || growsAsked || (GROWS && growsAt === `${V.boot}/${V.rowsAt}`)) return;
+    growsAsked = true;
+    const at = `${V.boot}/${V.rowsAt}`;
+    try { GROWS = (await api('GET', '/api/world/grows')).worlds; growsAt = at; } catch (e) { console.error(e); GROWS = null; say(e.message, true); return; } finally { growsAsked = false; }
+    renderProps();
+  }
+  function growHtml() {
+    if (!V.growsInto?.length || !GROWS) return '';
+    return GROWS.map((g) => `<div class="grow-box${g.refused ? ' refused' : ''}" data-grow-box="${esc(g.id)}"><b>${esc(T('grow-title'))}</b><p>${esc(T('grow-about', { world: g.label }))}</p>`
+      + (g.refused ? `<p class="grow-why">${esc(g.missing ? g.refused : `${T('grow-refused', { world: g.label })} ${g.refused}`)}</p>`
+        : g.nothing ? `<p class="grow-why">${esc(T('grow-nothing-left', { world: g.label }))}</p>`
+          : `<p class="grow-brings">${esc(T('grow-brings', g.brings))}</p><button type="button" class="grow-go" data-grow="${esc(g.id)}" title="${esc(T('grow-into-title', { world: g.label }))}">${esc(T('grow-into', { world: g.label }))}</button>`) + '</div>').join('');
+  }
+  async function grow(into) {
+    say('');
+    try {
+      const r = await api('POST', '/api/world/edit', { ops: [{ op: 'grow', into }] });
+      GROWS = null;
+      if (takes(r.view)) render();
+      await H.refresh();
+      if (WORLD) await loadVersions();
+      say(T('grow-done', { world: r.grown.into.name, ...r.grown }));
+    } catch (e) { console.error(e); say(e.message, true); await load(); }
   }
   let gearLeaveArmed = false;
   if (BARRED) {
@@ -1249,9 +1280,11 @@
       if (e.target.closest('#props-leave-all')) { e.preventDefault(); gearLeaveArmed = true; renderProps(); return; }
       if (e.target.closest('#props-leave-no')) { gearLeaveArmed = false; renderProps(); return; }
       if (e.target.closest('#props-leave-yes')) { gearLeaveArmed = false; renderProps(); everyoneLeaves(); return; }
+      const growTo = e.target.closest('#props-pop [data-grow]');
+      if (growTo) { growTo.disabled = true; grow(growTo.dataset.grow); return; }
       if (e.target.closest('#props-open')) {
         list.hidden = !list.hidden; open.setAttribute('aria-expanded', String(!list.hidden));
-        if (!list.hidden) placeGear(list, open);
+        if (!list.hidden) { placeGear(list, open); askGrows(); }
         return;
       }
       if (gearDragged) { gearDragged = false; return; }

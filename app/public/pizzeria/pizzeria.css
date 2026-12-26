@@ -75,6 +75,24 @@ main { position: relative; }
 .pizza.baking .plate::after { content: ''; position: absolute; inset: 6%; border-radius: 50%; box-shadow: 0 0 34px 6px rgb(255 120 30 / .45); pointer-events: none; animation: glow 1.8s ease-in-out infinite alternate; }
 @keyframes glow { from { opacity: .45; } to { opacity: 1; } }
 .no-base-says { position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); font-size: .72rem; color: #7a6a58; background: rgb(255 250 240 / .9); padding: 1px 8px; border-radius: 99px; border: 1px dashed #b9a88c; white-space: nowrap; }
+/* The rope crust: short slanted strands of dough laid round the edge, each over the one before. Open, the rope is paler and in pieces; closed, it is baked whole. */
+.pie .rope .strand { fill: #e6b56d; stroke: #a8702f; stroke-width: 1.1; }
+.pie .rope .strand-shine { fill: none; stroke: #fbe5b6; stroke-width: 1.7; stroke-linecap: round; opacity: .85; }
+.pie.closed .rope .strand { fill: #d8994b; stroke: #94601f; }
+.pie.closed .rope .strand-shine { stroke: #f4cf8e; }
+.pie:not(.closed) .rope .strand { fill: #f0d19b; stroke: #bd9257; }
+/* (the rope's two ends are the closure: loose with a gap between them while the crust is open, tied in a knot once it is closed) */
+.pie .rope .strand.loose { fill: #f6dcab; }
+.pie .rope .gap-hint { fill: none; stroke: #7d5a33; stroke-width: 1.8; stroke-dasharray: 2 5; stroke-linecap: round; opacity: .75; }
+.pie .rope .tie-here { fill: none; stroke: transparent; stroke-linecap: round; pointer-events: stroke; cursor: pointer; }
+.pie .rope .tie-here:hover { stroke: rgb(47 125 79 / .28); }
+.pie .rope .knot[data-crust] { cursor: pointer; }
+.pie .rope .knot .strand { fill: #cf8d3f; stroke: #8a561a; stroke-width: 1.2; }
+.pie .rope .knot:hover .strand { fill: #dba154; }
+.just-closed .pie .rope .strand { animation: rope-shut .9s ease both; }
+@keyframes rope-shut { 0% { fill: #fff2c9; stroke: #e2b06a; } 100% { } }
+.just-closed .pie .rope .knot-in { animation: tie .8s cubic-bezier(.2, 1.7, .4, 1) both; transform-box: fill-box; transform-origin: center; }
+@keyframes tie { 0% { scale: 2.4; opacity: 0; rotate: -50deg; } 60% { opacity: 1; } 100% { scale: 1; rotate: 0deg; } }
 .just-closed .pie .crust { animation: shut .9s ease both; }
 @keyframes shut { 0% { stroke: #fff2c9; stroke-width: 26; } 100% { } }
 .just-veg .badge.veg { animation: arrive .9s cubic-bezier(.2, 1.6, .4, 1) both; }
@@ -91,6 +109,23 @@ main { position: relative; }
 .crust-says { font-size: .78rem; color: var(--quiet); flex: 1 1 auto; cursor: help; }
 .crust-button { padding: 3px 10px; border-radius: 99px; border: 1.5px solid var(--crust-dark); background: #fff; font-size: .8rem; font-weight: 600; color: #6d4012; }
 .closure.is-open .crust-button { background: var(--crust); border-color: var(--crust-dark); color: #3d2408; }
+/* Whose pizza it is, and the time it is promised by: the guest's face, then where the pizza stands against its time (green on time, red late, amber waiting). */
+.ticket { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 5px 8px; border-radius: 10px; background: #f6ecd9; border: 1px solid #e0cfae; font-size: .8rem; }
+.ticket.on-time { background: var(--basil-soft); border-color: #9fcfb0; }
+.ticket.late { background: var(--clash-soft); border-color: #e3a39c; }
+.ticket.waiting { background: #fff3c4; border-color: #e3c766; }
+.for-guest { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.for-guest img, .for-guest .face { width: 24px; height: 24px; border-radius: 50%; display: block; flex: none; }
+.for-guest.concluded b { color: var(--follows); }
+.promise { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; flex: 1 1 auto; min-width: 0; }
+.promise > b { font-weight: 600; white-space: nowrap; }
+.promise-says { font-variant-numeric: tabular-nums; font-weight: 600; cursor: help; }
+.ticket.on-time .promise-says { color: #1f6a3f; } .ticket.late .promise-says { color: var(--clash); } .ticket.waiting .promise-says { color: #7a5600; cursor: default; }
+.badge.wrong { border: 1.5px solid var(--clash); background: var(--clash); color: #fff; }
+.badge.full { border: 1.5px solid #b5441c; background: #b5441c; color: #fff; }
+.pizza footer .twist { border-color: var(--crust-dark); color: #6d4012; }
+.pizza footer .twist.on { background: #f6e3c2; }
+.bake.off.full { color: #b5441c; } .bake.off.full button { border-color: #c9b594; color: var(--quiet); cursor: not-allowed; }
 .toppings { display: flex; flex-wrap: wrap; gap: 5px; }
 .none-yet { font-size: .78rem; color: var(--quiet); font-style: italic; }
 .ingredients { margin: 0; font-size: .76rem; color: var(--quiet); }
@@ -158,6 +193,19 @@ main { position: relative; }
 .mouth.lit { background: radial-gradient(120% 140% at 50% 110%, #ff8a2b 0%, #a3401a 45%, #2a1a12 85%); }
 .mouth .hint { margin: 0; color: #e8d3bd; text-align: center; }
 .chip.in-oven.on { border-color: #e2572b; } .chip.in-oven.done { border-color: var(--basil); }
+/* (an oven the world has: its picture and name, how many of the pizzas it holds are baking, the word for one with no room, and one more or fewer at once) */
+.oven-room { position: relative; display: grid; gap: 6px; }
+.oven-room + .oven-room, .oven-room + .mouth { margin-top: 10px; }
+.oven-room h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: .9rem; }
+.oven-room h3 img, .oven-room h3 .face { width: 30px; height: 30px; border-radius: 8px; display: block; flex: none; }
+.oven-room h3 > b { flex: 1 1 auto; min-width: 0; }
+.oven-room .room { font-size: .8rem; font-weight: 600; color: #5c4c3a; font-variant-numeric: tabular-nums; cursor: help; white-space: nowrap; }
+.oven-room.full .room { color: #b5441c; }
+.oven-room.picked h3 > b, .oven-room.lit h3 > b { color: var(--tomato); }
+.holds-step { display: inline-flex; gap: 3px; }
+.holds-step button { width: 24px; height: 24px; border-radius: 50%; border: 1px solid #c9b594; background: #fff; line-height: 1; padding: 0; font-weight: 700; }
+.holds-step button:disabled { opacity: .4; cursor: default; }
+.chip.guest img { border-radius: 50%; }
 
 /* ---------------------------------------------------------------- what cannot be */
 .clashes { margin: 0 0 12px; padding: 10px 14px; border-radius: 14px; border: 2px solid var(--clash); background: var(--clash-soft); color: #7d1020; }

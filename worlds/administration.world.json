@@ -1184,6 +1184,38 @@
       }
     },
     {
+      "id": "RopeCrust",
+      "label": "Rope crust",
+      "name": "Rope crust",
+      "portrait": {
+        "emoji": "🪢"
+      }
+    },
+    {
+      "id": "TableGuests",
+      "label": "Table guests",
+      "name": "Table guests",
+      "portrait": {
+        "emoji": "🧑"
+      }
+    },
+    {
+      "id": "PromisedTime",
+      "label": "Promised time",
+      "name": "Promised time",
+      "portrait": {
+        "emoji": "⏰"
+      }
+    },
+    {
+      "id": "OvenRoom",
+      "label": "Oven room",
+      "name": "Oven room",
+      "portrait": {
+        "emoji": "♨️"
+      }
+    },
+    {
       "id": "Clashes",
       "label": "Clashes",
       "name": "Clashes",
@@ -6916,6 +6948,246 @@
       "Widget"
     ],
     [
+      "OvenRoom",
+      "isA",
+      "Widget"
+    ],
+    [
+      "OvenRoom",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#Oven"
+    ],
+    [
+      "OvenRoom",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#bakes"
+    ],
+    [
+      "OvenRoom",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#holds"
+    ],
+    [
+      "OvenRoom",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#piesBaking"
+    ],
+    [
+      "OvenRoom",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#FullOven"
+    ],
+    [
+      "OvenRoom",
+      "binds",
+      "oven=Oven"
+    ],
+    [
+      "OvenRoom",
+      "binds",
+      "bakes=bakes"
+    ],
+    [
+      "OvenRoom",
+      "binds",
+      "holds=holds"
+    ],
+    [
+      "OvenRoom",
+      "binds",
+      "count=piesBaking"
+    ],
+    [
+      "OvenRoom",
+      "binds",
+      "full=FullOven"
+    ],
+    [
+      "PromisedTime",
+      "isA",
+      "Widget"
+    ],
+    [
+      "PromisedTime",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#promisedBy"
+    ],
+    [
+      "PromisedTime",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#secondsLate"
+    ],
+    [
+      "PromisedTime",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#OnTimePizza"
+    ],
+    [
+      "PromisedTime",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#LatePizza"
+    ],
+    [
+      "PromisedTime",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#mustGoInBy"
+    ],
+    [
+      "PromisedTime",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#secondsPastStart"
+    ],
+    [
+      "PromisedTime",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#PastItsStart"
+    ],
+    [
+      "PromisedTime",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#TooLatePizza"
+    ],
+    [
+      "PromisedTime",
+      "binds",
+      "promised=promisedBy"
+    ],
+    [
+      "PromisedTime",
+      "binds",
+      "secondsLate=secondsLate"
+    ],
+    [
+      "PromisedTime",
+      "binds",
+      "onTime=OnTimePizza"
+    ],
+    [
+      "PromisedTime",
+      "binds",
+      "late=LatePizza"
+    ],
+    [
+      "PromisedTime",
+      "binds",
+      "goInBy=mustGoInBy"
+    ],
+    [
+      "PromisedTime",
+      "binds",
+      "secondsPastStart=secondsPastStart"
+    ],
+    [
+      "PromisedTime",
+      "binds",
+      "pastStart=PastItsStart"
+    ],
+    [
+      "PromisedTime",
+      "binds",
+      "tooLate=TooLatePizza"
+    ],
+    [
+      "PromisedTime",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#isReadyOnTime"
+    ],
+    [
+      "PromisedTime",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#isReadyLate"
+    ],
+    [
+      "PromisedTime",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#hasMissedItsStart"
+    ],
+    [
+      "PromisedTime",
+      "binds",
+      "isOnTime=isReadyOnTime"
+    ],
+    [
+      "PromisedTime",
+      "binds",
+      "isLate=isReadyLate"
+    ],
+    [
+      "PromisedTime",
+      "binds",
+      "missedStart=hasMissedItsStart"
+    ],
+    [
+      "TableGuests",
+      "isA",
+      "Widget"
+    ],
+    [
+      "TableGuests",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#isFor"
+    ],
+    [
+      "TableGuests",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#Guest"
+    ],
+    [
+      "TableGuests",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#VegetarianGuest"
+    ],
+    [
+      "TableGuests",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#WrongForItsGuest"
+    ],
+    [
+      "TableGuests",
+      "binds",
+      "for=isFor"
+    ],
+    [
+      "TableGuests",
+      "binds",
+      "guest=Guest"
+    ],
+    [
+      "TableGuests",
+      "binds",
+      "vegetarian=VegetarianGuest"
+    ],
+    [
+      "TableGuests",
+      "binds",
+      "wrong=WrongForItsGuest"
+    ],
+    [
+      "RopeCrust",
+      "isA",
+      "Widget"
+    ],
+    [
+      "RopeCrust",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#RoccosPizza"
+    ],
+    [
+      "RopeCrust",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#crustEdge"
+    ],
+    [
+      "RopeCrust",
+      "binds",
+      "rope=RoccosPizza"
+    ],
+    [
+      "RopeCrust",
+      "binds",
+      "edge=crustEdge"
+    ],
+    [
       "Pizzeria",
       "implements",
       "PizzaPie"
@@ -6964,6 +7236,26 @@
       "Pizzeria",
       "implements",
       "ColdCase"
+    ],
+    [
+      "Pizzeria",
+      "implements",
+      "RopeCrust"
+    ],
+    [
+      "Pizzeria",
+      "implements",
+      "TableGuests"
+    ],
+    [
+      "Pizzeria",
+      "implements",
+      "PromisedTime"
+    ],
+    [
+      "Pizzeria",
+      "implements",
+      "OvenRoom"
     ],
     [
       "Pizzeria",
@@ -7034,6 +7326,26 @@
       "PizzaLessons",
       "uses",
       "ColdCase"
+    ],
+    [
+      "PizzaLessons",
+      "uses",
+      "OvenRoom"
+    ],
+    [
+      "PizzaLessons",
+      "uses",
+      "PromisedTime"
+    ],
+    [
+      "PizzaLessons",
+      "uses",
+      "TableGuests"
+    ],
+    [
+      "PizzaLessons",
+      "uses",
+      "RopeCrust"
     ],
     [
       "PizzaLessons",

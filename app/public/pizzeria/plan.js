@@ -22,9 +22,19 @@
 //   IngredientList  everything in a pizza (ingredient): its base and its toppings, and whatever those are made of; and from the other end, what a
 //                 topping or a base is an ingredient of (ingredientOf)
 //   ColdCase      whatever is ice cream (dessert): it stands in the cold case, and a topping can be dropped on it
+//   RopeCrust     the crust's edge twisted like a rope: drawn on a pizza the world says is of the class `rope` (a class the world works out, over the value
+//                 `edge`); what a person states to make a pizza one is that class's own definition (its property and its value), read from the world
+//   TableGuests   who a pizza is for (for), the guests (guest) at the table with the pizza that is theirs, the ones who are vegetarian (vegetarian), and
+//                 the class of a pizza that is wrong for its guest (wrong)
+//   PromisedTime  the time a pizza is promised by (promised), the seconds it is ready after it (secondsLate) and the two classes that say which side of
+//                 it the pizza comes out (onTime, late, over the two values isOnTime and isLate); and, of a pizza not in the oven, the last moment it can
+//                 go in (goInBy), the seconds past it (secondsPastStart), the value that says the moment has gone (missedStart) and the classes the world
+//                 works out from it (pastStart, tooLate)
+//   OvenRoom      the ovens (oven), the pizzas each bakes (bakes), how many it holds at once (holds), how many are baking in it now (count) and the
+//                 class of an oven that is full (full)
 //   Clashes       the contradictions the world found (its checks): drawn on whoever they are about; and the classes the world says nothing can be
 //
-// Each individual is drawn as ONE thing, the first of: pizza, base, topping, spiciness level, country, dessert. Whatever is none of them is carried: kept
+// Each individual is drawn as ONE thing, the first of: pizza, base, topping, spiciness level, country, dessert, guest, oven. Whatever is none of them is carried: kept
 // in the world as it is, listed at the side, never drawn as something it is not. A kind of fact no widget reads is carried too.
 export function pizzeriaPlan(view, bindings) {
   const term = (widget, role) => {
@@ -45,6 +55,10 @@ export function pizzeriaPlan(view, bindings) {
     oven: roles('PizzaOven', ['wentIn', 'minutes', 'readyAt', 'secondsLeft', 'isBaking', 'isBaked', 'baking', 'baked']),
     ingredients: roles('IngredientList', ['ingredient', 'ingredientOf']),
     cold: roles('ColdCase', ['dessert']),
+    rope: roles('RopeCrust', ['rope', 'edge']),
+    guests: roles('TableGuests', ['guest', 'for', 'vegetarian', 'wrong']),
+    promise: roles('PromisedTime', ['promised', 'secondsLate', 'isOnTime', 'isLate', 'onTime', 'late', 'goInBy', 'secondsPastStart', 'missedStart', 'pastStart', 'tooLate']),
+    room: roles('OvenRoom', ['oven', 'bakes', 'holds', 'count', 'full']),
     clashes: bindings?.Clashes ? {} : null,
   };
   for (const key of ['individuals', 'isA', 'links', 'values']) if (!Array.isArray(view?.[key])) throw new Error(`The world's answer has no list of ${key}`);
@@ -87,6 +101,7 @@ export function pizzeriaPlan(view, bindings) {
   const clashes = [...new Set([...clashesOf.values()].flat())];
 
   const pizzaIds = claim(W.pie.pizza), baseIds = claim(W.crust.baseKind), toppingIds = [...claim(W.pie.toppingKind), ...claim(W.tray.topping)], levelIds = claim(W.spice.level), countryIds = claim(W.origin.country), dessertIds = claim(W.cold.dessert);
+  const guestIds = claim(W.guests.guest), ovenIds = claim(W.room.oven);
   const among = (ids) => (x) => ids.includes(x);
 
   // A spiciness level, and the levels in order of their heat (a level with no heat stated comes last, in the world's own order).
@@ -115,8 +130,10 @@ export function pizzeriaPlan(view, bindings) {
   const countries = countryIds.map((id) => ({ ...face(id), of: [] }));
 
   // The classes the world works out, each a badge on whoever is in it: the ones another widget draws in its own way (the oven's, the closure's) are that widget's.
-  const drawnElsewhere = new Set([W.oven.baking, W.oven.baked, W.closure.vegetarian, W.closure.nonVegetarian, W.closure.vegetarianTopping, W.spice.spicy].filter(Boolean));
-  const markOf = new Map(['cheesy', 'meaty', 'spicy', 'interesting', 'italian'].map((r) => [W.badges[r], r]).filter(([c]) => c));
+  const drawnElsewhere = new Set([W.oven.baking, W.oven.baked, W.closure.vegetarian, W.closure.nonVegetarian, W.closure.vegetarianTopping, W.spice.spicy,
+    W.guests.wrong, W.promise.onTime, W.promise.late, W.promise.pastStart, W.promise.tooLate, W.room.full].filter(Boolean));
+  // (the rope crust's class is a badge like any other, with the mark of the rope: the crust is drawn from the same line of the world's answer)
+  const markOf = new Map([...['cheesy', 'meaty', 'spicy', 'interesting', 'italian'].map((r) => [W.badges[r], r]), [W.rope.rope, 'rope']].filter(([c]) => c));
   const badgesOf = (id) => (W.badges.pizza ? [...(memberships.get(id)?.values() ?? [])].filter((m) => definitions.has(m.class) && !drawnElsewhere.has(m.class))
     .sort((a, b) => (definitions.get(a.class).SortOrder ?? 0) - (definitions.get(b.class).SortOrder ?? 0))
     .map((m) => ({ class: m.class, label: m.words || classLabel(m.class), mark: markOf.get(m.class) ?? null, meaning: definitions.get(m.class).Meaning ?? '', at: cellOf(m) })) : []);
@@ -126,6 +143,15 @@ export function pizzeriaPlan(view, bindings) {
   // The classes nothing can be (a kind of two classes that share no member): the world's own finding, with the pairs that make it so.
   const impossible = W.clashes ? (view.unsatisfiable ?? []).map((u) => ({ class: u.class, label: classLabel(u.class), because: (u.because ?? []).map((pair) => pair.map((c) => ({ id: c, label: classLabel(c) }))),
     at: u.at?.table && u.at?.field ? { table: u.at.table, field: u.at.field, key: u.at.key } : null })) : [];
+  // What makes a pizza one with a rope crust is the definition of the class the catalog binds: the value it names of the property it names. A world whose
+  // definition says anything else (or none) has no such gesture, and the rope is still drawn on whoever the world says is of the class.
+  const ropeSays = (() => { const d = definitions.get(W.rope.rope); return d && d.OnProperty && d.OnProperty === W.rope.edge && d.HasValue != null && d.HasValue !== '' ? { property: d.OnProperty, value: String(d.HasValue) } : null; })();
+  const said = (line) => (line ? { label: line.words || classLabel(line.class), meaning: definitions.get(line.class)?.Meaning ?? '', at: cellOf(line) } : null);
+  const atOf = (v) => (v?.at?.field ? { table: v.at.table, field: v.at.field, key: v.at.key } : null);
+  // The ovens: what each holds at once, how many are baking in it now and whether it is full, each the world's own value or class; and the pizzas it bakes.
+  const ovens = ovenIds.map((id) => ({ ...face(id), holds: number(W.room.holds, id), count: number(W.room.count, id), countAt: atOf(valueOf(W.room.count, id)), full: said(lineOf(id, W.room.full)),
+    bakes: linksOf(W.room.bakes, id).filter((l) => pizzaIds.includes(l.object)).map((l) => ({ id: l.object, stated: l.stated === true })), clashes: clashesOf.get(id) ?? [] }));
+  const guests = guestIds.map((id) => ({ ...face(id), vegetarian: said(lineOf(id, W.guests.vegetarian)), pizzas: [], clashes: clashesOf.get(id) ?? [] }));
   const pizzas = pizzaIds.map((id) => {
     const on = linksOf(W.pie.topping, id).filter((l) => toppingById.has(l.object)).map((l) => ({ id: l.object, stated: l.stated === true }));
     const stands = linksOf(W.crust.base, id).filter((l) => baseById.has(l.object)).map((l) => ({ id: l.object, stated: l.stated === true }));
@@ -133,6 +159,9 @@ export function pizzeriaPlan(view, bindings) {
     for (const c of from) countries.find((x) => x.id === c.id).of.push(id);
     const veg = lineOf(id, W.closure.vegetarian), nonVeg = lineOf(id, W.closure.nonVegetarian);
     const wentIn = text(W.oven.wentIn, id);
+    const forWhom = linksOf(W.guests.for, id).filter((l) => guestIds.includes(l.object)).map((l) => ({ id: l.object, stated: l.stated === true }));
+    for (const g of forWhom) guests.find((x) => x.id === g.id).pizzas.push(id);
+    const ropeLine = lineOf(id, W.rope.rope), promisedBy = text(W.promise.promised, id);
     return { ...face(id), toppings: on, bases: stands, base: stands.length ? baseById.get(stands[stands.length - 1].id).kind : null, from,
       // (the closure, as the world says it: its toppings are all stated or they are not; and the two classes that turn on it, each only when the world says so)
       closed: W.closure.closes ? closedOf.has(id) : null,
@@ -142,6 +171,14 @@ export function pizzeriaPlan(view, bindings) {
       // (baking, on the world's clock: the world's own values and classes; null where the world says nothing)
       oven: W.oven.wentIn ? { wentIn, readyAt: text(W.oven.readyAt, id), secondsLeft: number(W.oven.secondsLeft, id), baking: is(id, W.oven.baking), baked: is(id, W.oven.baked) } : null,
       ingredients: W.ingredients.ingredient ? linksOf(W.ingredients.ingredient, id).map((l) => ({ id: l.object, label: who.get(l.object)?.label ?? l.object, stated: l.stated === true })) : [],
+      // (the rope crust: the world says the pizza is of the class, and whether the fact that makes it one is stated of it)
+      rope: !!ropeLine, ropeStated: !!ropeSays && view.values.some((v) => v.property === ropeSays.property && v.individual === id && String(v.value) === ropeSays.value),
+      // (whose it is, and whether the world calls it wrong for them)
+      for: forWhom, wrong: said(lineOf(id, W.guests.wrong)),
+      // (the time it is promised by, and where it stands against it: every part the world's own value or class, null where the world says nothing)
+      promise: W.promise.promised && promisedBy ? { by: promisedBy, secondsLate: number(W.promise.secondsLate, id), lateAt: atOf(valueOf(W.promise.secondsLate, id)), onTime: said(lineOf(id, W.promise.onTime)), late: said(lineOf(id, W.promise.late)),
+        goInBy: text(W.promise.goInBy, id), secondsPastStart: number(W.promise.secondsPastStart, id), tooLate: said(lineOf(id, W.promise.tooLate)) } : null,
+      bakedIn: ovens.filter((o) => o.bakes.some((b) => b.id === id)).map((o) => o.id),
       alsoDessert: is(id, W.cold.dessert), clashes: clashesOf.get(id) ?? [] };
   });
   const desserts = dessertIds.map((id) => ({ ...face(id), clashes: clashesOf.get(id) ?? [] }));
@@ -154,8 +191,8 @@ export function pizzeriaPlan(view, bindings) {
     const k = kinds.get(f.property) ?? { property: f.property, words: f.words || f.property, count: 0 };
     k.count += 1; kinds.set(f.property, k);
   }
-  return { clock: view.clock ?? null, terms: W, pizzas, bases, toppings, tubs, levels, countries, desserts, clashes, impossible, carried, carriedKinds: [...kinds.values()],
-    none: !pizzas.length && !bases.length && !toppings.length && !levels.length && !countries.length && !desserts.length, drawn: [...taken] };
+  return { clock: view.clock ?? null, terms: W, pizzas, bases, toppings, tubs, levels, countries, desserts, guests, ovens, ropeSays, clashes, impossible, carried, carriedKinds: [...kinds.values()],
+    none: !pizzas.length && !bases.length && !toppings.length && !levels.length && !countries.length && !desserts.length && !guests.length && !ovens.length, drawn: [...taken] };
 }
 
 // A number from a word, so a pizza's pieces lie where they lay the last time it was drawn, and differently from its neighbour's.
@@ -181,5 +218,18 @@ export function scatter(pizza, toppings, { r = 70, gap = 21, per = (n) => (n <= 
       out.push({ topping: t, x: Math.round(best.x * 10) / 10, y: Math.round(best.y * 10) / 10, turn: Math.round(rnd() * 360), order: k });
     }
   });
+  return out;
+}
+
+// The crust's edge twisted like a rope, as the strands a drawing lays round a pizza: `mid` the middle of the crust, `width` its width. Each strand is short
+// and slanted and lies over the one before it: { x, y, turn, length, thick }, in the order they are laid. The rope has two ends: it starts on one side of a
+// gap (`gapAt`, its middle, and `gap`, how wide, in degrees) and goes once round to the other side, evenly. Pure, so a test can hold it.
+export function ropeStrands(mid, width, { gapAt = 0, gap = 0, slant = 42 } = {}) {
+  const sweep = 360 - gap, step = width * 0.8, n = Math.max(12, Math.round(((2 * Math.PI * mid) * (sweep / 360)) / step)), sin = Math.sin((slant * Math.PI) / 180);
+  const length = width / sin, thick = (((2 * Math.PI * mid) * (sweep / 360)) / n) * sin * 1.34, out = [];
+  for (let k = 0; k < n; k++) {
+    const deg = gapAt + gap / 2 + ((k + 0.5) / n) * sweep, a = (deg * Math.PI) / 180;
+    out.push({ k, x: Math.round(Math.cos(a) * mid * 10) / 10, y: Math.round(Math.sin(a) * mid * 10) / 10, turn: Math.round(deg + 90 - slant), length: Math.round(length * 10) / 10, thick: Math.round(thick * 10) / 10 });
+  }
   return out;
 }

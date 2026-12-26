@@ -1,12 +1,14 @@
 // The world's tables as the request's engine computes them, the world as a page asks about it, and a change to the world, said
 // as what it is (POST /api/world/edit: changeWorld).
 import { syncCandidates } from '../lib/candidates.mjs';
-import { dropOrphans } from '../lib/layworld.mjs';
-import { closedProperties } from '../lib/worldfile.mjs';
-import { ws, explainer, tables, tablesEngine, engineOf, engineIdOf, worldTexts, metaList, worldRow } from '../core/rows.mjs';
+import { dropOrphans, layWorldInto, worldTables } from '../lib/layworld.mjs';
+import { closedProperties, worldFile, worldRows as rowsOfWorldFile } from '../lib/worldfile.mjs';
+import { grown, growthCounts, bringsNothing, GrowError } from '../lib/grow.mjs';
+import { HUB } from '../core/env.mjs';
+import { ws, engines, explainer, tables, tablesEngine, engineOf, engineIdOf, worldTexts, metaList, worldRow, fill } from '../core/rows.mjs';
 import { route, write, takeFiles, worldNow } from '../core/state.mjs';
 import { rowAdd, rowChange } from './admin.mjs';
-import { changeViews, bringPortrait } from './views.mjs';
+import { changeViews, bringPortrait, builtIns } from './views.mjs';
 
 // A change to the world, said as what it is: a fact stated or taken back, a rule or a kind of fact switched, a value of the one
 // world row set. Each is the stored rulebook's own operation (the ones her page's Add fact form and rule switches use), all of
@@ -19,6 +21,7 @@ import { changeViews, bringPortrait } from './views.mjs';
 //   { op: 'join', label, portrait? }    { op: 'leave', id }    { op: 'rename', id, label }    { op: 'portrait', id, portrait }
 //   { op: 'clock', running?, speed?, at?, by? }    the world's clock run or stopped, sped up or slowed, set to the instant `at`, or wound on (or back) by `by` seconds
 //   { op: 'derive', label, formula, datatype?, of? }    a value worked out by a formula in the ontology's own names (worlds/README.md)
+//   { op: 'grow', into }        the world grown into a bigger built-in world of the same terms (lib/grow.mjs; a change of its own)
 // What a page may set on the world row is what rows say it may: a street feature's switch, a defined class's switch and the
 // setting it reads, and the street's own settings (__meta__ street-settings).
 const settable = () => new Set([...ws.rows('StreetFeatures').map((r) => r.SwitchField), ...ws.rows('ClassDefinitions').flatMap((r) => [r.SwitchField, r.MinCountFrom ? String(r.MinCountFrom).split('.').pop() : null]),
@@ -35,9 +38,61 @@ function sameValue(a, b, datatype) {
   if (datatype === 'xsd:boolean') return String(a).toLowerCase() === String(b).toLowerCase();
   return String(a) === String(b);
 }
+// A world grown into a bigger one (owner, 2026-12-25: "start with the Pizza-Bites world that doesn't have everything, build a bunch of pizzas and facts, and
+// then upgrade them to the bigger world"). Which worlds a world can grow into is the world's own say (its file's `growsInto`, held in __meta__
+// world-grows-into: a part of the saved world); what growing means is lib/grow.mjs, over the two worlds as the files they are, and nothing here knows a
+// type of world or a term. The world as it stands (unsaved changes and all) is read as its file by the one mapping, grown, and laid again over this build:
+// one write, so Undo takes all of it back and a Save keeps it. A term the two worlds do not say the same of refuses the whole change, by name.
+const growTarget = (into) => {
+  const target = builtIns().find((t) => t.id === String(into));
+  if (!target) throw new Error(`There is no built-in world ${JSON.stringify(into)} to grow into (the built-in worlds are ${builtIns().map((t) => t.id).join(', ')})`);
+  if (target.isRandom) throw new Error(`${target.label} begins differently each time: a world grows into a world that is written down`);
+  return target;
+};
+// (whether a kind of fact of the platform's own, which no world file brings, has one current value)
+const oneValue = (id) => ws.get('Properties', id)?.HasOneCurrentValue === true;
+const growthInto = (target) => grown(worldFile(ws), target.read(), { single: oneValue });
+// The worlds this one says it can grow into, each with what it would bring, or why it cannot (the gear's foot asks: GET /api/world/grows).
+function growsNow() {
+  const named = JSON.parse(ws.get('__meta__', 'world-grows-into')?.JsonValue ?? '[]');
+  return named.map((id) => {
+    const target = builtIns().find((t) => t.id === id);
+    if (!target) return { id, label: id, missing: true, refused: fill(explainer.text('grow-missing'), { world: id }) };
+    try {
+      const { brought } = growthInto(target);
+      return { id, label: target.label, description: target.description, brings: growthCounts(brought), nothing: bringsNothing(brought) };
+    } catch (e) {
+      if (!(e instanceof GrowError)) throw e;
+      return { id, label: target.label, description: target.description, refused: e.message, differences: e.differences };
+    }
+  });
+}
+function growWorld(into) {
+  const target = growTarget(into);
+  const { file, brought } = growthInto(target);
+  if (bringsNothing(brought)) throw new Error(fill(explainer.text('grow-nothing'), { world: target.label }));
+  // (who said each fact, and how it is listed, is no part of a world file: every fact this world held keeps its own)
+  const KEPT = ['IsListed', 'IsBuiltIn', 'IsDetail'];
+  const was = new Map(ws.rows('Statements').filter((r) => r.IsStated).map((r) => [r.StatementId, Object.fromEntries(KEPT.map((f) => [f, r[f]]))]));
+  const rows = rowsOfWorldFile(file, HUB);
+  layWorldInto(ws, Object.fromEntries([...worldTables(ws), 'ClassDefinitions', '__meta__'].map((name) => [name, { data: rows[name] }])));
+  for (const [id, kept] of was) {
+    const now = ws.get('Statements', id);
+    if (!now || !now.IsStated) throw new Error(`Growing into ${target.label} would lose the stated fact ${id}`);
+    if (KEPT.some((f) => now[f] !== kept[f])) ws.patch('Statements', id, kept);
+  }
+  engines.forgetSchema();
+  return { into: brought.into, ...growthCounts(brought), switchedOn: brought.rules };
+}
+
 async function changeWorld(req, ops) {
   const engine = engineOf(req);
   if (!Array.isArray(ops) || !ops.length) throw new Error('Send the changes as a list of { op, ... }');
+  // A world grows in a change of its own: the whole world is laid again, so nothing else is said in the same breath.
+  if (ops.some((op) => op?.op === 'grow')) {
+    if (ops.length !== 1) throw new Error('A world grows in a change of its own: send { op: \'grow\', into } alone');
+    return { grown: growWorld(ops[0].into) };
+  }
   const next = await explainer.nextNumbers(engine);
   const spaced = (id) => String(id).replace(/([a-z0-9])([A-Z])/g, '$1 $2');       // a portrait's id as a name (BremenHigh: Bremen High)
   const unwornPortrait = (typed) => {
@@ -244,11 +299,12 @@ async function changeWorld(req, ops) {
       // Whoever leaves takes the rows that name them (explainer.removeThings), and the candidate rows follow the cast.
       explainer.removeThings([individual(op.id)]);
       next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
-    } else throw new Error(`Unknown change ${JSON.stringify(op.op)}: it is state, unstate, close, rule, property, set, clock, derive, join, class, rename, portrait, picture, home, leave, or add, change, remove (a row of one of the ontology's tables)`);
+    } else throw new Error(`Unknown change ${JSON.stringify(op.op)}: it is state, unstate, close, rule, property, set, clock, derive, grow, join, class, rename, portrait, picture, home, leave, or add, change, remove (a row of one of the ontology's tables)`);
   }
   // The candidate rows follow what is stated now (candidates.mjs: none for a fact a stated fact rules out, a house as somebody's parent; they come back when
   // that fact is taken back).
   next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
+  return {};
 }
 
 export function mount(app) {
@@ -270,7 +326,10 @@ app.post('/api/tables/conformance', route((req) => tablesEngine.compare(engineOf
 app.get('/api/world', route(async (req) => { await takeFiles(engineOf(req)); return worldNow(req); }));
 // The world's clock alone (what the clock on every page's band reads every few seconds): the engine's WorldNow at the instant `at`, and the clock's fields.
 app.get('/api/world/clock', route(async (req) => ({ clock: (await tablesEngine.facts(engineOf(req), engineIdOf(req))).clock })));
-app.post('/api/world/edit', route((req) => write(async () => { await changeWorld(req, req.body?.ops); return { view: await worldNow(req) }; })));
+// (what the change itself has to say comes back beside the world: a growth says what it brought)
+app.post('/api/world/edit', route((req) => write(async () => { const said = await changeWorld(req, req.body?.ops); return { ...said, view: await worldNow(req) }; })));
+// The worlds this one can grow into, with what each would bring (the gear's foot).
+app.get('/api/world/grows', route(async () => ({ worlds: growsNow() })));
 }
 
 export { changeWorld, railOf };

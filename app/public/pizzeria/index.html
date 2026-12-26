@@ -15,7 +15,7 @@
      /api/world). WHICH classes and kinds of fact it draws are the catalog's (GET /api/visualizers/Pizzeria: its widgets and the terms each binds); plan.js
      reads the world's answer into a plan and pizzeria.js draws it. It states nothing by itself. Every gesture is one change of the world, said as the fact
      it is (POST /api/world/edit): a topping dropped on a pizza, a base, a country, a spiciness level, a crust closed (these are all its toppings), a pizza
-     put in the oven. A pizza is drawn vegetarian only when the world says so, and the world says so only once its crust is closed. Every word the page
+     put in the oven, a guest whose pizza it is, a crust twisted like a rope. A pizza is drawn vegetarian only when the world says so, and the world says so only once its crust is closed. Every word the page
      shows is a WorldTexts row (pizzeria-*). -->
 <body>
 <header class="top">
@@ -35,6 +35,8 @@
     </section>
     <div class="side">
       <section id="oven" class="panel oven" data-drop="oven" hidden></section>
+      <!-- (the guests are dragged onto a pizza to say whose it is, so they stand near the counter too) -->
+      <section id="table" class="panel shelf" hidden></section>
       <!-- (the bases and the countries are dragged onto a pizza, so they stand near the counter; the spiciness levels onto a topping, so they stand over the toppings) -->
       <section id="bases" class="panel shelf" hidden></section>
       <section id="countries" class="panel shelf" hidden></section>

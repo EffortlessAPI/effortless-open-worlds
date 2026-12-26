@@ -136,6 +136,14 @@ html.framed-graph .rulebox { display: none; }
 .join-new-form { display: flex; gap: 6px; margin: 8px 0 2px; }
 .join-new-form input { flex: 1; min-width: 0; padding: 5px 8px; border: 1px solid #b8c2cc; border-radius: 8px; font: inherit; }
 .join-new-form button { padding: 4px 10px; border-radius: 8px; }
+/* A world that can grow (graph.js growHtml): at the foot of the gear, what the bigger world would bring and the one button that brings it. */
+.grow-box { margin: 2px 0 10px; padding: 9px 10px 10px; border: 1.5px solid #0d7d6c; border-radius: 10px; background: #eef8f6; font-size: 0.8rem; text-align: left; }
+.grow-box b { display: block; font-size: 0.86rem; }
+.grow-box p { margin: 4px 0 0; }
+.grow-box .grow-brings { font-variant-numeric: tabular-nums; color: #0a5c50; font-weight: 600; }
+.grow-box .grow-go { margin-top: 8px; width: 100%; padding: 6px 10px; border: 0; border-radius: 8px; background: #0d7d6c; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.grow-box .grow-go:hover { background: #0a6a5c; } .grow-box .grow-go:disabled { opacity: .6; cursor: progress; }
+.grow-box.refused { border-color: #b3261e; background: #fde7e4; } .grow-box.refused .grow-why { color: #7d1020; }
 .join-foot { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 0.8rem; }
 .join-foot .all-leave { color: var(--quiet); }
 .join-foot.armed span { margin-right: auto; font-weight: 600; }

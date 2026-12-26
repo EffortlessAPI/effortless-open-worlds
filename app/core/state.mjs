@@ -570,6 +570,8 @@ async function worldNow(req) {
     engine: facts.by, ms: facts.ms,
     // (each engine's name as the pages show it: what a page says while one of them computes the world, computing.js)
     engineLabels: Object.fromEntries(ws.rows('Engines').map((e) => [e.EngineId, explainer.text(`engine-short-${e.EngineId}`)])),
+    // (the worlds this one says it can grow into, by id: its file's growsInto, __meta__ world-grows-into; what each would bring is GET /api/world/grows)
+    growsInto: JSON.parse(ws.get('__meta__', 'world-grows-into')?.JsonValue ?? '[]'),
     unsaved: ws.changes().total, conflict: conflict(), version: ws.rulebookVersion(), hash: contentHash(ws.hub, ws.saved),
     // (which rows this answer was computed from, and in which run of the app they were counted: a page that asks twice draws the later of the two answers, never one older than it drew)
     rowsAt, boot: BOOT,

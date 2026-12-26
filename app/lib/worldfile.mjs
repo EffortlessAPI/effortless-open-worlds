@@ -30,7 +30,7 @@ const fromXsd = Object.fromEntries(Object.entries(XSD).map(([k, v]) => [v, k]));
 const NOT_SETTINGS = ['Label', 'WorldId', 'WorldDescription', 'WorldSource', 'WorldType', 'LiteralQuote', 'LiteralTypeMarker', 'BuiltInSourceText', 'UserSourceText', 'NoConclusionsText', 'Rounds'];
 // The types of world (the rulebook's __meta__ type-namespaces gives each its namespace, and the catalog states each a WorldType: namespaces.test.mjs holds the three level).
 export const WORLD_TYPES = ['Town', 'Administration', 'Process', 'Garages', 'Pizza'];
-const KNOWN = ['format', 'type', 'id', 'name', 'description', 'source', 'classes', 'properties', 'axioms', 'definitions', 'individuals', 'portraits', 'facts', 'closed', 'rules', 'uses', 'settings', 'questions', 'random', 'views', 'picture', 'groups'];
+const KNOWN = ['format', 'type', 'id', 'name', 'description', 'source', 'classes', 'properties', 'axioms', 'definitions', 'individuals', 'portraits', 'facts', 'closed', 'rules', 'uses', 'settings', 'questions', 'random', 'views', 'picture', 'groups', 'growsInto'];
 
 const fail = (what) => { throw new Error(`The world file ${what}`); };
 const list = (v, name) => { if (v === undefined) return []; if (!Array.isArray(v)) fail(`says "${name}" is something other than a list`); return v; };
@@ -83,6 +83,12 @@ export function readWorldFile(given) {
   if (new Set(views).size !== views.length) fail('names one view twice in "views"');
   // picture: the world's own picture, a portrait description (what home's card of it shows; none: its type's picture, from the catalog)
   if (file.picture !== undefined) { try { portraitImage(file.picture, file.id); } catch (e) { fail(`has a "picture" that cannot be drawn: ${e.message}`); } }
+  // growsInto: the built-in worlds this one can grow into (lib/grow.mjs), each by its id: a bigger world of the same terms, whose classes, kinds of fact,
+  // axioms, definitions and stock are brought in with one change while everything this world holds stays as it is
+  const grows = list(file.growsInto, 'growsInto');
+  for (const id of grows) if (!WORLD_ID.test(String(id ?? ''))) fail(`says it grows into ${JSON.stringify(id)}: a world it can grow into is named by its id, lower case words joined by hyphens`);
+  if (new Set(grows).size !== grows.length) fail('names one world twice in "growsInto"');
+  if (grows.includes(file.id)) fail('says it grows into itself');
   map(file.rules, 'rules'); map(file.uses, 'uses'); map(file.settings, 'settings'); list(file.questions, 'questions');
   return file;
 }
@@ -318,8 +324,10 @@ export function worldRows(given, hubPath, { random = Math.random } = {}) {
   // (how the world is shown: the views it names, in this build's __meta__ row world-views)
   if (!ws.get('__meta__', 'world-views') && list(file.views).length) fail('names views, and this build has no __meta__ row world-views to hold them');
   if (!ws.get('__meta__', 'world-picture') && file.picture !== undefined) fail('has a picture, and this build has no __meta__ row world-picture to hold it');
+  if (!ws.get('__meta__', 'world-grows-into') && list(file.growsInto).length) fail('names worlds it grows into, and this build has no __meta__ row world-grows-into to hold them');
   const shown = [...(list(file.views).length ? [{ MetaKey: 'world-views', JsonValue: JSON.stringify(list(file.views)) }] : []),
-    ...(file.picture !== undefined ? [{ MetaKey: 'world-picture', JsonValue: JSON.stringify(file.picture) }] : [])];
+    ...(file.picture !== undefined ? [{ MetaKey: 'world-picture', JsonValue: JSON.stringify(file.picture) }] : []),
+    ...(list(file.growsInto).length ? [{ MetaKey: 'world-grows-into', JsonValue: JSON.stringify(list(file.growsInto)) }] : [])];
   const shownIn = shown.length ? { __meta__: { data: shown } } : {};
   layWorldInto(ws, { ...Object.fromEntries(tables.map((name) => [name, { data: world[name] }])), ClassDefinitions: { data: world.ClassDefinitions }, ...shownIn });
   return structuredClone(ws.data);
@@ -394,6 +402,7 @@ export function worldFile(ws, as = {}) {
     settings: Object.fromEntries(fields.stored.filter((f) => f !== fields.key && !NOT_SETTINGS.includes(f) && world[f] !== null && world[f] !== undefined).map((f) => [f, world[f]])),
     views: JSON.parse(ws.get('__meta__', 'world-views')?.JsonValue ?? '[]'),
     picture: JSON.parse(ws.get('__meta__', 'world-picture')?.JsonValue ?? 'null') ?? undefined,
+    growsInto: JSON.parse(ws.get('__meta__', 'world-grows-into')?.JsonValue ?? '[]'),
     groups: (() => {
       const platformGroups = new Set(ws.rows('PickGroups').map((g) => g.PickGroupId)), out = new Map();
       for (const [id, g] of [...properties.slice().sort(bySort).map((p) => [p.PropertyId, p.PickGroup]), ...ws.rows('Rules').slice().sort(bySort).map((r) => [`rule:${r.RuleId}`, r.PickGroup])]) {
@@ -406,7 +415,7 @@ export function worldFile(ws, as = {}) {
     questions: ws.rows('CompetencyQuestions').sort(bySort).map((q) => ({ question: q.Question, subject: q.Subject, property: q.Property, object: q.Object, expected: q.Expected, ...(q.RulesOn ? { rulesOn: q.RulesOn } : {}), ...(q.Source ? { source: q.Source } : {}) })),
   };
   for (const k of ['description', 'source', 'picture']) if (file[k] === undefined) delete file[k];
-  for (const k of ['classes', 'properties', 'axioms', 'definitions', 'closed', 'portraits', 'questions', 'views', 'groups']) if (!file[k].length) delete file[k];
+  for (const k of ['classes', 'properties', 'axioms', 'definitions', 'closed', 'portraits', 'questions', 'views', 'groups', 'growsInto']) if (!file[k].length) delete file[k];
   return file;
 }
 
