@@ -470,13 +470,15 @@ function makeVan(s) {
   mk('text', { class: 'van-sign-due', y: -17 }, sg);
   mk('text', { class: 'van-sign-state', y: 5 }, sg);
   // under it, the delivery's progress: green while it is on its way, yellow inside its warning window, red once it is past due (painted from the world's classes each look)
-  const strip = mk('g', { class: 'delivery-strip', 'data-strip': s.id, transform: 'translate(0 24)' }, g);
+  // (it hangs close under its own wheels: at translate(0 24) its tick reached into the sign of the van below, and the bar read as that sign's top edge)
+  const strip = mk('g', { class: 'delivery-strip', 'data-strip': s.id, transform: 'translate(0 14)' }, g);
   mk('rect', { class: 'strip-track', x: -88, y: 0, width: 176, height: 11, rx: 5.5 }, strip);
   mk('rect', { class: 'strip-fill', x: -88, y: 0, width: 0, height: 11, rx: 5.5 }, strip);
   // where the bar turns yellow: the warning window is the last third of the way to the due time (the bar fills over three windows), so the tick stands two thirds along
   mk('rect', { class: 'strip-tick', x: -88 + 176 * (2 / 3) - 1, y: -2, width: 2, height: 15 }, strip);
-  // the phone: when the delivery is close or late and nobody has called yet, Mara can ask the manager to call the driver (one fact, has been called)
-  const ask = mk('g', { class: 'van-call', 'data-call': s.id, transform: 'translate(0 49)' }, g);
+  // the phone: when the delivery is close or late and nobody has called yet, Mara can ask the manager to call the driver (one fact, has been called).
+  // It hangs from the van's own sign, over the roof: under the van (translate(0 49)) it lay on the next van's sign, over that van's due time, and read as that van's button.
+  const ask = mk('g', { class: 'van-call', 'data-call': s.id, transform: 'translate(0 -96)' }, g);
   mk('rect', { x: -70, y: -11, width: 140, height: 22, rx: 11 }, ask);
   const at = mk('text', { y: 4 }, ask); at.textContent = `\u{1F4DE} ${words('kitchen-ask-manager')}`;
   ask.addEventListener('click', (e) => { e.stopPropagation(); edit([{ op: 'state', subject: s.id, property: plan.terms.asked, value: true }]).catch((err) => { console.error(err); say(err.message); }); });
@@ -920,7 +922,7 @@ function frame(now) {
     }
     placeThing(id, t, now);
   }
-  // A van's phone hangs under it, where the next van's sign stands: the upper van is drawn over the lower one, so its phone is the thing a press reaches (a press at the phone had picked the next supplier).
+  // The upper van is drawn over the lower one, so what hangs under a van (its strip, and until 2026-12-25 its phone, which lay on the next van's sign: a press at it had picked the next supplier) is the thing a press reaches.
   const vans = [...layers.vans.children].filter((e) => e.classList.contains('van')), want = vans.slice().sort((a, b) => (things.get(b.dataset.supplier)?.y ?? 0) - (things.get(a.dataset.supplier)?.y ?? 0));
   if (want.some((e, i) => e !== vans[i])) for (const e of want) layers.vans.appendChild(e);
   paintClock();

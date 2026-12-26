@@ -115,3 +115,38 @@ test('the point at the middle of a van\'s phone is the phone, not the next van\'
     assert.equal(hit, 'phone', `a press at Green Acre's phone reached: ${hit}`);
   } finally { await page.close(); app.stop(); }
 });
+
+// A van's phone and its strip are the van's own: they are never drawn over another van's sign (the third cut of "Mara Is About to Take the Blame": with three vans in
+// the yard Green Acre's "Ask the manager" lay on Crumb Bakery's sign, over its "due 6:00 PM", and read as the bakery's button; each strip's tick reached into the sign below). The phone hangs from the van's own sign, and the strip close under its own wheels.
+test('a van\'s phone and strip are not drawn over another van\'s sign', { timeout: 240000 }, async () => {
+  const app = await startApp({ port: 44077, env: { RULEBOOK_PATH: cornerKitchen() } });
+  const page = await openPage('http://127.0.0.1:44077/kitchen/');
+  await page.size(1500, 1000);
+  try {
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'clock', at: '2026-12-21T17:40:00Z', running: false }] });
+    await page.until('window.kitchen?.plan() && document.querySelectorAll(".van").length === 3', 'the three vans');
+    await page.until(`getComputedStyle(document.querySelector('.van[data-supplier=GreenAcre] .van-call')).display === 'inline'`, 'the phone there');
+    await new Promise((r) => setTimeout(r, 2500));
+    const over = await page.run(`(() => {
+      const box = (e) => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; };
+      const cross = (a, b) => a.l < b.r - 1 && b.l < a.r - 1 && a.t < b.b - 1 && b.t < a.b - 1;
+      const vans = [...document.querySelectorAll('.van')], found = [];
+      for (const v of vans) for (const part of ['.van-call', '.delivery-strip']) {
+        const e = v.querySelector(part); if (!e || getComputedStyle(e).display === 'none') continue;
+        for (const o of vans) if (o !== v && cross(box(e), box(o.querySelector('.van-sign-board')))) found.push(v.dataset.supplier + ' ' + part + ' over the sign of ' + o.dataset.supplier);
+      }
+      return found;
+    })()`);
+    assert.deepEqual(over, [], `drawn over another van's sign: ${over.join('; ')}`);
+    // the phone hangs from its own van's sign (it touches it), and a press at its middle still reaches it
+    const own = await page.run(`(() => { const v = document.querySelector('.van[data-supplier=GreenAcre]'), p = v.querySelector('.van-call').getBoundingClientRect(), s = v.querySelector('.van-sign-board').getBoundingClientRect();
+      const e = document.elementFromPoint(p.x + p.width / 2, p.y + p.height / 2); return { under: Math.round(p.top - s.bottom), hit: !!(e && e.closest('.van-call') && e.closest('.van') === v) }; })()`);
+    assert.ok(Math.abs(own.under) <= 4, `the phone is ${own.under} px under its own sign`);
+    assert.equal(own.hit, true, 'a press at the phone reaches it');
+    // a strip is nearer its own van than the sign of the van below
+    const near = await page.run(`(() => { const vans = [...document.querySelectorAll('.van')].sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+      return vans.slice(0, -1).map((v, i) => { const st = v.querySelector('.delivery-strip .strip-track').getBoundingClientRect(), body = v.querySelector('.van-body').getBoundingClientRect(), next = vans[i + 1].querySelector('.van-sign-board').getBoundingClientRect();
+        return { van: v.dataset.supplier, own: Math.round(st.top - body.bottom), below: Math.round(next.top - st.bottom) }; }); })()`);
+    for (const n of near) assert.ok(n.below >= 3, `${n.van}'s strip is ${n.below} px above the next van's sign (a gap that can be seen)`);
+  } finally { await page.close(); app.stop(); }
+});
