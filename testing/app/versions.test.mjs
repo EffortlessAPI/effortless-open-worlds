@@ -39,7 +39,9 @@ async function app({ dir, hubText, env = {} } = {}) {
   }
   const running = await startApp({ port: PORT, engine: 'typescript', env: { RULEBOOK_PATH: hub, ...env } });
   const files = [hub, path.join(dir, CONCEPT_NAME)];
-  const sql = (query) => execFileSync('psql', ['-d', running.databaseUrl, '-v', 'ON_ERROR_STOP=1', '-qAt', '-F', '|', '-c', query], { encoding: 'utf8' }).trim();
+  // (maxBuffer: a version's rows are read whole below, and they passed the megabyte a child's output is cut at by default on 2026-12-25, with the homes' candidate rows
+  // and the Pizzeria's words: the test failed with "spawnSync psql ENOBUFS", which says nothing of versions)
+  const sql = (query) => execFileSync('psql', ['-d', running.databaseUrl, '-v', 'ON_ERROR_STOP=1', '-qAt', '-F', '|', '-c', query], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).trim();
   return { ...running, dir, hub, files, sql };
 }
 // Each file's text and time: what "not written" means.

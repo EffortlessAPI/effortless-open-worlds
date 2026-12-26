@@ -7199,6 +7199,11 @@
       "PizzaLessons",
       "uses",
       "ClassMembers"
+    ],
+    [
+      "Pizzeria",
+      "implements",
+      "LinksOnHover"
     ]
   ],
   "rules": {

@@ -275,7 +275,7 @@ const linksOf = (id) => { const trap = new Set(plan.pizzas.filter((p) => p.alsoD
 const Pick = picking({ root: main, label: (id) => labelOf(id), changed: (id) => {
   for (const el of main.querySelectorAll('.lit')) el.classList.remove('lit');
   if (!id || !plan) { Links.show([], null); return; }
-  const lines = Drag.active() ? [] : linksOf(id);
+  const lines = Drag.active() || !BINDINGS.LinksOnHover ? [] : linksOf(id);      // (the links are the LinksOnHover widget's: drawn while the catalog says this picture implements it)
   Links.show(lines, [id, ...lines.flatMap((l) => [l.s, l.o])]);
   // (a topping pointed at lights its pieces on every pizza that has it, and a pizza its toppings in the tray)
   for (const el of main.querySelectorAll(`[data-piece="${CSS.escape(id)}"], [data-chip="${CSS.escape(id)}"]`)) el.classList.add('lit');
