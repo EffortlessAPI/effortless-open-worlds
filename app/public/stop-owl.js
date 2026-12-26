@@ -31,7 +31,9 @@
     $('lines').textContent = shown ? H.T('stop-owl-lines', { count: lines(shown) }) : '';
   }
   async function load() {
-    if (!edited()) { fromServer = await read('/api/owl/ontology.ttl?view=1'); owl.set(fromServer); }
+    // (asked again once the answer is here: what was typed while it was on its way stays, and the answer is dropped. Until 2026-12-25 the question was asked
+    // only before the read, and a slow answer replaced the letters typed meanwhile and sent the caret to the end: stops-page.test.mjs on GitHub's runner)
+    if (!edited()) { const text = await read('/api/owl/ontology.ttl?view=1'); if (!edited()) { fromServer = text; owl.set(fromServer); } }
     if (tab === 'shacl') shacl.set(await read('/api/tables/shapes.ttl'));
     mark();
   }
