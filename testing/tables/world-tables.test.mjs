@@ -176,12 +176,16 @@ const withRules = (rows, change) => ({ ...rows, Rules: rows.Rules.map((r) => ({ 
 //   "every value is of the class" (AllValuesFrom).)
 // - reads a derived value (OnProperty a value worked out by a formula, the stored rulebook's Properties.ValueFormula: Still riding, Finished the
 //   ride): a reasoner computes no derived value, so it would conclude no member;
+// - names, as the value of a link (HasValue of a property between individuals), an individual the world does not have (it left, or has not joined:
+//   a real Italian pizza in a world with no Italy): nobody can be one, and the file has no such individual to name;
 // - or reads (IntersectionOf, UnionOf, OnClass, SomeValuesFrom, AllValuesFrom, NotIn) a definition that is left out, at any depth (a busy ride is one at least two are on
 //   the ride: OnClass ReadyToRide).
-function leftOutOfOwl(defs, properties) {
+function leftOutOfOwl(defs, properties, individuals) {
   const derived = new Set(properties.filter((p) => !blank(p.ValueFormula)).map((p) => p.PropertyId));
+  const links = new Set(properties.filter((p) => p.PropertyKind === 'object').map((p) => p.PropertyId)), here = new Set(individuals);
+  const noSuchValue = (d) => !blank(d.HasValue) && links.has(d.OnProperty) && !here.has(d.HasValue);
   const reads = (d) => [...listOf(d.IntersectionOf), ...listOf(d.UnionOf), ...listOf(d.NotIn), d.OnClass, d.SomeValuesFrom, d.AllValuesFrom].filter((c) => !blank(c));
-  const out = new Set(Object.keys(defs).filter((n) => { const d = defs[n]; return !blank(d.MaxCount) || !blank(d.CompareOp) || (listOf(d.NotIn).length > 0 && d.IsClosedWorld === true) || derived.has(d.OnProperty); }));
+  const out = new Set(Object.keys(defs).filter((n) => { const d = defs[n]; return !blank(d.MaxCount) || !blank(d.CompareOp) || (listOf(d.NotIn).length > 0 && d.IsClosedWorld === true) || derived.has(d.OnProperty) || noSuchValue(d); }));
   for (let grew = true; grew;) {
     grew = false;
     for (const n of Object.keys(defs)) if (!out.has(n) && reads(defs[n]).some((c) => out.has(c))) { out.add(n); grew = true; }
@@ -326,7 +330,7 @@ async function definedAsHermitSays(t, tables, holding, from, where, { alsoWithou
   if (!hermit.ran && outsideDlIsAnAnswer && /outside OWL 2 DL/.test(hermit.reason)) return { refused: hermit.reason };
   if (!hermit.ran) { t.skip(`HermiT could not be asked: ${hermit.reason}`); return null; }
   const properties = holding.doc.Properties.data;
-  const leftOut = leftOutOfOwl(defs, properties);
+  const leftOut = leftOutOfOwl(defs, properties, holding.doc.Things.data.filter((thing) => thing.Kind === 'individual').map((thing) => thing.ThingId));
   assert.deepEqual(hermit.leftOut.map((line) => line.split(':')[0]).sort(), [...leftOut].sort(), `${where}: what is left out of the OWL`);
   let members = 0;
   for (const name of Object.keys(defs).filter((n) => !leftOut.has(n))) {

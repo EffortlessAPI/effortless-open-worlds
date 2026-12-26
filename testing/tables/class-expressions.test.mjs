@@ -13,7 +13,8 @@
 // - a class defined as two disjoint classes at once can have no member: listed by every engine and by HermiT, the world still consistent;
 // - a closure that is broken (a topping a rule concludes that nobody stated) is a contradiction on every engine and to HermiT;
 // - both forms: the world as it starts is small (reasoned step by step, with candidate rows), and with more pizzas it is past that size (its tables alone);
-// - the world's file says the closures and the definitions and comes back as the same world, and so does its OWL.
+// - the world's file says the closures and the definitions and comes back as the same world, and so does its OWL;
+// - a definition whose value is an individual the world does not have leaves the world's OWL writable (it is left out of the file).
 //
 // Run: node --test testing/tables/class-expressions.test.mjs        (port 43881; HermiT through ROBOT: skipped with the reason when it is not there)
 import test from 'node:test';
@@ -183,6 +184,14 @@ test('union, only with a closure, the open world\'s complement and a nested rest
       assert.deepEqual(members(none, 'VegetarianPizza'), theirs.classes.VegetarianPizza, 'and, with it set aside, says the same of the pizzas');
     }
     await edit({ op: 'remove', table: 'ClassDefinitions', key: 'CheeseyVegetableTopping' });
+
+    // ---- a definition whose value is an individual the world does not have: the world's OWL is still written, without it (until rulebook-to-ontology
+    // 2026.12.25.1928 the file could not be written at all: KeyError 'Scorching'), and nobody is one
+    await edit({ op: 'add', table: 'ClassDefinitions', values: { ClassDefinitionId: 'ScorchingTopping', Label: 'Scorching topping', Meaning: 'A topping whose spiciness is Scorching.', OnProperty: 'hasSpiciness', HasValue: 'Scorching' } });
+    const without = await ask('typescript', 'GET', '/api/owl/ontology.ttl', null, true);
+    assert.ok(!without.includes('ScorchingTopping') && without.includes('owl:allValuesFrom'), 'the file leaves out the class whose value is nobody of the world, and says the rest');
+    assert.deepEqual(members(await said('typescript'), 'ScorchingTopping'), [], 'and nobody is one');
+    await edit({ op: 'remove', table: 'ClassDefinitions', key: 'ScorchingTopping' });
 
     // ---- past the step-by-step size: the same lesson from the tables alone
     await edit({ op: 'join', label: 'Garden' }, { op: 'state', subject: 'Garden', property: 'hasTopping', object: 'Tomato' }, { op: 'state', subject: 'Garden', property: 'hasTopping', object: 'Jalapeno' },
