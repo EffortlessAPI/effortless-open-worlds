@@ -51,7 +51,7 @@ test('two versions compared on each engine: the conclusions that differ are put 
       // one fact only
       assert.deepEqual(factsOf(said12), ['b: Tessa attends Bremen Elementary'], `${engine}: the one fact that is on record in v2 only`);
       assert.deepEqual(rulesOf(said12), [], 'no rule differs');
-      assert.equal(said12.record.same, 21, 'every fact v1 states is on record in both');
+      assert.equal(said12.record.same, 30, 'every fact v1 states is on record in both');       // (30 since the tests' world's addresses became three homes, 2026-12-25; it was 21)
       assert.ok(said12.conclusions.lines.length > 0, 'the fact has conclusions');
       assert.deepEqual([...new Set(said12.conclusions.lines.map((l) => l.cause))], ['facts'], `${engine}: every conclusion that differs is there because of the facts: ${JSON.stringify(said12.conclusions.lines.map((l) => [said(l), l.cause]))}`);
       assert.ok(under(said12, 'facts').includes('Tessa is Student'), `Tessa is a Student in v2 only: ${under(said12, 'facts')}`);
