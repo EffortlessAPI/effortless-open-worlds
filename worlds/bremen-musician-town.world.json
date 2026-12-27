@@ -609,6 +609,7 @@
     "subclass": true
   },
   "uses": {
+    "teaches": true, "teachesAt": true, "playsAt": true, "isClassmateOf": true,
     "hasRole": false, "hasFavoriteColor": false, "isJuggler": false, "livesAt": true, "keepsHouseAt": true, "spouseHome": true, "parentHome": true
   },
   "settings": {

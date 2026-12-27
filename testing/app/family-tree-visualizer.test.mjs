@@ -163,7 +163,7 @@ test('the tests\' world (the default world\'s people): Otto above Martin above D
 });
 
 test('Transitive Town: five generations from parent links alone, every ancestor of the youngest lit', { timeout: 180000 }, async () => {
-  const app = await startApp({ port: 44113, env: { RULEBOOK_PATH: world('transitive-town.world.json') } });
+  const app = await startApp({ port: 44113, env: { RULEBOOK_PATH: world('../testing/fixtures/transitive-town.world.json') } });
   const page = await openPage('http://127.0.0.1:44113/family-tree/');
   try {
     await page.until('window.familyTree?.plan()?.people.length === 6', 'the six people');

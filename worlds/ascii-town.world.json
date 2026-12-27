@@ -25,6 +25,31 @@
       "id": "worksAt",
       "label": "works at",
       "kind": "link"
+    },
+    {
+      "id": "hasLibrarian",
+      "label": "has librarian",
+      "kind": "link"
+    },
+    {
+      "id": "borrowsWithHelpFrom",
+      "label": "borrows with help from",
+      "kind": "link"
+    }
+  ],
+  "axioms": [
+    {
+      "id": "inverse:hasLibrarian",
+      "kind": "inverse",
+      "property": "hasLibrarian",
+      "first": "worksAt"
+    },
+    {
+      "id": "chain:borrowsWithHelpFrom",
+      "kind": "chain",
+      "property": "borrowsWithHelpFrom",
+      "first": "borrowsFrom",
+      "second": "hasLibrarian"
     }
   ],
   "individuals": [
@@ -497,6 +522,7 @@
     "subclass": true
   },
   "uses": {
+    "borrowsFrom": true, "hasLibrarian": true, "borrowsWithHelpFrom": true,
     "hasFavoriteColor": false, "hasRole": false, "isJuggler": false, "worksAt": true, "livesAt": true, "keepsHouseAt": true, "spouseHome": true, "parentHome": true
   },
   "settings": {

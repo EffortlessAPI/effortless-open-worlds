@@ -2,7 +2,7 @@
   "format": "effortless-world/1",
   "id": "emoji-town",
   "name": "Emoji Town",
-  "description": "A small town where everybody and every place is one emoji: a family of three generations, a school big enough for the bus, and a family bakery. The bakery, its baker and who works there are more than the platform knows, so they are carried.",
+  "description": "A small town where everybody and every place is one emoji: a family of three generations, a school big enough for the bus, and a family bakery. The bakery’s staff list follows from where each person works.",
   "source": "The town, its people and its places are invented for this project; nothing is taken from any existing work. The pictures are standard Unicode emoji.",
 
   "classes": [
@@ -10,7 +10,24 @@
     { "id": "Baker", "label": "Baker" }
   ],
   "properties": [
-    { "id": "worksAt", "label": "works at", "kind": "link" }
+    {
+      "id": "worksAt",
+      "label": "works at",
+      "kind": "link"
+    },
+    {
+      "id": "employs",
+      "label": "employs",
+      "kind": "link"
+    }
+  ],
+  "axioms": [
+    {
+      "id": "inverse:employs",
+      "kind": "inverse",
+      "property": "employs",
+      "first": "worksAt"
+    }
   ],
 
   "individuals": [
@@ -89,6 +106,7 @@
 
   "rules": { "inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true },
   "uses": {
+    "worksAt": true, "employs": true,
     "hasFavoriteColor": false, "hasRole": false, "isJuggler": false, "livesAt": true, "keepsHouseAt": true, "spouseHome": true, "parentHome": true
   },
   "settings": { "BigSchoolMinSize": 3 },

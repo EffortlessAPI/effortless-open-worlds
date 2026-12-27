@@ -30,7 +30,7 @@ const stated = (rows) => rows.Statements.filter((r) => r.IsStated).sort((a, b) =
 const seeded = (seed) => { let x = seed >>> 0 || 1; return () => { x ^= x << 13; x >>>= 0; x ^= x >> 17; x ^= x << 5; x >>>= 0; return x / 2 ** 32; }; };
 
 test('the platform ships its built-in worlds: each WorldTemplates row has its file, exactly one is the default, and none links to a picture somewhere else', () => {
-  assert.deepEqual(WORLDS.map((t) => t.id), ['hack-q', 'pizza-bites', 'roccos-rope-crust', 'open-crust', 'open-crust-menu', 'four-generations', 'family-fair', 'rosas-garage', 'valley-line', 'valley-line-day-one', 'corner-kitchen', 'town-hall', 'brake-job', 'anns-brakes', 'administration', 'bremen-musician-town', 'ascii-town', 'emoji-town', 'st-petersburg', 'plainville', 'transitive-town', 'linden-family'], 'the newer worlds are listed first (WorldTemplates.SortOrder), the older worlds after');
+  assert.deepEqual(WORLDS.map((t) => t.id), ['corner-kitchen', 'rosas-garage', 'family-fair', 'hack-q', 'valley-line', 'pizza-bites', 'roccos-rope-crust', 'open-crust', 'open-crust-menu', 'four-generations', 'valley-line-day-one', 'town-hall', 'brake-job', 'anns-brakes', 'linden-family', 'administration', 'bremen-musician-town', 'emoji-town', 'ascii-town'], 'featured starters first and Street worlds last');
   assert.deepEqual(WORLDS.filter((t) => t.isDefault).map((t) => t.id), ['bremen-musician-town'], 'one default world');
   const onDisk = fs.readdirSync(path.join(PROJECT, 'worlds')).filter((f) => f.endsWith('.world.json')).map((f) => f.replace('.world.json', '')).sort();
   assert.deepEqual(onDisk, WORLDS.map((t) => t.id).sort(), 'every world file of worlds/ is a row of WorldTemplates, and the other way round');
@@ -100,7 +100,7 @@ test('every built-in world lays over this build: small enough to reason about, e
 
 test('what the platform does not model is carried: a row marked so, its facts stated, and a carried kind of fact arrives out of the world\'s ontology', () => {
   const bremen = WORLDS.find((t) => t.id === 'bremen-musician-town').read();
-  const rows = worldRows(bremen, HUB);
+  const rows = worldRows({ ...bremen, uses: { ...bremen.uses, teaches: false, teachesAt: false, playsAt: false, isClassmateOf: false } }, HUB);
   const carried = rows.Properties.filter((p) => p.IsCarried === true);
   assert.deepEqual(carried.map((p) => p.PropertyId), ['teaches', 'isClassmateOf', 'playsAt', 'teachesAt'], 'Bremen\'s own kinds, the teacher\'s school among them (teaches, then attends: 2026-12-25)');
   assert.ok(carried.every((p) => p.IsOutOfOntology === true), 'each arrives switched off: kept, not in effect, one tick away');
@@ -115,14 +115,14 @@ test('what the platform does not model is carried: a row marked so, its facts st
   const own = rows.Properties.filter((p) => p.IsCarried !== true);
   const off = ['isGrandparentOf', 'isAncestorOf', 'hasRole', 'hasFavoriteColor', 'isJuggler'];
   assert.deepEqual(own.filter((p) => p.IsOutOfOntology !== false).map((p) => p.PropertyId).sort(), [...off].sort(), 'every kind the platform has is in, but the ones a world says no to');
-  for (const id of ['bremen-musician-town', 'ascii-town', 'emoji-town', 'plainville', 'st-petersburg']) {
+  for (const id of ['bremen-musician-town', 'ascii-town', 'emoji-town']) {
     const file = JSON.parse(fs.readFileSync(path.join(PROJECT, `worlds/${id}.world.json`), 'utf8'));
     // (a file need not say no to a kind it does not hold: world-kinds.mjs; the rows above say which are out)
     assert.deepEqual(off.map((kind) => file.uses?.[kind] === true), off.map(() => false), `${id} starts with ${off.join(', ')} off`);
   }
   // (Transitive Town is about ancestors: it keeps that one kind in, and the other four out.)
   // (it need not say so in its file: whatever the parent link needs stays in, world-kinds.mjs; the rows say which are in)
-  const transitiveRows = worldRows(JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds/transitive-town.world.json'), 'utf8')), HUB).Properties;
+  const transitiveRows = worldRows(JSON.parse(fs.readFileSync(path.join(PROJECT, 'testing/fixtures/transitive-town.world.json'), 'utf8')), HUB).Properties;
   assert.deepEqual(off.map((kind) => transitiveRows.find((p) => p.PropertyId === kind).IsOutOfOntology === false), off.map((kind) => kind === 'isAncestorOf'));
   // A carried kind the file says it uses arrives in.
   const using = worldRows({ ...bremen, uses: { ...bremen.uses, teaches: true } }, HUB);
@@ -156,7 +156,7 @@ test('the world the rulebook files hold as version 1 is the default built-in wor
 });
 
 test('a world that begins by chance is a whole world every time, and not the same world twice', () => {
-  const plain = WORLDS.find((t) => t.isRandom).read();
+  const plain = readWorldFile(fs.readFileSync(path.join(PROJECT, 'testing/fixtures/plainville.world.json'), 'utf8'));
   const seen = new Set();
   for (let seed = 1; seed <= 40; seed++) {
     const drawn = drawWorld(plain, seeded(seed));
