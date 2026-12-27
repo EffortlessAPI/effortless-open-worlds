@@ -1254,6 +1254,22 @@
       "portrait": {
         "emoji": "👥"
       }
+    },
+    {
+      "id": "HelpDesk",
+      "label": "Help desk",
+      "name": "Help desk",
+      "portrait": {
+        "emoji": "🎧"
+      }
+    },
+    {
+      "id": "MentorQueue",
+      "label": "Mentor queue",
+      "name": "Mentor queue",
+      "portrait": {
+        "emoji": "🎧"
+      }
     }
   ],
   "facts": [
@@ -7516,6 +7532,181 @@
       "Pizzeria",
       "implements",
       "LinksOnHover"
+    ],
+    [
+      "HelpDesk",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "MentorQueue",
+      "isA",
+      "Widget"
+    ],
+    [
+      "HelpDesk",
+      "hasPage",
+      "/help-desk/"
+    ],
+    [
+      "HelpDesk",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "HelpDesk",
+      "shows",
+      "Town"
+    ],
+    [
+      "HelpDesk",
+      "implements",
+      "MentorQueue"
+    ],
+    [
+      "HelpDesk",
+      "reads",
+      "facts"
+    ],
+    [
+      "HelpDesk",
+      "writes",
+      "facts"
+    ],
+    [
+      "HelpDesk",
+      "hasDescription",
+      "Run a hackathon help desk. A request reaches mentors through their skills. Pick a call, pass it back or mark it resolved."
+    ],
+    [
+      "MentorQueue",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Mentor"
+    ],
+    [
+      "MentorQueue",
+      "binds",
+      "mentor=Mentor"
+    ],
+    [
+      "MentorQueue",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Skill"
+    ],
+    [
+      "MentorQueue",
+      "binds",
+      "skill=Skill"
+    ],
+    [
+      "MentorQueue",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#HelpCall"
+    ],
+    [
+      "MentorQueue",
+      "binds",
+      "call=HelpCall"
+    ],
+    [
+      "MentorQueue",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasExpertise"
+    ],
+    [
+      "MentorQueue",
+      "binds",
+      "knows=hasExpertise"
+    ],
+    [
+      "MentorQueue",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#needsSkill"
+    ],
+    [
+      "MentorQueue",
+      "binds",
+      "needed=needsSkill"
+    ],
+    [
+      "MentorQueue",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasExpert"
+    ],
+    [
+      "MentorQueue",
+      "binds",
+      "expert=hasExpert"
+    ],
+    [
+      "MentorQueue",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#matchesMentor"
+    ],
+    [
+      "MentorQueue",
+      "binds",
+      "match=matchesMentor"
+    ],
+    [
+      "MentorQueue",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#pickedBy"
+    ],
+    [
+      "MentorQueue",
+      "binds",
+      "owner=pickedBy"
+    ],
+    [
+      "MentorQueue",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#forfeitedBy"
+    ],
+    [
+      "MentorQueue",
+      "binds",
+      "skip=forfeitedBy"
+    ],
+    [
+      "MentorQueue",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#resolvedBy"
+    ],
+    [
+      "MentorQueue",
+      "binds",
+      "done=resolvedBy"
+    ],
+    [
+      "MentorQueue",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#atDesk"
+    ],
+    [
+      "MentorQueue",
+      "binds",
+      "place=atDesk"
+    ],
+    [
+      "MentorQueue",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#requestedAt"
+    ],
+    [
+      "MentorQueue",
+      "binds",
+      "time=requestedAt"
+    ],
+    [
+      "MentorQueue",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isA"
+    ],
+    [
+      "MentorQueue",
+      "binds",
+      "type=isA"
     ]
   ],
   "rules": {
@@ -7529,9 +7720,27 @@
     "subclass": true
   },
   "uses": {
-    "implements": true, "implementedBy": true, "shows": true, "uses": true, "usedBy": true, "isStoryOf": true, "computes": true, "canPartlyShow": true,
-    "hasPage": true, "hosting": true, "requiresTerm": true, "supportsTerm": true, "binds": true, "opensIn": true, "reads": true, "writes": true,
-    "hasDescription": true, "wearsStop": true, "startsWith": true, "offersNext": true, "showsGraphBeside": true
+    "implements": true,
+    "implementedBy": true,
+    "shows": true,
+    "uses": true,
+    "usedBy": true,
+    "isStoryOf": true,
+    "computes": true,
+    "canPartlyShow": true,
+    "hasPage": true,
+    "hosting": true,
+    "requiresTerm": true,
+    "supportsTerm": true,
+    "binds": true,
+    "opensIn": true,
+    "reads": true,
+    "writes": true,
+    "hasDescription": true,
+    "wearsStop": true,
+    "startsWith": true,
+    "offersNext": true,
+    "showsGraphBeside": true
   },
   "settings": {
     "BigSchoolMinSize": 3,

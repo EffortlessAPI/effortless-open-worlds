@@ -114,9 +114,9 @@ test('a world file says its views, and they come back from it', () => {
 // Every built-in world names a small collection of views, 3 to 7, so a person sees the mix-and-match at once (owner, 2026-12-21: "they don't always need
 // to be exactly the same 3 or 5 ... the initial template should demonstrate a small collection"). A world made for one picture opens in it, and says its
 // own picture; a plain World opens on the Street. Every id is a visualizer of the catalog, and the lists are not all one list.
-const MADE_FOR = { 'rosas-garage': 'Garage', 'brake-job': 'Workflow', 'family-fair': 'Fair', 'valley-line': 'Railway', 'corner-kitchen': 'Kitchen',
+const MADE_FOR = { 'hack-q': 'HelpDesk', 'rosas-garage': 'Garage', 'brake-job': 'Workflow', 'family-fair': 'Fair', 'valley-line': 'Railway', 'corner-kitchen': 'Kitchen',
   'linden-family': 'FamilyTree', 'town-hall': 'TownHall', administration: 'Board', 'anns-brakes': 'Garage', 'valley-line-day-one': 'Railway', 'four-generations': 'FamilyTree', 'open-crust': 'Pizzeria', 'open-crust-menu': 'Pizzeria', 'pizza-bites': 'Pizzeria', 'roccos-rope-crust': 'Pizzeria' };
-const PICTURE = { 'rosas-garage': '🔧', 'brake-job': '🧭', 'family-fair': '🎡', 'valley-line': '🚂', 'corner-kitchen': '🍳', 'linden-family': '🌳', 'town-hall': '🏛️', administration: '🗂️', 'anns-brakes': '🧾', 'valley-line-day-one': '🚂', 'four-generations': '🌳', 'open-crust': '🍕', 'open-crust-menu': '🍕' };
+const PICTURE = { 'hack-q': '🎧', 'rosas-garage': '🔧', 'brake-job': '🧭', 'family-fair': '🎡', 'valley-line': '🚂', 'corner-kitchen': '🍳', 'linden-family': '🌳', 'town-hall': '🏛️', administration: '🗂️', 'anns-brakes': '🧾', 'valley-line-day-one': '🚂', 'four-generations': '🌳', 'open-crust': '🍕', 'open-crust-menu': '🍕' };
 const DRAWN = new Set(['pizza-bites', 'roccos-rope-crust']);
 test('every built-in world names 3 to 7 views (its picture first, and the Graph), and a world made for one picture says its own picture', () => {
   const hubPath = path.join(tempDir('world-views-built-in-'), 'effortless-rulebook.json');

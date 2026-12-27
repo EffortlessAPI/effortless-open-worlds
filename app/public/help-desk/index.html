@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script src="/ticket.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Help desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f2;color:#182e39;font:15px/1.45 system-ui}main{max-width:1120px;margin:auto;padding:clamp(14px,3vw,40px)}
+header,form,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.row{justify-content:space-between}
+h1,h2,h3,p{margin:0}h1{font-size:32px;letter-spacing:-1px}h2{font-size:19px}h3{font-size:16px;margin:7px 0}small,b{font:600 12px ui-monospace,monospace;letter-spacing:.04em}small,p{color:#506777}
+form{margin:22px 0;background:#193947;padding:16px;border-radius:14px}
+input,select,button{font:inherit;border:1px solid #ccd7db;padding:9px 12px;border-radius:8px;background:white;color:inherit;max-width:100%}
+input{flex:1;min-width:100px}input:first-child{flex:3}button{cursor:pointer;font-weight:600}button:hover{box-shadow:0 0 0 2px #54968a}button.primary{background:#b5f3d8;color:#13473d;border-color:#91d8bc}
+#agents{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:16px;margin:22px 0}
+section{background:#e3ebe9;padding:15px;border-radius:14px}article{background:white;border-radius:10px;padding:14px;margin-top:12px;box-shadow:0 2px 4px #16364010;overflow-wrap:anywhere;border-left:4px solid #85aab5}
+article.active{border-color:#e99b39;background:#fffaee}article button{font-size:13px;margin:10px 6px 0 0}b{color:#186956}#other{display:grid;gap:12px}#error{color:#992c16}#agents p{margin-top:6px}
+</style>
+</head>
+<body><main>
+<header><div><b>HACK-Q / MENTOR DESK</b><h1>Who needs a hand?</h1></div><p id="totals" aria-live="polite"></p></header>
+<form hidden><input aria-label="Name and problem" placeholder="Name and problem" maxlength="70" required><input aria-label="Desk" placeholder="Desk" maxlength="20" required><select aria-label="Skill" required></select><button class="primary">Request help</button></form>
+<p id="error" role="alert"></p>
+<p>Each call appears under the mentors who know that skill. Pick it to take it off the other lists. Pass it back to let another mentor try.</p>
+<div id="agents"></div><div id="other"></div>
+</main><script type="module" src="desk.js"></script></body></html>

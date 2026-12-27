@@ -1,6 +1,268 @@
 {
- "rulebook": "c62c0e57eacbf3acc64c5b3f9e557bd170caa0007cb3fa46619a5a7cfe999bd9",
+ "rulebook": "4cf4a681d294358786ead62ded2ffb9ca7035bd3d7ffabce8debe41c6b1bfe3d",
  "worlds": {
+  "hack-q": {
+   "file": "1e7b47b8f923141b50b5318bda560b7fd2f2b39e3d43db89afb654f9b6f7a881",
+   "says": {
+    "view": {
+     "features": [
+      {
+       "id": "friendsPlay",
+       "label": "Friends play at the park",
+       "on": true
+      },
+      {
+       "id": "juggler",
+       "label": "A juggler juggles",
+       "on": true
+      },
+      {
+       "id": "siblingFights",
+       "label": "Siblings fight at night",
+       "on": true
+      },
+      {
+       "id": "favoriteColor",
+       "label": "A favorite color rings a picture",
+       "on": true
+      },
+      {
+       "id": "address",
+       "label": "House numbers on the plates",
+       "on": true
+      },
+      {
+       "id": "studentCap",
+       "label": "A student wears a graduation cap",
+       "on": true
+      },
+      {
+       "id": "goToSchool",
+       "label": "Children go to school",
+       "on": true
+      },
+      {
+       "id": "bigSchool",
+       "label": "A big school is drawn big, with the BIG sign",
+       "on": true
+      },
+      {
+       "id": "schoolBus",
+       "label": "The big school's bus",
+       "on": true
+      },
+      {
+       "id": "emptySchool",
+       "label": "The EMPTY sign",
+       "on": true
+      }
+     ],
+     "speed": 2,
+     "noteClosed": true
+    },
+    "rules": {
+     "on": [
+      "inverse",
+      "symmetric",
+      "domain",
+      "chain",
+      "disjoint",
+      "subproperty",
+      "transitive",
+      "subclass"
+     ],
+     "off": [],
+     "count": 8,
+     "all": [
+      {
+       "id": "inverse",
+       "label": "Inverse",
+       "on": true
+      },
+      {
+       "id": "symmetric",
+       "label": "Symmetric",
+       "on": true
+      },
+      {
+       "id": "domain",
+       "label": "Domain and range",
+       "on": true
+      },
+      {
+       "id": "chain",
+       "label": "Property chain",
+       "on": true
+      },
+      {
+       "id": "disjoint",
+       "label": "Disjoint",
+       "on": true
+      },
+      {
+       "id": "subproperty",
+       "label": "Subproperty",
+       "on": true
+      },
+      {
+       "id": "transitive",
+       "label": "Transitive",
+       "on": true
+      },
+      {
+       "id": "subclass",
+       "label": "Subclass",
+       "on": true
+      }
+     ],
+     "properties": [
+      "isA",
+      "hasExpertise",
+      "needsSkill",
+      "hasExpert",
+      "matchesMentor",
+      "pickedBy",
+      "forfeitedBy",
+      "resolvedBy",
+      "atDesk",
+      "requestedAt"
+     ],
+     "propertyCount": 29,
+     "defined": [
+      {
+       "id": "BigSchool",
+       "field": "BigSchoolIsOn",
+       "on": false
+      },
+      {
+       "id": "BigSchoolStudent",
+       "field": "BigSchoolStudentIsOn",
+       "on": false
+      },
+      {
+       "id": "EmptyBuilding",
+       "field": "EmptyBuildingIsOn",
+       "on": false
+      },
+      {
+       "id": "HasNoHomeStated",
+       "field": "HasNoHomeStatedIsOn",
+       "on": false
+      },
+      {
+       "id": "NotAParent",
+       "field": "NotAParentIsOn",
+       "on": false
+      },
+      {
+       "id": "ChildAtHome",
+       "field": "ChildAtHomeIsOn",
+       "on": false
+      }
+     ],
+     "settings": []
+    },
+    "data": {
+     "type": "Town",
+     "people": [
+      {
+       "id": "Web",
+       "label": "Web",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8C%90%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8C%90%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+       "id": "Data",
+       "label": "SQL",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%97%83%EF%B8%8F%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%97%83%EF%B8%8F%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+       "id": "Mobile",
+       "label": "Mobile",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%93%B1%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%93%B1%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+       "id": "Jo",
+       "label": "Jo",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%A7%91%F0%9F%8F%BD%E2%80%8D%F0%9F%92%BB%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%A7%91%F0%9F%8F%BD%E2%80%8D%F0%9F%92%BB%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+       "id": "Lin",
+       "label": "Lin",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%91%A9%F0%9F%8F%BB%E2%80%8D%F0%9F%92%BB%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%91%A9%F0%9F%8F%BB%E2%80%8D%F0%9F%92%BB%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+       "id": "Sam",
+       "label": "Sam",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%91%A8%F0%9F%8F%BF%E2%80%8D%F0%9F%92%BB%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%91%A8%F0%9F%8F%BF%E2%80%8D%F0%9F%92%BB%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+       "id": "Call0",
+       "label": "Mina · Map won’t load",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8E%AB%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8E%AB%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+       "id": "Call1",
+       "label": "Ari · Duplicate rows",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8E%AB%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8E%AB%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+       "id": "Call2",
+       "label": "Remy · Camera permissions",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8E%AB%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8E%AB%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+       "id": "Call3",
+       "label": "Kit · Broken layout",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8E%AB%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8E%AB%3C%2Ftext%3E%3C%2Fsvg%3E"
+      }
+     ],
+     "facts": 29,
+     "concluded": 0,
+     "kinds": [
+      {
+       "id": "isA",
+       "label": "is a",
+       "count": 10
+      },
+      {
+       "id": "hasExpertise",
+       "label": "knows",
+       "count": 6
+      },
+      {
+       "id": "needsSkill",
+       "label": "needs skill",
+       "count": 4
+      },
+      {
+       "id": "pickedBy",
+       "label": "picked by",
+       "count": 1
+      },
+      {
+       "id": "atDesk",
+       "label": "at desk",
+       "count": 4
+      },
+      {
+       "id": "requestedAt",
+       "label": "requested at",
+       "count": 4
+      }
+     ]
+    }
+   }
+  },
   "pizza-bites": {
    "file": "c2f0e86e928fae3385bc2a012072833f7306232c28c124882986c810ad147422",
    "says": {
@@ -4477,7 +4739,7 @@
    }
   },
   "administration": {
-   "file": "add555f59483d2bc2c1b11446e90fd9092e1c53b1db0b88aacbb206f491c476a",
+   "file": "db99a51eb09f4fbce83e4dcc42bf33f9aa6b252d79da37cb2dfa91600223a8a6",
    "says": {
     "view": {
      "features": [
@@ -5413,25 +5675,37 @@
        "label": "Class members",
        "kind": "person",
        "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%91%A5%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%91%A5%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+       "id": "HelpDesk",
+       "label": "Help desk",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8E%A7%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8E%A7%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+       "id": "MentorQueue",
+       "label": "Mentor queue",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8E%A7%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8E%A7%3C%2Ftext%3E%3C%2Fsvg%3E"
       }
      ],
-     "facts": 1252,
+     "facts": 1287,
      "concluded": 0,
      "kinds": [
       {
        "id": "isA",
        "label": "is a",
-       "count": 127
+       "count": 129
       },
       {
        "id": "implements",
        "label": "implements",
-       "count": 106
+       "count": 107
       },
       {
        "id": "shows",
        "label": "shows",
-       "count": 90
+       "count": 91
       },
       {
        "id": "uses",
@@ -5451,17 +5725,17 @@
       {
        "id": "hasPage",
        "label": "has page",
-       "count": 25
+       "count": 26
       },
       {
        "id": "hosting",
        "label": "is hosted",
-       "count": 26
+       "count": 27
       },
       {
        "id": "requiresTerm",
        "label": "requires term",
-       "count": 70
+       "count": 83
       },
       {
        "id": "supportsTerm",
@@ -5471,7 +5745,7 @@
       {
        "id": "binds",
        "label": "binds",
-       "count": 323
+       "count": 336
       },
       {
        "id": "opensIn",
@@ -5491,17 +5765,17 @@
       {
        "id": "reads",
        "label": "reads",
-       "count": 26
+       "count": 27
       },
       {
        "id": "writes",
        "label": "writes",
-       "count": 26
+       "count": 27
       },
       {
        "id": "hasDescription",
        "label": "has description",
-       "count": 26
+       "count": 27
       },
       {
        "id": "wearsStop",
