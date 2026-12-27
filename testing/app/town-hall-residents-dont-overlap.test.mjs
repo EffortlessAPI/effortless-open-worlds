@@ -45,8 +45,15 @@ test('four residents of one ward (two arrive late): no label is printed over ano
     await page.until('window.townHall?.plan() && document.querySelectorAll(".person .rep").length >= 2', 'the residents');
     await app.api('POST', '/api/world/edit', { ops: [{ op: 'join', label: 'Ana' }, { op: 'join', label: 'Ben' }] });
     await app.api('POST', '/api/world/edit', { ops: ['Ana', 'Ben'].map((who) => ({ op: 'state', subject: who, property: 'livesInWard', object: 'SouthWard' })) });
-    await page.until(`['Ivo', 'Tomas', 'Ana', 'Ben'].every((id) => { const a = window.townHall.at(id); return a && a.x === a.tx && a.y === a.ty; })`, 'all four have walked to their places');
-    await page.until(`document.querySelectorAll('.person[data-person=Ben] .rep').length && document.querySelector('.person[data-person=Ben] .rep').textContent`, 'Ben is represented');
+    // (first the page has seen both residents in their ward, then all four have stopped walking. The other way round the measure was sometimes taken in the
+    // middle of the walk: a look between the two changes showed Ana and Ben standing where the newly joined stand, "at their places", and the next look,
+    // which brought their ward and their labels, set them walking as the boxes were read. About one run in four was red: "Ana's label overlaps Ben's label".)
+    await page.until(`['Ana', 'Ben'].every((id) => document.querySelector('.person[data-person=' + id + '] .rep')?.textContent)`, 'Ana and Ben are represented');
+    const atPlaces = `['Ivo', 'Tomas', 'Ana', 'Ben'].every((id) => { const a = window.townHall.at(id); return a && a.x === a.tx && a.y === a.ty; })`;
+    await page.until(atPlaces, 'all four have walked to their places');
+    // (and they are still there a moment later: the look that brings a label is drawn before the places it gives are walked to)
+    await new Promise((r) => setTimeout(r, 1200));
+    await page.until(atPlaces, 'all four are at their places, and stay');
     const boxes = await page.run(`[...document.querySelectorAll('.person[data-person]')].filter((p) => ['Ivo', 'Tomas', 'Ana', 'Ben'].includes(p.dataset.person)).map((p) => { const rect = (e) => { const r = e.getBoundingClientRect(); return { x: r.x, r: r.right, y: r.y, b: r.bottom }; }; return { who: p.dataset.person, label: rect(p.querySelector('.rep')), head: rect(p.querySelector('.ring')) }; })`);
     const hit = (a, b) => a.x < b.r && a.r > b.x && a.y < b.b && a.b > b.y;
     for (const a of boxes) for (const b of boxes) {
