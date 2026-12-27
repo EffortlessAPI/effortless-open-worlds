@@ -1,4 +1,5 @@
 import { worldChanged, onWorldChanged } from '../world-changes.js';
+import { clockTime } from '../time-words.js';
 
 const $ = selector => document.querySelector(selector);
 const form = $('form'), [title, desk, skill] = form.elements;
@@ -65,7 +66,7 @@ function render(v) {
     card.dataset.call = c.id;
     const row = node(card,'div','','row');
     node(row,'b',c.topic);
-    const time = c.time.includes('T') ? new Date(c.time).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}) : c.time;
+    const time = clockTime(c.time, { seconds: false });   // (the app's one way of saying a time: time-words.js, a 12-hour clock; what is not an instant keeps its words)
     node(row,'small',time+' · Desk '+c.place);
     node(card,'h3',c.label);
     return card;
