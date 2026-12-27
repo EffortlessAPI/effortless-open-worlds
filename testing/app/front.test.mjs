@@ -480,8 +480,11 @@ test('in a browser: pick who you are, see your world\'s houses, open one in its 
     assert.deepEqual(await page.run(`Object.keys(localStorage)`), [], 'nothing is kept in the browser but the session\'s cookie');
     // the last card: a new world from a template
     await page.run(`document.getElementById('add-world').click()`);
-    await page.until(`document.querySelectorAll('#model-list [data-start]').length === 22 && document.getElementById('world-file-card')`, 'the built-in worlds, and the card a world file is dropped on');
-    assert.equal(await page.run(`document.querySelectorAll('#model-list [data-start] .world-picture img[src^="data:image/svg"]').length`), 22, 'each with its world\'s own picture at the top');
+    // (a card for each world the platform ships with: the first test holds which they are, by name; here, one card each)
+    const shipped = await page.run(`fetch('/api/home').then((r) => r.json()).then((h) => h.templates.length)`);
+    assert.ok(shipped > 10, `the platform ships worlds (${shipped})`);
+    await page.until(`document.querySelectorAll('#model-list [data-start]').length === ${shipped} && document.getElementById('world-file-card')`, 'the built-in worlds, and the card a world file is dropped on');
+    assert.equal(await page.run(`document.querySelectorAll('#model-list [data-start] .world-picture img[src^="data:image/svg"]').length`), shipped, 'each with its world\'s own picture at the top');
     assert.equal(await page.run(`document.querySelectorAll('#model-list [data-start] .world-picture svg').length`), 0, 'and no house for all');
     // a click anywhere on a template's card (here its picture) starts the world AND goes right into it, not back to home (owner, 2026-12-19)
     await page.run(`(() => { const c = document.querySelector('#model-list [data-start="world:bremen-musician-town"]'); c.querySelector('.new-world-name').value = 'Second world'; c.querySelector('.house-open').click(); })()`);      // (the default world by name: the templates last used come first since 2026-12-20)
