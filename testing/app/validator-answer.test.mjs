@@ -15,7 +15,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { PROJECT, SPEED_FACTOR, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
 import { pointOfView, vouch } from '../../app/lib/validator.mjs';
@@ -295,17 +295,17 @@ test('a world whose clock runs: the engines are held against each other at one i
     assert.equal((await w.get('/api/world')).clock.running, true, 'the Fair opens with its clock running');
     for (const engine of ENGINES) await w.ask('BigWheel', engine);        // (each engine's part for this world's fields is made: the first asking takes seconds)
     // looks at the world from another page, one after another, on each engine in turn, while the checks below are made
-    let looking = true;
-    const looks = (async () => { for (let i = 0; looking; i++) { await w.get('/api/world', ENGINES[i % 3]); await new Promise((r) => setTimeout(r, 40)); } })();
+    let looking = true, looked = 0;
+    const looks = (async () => { for (let i = 0; looking; i++) { await w.get('/api/world', ENGINES[i % 3]); looked++; await new Promise((r) => setTimeout(r, 40)); } })();
     const differing = [];
-    const until = Date.now() + 9000 * SPEED_FACTOR;   // (a slower machine makes fewer comparisons in the same time: the runner made 3 in 9 s, run 51815951160)
-    while (Date.now() < until) {
+    // (four comparisons, however long they take: a time window made 3 on the runner, which is slower, in 9 s and again in 18 s, runs 51815951160 and 51916719516)
+    while (differing.length < 4) {
       const a = await w.ask('BigWheel', 'typescript', { fresh: true });
       differing.push(a.audit.engines.differing);
       assert.equal(a.audit.counts.difference, 0, `no line of the Big Wheel is a difference between engines: ${JSON.stringify(a.lines.filter((l) => l.vouch.by === 'difference').map((l) => [l.id, l.vouch.values]))}`);
     }
     looking = false; await looks;
-    assert.ok(differing.length >= 4, `several comparisons were made while the clock ran: ${differing.length}`);
+    assert.ok(looked > differing.length, `the world was looked at from another page, again and again, while the comparisons were made (${looked} looks, ${differing.length} comparisons)`);
     assert.deepEqual(differing.filter((n) => n !== 0), [], `every comparison found the engines level, cell for cell: ${differing}`);
     // and the comparison is made again at each check while the clock runs (what a line wears was compared within the moment)
     const one = await w.ask('BigWheel'), two = await w.ask('BigWheel');
