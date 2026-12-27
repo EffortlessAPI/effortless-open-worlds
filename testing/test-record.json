@@ -1745,8 +1745,8 @@
   },
   "testing/app/visualizer-notes.test.mjs": {
    "green": true,
-   "seconds": 3,
-   "pass": 2,
+   "seconds": 6,
+   "pass": 3,
    "fail": 0,
    "skipped": 0
   },

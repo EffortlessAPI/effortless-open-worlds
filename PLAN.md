@@ -102,9 +102,11 @@ world's words. Open:
 
 From `series/29-open-world-shorts/REVIEW-second-cuts.md` in the videos repository; each is on screen in a film and no film can work round it.
 
-- **A working's seconds in the lists** ("seconds past its serving time -4800", "seconds past its due time 600": the kinds of fact a world marks as
-  workings). A card folds them behind a row; the words under a picture and the lists beside the graph still write each as a number. (A moment is a time
-  of day in every list since 2026-12-25: `moments-as-a-person-reads-them`.)
+- **A working's seconds in the lists beside the graph** ("seconds past its serving time -4800", "seconds past its due time 600": the kinds of fact a
+  world marks as workings). A card folds them behind a row, and since 2026-12-26 the words under a picture leave them out, with a yes/no the world works
+  out as no (`street/widgets/notes.js`, `visualizer-notes`). The lists of the counts and the lists beside the graph still write each as a number: they
+  list every conclusion the world counts, so leaving one out there needs a ruling on what the count then says. (A moment is a time of day in every list
+  since 2026-12-25: `moments-as-a-person-reads-them`.)
 - **The OWL text's header comment** tells the reader "Change the rulebook, not this file" in a tab whose button is Apply the text, and the tab
   opens on it. The words are the catalog tool's (`rulebook-to-ontology`, `ontology_owl.py`, where the file's first lines are written; `shapes.py`
   says the same of the shapes): the app's copy under `app/platform/` is the tool's runtime and is never edited, so it is a change of the tool, its

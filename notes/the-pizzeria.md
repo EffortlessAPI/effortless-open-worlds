@@ -88,8 +88,16 @@ with each person ordering their own pizza ... more pedagogically consumable. But
 - **Growing is the platform's** (`app/lib/grow.mjs`, `{ op: 'grow', into }`, the gear's top; `worlds/README.md`, "Growing a world"). It brings the
   bigger world's individuals and facts as well as its terms, because the richer world is not visible without them: a base to swap to, a topping's
   spiciness and price. The pizzas a person made come first on the counter.
+- **A pizza in the oven that no oven is said to bake stands apart.** After growing, Sal's pizza is in the oven (it went in at 11:28) and the shop's
+  deck oven bakes nothing: nothing says it bakes that pizza, so the world counts 0 of 4, and the world is right. The page puts such a pizza in a strip
+  of its own, "In no oven the world names", and dropped on an oven it states the one missing fact (the oven bakes it). Growing adds no such fact itself:
+  it would be a fact nobody stated.
+- **The words under a picture hold no working and no "false"** (2026-12-26). The shared notes (`street/widgets/notes.js`) wrote every value, so the
+  Pizzeria's read "has missed its last moment to go in false" and "seconds past its last moment to go in -1440". They now follow the card's two rulings
+  (`notes/the-fair-turns-and-its-board.md`): a kind of fact marked a working is left out, and so is a yes/no the world works out as no. `secondsLate` is
+  marked a working in both of Rocco's worlds for the same reason: the ticket reads it and says it in minutes.
 - Tests: `pizza-bites.test.mjs` (the film's story on the world's answer and on the page), `pizza-bites-engines-and-hermit.test.mjs`,
-  `grow-world.test.mjs`.
+  `grow-world.test.mjs`, `visualizer-notes.test.mjs` (the notes' rule).
 
 ## What the page may not do
 
