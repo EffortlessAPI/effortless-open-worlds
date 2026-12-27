@@ -44,9 +44,9 @@ spec:
         - name: PORT
           value: "8080"
         - name: BUNDLE_URL
-          value: https://www-rulebook-server-ahrnz660db6k4.cpln.app/api/stages/bundles/cff9cee8f355fe8aeef27de2d888a972fdcbbd56fb6619069ff548b8251f853a
+          value: https://www-rulebook-server-ahrnz660db6k4.cpln.app/api/stages/bundles/33cc14aef7b597590d53b5bd609f8f764c842bce612e710944698bc555d193b1
         - name: BUNDLE_SHA256
-          value: cff9cee8f355fe8aeef27de2d888a972fdcbbd56fb6619069ff548b8251f853a
+          value: 33cc14aef7b597590d53b5bd609f8f764c842bce612e710944698bc555d193b1
         - name: DATABASE_URL
           value: cpln://secret/pw-stage-823670f09fba-production.DATABASE_URL
         - name: STAGE
