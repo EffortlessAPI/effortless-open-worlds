@@ -5,7 +5,7 @@
 // into this process and called with the live rows; OWL runs the generated rules
 // through the platform's orchestration/live_substrates.py, the same way the
 // conformance harness runs them.
-import { openPool } from './dbpool.mjs';
+import { openPool, databaseName } from './dbpool.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -353,10 +353,10 @@ class PostgresEngine {
   async status() {
     try {
       const r = await this.pool.query("SELECT count(*)::int AS n FROM information_schema.views WHERE table_schema = current_schema() AND table_name LIKE 'vw\\_%'");
-      if (r.rows[0].n === 0) return { ok: false, reason: `the database at ${this.databaseUrl} has no vw_* views; load it by building the project ${this.slug} (effortless build there)` };
+      if (r.rows[0].n === 0) return { ok: false, reason: `the database ${databaseName(this.databaseUrl)} has no vw_* views; load it by building the project ${this.slug} (effortless build there)` };
       return { ok: true };
     } catch (e) {
-      return { ok: false, reason: `cannot reach ${this.databaseUrl}: ${e.message}` };
+      return { ok: false, reason: `cannot reach the database ${databaseName(this.databaseUrl)}: ${e.message}` };
     }
   }
 

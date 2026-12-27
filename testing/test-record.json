@@ -1078,6 +1078,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/no-password-in-messages.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/no-unassigned-state.test.mjs": {
    "green": true,
    "seconds": 0,

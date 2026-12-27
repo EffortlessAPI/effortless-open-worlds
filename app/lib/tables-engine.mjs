@@ -27,7 +27,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { compileEngine } from './compile-engine.mjs';
 import { createEngines, display, mirrorOf } from './engines.mjs';
-import { openPool } from './dbpool.mjs';
+import { openPool, databaseName as nameOf } from './dbpool.mjs';
 import { parseHub, storedRows } from './hub.mjs';
 
 const run = promisify(execFile);
@@ -37,7 +37,6 @@ const isTable = (t) => t && typeof t === 'object' && Array.isArray(t.schema);
 // What the tables' fields say, as one name: every table's fields with their formulas, and nothing of the rows.
 const fieldsHash = (model) => crypto.createHash('sha256')
   .update(JSON.stringify(Object.entries(model).filter(([, t]) => isTable(t)).map(([name, t]) => [name, t.schema]))).digest('hex');
-const nameOf = (url) => decodeURIComponent(new URL(url).pathname.replace(/^\//, ''));
 // The schema of the app's database that holds the world's tables, and the same database with that schema the only one a
 // statement finds (what the URL asked of its connections already, a role, is kept). Written with %20, which psql reads too.
 // (the live world's tables are in world_tables; a second tables engine of the same app, the comparison of two versions, names a schema of its own)

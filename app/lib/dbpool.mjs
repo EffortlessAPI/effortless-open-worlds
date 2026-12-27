@@ -7,6 +7,10 @@
 // database, once, and again after a statement fails (on this machine a database is rebuilt under a running app).
 import pg from 'pg';
 
+// The name of the database an address points at, for a message: the address itself carries the password, and a message may reach anybody (the site's
+// public /api/health said a published stage's database password until 2026-12-27: testing/app/no-password-in-messages.test.mjs).
+export const databaseName = (url) => decodeURIComponent(new URL(url).pathname.replace(/^\//, ''));
+
 export function openPool(options) {
   const pool = new pg.Pool(options);
   pool.on('error', () => {});          // a dropped idle connection is reported by the next query, not by crashing
