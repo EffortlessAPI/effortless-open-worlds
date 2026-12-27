@@ -7,7 +7,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import net from 'node:net';
-import { execFileSync, spawn } from 'node:child_process';
+import { execFile, execFileSync, spawn } from 'node:child_process';
+import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { layWorld } from '../../app/lib/layworld.mjs';
 
@@ -91,12 +92,15 @@ export function freshDatabase(name, { keep = false } = {}) {
 // The same database made again the slow way, as a build's database step does it (scripts/erb_project.py
 // reset_db): dropped, created and loaded by the build's reset script. Its tables are new tables (a copy of
 // the test database keeps the test database's table ids, which is how the Postgres engine tells a reload).
-export function loadDatabase(name) {
+// It does not hold up the test's process while the build's script runs, as a build does not hold up the app's clients: on GitHub's runner the script
+// takes longer than the app keeps an idle connection open (5 s), and a test blocked that long never heard the app close the connection it had used
+// last, sent its next request down it and got "fetch failed" (ECONNRESET; app.test.mjs, every night from 2026-12-24 to 2026-12-26).
+export async function loadDatabase(name) {
   made(name, false);
   psql('postgres', `DROP DATABASE IF EXISTS ${name} WITH (FORCE)`);
   execFileSync('createdb', [name]);
   const url = `postgresql://postgres@localhost:5432/${name}`;
-  execFileSync('bash', [path.join(PROJECT, 'postgres-bootstrap', 'reset-rulebook-db.sh'), url], { cwd: PROJECT, stdio: 'ignore' });
+  await promisify(execFile)('bash', [path.join(PROJECT, 'postgres-bootstrap', 'reset-rulebook-db.sh'), url], { cwd: PROJECT, maxBuffer: 64 * 1024 * 1024 });
   return url;
 }
 

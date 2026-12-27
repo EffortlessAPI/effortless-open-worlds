@@ -188,7 +188,7 @@ test('an app started again on its database keeps the versions; a database loaded
     assert.deepEqual(await listed(a), milo);
     a.stop();
 
-    databaseUrl = loadDatabase(new URL(databaseUrl).pathname.slice(1));   // as a build's database step does
+    databaseUrl = await loadDatabase(new URL(databaseUrl).pathname.slice(1));   // as a build's database step does
     a = await app({ dir, env: { DATABASE_URL: databaseUrl } });
     v = await a.api('GET', '/api/versions');
     assert.deepEqual([v.current, v.versions.map((x) => x.number)], [1, [1]], 'only version 1');

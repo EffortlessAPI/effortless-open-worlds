@@ -313,7 +313,7 @@ test('the Postgres engine mirrors the live rows again after its database is load
     await api('POST', '/api/rules/inverse/switch', { on: true });
     const live = ['Donny is child of Martin', 'Martin is child of Otto', 'Tessa is child of Martin'];
     assert.deepEqual(await cards(), live, 'the rules switched in the app, not saved');
-    loadDatabase(new URL(app.databaseUrl).pathname.slice(1));   // made again and loaded from the build, as reset_db does
+    await loadDatabase(new URL(app.databaseUrl).pathname.slice(1));   // made again and loaded from the build, as reset_db does
     // (when the app does not answer at all, what it said on its way out is the finding: "fetch failed" alone said nothing on the runner)
     assert.deepEqual(await cards().catch((e) => { throw new Error(`${e.message}\nThe app's last words:\n${app.log().slice(-2000)}`); }), live, 'the page still answers for the rows the app holds');
   } finally {
