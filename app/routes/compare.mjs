@@ -13,6 +13,7 @@ import { people } from './door.mjs';
 import { readingFor } from './versions.mjs';
 import { fullRows, worldViews, viewsSaid } from './views.mjs';
 import { whoIs, houseFor, houseAt, slugOfWorld } from './front.mjs';
+import { ensurePythonPackages } from '../lib/engines.mjs';
 
 // The engine that computes rows that are not the live ones: it says which stated facts of a version are in effect, as it says what a version says of itself.
 const defaultEngine = () => {
@@ -85,6 +86,7 @@ app.get('/api/houses/compare', route(async (req) => {
 app.get('/api/houses/follows', route(async (req) => {
   if (!FRONT) throw new Error('A house is asked what follows at the front, where people sign in');
   const engine = await engineAsked(req), house = await houseAsked(whoIs(req), req.query.house);
+  await ensurePythonPackages();          // (asked first: a site that has no Python for it does none of the rest)
   const said = await comparer.follows({ v: house, engineId: engine.id, lay: LAY.houses });
   return { house: house.says.key, hash: house.hash, engine: engine.id, stated: said.stated, concluded: said.concluded };
 }));

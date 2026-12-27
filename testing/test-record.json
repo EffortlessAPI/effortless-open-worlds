@@ -700,6 +700,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/front-installs-nothing.test.mjs": {
+   "green": true,
+   "seconds": 5,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/front.test.mjs": {
    "green": true,
    "seconds": 99,

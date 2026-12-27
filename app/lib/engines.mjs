@@ -86,6 +86,11 @@ const LIVE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../plat
 let pydepsDir = null;
 const pydeps = () => (pydepsDir ??= path.join(os.tmpdir(), `worlds-pydeps-${execFileSync('python3', ['-c', 'import sys; print(sys.implementation.cache_tag)'], { encoding: 'utf8' }).trim()}`));
 let packages = null, ownPackages = false;
+// The front, where every person has an editor of their own elsewhere (WORLD_COPY_START), installs nothing while it runs: its machine is small, and this
+// install froze the published site four times on 2026-12-26 (front-installs-nothing.test.mjs). An editor's image has the packages (world-copy/Dockerfile).
+const INSTALLS = !process.env.WORLD_COPY_START || process.env.RUN_AS === 'world';
+const install = () => (INSTALLS ? run('python3', ['-m', 'pip', 'install', '--quiet', '--target', pydeps(), 'rdflib', 'pyoxigraph', 'pyshacl'], { timeoutMs: 300000 })
+  : Promise.reject(new Error('this site installs nothing while it runs; open the world, and its editor has them')));
 export const pythonEnv = () => (ownPackages ? { ...process.env } : { ...process.env, PYTHONPATH: [pydeps(), process.env.PYTHONPATH].filter(Boolean).join(path.delimiter) });
 export function ensurePythonPackages() {
   if (!packages) {
@@ -93,8 +98,7 @@ export function ensurePythonPackages() {
     const check = ['-c', 'import rdflib, pyoxigraph, pyshacl, owlrl'];
     packages = run('python3', check, { env: process.env }).then(() => { ownPackages = true; }, () =>
       run('python3', check, { env: pythonEnv() }).catch(() =>
-        run('python3', ['-m', 'pip', 'install', '--quiet', '--target', pydeps(), 'rdflib', 'pyoxigraph', 'pyshacl'], { timeoutMs: 300000 })
-          .then(() => run('python3', check, { env: pythonEnv() })))
+        install().then(() => run('python3', check, { env: pythonEnv() })))
         .catch((e) => { throw new Error(`OWL needs the Python packages rdflib, pyoxigraph and pyshacl, and they could not be installed here: ${e.message}`); }));
     packages.catch(() => { packages = null; });
   }
