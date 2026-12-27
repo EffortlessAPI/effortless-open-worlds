@@ -22,6 +22,10 @@ import { spawn } from 'node:child_process';
 
 // A copy that has not answered by then did not start: two minutes on this machine; a workload elsewhere pulls its image first (WORLD_COPY_START_LIMIT_MS).
 const START_LIMIT_MS = Number(process.env.WORLD_COPY_START_LIMIT_MS || 120000);
+// The start command is given the same limit (it reads WORLD_COPY_START_LIMIT_MS too) and, past it, this long to say why it gave up and delete what it made
+// before it is killed. Until 2026-12-26 it had no such time: it was killed at the very limit it was counting to, so a person only ever read "did not
+// finish in 420 s" and never what Control Plane said of the workload (testing/app/copy-start-says-why.test.mjs).
+const START_GRACE_MS = 45000;
 const CALL_LIMIT_MS = 60000;           // one call to a copy
 // A start command may say how far the copy has come, before its last line, as `PHASE <name>` (world-copy/cpln/start-copy.mjs does, from what Control Plane
 // says): `running` (the container is running: the workload is made and its image pulled), `answering` (the container answers inside). After `answering`
@@ -141,7 +145,7 @@ export function createCopies({ start, stop, ports = [43700, 43799], idleMs = 30 
   async function boot(copy) {
     setStep(copy, 'ground', 'working');
     copy.timers = [];
-    const out = await run(start, { COPY_ID: copy.id, COPY_PORT: String(copy.port), RUN_AS: 'world', WORLD_TOKEN: copy.token, WORLD_TICKET: copy.ticket, WORLD_FRONT_ORIGIN: copy.front }, START_LIMIT_MS, (line) => phase(copy, line));
+    const out = await run(start, { COPY_ID: copy.id, COPY_PORT: String(copy.port), RUN_AS: 'world', WORLD_TOKEN: copy.token, WORLD_TICKET: copy.ticket, WORLD_FRONT_ORIGIN: copy.front, WORLD_COPY_START_LIMIT_MS: String(START_LIMIT_MS) }, START_LIMIT_MS + START_GRACE_MS, (line) => phase(copy, line));
     copy.url = out.trim().split('\n').filter((l) => !l.startsWith('PHASE ')).pop()?.trim().replace(/\/$/, '') ?? '';
     copy.url = out.trim().split('\n').pop().trim().replace(/\/$/, '');
     if (!/^https?:\/\//.test(copy.url)) throw new Error(`${start} did not say where the copy answers (its last line was ${JSON.stringify(copy.url)})`);

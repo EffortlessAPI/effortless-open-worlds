@@ -308,6 +308,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/copy-start-says-why.test.mjs": {
+   "green": true,
+   "seconds": 8,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/countdown-is-one.test.mjs": {
    "green": true,
    "seconds": 0,
