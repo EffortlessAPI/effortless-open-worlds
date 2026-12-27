@@ -49,6 +49,8 @@ test('a worked-out value on the Dashboard has an i that opens its rule and its r
     const at = await page.run(`(() => { const r = ${glyph}.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`);
     await page.hover(at.x, at.y);
     await page.until(`!!document.querySelector('.dag-hovercard')`, 'the explainer\'s card', 8000);
+    // (the row's values are the witness's, which the card computes the first time it opens and draws when it answers: "Computing this row..." until then)
+    await page.until(`!!document.querySelector('.dag-hovercard .dag-w-tree')`, 'the row\'s values, once the card\'s witness has answered', 30000);
     const card = await page.run(`document.querySelector('.dag-hovercard').textContent`);
     assert.match(card, /turns/i, 'it is about the turns the ride has given');
     assert.match(card, /3/, 'and holds the value the Dashboard shows');
