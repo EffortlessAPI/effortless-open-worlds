@@ -100,6 +100,8 @@ test('the world works out the job on its own clock, on every engine: promised by
 
 test('the Garage draws the job: a red ring counting how late, still while the clock is stopped; Ann fuming and the door CLOSED while Rosa is at the supplier, stressed and OPEN when she is put back on the job; the car down off the lift when it is ready to go', { timeout: 15 * 60 * 1000 }, async () => {
   const port = 43474, app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: world() } });
+  // (the lift is Bay 2's and the car starts on the floor of Bay 1: this test is about a car up on the lift, so it starts in Bay 2, stated up on it)
+  await edit(port, { op: 'unstate', subject: 'AnnsCar', property: 'isParkedIn', object: 'Bay1' }, { op: 'state', subject: 'AnnsCar', property: 'isParkedIn', object: 'Bay2' }, { op: 'state', subject: 'AnnsCar', property: 'isOnLift', object: 'Lift' });
   const page = await openPage(`http://127.0.0.1:${port}/garage/`);
   const job = () => page.run(`window.garage.job('AnnsCar')`);
   // (a person who is walking is pressed where they stand once they stop: a drag starts where they are)
@@ -166,10 +168,12 @@ test('the Garage draws the job: a red ring counting how late, still while the cl
     assert.ok((await page.run(`window.garage.at('AnnsCar').lift`)) > 60, 'and stays up on the lift');
     // The sign says the class's own words (a defined class is no individual of the world's classes: its label is the definition's), and clears the ring.
     assert.equal(await page.run(`document.querySelector('[data-vehicle="AnnsCar"] .job-sign text').textContent`), 'NOT SAFE TO DRIVE');
-    assert.equal(await page.run(`(() => { const a = document.querySelector('[data-vehicle="AnnsCar"] .job-sign rect').getBoundingClientRect(), b = document.querySelector('[data-job="AnnsCar"]').getBoundingClientRect(); return a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top; })()`), true, 'the sign does not sit over the ring');
+    assert.equal(await page.run(`(() => { const a = document.querySelector('[data-vehicle="AnnsCar"] .job-sign rect').getBoundingClientRect(), b = document.querySelector('[data-job="AnnsCar"] .track').getBoundingClientRect(); return a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top; })()`), true, 'the sign does not sit over the ring');
     // Done right: the car is ready to go, and comes down off the lift; its ring goes.
     await edit(port, { op: 'rule', rule: 'transitive', on: true }, { op: 'unstate', subject: 'PerformRepairs', property: 'isDone', value: true });
     await edit(port, { op: 'state', subject: 'SourceParts', property: 'isDone', value: true }, { op: 'state', subject: 'PerformRepairs', property: 'isDone', value: true });
+    // (ready with no plate says MISSING PLATE; garage-job-signs holds that. With a plate it says READY TO GO.)
+    await edit(port, { op: 'state', subject: 'AnnsCar', property: 'hasPlate', value: '7KQ 214' });
     await page.until(`document.querySelector('[data-vehicle="AnnsCar"] .job-sign')?.dataset.sign === 'ready'`, 'READY TO GO');
     await page.until(`window.garage.at('AnnsCar').lift < 1 && !window.garage.job('AnnsCar').ring`, 'down off the lift, no ring');
     // Driven out to the lot: Ann goes with it.

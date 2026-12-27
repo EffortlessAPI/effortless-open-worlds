@@ -756,6 +756,20 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/garage-job-signs.test.mjs": {
+   "green": true,
+   "seconds": 21,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/garage-lift.test.mjs": {
+   "green": true,
+   "seconds": 23,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/garage-lights-chosen-links.test.mjs": {
    "green": true,
    "seconds": 3,

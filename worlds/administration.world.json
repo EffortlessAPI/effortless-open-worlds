@@ -6007,6 +6007,26 @@
       "readyToGo=ReadyToGo"
     ],
     [
+      "JobClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#PlateHold"
+    ],
+    [
+      "JobClock",
+      "binds",
+      "plateHold=PlateHold"
+    ],
+    [
+      "JobClock",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#expectedReadyAt"
+    ],
+    [
+      "JobClock",
+      "binds",
+      "expectedReady=expectedReadyAt"
+    ],
+    [
       "Hoist",
       "supportsTerm",
       "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#isOnLift"
@@ -6015,6 +6035,16 @@
       "Hoist",
       "binds",
       "raisedOn=isOnLift"
+    ],
+    [
+      "Hoist",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#hasLift"
+    ],
+    [
+      "Hoist",
+      "binds",
+      "hasLift=hasLift"
     ],
     [
       "WaitingRoom",

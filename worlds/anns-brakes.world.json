@@ -26,6 +26,7 @@
     { "id": "isOwnedBy", "label": "is owned by", "kind": "link", "domain": "Vehicle", "range": "Customer" },
     { "id": "isParkedIn", "label": "is parked in", "kind": "link", "domain": "Vehicle", "range": "Bay" },
     { "id": "isOnLift", "label": "is up on", "kind": "link", "domain": "Vehicle", "range": "CarLift" },
+    { "id": "hasLift", "label": "has lift", "kind": "link", "domain": "Bay", "range": "CarLift" },
     { "id": "isRepairing", "label": "is repairing", "kind": "link", "domain": "Mechanic", "range": "Vehicle" },
     { "id": "isRepairedBy", "label": "is repaired by", "kind": "link", "domain": "Vehicle", "range": "Mechanic" },
     { "id": "usesTool", "label": "uses tool", "kind": "link", "domain": "Mechanic", "range": "Tool" },
@@ -72,9 +73,9 @@
   ],
   "definitions": [
     { "ClassDefinitionId": "ClosedGarage", "Label": "Closed", "Meaning": "A garage with no mechanic on shift: counted over the facts in hand (closed world). Its sign says CLOSED.", "IntersectionOf": "Garage", "OnProperty": "worksAt", "OnInverse": true, "MaxCount": 0, "IsClosedWorld": true, "SortOrder": 40 },
-    { "ClassDefinitionId": "MissingPlate", "Label": "Missing plate", "Meaning": "A vehicle that has no plate stated: counted over the facts in hand (closed world).", "IntersectionOf": "Vehicle", "OnProperty": "hasPlate", "MaxCount": 0, "IsClosedWorld": true, "SortOrder": 39 },
+    { "ClassDefinitionId": "MissingPlate", "Label": "No plate yet", "Meaning": "A vehicle that has no plate stated: counted over the facts in hand (closed world).", "IntersectionOf": "Vehicle", "OnProperty": "hasPlate", "MaxCount": 0, "IsClosedWorld": true, "SortOrder": 39 },
     { "ClassDefinitionId": "Overdue", "Label": "Overdue", "Meaning": "A vehicle whose promise is behind the world's clock: dropped off, plus the minutes it was quoted, is earlier than now.", "OnProperty": "isLate", "HasValue": "true", "SortOrder": 41 },
-    { "ClassDefinitionId": "Unattended", "Label": "Unattended", "Meaning": "A vehicle that no mechanic is repairing: counted over the facts in hand (closed world).", "IntersectionOf": "Vehicle", "OnProperty": "isRepairing", "OnInverse": true, "MaxCount": 0, "IsClosedWorld": true, "SortOrder": 41 },
+    { "ClassDefinitionId": "Unattended", "Label": "Unattended", "Meaning": "A vehicle that no mechanic is repairing and that is not yet ready to go: counted over the facts in hand (closed world). A finished car is not unattended.", "IntersectionOf": "Vehicle", "OnProperty": "isRepairing", "OnInverse": true, "MaxCount": 0, "NotIn": "ReadyToGo", "IsClosedWorld": true, "SortOrder": 41 },
     { "ClassDefinitionId": "LeftWaiting", "Label": "Left waiting", "Meaning": "An overdue vehicle that no mechanic is repairing and that is not yet ready to go: counted over the facts in hand (closed world). A finished car is not left waiting.", "IntersectionOf": "Overdue, Unattended", "NotIn": "ReadyToGo", "IsClosedWorld": true, "SortOrder": 42 },
     { "ClassDefinitionId": "Behind", "Label": "Behind", "Meaning": "An overdue vehicle that is not yet ready to go: counted over the facts in hand (closed world). A finished car is no longer behind.", "IntersectionOf": "Overdue", "NotIn": "ReadyToGo", "IsClosedWorld": true, "SortOrder": 42 },
     { "ClassDefinitionId": "Stressed", "Label": "Stressed", "Meaning": "Somebody who owns a vehicle that is behind: overdue and not yet ready to go. The stress goes when the work is done.", "OnProperty": "owns", "SomeValuesFrom": "Behind", "SortOrder": 43 },
@@ -86,7 +87,8 @@
     { "ClassDefinitionId": "TickedTooEarly", "Label": "Ticked too early", "Meaning": "A step ticked done while a step that comes before it is not done.", "IntersectionOf": "DoneStep, WaitingStep", "SortOrder": 48 },
     { "ClassDefinitionId": "ReadyToPay", "Label": "Ready to pay", "Meaning": "A billing step that is waiting on nothing: every step that comes before it is done (closed world).", "IntersectionOf": "BillingStep", "NotIn": "WaitingStep", "IsClosedWorld": true, "SortOrder": 49 },
     { "ClassDefinitionId": "NotSafeToDrive", "Label": "Not safe to drive", "Meaning": "A vehicle with a step ticked too early.", "OnProperty": "hasStep", "SomeValuesFrom": "TickedTooEarly", "SortOrder": 50 },
-    { "ClassDefinitionId": "ReadyToGo", "Label": "Ready to go", "Meaning": "A vehicle whose bill is ready to pay and that nothing says is not safe to drive (closed world). It comes down off the lift.", "OnProperty": "hasStep", "SomeValuesFrom": "ReadyToPay", "NotIn": "NotSafeToDrive", "IsClosedWorld": true, "SortOrder": 51 }
+    { "ClassDefinitionId": "ReadyToGo", "Label": "Ready to go", "Meaning": "A vehicle whose bill is ready to pay and that nothing says is not safe to drive (closed world). It comes down off the lift.", "OnProperty": "hasStep", "SomeValuesFrom": "ReadyToPay", "NotIn": "NotSafeToDrive", "IsClosedWorld": true, "SortOrder": 51 },
+    { "ClassDefinitionId": "PlateHold", "Label": "Missing plate", "Meaning": "A vehicle that is ready to go but has no plate stated, so it cannot leave yet.", "IntersectionOf": "ReadyToGo, MissingPlate", "SortOrder": 53 }
   ],
   "individuals": [
     { "id": "RosasGarage", "label": "Rosa's Garage", "name": "Rosa's Garage", "portrait": { "building": "hall", "color": "#c8553d" } },
@@ -122,7 +124,7 @@
     ["AnnsCar", "droppedOffAt", "2026-12-21T11:00:00Z"],
     ["AnnsCar", "isParkedIn", "Bay1"],
     ["Lift", "isA", "CarLift"],
-    ["AnnsCar", "isOnLift", "Lift"],
+    ["Bay2", "hasLift", "Lift"],
     ["Rosa", "usesTool", "Lift"],
     ["Estimate", "isA", "Step"],
     ["SourceParts", "isA", "Step"],
@@ -154,7 +156,7 @@
   ],
   "rules": { "inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true },
   "uses": {
-    "worksAt": true, "isFetchingFrom": true, "hasBay": true, "owns": true, "isOwnedBy": true, "isParkedIn": true, "isOnLift": true, "isRepairing": true, "isRepairedBy": true,
+    "worksAt": true, "isFetchingFrom": true, "hasBay": true, "owns": true, "isOwnedBy": true, "isParkedIn": true, "isOnLift": true, "hasLift": true, "isRepairing": true, "isRepairedBy": true,
     "usesTool": true, "isServedBy": true, "waitsBy": true, "hasStep": true, "leadsTo": true, "comesBefore": true, "hasProblem": true, "hasPlate": true,
     "quotedMinutes": true, "droppedOffAt": true, "isDone": true, "takesMinutes": true, "promisedBy": true, "minutesPastPromise": true, "isLate": true,
     "minutesOfWork": true,

@@ -94,6 +94,8 @@ html.in-frame #message:empty { display: none; }
 .job-sign text { font: 900 12px Figtree, system-ui, sans-serif; text-anchor: middle; letter-spacing: 0.5px; }
 .job-sign.not-safe rect { fill: #b01818; stroke: #fff; }
 .job-sign.not-safe text { fill: #fff; }
+.job-sign.missing-plate rect { fill: #b01818; stroke: #fff; }
+.job-sign.missing-plate text { fill: #fff; }
 .job-sign.ready rect { fill: #2f9a5a; stroke: #fff; }
 .job-sign.ready text { fill: #fff; }
 /* A customer the world concludes is stressed or fuming: the word over their head, steam, and a shake when fuming. */
@@ -116,3 +118,6 @@ html.in-frame #message:empty { display: none; }
 
 /* The shop's wall clock (garage.js, the shared clock face of ../street/scene/clock.js): the digits on its dark plate. */
 .wall-clock-digits { font: 800 12px Figtree, system-ui, sans-serif; fill: #ffe9a8; text-anchor: middle; }
+
+/* what the world expects the job's ready time to be, under the job's ring */
+.job-ready { font: 700 11px Figtree, system-ui, sans-serif; text-anchor: middle; fill: #1c2a3a; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
