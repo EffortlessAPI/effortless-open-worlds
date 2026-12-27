@@ -95,7 +95,7 @@ main { position: relative; }
 .frame .lid { fill: #b88650; stroke: #7a5026; stroke-width: 3; stroke-linejoin: round; }
 .frame .lid-in { fill: #cf9d63; }
 .frame .lid-fold { stroke: #a8763f; stroke-width: 2; fill: none; }
-.frame .lid-mark { fill: none; stroke: #c8402a; stroke-width: 3; stroke-dasharray: 4 4; }
+.frame .lid-mark { fill: none; stroke: #c8402a; stroke-width: 3; } /* solid: on this page a dashed line means a conclusion */
 .frame .box-front { fill: #8f6232; }
 .frame .box-floor { fill: #d9a566; stroke: #7a5026; stroke-width: 3; }
 .frame .box-in { fill: #ecc890; }
