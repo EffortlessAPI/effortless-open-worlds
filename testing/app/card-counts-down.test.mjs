@@ -42,16 +42,22 @@ test('a rider\'s open card shows the seconds left going down one at a time with 
     const yes = await page.run(`document.querySelector(${JSON.stringify(ON)}).textContent`);
     // Sampled every 100 ms for 5 seconds: the number goes down by ONE each time it changes (a look every 2 s alone would step it by two), and changes at least
     // 3 times in 5 seconds (it moves between looks, a second at a time).
-    const seen = [];
+    // A step is held only where the page was read on both sides of it within a second: a page (or a test) held up for longer than a second, as GitHub's
+    // runner sometimes is, cannot have shown the second in between, and that is no step of two (the runner read 11,10,9,8,6,5).
+    const seen = [];          // [value, when it was first read, when it was last read]
     for (let i = 0; i < 50; i++) {
       const [secs, text] = await page.run(`(() => { const el = document.querySelector(${JSON.stringify(SECONDS)}); return [el?.dataset.seconds ?? null, el?.textContent ?? null]; })()`);
-      const v = Number(secs);
+      const v = Number(secs), at = Date.now();
       assert.match(String(text), /^\d+:\d{2}$/, `the seconds left read as a clock reads them (${text})`);
-      if (!seen.length || seen.at(-1) !== v) seen.push(v);
+      if (!seen.length || seen.at(-1)[0] !== v) seen.push([v, at, at]); else seen.at(-1)[2] = at;
       await new Promise((r) => setTimeout(r, 100));
     }
-    assert.ok(seen.length >= 4, `the number changed at least three times in five seconds: ${seen}`);
-    for (let i = 1; i < seen.length; i++) assert.equal(seen[i - 1] - seen[i], 1, `it goes down one at a time: ${seen}`);
+    const said = seen.map(([v, first], i) => (i && first - seen[i - 1][2] >= 1000 ? `(${first - seen[i - 1][2]} ms unread) ${v}` : String(v))).join(',');
+    assert.ok(seen.length >= 4, `the number changed at least three times in five seconds: ${said}`);
+    for (let i = 1; i < seen.length; i++) {
+      if (seen[i][1] - seen[i - 1][2] >= 1000) assert.ok(seen[i - 1][0] > seen[i][0], `it goes down: ${said}`);
+      else assert.equal(seen[i - 1][0] - seen[i][0], 1, `it goes down one at a time: ${said}`);
+    }
     // Out of seconds: the ride has ended, said by the world at the next look.
     await page.until(`document.querySelector(${JSON.stringify(SECONDS)})?.dataset.seconds === '0'`, 'zero seconds left');
     await page.until(`document.querySelector(${JSON.stringify(ON)})?.textContent !== ${JSON.stringify(yes)}`, 'the card says the ride is over');
