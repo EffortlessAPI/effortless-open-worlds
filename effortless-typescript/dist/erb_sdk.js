@@ -2420,7 +2420,7 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "WorldTemplates", file: "world_templates", rulebookRows: 21, fields: worldTemplatesFieldTypes,
+    { name: "WorldTemplates", file: "world_templates", rulebookRows: 22, fields: worldTemplatesFieldTypes,
         columns: { world_template_id: "WorldTemplateId", label: "Label", description: "Description", file: "File", is_default: "IsDefault", is_random: "IsRandom", sort_order: "SortOrder", world_type: "WorldType", name: "Name" },
         stored: ["world_template_id", "label", "description", "file", "is_default", "is_random", "sort_order", "world_type"],
         compute: (row) => computeWorldTemplates(row),

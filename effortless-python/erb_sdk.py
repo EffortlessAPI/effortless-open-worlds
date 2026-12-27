@@ -3054,7 +3054,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'WorldTemplates', 'file': 'world_templates', 'rulebook_rows': 21, 'key': 'world_template_id',
+    {'name': 'WorldTemplates', 'file': 'world_templates', 'rulebook_rows': 22, 'key': 'world_template_id',
      'compute': compute_world_templates_fields,
      'fields': ['world_template_id', 'label', 'description', 'file', 'is_default', 'is_random', 'sort_order', 'world_type', 'name'],
      'datatypes': {'name': 'string'},

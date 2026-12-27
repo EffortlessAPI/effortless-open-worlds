@@ -22291,6 +22291,9 @@ VALUES ('emptySchool', 'The EMPTY sign', 'A building nobody attends (an empty bu
 -- WorldTemplates: The worlds this platform ships with: each is a world file of the worlds folder (worlds/README.md says what a world file is), offered at home when a world is added. A world is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other world file can be dropped onto the home page.
 -- ----------------------------------------------------------------------------
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
+VALUES ('hack-q', 'Hack-q', 'Run a hackathon help desk. A request reaches mentors through their skills. Pick a call, pass it back or mark it resolved.', 'hack-q.world.json', FALSE, FALSE, -5, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+
+INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
 VALUES ('bremen-musician-town', 'Bremen Musician Town', 'Four friends in third grade, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with their families, two schools, a teacher and the bandstand on the square.', 'bremen-musician-town.world.json', TRUE, FALSE, 10, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)

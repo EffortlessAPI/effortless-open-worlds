@@ -60534,6 +60534,17 @@ effortless-open-worlds:isFriendOf-rel-friendOf a effortless-open-worlds:Vocabula
 
 # === Individuals: WorldTemplates ===
 
+effortless-open-worlds:hack-q a effortless-open-worlds:WorldTemplates ;
+    erb:key "hack-q" ;
+    effortless-open-worlds:worldTemplateId "hack-q" ;
+    effortless-open-worlds:label "Hack-q" ;
+    effortless-open-worlds:description "Run a hackathon help desk. A request reaches mentors through their skills. Pick a call, pass it back or mark it resolved." ;
+    effortless-open-worlds:file "hack-q.world.json" ;
+    effortless-open-worlds:isDefault false ;
+    effortless-open-worlds:isRandom false ;
+    effortless-open-worlds:sortOrder -5 ;
+    effortless-open-worlds:worldType "Town" .
+
 effortless-open-worlds:bremen-musician-town a effortless-open-worlds:WorldTemplates ;
     erb:key "bremen-musician-town" ;
     effortless-open-worlds:worldTemplateId "bremen-musician-town" ;
