@@ -27,6 +27,10 @@ const MEMBER = 'member';                 // the AppRoles row a person who joins 
 // locally - but make donny a user that opens up the external engine like it does on production").
 const siteAsks = (req) => !!FRONT && !!req.signIn?.claims && (!LAUNCH.start || (req.signIn.claims.roles || []).includes(signIn.config.adminRole));
 let signIn = null, people = null;
+// A copy: how long since anybody but a health check asked it anything. In its /api/health, so a site that forgot it (it started again) can tell an editor
+// nobody uses from one a replica beside it is using (world-copy/cpln/sweep-copies.mjs).
+let lastAsked = Date.now();
+const idleFor = () => Date.now() - lastAsked;
 
 export async function mount(app) {
 // (the front runs no world of its own, so it has no rulebook editors to pass requests on to)
@@ -34,7 +38,7 @@ if (FRONT && LAUNCH.start) app.use('/editor', (req, res) => res.status(404).type
 if (AS_WORLD) {
   app.use((req, res, next) => {
     if (req.path === '/api/health') return next();                              // the front waits on it; it says nothing of the world
-    if (fromFront(req)) return next();
+    if (fromFront(req)) { lastAsked = Date.now(); return next(); }             // (the front, or the person's browser, using it: idleFor)
     const secure = req.secure || req.get('X-Forwarded-Proto') === 'https';
     if (typeof req.query.ticket === 'string') {
       if (!sameText(req.query.ticket, WORLD.ticket)) return res.status(403).type('text/plain').send('This world is not open to you.');
@@ -43,10 +47,11 @@ if (AS_WORLD) {
       // is not open to you" on a phone): the page keeps the ticket itself (public/ticket.js: sessionStorage) and says it in a header with every request it makes. The ticket stays
       // in the address for that script to take; it is not redirected away.
       res.setHeader('Set-Cookie', `world=${WORLD.ticket}; Path=/; HttpOnly; ${secure ? 'SameSite=None; Secure; Partitioned' : 'SameSite=Lax'}`);
+      lastAsked = Date.now();
       return next();
     }
     const kept = (req.headers.cookie || '').split(';').map((c) => c.trim().split('=')).find(([k]) => k === 'world')?.[1];
-    if (sameText(kept, WORLD.ticket) || sameText(req.get('X-World-Ticket'), WORLD.ticket)) return next();
+    if (sameText(kept, WORLD.ticket) || sameText(req.get('X-World-Ticket'), WORLD.ticket)) { lastAsked = Date.now(); return next(); }
     // The app's own pages and scripts are code every site serves: they say nothing of the world, so they are open, and a page loads before it can show its ticket in a header
     // (a script tag sends none). What reads or changes the world (/api, the editors, the world's tables and files) needs the ticket.
     if ((req.method === 'GET' || req.method === 'HEAD') && !CLOSED_TO_STRANGERS.test(req.path) && inPublic(req.path)) return next();
@@ -123,4 +128,4 @@ app.use('/api', (req, res, next) => {
 });
 }
 
-export { fromFront, siteAsks, signIn, people };
+export { fromFront, siteAsks, signIn, people, idleFor };

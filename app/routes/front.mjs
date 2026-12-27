@@ -2,6 +2,7 @@
 // renaming), and a house opened in a person's world engine (a copy of the site of their own, or the site itself for an admin).
 import { contentHash } from '../lib/versions.mjs';
 import { createCopies, inTurn } from '../lib/copies.mjs';
+import { askModel } from '../lib/discuss.mjs';
 import { rulebookWithRows, parseHub, storedRows } from '../lib/hub.mjs';
 import { worldRows as rowsOfWorldFile, readWorldFile } from '../lib/worldfile.mjs';
 import { askedWorld } from '../lib/asked-world.mjs';
@@ -366,6 +367,13 @@ app.post('/api/copies/:id/touch', route(async (req) => {
   const copy = myCopy(req);
   if (copy && copy !== SITE && req.body?.active === true) copies.touch(copy.id);
   return { open: !!copy, offInMs: copy && copy !== SITE ? statusOf(copy).offInMs : null };
+}));
+// An editor asks the language model through the site (lib/discuss.mjs): the site knows it by the token it gave it, and asks with its own key. Nobody
+// else is answered, a signed-in person included (the seed lets the path through: magic-links.config.json publicPaths).
+app.post('/api/copies/model', route(async (req) => {
+  const copy = copies?.byToken(req.get('X-World-Token'));
+  if (!copy) throw Object.assign(new Error('Only an editor this site started may ask its language model'), { status: 403 });
+  return askModel(req.body?.tools, req.body?.messages);
 }));
 app.get('/api/copies/:id', route(async (req) => ({ open: !!myCopy(req) })));        // asked without it counting as a look
 app.post('/api/copies/:id/pull', route(async (req) => {

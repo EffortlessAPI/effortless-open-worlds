@@ -13,6 +13,7 @@
   "env": {
     "WORLD_COPY_START": "../world-copy/cpln/start-copy.mjs",
     "WORLD_COPY_STOP": "../world-copy/cpln/stop-copy.mjs",
+    "WORLD_COPY_SWEEP": "../world-copy/cpln/sweep-copies.mjs",
     "WORLD_COPY_CPLN_ORG": "effortlessapi",
     "WORLD_COPY_CPLN_GVC": "talismans-southpark-ontology",
     "WORLD_COPY_IMAGE": "//image/southpark-town-copy:2026-12-26a",

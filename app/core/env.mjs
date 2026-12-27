@@ -64,7 +64,8 @@ if (AS_WORLD) for (const [name, value] of [['WORLD_TOKEN', WORLD.token], ['WORLD
 // where requests enter (routes/door.mjs); on this machine it is "pick who you are", on a published stage an emailed code.
 // (a command named relative to the app's own folder is found there, wherever the app was started from: effortless-app.json names them so)
 const commandAt = (value) => (value ? path.resolve(HERE, value) : value);
-const LAUNCH = { start: commandAt(process.env.WORLD_COPY_START), stop: commandAt(process.env.WORLD_COPY_STOP) };
+// (and, optionally, WORLD_COPY_SWEEP: the command that deletes the copies this stage started and forgot, lib/copies.mjs)
+const LAUNCH = { start: commandAt(process.env.WORLD_COPY_START), stop: commandAt(process.env.WORLD_COPY_STOP), sweep: commandAt(process.env.WORLD_COPY_SWEEP) };
 if (!!LAUNCH.start !== !!LAUNCH.stop) throw new Error('WORLD_COPY_START and WORLD_COPY_STOP go together: the command that starts a copy of the site and the one that stops it');
 if (AS_WORLD && LAUNCH.start) throw new Error('A copy of the site (RUN_AS=world) starts no copies of its own');
 const FRONT = !AS_WORLD && !ENGINE_ONLY;

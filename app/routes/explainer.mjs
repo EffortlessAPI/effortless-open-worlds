@@ -3,10 +3,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { HERE, SLUG, START_SCRIPT, FRONT } from '../core/env.mjs';
+import { HERE, SLUG, START_SCRIPT, FRONT, AS_WORLD } from '../core/env.mjs';
 import { ws, engines, explainer, tablesEngine, runningEngine, runOn, engineOf, fill, cliEnv } from '../core/rows.mjs';
 import { route, action, takeFiles, layHere, savedAfter, rowsNow, worldNow } from '../core/state.mjs';
-import { fromFront, signIn } from './door.mjs';
+import { fromFront, signIn, idleFor } from './door.mjs';
 
 // ------------------------------------------------------------------ the explainer
 // (The front's door is drawn before anybody is signed in: its few words are said here, with the health check, which is open.) The landing page around the
@@ -83,7 +83,7 @@ async function bootChecks() {
 }
 
 export function mount(app) {
-app.get('/api/health', route(async () => ({ ok: true, project: SLUG, engines: await engines.list(), front: FRONT,
+app.get('/api/health', route(async () => ({ ok: true, project: SLUG, engines: await engines.list(), front: FRONT, ...(AS_WORLD ? { idleMs: idleFor() } : {}),
   ...(FRONT ? { door: { mode: signIn.mode, words: doorWords(), stops: doorStops() } } : {}) })));
 app.get('/api/page', route(async (req) => { await takeFiles(engineOf(req)); return explainer.page(engineOf(req)); }));
 app.get('/api/rows', route(async () => ws.data));        // stored rows, for the explainer's witness

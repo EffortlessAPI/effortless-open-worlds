@@ -4,7 +4,7 @@
 // The workload is one container of the copy's image, open to the internet on 8080 (the copy itself answers nobody but the front and the one browser:
 // app/server.js, RUN_AS=world), one replica, never scaled: stop-copy.mjs deletes it, and nothing of it is kept.
 // NOT YET RUN against Control Plane (2026-12-14): it is written from the platform's own client and the published stage's workload, and waits for the owner's yes.
-import { settings, copyId, nameOf, call } from './lib.mjs';
+import { settings, copyId, nameOf, call, COPY_TAG, STAGE_TAG } from './lib.mjs';
 
 const s = settings(), id = copyId(), name = nameOf(id);
 const image = process.env.WORLD_COPY_IMAGE;
@@ -14,7 +14,8 @@ const LIMIT_MS = Number(process.env.WORLD_COPY_START_LIMIT_MS || 240000);
 try {
   await call(s, 'PUT', `/org/${s.org}/gvc/${s.gvc}/workload/${name}`, {
     kind: 'workload', name, description: 'A copy of the South Park site that runs one world; deleted when its house is closed',
-    tags: { 'southpark-copy': 'true' },
+    // the stage that started it (sweep-copies.mjs deletes only its own stage's editors): STAGE, which a published stage sets, or `dev` where none is set
+    tags: { [COPY_TAG]: 'true', [STAGE_TAG]: process.env.STAGE || 'dev' },
     spec: {
       type: 'standard',
       defaultOptions: { capacityAI: false, timeoutSeconds: 180, autoscaling: { metric: 'disabled', minScale: 1, maxScale: 1 } },

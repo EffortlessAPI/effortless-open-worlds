@@ -18,8 +18,10 @@ const log = fs.openSync(path.join(dir, 'copy.log'), 'a');
 // The copy outlives this process, so its database is kept here and dropped by stop-copy.mjs (the name is written beside the pid).
 const db = `erb_effortless_open_worlds_test_copy_${port}`;
 fs.writeFileSync(path.join(dir, 'db'), db);
+// Nothing the site keeps for itself reaches the copy: a container is given only what it is told (above), never the site's language-model key.
+const { ANTHROPIC_API_KEY, DISCUSS_API_URL, ...inherited } = process.env;
 const child = spawn('node', ['server.js'], { cwd: path.join(PROJECT, 'app'), detached: true, stdio: ['ignore', log, log],
-  env: { ...process.env, PORT: port, RULEBOOK_PATH: hub, DATABASE_URL: freshDatabase(db, { keep: true }), TABLES_EDITOR_PG_PORT: '1', TABLES_EDITOR_UI_PORT: '1',
+  env: { ...inherited, PORT: port, RULEBOOK_PATH: hub, DATABASE_URL: freshDatabase(db, { keep: true }), TABLES_EDITOR_PG_PORT: '1', TABLES_EDITOR_UI_PORT: '1',
     WORLD_COPY_START: '', WORLD_COPY_STOP: '' } });
 fs.writeFileSync(path.join(dir, 'pid'), String(child.pid));
 child.unref();

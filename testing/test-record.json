@@ -343,6 +343,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/discuss-in-an-editor.test.mjs": {
+   "green": true,
+   "seconds": 12,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/discuss-per-world.test.mjs": {
    "green": true,
    "seconds": 4,
@@ -700,6 +707,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/forgotten-editors.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/four-generations.test.mjs": {
    "green": true,
    "seconds": 7,
@@ -857,6 +871,13 @@
   "testing/app/held-to-rls.test.mjs": {
    "green": true,
    "seconds": 3,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/help-desk.test.mjs": {
+   "green": true,
+   "seconds": 5,
    "pass": 1,
    "fail": 0,
    "skipped": 0

@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import path from 'node:path';
 import { PROJECT, tempDir } from '../her-app/lib.mjs';
+import { nameOf } from '../../world-copy/cpln/lib.mjs';
 
 const MESSAGE = 'Back-off pulling image "//image/southpark-town-copy:2026-12-26a"';
 
@@ -52,7 +53,7 @@ test('an editor that does not start on Control Plane says what Control Plane sai
     assert.match(status.error, /did not answer within/);
     assert.ok(status.error.includes(MESSAGE), `what Control Plane said of the deployment is in the reason: ${status.error}`);
     assert.ok(Date.now() - began < 8000 + 45000, 'the start command gave up before the front would have killed it');
-    assert.ok(cp.heard.some((h) => h.startsWith('DELETE ') && h.includes('/workload/southpark-copy-')), `the start command deleted its workload (heard: ${cp.heard.join(', ')})`);
+    assert.ok(cp.heard.some((h) => h.startsWith('DELETE ') && h.includes(`/workload/${nameOf('')}`)), `the start command deleted its workload (heard: ${cp.heard.join(', ')})`);
   } finally {
     await copies.closeAll();
     cp.server.close();

@@ -9,6 +9,8 @@ const need = (name) => { const v = process.env[name]; if (!v) { console.error(`$
 export const settings = () => ({ token: need('TOWN_COPY_CPLN_TOKEN'), org: need('WORLD_COPY_CPLN_ORG'), gvc: need('WORLD_COPY_CPLN_GVC'), api: process.env.CPLN_API_URL || 'https://api.cpln.io' });
 export const copyId = () => { const id = need('COPY_ID'); if (!/^[0-9a-f]{6,32}$/.test(id)) { console.error(`COPY_ID is ${JSON.stringify(id)}: not a copy's id`); process.exit(1); } return id; };
 export const nameOf = (id) => `southpark-copy-${id}`;
+// The tags every copy's workload carries (start-copy.mjs): that it is a copy, and the stage that started it (sweep-copies.mjs deletes only its own stage's).
+export const COPY_TAG = 'southpark-copy', STAGE_TAG = 'southpark-copy-stage';
 // One call, bounded (30 s, or less when the caller has less time left). 404 is null (the workload is not there); anything else that is not 2xx stops the
 // command with what Control Plane said.
 export async function call({ token, api }, method, path, body, limitMs = 30000) {
