@@ -51,6 +51,6 @@ pages.mount(app);
 // The app answers on this machine only, unless it is told otherwise: a copy of the site in a container of its own (notes/service-plan.md) is reached from
 // outside the container, so it is started with HOST=0.0.0.0.
 app.listen(PORT, process.env.HOST || '127.0.0.1', () => {
-  console.log(`Effortless Open Worlds on http://localhost:${PORT} (rulebook ${path.relative(PROJECT, HUB) || HUB}, database ${DATABASE_URL})`);
+  console.log(`Effortless Open Worlds on http://localhost:${PORT} (rulebook ${path.relative(PROJECT, HUB) || HUB}, database ${DATABASE_URL.replace(/:[^:@/]*@/, ':***@')})`);
   if (AS_WORLD) bootChecks().catch((e) => console.error(`getting ready: ${e.message}`));
 });

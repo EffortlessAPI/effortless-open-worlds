@@ -3,7 +3,7 @@
 // computed here too (saysOf, sinceOf), for the versions page and for home.
 import { syncCandidates } from '../lib/candidates.mjs';
 import { contentHash, NAME_KEY } from '../lib/versions.mjs';
-import { readingOf, sides } from '../lib/compare.mjs';
+import { readingOf, sides, saysOfReading } from '../lib/compare.mjs';
 import { ws, versions, engines, explainer, runningEngine, runOn, engineOf, fill, worldRow, layRows } from '../core/rows.mjs';
 import { first, remember, versionList, route, write, takeFiles, conflict, pendingVersion, saveConceptFile, hubName } from '../core/state.mjs';
 
@@ -104,24 +104,7 @@ async function readingFor(rows, hash) {
   if (key) { read.set(key, reading); if (read.size > 300) read.delete(read.keys().next().value); }
   return reading;
 }
-const filled = (v) => v !== null && v !== undefined && v !== '';
-async function saysOf(rows, hash) {
-  const r = await readingFor(rows, hash), world = r.world;
-  const switched = r.definitions.filter((d) => filled(d.SwitchField));
-  return {
-    view: { features: r.features.map((f) => ({ id: f.StreetFeatureId, label: f.Label, on: world[f.SwitchField] !== false })), speed: world.StreetSpeed ?? null, noteClosed: world.StreetNoteIsClosed === true },
-    rules: { on: r.rules.filter((x) => x.IsEnabled).map((x) => x.RuleId), off: r.rules.filter((x) => !x.IsEnabled).map((x) => x.RuleId), count: r.rules.length,
-      all: r.rules.map((x) => ({ id: x.RuleId, label: x.Label, on: !!x.IsEnabled })),
-      properties: r.properties.filter((x) => x.IsOutOfOntology !== true).map((x) => x.PropertyId), propertyCount: r.properties.length,
-      defined: switched.map((d) => ({ id: d.ClassDefinitionId, field: d.SwitchField, on: world[d.SwitchField] === true })),
-      settings: switched.filter((d) => filled(d.MinCountFrom) && world[d.SwitchField] === true).map((d) => { const field = String(d.MinCountFrom).split('.').pop(); return { id: d.ClassDefinitionId, label: d.Label, field, value: world[field] ?? null }; }) },
-    // (type: the type of world, which says what its words call being in it; a world row that says none is a Town, as its field says)
-    data: { type: world.WorldType || 'Town', people: r.things.filter((t) => t.Kind === 'individual').map((t) => ({ id: t.ThingId, label: t.Label, kind: t.NodeKind, image: t.PortraitImage ?? null })),
-      facts: world.CountOfStatedFacts ?? null, concluded: world.CountOfConclusions ?? null,
-      // (each kind of fact the version has on record, with how many: the kind's own count, Properties.CountOfStatedFacts)
-      kinds: r.properties.filter((x) => Number(x.CountOfStatedFacts) > 0).map((x) => ({ id: x.PropertyId, label: x.Label, count: Number(x.CountOfStatedFacts) })) },
-  };
-}
+const saysOf = async (rows, hash) => saysOfReading(await readingFor(rows, hash));
 // What a version changed since another (the one it was saved from): what is on record in one and not in the other, and which rules and settings differ,
 // each in the world's own words (lib/compare.mjs sides; `was` is A and the version B, so a fact stated since is `in: 'b'`). No world is computed for it.
 async function sinceOf(v, was) {

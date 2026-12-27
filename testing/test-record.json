@@ -1316,6 +1316,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/shipped-worlds.test.mjs": {
+   "green": true,
+   "seconds": 6,
+   "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/shutdown-closes-copies.test.mjs": {
    "green": true,
    "seconds": 18,

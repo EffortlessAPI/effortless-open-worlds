@@ -147,7 +147,7 @@ export async function startApp({ port = 43298, engine, env = {} }) {
   const mine = engine && health.engines.find((e) => e.id === engine);
   if (engine && !mine) { server.kill(); throw new Error(`The app has no engine ${engine}; it has ${health.engines.map((e) => e.id).join(', ')}`); }
   if (mine && !mine.ok) { server.kill(); throw new Error(`Engine ${engine} is not available: ${mine.reason}`); }
-  return { api, stop: () => server.kill(), log: () => log, engines: health.engines, databaseUrl };
+  return { api, pid: server.pid, stop: () => server.kill(), log: () => log, engines: health.engines, databaseUrl };
 }
 
 // The tests' own world has every rule on. A test of what one rule concludes by itself switches them all off first, the way a reader does on the

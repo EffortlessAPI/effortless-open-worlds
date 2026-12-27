@@ -121,7 +121,7 @@
   const MARK = { waiting: '○', working: '◐', done: '✓', failed: '✗' };
   function drawEngine() {
     const el = $('engine-status');
-    if (!HOME) { el.hidden = true; return; }
+    if (!HOME && !ENGINE) { el.hidden = true; return; }
     el.hidden = false;
     const state = !ENGINE ? 'off' : ENGINE.site ? 'site' : ENGINE.state;
     el.dataset.state = state;
@@ -455,17 +455,16 @@
     if (enginePop) { enginePop = false; drawEngine(); }
     $('account-pop').hidden = true;
   });
-  await load();
+  // A world an address asked for is made and opened before home is worked out: home says what every world on offer holds, which is slow the first time after a
+  // start (67 seconds on the published site, 2026-12-26), and the person is on their way to one world.
   const asked = takeAsked();
   if (asked) {
     history.replaceState(null, '', '/worlds');       // (so a reload is home, and never a second world)
     try {
-      const { world } = await api('POST', '/api/worlds/asked', { id: asked.id, asked: asked.asked });
-      await load();
-      const first = HOME.worlds.find((x) => x.id === world).houses[0];
-      await open({ facts: first.key }, T('worlds-opening', { number: first.number }));
-    } catch (err) { console.error(err); say(err.message, true); await load().catch(() => {}); }
-  }
-  lookAtEngine();
+      const { at } = await api('POST', '/api/worlds/asked', { id: asked.id, asked: asked.asked });
+      lookAtEngine();                                 // (its steps show in the veil while it starts)
+      await open({ at }, T('worlds-opening', { number: at.number }));
+    } catch (err) { console.error(err); say(err.message, true); await load(); lookAtEngine(); }
+  } else { await load(); lookAtEngine(); }
   setInterval(() => { if (!document.hidden && !document.querySelector('details.house-more[open]') && !document.activeElement?.matches('input')) render(); }, 30000);      // "42m ago" stays true
 })().catch((e) => { console.error(e); const el = document.getElementById('locked'); el.hidden = false; el.textContent = e.message; });

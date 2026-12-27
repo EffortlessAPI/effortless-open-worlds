@@ -7,7 +7,8 @@ import { worldRows as rowsOfWorldFile, readWorldFile } from '../lib/worldfile.mj
 import { askedWorld } from '../lib/asked-world.mjs';
 import { typePicture, CATALOG_TYPE } from '../lib/catalog.mjs';
 import { portraitImage } from '../lib/portraits.mjs';
-import { HUB, LAUNCH, FRONT } from '../core/env.mjs';
+import { shippedWorlds } from '../lib/shipped.mjs';
+import { HUB, PROJECT, LAUNCH, FRONT } from '../core/env.mjs';
 import { onShutdown } from '../core/shutdown.mjs';
 import { ws, engines, explainer, runningEngine, fill } from '../core/rows.mjs';
 import { first, route, layHere, savedAfter, rowsNow } from '../core/state.mjs';
@@ -26,6 +27,7 @@ const whoIs = (req) => {
   return { id: c.sub, email: c.email, name: c.name, admin: (c.roles || []).includes(signIn.config.adminRole) };
 };
 const FILE_TEMPLATE = 'file';            // the rulebook file's version 1 (the default world, by construction: tools/lay-world.mjs)
+const shipped = shippedWorlds(PROJECT);
 const housePictures = new Map();          // a version's picture, by what the version says (GET /api/home)
 // A world of a person's own, begun from a template's rows as its version 1.
 async function newWorld(who, { rows, label, from, name, engine }) {
@@ -174,9 +176,9 @@ app.get('/api/home', route(async (req) => {
   // What a new world can start from: the worlds this build ships with. A world that begins by chance says only what it is (who is in it is not known yet).
   const offered = [];
   for (const t of builtIns()) {
-    const rows = t.isRandom ? null : builtInRows(t);
+    const says = t.isRandom ? null : shipped(ws.hub, t) ?? await (async (rows) => saysOf(rows, contentHash(ws.hub, rows)))(builtInRows(t));      // (written down by the build: lib/shipped.mjs)
     offered.push({ key: WORLD_KEY + t.id, name: t.label, description: t.description, builtIn: true, isDefault: t.isDefault, isRandom: t.isRandom, engine: engines.defaultId(),
-      picture: await pictureOf(t.read().picture, t.worldType, t.id), ...(rows ? await saysOf(rows, contentHash(ws.hub, rows)) : {}) });
+      picture: await pictureOf(t.read().picture, t.worldType, t.id), ...(says ?? {}) });
   }
   // ... and every world of an admin at its newest version (owner, 2026-12-15), after the built-in ones.
   for (const t of templates) {
@@ -218,8 +220,9 @@ app.post('/api/worlds/asked', route(async (req) => {
   const t = builtIns().find((x) => x.id === id && !x.isRandom);
   if (!t) throw new Error(`There is no built-in world ${JSON.stringify(id)}`);
   const file = askedWorld(t.read(), String(req.body?.asked ?? ''));
+  await ensureStarter(who);                 // (home.js comes here before home, so somebody new is given their starter world here as they would be there)
   const world = await newWorld(who, { rows: rowsOfWorldFile(file, HUB), label: file.name, from: t.label, name: file.name });
-  return { world, label: file.name };
+  return { world, label: file.name, at: { world: await slugOfWorld(who, world), number: 1 } };
 }));
 // Administration (owner, 2026-12-19: "in an admin area within the tool, we need an entire world builder model - which is itself an open world implementation of
 // this whole platform"; 2026-12-20: "I am logged in as an admin but I am not seeing ..."): an admin's own world of type Administration, begun from the built-in

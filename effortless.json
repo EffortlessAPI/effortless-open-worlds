@@ -171,6 +171,14 @@
     },
     {
       "IsSSoTTranspiler": false,
+      "Name": "shippedworlds",
+      "RelativePath": "/effortless-typescript",
+      "CommandLine": "-exec ../tools/shipped-worlds.mjs",
+      "IsDisabled": false,
+      "Description": "Write down what each world this build ships with says of itself at home (app/shipped-worlds.json), computed by the engine of the step before, so no site works it out again (app/lib/shipped.mjs)."
+    },
+    {
+      "IsSSoTTranspiler": false,
       "Name": "rulebooktopython",
       "RelativePath": "/effortless-python",
       "CommandLine": "rulebook-to-python -i ../effortless-rulebook/effortless-rulebook.json",

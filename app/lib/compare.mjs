@@ -47,6 +47,25 @@ export function readingOf(tables) {
         flag: kind.get(s.Property)?.Datatype === 'xsd:boolean' && String(s.ObjectValue) === 'true' })),
   };
 }
+// A reading as a card says it: a version of a house (routes/versions.mjs), or a world this build ships with (lib/shipped.mjs).
+const filled = (v) => v !== null && v !== undefined && v !== '';
+export function saysOfReading(r) {
+  const world = r.world;
+  const switched = r.definitions.filter((d) => filled(d.SwitchField));
+  return {
+    view: { features: r.features.map((f) => ({ id: f.StreetFeatureId, label: f.Label, on: world[f.SwitchField] !== false })), speed: world.StreetSpeed ?? null, noteClosed: world.StreetNoteIsClosed === true },
+    rules: { on: r.rules.filter((x) => x.IsEnabled).map((x) => x.RuleId), off: r.rules.filter((x) => !x.IsEnabled).map((x) => x.RuleId), count: r.rules.length,
+      all: r.rules.map((x) => ({ id: x.RuleId, label: x.Label, on: !!x.IsEnabled })),
+      properties: r.properties.filter((x) => x.IsOutOfOntology !== true).map((x) => x.PropertyId), propertyCount: r.properties.length,
+      defined: switched.map((d) => ({ id: d.ClassDefinitionId, field: d.SwitchField, on: world[d.SwitchField] === true })),
+      settings: switched.filter((d) => filled(d.MinCountFrom) && world[d.SwitchField] === true).map((d) => { const field = String(d.MinCountFrom).split('.').pop(); return { id: d.ClassDefinitionId, label: d.Label, field, value: world[field] ?? null }; }) },
+    // (type: the type of world, which says what its words call being in it; a world row that says none is a Town, as its field says)
+    data: { type: world.WorldType || 'Town', people: r.things.filter((t) => t.Kind === 'individual').map((t) => ({ id: t.ThingId, label: t.Label, kind: t.NodeKind, image: t.PortraitImage ?? null })),
+      facts: world.CountOfStatedFacts ?? null, concluded: world.CountOfConclusions ?? null,
+      // (each kind of fact the version has on record, with how many: the kind's own count, Properties.CountOfStatedFacts)
+      kinds: r.properties.filter((x) => Number(x.CountOfStatedFacts) > 0).map((x) => ({ id: x.PropertyId, label: x.Label, count: Number(x.CountOfStatedFacts) })) },
+  };
+}
 
 // ------------------------------------------------------------------ the two sides
 // Each difference is one item: { side, kind, key, in: 'a' | 'b' | 'both', ...what a page says of it, rows }. `rows` is the difference as rows

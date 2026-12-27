@@ -119,6 +119,8 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
       await run(`location.href = ${JSON.stringify(url)}`).catch(() => undefined);
       await until(`window.__beforeReload === undefined && document.readyState === 'complete'`, `the page at ${url}`);
     };
+    // A script that runs first in every document the page loads from here on (a sign-in loads the page again, and what a test put on the old window is gone).
+    const inEveryPage = async (source) => { await send('Page.enable', {}, sessionId); await send('Page.addScriptToEvaluateOnNewDocument', { source }, sessionId); };
     // A click at a point, again and again as a person would when nothing happened, until the expression is truthy: for a page that takes
     // its clicks only once it has finished starting, with nothing on it to say so (the world inside a frame).
     const clickUntil = async (x, y, expression, what = expression) => {
@@ -184,6 +186,6 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
       };
       return { run: runIn, until: untilIn };
     };
-    return { run, until, reload, goto, clickUntil, close, shot, size, click, drag, type, hover, frame, errors: () => [...thrown] };
+    return { run, until, reload, goto, inEveryPage, clickUntil, close, shot, size, click, drag, type, hover, frame, errors: () => [...thrown] };
   } catch (e) { await close(); throw e; }
 }
