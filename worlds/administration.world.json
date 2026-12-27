@@ -7737,16 +7737,6 @@
       "time=requestedAt"
     ],
     [
-      "MentorQueue",
-      "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isA"
-    ],
-    [
-      "MentorQueue",
-      "binds",
-      "type=isA"
-    ],
-    [
       "HackathonSupport",
       "isA",
       "Story"

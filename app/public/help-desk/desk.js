@@ -20,6 +20,8 @@ function node(parent, tag, text='', cls='') {
 }
 let names = new Set();
 let terms, last, saving = false, generation = 0;
+// the world's own property for "is a" (every world has one: the answer names it by its kind, as the class tree reads it), never a term the catalog binds
+let typeProperty = null;
 const showError = e => { $('#error').textContent = e.message; };
 async function edit(ops) {
   if (saving) return;
@@ -41,6 +43,7 @@ async function edit(ops) {
 }
 function render(v) {
   const t = terms;
+  typeProperty = v.properties.find(p => p.PropertyKind === 'type')?.PropertyId ?? null;
   names = new Set(v.individuals.map(i => i.label.toLowerCase()));
   const members = cls => v.individuals.filter(i => v.isA.some(m => m.individual === i.id && m.class === cls));
   const links = (s,p) => [...new Set(v.links.filter(l => l.subject === s && l.property === p).map(l => l.object))];
@@ -118,9 +121,10 @@ form.onsubmit = async e => {
   e.preventDefault();
   const label = title.value.trim(), place = desk.value.trim();
   if (!label || !place || !skill.value) return;
+  if (!typeProperty) return showError(Error('This world names no property for "is a", so a request cannot be made one'));
   if (names.has(label.toLowerCase())) return showError(Error('That name is already in use. Add a detail to distinguish this request.'));
   const state = (property,data) => ({op:'state',subjectNamed:label,property,...data});
-  if (await edit([{op:'join',label},state(terms.type,{object:terms.call}),state(terms.needed,{object:skill.value}),
+  if (await edit([{op:'join',label},state(typeProperty,{object:terms.call}),state(terms.needed,{object:skill.value}),
     state(terms.place,{value:place}),state(terms.time,{value:new Date().toISOString()})])) form.reset();
 };
 try {
