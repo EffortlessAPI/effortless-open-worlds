@@ -85,7 +85,10 @@ test('an editor\'s health says how long nobody has used it; a stranger does not 
     assert.ok(await health() >= 1400, 'it grows while nobody asks');
     assert.equal((await fetch('http://127.0.0.1:44785/api/world')).status, 403);
     assert.ok(await health() >= 1400, 'a stranger turned away is not somebody using it');
+    // (counted from when the browser asked, not from a fixed second: on GitHub's runner the world's answer itself can take longer than that)
+    const asked = Date.now();
     assert.equal((await fetch('http://127.0.0.1:44785/api/world', { headers: { 'X-World-Ticket': ticket } })).status, 200);
-    assert.ok(await health() < 1000, 'the person\'s browser asking is');
+    const idle = await health(), since = Date.now() - asked;
+    assert.ok(idle <= since, `the person's browser asking is: idle ${idle} ms, ${since} ms after it asked`);
   } finally { app.stop(); }
 });
