@@ -38,6 +38,7 @@
     }
   ],
   "axioms": [
+    { "id": "inverse:worksAt", "kind": "inverse", "property": "worksAt", "first": "hasLibrarian" },
     {
       "id": "inverse:hasLibrarian",
       "kind": "inverse",

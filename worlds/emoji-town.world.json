@@ -22,6 +22,7 @@
     }
   ],
   "axioms": [
+    { "id": "inverse:worksAt", "kind": "inverse", "property": "worksAt", "first": "employs" },
     {
       "id": "inverse:employs",
       "kind": "inverse",
