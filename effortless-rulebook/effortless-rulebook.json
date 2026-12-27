@@ -7261,6 +7261,7 @@
       { "WorldTextId": "garage-no-garage", "Text": "no garage has it", "Name": "garage-no-garage" },
       { "WorldTextId": "garage-on-lift", "Text": "up on the {lift}", "Name": "garage-on-lift" },
       { "WorldTextId": "garage-job-title", "Text": "{vehicle}: quoted {quoted} minutes, dropped off at {dropped}, promised by {promised}. {state}.", "Name": "garage-job-title" },
+      { "WorldTextId": "garage-job-ready", "Text": "ready about {time}", "Name": "garage-job-ready" },
       { "WorldTextId": "garage-job-late", "Text": "{time} late", "Name": "garage-job-late" },
       { "WorldTextId": "garage-job-left", "Text": "{time} to go", "Name": "garage-job-left" },
       { "WorldTextId": "garage-clock-title", "Text": "The shop's clock: the world's own time", "Name": "garage-clock-title" },
