@@ -74,6 +74,33 @@ main { position: relative; }
 .pie .bake-ring .arc { fill: none; stroke: #e2572b; stroke-width: 5; stroke-linecap: round; }
 .pizza.baking .plate::after { content: ''; position: absolute; inset: 6%; border-radius: 50%; box-shadow: 0 0 34px 6px rgb(255 120 30 / .45); pointer-events: none; animation: glow 1.8s ease-in-out infinite alternate; }
 @keyframes glow { from { opacity: .45; } to { opacity: 1; } }
+/* What stands round a pizza's picture, from the world's class: an oven while it is baking, an open box once it is baked. The frame is an SVG on the pizza's
+   own scale behind it, so it stands out of the plate on every side (the plate keeps its size and takes margins for what stands out). */
+.plate .pie { position: relative; z-index: 1; }
+.plate .frame { position: absolute; z-index: 0; pointer-events: none; overflow: visible; }
+.plate.frame-oven { margin-top: 58px; margin-bottom: 38px; }
+.plate.frame-box { margin-top: 90px; margin-bottom: 38px; }
+.plate .oven-frame { left: -12.5%; right: -12.5%; top: -20.8%; bottom: -12.5%; width: 125%; height: auto; }
+.plate .box-frame { left: -12.5%; right: -12.5%; top: -33.4%; bottom: -12.5%; width: 125%; height: auto; }
+.frame .mortar { stroke: #6e2a17; stroke-width: 2; fill: none; }
+.frame .brick-shine { stroke: #d9774e; stroke-width: 1.5; fill: none; opacity: .6; }
+.frame .oven-trim { fill: none; stroke: #4c1d10; stroke-width: 5; stroke-linejoin: round; }
+.frame .oven-mouth { fill: #1b0904; }
+.frame .oven-fire { animation: flicker 1.3s ease-in-out infinite alternate; }
+.frame .oven-rim { fill: none; stroke: #9aa1a8; stroke-width: 6; }
+.frame .gauge circle { fill: #f4efe4; stroke: #7b838a; stroke-width: 3; }
+.frame .gauge path { stroke: #c8402a; stroke-width: 2.5; stroke-linecap: round; }
+.frame .handle { stroke: #9aa1a8; stroke-width: 6; stroke-linecap: round; }
+@keyframes flicker { from { opacity: .72; } to { opacity: 1; } }
+.frame .lid { fill: #b88650; stroke: #7a5026; stroke-width: 3; stroke-linejoin: round; }
+.frame .lid-in { fill: #cf9d63; }
+.frame .lid-fold { stroke: #a8763f; stroke-width: 2; fill: none; }
+.frame .lid-mark { fill: none; stroke: #c8402a; stroke-width: 3; stroke-dasharray: 4 4; }
+.frame .box-front { fill: #8f6232; }
+.frame .box-floor { fill: #d9a566; stroke: #7a5026; stroke-width: 3; }
+.frame .box-in { fill: #ecc890; }
+.frame .crease { stroke: #b88650; stroke-width: 2.5; fill: none; }
+.frame .grease circle { fill: #b8782f; opacity: .22; }
 .no-base-says { position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); font-size: .72rem; color: #7a6a58; background: rgb(255 250 240 / .9); padding: 1px 8px; border-radius: 99px; border: 1px dashed #b9a88c; white-space: nowrap; }
 /* The rope crust: short slanted strands of dough laid round the edge, each over the one before. Open, the rope is paler and in pieces; closed, it is baked whole. */
 .pie .rope .strand { fill: #e6b56d; stroke: #a8702f; stroke-width: 1.1; }
@@ -192,7 +219,7 @@ main { position: relative; }
 .mouth { min-height: 54px; border-radius: 60px 60px 10px 10px; padding: 12px 12px 10px; background: radial-gradient(120% 140% at 50% 110%, #5a2a14 0%, #2a1a12 70%); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: center; border: 4px solid #b9774a; }
 .mouth.lit { background: radial-gradient(120% 140% at 50% 110%, #ff8a2b 0%, #a3401a 45%, #2a1a12 85%); }
 .mouth .hint { margin: 0; color: #e8d3bd; text-align: center; }
-.chip.in-oven.on { border-color: #e2572b; } .chip.in-oven.done { border-color: var(--basil); }
+.chip.in-oven.on { border-color: #b44a2c; background: #fbe2d4; box-shadow: 0 0 8px rgb(255 120 30 / .45); } .chip.in-oven.done { border-color: #a8763f; background: #f1deb9; }
 /* (an oven the world has: its picture and name, how many of the pizzas it holds are baking, the word for one with no room, and one more or fewer at once) */
 .oven-room { position: relative; display: grid; gap: 6px; }
 .oven-room + .oven-room, .oven-room + .mouth { margin-top: 10px; }

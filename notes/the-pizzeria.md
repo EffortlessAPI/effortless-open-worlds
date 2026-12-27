@@ -49,6 +49,11 @@ catalog's bindings in, the plan out. It names no class and no kind of fact.
   topping of. That count is read from the topping's own end (is a topping of), so it is the Inverse rule's conclusion, and goes with the rule.
 - **The oven** runs on the world's clock: a pizza went in at a moment (one stated value), its base says how long it bakes, and when it is ready, the
   seconds left and whether it is baking or baked are the world's. The page counts down between looks with the shared `countdown.js`.
+- **A pizza stands in an oven while the world says it is baking, and lies in an open box once the world says it is baked** (2026-12-27; owner: "have the
+  pizza go into an oven when it is baking (i.e. oven border), and then in a box once it is baked"). `plan.js` reads `frame` from the PizzaOven widget's two
+  classes (`baking`, `baked`), so no new catalog row and no term of the page's own; `frameOf` in `pizzeria.js` draws it behind the pizza (a brick arch with
+  a steel-rimmed mouth and the fire round the pizza; a kraft box with its lid up behind). A count that has run down between two looks never draws the box:
+  only the world saying baked does (`pizzeria-oven-and-box.test.mjs`). The oven strip's chips take the same colours.
 - **The cold case** stands on the counter beside the pizzas. A topping dropped on the sundae is the same fact as on a pizza. The world then says the
   sundae is a Pizza and an Ice cream, and the page draws it as the pizza the world says it is, in red, with the sentence.
 - **Gestures.** A drag says the fact in the world's words before the drop, and a drop is one change (`street/scene/dropfact.js`, shared with the

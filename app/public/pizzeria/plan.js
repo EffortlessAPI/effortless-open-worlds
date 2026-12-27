@@ -18,7 +18,9 @@
 //                 works out to be spicy (spicy)
 //   CountryOfOrigin  the countries (country) and where a pizza comes from (origin)
 //   PizzaOven     baking on the world's clock: when a pizza went in (wentIn), how long its base takes (minutes), when it is ready (readyAt), the seconds
-//                 left (secondsLeft), the two values that say where it is (isBaking, isBaked) and the two classes the world works out from them (baking, baked)
+//                 left (secondsLeft), the two values that say where it is (isBaking, isBaked) and the two classes the world works out from them (baking, baked).
+//                 A pizza the world says is of the class `baking` is drawn inside an oven, one it says is of the class `baked` in an open box, any other in
+//                 neither (`frame`): the class is the world's, so a count that has run down between two looks never puts a pizza in a box
 //   IngredientList  everything in a pizza (ingredient): its base and its toppings, and whatever those are made of; and from the other end, what a
 //                 topping or a base is an ingredient of (ingredientOf)
 //   ColdCase      whatever is ice cream (dessert): it stands in the cold case, and a topping can be dropped on it
@@ -170,6 +172,8 @@ export function pizzeriaPlan(view, bindings) {
       badges: badgesOf(id), price: number(W.pie.price, id), priceAt: (() => { const v = valueOf(W.pie.price, id); return v?.at?.field ? { table: v.at.table, field: v.at.field, key: v.at.key } : null; })(),
       // (baking, on the world's clock: the world's own values and classes; null where the world says nothing)
       oven: W.oven.wentIn ? { wentIn, readyAt: text(W.oven.readyAt, id), secondsLeft: number(W.oven.secondsLeft, id), baking: is(id, W.oven.baking), baked: is(id, W.oven.baked) } : null,
+      // (what stands round the pizza's picture: an oven while the world says it is baking, an open box once the world says it is baked, nothing otherwise)
+      frame: W.oven.wentIn && is(id, W.oven.baking) ? 'oven' : W.oven.wentIn && is(id, W.oven.baked) ? 'box' : null,
       ingredients: W.ingredients.ingredient ? linksOf(W.ingredients.ingredient, id).map((l) => ({ id: l.object, label: who.get(l.object)?.label ?? l.object, stated: l.stated === true })) : [],
       // (the rope crust: the world says the pizza is of the class, and whether the fact that makes it one is stated of it)
       rope: !!ropeLine, ropeStated: !!ropeSays && view.values.some((v) => v.property === ropeSays.property && v.individual === id && String(v.value) === ropeSays.value),

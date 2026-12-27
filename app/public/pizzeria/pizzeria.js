@@ -122,6 +122,32 @@ function rope(p, mid, width, open) {
     + (closes ? `<title>${esc(words('pizzeria-open-title', { pizza: p.label }))}</title>` : '') + '</g></g>';
   return `<g class="rope tied" data-rope="${esc(p.id)}">${strands.map((t) => one(t)).join('')}${knot}</g>`;
 }
+// What stands round a pizza's picture (the PizzaOven widget's two classes, read by plan.js as `frame`): an oven while the world says it is baking (a brick
+// arch with a steel-rimmed mouth, the fire showing round the pizza and a gauge on top), an open cardboard box once the world says it is baked (the lid up
+// behind it, grease under it). It is drawn behind the pizza, on the same scale (the pizza's viewBox is -120 to 120), so it stands out of the plate on every side.
+function frameOf(p) {
+  const k = String(p.id).replace(/\W/g, '_');
+  if (p.frame === 'oven') {
+    return `<svg class="frame oven-frame" viewBox="-150 -170 300 320" aria-hidden="true" focusable="false">`
+      + `<defs><pattern id="brick-${k}" width="46" height="24" patternUnits="userSpaceOnUse"><rect width="46" height="24" fill="#b44a2c"/><path d="M0 0H46M0 12H46M23 0V12M0 12V24M46 12V24" class="mortar"/><path d="M3 3H20M27 3H43M-18 15H-3M5 15H20" class="brick-shine"/></pattern>`
+      + `<radialGradient id="fire-${k}" r=".5"><stop offset=".84" stop-color="#3a1406"/><stop offset=".93" stop-color="#e2572b"/><stop offset="1" stop-color="#ffc247"/></radialGradient></defs>`
+      + `<path class="oven-body" d="M-146 148V-30C-146 -128 -80 -166 0 -166C80 -166 146 -128 146 -30V148Z" fill="url(#brick-${k})"/>`
+      + `<path class="oven-trim" d="M-146 148V-30C-146 -128 -80 -166 0 -166C80 -166 146 -128 146 -30V148Z"/>`
+      + `<circle class="oven-mouth" r="136"/><circle class="oven-fire" r="130" fill="url(#fire-${k})"/><circle class="oven-rim" r="133"/>`
+      + `<g class="gauge" transform="translate(0 -152)"><circle r="10"/><path d="M0 0L6 -6"/></g>`
+      + `<path class="handle" d="M-44 143H44"/>`
+      + '</svg>';
+  }
+  if (p.frame === 'box') {
+    return `<svg class="frame box-frame" viewBox="-150 -200 300 350" aria-hidden="true" focusable="false">`
+      + `<path class="lid" d="M-140 -132L-120 -196H120L140 -132Z"/><path class="lid-in" d="M-128 -138L-111 -188H111L128 -138Z"/><path class="lid-fold" d="M-124 -164H124"/><circle class="lid-mark" cx="0" cy="-163" r="9"/>`
+      + `<rect class="box-front" x="-140" y="-136" width="280" height="286" rx="8"/><rect class="box-floor" x="-140" y="-140" width="280" height="280" rx="10"/><rect class="box-in" x="-130" y="-130" width="260" height="260" rx="6"/>`
+      + `<path class="crease" d="M-140 -140L-118 -118M140 -140L118 -118M-140 140L-118 118M140 140L118 118"/>`
+      + `<g class="grease"><circle cx="-60" cy="40" r="26"/><circle cx="52" cy="-30" r="22"/><circle cx="8" cy="78" r="18"/></g>`
+      + '</svg>';
+  }
+  return '';
+}
 function pie(p) {
   const base = p.base, deep = base === 'deep', R = deep ? 100 : 97, crust = Math.max(deep ? 19 : base === 'thin' ? 9 : 13, p.rope ? 15 : 0), inner = R - crust;
   const rnd = seeded(seedOf(p.id));
@@ -218,7 +244,7 @@ function pizzaCard(p) {
   const ingredients = p.ingredients.length ? `<p class="ingredients" title="${esc(propertyWords(t.ingredients.ingredient))}"><span>${esc(words('pizzeria-ingredients'))}</span> ${p.ingredients.map((i) => `<em class="${i.stated ? 'stated' : 'concluded'}">${esc(i.label)}</em>`).join(', ')}</p>` : '';
   return `<article class="pizza thing${clash}${p.oven?.baking ? ' baking' : ''}${p.oven?.baked ? ' baked' : ''}" data-thing="${esc(p.id)}" data-pizza="${esc(p.id)}" data-drop="pizza" data-drag="pizza">`
     + `<header><h3>${esc(p.label)}</h3>${from}${p.price != null ? `<span class="price-tag"><span class="price">${esc(money(p.price))}</span>${why(p.priceAt)}</span>` : ''}</header>`
-    + `${ticket}<div class="plate">${pie(p)}${p.base ? '' : `<span class="no-base-says">${esc(words('pizzeria-no-base'))}</span>`}</div>`
+    + `${ticket}<div class="plate${p.frame ? ` framed frame-${p.frame}` : ''}"${p.frame ? ` data-frame="${p.frame}"` : ''}>${frameOf(p)}${pie(p)}${p.base ? '' : `<span class="no-base-says">${esc(words('pizzeria-no-base'))}</span>`}</div>`
     + (p.clashes.length ? `<p class="clash-says">${p.clashes.map((c) => `<span>${esc(clashWords(c))}</span>${why(c.at)}`).join(' ')}</p>` : '')
     + `<div class="badges">${p.badges.map((b) => badge(b)).join('')}</div>${closure}`
     + `<div class="toppings">${baseChips}${chips || `<span class="none-yet">${esc(words('pizzeria-no-toppings'))}</span>`}</div>${ingredients}`

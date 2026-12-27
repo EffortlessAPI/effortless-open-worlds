@@ -1197,6 +1197,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/pizzeria-oven-and-box.test.mjs": {
+   "green": true,
+   "seconds": 13,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/pizzeria-visualizer.test.mjs": {
    "green": true,
    "seconds": 29,
