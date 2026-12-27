@@ -1270,6 +1270,14 @@
       "portrait": {
         "emoji": "🎧"
       }
+    },
+    {
+      "id": "HackathonSupport",
+      "label": "Hackathon support",
+      "name": "Hackathon support",
+      "portrait": {
+        "emoji": "🎫"
+      }
     }
   ],
   "facts": [
@@ -7707,6 +7715,21 @@
       "MentorQueue",
       "binds",
       "type=isA"
+    ],
+    [
+      "HackathonSupport",
+      "isA",
+      "Story"
+    ],
+    [
+      "HackathonSupport",
+      "isStoryOf",
+      "Town"
+    ],
+    [
+      "HackathonSupport",
+      "uses",
+      "MentorQueue"
     ]
   ],
   "rules": {

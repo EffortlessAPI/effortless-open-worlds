@@ -67,7 +67,7 @@ test('a world of type Administration is shown only by the visualizers that show 
   try {
     const { type, visualizers } = await app.api('GET', '/api/visualizers');
     assert.equal(type, 'Administration');
-    assert.deepEqual(visualizers.map((v) => v.id), ['Board', ...FORMS, 'Discuss', 'Validator', 'ClassTree', 'HelpDesk'], 'of the pictures, only the board shows an Administration world; the street does not (the HermiT validator and the Class tree, which name no class and no property, show every type)');
+    assert.deepEqual(visualizers.map((v) => v.id), ['Board', ...FORMS, 'Discuss', 'Validator', 'ClassTree'], 'of the pictures, only the board shows an Administration world; the street does not (the HermiT validator and the Class tree, which name no class and no property, show every type)');
     const views = await app.api('GET', '/api/views');
     assert.deepEqual([views.named, views.views.map((v) => v.id)], [true, ['Board', 'Graph', 'OntologyEditor', 'RulebookEditor', 'Docs']], 'The Platform names its views: the Board, the Graph, the Ontology, the Rulebook editor and Docs');
   } finally { app.stop(); }
