@@ -61,6 +61,7 @@ test('the Garage signs a ready car with no plate MISSING PLATE, then READY TO GO
     const t = await ask(port, null, '/api/world');
     const expected = t.values.find((v) => v.individual === 'AnnsCar' && v.property === 'expectedReadyAt').value;
     assert.equal(await page.run(`document.querySelector('[data-job-ready="AnnsCar"]').textContent`), `ready about ${twelve(expected)}`);
+    assert.equal(await page.run(`getComputedStyle(document.querySelector('[data-job-ready="AnnsCar"]')).pointerEvents`), 'none', 'the label never takes a click meant for the car\'s pencil under it');
     assert.equal(await page.run(`!!document.querySelector('[data-job="AnnsCar"] [data-job-ready="AnnsCar"]')`), true, 'it is in the ring\'s own group, so it goes where the ring goes');
     await edit(app, ...allDone);
     await page.until(`document.querySelector('[data-vehicle="AnnsCar"] .job-sign')?.dataset.sign === 'missing-plate'`, 'MISSING PLATE');

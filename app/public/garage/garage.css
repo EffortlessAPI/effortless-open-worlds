@@ -120,4 +120,4 @@ html.in-frame #message:empty { display: none; }
 .wall-clock-digits { font: 800 12px Figtree, system-ui, sans-serif; fill: #ffe9a8; text-anchor: middle; }
 
 /* what the world expects the job's ready time to be, under the job's ring */
-.job-ready { font: 700 11px Figtree, system-ui, sans-serif; text-anchor: middle; fill: #1c2a3a; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.job-ready { font: 700 11px Figtree, system-ui, sans-serif; text-anchor: middle; fill: #1c2a3a; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round;  pointer-events: none; }
