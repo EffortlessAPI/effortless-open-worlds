@@ -273,16 +273,20 @@ test('world-tables/ is what the platform writes from the committed stored rulebo
     'world-tables/effortless-rulebook.rulebook.json is not what ontology-to-rulebook writes from the committed rulebook: run the build step worldtables (effortless build in world-tables/)');
 });
 
+// The committed world is held as every built-in world is: a kind of link it carries (Bremen's teaches, is classmate of, plays at, teaches at, in its
+// ontology since 2026-12-27) has no candidate rows, so only the tables conclude it (Ms Carter teaches at the school her pupils attend; the classmates
+// mirrored). Those links are held to the reasoner, every rule on, by the test after this one; every other link and class here to the stored rulebook.
 test('the committed world: the tables conclude what the stored rulebook concludes, with the rules as stored and with each switched off', async () => {
   const sdk = await committedSdk();
   const states = [['the rules as stored', ws.data], ['every rule on', withRules(ws.data, () => true)],
     ...ws.rows('Rules').map((rule) => [`${rule.RuleId} off`, withRules(ws.data, (r) => r.RuleId !== rule.RuleId)])];
+  const carried = new Set(ws.rows('Properties').filter((p) => p.IsCarried === true).map((p) => p.PropertyId));
   let held = 0;
   for (const [where, rows] of states) {
     const hub = await stored(rows);
     const { model } = await tablesOf(hub.doc, 'committed-switched');
     const tables = tablesSay(sdk, model);
-    same(tables, hub, where);
+    sameExceptCarried(tables, hub, where, DEFINED, carried, null, [], rows.PropertyAxioms);
     assert.equal(tables.stated, hub.stated, `${where}: the stated facts counted`);
     held += hub.links.size + hub.classes.size;
   }
