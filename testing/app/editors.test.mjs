@@ -22,7 +22,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
+import { promisify } from 'node:util';
 import path from 'node:path';
 import { PROJECT, startApp, tempDir, worldConcepts, worldHub } from '../her-app/lib.mjs';
 
@@ -598,9 +599,14 @@ test('the tables\' rulebook editor is handed the world when it is opened, not af
   // Postgres engine loads its own with: it is in the folder the app keeps for these fields).
   const { fields, madeBy } = await (await fetch('http://127.0.0.1:43296/api/tables/facts', { headers: { 'X-ERB-Backend': 'postgres' } })).json();
   const script = path.join(PROJECT, madeBy === 'the build' ? 'world-tables' : `.run/tables-engine/${fields}`, 'postgres-bootstrap', 'reset-rulebook-db.sh');
-  const build = () => {
-    psql('-c', `drop database if exists ${name} with (force)`); psql('-c', `create database ${name}`);
-    execFileSync('bash', [script, url], { stdio: 'ignore', env: { ...process.env, DATABASE_URL: url } });      // (the script loads the database its environment names before the one it is handed)
+  // It does not hold up the test's process while it runs, as an editor's build does not hold up the app's clients (lib.mjs loadDatabase, 56438db): on
+  // GitHub's runner the drop and the script take longer than the app keeps an idle connection open (5 s), and a test blocked that long never heard
+  // the app close the connection it had used last, sent its next look down it and got "fetch failed" (the nightly of e501f66, the look after a build).
+  const build = async () => {
+    const run = promisify(execFile);
+    await run('psql', ['-X', '-q', '-At', '-d', 'postgres', '-c', `drop database if exists ${name} with (force)`]);
+    await run('psql', ['-X', '-q', '-At', '-d', 'postgres', '-c', `create database ${name}`]);
+    await run('bash', [script, url], { env: { ...process.env, DATABASE_URL: url }, maxBuffer: 64 * 1024 * 1024 });      // (the script loads the database its environment names before the one it is handed)
     editor.builtAt = new Date(Date.parse(editor.builtAt) + 60000).toISOString();
   };
   const inEditor = (sql) => execFileSync('psql', ['-X', '-q', '-At', url, '-c', sql], { encoding: 'utf8' }).trim();
@@ -612,7 +618,7 @@ test('the tables\' rulebook editor is handed the world when it is opened, not af
   const saves = (document, change) => { change(document); asAnEditorSaves(file, document); };
   try {
     assert.ok(/^[0-9a-f]{16}$/.test(fields), `the tables' fields have a name (${fields})`);
-    build();
+    await build();
     assert.equal((await stand()).editor.state, 'not running', 'nothing has followed: nobody opened it');
 
     // 1. Opened for the first time: it was built from nothing this app wrote, so it is handed the tables as its file and asked to build.
@@ -623,7 +629,7 @@ test('the tables\' rulebook editor is handed the world when it is opened, not af
     assert.ok(read(file).Individuals.data.some((r) => Object.values(r).includes('Donny')), 'its file is the world\'s tables');
     for (let i = 0; i < 3; i++) await stand();
     assert.deepEqual(editor.asked, ['/__boot/rebuild'], 'and not again while it builds');
-    build();                                                   // the build is done: the look after it puts the world's rows in
+    await build();                                                   // the build is done: the look after it puts the world's rows in
     assert.equal((await stand()).editor.state, 'level');
     assert.equal(friends(), '0');
 
@@ -637,7 +643,7 @@ test('the tables\' rulebook editor is handed the world when it is opened, not af
 
     // 3. The editor's own Rebuild loads its file's rows, which are the world as it was when the file was written (owner, 2026-12-13:
     //    "even rebuilding it from inside the editor does not bring in the most recent rulebook"): the next look puts the world's back.
-    build();
+    await build();
     assert.equal(friends(), '0');
     await stand();
     assert.equal(friends(), '1', 'the look after the editor built again puts the world back');
