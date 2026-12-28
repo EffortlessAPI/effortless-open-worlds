@@ -188,10 +188,10 @@ test('on the page: the gear offers the growth with what it brings, one press gro
     assert.equal(await page.run('document.querySelectorAll(".pie .rope").length'), 11, 'every pizza of Rocco\'s has his rope');
     await page.until(`!${bar}.querySelector(".grow-box")`, 'no offer left in the gear');
     // Sal's pizza went into the oven before the world had one, and nothing says the deck oven bakes it. The world is right, and the page says so: the deck
-    // oven has the shop's own two in it (the Margherita and the Four Cheese Twist, baked by now and waiting to be taken out), and Sal's pizza stands in a
-    // strip of its own that says it is in no oven the world names.
-    assert.equal(await page.run('document.querySelector("[data-oven=DeckOven] .room").textContent'), '2 of 4 in it');
-    assert.deepEqual(await page.run('[...document.querySelectorAll("[data-oven=DeckOven] .in-oven")].map((c) => c.dataset.inOven).sort()'), ['FourCheeseTwist', 'Margherita']);
+    // oven has nothing baking in it (the kitchen's clock says half past eleven, and the shop's Margherita and Four Cheese Twist were baked long before, so
+    // they are in their boxes: 2026-12-28), and Sal's pizza stands in a strip of its own that says it is in no oven the world names.
+    assert.equal(await page.run('document.querySelector("[data-oven=DeckOven] .room").textContent'), '0 of 4 baking');
+    assert.deepEqual(await page.run('[...document.querySelectorAll("[data-oven=DeckOven] .in-oven")].map((c) => c.dataset.inOven).sort()'), []);
     assert.deepEqual(await page.run('[...document.querySelectorAll("#oven .no-oven .in-oven")].map((c) => c.dataset.inOven)'), ['SalsPizza']);
     assert.equal(await page.run('document.querySelector("#oven .no-oven h3").textContent.trim()'), 'In no oven the world names');
     assert.match(await page.run('document.querySelector("#oven .no-oven").title'), /nothing says which oven bakes/);
@@ -200,7 +200,7 @@ test('on the page: the gear offers the growth with what it brings, one press gro
     assert.equal(await page.run('window.pizzeria.wouldSay("pizza", "SalsPizza", "[data-oven=DeckOven]")'), "Deck oven bakes Sal's pizza");
     await change(app, { op: 'state', subject: 'DeckOven', property: 'bakes', object: 'SalsPizza' });
     await page.until('document.querySelector("[data-oven=DeckOven] .in-oven[data-in-oven=SalsPizza]") && !document.querySelector("#oven .no-oven")', 'Sal\'s pizza in the deck oven, and no strip left');
-    assert.equal(await page.run('document.querySelector("[data-oven=DeckOven] .room").textContent'), '3 of 4 in it');
+    assert.equal(await page.run('document.querySelector("[data-oven=DeckOven] .room").textContent'), '1 of 4 baking');
     assert.equal(await page.run('window.pizzeria.wouldSay("pizza", "SalsPizza", "[data-oven=DeckOven]")'), null, 'said once: a second drop says nothing');
     await shot(page, 'grown-oven-said.png', { width: 1400, height: 1200 });
     assert.deepEqual(await page.errors(), []);
