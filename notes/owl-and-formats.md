@@ -42,9 +42,25 @@ is asked the same questions.
   sha256 checked) once into `towns-robot/` of the temporary folder and runs ROBOT on it; the first Ask HermiT
   there takes the download. Docker stays the way wherever it is installed with the image (`ROBOT_FORCE_LOCAL=1` takes
   the Java one, for a test). It needs the stage to reach github.com and api.adoptium.net.
+  A JRE is taken only if its `java -version` runs (2026-12-27): macOS deletes files in the temporary folder that nobody has read for three days, one at a
+  time, and a JRE fetched five days earlier had kept `bin/java` and lost `lib/jvm.cfg`, so every Ask HermiT failed, and went on failing until somebody deleted the
+  folder. Now the runner fetches it again (`_starts` in `take-test.py`; `owl.test.mjs`, "left in pieces").
 - `node --test testing/app/owl.test.mjs` (the file out and back in) and `node --test testing/app/owl-reasoner.test.mjs`
   (random towns, every rule, axioms the seed lacks; a few minutes; skipped with the reason when HermiT is not
   there). `python3 ../../scripts/tests/test_ontology_owl.py` and `test_owl_reasoner.py` hold the platform's side.
+
+## A world's file declares only what the world holds (2026-12-27)
+
+- A world of another type is laid over the platform's own rows (the Town's people, schools and families, and their links to schema.org, FOAF and
+  RELATIONSHIP). Until this date the download and the OWL view wrote all of them: Pizza Bites' file declared `pizza:Juggles`, `pizza:School`,
+  `pizza:isSpouseOf`, and under "Terms of other vocabularies" `foaf:Person`, `schema:School` and `rel:spouseOf`, none of which the world names.
+- Now `app/lib/owl.mjs` hands the tool the rows less the platform's kinds the world does not hold (`world-kinds.mjs` `withoutHidden`, the same rule
+  as the gear, the graph and the world file), and a vocabulary only their links name goes with them. An import is laid over the same rows and the
+  rows left out are given back (`withHidden`), so a file read back is still no change.
+- A Town that switches a kind off and states nothing of it leaves it out too (Bremen: no `isGrandparentOf`, no `isAncestorOf`). The build's
+  `ontology/` file and `docs/ns/towns/towns.ttl` are still the export of the whole rulebook, every term of the type, so `.../ns/towns#isAncestorOf`
+  still answers. The other types' pages (`tools/publish-namespace.py`) are drawn from the rows the world holds, the Turtle and the `index.html` both.
+- Test: `testing/app/owl.test.mjs`, "a Pizza world's file declares only what the world holds".
 
 ## Closures and class expressions in the file, and classes HermiT says nothing can be (2026-12-25)
 

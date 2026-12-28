@@ -15,7 +15,7 @@ import { ensurePythonPackages, readerOfRows } from './engines.mjs';
 import { isStepByStep, syncCandidates } from './candidates.mjs';
 import { Workspace } from './workspace.mjs';
 import { createConcepts } from './concepts.mjs';
-import { hiddenInRows } from './world-kinds.mjs';
+import { hiddenInRows, withoutHidden, withHidden } from './world-kinds.mjs';
 
 const CHECK_LIMIT_MS = 6 * 60 * 1000;   // the reasoner's own limit is 5 minutes (owl_reasoner.TIMEOUT)
 const SETTLE_MARK = '@@owl-settle ';     // owl_reasoner.SETTLE_MARK: the start of each line settle writes for its caller
@@ -116,10 +116,13 @@ export function createOwl({ ws, concepts, worldFacts }) {
     available: concepts.available,
 
     // The ontology as Turtle. switched: only the axioms of the rules that are switched on.
+    // (only what the world holds: the platform's kinds and classes it does not hold are no part of it (world-kinds.mjs), so the file declares none of them,
+    // nor the outside terms only they link to)
     turtle: (engine, { switched = false } = {}) => concepts.inTemp(async (dir) => {
       const out = path.join(dir, 'ontology.ttl');
       await ensurePythonPackages();   // the tool reads its own Turtle with rdflib, to give the file its version
-      await concepts.platform('ontology_owl.py', ['export', concepts.put(dir, 'ontology.json', (await live(engine)).doc), out, ...(switched ? ['--switched'] : [])], { packages: true });
+      const { doc } = withoutHidden((await live(engine)).doc, hiddenInRows(ws));
+      await concepts.platform('ontology_owl.py', ['export', concepts.put(dir, 'ontology.json', doc), out, ...(switched ? ['--switched'] : [])], { packages: true });
       return fs.readFileSync(out, 'utf8');
     }),
 
@@ -128,11 +131,14 @@ export function createOwl({ ws, concepts, worldFacts }) {
     take: (engine, turtle) => concepts.inTemp(async (dir) => {
       if (typeof turtle !== 'string' || !turtle.trim()) throw new Error('Send the ontology as Turtle text');
       await ensurePythonPackages();   // the tool reads the file with rdflib
-      const { doc, nextCandidate } = await live(engine);
+      // (laid over what the world holds, as the file was written from it: the platform's rows the world does not hold are no part of the file, and are
+      // given back as they were, not removed as terms the file does not name)
+      const { doc: whole, nextCandidate } = await live(engine);
+      const { doc, left } = withoutHidden(whole, hiddenInRows(ws));
       const file = path.join(dir, 'upload.ttl'), back = path.join(dir, 'back.json');
       fs.writeFileSync(file, turtle, 'utf8');
       const changes = JSON.parse(await concepts.platform('ontology_owl.py', ['import', file, concepts.put(dir, 'ontology.json', doc), back], { packages: true }));
-      return { ...concepts.load(JSON.parse(fs.readFileSync(back, 'utf8')), nextCandidate), imported: changes };
+      return { ...concepts.load(withHidden(JSON.parse(fs.readFileSync(back, 'utf8')), left), nextCandidate), imported: changes };
     }),
 
     // The rulebook's competency questions (CompetencyQuestions rows), asked of the ontology as it is now: by this

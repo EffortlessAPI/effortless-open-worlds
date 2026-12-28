@@ -127,7 +127,9 @@ test('a Process world (A Brake Job) is exported with every term under the proces
     assert.match(text, /^process:leadsTo a owl:ObjectProperty/m);
     assert.match(text, /^process:Inspect a owl:NamedIndividual ;/m);
     const subjects = [...text.matchAll(/^(process|admin|towns):(\w+) a /gm)];
-    assert.ok(subjects.length > 20 && subjects.every((m) => m[1] === 'process'), 'no term of the world is written in another namespace');
+    // (its own 18 terms: Step, Skill and Done step, five kinds of fact, ten steps and skills; until 2026-12-27 the Town's kinds it does not hold were written too)
+    assert.ok(subjects.length >= 18 && subjects.every((m) => m[1] === 'process'), 'no term of the world is written in another namespace');
+    assert.doesNotMatch(text, /process:(Person|School|isParentOf|isSpouseOf|Juggles)\b|\b(foaf|rel):/, 'no kind of the Town\'s the world does not hold');
     assert.ok(!text.includes(`<${TOWNS}`) && !text.includes(`<${ADMIN}`));
     const published = path.join(PROJECT, 'docs', 'ns', 'process', 'process.ttl');
     assert.equal(fs.readFileSync(published, 'utf8'), text, 'docs/ns/process/process.ttl is not the export: python3 tools/publish-namespace.py');

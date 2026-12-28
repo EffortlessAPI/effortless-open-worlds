@@ -143,16 +143,21 @@ term is in this namespace (<code>{e(onto.prefix)}:</code>) and linked, where one
 
 # A world of another type (Administration, Process, Garages, Pizza) is a world file laid over this build; its terms are in the namespace of its type
 # (__meta__ type-namespaces): each type's page is published from its built-in world. Its Turtle is what the running app exports for it, on the TypeScript engine (the one place that
-# knows which facts hold in a world past the step-by-step size), made here the way testing/app/namespaces.test.mjs makes it.
+# knows which facts hold in a world past the step-by-step size), made here the way testing/app/namespaces.test.mjs makes it. Its page is drawn from the
+# same rows the Turtle is written from: the world's, less the platform's kinds it does not hold (app/lib/world-kinds.mjs withoutHidden; until 2026-12-27
+# the pizza page listed the Town's School, isSpouseOf and the rest under pizza:, as the export did).
 WORLDS = {"Administration": "worlds/administration.world.json", "Process": "worlds/brake-job.world.json", "Garages": "worlds/anns-brakes.world.json", "Pizza": "worlds/roccos-rope-crust.world.json"}
 EXPORT = """
 import fs from 'node:fs';
 import { startApp } from './testing/her-app/lib.mjs';
 import { worldRows } from './app/lib/worldfile.mjs';
 import { layWorld } from './app/lib/layworld.mjs';
-const [file, hub, port, out] = process.argv.slice(1);
+import { Workspace } from './app/lib/workspace.mjs';
+import { hiddenInRows, withoutHidden } from './app/lib/world-kinds.mjs';
+const [file, hub, port, out, held] = process.argv.slice(1);
 const rows = worldRows(fs.readFileSync(file, 'utf8'), hub);
 layWorld({ hubPath: hub, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+fs.writeFileSync(held, JSON.stringify(withoutHidden(JSON.parse(fs.readFileSync(hub, 'utf8')), hiddenInRows(new Workspace(hub))).doc));
 const app = await startApp({ port: Number(port), engine: 'typescript', env: { RULEBOOK_PATH: hub } });
 try {
   const r = await fetch(`http://127.0.0.1:${port}/api/owl/ontology.ttl`);
@@ -163,17 +168,17 @@ try {
 
 
 def world(kind: str):
-    """(the rulebook of the world laid over this build, its Turtle)"""
+    """(the rulebook of the world laid over this build, less the platform's kinds it does not hold; its Turtle)"""
     import shutil
     import subprocess
     import tempfile
     folder = Path(tempfile.mkdtemp(prefix="worlds-world-"))
     try:
-        hub, ttl = folder / RULEBOOK.name, folder / "world.ttl"
+        hub, ttl, held = folder / RULEBOOK.name, folder / "world.ttl", folder / "held.json"
         shutil.copyfile(RULEBOOK, hub)
-        subprocess.run(["node", "--input-type=module", "-e", EXPORT, "--", str(PROJECT / WORLDS[kind]), str(hub), "43975", str(ttl)],
+        subprocess.run(["node", "--input-type=module", "-e", EXPORT, "--", str(PROJECT / WORLDS[kind]), str(hub), "43975", str(ttl), str(held)],
                        cwd=PROJECT, check=True)
-        doc = of.read_rulebook(hub)
+        doc = of.read_rulebook(held)
         # The page draws classes, properties and individuals and no fact, so the laid file needs no engine's IsInEffect for it
         # (the Turtle above is the engine's own); the facts a world states are the ones in effect as far as the page goes.
         for statement in doc["Statements"]["data"]:

@@ -15,6 +15,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { PROJECT, startApp, committedHub, committedWorld, tempDir } from '../her-app/lib.mjs';
+import { pizzaHub } from './pizza-world.mjs';
+import { Workspace } from '../../app/lib/workspace.mjs';
+import { hiddenInRows, withoutHidden } from '../../app/lib/world-kinds.mjs';
 
 const PORT = 43292;
 const OWL = path.join(PROJECT, 'app/platform/orchestration/ontology_owl.py');
@@ -30,18 +33,20 @@ const importTurtle = async (text) => {
 };
 
 // This one test is about the committed files: the app's download, from the rows of version 1, is the file the build writes from the committed
-// rulebook. So its app runs on the committed files (lib.mjs committedWorld), not on the tests' own world as every other test here does: the build
-// has no ontology/ file of that world to hold a download against, and the tool refuses a rulebook file with no computed values.
-test('the download is the platform tool\'s own writing of the rows, every term in this ontology\'s namespace', async () => {
+// rulebook, less the platform's kinds that world does not hold. So its app runs on the committed files (lib.mjs committedWorld), not on the tests' own
+// world as every other test here does: the build has no ontology/ file of that world to hold a download against, and the tool refuses a rulebook file with
+// no computed values. (The build's file, like the published namespace, is every term of the type: see the test of it below.)
+test('the download is the platform tool\'s own writing of the rows the world holds, every term in this ontology\'s namespace', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: committedWorld() } });
   try {
     const { text, type, disposition } = await turtleOf(app);
     assert.match(type, /^text\/turtle/);
     assert.match(disposition, /^attachment; filename="towns\.ttl"$/);
-    // The same file the build writes from the committed rulebook (ontology/): one writer, the platform's.
+    // The file the tool writes from the committed rulebook, with what the world does not hold left out by the one rule of it (world-kinds.mjs): one writer, the platform's.
     const dir = tempDir('worlds-owl-');
-    const out = path.join(dir, 'file.ttl');
-    exportOwl(committedHub(), out);
+    const held = path.join(dir, 'held.json'), out = path.join(dir, 'file.ttl');
+    fs.writeFileSync(held, JSON.stringify(withoutHidden(JSON.parse(fs.readFileSync(committedHub(), 'utf8')), hiddenInRows(new Workspace(committedHub()))).doc));
+    execFileSync('python3', [OWL, 'export', held, out], { env: { ...process.env, ONTOLOGY_FORM_TEMPLATE: committedHub() } });
     assert.equal(text, fs.readFileSync(out, 'utf8'));
     // Every term is in this ontology's own namespace.
     assert.doesNotMatch(text, /chatgpt\.site|@prefix explainer:/);
@@ -49,9 +54,11 @@ test('the download is the platform tool\'s own writing of the rows, every term i
     // (the committed world is the default built-in one: its teacher is a Person and a Teacher, a class the world carried)
     assert.match(text, /towns:MsCarter a owl:NamedIndividual, towns:Person, towns:Teacher ;/);
     assert.match(text, /towns:Teacher a owl:Class ;/);
-    assert.match(text, /towns:isGrandparentOf a owl:ObjectProperty ;\n    rdfs:label "is grandparent of" ;\n    owl:propertyChainAxiom \( towns:isParentOf towns:isParentOf \) \./);
-    assert.match(text, /towns:isAncestorOf a owl:ObjectProperty, owl:TransitiveProperty ;/);
-    assert.match(text, /rdfs:subPropertyOf towns:isAncestorOf, schema:children ;/);
+    // Its own links to outside vocabularies are declared (a parent is schema.org's parent of children), and the family kinds it switched off and states
+    // nothing of (grandparent, ancestor) are no part of it, here as in its gear and on its graph (2026-12-27).
+    assert.match(text, /towns:isParentOf a owl:ObjectProperty ;[^.]*rdfs:subPropertyOf schema:children ;/);
+    assert.match(text, /^schema:children a owl:ObjectProperty \./m);
+    assert.doesNotMatch(text, /towns:isGrandparentOf|towns:isAncestorOf/);
   } finally { app.stop(); }
 });
 
@@ -167,6 +174,65 @@ test('a file that says what this ontology cannot hold is refused whole, in words
   } finally { app.stop(); }
 });
 
+// A world of another type is laid over the platform's own rows (the Town's people, schools, families and their links to schema.org, FOAF and
+// RELATIONSHIP), and the kinds it does not hold are not part of it (lib/world-kinds.mjs). Until 2026-12-27 the OWL view and the download wrote them
+// all the same: Pizza Bites' file declared pizza:Juggles, pizza:School, pizza:isSpouseOf and, under "Terms of other vocabularies", foaf:Person,
+// schema:School and rel:spouseOf, none of which anything in the world names. Read back, the file it writes is still no change.
+test('a Pizza world\'s file declares only what the world holds: no town kind, and no outside term it does not link to', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: { RULEBOOK_PATH: pizzaHub('pizza-bites') } });
+  try {
+    const { text, disposition } = await turtleOf(app);
+    assert.match(disposition, /filename="pizza\.ttl"/);
+    // (what the world holds is still there)
+    for (const term of ['Pizza', 'PizzaTopping', 'Guest', 'VegetarianPizza', 'RoccosPizza', 'hasTopping', 'isFor', 'readyAt', 'PriyasPizza']) assert.match(text, new RegExp(`^pizza:${term} a `, 'm'), `pizza:${term} is declared`);
+    // (and nothing of the Town's)
+    for (const term of ['Person', 'Building', 'School', 'Student', 'House', 'BigSchool', 'BigSchoolStudent', 'Juggles', 'ChildAtHome', 'HasNoHomeStated',
+      'isParentOf', 'isChildOf', 'isSpouseOf', 'isFriendOf', 'isGrandparentOf', 'isAncestorOf', 'isSiblingOf', 'attends', 'hasRole', 'isJuggler', 'hasHome', 'livesAt', 'spouseHome', 'parentHome']) {
+      assert.doesNotMatch(text, new RegExp(`pizza:${term}\\b`), `pizza:${term} is a kind of the Town's, which Pizza Bites does not hold`);
+    }
+    assert.doesNotMatch(text, /\b(foaf|schema|rel):/, 'no term of schema.org, FOAF or RELATIONSHIP, and no prefix for one: nothing of the world links to one');
+    assert.doesNotMatch(text, /# Terms of other vocabularies/);
+    // Read back, the file is the world's rows: nothing changes (the platform's rows the world does not hold stay, as they were).
+    const same = await importTurtle(text);
+    assert.ok(same.ok, same.error);
+    assert.equal(same.rows, 0, `the file says what the rows say (it changed ${JSON.stringify(same.imported)})`);
+    assert.equal(same.changes.total, 0);
+  } finally { app.stop(); }
+});
+
+// Where Docker has no ROBOT image, HermiT runs on a private Java the runner keeps in the temporary folder (take-test.py _local_robot). macOS empties that
+// folder of files nobody has read for three days, file by file: on 2026-12-27 the JRE fetched on 12-22 still had its bin/java and no lib/jvm.cfg, the
+// runner took the java because the file was there, and every Ask HermiT said "could not open jvm.cfg" until somebody deleted the folder by hand. A java
+// that cannot start is no Java: the runner fetches a whole one again.
+test('a private Java the temporary folder\'s cleaning left in pieces is fetched again, not run', () => {
+  const home = tempDir('worlds-robot-home-');
+  const script = `
+import importlib.util, io, os, sys, tarfile
+from pathlib import Path
+home = Path(sys.argv[1])
+(home / 'robot-v1.9.11.jar').write_bytes(b'jar')
+broken = home / 'jre' / 'jdk-17' / 'Contents' / 'Home' / 'bin' / 'java'
+broken.parent.mkdir(parents=True)
+broken.write_text('#!/bin/sh\\necho "Error: could not open jvm.cfg" >&2\\nexit 1\\n')
+broken.chmod(0o755)
+spec = importlib.util.spec_from_file_location('take_test', sys.argv[2])
+take = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(take)
+def download(url, to):                  # a whole JRE, as the fetch would bring one (no network in a test)
+    body = b'#!/bin/sh\\necho "openjdk version 17" >&2\\nexit 0\\n'
+    with tarfile.open(to, 'w:gz') as archive:
+        info = tarfile.TarInfo('jdk-17-whole/bin/java'); info.size = len(body); info.mode = 0o755
+        archive.addfile(info, io.BytesIO(body))
+take._download = download
+java, jar = take._local_robot()
+print(java)
+`;
+  const java = execFileSync('python3', ['-c', script, home, path.join(PROJECT, 'app/platform/execution-substrates/owl/take-test.py')],
+    { env: { ...process.env, ROBOT_LOCAL_HOME: home }, encoding: 'utf8' }).trim();
+  assert.match(java, /jdk-17-whole\/bin\/java$/, `the runner handed back ${java}, a java that cannot start`);
+  execFileSync(java, ['-version'], { stdio: 'ignore' });
+});
+
 test('the build\'s ontology/ file and the published namespace are the export of the committed rulebook', () => {
   const dir = tempDir('worlds-owl-');
   const out = path.join(dir, 'file.ttl');
@@ -174,6 +240,9 @@ test('the build\'s ontology/ file and the published namespace are the export of 
   const expected = fs.readFileSync(out, 'utf8');
   assert.equal(fs.readFileSync(path.join(PROJECT, 'ontology/effortless-rulebook.ttl'), 'utf8'), expected, 'run tools/build.sh (the ontologytoowl step)');
   assert.equal(fs.readFileSync(path.join(PROJECT, 'docs/ns/towns/towns.ttl'), 'utf8'), expected, 'run python3 tools/publish-namespace.py');
+  // (the namespace document is every term of the type, a kind a world may leave out included: what .../ns/towns#isAncestorOf answers)
+  assert.match(expected, /towns:isAncestorOf a owl:ObjectProperty, owl:TransitiveProperty ;/);
+  assert.match(expected, /rdfs:subPropertyOf towns:isAncestorOf, schema:children ;/);
 });
 
 // A published site's Python starts with no rdflib. The export reads its own Turtle to give the file its version

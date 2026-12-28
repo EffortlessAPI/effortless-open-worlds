@@ -3,9 +3,6 @@
 # Change the rulebook, not this file.
 
 @prefix pizza: <https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#> .
-@prefix schema: <https://schema.org/> .
-@prefix foaf: <http://xmlns.com/foaf/0.1/> .
-@prefix rel: <http://purl.org/vocab/relationship/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -19,34 +16,15 @@
     dcterms:title "Effortless Open Worlds, with a rulebook underneath" ;
     dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
     dcterms:source <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
-    rdfs:comment "Outside OWL 2 RL (inside OWL 2 DL): the chain of parentHome from ChildAtHome (owl:hasSelf); the chain of spouseHome from HasNoHomeStated (owl:hasSelf); the definition of pizza:BigSchool (a minimum cardinality); the definition of pizza:BigSchoolStudent (an existential, owl:someValuesFrom, in an equivalence); the definition of pizza:CheesyPizza (an existential, owl:someValuesFrom, in an equivalence); the definition of pizza:MeatyPizza (an existential, owl:someValuesFrom, in an equivalence); the definition of pizza:SpicyPizza (an existential, owl:someValuesFrom, in an equivalence); the definition of pizza:InterestingPizza (a minimum cardinality); the definition of pizza:ThinAndCrispyPizza (an existential, owl:someValuesFrom, in an equivalence); the definition of pizza:DeepPanPizza (an existential, owl:someValuesFrom, in an equivalence); the definition of pizza:VegetarianTopping (a union, owl:unionOf, in an equivalence); the definition of pizza:VegetarianPizza (a universal, owl:allValuesFrom, in an equivalence); the definition of pizza:NonVegetarianPizza (a complement, owl:complementOf); the definition of pizza:WrongForItsGuest (an existential, owl:someValuesFrom, in an equivalence); the closures (an individual typed by a universal over the values it states, owl:allValuesFrom of owl:oneOf)." ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/pizza/version/fad18e1baef3eb50> ;
-    owl:versionInfo "fad18e1baef3eb50" .
+    rdfs:comment "Outside OWL 2 RL (inside OWL 2 DL): the definition of pizza:CheesyPizza (an existential, owl:someValuesFrom, in an equivalence); the definition of pizza:MeatyPizza (an existential, owl:someValuesFrom, in an equivalence); the definition of pizza:SpicyPizza (an existential, owl:someValuesFrom, in an equivalence); the definition of pizza:InterestingPizza (a minimum cardinality); the definition of pizza:ThinAndCrispyPizza (an existential, owl:someValuesFrom, in an equivalence); the definition of pizza:DeepPanPizza (an existential, owl:someValuesFrom, in an equivalence); the definition of pizza:VegetarianTopping (a union, owl:unionOf, in an equivalence); the definition of pizza:VegetarianPizza (a universal, owl:allValuesFrom, in an equivalence); the definition of pizza:NonVegetarianPizza (a complement, owl:complementOf); the definition of pizza:WrongForItsGuest (an existential, owl:someValuesFrom, in an equivalence); the closures (an individual typed by a universal over the values it states, owl:allValuesFrom of owl:oneOf)." ;
+    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/pizza/version/a254bd86642ae3bd> ;
+    owl:versionInfo "a254bd86642ae3bd" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
 dcterms:source a owl:AnnotationProperty .
 
 # Classes
-
-pizza:Person a owl:Class ;
-    rdfs:label "Person" ;
-    rdfs:subClassOf schema:Person, foaf:Person .
-
-pizza:Building a owl:Class ;
-    rdfs:label "Building" .
-
-pizza:School a owl:Class ;
-    rdfs:label "School" ;
-    rdfs:subClassOf schema:School, pizza:Building .
-
-pizza:Student a owl:Class ;
-    rdfs:label "Student" ;
-    rdfs:subClassOf pizza:Person .
-
-pizza:House a owl:Class ;
-    rdfs:label "House" ;
-    owl:disjointWith pizza:Person .
 
 pizza:Food a owl:Class ;
     rdfs:label "Food" .
@@ -137,12 +115,6 @@ pizza:Oven a owl:Class ;
     rdfs:label "Oven" ;
     owl:disjointWith pizza:Food, pizza:Spiciness, pizza:Country, pizza:Guest .
 
-pizza:BigSchool a owl:Class ;
-    rdfs:label "Big school" .
-
-pizza:BigSchoolStudent a owl:Class ;
-    rdfs:label "At a big school" .
-
 pizza:CheesyPizza a owl:Class ;
     rdfs:label "Cheesy" .
 
@@ -154,9 +126,6 @@ pizza:DeepPanPizza a owl:Class ;
 
 pizza:InterestingPizza a owl:Class ;
     rdfs:label "Interesting" .
-
-pizza:Juggles a owl:Class ;
-    rdfs:label "Juggler" .
 
 pizza:MeatyPizza a owl:Class ;
     rdfs:label "Meaty" .
@@ -189,105 +158,6 @@ pizza:WrongForItsGuest a owl:Class ;
     rdfs:label "Wrong for its guest" .
 
 # Properties
-
-pizza:isParentOf a owl:ObjectProperty ;
-    rdfs:label "is parent of" ;
-    rdfs:domain pizza:Person ;
-    rdfs:range pizza:Person ;
-    owl:inverseOf pizza:isChildOf ;
-    rdfs:subPropertyOf pizza:isAncestorOf, schema:children ;
-    owl:propertyDisjointWith pizza:isSpouseOf .
-
-pizza:isChildOf a owl:ObjectProperty ;
-    rdfs:label "is child of" ;
-    owl:inverseOf pizza:isParentOf ;
-    rdfs:subPropertyOf schema:parent .
-
-pizza:isSpouseOf a owl:ObjectProperty, owl:SymmetricProperty ;
-    rdfs:label "is spouse of" ;
-    rdfs:domain pizza:Person ;
-    rdfs:subPropertyOf schema:spouse, rel:spouseOf .
-
-pizza:isFriendOf a owl:ObjectProperty, owl:SymmetricProperty ;
-    rdfs:label "is friend of" ;
-    rdfs:domain pizza:Person ;
-    rdfs:range pizza:Person ;
-    rdfs:subPropertyOf foaf:knows, rel:friendOf .
-
-pizza:attends a owl:ObjectProperty ;
-    rdfs:label "attends" ;
-    rdfs:domain pizza:Student ;
-    rdfs:range pizza:School .
-
-pizza:hasGradeLevel a owl:DatatypeProperty ;
-    rdfs:label "has grade level" ;
-    rdfs:domain pizza:Student ;
-    rdfs:range xsd:integer .
-
-pizza:hasRole a owl:DatatypeProperty ;
-    rdfs:label "has role" ;
-    rdfs:domain pizza:Student ;
-    rdfs:range xsd:string .
-
-pizza:isGrandparentOf a owl:ObjectProperty ;
-    rdfs:label "is grandparent of" ;
-    owl:propertyChainAxiom ( pizza:isParentOf pizza:isParentOf ) .
-
-pizza:isAncestorOf a owl:ObjectProperty, owl:TransitiveProperty ;
-    rdfs:label "is ancestor of" ;
-    rdfs:domain pizza:Person ;
-    rdfs:range pizza:Person .
-
-pizza:hasFavoriteColor a owl:DatatypeProperty ;
-    rdfs:label "has favorite color" ;
-    rdfs:domain pizza:Person ;
-    rdfs:range xsd:string .
-
-pizza:isJuggler a owl:DatatypeProperty ;
-    rdfs:label "is juggler" ;
-    rdfs:domain pizza:Person ;
-    rdfs:range xsd:boolean .
-
-pizza:isSiblingOf a owl:ObjectProperty, owl:SymmetricProperty ;
-    rdfs:label "is sibling of" ;
-    rdfs:domain pizza:Person .
-
-pizza:hasHome a owl:ObjectProperty ;
-    rdfs:label "has home" ;
-    rdfs:domain pizza:Person ;
-    rdfs:range pizza:House ;
-    rdfs:subPropertyOf pizza:keepsHouseAt .
-
-pizza:livesAt a owl:ObjectProperty ;
-    rdfs:label "lives at" ;
-    rdfs:range pizza:House .
-
-pizza:keepsHouseAt a owl:ObjectProperty ;
-    rdfs:label "keeps house at" ;
-    rdfs:range pizza:House ;
-    rdfs:subPropertyOf pizza:livesAt .
-
-pizza:parentHome a owl:ObjectProperty ;
-    rdfs:label "lives at a parent's home" ;
-    rdfs:range pizza:House ;
-    rdfs:subPropertyOf pizza:livesAt ;
-    owl:propertyChainAxiom ( pizza:ChildAtHomeSelf pizza:isChildOf pizza:keepsHouseAt ) .
-
-pizza:houseNumber a owl:DatatypeProperty ;
-    rdfs:label "has house number" ;
-    rdfs:domain pizza:House ;
-    rdfs:range xsd:integer .
-
-pizza:onStreet a owl:DatatypeProperty ;
-    rdfs:label "is on street" ;
-    rdfs:domain pizza:House ;
-    rdfs:range xsd:string .
-
-pizza:spouseHome a owl:ObjectProperty ;
-    rdfs:label "lives at their spouse's home" ;
-    rdfs:range pizza:House ;
-    rdfs:subPropertyOf pizza:keepsHouseAt ;
-    owl:propertyChainAxiom ( pizza:HasNoHomeStatedSelf pizza:isSpouseOf pizza:hasHome ) .
 
 pizza:hasIngredient a owl:ObjectProperty, owl:TransitiveProperty ;
     rdfs:label "has ingredient" ;
@@ -448,32 +318,8 @@ pizza:isFull a owl:DatatypeProperty ;
     rdfs:label "is full" ;
     rdfs:range xsd:boolean .
 
-pizza:ChildAtHome a owl:Class ;
-    rdfs:label "Child at home" .
-
-pizza:ChildAtHomeSelf a owl:ObjectProperty ;
-    rdfs:label "is this Child at home itself" ;
-    rdfs:comment "Links a ChildAtHome to itself and nothing else: the first link of the chain of parentHome, which therefore holds only from a ChildAtHome." .
-
-pizza:ChildAtHome owl:equivalentClass [ a owl:Restriction ; owl:onProperty pizza:ChildAtHomeSelf ; owl:hasSelf true ] .
-
-pizza:HasNoHomeStated a owl:Class ;
-    rdfs:label "Has no home stated" .
-
-pizza:HasNoHomeStatedSelf a owl:ObjectProperty ;
-    rdfs:label "is this Has no home stated itself" ;
-    rdfs:comment "Links a HasNoHomeStated to itself and nothing else: the first link of the chain of spouseHome, which therefore holds only from a HasNoHomeStated." .
-
-pizza:HasNoHomeStated owl:equivalentClass [ a owl:Restriction ; owl:onProperty pizza:HasNoHomeStatedSelf ; owl:hasSelf true ] .
-
 # Said by the rulebook beyond the ontology form (class axioms, ERBOntologyAxioms)
 
-pizza:BigSchool owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( pizza:School [ a owl:Restriction ; owl:onProperty [ owl:inverseOf pizza:attends ] ; owl:minQualifiedCardinality "3"^^xsd:nonNegativeInteger ; owl:onClass pizza:Student ] ) ] .
-pizza:BigSchool rdfs:comment "BigSchool is defined: a member is exactly something that is a School, and that is what at least 3 Student have attends to. Membership is concluded, never stated. The number 3 is pinned to the value of Graphs.BigSchoolMinSize when the ontology was built: a change to that setting is a new ontology." .
-pizza:BigSchoolStudent owl:equivalentClass [ a owl:Restriction ; owl:onProperty pizza:attends ; owl:someValuesFrom pizza:BigSchool ] .
-pizza:BigSchoolStudent rdfs:comment "BigSchoolStudent is defined: a member is exactly something that has attends to some BigSchool. Membership is concluded, never stated." .
-pizza:Juggles owl:equivalentClass [ a owl:Restriction ; owl:onProperty pizza:isJuggler ; owl:hasValue "true"^^xsd:boolean ] .
-pizza:Juggles rdfs:comment "Juggles is defined: a member is exactly something that has isJuggler \"true\". Membership is concluded, never stated." .
 pizza:RoccosPizza owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( pizza:Pizza [ a owl:Restriction ; owl:onProperty pizza:crustEdge ; owl:hasValue "rope"^^xsd:string ] ) ] .
 pizza:RoccosPizza rdfs:comment "RoccosPizza is defined: a member is exactly something that is a Pizza, and that has crustEdge \"rope\". Membership is concluded, never stated." .
 pizza:CheesyPizza owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( pizza:Pizza [ a owl:Restriction ; owl:onProperty pizza:hasTopping ; owl:someValuesFrom pizza:CheeseTopping ] ) ] .
@@ -513,18 +359,6 @@ pizza:Margherita a [ a owl:Restriction ; owl:onProperty pizza:hasTopping ; owl:a
 erb:valueFormula a owl:AnnotationProperty ;
     rdfs:label "derived value" ;
     rdfs:comment "What an individual's value of this property is: a formula over its own values, the values at the other ends of its links and the world's clock (NOW()), in the ontology's own names. Computed by the rulebook's engines, never by an OWL reasoner, which cannot compute it." .
-
-# Terms of other vocabularies that the links above name
-
-foaf:Person a owl:Class .
-schema:Person a owl:Class .
-schema:School a owl:Class .
-rel:friendOf a owl:ObjectProperty .
-rel:spouseOf a owl:ObjectProperty .
-foaf:knows a owl:ObjectProperty .
-schema:children a owl:ObjectProperty .
-schema:parent a owl:ObjectProperty .
-schema:spouse a owl:ObjectProperty .
 
 # Individuals, and the facts stated about each
 
