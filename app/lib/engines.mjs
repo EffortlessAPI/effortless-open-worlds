@@ -155,6 +155,12 @@ export const readerOfRows = (ws, tables) => ({
   },
 });
 
+// What reads tables that no candidate is part of: the engine itself, or (an engine that computes a copy of the rows by their number) its tables for the rows with
+// `strip` applied. `ws` holds those rows' tables.
+export async function readerWithout(engine, ws, strip) {
+  return engine.computesCopiesByTheirRows === true ? readerOfRows(ws, await engine.evaluateStripped(strip)) : engine;
+}
+
 // ---------------------------------------------------------------------------
 // TypeScript: the generated SDK, imported into this process. A click is one
 // evaluate() call over the live rows; nothing is regenerated, spawned or written.
@@ -258,6 +264,18 @@ class TypeScriptSdkEngine {
   // Rows that are not the live ones (a version kept in the database, or the rulebook file's), computed by the same
   // evaluate(). Nothing is kept: the live answer and its time are not touched, and the rows handed in are not changed.
   async evaluateRows(data) { return this.run(await this.load(), data); }
+  // (in this process, and in time that grows with the rows: asking for fewer rows is asking for less, which Postgres and the OWL rules do not give)
+  get computesCopiesByTheirRows() { return true; }
+  // The tables for the rows with `strip` applied (the rows without their candidates: lib/candidates.mjs), kept while the live rows stand. For a reader
+  // of what the candidates are not part of (which facts are in effect, a thing's own columns), who then waits for the rows that were stated and not the cube of them.
+  async evaluateStripped(strip) {
+    const version = this.ws.version;
+    if (this.stripped?.version !== version) this.stripped = { version, by: new Map() };
+    const kept = this.stripped.by.get(strip) ?? this.evaluateRows(strip(this.ws.data));       // (a reading still being made is shared)
+    this.stripped.by.set(strip, kept);
+    kept.catch(() => { if (this.stripped.by.get(strip) === kept) this.stripped.by.delete(strip); });
+    return kept;
+  }
 
   async read(tableName, fields, where) {
     const table = this.ws.table(tableName);

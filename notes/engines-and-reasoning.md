@@ -55,6 +55,19 @@
   database the first time a connection makes one and 0.01 s after, and at 1,025 the mirror's write went from 12.9 s to 1.6 s. A rule added to the
   platform adds lookups, never paths: if Postgres is slow after a change again, time the first statement of a transaction and its commit
   (`EXPLAIN ANALYZE` names the trigger) before looking anywhere else.
+- **An edit asks the engine for the stated facts, never for the cube of the candidates (2026-12-27).** Owner: an edit on the published site took about 4 s
+  on TypeScript, "and it should be taking like 30-100ms". On a world of twelve (Ann's Brakes: 5,300 candidate rows, the step-by-step form) an edit took 500 ms
+  here, and almost all of it was three readings that read no candidate, each computing the whole ontology (170 ms each: the facts in effect for the world's
+  tables, a thing's columns for `GET /api/world`, the numbers a next fact takes in `nextNumbers`), plus the platform's writer of the world's tables run on a
+  document the size of the cube (280 ms: `rulebook_to_ontology.forms` laid out the concept form and the ontology form and wrote the SHACL shapes, to throw them
+  away; `forms(only=...)`, rulebook-to-ontology, now makes the one form asked for). Now: `candidates.mjs` `withoutCandidates` (no candidate fact, no rule
+  application, no check) and `withoutRuleApplications` (the candidate facts kept) are the rows a reading that needs no round is handed, through
+  `readerWithout` (`engines.mjs`); the TypeScript engine says its copies are computed by their rows (`computesCopiesByTheirRows`), Postgres and the OWL rules
+  do not (a copy is a transaction there, or a run), so they read the live rows as ever. `tables.mjs` does not run the writer again for what it has read (a
+  hash of the document it was handed). 255 ms here after, 500 before. What is left is the writer's process (150 ms: Python and rdflib starting, the graph
+  read and the formulas written) which a fact edit still pays whole; an edit that patched the tables' rows would not (it has to be the one mapping's own
+  doing, never a copy of it in the app). `node --test testing/app/stated-facts-are-read-alone.test.mjs` holds that what is read without the candidates is what
+  is read with them, in every built-in world, and that the whole ontology is not computed for it.
 - **The tables' Postgres part is one for every app** (2026-12-25). The command that makes it names the build's database (`erb_world_tables`), never
   the app's: the part says which command made it, so while the command named the app's own database every app with another one (each test file)
   deleted the part and made it again, sometimes under an app that was loading it ("spawn bash ENOENT").

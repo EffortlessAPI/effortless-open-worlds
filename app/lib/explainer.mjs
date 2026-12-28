@@ -2,7 +2,8 @@
 // Reads go to the engine (computed values) or the workspace (stored values);
 // writes go to the workspace. No rule lives here: a conclusion, card, alert,
 // count, button state or next number is always a field some engine computed.
-import { syncCandidates, stepByStepOf } from './candidates.mjs';
+import { syncCandidates, stepByStepOf, withoutRuleApplications } from './candidates.mjs';
+import { readerWithout } from './engines.mjs';
 
 const snake = (name) => name.replace(/([a-z0-9])([A-Z])/g, '$1_$2').toLowerCase();
 const snakeRow = (row) => Object.fromEntries(Object.entries(row).map(([k, v]) => [snake(k), v]));
@@ -102,8 +103,10 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
   // The numbers the next write needs, read once before anything changes. groups: each statement's
   // SubjectPropertyKey, whether its property keeps one current value, and IsInEffectWhenStated.
   async function nextNumbers(engine) {
-    const [g] = await engine.read('Graphs', ['NextActivationSeq', 'NextListedSortOrder', 'NextCandidateSortOrder']);
-    const groups = new Map((await engine.read('Statements', ['StatementId', 'SubjectPropertyKey', 'PropertyHasOneCurrentValue', 'IsInEffectWhenStated'])).map((r) => [r.StatementId, r]));
+    // (read from the rows without their rule applications and checks, where the engine computes a copy by its rows: none of these fields reads a round of reasoning)
+    const reading = await readerWithout(engine, ws, withoutRuleApplications);
+    const [g] = await reading.read('Graphs', ['NextActivationSeq', 'NextListedSortOrder', 'NextCandidateSortOrder']);
+    const groups = new Map((await reading.read('Statements', ['StatementId', 'SubjectPropertyKey', 'PropertyHasOneCurrentValue', 'IsInEffectWhenStated'])).map((r) => [r.StatementId, r]));
     return { seq: g.NextActivationSeq, listed: g.NextListedSortOrder, candidate: g.NextCandidateSortOrder, groups };
   }
   const listedRow = (id) => {

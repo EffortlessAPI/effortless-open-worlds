@@ -23,8 +23,18 @@ export const NEW_ROW = { Statements: { IsListed: true, IsStated: true } };
 // or a candidate fact added or taken away with a thing, a property or an axiom. Undo and Redo describe a change by
 // the rows that are not these.
 export const DERIVED_TABLES = new Set(['Firings', 'DisjointChecks']);
+// (a fact nobody stated and no list shows: one the rules read, made by the generator below)
+export const isCandidateStatement = (row) => !row.IsStated && !row.IsListed;
 export const isDerivedEntry = (e) => DERIVED_TABLES.has(e.table)
-  || (e.table === 'Statements' && (e.before === null || e.after === null) && !(e.before ?? e.after).IsStated && !(e.before ?? e.after).IsListed);
+  || (e.table === 'Statements' && (e.before === null || e.after === null) && isCandidateStatement(e.before ?? e.after));
+// The rows as they stand with no rule application and no check in them (Firings, DisjointChecks: the part of the candidates that is most of them, and that only the rounds of
+// reasoning read), the candidate facts kept: what numbers the next fact takes, and which statement is the one current value of its property, are read from these.
+// The rows as they stand with no candidate in them: what was stated, what a list shows, and everything that is no candidate. What says which facts are in
+// effect (Statements.IsInEffect: stated, and the latest value of a one-value property) reads only these, so the engine that answers it is handed these and
+// does not compute the cube of the world's candidates to say it (a world of twelve: 5,300 candidate rows, 170 ms of every change).
+export const withoutRuleApplications = (data) => ({ ...data, ...Object.fromEntries([...DERIVED_TABLES].map((name) => [name, []])) });
+export const withoutCandidates = (data) => ({ ...data, Statements: data.Statements.filter((r) => !isCandidateStatement(r)),
+  ...Object.fromEntries([...DERIVED_TABLES].map((name) => [name, []])) });
 // The key of a row of a table whose key is made from its parts; null when a part is still blank.
 export function keyFor(table, values) {
   const made = KEY_PARTS[table];

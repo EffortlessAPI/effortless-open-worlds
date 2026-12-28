@@ -1414,6 +1414,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/stated-facts-are-read-alone.test.mjs": {
+   "green": true,
+   "seconds": 7,
+   "pass": 19,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/stated-list-holds-what-is-not-drawn.test.mjs": {
    "green": true,
    "seconds": 7,

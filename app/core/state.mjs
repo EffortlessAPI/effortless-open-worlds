@@ -5,7 +5,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { syncCandidates, isDerivedEntry } from '../lib/candidates.mjs';
+import { syncCandidates, isDerivedEntry, withoutCandidates } from '../lib/candidates.mjs';
+import { readerWithout } from '../lib/engines.mjs';
 import { hiddenInRows } from '../lib/world-kinds.mjs';
 import { contentHash, NAME_KEY, VERSION_KEY } from '../lib/versions.mjs';
 import { layWorld, layWorldInto } from '../lib/layworld.mjs';
@@ -531,7 +532,7 @@ async function worldNow(req) {
   for (let asked = 1; ; asked++) {
     const at = ws.version; rowsAt = at;
     facts = await tablesEngine.facts(engine, engineIdOf(req));
-    things = await engine.read('Things', ['ThingId', 'Label', 'Kind', 'SortOrder', 'Portrait', 'PortraitImage', 'PortraitName', 'PortraitPage', 'Badge', 'IsCarried', 'SubClassOf', 'IsOutOfOntology']);
+    things = await (await readerWithout(engine, ws, withoutCandidates)).read('Things', ['ThingId', 'Label', 'Kind', 'SortOrder', 'Portrait', 'PortraitImage', 'PortraitName', 'PortraitPage', 'Badge', 'IsCarried', 'SubClassOf', 'IsOutOfOntology']);
     if (ws.version === at && facts.rowsAt === at) break;
     if (asked >= 6) throw new Error('The world changed six times while it was being computed: ask again in a moment');
   }

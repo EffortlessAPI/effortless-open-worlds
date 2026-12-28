@@ -19,8 +19,8 @@ import { fileURLToPath } from 'node:url';
 import { execFile, execFileSync, spawn } from 'node:child_process';
 import { rulebookWithRows } from './hub.mjs';
 import { keepStatedSpellings } from './instants.mjs';
-import { syncCandidates } from './candidates.mjs';
-import { pythonEnv } from './engines.mjs';
+import { syncCandidates, withoutCandidates } from './candidates.mjs';
+import { pythonEnv, readerWithout } from './engines.mjs';
 
 export function createConcepts({ ws }) {
   // This repository's own Python (app/platform/), everywhere the app runs. The form's definition is the rulebook
@@ -99,20 +99,25 @@ export function createConcepts({ ws }) {
   const put = (dir, name, value) => { const file = path.join(dir, name); fs.writeFileSync(file, JSON.stringify(value)); return file; };
 
   // The live ontology, with the computed values the mapping reads.
-  async function ontology(engine) {
-    const doc = rulebookWithRows(ws.hub, ws.data);
-    const inEffect = new Map((await engine.read('Statements', ['StatementId', 'IsInEffect'])).map((r) => [r.StatementId, r.IsInEffect === true]));
+  // facts: for a caller that reads only the facts in effect (the world's tables: the platform writes them from those), the ontology with no candidate in it. An
+  // engine that computes a copy of the rows by their number (TypeScript) is asked for that copy; the others compute the live rows as ever (a copy in Postgres
+  // is written into its tables and rolled back, and in the OWL rules it is a run of its own). Its `nextCandidate` is then null: the candidates are not there to count.
+  async function ontology(engine, { facts = false } = {}) {
+    const data = facts ? withoutCandidates(ws.data) : ws.data;
+    const doc = rulebookWithRows(ws.hub, data);
+    const computed = facts ? await readerWithout(engine, ws, withoutCandidates) : engine;
+    const inEffect = new Map((await computed.read('Statements', ['StatementId', 'IsInEffect'])).map((r) => [r.StatementId, r.IsInEffect === true]));
     for (const row of doc.Statements.data) {
       if (!inEffect.has(row.StatementId)) throw new Error(`The engine gave no IsInEffect for the fact ${row.StatementId}`);
       row.IsInEffect = inEffect.get(row.StatementId);
     }
-    const graphs = await engine.read('Graphs', ['GraphId', 'NextActivationSeq', 'NextListedSortOrder', 'NextCandidateSortOrder']);
+    const graphs = await computed.read('Graphs', ['GraphId', 'NextActivationSeq', 'NextListedSortOrder', 'NextCandidateSortOrder']);
     for (const row of doc.Graphs.data) {
       const computed = graphs.find((g) => g.GraphId === row.GraphId);
       if (!computed) throw new Error(`The engine gave no next numbers for the graph ${row.GraphId}`);
       for (const f of ['NextActivationSeq', 'NextListedSortOrder']) row[f] = Number(computed[f]);
     }
-    return { doc, nextCandidate: Number(graphs[0].NextCandidateSortOrder) };
+    return { doc, nextCandidate: facts ? null : Number(graphs[0].NextCandidateSortOrder) };
   }
 
   // The ontology the mapping gave back becomes the live rows, then the candidate
