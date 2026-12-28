@@ -15,7 +15,13 @@
      states none of them and holds no rule of the ontology. Add a spouse, a parent or a place at a school beside it,
      and the street rearranges itself. -->
 <body>
-<script>if (self !== top) { document.documentElement.classList.add('in-frame'); }</script>
+<!-- Framed in a stop, the street tells the page around it that it was pressed, as every framed page does (admin-shared.js): that is what closes the chat and the World
+     panel when the focus was already in another frame, where no window loses its focus and nothing else says so. It is said from here, the moment the page is shown,
+     and not from street.js, which starts after its modules and the catalog's answer: a press while the street was starting said nothing (the nightly of 3f11bea). -->
+<script>if (self !== top) {
+  document.documentElement.classList.add('in-frame');
+  document.addEventListener('pointerdown', () => parent.postMessage({ type: 'erb-pointer' }, location.origin), true);
+}</script>
 <header>
   <h1>World Street</h1>
   <p class="lede">Spouses live together, with the children who go to school. Everybody else has a house of their own. Children walk to their school and back every day, unless it is a big school: then a bus takes them all. Drag anybody onto a school (or any other building) and they go there from then on.</p>

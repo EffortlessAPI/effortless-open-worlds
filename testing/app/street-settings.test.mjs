@@ -444,10 +444,17 @@ test('the student count over a school is dark by day and white at night', async 
 // Owner, 2026-12-19: "Chat needs to go away clicking outside of it." A press in the street's frame (a page of its own, which told the stop's page nothing) left the chat open.
 // Later the same day the owner made the chat a window that floats ("stays while the world is clicked", discuss.test.mjs), so a press in the street now LEAVES it
 // open; what stays of this test is that the street, like every framed page, tells the page around it that it was pressed (the World panel closes on it).
+// The nightly of 3f11bea pressed the street before it had started (on that runner the whole test up to the press took about a second and a half), and the street
+// said nothing: its forwarder was registered by street.js, after its modules and the catalog's answer (/api/visualizers/Street). A person presses what is shown,
+// and the street's page is shown before its script has started. So here the street's catalog answer comes 4 s late, as on a busy runner, and the street is pressed
+// in that time, once its page is in the frame.
 test('the chat stays when the street, in its frame, is pressed, and the street says it was pressed', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 13 });
   const page = await openPage(`http://127.0.0.1:${PORT + 13}/?stop=street`);
   try {
+    await page.inEveryPage(`(() => { if (location.pathname !== '/street/') return; const real = window.fetch;
+      window.fetch = async (what, ...rest) => { if (/\\/api\\/visualizers\\/Street$/.test(new URL(what?.url ?? what, location.href).pathname)) await new Promise((ok) => setTimeout(ok, 4000)); return real.call(window, what, ...rest); }; })()`);
+    await page.goto(`http://127.0.0.1:${PORT + 13}/?stop=street`);
     await page.size(1300, 900);
     await page.until(`document.querySelector('.chat-open')`, 'the chat button');
     await page.run(`document.querySelector('.chat-open').click()`);
@@ -456,7 +463,10 @@ test('the chat stays when the street, in its frame, is pressed, and the street s
     await page.click(inChat[0], inChat[1]);                         // a press in the chat itself: its page has the focus now, as when somebody types
     await new Promise((r) => setTimeout(r, 300));
     assert.equal(await page.run(`document.querySelector('.chat-pop').hidden`), false, 'a press inside the chat keeps it');
+    await page.until(`(() => { const f = document.getElementById('stop-editor'); return !f.hidden && f.contentWindow?.location.pathname === '/street/' && !!f.contentDocument?.querySelector('h1'); })()`, 'the street\'s page in its frame');
     const at = await page.run(`(() => { const r = document.getElementById('stop-editor').getBoundingClientRect(); return [r.left + 40, r.top + 300]; })()`);
+    assert.equal(await page.run(`document.elementFromPoint(${at[0]}, ${at[1]})?.id`), 'stop-editor', 'the press lands in the street\'s frame');
+    assert.equal(await page.run(`!!document.getElementById('stop-editor').contentWindow.worldStreet`), false, 'the street is still starting when it is pressed');
     await page.run(`(() => { window.__pointer = 0; window.addEventListener('message', (e) => { if (e.data?.type === 'erb-pointer') window.__pointer++; }); return 1; })()`);
     await page.click(at[0], at[1]);
     // The street is a page of its own: like every framed page it says it was pressed (what closes the World panel beside a stop).

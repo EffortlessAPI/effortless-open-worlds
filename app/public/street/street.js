@@ -891,9 +891,7 @@ const termOf = (widget, role) => {
     if (joinOpen && !e.target.closest('#street-join-pop, #street-join')) { joinOpen = false; renderJoin(); }
     if (linking && !e.target.closest('#link-menu')) closeLinkMenu();
   });
-  // Framed in a stop, the street tells the page around it that it was pressed, as every framed page does (admin-shared.js): that is what closes the chat and the World panel
-  // when the focus was already in another frame, where no window loses its focus and nothing else says so.
-  if (window.parent !== window) document.addEventListener('pointerdown', () => parent.postMessage({ type: 'erb-pointer' }, location.origin), true);
+  // (Framed in a stop, a press in the street is told to the page around it by index.html, from the moment the page is shown.)
   window.worldStreet = {
     picked: () => picked, pick: (id) => pick(id),
     facts: () => Tools.facts(lastView), openFacts: (kind) => Facts.open(kind), pinFact: (key, on = true) => Facts.pin(key, on),
