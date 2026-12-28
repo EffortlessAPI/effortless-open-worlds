@@ -167,10 +167,17 @@ test('beside the Railway, the graph\'s list of what follows and the notes under 
   const app = await startApp({ port: 44156, env: { RULEBOOK_PATH: dayOne('railway-time-left-graph-') } });
   const page = await openPage('http://127.0.0.1:44156/?stop=Railway', { timeoutMs: 30000 });
   try {
+    // The graph beside the picture hears the world a second and a half after it asked, as on a busy runner. The stop's page has a second graph, the hidden
+    // panel of versions (#stop-panel, graph.html?frame=world), which counts the same value on looks of its own. Until 2026-12-27 the test read the first
+    // frame that had the value: the panel's while the graph beside had not drawn yet, then the graph beside's, a count of its own a second behind, so the
+    // reading went up (the nightly of f402c29: 2690, 2688, 2690). The list read is the graph beside's, and with its looks late it is held to count down.
+    await page.inEveryPage(`(() => { if (!/frame=graph/.test(location.search)) return; const real = window.fetch;
+      window.fetch = async (what, ...rest) => { const r = await real.call(window, what, ...rest); if (/\\/api\\/world$/.test(new URL(what?.url ?? what, location.href).pathname)) await new Promise((ok) => setTimeout(ok, 1500)); return r; }; })()`);
+    await page.goto('http://127.0.0.1:44156/?stop=Railway');
     await page.size(1800, 979);
     await app.api('POST', '/api/world/edit', { ops: [...RULES.map((rule) => ({ op: 'rule', rule, on: true })), { op: 'clock', at: '2026-12-21T08:15:00Z', running: true, speed: 10 }] });
     if (await page.run(`document.body.dataset.max === 'left'`)) await page.run(`document.querySelector('#stop-left .max').click(); true`);
-    const LIST = `[...document.querySelectorAll('iframe')].map((f) => f.contentDocument?.querySelector('li[data-derived="timeLeft"] .count-down')).find(Boolean)`;
+    const LIST = `document.getElementById('stop-world').contentDocument?.querySelector('li[data-derived="timeLeft"] .count-down')`;
     await page.until(`!!(${LIST})`, 'the time left counting in the graph\'s list beside the picture', 40000);
     const seen = [];
     for (let i = 0; i < 15; i++) { const t = await page.run(`(${LIST})?.textContent ?? ''`); assert.match(t, /^\d+(?::\d{2}){1,2}$/, `the list says it as a clock reads it: "${t}"`); seen.push(seconds(t)); await new Promise((r) => setTimeout(r, 200)); }
