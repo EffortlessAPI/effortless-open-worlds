@@ -381,6 +381,16 @@ const HOME_SECONDS = 2, STEP_OFF_MS = 450, HOLD_SECONDS = 5;
 // (the height check: the bar comes down over its first half, the lamp shows the world's answer over the second)
 const MEASURED = 0.5;
 const homeLeft = (x, period) => { const m = ((x % period) + period) % period; return m > period - 1e-6 || m < 1e-6 ? 0 : m; };
+// Each run round starts with a crawl (owner, 2026-12-28: "the ride needs to really slow down before each loop around so that we can click on the edit
+// page if we want/need to"): while the ride is in the stretch before its next run (the Comet in its station, the wheel and the merry-go-round a short
+// arc), it goes no faster than CRAWL of its own measure a second of the time outside, whatever the world's clock runs at, so a pencil can be pressed.
+// A stopped clock still stops it, and riders whose turn is over are brought home as quickly as ever (travel).
+const CRAWL = { coaster: { px: 12, from: 0, to: 80 }, wheel: { px: 0.035, from: 0, to: 0.28 }, carousel: { px: 0.09, from: 0, to: 0.6 } };
+const lapped = (at, period) => ((at % period) + period) % period;
+function crawl(st, at, period, normal, real) {
+  const c = CRAWL[st.kind], x = lapped(at, period);
+  return x >= c.from && x < c.to ? Math.min(normal, real * c.px) : normal;
+}
 function travel(st, normal, dt, home) {
   if (home == null) { st.homing = null; return normal; }
   const left = st.left(home);
@@ -427,8 +437,8 @@ function drawWheel(st, r) {
   };
   st.angle = () => st.a;
   st.left = (i) => homeLeft(Math.PI / 2 - seatAngle(i), Math.PI * 2);
-  st.frame = (t, dt, home) => {
-    st.a += travel(st, dt * 0.16, dt, home);
+  st.frame = (t, dt, home, real) => {
+    st.a += travel(st, crawl(st, st.a, Math.PI * 2, dt * 0.16, real), dt, home);
     rot.setAttribute('transform', `rotate(${((st.a * 180) / Math.PI).toFixed(2)} ${cx} ${hy})`);
     st.gondolas.forEach((gd, i) => {
       const a = seatAngle(i), x = cx + R * Math.cos(a), y = hy + R * Math.sin(a), sway = Math.sin(t * 1.3 + i) * 3;
@@ -481,9 +491,9 @@ function drawCoaster(st, r) {
     const k = Math.floor(i / 2), c = st.carPose(k), along = i % 2 ? -SEAT_GAP / 2 : SEAT_GAP / 2, up = -27;      // (two to a car, a ring's width and a bit apart)
     return { x: c.x + Math.cos(c.a) * along - Math.sin(c.a) * up, y: c.y + Math.sin(c.a) * along + Math.cos(c.a) * up, r: (c.a * 180) / Math.PI, s: 0.66, pose: 'wheee' };
   };
-  st.frame = (t, dt, home) => {
+  st.frame = (t, dt, home, real) => {
     const c = st.carPose(0), slope = Math.sin(c.a);      // faster going down, slower climbing
-    st.dist += travel(st, dt * Math.max(60, Math.min(330, 150 + slope * 200)), dt, home);
+    st.dist += travel(st, crawl(st, st.dist, total, dt * Math.max(60, Math.min(330, 150 + slope * 200)), real), dt, home);
     st.cars.forEach((car, k) => { const p = st.carPose(k); car.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${((p.a * 180) / Math.PI).toFixed(1)}) scale(1.35)`); });
   };
 }
@@ -535,8 +545,8 @@ function drawCarousel(st, r) {
     return { x, y: base - 60 + bob, depth, facing: -Math.sin(a) >= 0 ? 1 : -1, scale: 1.05 + 0.25 * (depth + 1) / 2, base };
   };
   st.seat = (i, t) => { const p = at(i, t); return { x: p.x + p.facing * -2, y: p.y - 28 * p.scale, r: 0, s: 0.55 * p.scale, pose: 'hold' }; };
-  st.frame = (t, dt, home) => {
-    st.a += travel(st, dt * 0.9, dt, home);
+  st.frame = (t, dt, home, real) => {
+    st.a += travel(st, crawl(st, st.a, Math.PI * 2, dt * 0.9, real), dt, home);
     const order = [];
     st.horses.forEach((hz, i) => {
       const p = at(i, t);
@@ -728,8 +738,35 @@ function turnedLines(r, s) {
   }
   return lines;
 }
+// One ride alone, in a square (owner, 2026-12-28: "click on a ride, and to zoom into that ride as a square - so that we are not always looking at the
+// whole fair. And then the people can all go to the bottom of that screen and stop moving around"). Drawing only: who is on a ride stays on it and
+// whoever is in this ride's line, at its board or on its way out is drawn there as ever; everybody else stands in rows along the bottom, still.
+let zoomed = null;
+const ROW_Y = 582, ROW_STEP = 46;
+const zoomBox = () => { const s = L.rides.get(zoomed), side = Math.max(500, s.w + 20); return { x: s.cx - side / 2, y: H - side, side }; };
+const inTheRide = (p) => p.where === 'riding' || p.where === 'exiting' || (p.at === zoomed && (p.where === 'queue' || p.where === 'check' || !!L.stand.get(p.id)?.turned));
+function parkedAt(p, s) {
+  const { x, side } = zoomBox(), parked = plan.people.filter((q) => !inTheRide(q)), per = Math.max(1, Math.floor((side - 20) / ROW_STEP));
+  const k = parked.findIndex((q) => q.id === p.id), row = Math.floor(k / per), inRow = Math.min(per, parked.length - row * per);
+  return { x: x + side / 2 + ((k % per) - (inRow - 1) / 2) * ROW_STEP, y: ROW_Y - row * 84 - headAbove(s), r: 0, s, pose: 'still', seated: false, parked: true };
+}
+function showView() {
+  if (zoomed && !L.rides.has(zoomed)) zoomed = null;
+  if (zoomed) { const b = zoomBox(); svg.setAttribute('viewBox', `${b.x} ${b.y} ${b.side} ${b.side}`); }
+  else svg.setAttribute('viewBox', `0 0 ${L.W} ${H}`);
+  svg.classList.toggle('zoomed', !!zoomed);
+  $('unzoom').hidden = !zoomed;
+  // (as big as the window has room for under the page's head)
+  svg.style.width = zoomed ? `${Math.max(320, Math.min(svg.parentElement.clientWidth, innerHeight - (svg.getBoundingClientRect().top + scrollY) - 12))}px` : '';
+  $('unzoom').style.left = `${svg.getBoundingClientRect().left - svg.parentElement.getBoundingClientRect().left + 10}px`;      // (the square's top left: the world's bar has the right)
+}
+addEventListener('resize', () => { if (L) showView(); });
+function zoom(id) { if (zoomed === id || !L) return; zoomed = id; showView(); }
+$('unzoom').addEventListener('click', () => zoom(null));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && zoomed && !Card.isOpen()) zoom(null); });
 function targetOf(t, now) {
   const p = t.p, s = sizeOf(p);
+  if (zoomed && !inTheRide(p)) return parkedAt(p, s);
   if (p.where === 'riding' && p.seat !== null) { const st = rides.get(p.at); if (st) return { ...st.seat(p.seat, now / 1000), seated: true }; }
   // On the way out: still in their seat while the ride brings it home (frame: travel), then along the ride's exit path, as far as the world's seconds
   // left in the stage say (drawing; the stage is the world's). Somebody who stepped off at home walks to the path; one the page never saw seated is put on it.
@@ -786,7 +823,7 @@ svg.addEventListener('pointerout', (e) => { if (drag) return; const el = e.targe
 svg.addEventListener('click', (e) => {
   if (e.target === svg || e.target.closest?.('.pencil, .person')) return;
   const el = e.target.closest?.('.ride, .vendor');
-  if (el) pick(el.dataset.thing); else if (Pick.picked()) pick(null);
+  if (el) { pick(el.dataset.thing); if (el.matches('.ride')) zoom(el.dataset.thing); } else if (Pick.picked()) pick(null);
 });
 
 let drag = null;
@@ -1036,6 +1073,7 @@ async function look() {
   for (const [id, d] of keep) { const st = rides.get(id); if (!st) continue; if (d.dist !== undefined) st.dist = d.dist; if (d.a !== undefined) st.a = d.a; }
   for (const v of plan.vendors) { const el = svg.querySelector(`[data-vendor="${CSS.escape(v.id)}"] > title`); if (el) el.textContent = describe(v.id); }
   syncPeople(); carriedList(); noteRidden();
+  showView();
   Pick.sync((id) => things.has(id) || L.rides.has(id) || L.vendors.has(id));     // (one gone from the world is let go)
   say('');
 }
@@ -1090,7 +1128,7 @@ function frame(now) {
     const cur = homeSeat.get(a.ride);
     if (cur === undefined || st.left(a.seat) < st.left(cur)) homeSeat.set(a.ride, a.seat);
   }
-  for (const [id, st] of rides) { const home = homeSeat.get(id) ?? null; st.frame(mt, dt * pace(), home); st.resting = home !== null && st.left(home) === 0; }
+  for (const [id, st] of rides) { const home = homeSeat.get(id) ?? null; st.frame(mt, dt * pace(), home, dt); st.resting = home !== null && st.left(home) === 0; }
   for (const [, th] of things) {
     if (!th.p || !L) continue;
     const want = targetOf(th, mnow);
@@ -1105,6 +1143,7 @@ function frame(now) {
       // they are there at once, never floating down through the sky and the ride to get there (owner, 2026-12-23: "When he steps up to the board, there
       // is a glitch"). Somebody stepping off a ride that has come home walks down from it.
       if (!want.seated && !th.aboard && th.hy + headAbove(th.s) < FLOOR + 20) { th.hx = want.x; th.hy = want.y; th.s = want.s; }
+      if (want.parked) { th.hx = want.x; th.hy = want.y; th.s = want.s; th.r = 0; }      // (at the bottom at once: nobody walks the length of the fair)
       // Off the ride and onto its way out: they step off at the exit at once, never walking back through the ride and over its name plate.
       if (want.jump && Math.hypot(want.x - th.hx, want.y - th.hy) > 40) { th.hx = want.x; th.hy = want.y; th.s = want.s; }
       const d = Math.hypot(want.x - th.hx, want.y - th.hy);
@@ -1122,7 +1161,7 @@ function frame(now) {
       th.r = (want.seated && th.settled) || still ? want.r : th.r + turn * Math.min(1, dt * pace() * 8);
     }
     const walking = !want.seated && speed > 8;
-    const bob = walking ? Math.abs(Math.sin(mnow / 120)) * -2 : want.seated ? 0 : Math.sin(mnow / 700 + th.p.id.length) * 0.6;
+    const bob = walking ? Math.abs(Math.sin(mnow / 120)) * -2 : want.seated || want.parked ? 0 : Math.sin(mnow / 700 + th.p.id.length) * 0.6;
     th.g.setAttribute('transform', `translate(${th.hx.toFixed(1)} ${(th.hy + bob).toFixed(1)}) rotate(${th.r.toFixed(1)}) scale(${th.s.toFixed(3)})`);
     const swing = walking ? Math.sin(mnow / 120) * 24 : 0;
     const legs = want.seated && want.pose === 'hold' ? 70 : swing;
@@ -1160,6 +1199,7 @@ window.fair = {
   at: (id) => { const th = things.get(id); if (!th || th.hx === null) return null; const w = targetOf(th, motion * 1000); return { x: th.hx, y: th.hy, tx: w.x, ty: w.y, seated: !!th.seated, settled: !!th.settled, s: th.s }; },
   rideAt: (id) => { const s = L?.rides.get(id) ?? L?.vendors.get(id); return s ? { x: s.x, w: s.w, cx: s.cx } : null; },
   point, pick: (id) => Pick.pick(id), picked: () => Pick.picked(),
+  zoom: (id) => zoom(id), zoomed: () => zoomed,
   // light exactly the chosen facts, [[subject, property, object], ...], and nothing else, until lightLinks([]) lets them go (street/widgets/links.js)
   lightLinks: (chosen, quiet) => Links.light(chosen, view.links, quiet),
   // the three counts' lists (street/scene/factsbar.js): open('stated' | 'follows' | 'defined') opens one, pin(key) keeps a line lit (a fact's key is 'subject|property|object'), facts() is what they hold
