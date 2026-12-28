@@ -113,6 +113,17 @@ export function hiddenInRows(ws) {
   return hiddenOf(model, held, stated);
 }
 
+// What a world's OWL leaves out (owl.mjs `turtle` and `take`, tools/publish-namespace.py). Owner, 2026-12-28: "Each domain should keep that taxonomy.
+// Towns. fairs. garages. etc." The platform's own rows are the taxonomy of the Town, the type a world is when its file names none (worldfile.mjs), so a
+// Town declares every one of them in its OWL, the kinds it switched off among them (Bremen's grandparent and ancestor); a world of another type leaves
+// out what it does not hold of them (a Pizza world declares no school and no spouse). Its gear, its graph and its world file leave out what it does not
+// hold either way (hiddenInRows). From 846f8fa (2026-12-27) to this date a Town's file left its switched-off kinds out too.
+export const PLATFORM_TYPE = 'Town';
+export function hiddenFromOwl(ws) {
+  if ((ws.rows('Graphs')[0]?.WorldType || PLATFORM_TYPE) === PLATFORM_TYPE) return { properties: new Set(), classes: new Set(), definitions: new Set() };
+  return hiddenInRows(ws);
+}
+
 // A rulebook document of the world's rows (rulebookWithRows: what the platform's tools are handed) without what the world does not hold (`hidden`, from
 // hiddenInRows): each such kind of fact with the facts of it, every axiom that names it and its links to other vocabularies; each such class and defined
 // class with the facts that something is one, the chains through or from it and its links; a vocabulary only those links name. So the OWL a world is written as declares only what the world

@@ -15,7 +15,7 @@ import { ensurePythonPackages, readerOfRows } from './engines.mjs';
 import { isStepByStep, syncCandidates } from './candidates.mjs';
 import { Workspace } from './workspace.mjs';
 import { createConcepts } from './concepts.mjs';
-import { hiddenInRows, withoutHidden, withHidden } from './world-kinds.mjs';
+import { hiddenInRows, hiddenFromOwl, withoutHidden, withHidden } from './world-kinds.mjs';
 
 const CHECK_LIMIT_MS = 6 * 60 * 1000;   // the reasoner's own limit is 5 minutes (owl_reasoner.TIMEOUT)
 const SETTLE_MARK = '@@owl-settle ';     // owl_reasoner.SETTLE_MARK: the start of each line settle writes for its caller
@@ -125,12 +125,12 @@ export function createOwl({ ws, concepts, worldFacts }) {
     available: concepts.available,
 
     // The ontology as Turtle. switched: only the axioms of the rules that are switched on.
-    // (only what the world holds: the platform's kinds and classes it does not hold are no part of it (world-kinds.mjs), so the file declares none of them,
-    // nor the outside terms only they link to)
+    // (its type's taxonomy: a world of another type than the Town leaves out the platform's kinds and classes it does not hold, and the outside terms only
+    // they link to; a Town declares them all (world-kinds.mjs hiddenFromOwl))
     turtle: (engine, { switched = false } = {}) => concepts.inTemp(async (dir) => {
       const out = path.join(dir, 'ontology.ttl');
       await ensurePythonPackages();   // the tool reads its own Turtle with rdflib, to give the file its version
-      const { doc } = withoutHidden((await live(engine)).doc, hiddenInRows(ws));
+      const { doc } = withoutHidden((await live(engine)).doc, hiddenFromOwl(ws));
       await concepts.platform('ontology_owl.py', ['export', concepts.put(dir, 'ontology.json', doc), out, ...(switched ? ['--switched'] : [])], { packages: true });
       return fs.readFileSync(out, 'utf8');
     }),
@@ -147,7 +147,7 @@ export function createOwl({ ws, concepts, worldFacts }) {
       // (laid over what the world holds, as the file was written from it: the platform's rows the world does not hold are no part of the file, and are
       // given back as they were, not removed as terms the file does not name)
       const { doc: whole, nextCandidate } = await live(engine);
-      const { doc, left } = everyRow ? { doc: whole, left: {} } : withoutHidden(whole, hiddenInRows(ws));
+      const { doc, left } = everyRow ? { doc: whole, left: {} } : withoutHidden(whole, hiddenFromOwl(ws));
       const file = path.join(dir, 'upload.ttl'), back = path.join(dir, 'back.json');
       fs.writeFileSync(file, turtle, 'utf8');
       const changes = JSON.parse(await concepts.platform('ontology_owl.py', ['import', file, concepts.put(dir, 'ontology.json', doc), back], { packages: true }));

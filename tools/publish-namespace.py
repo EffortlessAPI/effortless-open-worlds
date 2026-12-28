@@ -153,11 +153,11 @@ import { startApp } from './testing/her-app/lib.mjs';
 import { worldRows } from './app/lib/worldfile.mjs';
 import { layWorld } from './app/lib/layworld.mjs';
 import { Workspace } from './app/lib/workspace.mjs';
-import { hiddenInRows, withoutHidden } from './app/lib/world-kinds.mjs';
+import { hiddenFromOwl, withoutHidden } from './app/lib/world-kinds.mjs';
 const [file, hub, port, out, held] = process.argv.slice(1);
 const rows = worldRows(fs.readFileSync(file, 'utf8'), hub);
 layWorld({ hubPath: hub, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
-fs.writeFileSync(held, JSON.stringify(withoutHidden(JSON.parse(fs.readFileSync(hub, 'utf8')), hiddenInRows(new Workspace(hub))).doc));
+fs.writeFileSync(held, JSON.stringify(withoutHidden(JSON.parse(fs.readFileSync(hub, 'utf8')), hiddenFromOwl(new Workspace(hub))).doc));
 const app = await startApp({ port: Number(port), engine: 'typescript', env: { RULEBOOK_PATH: hub } });
 try {
   const r = await fetch(`http://127.0.0.1:${port}/api/owl/ontology.ttl`);

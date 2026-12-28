@@ -17,7 +17,7 @@ import { execFileSync } from 'node:child_process';
 import { PROJECT, startApp, committedHub, committedWorld, tempDir } from '../her-app/lib.mjs';
 import { pizzaHub } from './pizza-world.mjs';
 import { Workspace } from '../../app/lib/workspace.mjs';
-import { hiddenInRows, withoutHidden } from '../../app/lib/world-kinds.mjs';
+import { hiddenFromOwl, withoutHidden } from '../../app/lib/world-kinds.mjs';
 
 const PORT = 43292;
 const OWL = path.join(PROJECT, 'app/platform/orchestration/ontology_owl.py');
@@ -33,7 +33,7 @@ const importTurtle = async (text) => {
 };
 
 // This one test is about the committed files: the app's download, from the rows of version 1, is the file the build writes from the committed
-// rulebook, less the platform's kinds that world does not hold. So its app runs on the committed files (lib.mjs committedWorld), not on the tests' own
+// rulebook, with every kind of the Town's taxonomy (a Town keeps it whole: world-kinds.mjs hiddenFromOwl). So its app runs on the committed files (lib.mjs committedWorld), not on the tests' own
 // world as every other test here does: the build has no ontology/ file of that world to hold a download against, and the tool refuses a rulebook file with
 // no computed values. (The build's file, like the published namespace, is every term of the type: see the test of it below.)
 test('the download is the platform tool\'s own writing of the rows the world holds, every term in this ontology\'s namespace', async () => {
@@ -45,7 +45,7 @@ test('the download is the platform tool\'s own writing of the rows the world hol
     // The file the tool writes from the committed rulebook, with what the world does not hold left out by the one rule of it (world-kinds.mjs): one writer, the platform's.
     const dir = tempDir('worlds-owl-');
     const held = path.join(dir, 'held.json'), out = path.join(dir, 'file.ttl');
-    fs.writeFileSync(held, JSON.stringify(withoutHidden(JSON.parse(fs.readFileSync(committedHub(), 'utf8')), hiddenInRows(new Workspace(committedHub()))).doc));
+    fs.writeFileSync(held, JSON.stringify(withoutHidden(JSON.parse(fs.readFileSync(committedHub(), 'utf8')), hiddenFromOwl(new Workspace(committedHub()))).doc));
     execFileSync('python3', [OWL, 'export', held, out], { env: { ...process.env, ONTOLOGY_FORM_TEMPLATE: committedHub() } });
     assert.equal(text, fs.readFileSync(out, 'utf8'));
     // Every term is in this ontology's own namespace.
@@ -54,11 +54,14 @@ test('the download is the platform tool\'s own writing of the rows the world hol
     // (the committed world is the default built-in one: its teacher is a Person and a Teacher, a class the world carried)
     assert.match(text, /towns:MsCarter a owl:NamedIndividual, towns:Person, towns:Teacher ;/);
     assert.match(text, /towns:Teacher a owl:Class ;/);
-    // Its own links to outside vocabularies are declared (a parent is schema.org's parent of children), and the family kinds it switched off and states
-    // nothing of (grandparent, ancestor) are no part of it, here as in its gear and on its graph (2026-12-27).
-    assert.match(text, /towns:isParentOf a owl:ObjectProperty ;[^.]*rdfs:subPropertyOf schema:children ;/);
+    // Its own links to outside vocabularies are declared (a parent is schema.org's parent of children), and a Town keeps the Town's whole taxonomy in its
+    // OWL: the family kinds it switched off and states nothing of (grandparent, ancestor) are declared, though its gear and its graph leave them out
+    // (owner, 2026-12-28: "Each domain should keep that taxonomy. Towns. fairs. garages. etc."; from 846f8fa to then the file left them out).
+    // (a parent is also an ancestor, the Town's own subproperty)
+    assert.match(text, /towns:isParentOf a owl:ObjectProperty ;[^.]*rdfs:subPropertyOf towns:isAncestorOf, schema:children ;/);
     assert.match(text, /^schema:children a owl:ObjectProperty \./m);
-    assert.doesNotMatch(text, /towns:isGrandparentOf|towns:isAncestorOf/);
+    assert.match(text, /^\s*towns:isGrandparentOf a owl:ObjectProperty ;\s*rdfs:label "is grandparent of" ;\s*owl:propertyChainAxiom \( towns:isParentOf towns:isParentOf \)/m);
+    assert.match(text, /^\s*towns:isAncestorOf a owl:ObjectProperty, owl:TransitiveProperty ;/m);
   } finally { app.stop(); }
 });
 

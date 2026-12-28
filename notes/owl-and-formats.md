@@ -57,10 +57,15 @@ is asked the same questions.
 - Now `app/lib/owl.mjs` hands the tool the rows less the platform's kinds the world does not hold (`world-kinds.mjs` `withoutHidden`, the same rule
   as the gear, the graph and the world file), and a vocabulary only their links name goes with them. An import is laid over the same rows and the
   rows left out are given back (`withHidden`), so a file read back is still no change.
-- A Town that switches a kind off and states nothing of it leaves it out too (Bremen: no `isGrandparentOf`, no `isAncestorOf`). The build's
+- **Each domain keeps its taxonomy (owner, 2026-12-28: "Each domain should keep that taxonomy. Towns. fairs. garages. etc.").** The platform's own
+  rows are the Town's taxonomy, so a world of type Town declares every one of them in its OWL, the kinds it switched off among them (Bremen's
+  `isGrandparentOf` and `isAncestorOf`, and so `isParentOf rdfs:subPropertyOf isAncestorOf`); only a world of another type leaves out what it does not
+  hold of them (`world-kinds.mjs` `hiddenFromOwl`). The gear, the graph and the world file still leave out what a Town does not hold. The Corner
+  Kitchen, the Fair and the Valley Line are still typed Town, so their files declare the Town's taxonomy until their domains move to namespaces of their
+  own. From 846f8fa to this date a Town's file left its switched-off kinds out. The build's
   `ontology/` file and `docs/ns/towns/towns.ttl` are still the export of the whole rulebook, every term of the type, so `.../ns/towns#isAncestorOf`
   still answers. The other types' pages (`tools/publish-namespace.py`) are drawn from the rows the world holds, the Turtle and the `index.html` both.
-- Test: `testing/app/owl.test.mjs`, "a Pizza world's file declares only what the world holds".
+- Tests: `testing/app/owl.test.mjs`, "a Pizza world's file declares only what the world holds", and its first test (Bremen declares grandparent and ancestor).
 - The world's tables are still written from every row (`app/lib/tables.mjs`; the tables engine computes from them), so the OWL they state is laid
   over every row (`owl.take(..., { everyRow: true })`). Laid over the world's rows alone, as the change above first did, the tables' definitions of
   the Town's classes named classes and properties the base did not have, and the Corner Kitchen's workbook sent out and straight back was refused
