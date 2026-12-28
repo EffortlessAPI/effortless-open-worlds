@@ -34,6 +34,33 @@ export const meet = (was, n, speed = 1) => {
 // The number a page counts down from, for a look: `n` the world's number at the look, `gone` the world's seconds since the look (passed), `was` the count shown
 // now. What is shown is this less the seconds gone since the look.
 export const countAt = (was, n, gone, speed) => meet(was, n - gone, speed) + gone;
+// The counts a page shows (a card's, the facts lists'), kept so each goes down one second at a time and each second can be read: by one second of the clock's at most
+// each time it is drawn, and at most twice as fast as the clock, so a second stands for at least half of one. A look that says one less can come just as the count
+// has stepped, and a page held up for a moment finds two seconds gone: stepped at once, the second between was on the card for 46 ms and nobody read it (GitHub's
+// runner, 2026-12-28: "10,9,8,6,5"). A look that says no more than the rest of the second shown changes nothing, so a late one does not start that second again.
+// More than five seconds of outside time behind, the world changed: believed at once.
+//   const counts = countsShown();
+//   const { from, n } = counts.look(key, value, clock, readAt);     (at a look: `from` is what to count down from until the next one, n the number to show)
+//   const n = counts.draw(key, from, clock, readAt);                (between two looks)
+//   counts.keep(keys);                                              (the counts on the page now: one that is gone is met afresh when it comes back)
+export function countsShown() {
+  const shown = new Map();          // key -> { left, at }: the count as it was last drawn, and when (ms)
+  const speedOf = (clock) => (clock?.running ? Number(clock.speed) || 1 : 1);
+  const draw = (key, from, clock, readAt) => {
+    const now = Date.now(), was = shown.get(key), step = Math.max(1, speedOf(clock));
+    let left = Math.max(0, from - passed(clock, readAt));
+    if (was && left < was.left && was.left - left <= 5 * step) left = Math.max(left, Math.ceil(was.left) - step, was.left - (2 * step * (now - was.at)) / 1000);
+    shown.set(key, { left, at: now });
+    return Math.ceil(left);
+  };
+  const look = (key, value, clock, readAt) => {
+    const gone = passed(clock, readAt), n = Number(value) - gone, was = shown.get(key)?.left, speed = speedOf(clock);
+    const from = (was === undefined || n <= was ? n : meet(n - was <= Math.max(1, speed) ? was : Math.ceil(was), n, speed)) + gone;
+    return { from, n: draw(key, from, clock, readAt) };
+  };
+  const keep = (keys) => { const on = new Set(keys); for (const key of shown.keys()) if (!on.has(key)) shown.delete(key); };
+  return { look, draw, keep };
+}
 
 // Seconds as a clock reads them: m:ss under an hour, h:mm:ss over it.
 export const clockText = (seconds) => {

@@ -2,6 +2,9 @@
 // card for that person, with all of the values worked out, including how long they still have... counting down"). The page looks at the world every 2 seconds while
 // its clock runs, and a value that reads NOW() ("seconds left on the ride") would step by two; between looks the shared countdown (street/scene/countdown.js, the
 // Fair's ring's too) moves it on, a second at a time, and when it reaches zero the next look says the ride has ended.
+// The looks come at the worst moment here, as on GitHub's 2-core runner (run 52332832597, "10,9,8,6,5"): the look the card counts from reaches the page late, so the
+// count runs over a second behind the world, and the next look comes just as the count has stepped. The page stepped it again at once, and the second between
+// was on the card for a few hundredths of a second.
 // Run: node --test testing/app/card-counts-down.test.mjs        (port 44103)
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -12,6 +15,7 @@ import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
 import { worldOf, CARD, showCard } from './world.mjs';
 import { openPage } from './browser.mjs';
+import { looksOnAStep, countsStood } from './count-looks.mjs';
 
 function familyFair() {
   const hubPath = path.join(tempDir('card-counts-down-'), 'effortless-rulebook.json');
@@ -35,6 +39,7 @@ test('a rider\'s open card shows the seconds left going down one at a time with 
       { op: 'unstate', subject: 'Comet', property: 'rideSeconds', value: 30 }, { op: 'state', subject: 'Comet', property: 'rideSeconds', value: 12 },
       { op: 'unstate', subject: 'Leo', property: 'isQueuingFor', object: 'Comet' }, { op: 'state', subject: 'Leo', property: 'isRiding', object: 'Comet' },
       { op: 'state', subject: 'Leo', property: 'startedRidingAt', value: now }] });
+    await page.inEveryPage(looksOnAStep(SECONDS));
     await page.reload();
     await new Promise((r) => setTimeout(r, 1000));
     await showCard(page, 'Leo');
@@ -58,6 +63,8 @@ test('a rider\'s open card shows the seconds left going down one at a time with 
       if (seen[i][1] - seen[i - 1][2] >= 1000) assert.ok(seen[i - 1][0] > seen[i][0], `it goes down: ${said}`);
       else assert.equal(seen[i - 1][0] - seen[i][0], 1, `it goes down one at a time: ${said}`);
     }
+    const stood = await countsStood(page);
+    assert.deepEqual(stood.short, [], `each second is on the card for a while (count: ms) ${stood.said}`);
     // Out of seconds: the ride has ended, said by the world at the next look.
     await page.until(`document.querySelector(${JSON.stringify(SECONDS)})?.dataset.seconds === '0'`, 'zero seconds left');
     await page.until(`document.querySelector(${JSON.stringify(ON)})?.textContent !== ${JSON.stringify(yes)}`, 'the card says the ride is over');

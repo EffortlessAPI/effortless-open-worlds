@@ -1,6 +1,7 @@
 // A seconds-left value in the Follows list counts down every second between looks, on the same shared countdown as a card and a ride's ring (street/scene/countdown.js;
 // owner, 2026-12-22: the Comet's timing "should make a pretty concise list of the key elements"): with the rider picked, the list is a few lines, one of them the seconds
 // left, going down one at a time while the clock runs.
+// The looks come at the worst moment, as in card-counts-down.test.mjs (count-looks.mjs): one heard late, the next just as the count has stepped.
 // Run: node --test testing/app/facts-list-counts-down.test.mjs        (port 44104)
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,6 +12,7 @@ import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
 import { worldOf } from './world.mjs';
 import { openPage } from './browser.mjs';
+import { looksOnAStep, countsStood } from './count-looks.mjs';
 
 function familyFair() {
   const hubPath = path.join(tempDir('facts-counts-down-'), 'effortless-rulebook.json');
@@ -32,6 +34,7 @@ test('the seconds left in a rider\'s Follows list go down one at a time with the
       { op: 'unstate', subject: 'Comet', property: 'rideSeconds', value: 30 }, { op: 'state', subject: 'Comet', property: 'rideSeconds', value: 12 },
       { op: 'unstate', subject: 'Leo', property: 'isQueuingFor', object: 'Comet' }, { op: 'state', subject: 'Leo', property: 'isRiding', object: 'Comet' },
       { op: 'state', subject: 'Leo', property: 'startedRidingAt', value: now }] });
+    await page.inEveryPage(looksOnAStep(SECONDS));
     await page.reload();
     await page.until(`window.fair?.facts && document.querySelectorAll('#world-facts .fact-count').length === 3`, 'the fair with its counts');
     await page.run(`window.fair.pick('Leo'); window.fair.facts.open('follows'); true`);
@@ -49,5 +52,7 @@ test('the seconds left in a rider\'s Follows list go down one at a time with the
     }
     assert.ok(seen.length >= 4, `the number changed at least three times in five seconds: ${seen}`);
     for (let i = 1; i < seen.length; i++) assert.equal(seen[i - 1] - seen[i], 1, `it goes down one at a time: ${seen}`);
+    const stood = await countsStood(page);
+    assert.deepEqual(stood.short, [], `each second is in the list for a while (count: ms) ${stood.said}`);
   } finally { await page.close(); await app.stop(); }
 });

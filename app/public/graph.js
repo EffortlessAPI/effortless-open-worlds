@@ -180,30 +180,27 @@
   // shared countdown (street/scene/countdown.js `passed`, the Fair's ring's too) moves it on at the clock's speed while the clock runs, and when it reaches zero
   // the page looks again (a reading, never a write): the world then says the ride is over. Which values count down is read from the world's own formula:
   // the seconds from NOW() to an instant (the same reading `ticking` makes of NOW()).
-  // Which values count down (countsDown) and how a look that comes back a second lower is met (meet: down by one, never by two) are the shared
+  // Which values count down (countsDown) and how a look that comes back a second lower is met (countsShown: down by one, each second long enough to read) are the shared
   // countdown's own (street/scene/countdown.js), the one definition the Fair's ring and the facts lists use too; the page has it before its first look.
   let CD = null;                      // the shared countdown module, loaded before the first look (the start, below)
-  const countdownLoaded = import('/street/scene/countdown.js').then((m) => { CD = m; });
+  const countdownLoaded = import('/street/scene/countdown.js').then((m) => { CD = m; counts = m.countsShown(); });
   let TW = null;                      // the app's one way of writing a time for a person (time-words.js: a 12-hour clock), loaded with it
   const timeWordsLoaded = import('/time-words.js').then((m) => { TW = m; });
-  const shownLeft = new Map();        // 'who|property' -> the count as it stands
-  // (what to count down from, for this look, and the count shown now: never up for a late look, CD.countAt)
-  const counted = (key, value) => {
-    const gone = CD.passed(V.clock, lookedAt), from = CD.countAt(shownLeft.get(key), Number(value), gone, V.clock?.running ? V.clock.speed : 1);
-    const n = Math.max(0, Math.ceil(from - gone)); shownLeft.set(key, n); return { from, n };
-  };
+  let counts = null;                  // the counts as they stand, by 'who|property' (CD.countsShown)
+  // (what to count down from, for this look, and the count shown now)
+  const counted = (key, value) => counts.look(key, value, V.clock, lookedAt);
   let lookedAt = 0, looksAtTheEnd = false;
   // A moment still to come, said beside its time as the minutes to it, ticking with the world's clock: " (in 23m)" (owner, 2026-12-25: "the departs at can be 9:00 (in 23m)").
   const worldNowMs = () => TW.instantMs(V.clock?.now) + (CD ? CD.passed(V.clock, lookedAt) * 1000 : 0);
   const inMinutes = (atMs) => { const left = (atMs - worldNowMs()) / 1000; return Number.isFinite(left) && left > 0 && CD ? ` (in ${CD.minutesText(left)})` : ''; };
   setInterval(() => {
     if (!CD || !V?.clock) return;
-    const gone = CD.passed(V.clock, lookedAt);
     for (const el of document.querySelectorAll('.in-minutes')) { const t = inMinutes(Number(el.dataset.at)); if (el.textContent !== t) el.textContent = t; }
-    for (const el of document.querySelectorAll('.count-down')) {
-      const was = Number(el.dataset.left), left = Math.max(0, Math.ceil(was - gone));
+    const onIt = [...document.querySelectorAll('.count-down')];
+    counts.keep(onIt.map((el) => el.dataset.key));
+    for (const el of onIt) {
+      const was = Number(el.dataset.left), left = counts.draw(el.dataset.key, was, V.clock, lookedAt);
       if (el.dataset.seconds !== String(left)) { el.dataset.seconds = String(left); el.textContent = CD.clockText(left); }
-      shownLeft.set(el.dataset.key, left);
       if (was > 0 && left <= 0 && !looksAtTheEnd) { looksAtTheEnd = true; load().catch((e) => console.error(e)); }
     }
   }, 200);

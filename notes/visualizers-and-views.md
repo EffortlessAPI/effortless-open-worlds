@@ -71,7 +71,8 @@ repair shops and some other workflow based thing". A visualizer is an individual
   minutes to go down as seconds, and each look put them back up), and "make all of the tracks longer ... the trains just slightly smaller ... almost 3
   inches off the tracks to the right" (the drawing kept 1120 x 640 inside a wider frame). The world's value is now `timeLeft`, seconds, bound as the
   RailTrain role `wait`; the tag, the Follows list and a card show a count as a clock reads it (`clockText`) and count it down between looks; a formula that
-  does arithmetic on the seconds is no count (`countsDown` in `countdown.js`); a look that comes back a moment late never moves a count up (`meet`), and the
+  does arithmetic on the seconds is no count (`countsDown` in `countdown.js`); a look that comes back a moment late never moves a count up (`meet`); a card and the facts lists keep
+  their counts with its `countsShown`, so each second stands for at least half of one even when a look comes just as the count has stepped (2026-12-28); and the
   Railway reads each look as of the instant that keeps its clock going on (`steadyReadAt` in `clock.js`), so the station clock and the tag always make the
   departure. In a stop's frame the drawing takes the frame's shape (`aspectOfPlace`), the line is spread across it (`EDGE`), and the trains are drawn at
   `TRAIN` of their size; the stop's page scrolls its header off, so the picture is drawn for the part of the frame on the screen (it stood 42 px past the
