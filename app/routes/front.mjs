@@ -8,14 +8,13 @@ import { worldRows as rowsOfWorldFile, readWorldFile } from '../lib/worldfile.mj
 import { askedWorld } from '../lib/asked-world.mjs';
 import { typePicture, CATALOG_TYPE } from '../lib/catalog.mjs';
 import { portraitImage } from '../lib/portraits.mjs';
-import { shippedWorlds } from '../lib/shipped.mjs';
-import { HUB, PROJECT, LAUNCH, FRONT } from '../core/env.mjs';
+import { HUB, LAUNCH, FRONT } from '../core/env.mjs';
 import { onShutdown } from '../core/shutdown.mjs';
 import { ws, engines, explainer, runningEngine, fill } from '../core/rows.mjs';
 import { first, route, layHere, savedAfter, rowsNow } from '../core/state.mjs';
 import { signIn, people } from './door.mjs';
 import { BOOT_STEPS } from './explainer.mjs';
-import { saysOf, sinceOf, partTables } from './versions.mjs';
+import { saysOf, sinceOf, partTables, shipped } from './versions.mjs';
 import { fullRows, WORLDS_DIR, WORLD_KEY, builtIns, builtInRows, worldFileOf, savedCatalog, fromCatalog, viewsSaid, worldViews } from './views.mjs';
 
 // ------------------------------------------------------------------ the front: people, their worlds, and a house opened in a copy of its own (notes/service-plan.md)
@@ -28,7 +27,6 @@ const whoIs = (req) => {
   return { id: c.sub, email: c.email, name: c.name, admin: (c.roles || []).includes(signIn.config.adminRole) };
 };
 const FILE_TEMPLATE = 'file';            // the rulebook file's version 1 (the default world, by construction: tools/lay-world.mjs)
-const shipped = shippedWorlds(PROJECT);
 const housePictures = new Map();          // a version's picture, by what the version says (GET /api/home)
 // A world of a person's own, begun from a template's rows as its version 1.
 async function newWorld(who, { rows, label, from, name, engine }) {
@@ -177,7 +175,7 @@ app.get('/api/home', route(async (req) => {
   // What a new world can start from: the worlds this build ships with. A world that begins by chance says only what it is (who is in it is not known yet).
   const offered = [];
   for (const t of builtIns()) {
-    const says = t.isRandom ? null : shipped(ws.hub, t) ?? await (async (rows) => saysOf(rows, contentHash(ws.hub, rows)))(builtInRows(t));      // (written down by the build: lib/shipped.mjs)
+    const says = t.isRandom ? null : shipped.ofWorld(ws.hub, t) ?? await (async (rows) => saysOf(rows, contentHash(ws.hub, rows)))(builtInRows(t));      // (written down by the build: lib/shipped.mjs)
     offered.push({ key: WORLD_KEY + t.id, name: t.label, description: t.description, builtIn: true, isDefault: t.isDefault, isRandom: t.isRandom, engine: engines.defaultId(),
       picture: await pictureOf(t.read().picture, t.worldType, t.id), ...(says ?? {}) });
   }

@@ -4,6 +4,10 @@
 //
 // app/shipped-worlds.json is written by tools/shipped-worlds.mjs (the build step shippedworlds, after the TypeScript engine it computes with). It says which
 // rulebook and which world files it was made from: what it says is used for exactly those, and a world it does not cover is computed as any version is.
+// It also says what the rulebook file's own version 1 says (versionOne), the world everybody new is given as their starter (routes/front.mjs ensureStarter):
+// home worked that one out at its first asking, 90 MB of the site's memory, until 2026-12-27. It is kept with the hash of its rows (contentHash in
+// lib/versions.mjs, which a house is named by), so the starter's first house, and any version that is the file's version 1, is not worked out. (A built-in
+// world is not looked up by its rows: one with a running clock is laid with the time it was begun, so no two of its first houses are the same rows.)
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,9 +22,14 @@ export const worldKey = (t) => sha(fs.readFileSync(t.path));
 export function shippedWorlds(project) {
   const file = path.join(project, SHIPPED), made = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : { rulebook: null, worlds: {} };
   let known = null;          // the rulebook's text last looked at, and whether it is the one the file was made from
-  return (hub, t) => {
+  const same = (hub) => {
     if (known?.hash !== hub.hash) known = { hash: hub.hash, same: rulebookKey(hub) === made.rulebook };
-    const world = known.same ? made.worlds[t.id] : null;
-    return world && world.file === worldKey(t) ? world.says : null;
+    return known.same;
+  };
+  return {
+    // what a built-in world (worldfile.mjs builtInWorlds) says, when it is this build's
+    ofWorld(hub, t) { const world = same(hub) ? made.worlds[t.id] : null; return world && world.file === worldKey(t) ? world.says : null; },
+    // what rows of this hash say, when they are the rulebook file's version 1
+    ofRows: (hub, hash) => (hash && made.versionOne?.rows === hash && same(hub) ? made.versionOne.says : null),
   };
 }

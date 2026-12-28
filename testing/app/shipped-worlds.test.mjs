@@ -12,7 +12,7 @@ import { execFileSync } from 'node:child_process';
 import { PROJECT, startApp, tempDir } from '../her-app/lib.mjs';
 
 const WRITTEN = path.join(PROJECT, 'app', 'shipped-worlds.json');
-const PORT = 44126, MOST_MB = 250;          // (measured: 170 with the file, 370 without it)
+const PORT = 44126, MOST_MB = 250;          // (the runner measured 300 while home worked out the starter world; this Mac 257-272 with it written down, 341-355 without)
 const copyOfHub = () => { const file = path.join(tempDir('worlds-shipped-'), 'effortless-rulebook.json'); fs.copyFileSync(path.join(PROJECT, 'effortless-rulebook', 'effortless-rulebook.json'), file); return file; };
 
 test('what the build wrote down of the shipped worlds is what the engine says of them now', () => {
@@ -26,11 +26,17 @@ test('home of a site that just started shows the shipped worlds without working 
   try {
     const signIn = await fetch(`http://localhost:${PORT}/api/auth/simulated/sign-in`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: 'admin@towns.test' }) });
     const home = await (await fetch(`http://localhost:${PORT}/api/home`, { headers: { cookie: signIn.headers.get('set-cookie').split(';')[0] } })).json();
-    const written = JSON.parse(fs.readFileSync(WRITTEN, 'utf8')).worlds;
-    for (const [id, w] of Object.entries(written)) {
+    const written = JSON.parse(fs.readFileSync(WRITTEN, 'utf8'));
+    for (const [id, w] of Object.entries(written.worlds)) {
       const { view, rules, data } = home.templates.find((t) => t.key === `world:${id}`);
       assert.deepEqual({ view, rules, data }, w.says, `${id}, as home shows it`);
     }
+    // ... and the world somebody new is given (the rulebook file's own version 1, as their starter world's first house) is written down by the build too:
+    // home worked it out at its first asking, 90 MB of the 300 the runner measured on every run from e00fcd5 to f402c29.
+    const [starter] = home.worlds, [house] = starter.houses;
+    assert.ok(written.versionOne, 'app/shipped-worlds.json says what the rulebook file\'s version 1 says (the starter world)');
+    assert.equal(house.hash, written.versionOne.rows, 'the starter world\'s first house is the rulebook file\'s version 1');
+    assert.deepEqual({ view: house.view, rules: house.rules, data: house.data }, written.versionOne.says, 'the starter world, as home shows it');
     const mb = Math.round(Number(execFileSync('ps', ['-o', 'rss=', '-p', String(app.pid)], { encoding: 'utf8' })) / 1024);
     assert.ok(mb < MOST_MB, `the site holds ${mb} MB after home was shown once; it shares 500 with everything else it runs, so at most ${MOST_MB}`);
   } finally { app.stop(); }

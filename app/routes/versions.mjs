@@ -4,6 +4,8 @@
 import { syncCandidates } from '../lib/candidates.mjs';
 import { contentHash, NAME_KEY } from '../lib/versions.mjs';
 import { readingOf, sides, saysOfReading } from '../lib/compare.mjs';
+import { shippedWorlds } from '../lib/shipped.mjs';
+import { PROJECT } from '../core/env.mjs';
 import { ws, versions, engines, explainer, runningEngine, runOn, engineOf, fill, worldRow, layRows } from '../core/rows.mjs';
 import { first, remember, versionList, route, write, takeFiles, conflict, pendingVersion, saveConceptFile, hubName } from '../core/state.mjs';
 
@@ -104,7 +106,9 @@ async function readingFor(rows, hash) {
   if (key) { read.set(key, reading); if (read.size > 300) read.delete(read.keys().next().value); }
   return reading;
 }
-const saysOf = async (rows, hash) => saysOfReading(await readingFor(rows, hash));
+// The rulebook file's version 1 (everybody's starter world) is worked out by the build, not again here (lib/shipped.mjs).
+const shipped = shippedWorlds(PROJECT);
+const saysOf = async (rows, hash) => shipped.ofRows(ws.hub, hash) ?? saysOfReading(await readingFor(rows, hash));
 // What a version changed since another (the one it was saved from): what is on record in one and not in the other, and which rules and settings differ,
 // each in the world's own words (lib/compare.mjs sides; `was` is A and the version B, so a fact stated since is `in: 'b'`). No world is computed for it.
 async function sinceOf(v, was) {
@@ -227,4 +231,4 @@ app.post('/api/versions/:number/make-first', route((req) => write(async () => {
 
 }
 
-export { partTables, saysOf, sinceOf, readingFor };
+export { partTables, saysOf, sinceOf, readingFor, shipped };
