@@ -38527,6 +38527,26 @@ effortless-open-worlds:landing-credit-url a effortless-open-worlds:PageTexts ;
     effortless-open-worlds:pageTextId "landing-credit-url" ;
     effortless-open-worlds:text "https://jessicatalisman.substack.com/p/what-is-an-ontology" .
 
+effortless-open-worlds:landing-privacy-link a effortless-open-worlds:PageTexts ;
+    erb:key "landing-privacy-link" ;
+    effortless-open-worlds:pageTextId "landing-privacy-link" ;
+    effortless-open-worlds:text "Privacy" .
+
+effortless-open-worlds:landing-privacy-url a effortless-open-worlds:PageTexts ;
+    erb:key "landing-privacy-url" ;
+    effortless-open-worlds:pageTextId "landing-privacy-url" ;
+    effortless-open-worlds:text "https://www.effortlessapi.com/rulebook/privacy" .
+
+effortless-open-worlds:landing-terms-link a effortless-open-worlds:PageTexts ;
+    erb:key "landing-terms-link" ;
+    effortless-open-worlds:pageTextId "landing-terms-link" ;
+    effortless-open-worlds:text "Terms" .
+
+effortless-open-worlds:landing-terms-url a effortless-open-worlds:PageTexts ;
+    erb:key "landing-terms-url" ;
+    effortless-open-worlds:pageTextId "landing-terms-url" ;
+    effortless-open-worlds:text "https://www.effortlessapi.com/rulebook/terms" .
+
 effortless-open-worlds:landing-expert-label a effortless-open-worlds:PageTexts ;
     erb:key "landing-expert-label" ;
     effortless-open-worlds:pageTextId "landing-expert-label" ;
@@ -39346,6 +39366,41 @@ effortless-open-worlds:clock-is-stopped a effortless-open-worlds:PageTexts ;
     erb:key "clock-is-stopped" ;
     effortless-open-worlds:pageTextId "clock-is-stopped" ;
     effortless-open-worlds:text "Stopped: the world's time stands still, and everything worked out from it." .
+
+effortless-open-worlds:clock-copy a effortless-open-worlds:PageTexts ;
+    erb:key "clock-copy" ;
+    effortless-open-worlds:pageTextId "clock-copy" ;
+    effortless-open-worlds:text "Copy" .
+
+effortless-open-worlds:clock-copy-title a effortless-open-worlds:PageTexts ;
+    erb:key "clock-copy-title" ;
+    effortless-open-worlds:pageTextId "clock-copy-title" ;
+    effortless-open-worlds:text "Copy the world's time as an ISO-8601 instant, to paste into another world's clock, a fact or a file" .
+
+effortless-open-worlds:clock-copied a effortless-open-worlds:PageTexts ;
+    erb:key "clock-copied" ;
+    effortless-open-worlds:pageTextId "clock-copied" ;
+    effortless-open-worlds:text "Copied" .
+
+effortless-open-worlds:clock-paste a effortless-open-worlds:PageTexts ;
+    erb:key "clock-paste" ;
+    effortless-open-worlds:pageTextId "clock-paste" ;
+    effortless-open-worlds:text "Paste or type a time" .
+
+effortless-open-worlds:clock-paste-title a effortless-open-worlds:PageTexts ;
+    erb:key "clock-paste-title" ;
+    effortless-open-worlds:pageTextId "clock-paste-title" ;
+    effortless-open-worlds:text "An ISO-8601 instant, as Copy gives it, or a date and a time as the clock shows them. Enter sets the clock." .
+
+effortless-open-worlds:clock-pick a effortless-open-worlds:PageTexts ;
+    erb:key "clock-pick" ;
+    effortless-open-worlds:pageTextId "clock-pick" ;
+    effortless-open-worlds:text "Choose a date and time" .
+
+effortless-open-worlds:clock-unreadable a effortless-open-worlds:PageTexts ;
+    erb:key "clock-unreadable" ;
+    effortless-open-worlds:pageTextId "clock-unreadable" ;
+    effortless-open-worlds:text "The clock cannot read “{text}” as a time. Paste an instant such as 2026-12-25T18:05:18Z, or choose one with the calendar." .
 
 effortless-open-worlds:validator-window-title a effortless-open-worlds:PageTexts ;
     erb:key "validator-window-title" ;
@@ -61140,6 +61195,11 @@ effortless-open-worlds:add-property-when a effortless-open-worlds:WorldTexts ;
     effortless-open-worlds:worldTextId "add-property-when" ;
     effortless-open-worlds:text "a date and time" .
 
+effortless-open-worlds:card-pick-moment a effortless-open-worlds:WorldTexts ;
+    erb:key "card-pick-moment" ;
+    effortless-open-worlds:worldTextId "card-pick-moment" ;
+    effortless-open-worlds:text "Choose a date and time" .
+
 effortless-open-worlds:add-property-derived-done a effortless-open-worlds:WorldTexts ;
     erb:key "add-property-derived-done" ;
     effortless-open-worlds:worldTextId "add-property-derived-done" ;
@@ -65668,7 +65728,7 @@ effortless-open-worlds:pizzeria-ticket-too-late a effortless-open-worlds:WorldTe
 effortless-open-worlds:pizzeria-oven-room a effortless-open-worlds:WorldTexts ;
     erb:key "pizzeria-oven-room" ;
     effortless-open-worlds:worldTextId "pizzeria-oven-room" ;
-    effortless-open-worlds:text "{count} of {holds} baking" .
+    effortless-open-worlds:text "{count} of {holds} in it" .
 
 effortless-open-worlds:pizzeria-oven-full-button a effortless-open-worlds:WorldTexts ;
     erb:key "pizzeria-oven-full-button" ;
@@ -65704,6 +65764,186 @@ effortless-open-worlds:pizzeria-oven-none-title a effortless-open-worlds:WorldTe
     erb:key "pizzeria-oven-none-title" ;
     effortless-open-worlds:worldTextId "pizzeria-oven-none-title" ;
     effortless-open-worlds:text "These went into the oven, and nothing says which oven bakes them. Drag one onto an oven to say which." .
+
+effortless-open-worlds:pizzeria-out-now a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-out-now" ;
+    effortless-open-worlds:worldTextId "pizzeria-out-now" ;
+    effortless-open-worlds:text "Take out" .
+
+effortless-open-worlds:pizzeria-out-now-title a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-out-now-title" ;
+    effortless-open-worlds:worldTextId "pizzeria-out-now-title" ;
+    effortless-open-worlds:text "Say that {pizza} came out of the oven at {time}" .
+
+effortless-open-worlds:pizzeria-take-out-now a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-take-out-now" ;
+    effortless-open-worlds:worldTextId "pizzeria-take-out-now" ;
+    effortless-open-worlds:text "Done: take it out" .
+
+effortless-open-worlds:pizzeria-take-out-now-title a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-take-out-now-title" ;
+    effortless-open-worlds:worldTextId "pizzeria-take-out-now-title" ;
+    effortless-open-worlds:text "{pizza} is baked and waits in the oven: say that it came out at {time}" .
+
+effortless-open-worlds:pizzeria-out a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-out" ;
+    effortless-open-worlds:worldTextId "pizzeria-out" ;
+    effortless-open-worlds:text "Out of the oven since {time}" .
+
+effortless-open-worlds:pizzeria-box a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-box" ;
+    effortless-open-worlds:worldTextId "pizzeria-box" ;
+    effortless-open-worlds:text "Into a box" .
+
+effortless-open-worlds:pizzeria-box-title a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-box-title" ;
+    effortless-open-worlds:worldTextId "pizzeria-box-title" ;
+    effortless-open-worlds:text "Say that {pizza} went into a box at {time}" .
+
+effortless-open-worlds:pizzeria-boxed a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-boxed" ;
+    effortless-open-worlds:worldTextId "pizzeria-boxed" ;
+    effortless-open-worlds:text "In a box since {time}" .
+
+effortless-open-worlds:pizzeria-deliver a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-deliver" ;
+    effortless-open-worlds:worldTextId "pizzeria-deliver" ;
+    effortless-open-worlds:text "Delivered" .
+
+effortless-open-worlds:pizzeria-deliver-title a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-deliver-title" ;
+    effortless-open-worlds:worldTextId "pizzeria-deliver-title" ;
+    effortless-open-worlds:text "Say that {pizza} was delivered at {time}" .
+
+effortless-open-worlds:pizzeria-delivered-at a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-delivered-at" ;
+    effortless-open-worlds:worldTextId "pizzeria-delivered-at" ;
+    effortless-open-worlds:text "Delivered at {time}" .
+
+effortless-open-worlds:pizzeria-delivered a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-delivered" ;
+    effortless-open-worlds:worldTextId "pizzeria-delivered" ;
+    effortless-open-worlds:text "Delivered ({count})" .
+
+effortless-open-worlds:pizzeria-delivered-hint a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-delivered-hint" ;
+    effortless-open-worlds:worldTextId "pizzeria-delivered-hint" ;
+    effortless-open-worlds:text "The pizzas the world says were delivered, the last of their stages. A pizza's Stage menu moves it back." .
+
+effortless-open-worlds:pizzeria-stage-menu a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-stage-menu" ;
+    effortless-open-worlds:worldTextId "pizzeria-stage-menu" ;
+    effortless-open-worlds:text "Stage" .
+
+effortless-open-worlds:pizzeria-stage-menu-title a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-stage-menu-title" ;
+    effortless-open-worlds:worldTextId "pizzeria-stage-menu-title" ;
+    effortless-open-worlds:text "Move {pizza} to any of its stages, back or on" .
+
+effortless-open-worlds:pizzeria-choose-stage a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-choose-stage" ;
+    effortless-open-worlds:worldTextId "pizzeria-choose-stage" ;
+    effortless-open-worlds:text "Move {pizza} to" .
+
+effortless-open-worlds:pizzeria-move-says a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-move-says" ;
+    effortless-open-worlds:worldTextId "pizzeria-move-says" ;
+    effortless-open-worlds:text "Move {pizza} to {stage}" .
+
+effortless-open-worlds:pizzeria-no-bake-time a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-no-bake-time" ;
+    effortless-open-worlds:worldTextId "pizzeria-no-bake-time" ;
+    effortless-open-worlds:text "{pizza} has no base, so the world cannot tell how long it bakes, or say that it is baked" .
+
+effortless-open-worlds:pizzeria-to-board a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-to-board" ;
+    effortless-open-worlds:worldTextId "pizzeria-to-board" ;
+    effortless-open-worlds:text "{board} →" .
+
+effortless-open-worlds:pizzeria-to-board-title a effortless-open-worlds:WorldTexts ;
+    erb:key "pizzeria-to-board-title" ;
+    effortless-open-worlds:worldTextId "pizzeria-to-board-title" ;
+    effortless-open-worlds:text "Every pizza in the lane of its stage, on the {board} board" .
+
+effortless-open-worlds:orders-title a effortless-open-worlds:WorldTexts ;
+    erb:key "orders-title" ;
+    effortless-open-worlds:worldTextId "orders-title" ;
+    effortless-open-worlds:text "Orders" .
+
+effortless-open-worlds:orders-lede a effortless-open-worlds:WorldTexts ;
+    erb:key "orders-lede" ;
+    effortless-open-worlds:worldTextId "orders-lede" ;
+    effortless-open-worlds:text "Every pizza in the lane of the stage the world works out for it. Drag a card to any lane, or use its menu: each move is one change of the world, and the world then says the stage." .
+
+effortless-open-worlds:orders-none a effortless-open-worlds:WorldTexts ;
+    erb:key "orders-none" ;
+    effortless-open-worlds:worldTextId "orders-none" ;
+    effortless-open-worlds:text "{world} has no pizza whose stage the world works out." .
+
+effortless-open-worlds:orders-lane-empty a effortless-open-worlds:WorldTexts ;
+    erb:key "orders-lane-empty" ;
+    effortless-open-worlds:worldTextId "orders-lane-empty" ;
+    effortless-open-worlds:text "None" .
+
+effortless-open-worlds:orders-time-baking a effortless-open-worlds:WorldTexts ;
+    erb:key "orders-time-baking" ;
+    effortless-open-worlds:worldTextId "orders-time-baking" ;
+    effortless-open-worlds:text "In for {time}, {left} to go" .
+
+effortless-open-worlds:orders-time-baked a effortless-open-worlds:WorldTexts ;
+    erb:key "orders-time-baked" ;
+    effortless-open-worlds:worldTextId "orders-time-baked" ;
+    effortless-open-worlds:text "Done {time} ago: take it out" .
+
+effortless-open-worlds:orders-time-out a effortless-open-worlds:WorldTexts ;
+    erb:key "orders-time-out" ;
+    effortless-open-worlds:worldTextId "orders-time-out" ;
+    effortless-open-worlds:text "Out for {time}" .
+
+effortless-open-worlds:orders-time-boxed a effortless-open-worlds:WorldTexts ;
+    erb:key "orders-time-boxed" ;
+    effortless-open-worlds:worldTextId "orders-time-boxed" ;
+    effortless-open-worlds:text "In its box for {time}" .
+
+effortless-open-worlds:orders-time-delivered a effortless-open-worlds:WorldTexts ;
+    erb:key "orders-time-delivered" ;
+    effortless-open-worlds:worldTextId "orders-time-delivered" ;
+    effortless-open-worlds:text "Delivered {time} ago" .
+
+effortless-open-worlds:orders-move a effortless-open-worlds:WorldTexts ;
+    erb:key "orders-move" ;
+    effortless-open-worlds:worldTextId "orders-move" ;
+    effortless-open-worlds:text "Move" .
+
+effortless-open-worlds:orders-move-title a effortless-open-worlds:WorldTexts ;
+    erb:key "orders-move-title" ;
+    effortless-open-worlds:worldTextId "orders-move-title" ;
+    effortless-open-worlds:text "Move {pizza} to another stage" .
+
+effortless-open-worlds:orders-choose a effortless-open-worlds:WorldTexts ;
+    erb:key "orders-choose" ;
+    effortless-open-worlds:worldTextId "orders-choose" ;
+    effortless-open-worlds:text "Move {pizza} to" .
+
+effortless-open-worlds:orders-drop a effortless-open-worlds:WorldTexts ;
+    erb:key "orders-drop" ;
+    effortless-open-worlds:worldTextId "orders-drop" ;
+    effortless-open-worlds:text "Move {pizza} to {stage}" .
+
+effortless-open-worlds:orders-drop-here a effortless-open-worlds:WorldTexts ;
+    erb:key "orders-drop-here" ;
+    effortless-open-worlds:worldTextId "orders-drop-here" ;
+    effortless-open-worlds:text "{pizza} is in this stage already" .
+
+effortless-open-worlds:orders-apart a effortless-open-worlds:WorldTexts ;
+    erb:key "orders-apart" ;
+    effortless-open-worlds:worldTextId "orders-apart" ;
+    effortless-open-worlds:text "In no one stage" .
+
+effortless-open-worlds:orders-apart-title a effortless-open-worlds:WorldTexts ;
+    erb:key "orders-apart-title" ;
+    effortless-open-worlds:worldTextId "orders-apart-title" ;
+    effortless-open-worlds:text "The world puts these in no stage it works out (in the oven with no base, so no bake time), or in two at once (the world's checks say which). A move puts a pizza in one." .
 
 effortless-open-worlds:class-tree-title a effortless-open-worlds:WorldTexts ;
     erb:key "class-tree-title" ;

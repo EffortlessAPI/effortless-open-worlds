@@ -18526,6 +18526,18 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-credit-url', 'https://jessicatalisman.substack.com/p/what-is-an-ontology') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
+VALUES ('landing-privacy-link', 'Privacy') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('landing-privacy-url', 'https://www.effortlessapi.com/rulebook/privacy') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('landing-terms-link', 'Terms') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('landing-terms-url', 'https://www.effortlessapi.com/rulebook/terms') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
 VALUES ('landing-expert-label', 'In ontology terms') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
@@ -19018,6 +19030,27 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('clock-is-stopped', 'Stopped: the world''s time stands still, and everything worked out from it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
+VALUES ('clock-copy', 'Copy') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('clock-copy-title', 'Copy the world''s time as an ISO-8601 instant, to paste into another world''s clock, a fact or a file') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('clock-copied', 'Copied') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('clock-paste', 'Paste or type a time') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('clock-paste-title', 'An ISO-8601 instant, as Copy gives it, or a date and a time as the clock shows them. Enter sets the clock.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('clock-pick', 'Choose a date and time') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('clock-unreadable', 'The clock cannot read “{text}” as a time. Paste an instant such as 2026-12-25T18:05:18Z, or choose one with the calendar.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
 VALUES ('validator-window-title', 'HermiT validator') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
@@ -19274,6 +19307,9 @@ VALUES ('add-property-gives', 'it gives') ON CONFLICT (world_text_id) DO UPDATE 
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('add-property-when', 'a date and time') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('card-pick-moment', 'Choose a date and time') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('add-property-derived-done', '{name} is worked out by its formula now, for everybody it applies to') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -21991,7 +22027,7 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('pizzeria-ticket-too-late', 'Cannot make {time}: it had to go in by {start}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('pizzeria-oven-room', '{count} of {holds} baking') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('pizzeria-oven-room', '{count} of {holds} in it') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('pizzeria-oven-full-button', 'Oven full') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -22013,6 +22049,114 @@ VALUES ('pizzeria-oven-none', 'In no oven the world names') ON CONFLICT (world_t
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('pizzeria-oven-none-title', 'These went into the oven, and nothing says which oven bakes them. Drag one onto an oven to say which.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-out-now', 'Take out') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-out-now-title', 'Say that {pizza} came out of the oven at {time}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-take-out-now', 'Done: take it out') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-take-out-now-title', '{pizza} is baked and waits in the oven: say that it came out at {time}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-out', 'Out of the oven since {time}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-box', 'Into a box') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-box-title', 'Say that {pizza} went into a box at {time}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-boxed', 'In a box since {time}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-deliver', 'Delivered') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-deliver-title', 'Say that {pizza} was delivered at {time}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-delivered-at', 'Delivered at {time}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-delivered', 'Delivered ({count})') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-delivered-hint', 'The pizzas the world says were delivered, the last of their stages. A pizza''s Stage menu moves it back.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-stage-menu', 'Stage') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-stage-menu-title', 'Move {pizza} to any of its stages, back or on') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-choose-stage', 'Move {pizza} to') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-move-says', 'Move {pizza} to {stage}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-no-bake-time', '{pizza} has no base, so the world cannot tell how long it bakes, or say that it is baked') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-to-board', '{board} →') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('pizzeria-to-board-title', 'Every pizza in the lane of its stage, on the {board} board') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('orders-title', 'Orders') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('orders-lede', 'Every pizza in the lane of the stage the world works out for it. Drag a card to any lane, or use its menu: each move is one change of the world, and the world then says the stage.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('orders-none', '{world} has no pizza whose stage the world works out.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('orders-lane-empty', 'None') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('orders-time-baking', 'In for {time}, {left} to go') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('orders-time-baked', 'Done {time} ago: take it out') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('orders-time-out', 'Out for {time}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('orders-time-boxed', 'In its box for {time}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('orders-time-delivered', 'Delivered {time} ago') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('orders-move', 'Move') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('orders-move-title', 'Move {pizza} to another stage') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('orders-choose', 'Move {pizza} to') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('orders-drop', 'Move {pizza} to {stage}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('orders-drop-here', '{pizza} is in this stage already') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('orders-apart', 'In no one stage') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('orders-apart-title', 'The world puts these in no stage it works out (in the oven with no base, so no bake time), or in two at once (the world''s checks say which). A move puts a pizza in one.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('class-tree-title', 'Class tree') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;

@@ -254,6 +254,7 @@ body.front.signed-in ml-gate::part(badge) { display: none; }
 .landing-copy h1 { font-family: var(--display); font-size: clamp(1.7rem, 3.2vw, 2.5rem); line-height: 1.1; margin: 0 0 12px; }
 .landing-lead { margin: 0 0 22px; color: var(--quiet); font-size: 1.02rem; line-height: 1.55; }
 .landing-sign-in { font-family: var(--display); font-size: 1.1rem; margin: 0 0 8px; }
+.landing-legal { margin: 10px 0 0; font-size: 0.85rem; color: var(--quiet, inherit); }
 .landing ml-gate::part(wrap) { min-height: 0; padding: 0; background: none; place-items: start stretch; }
 .landing .join { margin: 14px 0 0; justify-content: flex-start; }
 .landing figure { margin: 0; }

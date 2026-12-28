@@ -43,6 +43,8 @@
     .map(([to, key]) => `<a href="#${to}">${esc(T(key))}</a>`).join('');
   const credit = $('landing-credit-link');
   credit.href = T('landing-credit-url'); credit.textContent = T('landing-credit-link');
+  $('landing-privacy-link').href = T('landing-privacy-url'); $('landing-privacy-link').textContent = T('landing-privacy-link');
+  $('landing-terms-link').href = T('landing-terms-url'); $('landing-terms-link').textContent = T('landing-terms-link');
   $('landing-cta').textContent = T('landing-cta');
   $('landing-cta').addEventListener('click', () => { $('landing-sign-in').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   const expert = (text) => `<aside class="landing-expert"><b>${esc(T('landing-expert-label'))}</b><p>${esc(text)}</p></aside>`;
