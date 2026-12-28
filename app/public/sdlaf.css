@@ -320,6 +320,14 @@ body.owl pre.turtle { max-height: 60vh; overflow: auto; font-size: 0.8rem; backg
 .person-pop .card-said.bad { color: #b3261e; font-weight: 600; }
 /* A value worked out by a formula, on a card: computed, never typed in. */
 .chip.derived { border-style: dotted; font-variant-numeric: tabular-nums; }
+/* A moment's calendar, under its box, before the time as a person reads it (graph.js): the browser's own date and time chooser behind it, opened by it. */
+.moment-line { flex: 1 0 100%; display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 1px; }
+.moment-line .as-time { flex: none; margin-top: 0; }
+.moment-pick-wrap { position: relative; flex: none; display: inline-flex; }
+.moment-pick { display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--snow); color: var(--ink); cursor: pointer; }
+.moment-pick:hover, .moment-pick:focus-visible { border-color: var(--ink); }
+.moment-pick svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+.moment-pick-wrap .moment-picker { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
 .as-time { flex: 1 0 100%; text-align: right; margin-top: -1px; color: #5b6b7d; font-weight: 700; font-size: 12px; white-space: nowrap; }      /* a stated moment, as a person reads it, under its box (graph.js): the box keeps its whole width */
 .seg span { display: block; padding: 3px 9px; font-size: 0.76rem; font-weight: 600; color: var(--quiet); }
 .seg input:checked + span { background: var(--ink); color: var(--panel); }

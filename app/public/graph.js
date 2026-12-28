@@ -1506,8 +1506,12 @@
       if (isBlank(value) && !fits(p.Property)) far.set(p.Wording, (far.get(p.Wording) ?? 0) + 1);
       if (p.boolean) { const on = String(value) === 'true'; lineIn(p.Property, p.Wording).push(`<input type="checkbox" data-value="${esc(p.Property)}" data-was="${on ? 'true' : ''}"${on ? ' checked' : ''} aria-label="${label}">`); }
       else lineIn(p.Property, p.Wording).push(`<input type="${p.number ? 'number' : 'text'}" data-value="${esc(p.Property)}" data-was="${esc(value ?? '')}" value="${esc(value ?? '')}" aria-label="${label}">` +
-        // (a stated moment is typed as the world reads it, and said beside the box as a person reads it: a 12-hour time)
-        (p.instant && Number.isFinite(TW.instantMs(value)) ? `<small class="as-time" data-as-time="${esc(p.Property)}">${esc(TW.clockTime(value, { seconds: false }))}<span class="in-minutes" data-at="${TW.instantMs(value)}">${inMinutes(TW.instantMs(value))}</span></small>` : ''));
+        // (a stated moment is typed as the world reads it, and said under the box as a person reads it, a 12-hour time; before those words a calendar opens
+        // the browser's date and time chooser, whose choice is written in the box and stated when it is left. Under the box, not beside it: the box keeps
+        // the width a whole date and time needs, card-values-readable.test.mjs)
+        (p.instant ? `<span class="moment-line"><span class="moment-pick-wrap"><button type="button" class="moment-pick" data-pick-for="${esc(p.Property)}" title="${esc(T('card-pick-moment'))}" aria-label="${esc(T('card-pick-moment'))}"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="3.2" width="11.6" height="10.6" rx="1.6"/><path d="M2.2 6.6h11.6M5.4 1.8v2.8M10.6 1.8v2.8"/></svg></button>` +
+          `<input type="datetime-local" step="1" class="moment-picker" data-moment-for="${esc(p.Property)}" tabindex="-1" aria-hidden="true"></span>` +
+          (Number.isFinite(TW.instantMs(value)) ? `<small class="as-time" data-as-time="${esc(p.Property)}">${esc(TW.clockTime(value, { seconds: false }))}<span class="in-minutes" data-at="${TW.instantMs(value)}">${inMinutes(TW.instantMs(value))}</span></small>` : '') + '</span>' : ''));
     }
     // A kind of link nobody has stated of them yet is a line too, with just its +, when a reader may state it and its domain fits what they are (no
     // domain, or one of their classes, stated or concluded): "is parked in" on a car that is parked nowhere (owner, 2026-12-20: "You can see that
@@ -1666,6 +1670,25 @@
   const typedValue = (el) => (el.matches?.('.person input[data-value]:not([type="checkbox"])') ? el : null);
   document.addEventListener('keydown', (e) => { const el = e.key === 'Enter' && !e.isComposing ? typedValue(e.target) : null; if (el) { e.preventDefault(); stateValue(el); } });
   document.addEventListener('focusout', (e) => { const el = typedValue(e.target); if (el) stateValue(el); });
+  // A moment's calendar (owner, 2026-12-27: "That date time entry clearly knows it's a date - but has no date helper capabilities"): it opens the browser's
+  // date and time chooser at the box's time (the world's, UTC); what is chosen is written in the box at once, in the shape the box held (time-words.js
+  // fromPicker), and stated as the box's value is, once, when the chooser is left or Enter is pressed in it. While it is open the card is not drawn again
+  // (fillPop waits, as for a list), so the chooser stays open while the world's clock runs. card-moment-picker.test.mjs
+  const momentBox = (picker) => picker.closest('.person')?.querySelector(`input[data-value="${CSS.escape(picker.dataset.momentFor)}"]`);
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest?.('button.moment-pick');
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const picker = b.parentElement.querySelector('input[data-moment-for]'), box = momentBox(picker);
+    picker.value = TW.pickerValue(Number.isFinite(TW.instantMs(box?.value)) ? box.value : V.clock?.now);
+    picker.focus();
+    try { picker.showPicker(); } catch { /* a browser that will not open it from here: the chooser has the caret, and its keys choose */ }
+  }, true);
+  const choseMoment = (picker) => { const box = momentBox(picker), v = box && TW.fromPicker(picker.value, box.value || box.dataset.was); if (v) box.value = v; };
+  for (const type of ['input', 'change']) document.addEventListener(type, (e) => { if (e.target.matches?.('input[data-moment-for]')) choseMoment(e.target); });
+  // (heard as the chooser's blur begins, before the card that waited for it is drawn again and takes the chooser out of the page)
+  document.addEventListener('blur', (e) => { if (e.target.matches?.('input[data-moment-for]')) { const box = momentBox(e.target); if (box) stateValue(box); } }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches?.('input[data-moment-for]')) { e.preventDefault(); const box = momentBox(e.target); if (box) stateValue(box); } });
   document.addEventListener('submit', (e) => {
     if (e.target.method === 'dialog') return;
     e.preventDefault();
@@ -2041,7 +2064,7 @@
     const html = `<form method="dialog" class="pop-close"><button class="x" title="${esc(T('close'))}" aria-label="${esc(T('close'))}">×</button></form>${card(row)}<p class="card-said" role="status" hidden></p>`;
     if (html === popDrawn && pop.firstChild) return;
     const using = pop.contains(document.activeElement) ? document.activeElement : null;
-    if (using && using.matches('select')) {
+    if (using && using.matches('select, input[data-moment-for]')) {      // (a list, or a moment's chooser, open: drawn again once it is left)
       if (!popWaiting) { popWaiting = true; using.addEventListener('blur', () => { popWaiting = false; fillPop(); }, { once: true }); }
       return;
     }

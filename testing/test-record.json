@@ -161,6 +161,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/card-moment-picker.test.mjs": {
+   "green": true,
+   "seconds": 10,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/card-property-home.test.mjs": {
    "green": true,
    "seconds": 5,
@@ -1901,6 +1908,13 @@
    "green": true,
    "seconds": 9,
    "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/world-clock-panel.test.mjs": {
+   "green": true,
+   "seconds": 9,
+   "pass": 3,
    "fail": 0,
    "skipped": 0
   },

@@ -13,10 +13,12 @@ test('the clock box offers 1, 2, 5, 10 (and 60), each setting the world\'s speed
     await page.size(1500, 800);
     await page.until(`!!window.worldClock && !!document.querySelector('.world-clock .clock-open')`, 'the band\'s clock');
     await page.run(`document.querySelector('.world-clock .clock-open').click()`);
-    assert.deepEqual(await page.run(`[...document.querySelectorAll('.world-clock [data-speed]')].map((b) => b.dataset.speed)`), ['1', '2', '5', '10', '60']);
-    await page.until(`!document.querySelector('.world-clock [data-speed="5"]').disabled`, 'the 5 times button ready');
-    await page.run(`document.querySelector('.world-clock [data-speed="5"]').click()`);
-    await page.until(`document.querySelector('.world-clock [data-speed="5"]').classList.contains('on')`, '5 times on');
+    // (since 2026-12-27 the speeds are the stops of a slider: world-clock-panel.test.mjs)
+    const SLIDER = `document.querySelector('.world-clock input.clock-speed')`;
+    assert.deepEqual(await page.run(`${SLIDER}.dataset.speeds.split(',')`), ['1', '2', '5', '10', '60']);
+    await page.until(`!${SLIDER}.disabled`, 'the slider ready');
+    await page.run(`(() => { const s = ${SLIDER}; s.value = '2'; s.dispatchEvent(new Event('input', { bubbles: true })); s.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
+    await page.until(`document.querySelector('.world-clock .clock-speed-now').textContent === '5×' && !${SLIDER}.disabled`, '5 times on');
     assert.equal(Number((await app.api('GET', '/api/world')).clock.speed), 5);
   } finally { await page.close(); app.stop(); }
 });
