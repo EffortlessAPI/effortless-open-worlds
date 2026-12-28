@@ -226,10 +226,12 @@ test('on the page: a pizza wears what the world concludes, the crust is the clos
     assert.equal(Date.parse(String(valueOf(world, 'Margherita', 'readyAt')).replace(' ', 'T')), Date.parse('2026-12-25T18:11:00Z'));
     assert.match(await page.run('document.querySelector("[data-pizza=Margherita] .bake-says").textContent'), /Ready at 6:11 PM, 6:00 to go/);
     assert.equal(await page.run('document.querySelectorAll("#oven .in-oven").length'), 2);
-    // The world's clock wound on ten minutes: both are baked, by the world's clock, and the page follows.
+    // The world's clock wound on ten minutes: both are baked, by the world's clock, and the page follows: each is out of the oven and in its box (2026-12-28).
     await change(app, { op: 'clock', by: 600 });
     await page.until('window.pizzeria.plan().pizzas.every((p) => p.oven.baked)', 'both baked');
-    assert.match(await page.run('document.querySelector("[data-pizza=Firecracker] .bake-says").textContent'), /Baked since 6:12 PM/);
+    assert.match(await page.run('document.querySelector("[data-pizza=Firecracker] .bake-says").textContent'), /In a box since 6:12 PM/);
+    assert.deepEqual(await page.run('[...document.querySelectorAll("[data-pizza=Firecracker] .plate, [data-pizza=Margherita] .plate")].map((p) => p.dataset.frame)'), ['box', 'box']);
+    assert.equal(await page.run('document.querySelectorAll("#oven .in-oven").length'), 0, 'the oven is empty');
     assert.equal(await page.run('!!document.querySelector("[data-pizza=Firecracker] .pie .steam")'), true);
 
     // GESTURE: a new pizza by name. Somebody new, stated to be a pizza: no base and no topping, and the page says so.
