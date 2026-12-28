@@ -143,6 +143,11 @@ test('the header\'s More menu: LinkML schema and data to download, LinkML data t
     read: [document.getElementById('linkml-import-text').textContent, document.getElementById('linkml-import-label').dataset.kind, document.getElementById('linkml-import').accept] }))()`;
   let page = await openPage(`http://127.0.0.1:${port}/admin.html`);
   try {
+    // The nightly of 03e392c read the import's label empty: the header drew each job's label only once the server had said how that job stands,
+    // one job after another, so the LinkML import's came a round trip after the schema's. Here that answer comes 4 s late, as on a busy runner.
+    await page.inEveryPage(`(() => { const real = window.fetch;
+      window.fetch = async (what, ...rest) => { if (/\\/api\\/world-admin\\/jobs\\/linkml-import$/.test(new URL(what?.url ?? what, location.href).pathname) && (rest[0]?.method ?? 'GET') === 'GET') await new Promise((ok) => setTimeout(ok, 4000)); return real.call(window, what, ...rest); }; })()`);
+    await page.goto(`http://127.0.0.1:${port}/admin.html`);
     await page.until(`document.getElementById('linkml-schema').textContent && !document.body.classList.contains('busy')`, 'the ontology form, loaded');
     assert.deepEqual(await page.run(controls), {
       title: 'The ontology form: its schema and its rows as LinkML, and LinkML data read back',

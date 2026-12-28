@@ -1037,8 +1037,10 @@ window.RulebookAdmin = (function () {
       if ($('ask-hermit')) $('ask-hermit').title = T('reasoner-button');
       $('more-heading').textContent = T('bar-more-heading', { form: T(FORM_NAME[form]) });
       $('excel-menu').title = T('bar-excel-heading', { form: T(FORM_NAME[form]) });
-      $('export').textContent = T('admin-export');
-      $('import-text').textContent = T('admin-import');
+      // Every job's control says what it is as soon as the words are in. Its state (running, and for how long) follows from the server one job
+      // after another (`watch` below), so a label drawn only then left the LinkML import's empty for a round trip after the schema's was there.
+      for (const j of Object.values(JOBS)) $(j.text).textContent = T(j.label);
+      $('linkml-data').textContent = T('linkml-data');
       // A form the platform writes on request (the world as tables) has no rulebook editor of its own: no link is drawn for one.
       $('editor').hidden = !f.editor;
       if (f.editor) {
