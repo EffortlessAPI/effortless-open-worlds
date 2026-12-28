@@ -5,9 +5,9 @@ A line leaves this file when it is committed, pushed and green in `testing/test-
 
 ## Needs the owner's yes (production)
 
-- **Who may sign in.** Published 2026-12-26 (release 09403b4fa53d, the first to carry `migrations/0005-towns-are-worlds`), and the
-  ontologies site's "Open Max's world" button leads to `/new-world/family-fair?...` here. The sign-in emails a code only to people the
-  app has approved, so a visitor from that page gets no further. Letting anybody register is the owner's decision.
+- **Publish what is here.** The last release is of 2026-12-27 20:01 UTC, before the fixes and the sign-in's words of 2026-12-27 and 28.
+- **The address `effortless-open-worlds.eapi.my`** answered nobody on 2026-12-28: its own DNS records were gone (the platform removes them
+  only when the name is released). The ontologies site's buttons lead there.
 - **After more work on the app or a build**, the copy's image is made again (`world-copy/publish-image.sh <tag>`, then the tag in
   `effortless-app.json`) before the next publish: an image and a site of different builds do not work together.
 - **Names that still say something older**, each outside the repository: the Loops branch `effortless-loops-talismans-towns`, the
@@ -17,7 +17,7 @@ A line leaves this file when it is committed, pushed and green in `testing/test-
 
 - **A film of Four Generations** (54 individuals): ancestor and grandparent brought in on camera, 477 conclusions from 123 facts.
 - **The rulebook editors for an admin's world in the site itself** do not run: the front answers `/editor/...` before it knows who asks.
-- **Sign-in on a stage**: the Sign in button's link (`login_url`) once the site has its address, and a check against open sign-up.
+- **Sign-in on a stage**: the Sign in button's link (`login_url`) once the site has its address.
 - **The chat's key inside a copy**, as a Secret.
 - **Server code that decides something about facts** (found when the server was split into files, 2026-12-23), each a field the
   rulebook is missing: `sameValue`, `unwornPortrait`, the no-self-link check and the clock's top speed in

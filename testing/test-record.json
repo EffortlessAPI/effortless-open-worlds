@@ -385,6 +385,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/email-before-engine.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/empty-building.test.mjs": {
    "green": true,
    "seconds": 18,

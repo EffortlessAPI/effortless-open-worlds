@@ -94,3 +94,8 @@ ONLY for the tests (`startApp` sets it unless a test asks for the front). `towns
 - **The image is the working tree at the time it was built**: rebuild it (`docker build -f town-copy/Dockerfile -t southpark-town-copy:dev .`) after a
   project build or a change to the app, or a copy runs yesterday's pages.
 - Tests: `town-copy.test.mjs`, `front.test.mjs`, `held-to-rls.test.mjs`. They use ports 438xx.
+- **Anybody with an email may join, and no engine starts before the email is confirmed** (owner, 2026-12-28: "before starting up an engine for any
+  user, we need to confirm their email address. At least for now"). An address that asks for a code is made a person first, and is a name in the table
+  and nothing more until the code comes back: each route that starts an engine needs a session, and a published stage gives one only for the emailed
+  code or the button beside it. `email-before-engine.test.mjs` runs the site as a published stage does and holds it. The sign-in screen said "Only
+  people this app has approved get one", the seed's words for an app that approves people; `<ml-gate anyone>` (seed 2.6.0) says what is so here.
