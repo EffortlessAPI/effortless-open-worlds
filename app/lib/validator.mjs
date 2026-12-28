@@ -56,8 +56,8 @@ export function pointOfView(view, id, { questions = [] } = {}) {
       lines.push({ id: `is:${f.subject}|${f.object}`, part: 'is', kind: 'class', subject: f.subject, property: typeId, class: f.object, words: f.objectLabel, state,
         stated, rules: stated || defined ? [] : f.rules, definition: defined && f.definition ? { label: f.definition.Label ?? f.objectLabel, meaning: f.definition.Meaning ?? '', closedWorld: f.definition.IsClosedWorld === true } : null,
         at: { table: raw.at.table, key: raw.at.key, field: stated || defined ? raw.at.holds : raw.at.concluded ?? raw.at.holds, cells: [raw.at.holds, raw.at.concluded].filter((x) => !blank(x)) },
-        // (a class the world works out by a definition is no rule with a switch: the file HermiT is asked about does not carry it)
-        hermitKey: defined ? null : `${f.subject}|${typeId}|${f.object}`, takeBack: stated ? { op: 'unstate', subject: f.subject, property: typeId, object: f.object } : null,
+        // (a class the world works out by a definition: HermiT is held to it where the file it reads states the definition, which vouch() reads off its answer)
+        hermitKey: `${f.subject}|${typeId}|${f.object}`, takeBack: stated ? { op: 'unstate', subject: f.subject, property: typeId, object: f.object } : null,
         putOnRecord: state === 'concluded' ? { op: 'state', subject: f.subject, property: typeId, object: f.object } : null });
     } else {
       const raw = valueOf.get(f.key), p = property.get(f.property);
@@ -135,6 +135,14 @@ export function vouch(view, pov, reading, compared) {
   const list = asked && reading.consistent ? reading : (reading.aside?.ran && reading.aside.consistent ? reading.aside : null);
   const aside = list !== null && list === reading.aside;
   const holds = list ? new Set(list.facts.map((f) => f.join('|'))) : null;
+  // The defined classes the file HermiT read states, and why each other one is not in it (owl_reasoner.py _hermit_file: OWL 2 DL cannot state it, or it
+  // reads a kind switched out of the ontology). A line of a class whose definition is not in the file is the engines' to vouch for, and says why.
+  const written = new Set(list?.definitions?.written ?? []), notInOwl = list?.definitions?.leftOut ?? {};
+  const notInOwlOf = (cls) => {
+    if (list.definitions?.asked !== true) throw new Error('HermiT was asked without the definitions, and the validator holds it to them');
+    if (notInOwl[cls] == null) throw new Error(`The file HermiT read neither states the definition of ${cls} nor says why it leaves it out`);
+    return notInOwl[cls];
+  };
   // What the world itself holds, as HermiT would say it: every link, and every class somebody is of.
   const here = new Set([...view.links.map((l) => `${l.subject}|${l.property}|${l.object}`), ...view.isA.map((m) => `${m.individual}|${typeId}|${m.class}`)]);
 
@@ -159,13 +167,18 @@ export function vouch(view, pov, reading, compared) {
     if (line.at) cells += 1;
     let h = null;
     if (line.part === 'contradiction') h = asked ? reading.consistent === false : null;      // (HermiT's own word for a contradiction: the ontology is inconsistent)
+    else if (line.state === 'defined' && !written.has(line.class)) h = null;
     else if (line.hermitKey && holds) h = holds.has(line.hermitKey);
     const by = e.agree === false ? 'difference'
       : h === false ? 'difference'
       : line.stated ? 'stated'
       : h === true ? 'hermit'
       : e.agree === true ? 'engines' : 'nobody';
-    line.vouch = { by, hermit: h, engines: e.agree, ...(e.values ? { values: e.values } : {}) };
+    // (why the engines alone vouch, when they do: a definition the file HermiT reads does not state, with the reason; a value a formula works out, which
+    // OWL 2 DL has no way to say; or HermiT gave no list to hold the line to)
+    const notInFile = line.state === 'defined' && list && !written.has(line.class);
+    line.vouch = { by, hermit: h, engines: e.agree, ...(e.values ? { values: e.values } : {}), ...(notInFile ? { notInOwl: notInOwlOf(line.class) } : {}),
+      ...(by === 'engines' ? { why: notInFile ? 'definition' : line.kind === 'value' ? 'formula' : 'no-answer' } : {}) };
   }
   // A blank link: HermiT concludes none of that kind of this thing either (when it gave a list).
   for (const b of pov.blanks) b.vouch = { by: 'open', hermit: b.kind === 'link' && holds ? ![...holds].some((k) => k.startsWith(`${id}|${b.property}|`)) : null };

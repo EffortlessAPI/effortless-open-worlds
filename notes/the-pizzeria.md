@@ -152,9 +152,10 @@ an admin dashboard that lets us see/manage all of those. So - we need to be able
   (2.5 s stopped) and at once when another page of the browser changes the world.
 - **Rocco's shop opens with a pizza in every lane** at 10:30 (Lasso, Garden Knot, Bare Rope preparing; Margherita baking; Four Cheese Twist baked; the
   Mooring out; Sunday Gravy boxed; the Tug of War delivered). Pizza Bites keeps its film's story (12 individuals: no room for more pizzas).
-- **HermiT and a class that is both a class of the world and defined**: the file HermiT reads carries no definition (`to_owl`, switched), so the stage
-  memberships were "only here" in its comparison. `app/lib/owl.mjs` now leaves out what a defined class's definition concludes (stated memberships stay), in
-  both forms, as its comment already said it did.
+- **HermiT and a class that is both a class of the world and defined**: the file HermiT read carried no definition (`to_owl`, switched), so the stage
+  memberships were "only here" in its comparison. Since 2026-12-28 the file states every definition OWL 2 DL can (Vegetarian, Cheesy, Interesting, Rocco's),
+  and the stages' definitions, which count over the facts in hand or read the clock, are left out of it by name: the comparison lists what the world holds
+  of them (`notInFile`) and holds HermiT to the rest (`notes/the-validator.md`, "Defined classes and closures").
 - Tests: `pizza-stages.test.mjs` (the classes across the clock, every move both ways, the clash, three engines), `pizza-orders-board.test.mjs` (lanes,
   drags, the clock, the phone, the Pizzeria's frames and Delivered section), `pizzeria-oven-and-box.test.mjs` (baked stays in the oven).
 

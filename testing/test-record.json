@@ -1750,6 +1750,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/validator-defined-classes.test.mjs": {
+   "green": true,
+   "seconds": 15,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/validator-page.test.mjs": {
    "green": true,
    "seconds": 47,

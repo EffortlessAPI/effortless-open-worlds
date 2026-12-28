@@ -75,8 +75,9 @@ is asked the same questions.
 
 - **A closure is written with the definitions and left out with them.** The file an ontologist opens (the download, the
   OWL stop, `ontology/`) types each closed individual `p only {the values it states}` and declares the individuals
-  distinct. The file Ask HermiT holds the RULES against (`switched`) has neither definitions nor closures, as before: a
-  closure concludes nothing without a definition that reads it. Read back (`from_owl`), a file's closures are the
+  distinct. Since 2026-12-28 the file HermiT reads (`switched`) has them too, with the axioms of the rules that are on
+  (`owl_reasoner.py` `_hermit_file`; `notes/the-validator.md`, "Defined classes and closures"): until then it had neither,
+  and HermiT could vouch for no defined class. Read back (`from_owl`), a file's closures are the
   closures (`Things.ClosedProperties`); a file with none says nothing about them; a typing of that shape whose list is
   not the values the file states is refused by name. `UnionOf`, `AllValuesFrom` and an open world's `NotIn` come back as
   the row they were.

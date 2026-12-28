@@ -63,6 +63,8 @@ function markTitle(line, v) {
     return words(line.part === 'reasoner' ? 'validator-mark-difference-reasoner' : 'validator-mark-difference-hermit');
   }
   if (v.by === 'hermit') return words(pov?.audit?.hermit?.aside ? 'validator-mark-hermit-aside' : 'validator-mark-hermit');
+  // (why the engines alone vouch for the line is the server's: a definition the file HermiT reads does not state, a formula's value, or no answer)
+  if (v.by === 'engines' && v.why) return words(`validator-mark-engines-${v.why}`, v.why === 'definition' ? { why: v.notInOwl } : undefined);
   return words(`validator-mark-${v.by}`);
 }
 const mark = (line) => { const v = vouchOf(line), by = v ? v.by : 'pending'; return `<span class="mark" data-by="${by}" title="${esc(markTitle(line, v))}" role="img" aria-label="${esc(markTitle(line, v))}">${GLYPH[by]}</span>`; };

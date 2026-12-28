@@ -15,8 +15,8 @@ The review (the last two sections of this note) walked eleven worlds on the thre
 asked apart. No line wore a mark it had not earned. What was wrong was round the lines: the seal, the sentences, the counts, and the engines'
 comparison of a world whose clock runs. Each is put right with a test.
 
-Not done, and why: HermiT vouching for a class whose definition OWL 2 DL can say (it belongs in the catalog tool that writes the OWL, see "Not
-done" at the end); a door dragged onto another to state a link (the ring and the State a fact popup state it).
+Since 2026-12-28 HermiT vouches for a defined class wherever OWL 2 DL can state its definition ("Defined classes and closures", below). Not done,
+and why: a door dragged onto another to state a link (the ring and the State a fact popup state it).
 
 ## What it is
 
@@ -56,8 +56,10 @@ the lines it is given, with the mark each line names.
 - **Who vouches** (`vouch.by`, and beside it everything that was asked: `hermit`, `engines`):
   - `stated`: on record. Ground truth needs nobody else.
   - `hermit`: HermiT entails it from the world's OWL (the axioms of the rules that are on).
-  - `engines`: what OWL cannot say (a value worked out by a formula, a class defined by a row of `ClassDefinitions`), and everything
+  - `engines`: what OWL cannot say (a value worked out by a formula, a class whose definition OWL 2 DL cannot state), and everything
     when HermiT could not be asked: every engine of the platform gives the same cell (`tablesEngine.compare`, the harness's own rule).
+    `vouch.why` says which (`formula`, `definition` with the tool's reason in `vouch.notInOwl`, `no-answer`), and the mark's words are
+    `validator-mark-engines-<why>`.
   - `hermit-only`: the reasoner holds it and this world does not: a link from the thing to itself, or a fact that may follow from one.
     It is not counted among the thing's lines: it is this world's decision (no rule concludes a self link), said in the world's words.
   - `difference`: the world holds it and HermiT does not, HermiT holds it with no self link to explain it, or two engines give
@@ -243,14 +245,35 @@ Looked at and left: the Town Hall lists "candidates with the most votes 0" for a
 about (the Family Fair's do, and a person there has none of a ride's). That is the world file's to say (`domain` on each formula); the cards
 show the same. Maple Court of the Linden Family is an "Empty building" with two people living in it: the class counts who attends.
 
+## Defined classes and closures (2026-12-28)
+
+Found while filming Pizza Bites: Priya's pizza (tomato, mozzarella, mushroom) is Vegetarian once Rocco closes its toppings, and the validator marked
+Vegetarian, Rocco's, Cheesy and Interesting "by the engines alone" before and after the closure, saying "OWL 2 DL cannot state it". It can: the file
+HermiT read carried no definition and no closure, although the OWL view's own text had both.
+
+- **The file HermiT reads states every definition OWL 2 DL can, and the closures** (`owl_reasoner.py` `_hermit_file`: the tool's own `to_owl`
+  with `switched` and `definitions`, so there is no second writer of OWL). A closure is the individual typed `p only {the values in effect}`, with
+  the individuals declared distinct. So after the closure HermiT concludes `PriyasPizza a VegetarianPizza`, and before it does not. Rocco's (a value
+  stated), Cheesy and Meaty (some topping of a class), Interesting (at least three toppings: a cardinality, with the individuals distinct), Vegetarian
+  topping (a union), Not vegetarian (a complement, which the Disjoint axioms prove) and Wrong for its guest are HermiT's.
+- **What OWL 2 DL cannot state stays the engines'**, and the line says why, in the tool's words with the world's labels (`definitions.leftOut`):
+  a count over the facts in hand (Preparing, Not out yet, Empty building), a closed-world complement, a value a formula works out (Baking, Baked,
+  On time, Late, Past its start), a comparison of two values, and whatever reads one of those (Cannot make its time, In the oven).
+- **Definitions and switches.** A definition is no rule with a switch: it reads facts and memberships, which the switched rules conclude on both sides
+  alike (with Domain and range off nobody is a pizza, here and for HermiT). A definition that reads a kind or a class switched out of the ontology is
+  left out of the file by name (the file has no such term), and so is a closure of a kind switched out. The second asking, without the axioms that only
+  forbid, also leaves out a definition that says what a member is not (a complement): only those axioms can prove one.
+- **The comparison stays honest.** A membership HermiT concludes of a written definition is held like any fact: HermiT alone holding it is a difference.
+  One the world holds of a definition the file leaves out is not held to HermiT, and the check lists it (`notInFile`), never drops it. The check of the
+  whole world (`POST /api/owl/check`, `settle`) asks with the definitions when the world is read from its tables, whose memberships of defined classes
+  it is handed; a world held to its rounds is asked without them (the stored rulebook's engine concludes no membership of a defined class).
+- `/api/owl/ontology.ttl?switched=1` is the file HermiT reads (`owl_reasoner.py file`), and the validator's reading is made over the same rows
+  (less what the world's type does not hold).
+- Tests: `testing/app/validator-defined-classes.test.mjs` (Pizza Bites before and after the closure, on the three engines, and the check of the whole
+  world); `scripts/tests/test_owl_reasoner.py` `Definitions` in effortless-rulebooks.
+
 ## Not done
 
-- **HermiT vouching for a class whose definition OWL 2 DL can say.** Of the built-in worlds' definitions, the ones HermiT could be handed are a
-  value on record (Arrived, Departed, Done step), a link to a member of a class it can reach (Thrill seeker), and a least number of links (Big
-  school, Junction), which also needs the individuals declared different from each other. The rest read a value a formula works out or count
-  absence over the closed world. Writing those as OWL is the catalog tool's work (`rulebook-to-ontology` writes the file and its SHACL; the app
-  never edits its runtime), and a second writer of OWL inside `owl_reasoner.py` would be a copy that drifts. Until the tool carries them, the
-  engines vouch for every defined class, and the page says so.
 - **A door dragged onto another.** The ring, the blanks and the State a fact popup state a link; a drag between two doors would state a fact
   that is not about the thing in the middle.
 - **The validator's parts are not tested by leaving one out.** The page asks the catalog once, at its start, which parts it implements

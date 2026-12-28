@@ -20,10 +20,10 @@ import { hiddenInRows, hiddenFromOwl, withoutHidden, withHidden } from './world-
 const CHECK_LIMIT_MS = 6 * 60 * 1000;   // the reasoner's own limit is 5 minutes (owl_reasoner.TIMEOUT)
 const SETTLE_MARK = '@@owl-settle ';     // owl_reasoner.SETTLE_MARK: the start of each line settle writes for its caller
 
-// The classes the rulebook defines by a row (ClassDefinitions), of the kinds the world holds. A class may also be a class of the world's own (a Things row: the
-// stages of a pizza are, so that each can say which others it shares no member with), and the file HermiT is asked about carries the axioms of the rules
-// that are switched on and no definition (ontology_owl.to_owl, switched): so what the world concludes of such a class by its definition is no fact of
-// HermiT's to hold, and is not handed to the comparison. Until 2026-12-27 a class of both kinds was: "only here: Leo's pizza is a Preparing".
+// The classes the rulebook defines by a row (ClassDefinitions), of the kinds the world holds. The file HermiT reads states each definition OWL 2 DL can
+// state, and the closures (owl_reasoner.py _hermit_file), so the memberships the world's tables hold of a defined class are handed to the comparison like
+// any other class's; which of them HermiT can be held to is the reasoner module's to say (a definition the file leaves out: its memberships are listed,
+// not held). Until 2026-12-28 the file carried no definition, and the memberships were left out here.
 const definedClasses = (w) => { const hidden = hiddenInRows(w).definitions; return new Set(w.rows('ClassDefinitions').map((d) => d.ClassDefinitionId).filter((c) => !hidden.has(c))); };
 
 export function createOwl({ ws, concepts, worldFacts }) {
@@ -43,10 +43,10 @@ export function createOwl({ ws, concepts, worldFacts }) {
       if (on.ws !== ws) throw new Error('a world reasoned from its tables cannot have them computed for rows other than its own yet, so its conclusions with HermiT\'s self links stated cannot be had');
       // A world past the step-by-step size has no candidate rows: the stored rulebook holds what was stated, and what this app concludes is
       // what holds in the world's tables (candidates.mjs, stepByStepUpTo). So the facts handed to the reasoner's comparison are those: a row for
-      // each link and each class membership the tables hold, stated or concluded. A class the rulebook DEFINES is left out, as it is for a
-      // small world (its own engine concludes nothing of one, and the file the reasoner reads carries no definition).
+      // each link and each class membership the tables hold, stated or concluded, the classes the rulebook defines among them (the file HermiT
+      // reads states their definitions where OWL 2 DL can: check, below, asks with --definitions).
       const facts = await worldFacts(engine, id);
-      const label = new Map(ws.rows('Things').map((t) => [t.ThingId, t.Label ?? t.ThingId]));
+      const label = new Map([...ws.rows('ClassDefinitions').map((d) => [d.ClassDefinitionId, d.Label ?? d.ClassDefinitionId]), ...ws.rows('Things').map((t) => [t.ThingId, t.Label ?? t.ThingId])]);
       const classes = new Set(ws.rows('Things').filter((t) => t.Kind === 'class').map((t) => t.ThingId));
       const type = ws.rows('Properties').find((p) => p.PropertyKind === 'type').PropertyId;
       const defined = definedClasses(on.ws);
@@ -58,7 +58,7 @@ export function createOwl({ ws, concepts, worldFacts }) {
         Object.assign(rows.get(key), { Name: `${label.get(subject) ?? subject} ${words} ${label.get(object) ?? object}`, Holds: true });
       };
       for (const l of facts.links) holds(l.subject, l.property, l.object, l.words ?? l.property);
-      for (const c of facts.classes) if (classes.has(c.class) && (c.stated || !defined.has(c.class))) holds(c.individual, type, c.class, 'is a');
+      for (const c of facts.classes) if (classes.has(c.class) || defined.has(c.class)) holds(c.individual, type, c.class, 'is a');
       // A chain from or through a class the rulebook defines over the closed world (where people live when nobody states it: a spouse with no home stated
       // lives at the other's) holds where the tables say an individual is of that class, which OWL cannot say. So the memberships the tables hold of such
       // a class are handed to HermiT as given, a class of the file and facts of it, and HermiT is held to everything that follows from them; the engines
@@ -84,9 +84,8 @@ export function createOwl({ ws, concepts, worldFacts }) {
         if (!c) throw new Error(`The engine gave no conclusion for the fact ${row.StatementId}`);
         Object.assign(row, { Name: c.Name, Holds: c.Holds === true ? true : null, PendingUnit: Number(c.PendingUnit) });
       }
-      // (a membership the rows conclude of a class the rulebook defines is left out, as the tables' are above: the file HermiT reads carries no definition)
-      const type = on.ws.rows('Properties').find((p) => p.PropertyKind === 'type').PropertyId, defined = definedClasses(on.ws);
-      for (const row of doc.Statements.data) if (row.Property === type && defined.has(row.ObjectThing) && row.IsStated !== true) Object.assign(row, { Holds: null, PendingUnit: 0 });
+      // (the stored rulebook's own engine concludes no membership of a class the rulebook defines: such a world is asked without the definitions
+      // (check, below), and a membership it holds of one is listed by the reasoner module, not held)
       const graphs = new Map((await engine.read('Graphs', ['GraphId', 'IsConsistent', 'IsComplete'])).map((r) => [r.GraphId, r]));
       for (const row of doc.Graphs.data) {
         const c = graphs.get(row.GraphId);
@@ -124,14 +123,16 @@ export function createOwl({ ws, concepts, worldFacts }) {
   return {
     available: concepts.available,
 
-    // The ontology as Turtle. switched: only the axioms of the rules that are switched on.
+    // The ontology as Turtle. switched: the file HermiT reads (Ask HermiT, the validator): only the axioms of the rules that are switched on, with the
+    // definitions OWL 2 DL can state and the closures (owl_reasoner.py file, the one writer of that file).
     // (its type's taxonomy: a world of another type than the Town leaves out the platform's kinds and classes it does not hold, and the outside terms only
     // they link to; a Town declares them all (world-kinds.mjs hiddenFromOwl))
     turtle: (engine, { switched = false } = {}) => concepts.inTemp(async (dir) => {
       const out = path.join(dir, 'ontology.ttl');
       await ensurePythonPackages();   // the tool reads its own Turtle with rdflib, to give the file its version
       const { doc } = withoutHidden((await live(engine)).doc, hiddenFromOwl(ws));
-      await concepts.platform('ontology_owl.py', ['export', concepts.put(dir, 'ontology.json', doc), out, ...(switched ? ['--switched'] : [])], { packages: true });
+      if (switched) await concepts.platform('owl_reasoner.py', ['file', concepts.put(dir, 'ontology.json', doc), out], { packages: true });
+      else await concepts.platform('ontology_owl.py', ['export', concepts.put(dir, 'ontology.json', doc), out], { packages: true });
       return fs.readFileSync(out, 'utf8');
     }),
 
@@ -163,10 +164,12 @@ export function createOwl({ ws, concepts, worldFacts }) {
       return JSON.parse(await concepts.platform('owl_reasoner.py', ['ask', concepts.put(dir, 'ontology.json', doc), ...(about !== null ? ['--about', about] : [])], { timeout: CHECK_LIMIT_MS, packages: true }));
     }),
 
-    // HermiT's reading alone, for the rules that are switched on: every link and every class it holds, in the rulebook's own ids, with nothing
-    // compared (owl_reasoner.py reading). An ontology it finds inconsistent or refuses is read a second time without the axioms that only forbid.
+    // HermiT's reading alone, for the rules that are switched on, with the definitions OWL 2 DL can state and the closures: every link and every class it
+    // holds, in the rulebook's own ids, with nothing compared (owl_reasoner.py reading; `definitions` in its answer names the defined classes the file
+    // states and why each other one is not). An ontology it finds inconsistent or refuses is read a second time without the axioms that only forbid.
+    // The file is the one the switched download writes (turtle, above): the world's rows less what its type does not hold.
     reading: (engine) => concepts.inTemp(async (dir) => {
-      const { doc } = await live(engine);
+      const { doc } = withoutHidden((await live(engine)).doc, hiddenFromOwl(ws));
       await ensurePythonPackages();
       return JSON.parse(await concepts.platform('owl_reasoner.py', ['reading', concepts.put(dir, 'ontology.json', doc)], { timeout: CHECK_LIMIT_MS, packages: true }));
     }),
@@ -176,11 +179,14 @@ export function createOwl({ ws, concepts, worldFacts }) {
     // makes them on a scratch copy and this engine computes them, and HermiT is asked again. The answer is the same facts, the same facts once the
     // self links are stated, or a difference: nothing is filed as "may follow from a self link" (until 2026-12-25 everything only HermiT held was,
     // as soon as it concluded one self link: testing/app/owl-self-links.test.mjs).
+    // A world reasoned from its tables is asked with the definitions OWL 2 DL can state and the closures (--definitions): the tables hold the memberships
+    // of the defined classes, so HermiT is held to them too. A world held to its rounds (the stored rulebook's own engine, which concludes no membership
+    // of a defined class) is asked without them, as it always was: its check holds HermiT to the rules.
     check: (engine, id) => concepts.inTemp(async (dir) => {
       const { doc } = await live(engine, { conclusions: true, id });
       await ensurePythonPackages();   // the reasoner's answer is read with rdflib
       let n = 0;
-      return concepts.converse('owl_reasoner.py', ['settle', concepts.put(dir, 'ontology.json', doc)], {
+      return concepts.converse('owl_reasoner.py', ['settle', concepts.put(dir, 'ontology.json', doc), ...(fromTables(ws) ? ['--definitions'] : [])], {
         mark: SETTLE_MARK, timeout: CHECK_LIMIT_MS, packages: true,
         answer: async ({ restate }) => ({ rows: concepts.put(dir, `restated-${++n}.json`, await restated(engine, restate)) }),
       });

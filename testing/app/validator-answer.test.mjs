@@ -322,7 +322,10 @@ test('a line HermiT does not hold, a cell the engines differ on, and nobody to a
     const typeId = view.properties.find((p) => p.PropertyKind === 'type').PropertyId;
     const all = [...view.links.map((l) => [l.subject, l.property, l.object]), ...view.isA.filter((m) => !(m.rules ?? []).includes('definition')).map((m) => [m.individual, typeId, m.class])];
     const agreed = { engines: [{ id: 'postgres', label: 'Postgres views', ms: 1 }, { id: 'typescript', label: 'TypeScript', ms: 1 }], skipped: [], cells: 100, differing: [], missingRows: [], differingCount: 0, missingRowCount: 0, elapsedMs: 1 };
-    const hermit = (facts) => ({ ran: true, reasoner: 'HermiT (stood in for)', consistent: true, facts, outside: 0, aside: null });
+    // (the stand-in's file states no definition, and says so of each, as the real reading does of a definition OWL 2 DL cannot state: owl_reasoner.py _hermit_file)
+    const definedHere = [...new Set(view.isA.filter((m) => (m.rules ?? []).includes('definition')).map((m) => m.class))];
+    const hermit = (facts) => ({ ran: true, reasoner: 'HermiT (stood in for)', consistent: true, facts, outside: 0, aside: null,
+      definitions: { asked: true, written: [], leftOut: Object.fromEntries(definedHere.map((c) => [c, 'stood in for: the file states no definition'])) } });
     const of = () => pointOfView(view, 'Ella');
     // HermiT does not hold a conclusion of hers
     let pov = of();
@@ -374,11 +377,11 @@ test('a line HermiT does not hold, a cell the engines differ on, and nobody to a
     a = vouch(view, pov, hermit(all), { ...agreed, differing: [{ table: 'Individuals', key: 'Pip', field: 'IsPet', values: { postgres: true, typescript: null } }], differingCount: 1 });
     const engines = a.says.find((x) => x.about === 'engines');
     assert.deepEqual([a.state, a.counts.difference, engines.tone], ['good', 0, 'note']);
-    assert.match(engines.text, /give the same answer on every line about Ella that an engine works out \(12 of the 13: a value somebody typed is nobody’s to work out\)\. Elsewhere in this world 1 of the 100 cells are not the same on every engine/);
+    assert.match(engines.text, /give the same answer on every line about Ella that an engine works out \(12 of the 13: a value stated is not worked out\)\. Elsewhere in this world 1 of the 100 cells are not the same on every engine/);
     assert.ok(!/The same goes for all/.test(engines.text));
     pov = of();
     a = vouch(view, pov, hermit(all), agreed);
-    assert.match(a.says.find((x) => x.about === 'engines').text, /\(12 of the 13: a value somebody typed is nobody’s to work out\)\. The same goes for all 100 cells of the whole world\.$/);
+    assert.match(a.says.find((x) => x.about === 'engines').text, /\(12 of the 13: a value stated is not worked out\)\. The same goes for all 100 cells of the whole world\.$/);
     // an engine that cannot run here is named as left out
     pov = of();
     a = vouch(view, pov, hermit(all), { ...agreed, skipped: [{ id: 'owl', label: 'OWL and SHACL rules', reason: 'no Python' }] });

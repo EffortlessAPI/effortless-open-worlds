@@ -74,13 +74,15 @@ test('what is written follows the live rows: a fact stated on the page, and only
     assert.match(dax, /\n    towns:attends towns:BremenElementary \.$/, 'the new fact is in the file, on Dax');
     // As a reasoner is asked: with every rule off (version 1 has some on, so Start blank first), no axiom that a rule answers for.
     await app.api('POST', '/api/scenarios/blank/run', {});
-    const off = (await turtleOf(app, '?switched=1')).text;
+    // (a definition the file states, which HermiT reads too, may read a property backwards, [ owl:inverseOf towns:attends ]: that is the definition, no
+    // axiom of the Inverse rule, so the definitions' lines are not looked at here)
+    const off = (await turtleOf(app, '?switched=1')).text.replace(/^.*owl:equivalentClass.*$/gm, '');
     for (const axiom of ['owl:inverseOf', 'owl:SymmetricProperty', 'owl:TransitiveProperty', 'owl:propertyChainAxiom', 'owl:propertyDisjointWith', 'rdfs:domain', 'rdfs:subPropertyOf worlds:']) {
       assert.ok(!off.includes(axiom), `${axiom} is written with its rule off`);
     }
     assert.match(off, /rdfs:range xsd:integer/, 'what a value is stays: it is no rule\'s to switch');
     await app.api('POST', '/api/rules/transitive/switch', { on: true });
-    const on = (await turtleOf(app, '?switched=1')).text;
+    const on = (await turtleOf(app, '?switched=1')).text.replace(/^.*owl:equivalentClass.*$/gm, '');
     assert.ok(on.includes('owl:TransitiveProperty') && !on.includes('owl:inverseOf'));
   } finally { app.stop(); }
 });
@@ -126,7 +128,7 @@ test('a downloaded file imported again changes nothing; an edited one is the mat
 // equivalences they are, since 2026-12-18 (until then only the model written by hand said them, in a file nobody was shown). The number a
 // definition takes from the world's setting is pinned at its value; the individuals are declared distinct, because a least number counts
 // them; a definition that counts over the facts in hand (an empty building) is no OWL and is left out. Read back, the file is the same
-// rows; a number edited in it is the world's setting; and the file a reasoner is asked to hold the RULES against says no definition.
+// rows; a number edited in it is the world's setting; and the file HermiT reads states the same definitions (since 2026-12-28).
 test('the file says the classes the rulebook defines, and a number edited in it is the world\'s setting', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });
   try {
@@ -140,7 +142,12 @@ test('the file says the classes the rulebook defines, and a number edited in it 
     assert.match(text, /towns:BigSchoolStudent owl:equivalentClass \[ a owl:Restriction ; owl:onProperty towns:attends ; owl:someValuesFrom towns:BigSchool \] \./);
     assert.match(text, /a owl:AllDifferent/, 'the individuals are declared distinct: the definition counts them');
     assert.doesNotMatch(text, /EmptyBuilding/, 'a count over the facts in hand is no OWL');
-    assert.doesNotMatch((await turtleOf(app, '?switched=1')).text, /BigSchool|AllDifferent/, 'the file a reasoner holds the rules against says no definition');
+    // The file HermiT reads (Ask HermiT, the validator) states the definitions too, and leaves out the same one: so HermiT says who is a big school.
+    // (Until 2026-12-28 it stated no definition, and every defined class was "by the engines alone": testing/app/validator-defined-classes.test.mjs.)
+    const switchedText = (await turtleOf(app, '?switched=1')).text;
+    assert.match(switchedText, /towns:BigSchool owl:equivalentClass \[ a owl:Class ; owl:intersectionOf \( towns:School /, 'the file HermiT reads states the definitions');
+    assert.match(switchedText, /a owl:AllDifferent/, 'and declares the individuals distinct');
+    assert.doesNotMatch(switchedText, /EmptyBuilding owl:equivalentClass/, 'a count over the facts in hand is no OWL there either');
 
     const same = await importTurtle(text);
     assert.ok(same.ok, same.error);
