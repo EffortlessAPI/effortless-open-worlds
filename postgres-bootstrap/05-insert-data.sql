@@ -22048,7 +22048,7 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('pizzeria-ticket-too-late', 'Cannot make {time}: it had to go in by {start}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('pizzeria-oven-room', '{count} of {holds} in it') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('pizzeria-oven-room', '{count} of {holds} baking') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('pizzeria-oven-full-button', 'Oven full') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -22070,27 +22070,6 @@ VALUES ('pizzeria-oven-none', 'In no oven the world names') ON CONFLICT (world_t
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('pizzeria-oven-none-title', 'These went into the oven, and nothing says which oven bakes them. Drag one onto an oven to say which.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('pizzeria-out-now', 'Take out') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('pizzeria-out-now-title', 'Say that {pizza} came out of the oven at {time}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('pizzeria-take-out-now', 'Done: take it out') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('pizzeria-take-out-now-title', '{pizza} is baked and waits in the oven: say that it came out at {time}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('pizzeria-out', 'Out of the oven since {time}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('pizzeria-box', 'Into a box') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('pizzeria-box-title', 'Say that {pizza} went into a box at {time}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('pizzeria-boxed', 'In a box since {time}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -22123,7 +22102,7 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('pizzeria-move-says', 'Move {pizza} to {stage}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('pizzeria-no-bake-time', '{pizza} has no base, so the world cannot tell how long it bakes, or say that it is baked') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('pizzeria-no-bake-time', '{pizza} has no base yet, so how long it bakes, and when it is baked, is still an open question') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('pizzeria-to-board', '{board} →') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -22145,12 +22124,6 @@ VALUES ('orders-lane-empty', 'None') ON CONFLICT (world_text_id) DO UPDATE SET t
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('orders-time-baking', 'In for {time}, {left} to go') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('orders-time-baked', 'Done {time} ago: take it out') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('orders-time-out', 'Out for {time}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('orders-time-boxed', 'In its box for {time}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;

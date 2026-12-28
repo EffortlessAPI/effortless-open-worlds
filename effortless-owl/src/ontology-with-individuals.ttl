@@ -68969,7 +68969,7 @@ effortless-open-worlds:pizzeria-ticket-too-late a owl:NamedIndividual , effortle
 effortless-open-worlds:pizzeria-oven-room a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "pizzeria-oven-room" ;
     effortless-open-worlds:worldTextId "pizzeria-oven-room" ;
-    effortless-open-worlds:text "{count} of {holds} in it" .
+    effortless-open-worlds:text "{count} of {holds} baking" .
 
 effortless-open-worlds:pizzeria-oven-full-button a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "pizzeria-oven-full-button" ;
@@ -69005,41 +69005,6 @@ effortless-open-worlds:pizzeria-oven-none-title a owl:NamedIndividual , effortle
     erb:key "pizzeria-oven-none-title" ;
     effortless-open-worlds:worldTextId "pizzeria-oven-none-title" ;
     effortless-open-worlds:text "These went into the oven, and nothing says which oven bakes them. Drag one onto an oven to say which." .
-
-effortless-open-worlds:pizzeria-out-now a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "pizzeria-out-now" ;
-    effortless-open-worlds:worldTextId "pizzeria-out-now" ;
-    effortless-open-worlds:text "Take out" .
-
-effortless-open-worlds:pizzeria-out-now-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "pizzeria-out-now-title" ;
-    effortless-open-worlds:worldTextId "pizzeria-out-now-title" ;
-    effortless-open-worlds:text "Say that {pizza} came out of the oven at {time}" .
-
-effortless-open-worlds:pizzeria-take-out-now a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "pizzeria-take-out-now" ;
-    effortless-open-worlds:worldTextId "pizzeria-take-out-now" ;
-    effortless-open-worlds:text "Done: take it out" .
-
-effortless-open-worlds:pizzeria-take-out-now-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "pizzeria-take-out-now-title" ;
-    effortless-open-worlds:worldTextId "pizzeria-take-out-now-title" ;
-    effortless-open-worlds:text "{pizza} is baked and waits in the oven: say that it came out at {time}" .
-
-effortless-open-worlds:pizzeria-out a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "pizzeria-out" ;
-    effortless-open-worlds:worldTextId "pizzeria-out" ;
-    effortless-open-worlds:text "Out of the oven since {time}" .
-
-effortless-open-worlds:pizzeria-box a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "pizzeria-box" ;
-    effortless-open-worlds:worldTextId "pizzeria-box" ;
-    effortless-open-worlds:text "Into a box" .
-
-effortless-open-worlds:pizzeria-box-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "pizzeria-box-title" ;
-    effortless-open-worlds:worldTextId "pizzeria-box-title" ;
-    effortless-open-worlds:text "Say that {pizza} went into a box at {time}" .
 
 effortless-open-worlds:pizzeria-boxed a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "pizzeria-boxed" ;
@@ -69094,7 +69059,7 @@ effortless-open-worlds:pizzeria-move-says a owl:NamedIndividual , effortless-ope
 effortless-open-worlds:pizzeria-no-bake-time a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "pizzeria-no-bake-time" ;
     effortless-open-worlds:worldTextId "pizzeria-no-bake-time" ;
-    effortless-open-worlds:text "{pizza} has no base, so the world cannot tell how long it bakes, or say that it is baked" .
+    effortless-open-worlds:text "{pizza} has no base yet, so how long it bakes, and when it is baked, is still an open question" .
 
 effortless-open-worlds:pizzeria-to-board a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "pizzeria-to-board" ;
@@ -69130,16 +69095,6 @@ effortless-open-worlds:orders-time-baking a owl:NamedIndividual , effortless-ope
     erb:key "orders-time-baking" ;
     effortless-open-worlds:worldTextId "orders-time-baking" ;
     effortless-open-worlds:text "In for {time}, {left} to go" .
-
-effortless-open-worlds:orders-time-baked a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "orders-time-baked" ;
-    effortless-open-worlds:worldTextId "orders-time-baked" ;
-    effortless-open-worlds:text "Done {time} ago: take it out" .
-
-effortless-open-worlds:orders-time-out a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
-    erb:key "orders-time-out" ;
-    effortless-open-worlds:worldTextId "orders-time-out" ;
-    effortless-open-worlds:text "Out for {time}" .
 
 effortless-open-worlds:orders-time-boxed a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "orders-time-boxed" ;

@@ -304362,7 +304362,7 @@
       },
       {
         "WorldTextId": "pizzeria-oven-room",
-        "Text": "{count} of {holds} in it",
+        "Text": "{count} of {holds} baking",
         "Name": "pizzeria-oven-room"
       },
       {
@@ -304399,41 +304399,6 @@
         "WorldTextId": "pizzeria-oven-none-title",
         "Text": "These went into the oven, and nothing says which oven bakes them. Drag one onto an oven to say which.",
         "Name": "pizzeria-oven-none-title"
-      },
-      {
-        "WorldTextId": "pizzeria-out-now",
-        "Text": "Take out",
-        "Name": "pizzeria-out-now"
-      },
-      {
-        "WorldTextId": "pizzeria-out-now-title",
-        "Text": "Say that {pizza} came out of the oven at {time}",
-        "Name": "pizzeria-out-now-title"
-      },
-      {
-        "WorldTextId": "pizzeria-take-out-now",
-        "Text": "Done: take it out",
-        "Name": "pizzeria-take-out-now"
-      },
-      {
-        "WorldTextId": "pizzeria-take-out-now-title",
-        "Text": "{pizza} is baked and waits in the oven: say that it came out at {time}",
-        "Name": "pizzeria-take-out-now-title"
-      },
-      {
-        "WorldTextId": "pizzeria-out",
-        "Text": "Out of the oven since {time}",
-        "Name": "pizzeria-out"
-      },
-      {
-        "WorldTextId": "pizzeria-box",
-        "Text": "Into a box",
-        "Name": "pizzeria-box"
-      },
-      {
-        "WorldTextId": "pizzeria-box-title",
-        "Text": "Say that {pizza} went into a box at {time}",
-        "Name": "pizzeria-box-title"
       },
       {
         "WorldTextId": "pizzeria-boxed",
@@ -304487,7 +304452,7 @@
       },
       {
         "WorldTextId": "pizzeria-no-bake-time",
-        "Text": "{pizza} has no base, so the world cannot tell how long it bakes, or say that it is baked",
+        "Text": "{pizza} has no base yet, so how long it bakes, and when it is baked, is still an open question",
         "Name": "pizzeria-no-bake-time"
       },
       {
@@ -304524,16 +304489,6 @@
         "WorldTextId": "orders-time-baking",
         "Text": "In for {time}, {left} to go",
         "Name": "orders-time-baking"
-      },
-      {
-        "WorldTextId": "orders-time-baked",
-        "Text": "Done {time} ago: take it out",
-        "Name": "orders-time-baked"
-      },
-      {
-        "WorldTextId": "orders-time-out",
-        "Text": "Out for {time}",
-        "Name": "orders-time-out"
       },
       {
         "WorldTextId": "orders-time-boxed",
