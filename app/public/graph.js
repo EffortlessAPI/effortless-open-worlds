@@ -1628,7 +1628,8 @@
     // (its cards are drawn over the whole page this one is shown in: a profile is a frame inside a visualizer, itself a frame of the stop's page,
     // and drawn inside the profile a card was 360 wide, its rule and its witnessed values never on screen together; owner, 2026-12-23: "the popup
     // for the explainer needs to be a floating window that can be moved and resized")
-    if (!explainerReady) { X.init({ mode: 'modal', corner: 'bottom-right', cardWindow: pageWindow, routing: { navigateTable: (table) => X.openModal(table || null) } }); explainerReady = true; } else X.enhanceCells(document);
+    if (!explainerReady) { window.RulebookAdmin.wireMarks(document, () => X.init({ mode: 'modal', corner: 'bottom-right', cardWindow: pageWindow, routing: { navigateTable: (table) => X.openModal(table || null) } })); explainerReady = true; }
+    else window.RulebookAdmin.wireMarks(document, () => X.enhanceCells(document));
     // (with the instant the engine computed them at: the witness's NOW() is the world's look, never this browser's clock)
     // Handed only when they are not the rows handed last: setRows throws away what the witness worked out and draws an open card again with its
     // opened lines shut, and a line opened after that showed nothing under it (2026-12-24: "is voted for by as subject count" on June's card,
@@ -2082,7 +2083,7 @@
       else if (el.matches('select') ? [...el.options].some((o) => o.value === k.value) : true) el.value = k.value;
       if (k.focused) { el.focus(); if (k.at) try { el.setSelectionRange(k.at[0], k.at[1]); } catch { /* a field with no caret */ } }
     });
-    if (explainerReady) window.EffortlessExplainer.enhanceCells(pop);      // a card opened between two looks at the world has its marks at once
+    if (explainerReady) window.RulebookAdmin.wireMarks(pop, () => window.EffortlessExplainer.enhanceCells(pop));      // a card opened between two looks at the world has its marks at once
   }
   svg.addEventListener('pointercancel', () => { if (drag && drag.link) rubber(null); drag = null; });
   svg.addEventListener('keydown', (e) => {

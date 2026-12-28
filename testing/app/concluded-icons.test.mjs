@@ -68,10 +68,18 @@ test('pointing at the icon of a class the world works out opens its explainer, i
 
 test('on a card in a frame as small as the street\'s, a class that is worked out and one that is stated each say why on their icon', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 2 });
+  // (changed before the page is opened: an open card is a dialog, and the page takes in no change made elsewhere under an open dialog, so a card
+  // opened on the world of before the change kept it)
+  await change(app, { op: 'set', values: { BigSchoolMinSize: 1 } }, { op: 'state', subject: 'BremenElementary', property: 'isA', object: 'School' });
   const page = await openPage(`http://127.0.0.1:${PORT + 2}${CARD}`);
+  // The nightly of 9f65ad4 rested the pointer on the Big school chip's icon before the page had wired its explainer, which it does once the server has
+  // said which explainer is the world's (stamp.json): the icon heard nothing, the pointer did not move again, and no card opened in 20 s. Here that
+  // answer comes 4 s late, as on a busy runner.
+  await page.inEveryPage(`(() => { const real = window.fetch;
+    window.fetch = async (what, ...rest) => { if (/stamp\\.json$/.test(new URL(what?.url ?? what, location.href).pathname) && !window.__stampLate) { window.__stampLate = true; await new Promise((ok) => setTimeout(ok, 4000)); } return real.call(window, what, ...rest); }; })()`);
+  await page.goto(`http://127.0.0.1:${PORT + 2}${CARD}`);
   try {
     await page.size(380, 520);
-    await change(app, { op: 'set', values: { BigSchoolMinSize: 1 } }, { op: 'state', subject: 'BremenElementary', property: 'isA', object: 'School' });
     await showCard(page, 'BremenElementary');
     const worked = await pointsAt(page, `#person-pop .chip.defined[data-defined="BigSchool"] .why-icon`, 'the Big school chip');
     assert.match(worked, /BigSchoolMinSize|big school min size/i);
@@ -84,10 +92,10 @@ test('on a card in a frame as small as the street\'s, a class that is worked out
 // The explainer's card is drawn on the page, outside the profile; a press inside it is the explainer's, and the profile stays.
 test('pressing inside the explainer\'s card, opened from a profile, does not close the profile', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 3 });
+  await change(app, { op: 'set', values: { BigSchoolMinSize: 1 } });      // (before the page is opened: an open card takes in no change made elsewhere)
   const page = await openPage(`http://127.0.0.1:${PORT + 3}${CARD}`);
   try {
     await page.size(380, 520);
-    await change(app, { op: 'set', values: { BigSchoolMinSize: 1 } });
     await showCard(page, 'BremenElementary');
     const sel = `#person-pop .chip.defined[data-defined="BigSchool"] .why-icon`;
     await page.until(`document.querySelector(${JSON.stringify(sel)}) && window.EffortlessExplainer`, 'the Big school chip');

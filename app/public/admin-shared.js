@@ -1145,5 +1145,18 @@ window.RulebookAdmin = (function () {
     });
     return form;
   }
-  return { rowOf, binCell, pin, remember, recall, restoreScroll, reveal, esc, isMeta, line, header, formJobs: FORM_JOBS, showVersion, nameKinds, showConflict, toolList, compareEngines, changeLines, jobs, pullChooser };
+
+  // The explainer opens a mark's card when the pointer comes onto the badge it lays over the mark (enhanceCells). A mark the pointer came to rest on
+  // before that badge was there (the page's explainer not wired yet, on its first look at the world, or a card drawn again under the pointer) heard
+  // nothing, and a pointer that does not move tells it nothing more: its card never opened (the nightly of 9f65ad4, concluded-icons.test 3, where the
+  // pointer rested on a card's icon for 20 s). wire() lays the badges (init or enhanceCells); a mark it wired that the pointer rests on opens its card.
+  function wireMarks(root, wire) {
+    const fresh = [...root.querySelectorAll('[data-er-dag]:not([data-er-enhanced])')];
+    wire();
+    const resting = fresh.findLast((el) => el.dataset.erEnhanced && el.matches(':hover'));
+    if (!resting) return;
+    const [table, field] = resting.dataset.erDag.split('.', 2);
+    window.EffortlessExplainer.openHoverCard(table, field, resting.getBoundingClientRect(), resting.getAttribute('data-er-row'));
+  }
+  return { rowOf, binCell, pin, remember, recall, restoreScroll, reveal, esc, isMeta, line, header, formJobs: FORM_JOBS, showVersion, nameKinds, showConflict, toolList, compareEngines, changeLines, jobs, pullChooser, wireMarks };
 })();
