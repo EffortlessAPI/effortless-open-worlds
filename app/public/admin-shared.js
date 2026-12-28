@@ -541,6 +541,7 @@ window.RulebookAdmin = (function () {
   //   engine: an engine named for this visit. onEngine(id): the page computes on it; if it throws,
   //   the header goes back to the engine before. reload(): the page loads what it shows again.
   //   quiet(): true while the page must not be reloaded under the reader (a drag, an open dialog).
+  //   drawn(): the revision of the rows the page has drawn (a view's rowsAt), for a page that draws the answer of its own change (refresh, below).
   // Returns { ready, engine(), defaultId(), T, say, refresh(), timing(ms) }; ready resolves once
   // the words, the engines and the state have come.
   // Each form's jobs: Excel out and in, LinkML out and in.
@@ -552,7 +553,7 @@ window.RulebookAdmin = (function () {
   // them the row of views. stops: the page is a view: `stop` is the one shown. A page that is no view (the versions, a file,
   // starting an editor, an editor opened on its own) wears the same band and row, with a way back to the view it was opened from.
   const MARK = '<svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="currentColor"/><path d="M9 8h11M9 14h8M9 20h11" stroke="var(--band)" stroke-width="3" stroke-linecap="round"/></svg>';
-  function header({ el, form = 'ontology', engine: asked = null, onEngine = async () => {}, reload = async () => {}, quiet = () => false, stops = null, stop = null }) {
+  function header({ el, form = 'ontology', engine: asked = null, onEngine = async () => {}, reload = async () => {}, quiet = () => false, drawn = null, stops = null, stop = null }) {
     const $ = (id) => document.getElementById(id);
     let texts = {}, engines = [], defaultId = null, engineId = asked, copy = null, savedVersion = null, state = null, shown = '', told = 0, saving = false;
     const T = (key, values) => {
@@ -722,7 +723,14 @@ window.RulebookAdmin = (function () {
       // Inside a stop, the stop's page hears that the rows moved on, and has the pages beside this one look at once.
       if (before && before !== now && FRAME) parent.postMessage({ type: 'erb-changed' }, location.origin);
     }
-    async function refresh() { show(await api('GET', '/api/world-admin/changes')); }
+    // Asked by a page after a change of its own. Somebody else's change can come between that change's answer, which the page has drawn, and this one, which
+    // counts both: taken for drawn, it was on the page only after the next change (the nightly of 484447c: "Donny attends the school" was never shown). A page
+    // that says what it has drawn looks again then, at once, or as soon as it may be drawn again (quiet).
+    async function refresh() {
+      const s = await api('GET', '/api/world-admin/changes');
+      show(s);
+      if (drawn && drawn() < s.revision) { shown = ''; look(); }
+    }
     // The views of the world (the line of views), as GET /api/views says them.
     async function views() { return (await api('GET', '/api/views')).views; }
     // The page and the bar, loaded again.

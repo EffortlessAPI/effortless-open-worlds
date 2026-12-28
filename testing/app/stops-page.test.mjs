@@ -420,6 +420,16 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     assert.deepEqual(await stated(), ['Dax isFriendOf Tessa', 'Otto isFriendOf Donny']);
 
     // The bin takes a link away, and whoever it leaves unlinked waits under the picture again.
+    // (The graph then asks how things stand, for its count of what is unsaved. That question is held here until somebody else's change below is made, as a slow
+    // runner held it (the nightly of 484447c): its answer then counts that change too, and the graph took it for drawn and never showed it. The looks of every
+    // three seconds, and those a frame beside it asks for, are heard after it: one heard between the two would draw the change.)
+    await page.run(world(`(() => { const w = d.defaultView, real = w.fetch; let edited = false, asked = null, go; const held = new Promise((r) => { go = r; });
+      w.__letGo = async () => { go(); await asked; return true; };
+      w.fetch = async (what, ...rest) => { const at = new URL(what?.url ?? what, w.location.href).pathname, ask = () => real.call(w, what, ...rest);
+        if (at === '/api/world/edit') { const answer = await ask(); edited = true; return answer; }
+        if (at !== '/api/world-admin/changes' || w.fetch === real) return ask();
+        if (edited && !asked) { asked = held.then(ask); asked.then(() => { w.fetch = real; }); return asked; }
+        await held; await asked; await new Promise((r) => setTimeout(r, 500)); return ask(); }; return true; })()`));
     await page.run(world(`(() => { const hit = d.querySelector('#graph .edge[data-edge="Dax|isFriendOf|Tessa"] path.hit'); const b = hit.getBoundingClientRect(); hit.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: b.x + b.width / 2, clientY: b.y + b.height / 2 })); return true; })()`));
     await page.until(menu(`!!m.querySelector('[data-link-remove]')`), 'the menu of Dax\'s friendship');
     await page.run(menu(`m.querySelector('[data-link-remove]').click() || true`));
@@ -429,6 +439,7 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     // What somebody is, is a node of its own, as on her page: stated, or concluded by Domain and range (a dashed line).
     assert.equal(await page.run(world(`d.querySelectorAll('#graph .node.class-node').length`)), 0, 'nobody is anything yet');
     await app.api('POST', '/api/world-admin/tables/Statements/rows', { Graph: 'world', Subject: 'Donny', Property: 'attends', ObjectThing: 'BremenElementary', IsStated: true });
+    await page.run(world(`d.defaultView.__letGo()`));
     await page.until(world(`!!d.querySelector('#graph .edge[data-edge="Donny|attends|BremenElementary"]')`), 'Donny attends the school');
     await page.run(world(`d.querySelector('#rules input[data-rule="domain"]').click() || true`));
     await page.until(world(`!!d.querySelector('#graph .node.class-node[data-node="class:Student"]') && !!d.querySelector('#graph .edge.con[data-s="Donny"][data-o="class:Student"]')`), 'Student is a node, and Donny is one by a dashed line');

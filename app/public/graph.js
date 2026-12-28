@@ -47,6 +47,7 @@
     el: $('app-header'), step: 4, form: 'tables', engine: new URLSearchParams(location.search).get('backend'),
     onEngine: () => load(), reload: () => load(),
     quiet: () => !!drag || !!document.getElementById('person-pop')?.open,
+    drawn: () => V?.rowsAt,
   });
   const T = (key, values = {}) => {
     if (V.texts[key] == null) throw new Error(`The rulebook has no world text "${key}": the app was started before this page was made, so stop it and start it again (./start.sh)`);
