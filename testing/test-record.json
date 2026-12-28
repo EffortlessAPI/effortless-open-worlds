@@ -700,6 +700,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/favicon.test.mjs": {
+   "green": true,
+   "seconds": 1,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/file-is-live.test.mjs": {
    "green": true,
    "seconds": 3,
