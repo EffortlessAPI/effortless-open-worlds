@@ -249,18 +249,23 @@ test('the build\'s ontology/ file and the published namespace are the export of 
 // (ontology_owl.graph_version), so the download needs the packages as much as the import does. Until 2026-12-07
 // only the import, Ask HermiT and the OWL engine installed and named them: on a published site "Download as OWL"
 // answered 400 with JSON, which the browser saved as a failed "ontology.json", unless one of those had run first.
-test('the OWL download works on a Python that has no rdflib of its own, before anything else has asked for it', async () => {
+// The app installs them into the temporary folder, and macOS empties that folder of files nobody has read for three days, file by file, leaving the
+// folders. On 2026-12-27 the folder installed on 12-22 held rdflib/, pyshacl/ and owlrl/ with not a file in them: Python imports such a folder as an empty
+// namespace package, so the app's check (`import rdflib, ...`) passed, nothing was installed again, and the download failed on "No module named
+// 'rdflib.compare'". So the app here finds its folder as the cleaning left it (in a temporary folder of the test's own, TMPDIR) and installs it whole.
+test('the OWL download works on a Python that has no rdflib of its own, before anything else has asked for it, whatever the cleaning left of the installed folder', async () => {
   const real = execFileSync('python3', ['-c', 'import sys; print(sys.executable)'], { encoding: 'utf8' }).trim();
   const tag = execFileSync(real, ['-c', 'import sys; print(sys.implementation.cache_tag)'], { encoding: 'utf8' }).trim();
-  const pydeps = path.join(os.tmpdir(), `worlds-pydeps-${tag}`);   // the folder engines.mjs installs into for this python3
-  const has = () => { try { execFileSync(real, ['-S', '-c', 'import rdflib, pyoxigraph, pyshacl, owlrl'], { env: { ...process.env, PYTHONPATH: pydeps }, stdio: 'ignore' }); return true; } catch { return false; } };
-  // What the app installs for itself on a site (engines.mjs); made here once, since the bare Python below has no pip.
-  if (!has()) execFileSync(real, ['-m', 'pip', 'install', '--quiet', '--target', pydeps, 'rdflib', 'pyoxigraph', 'pyshacl'], { stdio: 'inherit' });
+  const tmp = tempDir('worlds-pydeps-pieces-');
+  for (const folder of ['rdflib/plugins/parsers', 'rdflib/namespace', 'rdflib-7.6.0.dist-info', 'pyshacl/rules', 'owlrl', 'pyoxigraph']) {
+    fs.mkdirSync(path.join(tmp, `worlds-pydeps-${tag}`, folder), { recursive: true });   // the folder engines.mjs installs into for this python3, emptied
+  }
   const bin = tempDir('worlds-bare-python-');
-  fs.writeFileSync(path.join(bin, 'python3'), `#!/bin/sh\nexec "${real}" -S "$@"\n`, { mode: 0o755 });   // -S: no site-packages
+  // -S: no site-packages, so no rdflib; pip it keeps, as a site's Python has pip (engines.mjs installs with `python3 -m pip`).
+  fs.writeFileSync(path.join(bin, 'python3'), `#!/bin/sh\nif [ "$1" = "-m" ] && [ "$2" = "pip" ]; then exec "${real}" "$@"; fi\nexec "${real}" -S "$@"\n`, { mode: 0o755 });
   assert.throws(() => execFileSync(path.join(bin, 'python3'), ['-c', 'import rdflib'], { stdio: 'ignore', env: { ...process.env, PYTHONPATH: '' } }),
     'this Python still finds rdflib without site-packages: the test proves nothing here');
-  const app = await startApp({ port: PORT, engine: 'typescript', env: { PATH: `${bin}${path.delimiter}${process.env.PATH}`, PYTHONPATH: '' } });
+  const app = await startApp({ port: PORT, engine: 'typescript', env: { PATH: `${bin}${path.delimiter}${process.env.PATH}`, PYTHONPATH: '', TMPDIR: `${tmp}/` } });
   try {
     const { text, disposition } = await turtleOf(app);
     assert.match(text, /a owl:Ontology/);

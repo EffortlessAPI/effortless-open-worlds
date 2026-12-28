@@ -82,7 +82,8 @@ was handed: a copy always runs on its own database. Everything else the app read
   `node`, with `tini` as PID 1.
 - Postgres 15 (Debian's package), started by the entrypoint.
 - Python 3.11 with `rdflib`, `pyoxigraph`, `pyshacl` and `owlrl` at pinned versions, in `/opt/southpark-python`,
-  first on `PATH`. The app's own check (`import rdflib, pyoxigraph, pyshacl, owlrl`) passes, so it installs nothing.
+  first on `PATH`. The app's own check (every file each package's install recorded is there: `ensurePythonPackages` in
+  `app/lib/engines.mjs`) passes, so it installs nothing.
 - The project at `/srv/site/rulebook-examples/talismans-southpark-ontology`, with no repository around it: the app
   takes its own copies of the platform's Python (`app/platform/`), as on a published stage.
 - `app/node_modules` from `npm ci` (express, pg, and the effortless CLI with Linux's binary).

@@ -89,13 +89,34 @@ let packages = null, ownPackages = false;
 // The front, where every person has an editor of their own elsewhere (WORLD_COPY_START), installs nothing while it runs: its machine is small, and this
 // install froze the published site four times on 2026-12-26 (front-installs-nothing.test.mjs). An editor's image has the packages (world-copy/Dockerfile).
 const INSTALLS = !process.env.WORLD_COPY_START || process.env.RUN_AS === 'world';
-const install = () => (INSTALLS ? run('python3', ['-m', 'pip', 'install', '--quiet', '--target', pydeps(), 'rdflib', 'pyoxigraph', 'pyshacl'], { timeoutMs: 300000 })
+// The folder is installed whole again: pip leaves a package folder that is already there as it is ("Specify --upgrade to force replacement").
+const install = () => (INSTALLS ? Promise.resolve().then(() => fs.rmSync(pydeps(), { recursive: true, force: true }))
+  .then(() => run('python3', ['-m', 'pip', 'install', '--quiet', '--target', pydeps(), 'rdflib', 'pyoxigraph', 'pyshacl'], { timeoutMs: 300000 }))
   : Promise.reject(new Error('this site installs nothing while it runs; open the world, and its editor has them')));
 export const pythonEnv = () => (ownPackages ? { ...process.env } : { ...process.env, PYTHONPATH: [pydeps(), process.env.PYTHONPATH].filter(Boolean).join(path.delimiter) });
+// A package is had when every file its install recorded (its RECORD) is there, not when it imports. macOS empties the temporary folder of files nobody has
+// read for three days, file by file, and leaves the folders: on 2026-12-27 the folder installed on 12-22 held rdflib/ with not a file in it, which Python
+// imports as an empty namespace package, so `import rdflib` passed, nothing was installed again, and every OWL download failed on rdflib.compare
+// (owl.test.mjs). A folder half emptied (compare.py gone, __init__.py, read at every import, still there) is caught the same way.
+const PACKAGES_WHOLE = [
+  'import csv, os, sys',
+  'from importlib import metadata',
+  'broken = []',
+  "for name in ('rdflib', 'pyoxigraph', 'pyshacl', 'owlrl'):",
+  '    try:',
+  '        dist = metadata.distribution(name)',
+  "        record = dist.read_text('RECORD')",
+  '    except metadata.PackageNotFoundError:',
+  '        record = None',
+  "    if not record or any(not os.path.exists(dist.locate_file(row[0])) for row in csv.reader(record.splitlines())",
+  "                         if row and not row[0].startswith('..') and '__pycache__' not in row[0]):",
+  '        broken.append(name)',
+  "if broken: sys.exit('not whole: ' + ', '.join(broken))",
+].join('\n');
 export function ensurePythonPackages() {
   if (!packages) {
     // rdflib and pyoxigraph for the OWL engine; pyshacl (with owlrl) for the world's open- and closed-world readings.
-    const check = ['-c', 'import rdflib, pyoxigraph, pyshacl, owlrl'];
+    const check = ['-c', PACKAGES_WHOLE];
     packages = run('python3', check, { env: process.env }).then(() => { ownPackages = true; }, () =>
       run('python3', check, { env: pythonEnv() }).catch(() =>
         install().then(() => run('python3', check, { env: pythonEnv() })))
