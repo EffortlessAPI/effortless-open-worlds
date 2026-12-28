@@ -768,7 +768,24 @@ test('the children ride in the bus, not behind it: at its windows, clipped to th
     assert.ok(riding.length >= 6, `the children are on the bus at those times: ${riding.length}`);
     assert.ok(riding.every((r) => r.d < 50), `each is within the bus (not trailing it): ${riding.map((r) => Math.round(r.d))}`);
     assert.ok(riding.every((r) => /bus-clip/.test(r.clipped)), 'and shows only at its windows');
-    // And while it is moving, fast: nobody is towed along behind it.
+    // And while it is moving, fast: nobody is towed along behind it. Every frame is looked at, not only the samples: whoever is shown at the bus's windows
+    // (clipped to them) stands in one of them. Until 2026-12-27 a child was clipped to the windows for the last fifth of the way to their seat, still up to
+    // 44 from any window, flying in behind the moving bus; a sample that fell in one of those frames read 55 39 47 (the nightly of f402c29).
+    await page.run(`(() => { window.__offWindow = []; window.__boardedFrames = 0;
+      const xy = (el) => { const m = /translate\\(([-\\d.]+) ([-\\d.]+)\\)/.exec(el.getAttribute('transform') || ''); return m && [Number(m[1]), Number(m[2])]; };
+      const inside = ([x, y], ps) => { let n = false; for (let i = 0, j = ps.length - 1; i < ps.length; j = i++) { const [xi, yi] = ps[i], [xj, yj] = ps[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) n = !n; } return n; };
+      const look = () => {
+        for (const id of ['Donny', 'Dax', 'Tessa']) {
+          const p = document.querySelector('.person[data-person="' + id + '"]'), clip = /url\\(#(bus-clip-[^)]+)\\)/.exec(p?.parentNode.getAttribute('clip-path') || '');
+          if (!clip) continue;
+          window.__boardedFrames++;
+          const at = xy(p), windows = [...document.getElementById(clip[1]).querySelectorAll('polygon')].filter((w) => w.getAttribute('display') !== 'none')
+            .map((w) => w.getAttribute('points').trim().split(/\\s+/).map((q) => q.split(',').map(Number)));
+          if (!windows.some((ps) => inside(at, ps))) window.__offWindow.push(id + ' at ' + at.map(Math.round).join(','));
+        }
+        requestAnimationFrame(look);
+      };
+      requestAnimationFrame(look); return true; })()`);
     await page.run(`street.setTime(0.2); street.setPace(10); street.resume()`);       // (10x, and the day goes on)
     const moving = [];
     for (let i = 0; i < 16; i++) {
@@ -778,6 +795,9 @@ test('the children ride in the bus, not behind it: at its windows, clipped to th
     const carried = moving.filter((r) => r.mode === 'ride' && r.boarded);        // (not the instant they are stepping on)
     assert.ok(carried.length > 2, `they ride while it moves: ${carried.length}`);
     assert.ok(carried.every((r) => r.d < 50), `none trails the moving bus: ${carried.map((r) => Math.round(r.d)).join(' ')}`);
+    const frames = await page.run('({ boarded: window.__boardedFrames, off: window.__offWindow })');
+    assert.ok(frames.boarded > 20, `frames with somebody at the bus's windows were looked at: ${frames.boarded}`);
+    assert.deepEqual(frames.off, [], 'in every frame, whoever shows at the bus\'s windows stands in one of them');
   } finally { await page.close(); app.stop(); }
 });
 

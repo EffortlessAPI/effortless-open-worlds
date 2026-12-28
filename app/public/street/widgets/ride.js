@@ -117,7 +117,9 @@ function carry(p, t, busOf, dt, alpha) {
         p.cur = { x: p.ride.from.x + (pos.x - p.ride.from.x) * e, y: p.ride.from.y + (pos.y - p.ride.from.y) * e };
         const want = side ? 0.24 : 0.3;
         p.size = p.size === undefined ? want : p.size + (want - p.size) * alpha;
-        if (p.ride.k > 0.8) p.wrap.setAttribute('clip-path', `url(#${b.clipId})`); else p.wrap.removeAttribute('clip-path');
+        // Shown only at the windows once they are at theirs: clipped for the last fifth of the way (until 2026-12-27), a child still up to 44 from any window
+        // showed through one that was not theirs, flying in behind the moving bus.
+        if (p.ride.k >= 1) p.wrap.setAttribute('clip-path', `url(#${b.clipId})`); else p.wrap.removeAttribute('clip-path');
         p.inside = false;
         p.parts.torso.setAttribute('opacity', '0');
         p.g.setAttribute('transform', `translate(${p.cur.x.toFixed(1)} ${p.cur.y.toFixed(1)}) scale(${p.size.toFixed(3)})`);
