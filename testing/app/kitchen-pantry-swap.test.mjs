@@ -22,7 +22,7 @@ const plan = (page) => page.run('window.kitchen.plan()');
 const centre = (page, selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
 
 test('the pantry tomatoes dropped on the soup ask, replace the delivered ones on yes, and leave the shelf', { timeout: 240000 }, async () => {
-  await startApp({ port: 44057, env: { RULEBOOK_PATH: cornerKitchen() } });
+  const app = await startApp({ port: 44057, env: { RULEBOOK_PATH: cornerKitchen() } });
   const page = await openPage('http://127.0.0.1:44057/kitchen/');
   await page.size(1500, 1200);
   try {
@@ -50,5 +50,5 @@ test('the pantry tomatoes dropped on the soup ask, replace the delivered ones on
     assert.ok(!(await soup()).dependsOn.includes('GreenAcre'), 'the soup no longer depends on Green Acre');
     await page.until('!document.querySelector(".ingredient[data-ingredient=PantryTomatoes]")', 'the jar gone from the shelf');
     assert.ok(await page.run('!!document.querySelector(".dish[data-dish=TomatoSoup] [data-chip=PantryTomatoes]")'), 'the chip on the ticket');
-  } finally { await page.close(); }
+  } finally { await page.close(); app.stop(); }
 });

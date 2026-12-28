@@ -980,6 +980,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/kitchen-pantry-swap.test.mjs": {
+   "green": true,
+   "seconds": 5,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/kitchen-strip-and-lists.test.mjs": {
    "green": true,
    "seconds": 14,
