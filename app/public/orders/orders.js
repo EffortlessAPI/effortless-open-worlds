@@ -52,7 +52,7 @@ function moveOf(id, to) {
   const c = cardOf(id), T = plan.terms;
   if (!c) return null;
   if (c.order.stage === to) return { ops: [], says: words('orders-drop-here', { pizza: c.label, stage: laneLabel(to) }) };
-  const intoOven = (to === 'baking' || to === 'baked') && !c.order.inOven && T.room.bakes && plan.ovens.length;
+  const intoOven = to === 'baking' && !c.order.inOven && T.room.bakes && plan.ovens.length;
   const o = intoOven ? plan.ovens.find((x) => !x.full) ?? plan.ovens[0] : null;
   if (o?.full) return { ops: [], says: words('pizzeria-oven-full-title', { oven: o.label, holds: o.holds ?? '', count: o.count ?? '' }) };
   const stated = plan.ovens.filter((x) => x.bakes.some((b) => b.id === id && b.stated)).map((x) => x.id);

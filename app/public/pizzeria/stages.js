@@ -2,30 +2,29 @@
 // (GET /api/world) and the catalog's bindings of the OrderStages widget in, what a page draws or states out. It names no class and no property: each is a
 // role of the widget, as the catalog binds it (worlds/administration.world.json: `OrderStages binds preparing=PreparingPizza`, ...).
 //
-// The state machine is the world's, not this file's (notes/the-pizzeria.md, "A pizza's stages"). A stage is a class the world works out from the moments
-// somebody stated (went into the oven at, came out at, went into a box at, was delivered at) and from the world's clock, the six classes share no member,
-// and a pizza is in the stage the world says, or in none it says (no base, so no bake time: in the oven, the time not known), or in two (the world's checks
-// then name the contradiction). This file reads which, and says what a move states and takes back:
+// The state machine is the world's, not this file's (notes/the-pizzeria.md, "A pizza's stages"). A stage is a class the world works out from the two
+// moments somebody stated (went into the oven at, was delivered at) and from the world's clock, the four classes share no member, and a pizza is in the
+// stage the world says, or in none it says (no base, so no bake time: in the oven, when it is baked an open question), or in two (the world's checks then
+// name the contradiction). A baked pizza is in its box: the world puts it there when its time in the oven is up, and nobody takes it out (owner,
+// 2026-12-28). This file reads which, and says what a move states and takes back:
 //
-//   to Preparing     every moment taken back (and the oven's "bakes" this pizza, where it is stated)
-//   to Baking        went in at the world's now (said again unless it is baking now), every later moment taken back; into an oven where the world has ovens
-//   to Baked         went in at the moment the world says it would be baked by now (`bakedIfInAt`), unless the world says its time is up already; every later
-//                    moment taken back. A pizza with no bake time (no base) cannot be moved there: the world could not say it is baked
-//   to Out, Boxed, Delivered   every moment up to that stage said (one already stated is kept; one missing is the world's now, and a missing "went in" the
-//                    moment it would be baked by now), every later one taken back
+//   to Preparing   both moments taken back (and the oven's "bakes" this pizza, where it is stated)
+//   to Baking      went in at the world's now (said again unless it is baking now), delivered taken back; into an oven where the world has ovens
+//   to In a box    went in at the moment the world says it would be baked by now (`bakedIfInAt`), unless the world says its time is up already; delivered
+//                  taken back. A pizza with no bake time (no base) cannot be moved there: when it is baked is an open question
+//   to Delivered   went in kept when its time is up, else said at the moment it would be baked by now (at the world's now when it has no bake time), and
+//                  delivered said at the world's now (one already stated is kept)
 //
-// So the facts of a pizza moved here are always a beginning of the four moments, in their order, and the world puts it in exactly one stage.
+// So the facts of a pizza moved here are always a beginning of the two moments, in their order, and the world puts it in exactly one stage.
 export const LANES = [
   { stage: 'preparing', moment: null, since: null },
   { stage: 'baking', moment: 'wentIn', since: 'sinceIn' },
-  { stage: 'baked', moment: 'wentIn', since: 'sinceReady' },
-  { stage: 'out', moment: 'cameOut', since: 'sinceOut' },
-  { stage: 'boxed', moment: 'boxedAt', since: 'sinceBoxed' },
+  { stage: 'boxed', moment: 'wentIn', since: 'sinceReady' },
   { stage: 'delivered', moment: 'deliveredAt', since: 'sinceDelivered' },
 ];
-const MOMENTS = [['wentIn', 1], ['cameOut', 3], ['boxedAt', 4], ['deliveredAt', 5]];        // each moment, and the first lane it is said in
-export const ROLES = ['preparing', 'baking', 'baked', 'out', 'boxed', 'delivered', 'inOven', 'notOut', 'notBoxed', 'notDelivered',
-  'wentIn', 'cameOut', 'boxedAt', 'deliveredAt', 'sinceIn', 'toReady', 'sinceReady', 'sinceOut', 'sinceBoxed', 'sinceDelivered', 'isBaked', 'bakedIfInAt'];
+const MOMENTS = [['wentIn', 1], ['deliveredAt', 3]];        // each moment, and the first lane it is said in
+export const ROLES = ['preparing', 'baking', 'boxed', 'delivered', 'bakingOrBaked', 'notDelivered',
+  'wentIn', 'deliveredAt', 'sinceIn', 'toReady', 'sinceReady', 'sinceDelivered', 'isBaked', 'bakedIfInAt'];
 
 // The terms of the OrderStages widget, as the catalog binds them; null when the catalog does not say the picture implements it (nothing is then drawn of the
 // stages, and what they would have drawn is carried). A role the catalog does not bind is an error that says so.
@@ -39,9 +38,10 @@ export function stageTerms(bindings) {
   }));
 }
 
-// What the world says of one pizza's stages: { lanes: the stages the world puts it in, stage: the one when it is exactly one, inOven, moments: the four as
-// stated (the value as the page read it, or null), since: the seconds it has been in its stage (the world's value, null for Preparing, which no moment
-// begins), toReady, bakedIfInAt, timeUp, at: the cell of the world's tables that says the stage (for the explainer) }.
+// What the world says of one pizza's stages: { lanes: the stages the world puts it in, stage: the one when it is exactly one, inOven: it went in and is
+// neither delivered nor in its box (baking, or in the oven with no bake time), moments: the two as stated (the value as the page read it, or null), since:
+// the seconds it has been in its stage (the world's value, null for Preparing, which no moment begins), toReady, bakedIfInAt, timeUp, at: the cell of the
+// world's tables that says the stage (for the explainer) }.
 export function stageOf(view, T, id) {
   const classes = new Map(view.isA.filter((m) => m.individual === id).map((m) => [m.class, m]));
   const values = (term) => view.values.filter((v) => v.individual === id && v.property === term);
@@ -54,7 +54,7 @@ export function stageOf(view, T, id) {
   const line = stage ? classes.get(T[stage]) : null;
   const yes = (v) => v === true || v === 'true' || v === 1 || v === '1';
   return {
-    lanes, stage, inOven: classes.has(T.inOven),
+    lanes, stage, inOven: classes.has(T.bakingOrBaked) && !classes.has(T.boxed),
     moments: Object.fromEntries(MOMENTS.map(([m]) => [m, said(T[m])])),
     since: lane?.since ? number(T[lane.since]) : null,
     toReady: number(T.toReady), bakedIfInAt: last(T.bakedIfInAt)?.value || null, timeUp: yes(last(T.isBaked)?.value),
@@ -86,15 +86,14 @@ export function moveOps(id, order, to, T, { now, ovens = { bakes: null, into: nu
     if (k < from) value = was == null ? undefined : null;
     else if (m !== 'wentIn') value = was == null ? at : undefined;
     else if (to === 'baking') value = was != null && order.stage === 'baking' ? undefined : at;
-    else if (to === 'baked') {
-      if (was != null && order.timeUp) value = undefined;
-      else if (!order.bakedIfInAt) return { ops: [], refused: 'no-bake-time' };
-      else value = toTheSecond(order.bakedIfInAt);
-    } else value = was == null ? (order.bakedIfInAt ? toTheSecond(order.bakedIfInAt) : at) : undefined;
+    else if (was != null && order.timeUp) value = undefined;
+    else if (order.bakedIfInAt) value = toTheSecond(order.bakedIfInAt);
+    else if (to === 'boxed') return { ops: [], refused: 'no-bake-time' };
+    else value = was == null ? at : undefined;
     put(T[m], was, value);
   }
   // The oven: a pizza going into the oven goes into one of the world's (the page says which), and one sent back to the counter leaves the one it was in.
   if (ovens.bakes && k === 0) for (const o of ovens.stated ?? []) ops.push({ op: 'unstate', subject: o, property: ovens.bakes, object: id });
-  if (ovens.bakes && ovens.into && (k === 1 || k === 2) && !(ovens.stated ?? []).length) ops.push({ op: 'state', subject: ovens.into, property: ovens.bakes, object: id });
+  if (ovens.bakes && ovens.into && k === 1 && !(ovens.stated ?? []).length) ops.push({ op: 'state', subject: ovens.into, property: ovens.bakes, object: id });
   return { ops };
 }

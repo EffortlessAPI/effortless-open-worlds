@@ -17,8 +17,8 @@
     dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
     dcterms:source <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
     rdfs:comment "Outside OWL 2 RL (inside OWL 2 DL): the definition of pizza:CheesyPizza (an existential, owl:someValuesFrom, in an equivalence); the definition of pizza:MeatyPizza (an existential, owl:someValuesFrom, in an equivalence); the definition of pizza:SpicyPizza (an existential, owl:someValuesFrom, in an equivalence); the definition of pizza:InterestingPizza (a minimum cardinality); the definition of pizza:ThinAndCrispyPizza (an existential, owl:someValuesFrom, in an equivalence); the definition of pizza:DeepPanPizza (an existential, owl:someValuesFrom, in an equivalence); the definition of pizza:VegetarianTopping (a union, owl:unionOf, in an equivalence); the definition of pizza:VegetarianPizza (a universal, owl:allValuesFrom, in an equivalence); the definition of pizza:NonVegetarianPizza (a complement, owl:complementOf); the definition of pizza:WrongForItsGuest (an existential, owl:someValuesFrom, in an equivalence); the closures (an individual typed by a universal over the values it states, owl:allValuesFrom of owl:oneOf)." ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/pizza/version/58ae2e6758af1b20> ;
-    owl:versionInfo "58ae2e6758af1b20" .
+    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/pizza/version/1a34ae5e7f65ce72> ;
+    owl:versionInfo "1a34ae5e7f65ce72" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -117,21 +117,13 @@ pizza:Oven a owl:Class ;
 
 pizza:PreparingPizza a owl:Class ;
     rdfs:label "Preparing" ;
-    owl:disjointWith pizza:PizzaInTheOven, pizza:BakedPizza, pizza:OutOfTheOvenPizza, pizza:BoxedPizza, pizza:DeliveredPizza .
+    owl:disjointWith pizza:PizzaInTheOven, pizza:BakedPizza, pizza:DeliveredPizza .
 
 pizza:PizzaInTheOven a owl:Class ;
     rdfs:label "Baking" ;
-    owl:disjointWith pizza:BakedPizza, pizza:OutOfTheOvenPizza, pizza:BoxedPizza, pizza:DeliveredPizza .
+    owl:disjointWith pizza:BakedPizza, pizza:DeliveredPizza .
 
 pizza:BakedPizza a owl:Class ;
-    rdfs:label "Baked" ;
-    owl:disjointWith pizza:OutOfTheOvenPizza, pizza:BoxedPizza, pizza:DeliveredPizza .
-
-pizza:OutOfTheOvenPizza a owl:Class ;
-    rdfs:label "Out of the oven" ;
-    owl:disjointWith pizza:BoxedPizza, pizza:DeliveredPizza .
-
-pizza:BoxedPizza a owl:Class ;
     rdfs:label "In a box" ;
     owl:disjointWith pizza:DeliveredPizza .
 
@@ -331,8 +323,8 @@ pizza:holds a owl:DatatypeProperty ;
     rdfs:range xsd:integer .
 
 pizza:piesBaking a owl:DatatypeProperty ;
-    erb:valueFormula "=COUNT({{bakes}}, {{bakes.wentInAt}} <= NOW()) - COUNT({{bakes}}, {{bakes.cameOutAt}} <= NOW())" ;
-    rdfs:label "pizzas in it now" ;
+    erb:valueFormula "=COUNT({{bakes}}, {{bakes.wentInAt}} <= NOW()) - COUNT({{bakes}}, {{bakes.readyAt}} <= NOW())" ;
+    rdfs:label "pizzas baking in it now" ;
     rdfs:domain pizza:Oven ;
     rdfs:range xsd:integer .
 
@@ -340,16 +332,6 @@ pizza:isFull a owl:DatatypeProperty ;
     erb:valueFormula "={{piesBaking}} >= {{holds}}" ;
     rdfs:label "is full" ;
     rdfs:range xsd:boolean .
-
-pizza:cameOutAt a owl:DatatypeProperty ;
-    rdfs:label "came out of the oven at" ;
-    rdfs:domain pizza:Pizza ;
-    rdfs:range xsd:dateTime .
-
-pizza:boxedAt a owl:DatatypeProperty ;
-    rdfs:label "went into a box at" ;
-    rdfs:domain pizza:Pizza ;
-    rdfs:range xsd:dateTime .
 
 pizza:deliveredAt a owl:DatatypeProperty ;
     rdfs:label "was delivered at" ;
@@ -364,16 +346,6 @@ pizza:secondsSinceIn a owl:DatatypeProperty ;
 pizza:secondsSinceReady a owl:DatatypeProperty ;
     erb:valueFormula "=DATETIME_DIFF(NOW(), {{readyAt}}, \"seconds\")" ;
     rdfs:label "seconds since its time in the oven was up" ;
-    rdfs:range xsd:integer .
-
-pizza:secondsSinceOut a owl:DatatypeProperty ;
-    erb:valueFormula "=DATETIME_DIFF(NOW(), {{cameOutAt}}, \"seconds\")" ;
-    rdfs:label "seconds since it came out of the oven" ;
-    rdfs:range xsd:integer .
-
-pizza:secondsSinceBoxed a owl:DatatypeProperty ;
-    erb:valueFormula "=DATETIME_DIFF(NOW(), {{boxedAt}}, \"seconds\")" ;
-    rdfs:label "seconds since it went into a box" ;
     rdfs:range xsd:integer .
 
 pizza:secondsSinceDelivered a owl:DatatypeProperty ;
@@ -469,8 +441,7 @@ pizza:Mooring a owl:NamedIndividual ;
     pizza:hasTopping pizza:TomatoSauce, pizza:Anchovy, pizza:Prawn, pizza:Olive, pizza:Garlic ;
     pizza:hasCountryOfOrigin pizza:Italy ;
     pizza:crustEdge "rope"^^xsd:string ;
-    pizza:wentInAt "2026-12-26T10:12:00Z"^^xsd:dateTime ;
-    pizza:cameOutAt "2026-12-26T10:18:00Z"^^xsd:dateTime .
+    pizza:wentInAt "2026-12-26T10:12:00Z"^^xsd:dateTime .
 
 pizza:SundayGravy a owl:NamedIndividual ;
     rdfs:label "Sunday Gravy" ;
@@ -479,9 +450,7 @@ pizza:SundayGravy a owl:NamedIndividual ;
     pizza:hasTopping pizza:TomatoSauce, pizza:Mozzarella, pizza:Ham, pizza:Sausage, pizza:Pepperoni ;
     pizza:hasCountryOfOrigin pizza:UnitedStates ;
     pizza:crustEdge "rope"^^xsd:string ;
-    pizza:wentInAt "2026-12-26T10:05:00Z"^^xsd:dateTime ;
-    pizza:cameOutAt "2026-12-26T10:17:00Z"^^xsd:dateTime ;
-    pizza:boxedAt "2026-12-26T10:19:00Z"^^xsd:dateTime .
+    pizza:wentInAt "2026-12-26T10:05:00Z"^^xsd:dateTime .
 
 pizza:TugOfWar a owl:NamedIndividual ;
     rdfs:label "Tug of War" ;
@@ -490,8 +459,6 @@ pizza:TugOfWar a owl:NamedIndividual ;
     pizza:hasTopping pizza:TomatoSauce, pizza:Mozzarella, pizza:Ham, pizza:Pineapple ;
     pizza:crustEdge "rope"^^xsd:string ;
     pizza:wentInAt "2026-12-26T09:50:00Z"^^xsd:dateTime ;
-    pizza:cameOutAt "2026-12-26T10:02:00Z"^^xsd:dateTime ;
-    pizza:boxedAt "2026-12-26T10:03:00Z"^^xsd:dateTime ;
     pizza:deliveredAt "2026-12-26T10:21:00Z"^^xsd:dateTime .
 
 pizza:BareRope a owl:NamedIndividual, pizza:Pizza ;

@@ -25,11 +25,9 @@
     { "id": "IceCream", "label": "Ice cream", "subClassOf": "Food" },
     { "id": "Spiciness", "label": "Spiciness", "disjointWith": ["Food", "Country"] },
     { "id": "Country", "label": "Country", "disjointWith": ["Food"] },
-    { "id": "PreparingPizza", "label": "Preparing", "disjointWith": ["PizzaInTheOven", "BakedPizza", "OutOfTheOvenPizza", "BoxedPizza", "DeliveredPizza"] },
-    { "id": "PizzaInTheOven", "label": "Baking", "disjointWith": ["BakedPizza", "OutOfTheOvenPizza", "BoxedPizza", "DeliveredPizza"] },
-    { "id": "BakedPizza", "label": "Baked", "disjointWith": ["OutOfTheOvenPizza", "BoxedPizza", "DeliveredPizza"] },
-    { "id": "OutOfTheOvenPizza", "label": "Out of the oven", "disjointWith": ["BoxedPizza", "DeliveredPizza"] },
-    { "id": "BoxedPizza", "label": "In a box", "disjointWith": ["DeliveredPizza"] },
+    { "id": "PreparingPizza", "label": "Preparing", "disjointWith": ["PizzaInTheOven", "BakedPizza", "DeliveredPizza"] },
+    { "id": "PizzaInTheOven", "label": "Baking", "disjointWith": ["BakedPizza", "DeliveredPizza"] },
+    { "id": "BakedPizza", "label": "In a box", "disjointWith": ["DeliveredPizza"] },
     { "id": "DeliveredPizza", "label": "Delivered" }
   ],
   "properties": [
@@ -51,13 +49,9 @@
     { "id": "secondsToReady", "label": "seconds until it is ready", "kind": "value", "datatype": "integer", "single": true, "formula": "=DATETIME_DIFF({{readyAt}}, NOW(), \"seconds\")", "working": true },
     { "id": "isBaking", "label": "is baking", "kind": "value", "datatype": "boolean", "single": true, "formula": "={{secondsToReady}} > 0", "working": true },
     { "id": "isBaked", "label": "is baked", "kind": "value", "datatype": "boolean", "single": true, "formula": "={{secondsToReady}} <= 0" },
-    { "id": "cameOutAt", "label": "came out of the oven at", "kind": "value", "datatype": "datetime", "single": true, "domain": "Pizza" },
-    { "id": "boxedAt", "label": "went into a box at", "kind": "value", "datatype": "datetime", "single": true, "domain": "Pizza" },
     { "id": "deliveredAt", "label": "was delivered at", "kind": "value", "datatype": "datetime", "single": true, "domain": "Pizza" },
     { "id": "secondsSinceIn", "label": "seconds since it went into the oven", "kind": "value", "datatype": "integer", "single": true, "formula": "=DATETIME_DIFF(NOW(), {{wentInAt}}, \"seconds\")", "working": true },
     { "id": "secondsSinceReady", "label": "seconds since its time in the oven was up", "kind": "value", "datatype": "integer", "single": true, "formula": "=DATETIME_DIFF(NOW(), {{readyAt}}, \"seconds\")", "working": true },
-    { "id": "secondsSinceOut", "label": "seconds since it came out of the oven", "kind": "value", "datatype": "integer", "single": true, "formula": "=DATETIME_DIFF(NOW(), {{cameOutAt}}, \"seconds\")", "working": true },
-    { "id": "secondsSinceBoxed", "label": "seconds since it went into a box", "kind": "value", "datatype": "integer", "single": true, "formula": "=DATETIME_DIFF(NOW(), {{boxedAt}}, \"seconds\")", "working": true },
     { "id": "secondsSinceDelivered", "label": "seconds since it was delivered", "kind": "value", "datatype": "integer", "single": true, "formula": "=DATETIME_DIFF(NOW(), {{deliveredAt}}, \"seconds\")", "working": true },
     { "id": "bakedNowIfInAt", "label": "would be baked now had it gone into the oven at", "kind": "value", "datatype": "datetime", "single": true, "formula": "=DATEADD(NOW(), 0 - {{hasBase.bakeMinutes}} * 60, \"seconds\")", "working": true }
   ],
@@ -81,18 +75,14 @@
     { "ClassDefinitionId": "DeepPanPizza", "Label": "Deep pan", "Meaning": "A pizza on a deep pan base.", "IntersectionOf": "Pizza", "OnProperty": "hasBase", "SomeValuesFrom": "DeepPanBase", "SortOrder": 46 },
     { "ClassDefinitionId": "RealItalianPizza", "Label": "Real Italian", "Meaning": "A pizza that comes from Italy.", "IntersectionOf": "Pizza", "OnProperty": "hasCountryOfOrigin", "HasValue": "Italy", "SortOrder": 47 },
     { "ClassDefinitionId": "PreparingPizza", "Label": "Preparing", "Meaning": "A pizza nobody has said went into the oven: it is still being made. Counted over the facts in hand (closed world).", "IntersectionOf": "Pizza", "OnProperty": "wentInAt", "MaxCount": 0, "IsClosedWorld": true, "SortOrder": 60 },
-    { "ClassDefinitionId": "NotOutYet", "Label": "Not out of the oven yet", "Meaning": "A pizza nobody has said came out of the oven, counted over the facts in hand (closed world).", "IntersectionOf": "Pizza", "OnProperty": "cameOutAt", "MaxCount": 0, "IsClosedWorld": true, "SortOrder": 61 },
-    { "ClassDefinitionId": "InTheOven", "Label": "In the oven", "Meaning": "A pizza that went into the oven and that nobody has said came out (closed world): baking, or baked and waiting to be taken out.", "IntersectionOf": "NotOutYet", "NotIn": "PreparingPizza", "IsClosedWorld": true, "SortOrder": 62 },
-    { "ClassDefinitionId": "PizzaInTheOven", "Label": "Baking", "Meaning": "A pizza in the oven whose time in it is not up yet, by the pizzeria's own clock.", "IntersectionOf": "InTheOven", "OnProperty": "isBaking", "HasValue": "true", "SortOrder": 48 },
-    { "ClassDefinitionId": "BakedPizza", "Label": "Baked", "Meaning": "A pizza in the oven whose time in it is up, by the pizzeria's own clock: it is done, and waits in the oven to be taken out.", "IntersectionOf": "InTheOven", "OnProperty": "isBaked", "HasValue": "true", "SortOrder": 49 },
+    { "ClassDefinitionId": "NotDeliveredYet", "Label": "Not delivered yet", "Meaning": "A pizza nobody has said was delivered, counted over the facts in hand (closed world).", "IntersectionOf": "Pizza", "OnProperty": "deliveredAt", "MaxCount": 0, "IsClosedWorld": true, "SortOrder": 65 },
+    { "ClassDefinitionId": "BakingOrBaked", "Label": "Baking or baked", "Meaning": "A pizza that went into the oven and is not said to be delivered, counted over the facts in hand (closed world): baking, or baked and in its box.", "IntersectionOf": "NotDeliveredYet", "NotIn": "PreparingPizza", "IsClosedWorld": true, "SortOrder": 62 },
+    { "ClassDefinitionId": "PizzaInTheOven", "Label": "Baking", "Meaning": "A pizza in the oven whose time in it is not up yet, by the pizzeria's own clock.", "IntersectionOf": "BakingOrBaked", "OnProperty": "isBaking", "HasValue": "true", "SortOrder": 48 },
+    { "ClassDefinitionId": "BakedPizza", "Label": "In a box", "Meaning": "A pizza whose time in the oven is up, by the pizzeria's own clock: baked, it is out of the oven and waits in its box until it is delivered.", "IntersectionOf": "BakingOrBaked", "OnProperty": "isBaked", "HasValue": "true", "SortOrder": 49 },
     { "ClassDefinitionId": "VegetarianTopping", "Label": "Vegetarian topping", "Meaning": "A sauce, a cheese, a vegetable, a herb or a fruit topping: every kind of topping but meat and fish, said as the classes it may be.", "UnionOf": "SauceTopping, CheeseTopping, VegetableTopping, HerbTopping, FruitTopping", "SortOrder": 50 },
     { "ClassDefinitionId": "VegetarianPizza", "Label": "Vegetarian", "Meaning": "A pizza with only vegetarian toppings. The world concludes it once the pizza's crust is closed: the toppings the world knows of are then the pizza's toppings. While the crust is open, the pizza may have another topping the world doesn't know of yet, so whether it is vegetarian is still an open question.", "IntersectionOf": "Pizza", "OnProperty": "hasTopping", "AllValuesFrom": "VegetarianTopping", "SortOrder": 51 },
     { "ClassDefinitionId": "NonVegetarianPizza", "Label": "Not vegetarian", "Meaning": "A pizza proven not to be vegetarian: it has a topping that is a meat or a fish. One such topping is enough, whether the crust is closed or not.", "IntersectionOf": "Pizza", "NotIn": "VegetarianPizza", "SortOrder": 52 },
     { "ClassDefinitionId": "CheesyVegetableTopping", "Label": "Cheesy vegetable topping", "Meaning": "A topping that is a cheese topping and a vegetable topping at once. The two classes share no member, so nothing can ever be one.", "IntersectionOf": "CheeseTopping, VegetableTopping", "SortOrder": 53 },
-    { "ClassDefinitionId": "NotBoxedYet", "Label": "Not in a box yet", "Meaning": "A pizza nobody has said went into a box, counted over the facts in hand (closed world).", "IntersectionOf": "Pizza", "OnProperty": "boxedAt", "MaxCount": 0, "IsClosedWorld": true, "SortOrder": 63 },
-    { "ClassDefinitionId": "OutOfTheOvenPizza", "Label": "Out of the oven", "Meaning": "A pizza somebody said came out of the oven, and nobody has said went into a box (closed world).", "IntersectionOf": "NotBoxedYet", "NotIn": "NotOutYet", "IsClosedWorld": true, "SortOrder": 64 },
-    { "ClassDefinitionId": "NotDeliveredYet", "Label": "Not delivered yet", "Meaning": "A pizza nobody has said was delivered, counted over the facts in hand (closed world).", "IntersectionOf": "Pizza", "OnProperty": "deliveredAt", "MaxCount": 0, "IsClosedWorld": true, "SortOrder": 65 },
-    { "ClassDefinitionId": "BoxedPizza", "Label": "In a box", "Meaning": "A pizza somebody said went into a box, and nobody has said was delivered (closed world).", "IntersectionOf": "NotDeliveredYet", "NotIn": "NotBoxedYet", "IsClosedWorld": true, "SortOrder": 66 },
     { "ClassDefinitionId": "DeliveredPizza", "Label": "Delivered", "Meaning": "A pizza somebody said was delivered: the last of its stages (closed world).", "IntersectionOf": "Pizza", "NotIn": "NotDeliveredYet", "IsClosedWorld": true, "SortOrder": 67 }
   ],
   "individuals": [
@@ -255,12 +245,12 @@
     ["PlainCrust", "hasTopping"]
   ],
   "rules": { "inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true },
-  "uses": { "hasIngredient": true, "isIngredientOf": true, "hasTopping": true, "isToppingOf": true, "hasBase": true, "isBaseOf": true, "hasSpiciness": true, "hasCountryOfOrigin": true, "heat": true, "spreadsAs": true, "price": true, "menuPrice": true, "bakeMinutes": true, "wentInAt": true, "readyAt": true, "secondsToReady": true, "isBaking": true, "isBaked": true, "cameOutAt": true, "boxedAt": true, "deliveredAt": true, "secondsSinceIn": true, "secondsSinceReady": true, "secondsSinceOut": true, "secondsSinceBoxed": true, "secondsSinceDelivered": true, "bakedNowIfInAt": true },
+  "uses": { "hasIngredient": true, "isIngredientOf": true, "hasTopping": true, "isToppingOf": true, "hasBase": true, "isBaseOf": true, "hasSpiciness": true, "hasCountryOfOrigin": true, "heat": true, "spreadsAs": true, "price": true, "menuPrice": true, "bakeMinutes": true, "wentInAt": true, "readyAt": true, "secondsToReady": true, "isBaking": true, "isBaked": true, "deliveredAt": true, "secondsSinceIn": true, "secondsSinceReady": true, "secondsSinceDelivered": true, "bakedNowIfInAt": true },
   "groups": [
     { "label": "Pizzas", "picks": ["hasTopping", "isToppingOf", "hasBase", "isBaseOf", "hasIngredient", "isIngredientOf", "rule:inverse", "rule:subproperty", "rule:transitive", "rule:domain"] },
     { "label": "Toppings", "picks": ["hasSpiciness", "heat", "spreadsAs", "price", "rule:subclass", "rule:disjoint"] },
     { "label": "The menu", "picks": ["menuPrice", "hasCountryOfOrigin"] },
-    { "label": "The oven", "picks": ["bakeMinutes", "wentInAt", "readyAt", "secondsToReady", "isBaking", "isBaked", "cameOutAt", "boxedAt", "deliveredAt", "secondsSinceIn", "secondsSinceReady", "secondsSinceOut", "secondsSinceBoxed", "secondsSinceDelivered", "bakedNowIfInAt"] }
+    { "label": "The oven", "picks": ["bakeMinutes", "wentInAt", "readyAt", "secondsToReady", "isBaking", "isBaked", "deliveredAt", "secondsSinceIn", "secondsSinceReady", "secondsSinceDelivered", "bakedNowIfInAt"] }
   ],
   "settings": { "BigSchoolMinSize": 3, "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false, "ClockInstant": "2026-12-25T18:05:00Z", "ClockSetAt": "2026-12-25T18:05:00Z", "ClockIsRunning": false, "ClockSpeed": 1 }
 }

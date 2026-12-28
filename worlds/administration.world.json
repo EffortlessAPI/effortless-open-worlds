@@ -7810,32 +7810,12 @@
     [
       "OrderStages",
       "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#OutOfTheOvenPizza"
-    ],
-    [
-      "OrderStages",
-      "requiresTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#BoxedPizza"
-    ],
-    [
-      "OrderStages",
-      "requiresTerm",
       "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#DeliveredPizza"
     ],
     [
       "OrderStages",
       "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#InTheOven"
-    ],
-    [
-      "OrderStages",
-      "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#NotOutYet"
-    ],
-    [
-      "OrderStages",
-      "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#NotBoxedYet"
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#BakingOrBaked"
     ],
     [
       "OrderStages",
@@ -7846,16 +7826,6 @@
       "OrderStages",
       "supportsTerm",
       "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#wentInAt"
-    ],
-    [
-      "OrderStages",
-      "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#cameOutAt"
-    ],
-    [
-      "OrderStages",
-      "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#boxedAt"
     ],
     [
       "OrderStages",
@@ -7876,16 +7846,6 @@
       "OrderStages",
       "supportsTerm",
       "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#secondsSinceReady"
-    ],
-    [
-      "OrderStages",
-      "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#secondsSinceOut"
-    ],
-    [
-      "OrderStages",
-      "supportsTerm",
-      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#secondsSinceBoxed"
     ],
     [
       "OrderStages",
@@ -7915,17 +7875,7 @@
     [
       "OrderStages",
       "binds",
-      "baked=BakedPizza"
-    ],
-    [
-      "OrderStages",
-      "binds",
-      "out=OutOfTheOvenPizza"
-    ],
-    [
-      "OrderStages",
-      "binds",
-      "boxed=BoxedPizza"
+      "boxed=BakedPizza"
     ],
     [
       "OrderStages",
@@ -7935,17 +7885,7 @@
     [
       "OrderStages",
       "binds",
-      "inOven=InTheOven"
-    ],
-    [
-      "OrderStages",
-      "binds",
-      "notOut=NotOutYet"
-    ],
-    [
-      "OrderStages",
-      "binds",
-      "notBoxed=NotBoxedYet"
+      "bakingOrBaked=BakingOrBaked"
     ],
     [
       "OrderStages",
@@ -7956,16 +7896,6 @@
       "OrderStages",
       "binds",
       "wentIn=wentInAt"
-    ],
-    [
-      "OrderStages",
-      "binds",
-      "cameOut=cameOutAt"
-    ],
-    [
-      "OrderStages",
-      "binds",
-      "boxedAt=boxedAt"
     ],
     [
       "OrderStages",
@@ -7986,16 +7916,6 @@
       "OrderStages",
       "binds",
       "sinceReady=secondsSinceReady"
-    ],
-    [
-      "OrderStages",
-      "binds",
-      "sinceOut=secondsSinceOut"
-    ],
-    [
-      "OrderStages",
-      "binds",
-      "sinceBoxed=secondsSinceBoxed"
     ],
     [
       "OrderStages",
@@ -8050,7 +7970,7 @@
     [
       "Orders",
       "hasDescription",
-      "The orders of a pizzeria as a board: a lane for each stage the world works out (preparing, baking, baked, out of the oven, in a box, delivered), every pizza a card in the lane of its stage, moved to any other by a drag or its menu."
+      "The orders of a pizzeria as a board: a lane for each stage the world works out (preparing, baking, in a box once it is baked, delivered), every pizza a card in the lane of its stage, moved to any other by a drag or its menu."
     ],
     [
       "Orders",

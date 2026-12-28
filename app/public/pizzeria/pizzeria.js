@@ -12,7 +12,8 @@
 //   a topping dragged onto another tub                               <topping> is a <class>                  (two classes that share no member: the world objects)
 //   the crust closed, or opened again                                the closure { op: 'close' }: the toppings stated are all it has (what the vegetarian class waits for)
 //   a pizza moved to another stage (its button, its Stage menu,     the moments its stage is worked out from, said and taken back in one change (stages.js
-//   a chip dragged out of the oven)                                  moveOps): into the oven, out of it, into a box, delivered, or back to any earlier stage
+//   a chip dragged out of the oven)                                  moveOps): into the oven, delivered, or back to any earlier stage. A baked pizza is in
+//                                                                    its box by the world's clock: nobody takes it out (owner, 2026-12-28)
 //   (in a world without the stages) a pizza put in the oven, or taken out   <pizza> went into the oven at <the world's now>, or that taken back
 //   a new pizza, a new topping in a tub                              somebody new by that name, stated to be of that class
 //   the crust twisted like a rope, or untwisted                      the value the rope crust's class is defined over, stated or taken back
@@ -131,7 +132,7 @@ function rope(p, mid, width, open) {
 function frameOf(p) {
   const k = String(p.id).replace(/\W/g, '_');
   if (p.frame === 'oven') {
-    return `<svg class="frame oven-frame${p.stage?.stage === 'baked' ? ' done' : ''}" viewBox="-150 -170 300 320" aria-hidden="true" focusable="false">`
+    return `<svg class="frame oven-frame" viewBox="-150 -170 300 320" aria-hidden="true" focusable="false">`
       + `<defs><pattern id="brick-${k}" width="46" height="24" patternUnits="userSpaceOnUse"><rect width="46" height="24" fill="#b44a2c"/><path d="M0 0H46M0 12H46M23 0V12M0 12V24M46 12V24" class="mortar"/><path d="M3 3H20M27 3H43M-18 15H-3M5 15H20" class="brick-shine"/></pattern>`
       + `<radialGradient id="fire-${k}" r=".5"><stop offset=".84" stop-color="#3a1406"/><stop offset=".93" stop-color="#e2572b"/><stop offset="1" stop-color="#ffc247"/></radialGradient></defs>`
       + `<path class="oven-body" d="M-146 148V-30C-146 -128 -80 -166 0 -166C80 -166 146 -128 146 -30V148Z" fill="url(#brick-${k})"/>`
@@ -248,9 +249,7 @@ function pizzaCard(p) {
   const ingredients = p.ingredients.length ? `<p class="ingredients" title="${esc(propertyWords(t.ingredients.ingredient))}"><span>${esc(words('pizzeria-ingredients'))}</span> ${p.ingredients.map((i) => `<em class="${i.stated ? 'stated' : 'concluded'}">${esc(i.label)}</em>`).join(', ')}</p>` : '';
   return `<article class="pizza thing${clash}${p.oven?.baking ? ' baking' : ''}${p.oven?.baked ? ' baked' : ''}${p.stage?.stage ? ` stage-${p.stage.stage}` : ''}${p.delivered ? ' quiet' : ''}" data-thing="${esc(p.id)}" data-pizza="${esc(p.id)}" data-drop="pizza" data-drag="pizza">`
     + `<header><h3>${esc(p.label)}</h3>${from}${p.price != null ? `<span class="price-tag"><span class="price">${esc(money(p.price))}</span>${why(p.priceAt)}</span>` : ''}</header>`
-    + `${ticket}<div class="plate${p.frame ? ` framed frame-${p.frame}` : ''}"${p.frame ? ` data-frame="${p.frame}"` : ''}>${frameOf(p)}${pie(p)}${p.base ? '' : `<span class="no-base-says">${esc(words('pizzeria-no-base'))}</span>`}`
-    // (a pizza the world says is baked waits in the oven: the oven's mouth says so, and takes it out)
-    + (p.stage?.stage === 'baked' ? `<button type="button" class="take-out-now" data-take-out="${esc(p.id)}" title="${esc(words('pizzeria-take-out-now-title', { pizza: p.label, time: clockTime(worldNow(), { seconds: false }) }))}">${esc(words('pizzeria-take-out-now'))}</button>` : '') + '</div>'
+    + `${ticket}<div class="plate${p.frame ? ` framed frame-${p.frame}` : ''}"${p.frame ? ` data-frame="${p.frame}"` : ''}>${frameOf(p)}${pie(p)}${p.base ? '' : `<span class="no-base-says">${esc(words('pizzeria-no-base'))}</span>`}</div>`
     + (p.clashes.length ? `<p class="clash-says">${p.clashes.map((c) => `<span>${esc(clashWords(c))}</span>${why(c.at)}`).join(' ')}</p>` : '')
     + `<div class="badges">${p.badges.map((b) => badge(b)).join('')}</div>${closure}`
     + `<div class="toppings">${baseChips}${chips || `<span class="none-yet">${esc(words('pizzeria-no-toppings'))}</span>`}</div>${ingredients}`
@@ -261,8 +260,8 @@ function pizzaCard(p) {
     + `${twist}</footer>${oven}</article>`;
 }
 // Where a pizza is in its stages (the OrderStages widget: stages.js), under its picture: what the world says of its stage and the button that moves it on
-// to the next, and a Stage menu that moves it to any stage, back or on (a hand with no room to drag, and every stage a list away). A pizza the world puts
-// in no stage, or in two, has only the menu: a move puts it in one.
+// to the next (into the oven; delivered, from its box: from the oven to the box is the world's clock), and a Stage menu that moves it to any stage, back or
+// on (a hand with no room to drag, and every stage a list away). A pizza the world puts in no stage, or in two, has only the menu: a move puts it in one.
 function stageStrip(p) {
   const s = p.stage, time = (v) => clockTime(v, { seconds: false }), id = esc(p.id);
   const button = (to, key, cls = '', data = `data-move="${to}" data-of="${id}"`) => `<button type="button" class="${cls}" ${data} title="${esc(words(`${key}-title`, { pizza: p.label, time: time(worldNow()) }))}">${esc(words(key))}</button>`;
@@ -274,10 +273,9 @@ function stageStrip(p) {
     body = full ? `<button type="button" disabled title="${esc(fullWords(full))}">${esc(words('pizzeria-oven-full-button'))}</button><span class="bake-says">${esc(fullWords(full))}</span>`
       : button('baking', 'pizzeria-bake', '', `data-bake-now="${id}"`);
   } else if (s.inOven) {
-    kind = s.stage === 'baked' ? 'done' : s.stage === 'baking' ? 'on' : 'unknown';
-    body = `<span class="bake-says" data-bake="${id}">${esc(bakeWords(p))}</span>${why(s.at)}` + button('out', s.stage === 'baked' ? 'pizzeria-take-out-now' : 'pizzeria-out-now', s.stage === 'baked' ? 'take-out' : '', `data-take-out="${id}"`);
-  } else if (s.stage === 'out') body = says(words('pizzeria-out', { time: time(s.moments.cameOut) }), s.at) + button('boxed', 'pizzeria-box');
-  else if (s.stage === 'boxed') body = says(words('pizzeria-boxed', { time: time(s.moments.boxedAt) }), s.at) + button('delivered', 'pizzeria-deliver');
+    kind = s.stage === 'baking' ? 'on' : 'unknown';
+    body = `<span class="bake-says" data-bake="${id}">${esc(bakeWords(p))}</span>${why(s.at)}`;
+  } else if (s.stage === 'boxed') body = says(words('pizzeria-boxed', { time: time(p.oven?.readyAt) }), s.at) + button('delivered', 'pizzeria-deliver');
   else if (s.stage === 'delivered') body = says(words('pizzeria-delivered-at', { time: time(s.moments.deliveredAt) }), s.at);
   return `<div class="bake ${kind} stage-${s.stage ?? 'none'}" data-stage="${esc(s.stage ?? 'none')}">${body}${menu}</div>`;
 }
@@ -286,7 +284,7 @@ function stageStrip(p) {
 function moveOf(id, to, named = null) {
   const p = plan.pizzas.find((x) => x.id === id), t = T();
   if (!p?.stage) return { ops: [], says: '' };
-  const intoOven = (to === 'baking' || to === 'baked') && !p.inOven && t.room.bakes && plan.ovens.length;
+  const intoOven = to === 'baking' && !p.inOven && t.room.bakes && plan.ovens.length;
   const o = intoOven ? ovenFor(named) : null;
   if (o?.full) return { ops: [], says: fullWords(o) };
   const stated = plan.ovens.filter((x) => x.bakes.some((b) => b.id === id && b.stated)).map((x) => x.id);
@@ -539,7 +537,7 @@ function dropOf(src, target) {
   if (src.kind === 'guest' && to.drop === 'pizza' && t.guests.for) return fact(to.pizza, t.guests.for, src.id);
   if (src.kind === 'pizza' && t.oven.wentIn) {
     const p = plan.pizzas.find((x) => x.id === src.id);
-    if (to.drop === 'oven' && p?.stage && p.stage.stage !== 'baking' && p.stage.stage !== 'baked') return moveOf(src.id, 'baking', to.oven ?? null);
+    if (to.drop === 'oven' && p?.stage && !p.inOven) return moveOf(src.id, 'baking', to.oven ?? null);
     if (to.drop === 'oven' && !p?.stage && !p?.oven?.wentIn) {
       // (an oven the world calls full takes no other pizza: the drop says why and states nothing)
       const o = ovenFor(to.oven);
@@ -551,7 +549,8 @@ function dropOf(src, target) {
       const o = ovenFor(to.oven);
       return o?.full ? { ops: [], says: fullWords(o) } : fact(o.id, t.room.bakes, src.id);
     }
-    if (to.drop === 'counter' && src.from === 'oven') return p?.stage ? moveOf(src.id, 'out') : { ops: takeOutOps(src.id), says: words('pizzeria-take-out-title', { pizza: labelOf(src.id) }) };
+    // (out of the oven, back onto the counter: the pizza has not gone in, so it is preparing again)
+    if (to.drop === 'counter' && src.from === 'oven') return p?.stage ? moveOf(src.id, 'preparing') : { ops: takeOutOps(src.id), says: words('pizzeria-take-out-title', { pizza: labelOf(src.id) }) };
   }
   return null;
 }
@@ -596,7 +595,7 @@ document.addEventListener('click', (e) => {
   else if (d.untwist) guardEdit(twistOps(d.untwist, false));
   else if (d.holds) guardEdit(holdsOps(d.holds, Number(d.to)));
   else if (d.setGuest) pickFor(b, words('pizzeria-choose-guest', { pizza: labelOf(d.setGuest) }), plan.guests.map((x) => ({ id: x.id, label: x.label, image: x.image })), (id) => [d.setGuest, t.guests.for, id]);
-  else if (d.takeOut) { if (plan.pizzas.find((x) => x.id === d.takeOut)?.stage) moveTo(d.takeOut, 'out').catch((err) => { console.error(err); say(err.message); }); else guardEdit(takeOutOps(d.takeOut)); }
+  else if (d.takeOut) guardEdit(takeOutOps(d.takeOut));      // (a world without the stages: in one with them, the Stage menu sends a pizza back to the counter)
   else if (d.addTopping) pickFor(b, words('pizzeria-choose-topping', { pizza: labelOf(d.addTopping) }), plan.toppings.map((x) => ({ id: x.id, label: x.label, image: x.image, note: x.level ? chilies(x.level.heat) : '' })), (id) => [d.addTopping, t.pie.topping, id]);
   else if (d.setBase) pickFor(b, words('pizzeria-choose-base', { pizza: labelOf(d.setBase) }), plan.bases.map((x) => ({ id: x.id, label: x.label, image: x.image })), (id) => [d.setBase, t.crust.base, id]);
   else if (d.setCountry) pickFor(b, words('pizzeria-choose-country', { pizza: labelOf(d.setCountry) }), plan.countries.map((x) => ({ id: x.id, label: x.label, image: x.image })), (id) => [d.setCountry, t.origin.origin, id]);
@@ -684,7 +683,7 @@ window.pizzeria = {
   wouldSay: (kind, id, target) => dropOf({ kind, id }, document.querySelector(target))?.says ?? null,
   close: (pizza, on = true) => edit(closeOps(pizza, on)),
   bake: (pizza, oven) => (plan.pizzas.find((x) => x.id === pizza)?.stage ? moveTo(pizza, 'baking', oven) : edit(bakeOps(pizza, ovenFor(oven)?.id))),
-  takeOut: (pizza) => (plan.pizzas.find((x) => x.id === pizza)?.stage ? moveTo(pizza, 'out') : edit(takeOutOps(pizza))),
+  takeOut: (pizza) => (plan.pizzas.find((x) => x.id === pizza)?.stage ? moveTo(pizza, 'preparing') : edit(takeOutOps(pizza))),
   move: (pizza, to, oven) => moveTo(pizza, to, oven), wouldMove: (pizza, to) => moveOf(pizza, to).says, toBoard,
   twist: (pizza, on = true) => edit(twistOps(pizza, on)), holds: (oven, n) => edit(holdsOps(oven, n)),
   lightLinks: (chosen, quiet) => Links.light(chosen, view.links, quiet),

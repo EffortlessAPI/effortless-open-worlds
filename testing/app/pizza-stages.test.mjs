@@ -1,14 +1,17 @@
-// A pizza's stages are a state machine of the world's own (owner, 2026-12-27: "it goes from preparing to in the oven to being baked, then coming out of the oven,
-// going in a box and being delivered. That should be a state machine for the whole process ... we need to be able to manage the thing at any state").
-// Each stage is a class the world works out from the moments somebody stated and from its clock; the six classes share no member. Held here, on the world's
-// answer (GET /api/world):
-//   - Rocco's shop opens with a pizza in every stage, and the clock moves them (baking to baked) and back;
+// A pizza's stages are a state machine of the world's own. Owner, 2026-12-27: "it goes from preparing to in the oven to being baked, then coming out of the
+// oven, going in a box and being delivered ... we need to be able to manage the thing at any state". Owner, 2026-12-28: "the pizza now shows in an oven when
+// it is baking, and in a box when it is baked. The 'take it out of the oven' step is not necessary anymore", and yes to the world putting a baked pizza
+// straight into a box. So there are four stages: Preparing, Baking, In a box (baked: went in and its time is up, by the world's clock) and Delivered. Each is
+// a class the world works out from the moments somebody stated and from its clock; the four classes share no member. Held here, on the world's answer
+// (GET /api/world):
+//   - Rocco's shop opens with a pizza in every stage, and the clock moves them (baking to in a box) and back; the oven counts a pizza only while it bakes,
+//     so a pizza leaves it by itself when its time is up;
 //   - a move to any stage, from any stage, in either direction, is one change (stages.js moveOps, what the Pizzeria and the Orders board send), and the world
 //     then puts the pizza in that stage and no other, with nothing to object to; a move into the oven puts it in the shop's oven, a move back to the counter
-//     takes it out, and the oven counts a baked pizza until it comes out;
+//     takes it out of it;
 //   - a moment stated out of order (delivered, never in the oven) puts a pizza in two stages, and the world's checks name the contradiction;
-//   - the three engines (TypeScript, Postgres, the OWL rules) say the same stages;
-//   - Pizza Bites, whose story is the film's: Sal's pizza bakes, is baked and waits in the oven, comes out; Leo's still cannot make noon once it is too late.
+//   - the three engines (TypeScript, Postgres, the OWL rules) say the same stages and the same count in the oven;
+//   - Pizza Bites, whose story is the film's: Sal's pizza bakes and is in its box once its time is up; Leo's still cannot make noon once it is too late.
 // Run: node --test testing/app/pizza-stages.test.mjs        (ports 44781-44784)
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -23,9 +26,10 @@ const CATALOG = JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds', 'adminis
 const T = stageTerms(widgetBindings(CATALOG));
 const STAGES = LANES.map((l) => l.stage);
 // Rocco's shop at 10:30, as its file has it: a pizza in each stage.
-const SHOP = { preparing: 'Lasso', baking: 'Margherita', baked: 'FourCheeseTwist', out: 'Mooring', boxed: 'SundayGravy', delivered: 'TugOfWar' };
+const SHOP = { preparing: 'Lasso', baking: 'Margherita', boxed: 'FourCheeseTwist', delivered: 'TugOfWar' };
 const lanesOf = (w) => Object.fromEntries(STAGES.map((s) => [s, membersOf(w, T[s])]));
 const stageOfEach = (w, ids) => Object.fromEntries(ids.map((id) => [id, stageOf(w, T, id).lanes.join('+') || 'none']));
+const inTheOven = (w) => membersOf(w, 'Pizza').filter((id) => stageOf(w, T, id).inOven);
 const at = (time) => `2026-12-26T${time}Z`;
 
 async function shop(port, engine = 'typescript', world = 'roccos-rope-crust') {
@@ -43,27 +47,39 @@ async function move(s, w, id, to, now) {
   return ops.length ? s.edit(...ops) : w;
 }
 
+test('four stages: Preparing, Baking, In a box and Delivered, each a class of the catalog\'s OrderStages widget', () => {
+  assert.deepEqual(STAGES, ['preparing', 'baking', 'boxed', 'delivered']);
+  assert.deepEqual([T.preparing, T.baking, T.boxed, T.delivered], ['PreparingPizza', 'PizzaInTheOven', 'BakedPizza', 'DeliveredPizza']);
+  for (const gone of ['cameOutAt', 'boxedAt', 'OutOfTheOvenPizza', 'BoxedPizza', 'NotOutYet', 'NotBoxedYet', 'InTheOven']) {
+    assert.ok(!JSON.stringify(CATALOG.facts).includes(`#${gone}"`) && !Object.values(T).includes(gone), `the catalog no longer names ${gone}`);
+    for (const id of ['pizza-bites', 'roccos-rope-crust', 'open-crust', 'open-crust-menu']) assert.ok(!fs.readFileSync(path.join(PROJECT, 'worlds', `${id}.world.json`), 'utf8').includes(`"${gone}"`), `${id} no longer has ${gone}`);
+  }
+});
+
 test("Rocco's shop opens with a pizza in every stage, each in exactly one, and the world's clock moves them", { timeout: 10 * 60 * 1000 * SPEED_FACTOR }, async () => {
   const s = await shop(44781);
   try {
     let w = await s.look();
-    assert.deepEqual(lanesOf(w), { preparing: ['BareRope', 'GardenKnot', 'Lasso'], baking: ['Margherita'], baked: ['FourCheeseTwist'], out: ['Mooring'], boxed: ['SundayGravy'], delivered: ['TugOfWar'] });
+    assert.deepEqual(lanesOf(w), { preparing: ['BareRope', 'GardenKnot', 'Lasso'], baking: ['Margherita'], boxed: ['FourCheeseTwist', 'Mooring', 'SundayGravy'], delivered: ['TugOfWar'] });
     const pizzas = membersOf(w, 'Pizza');
     for (const id of pizzas) assert.equal(stageOf(w, T, id).lanes.length, 1, `${id} is in exactly one stage`);
     assert.deepEqual(w.checks, [], 'nothing to object to');
-    // A baked pizza is still in the oven, and the oven counts it until it comes out.
-    assert.deepEqual(membersOf(w, T.inOven), ['FourCheeseTwist', 'Margherita']);
-    assert.equal(Number(valueOf(w, 'DeckOven', 'piesBaking')), 2);
-    // How long each has been in its stage is the world's: three minutes in the oven, four minutes done, twelve out, eleven in the box, nine delivered.
-    assert.deepEqual(Object.fromEntries(Object.entries(SHOP).map(([st, id]) => [st, stageOf(w, T, id).since])), { preparing: null, baking: 180, baked: 240, out: 720, boxed: 660, delivered: 540 });
+    // Only a baking pizza is in the oven, and the oven counts it; a baked one is in its box.
+    assert.deepEqual(inTheOven(w), ['Margherita']);
+    assert.equal(Number(valueOf(w, 'DeckOven', 'piesBaking')), 1);
+    // How long each has been in its stage is the world's: three minutes in the oven, four minutes in its box (since its time was up), nine delivered.
+    assert.deepEqual(Object.fromEntries(Object.entries(SHOP).map(([st, id]) => [st, stageOf(w, T, id).since])), { preparing: null, baking: 180, boxed: 240, delivered: 540 });
+    assert.deepEqual([stageOf(w, T, 'Mooring').since, stageOf(w, T, 'SundayGravy').since], [720, 780]);
     assert.equal(stageOf(w, T, 'Margherita').toReady, 180);
-    // 10:34: the Margherita's six minutes are up, and it waits in the oven, baked.
+    // 10:34: the Margherita's six minutes are up, and it is in its box: it left the oven by itself, and the oven counts nothing.
     w = await s.edit({ op: 'clock', running: false, at: at('10:34:00') });
-    assert.deepEqual(stageOfEach(w, ['Margherita', 'FourCheeseTwist']), { Margherita: 'baked', FourCheeseTwist: 'baked' });
-    assert.equal(Number(valueOf(w, 'DeckOven', 'piesBaking')), 2, 'a baked pizza is still in the oven');
-    // Wound back to 10:22, the Four Cheese Twist is baking again, and the Margherita has not gone in: two moments said, and the clock reads them both.
+    assert.deepEqual(stageOfEach(w, ['Margherita', 'FourCheeseTwist']), { Margherita: 'boxed', FourCheeseTwist: 'boxed' });
+    assert.deepEqual(inTheOven(w), []);
+    assert.equal(Number(valueOf(w, 'DeckOven', 'piesBaking')), 0, 'a baked pizza is out of the oven');
+    // Wound back to 10:22, the Four Cheese Twist is baking again (in the oven, counted), and the Margherita has not gone in.
     w = await s.edit({ op: 'clock', running: false, at: at('10:22:00') });
     assert.equal(stageOf(w, T, 'FourCheeseTwist').stage, 'baking');
+    assert.equal(Number(valueOf(w, 'DeckOven', 'piesBaking')), 1);
   } finally { s.app.stop(); }
 });
 
@@ -84,20 +100,22 @@ test('a move to any stage from any stage, either way, is one change, and the wor
         assert.deepEqual(w.checks, [], `${id} back from ${to} to ${from}: nothing to object to`);
       }
     }
-    // Into the oven, the pizza goes into the shop's oven (one change: the moment and the oven's link), and the oven counts it; back on the counter, it is out of both.
+    // Into the oven, the pizza goes into the shop's oven (one change: the moment and the oven's link), and the oven counts it.
     w = await move(s, w, 'Lasso', 'baking', now);
     assert.ok(w.links.some((l) => l.subject === 'DeckOven' && l.property === 'bakes' && l.object === 'Lasso' && l.stated));
-    assert.equal(Number(valueOf(w, 'DeckOven', 'piesBaking')), 3);
-    w = await move(s, w, 'Lasso', 'out', now);
-    assert.equal(Number(valueOf(w, 'DeckOven', 'piesBaking')), 2, 'out of the oven, it no longer counts');
+    assert.equal(Number(valueOf(w, 'DeckOven', 'piesBaking')), 2);
+    // Into a box: it went in when it would be baked by now (twelve minutes for a deep pan), so its time is up and the oven no longer counts it.
+    w = await move(s, w, 'Lasso', 'boxed', now);
+    assert.equal(new Date(Date.parse(String(stageOf(w, T, 'Lasso').moments.wentIn).replace(' ', 'T'))).toISOString(), '2026-12-26T10:18:00.000Z');
+    assert.equal(Number(valueOf(w, 'DeckOven', 'piesBaking')), 1, 'in its box, it no longer counts');
     w = await move(s, w, 'Lasso', 'preparing', now);
     assert.ok(!w.links.some((l) => l.property === 'bakes' && l.object === 'Lasso'));
-    assert.deepEqual([stageOf(w, T, 'Lasso').moments, stageOf(w, T, 'Lasso').stage], [{ wentIn: null, cameOut: null, boxedAt: null, deliveredAt: null }, 'preparing']);
-    // Straight from the counter to delivered: every moment up to it is said, in order, and "went in" is the moment the world says it would be baked by now.
+    assert.deepEqual([stageOf(w, T, 'Lasso').moments, stageOf(w, T, 'Lasso').stage], [{ wentIn: null, deliveredAt: null }, 'preparing']);
+    // Straight from the counter to delivered: both moments are said, and "went in" is the moment the world says it would be baked by now.
     w = await move(s, w, 'Lasso', 'delivered', now);
     const m = stageOf(w, T, 'Lasso').moments;
-    assert.deepEqual([m.wentIn, m.cameOut, m.boxedAt, m.deliveredAt].map((v) => new Date(Date.parse(String(v).replace(' ', 'T'))).toISOString()),
-      ['2026-12-26T10:18:00.000Z', '2026-12-26T10:30:00.000Z', '2026-12-26T10:30:00.000Z', '2026-12-26T10:30:00.000Z'], 'deep pan: twelve minutes before now');
+    assert.deepEqual([m.wentIn, m.deliveredAt].map((v) => new Date(Date.parse(String(v).replace(' ', 'T'))).toISOString()),
+      ['2026-12-26T10:18:00.000Z', '2026-12-26T10:30:00.000Z'], 'deep pan: twelve minutes before now');
   } finally { s.app.stop(); }
 });
 
@@ -114,11 +132,9 @@ test("a moment said out of order puts a pizza in two stages, the world's checks 
     w = await move(s, w, 'LeosPizza', 'boxed', at('11:30:00'));
     assert.deepEqual(stageOf(w, T, 'LeosPizza').lanes, ['boxed']);
     assert.deepEqual(w.checks, []);
-    // Sal's pizza went in at 11:28 on a thin base (six minutes): at 11:40 it is baked and still in the oven; taken out, it is out of the oven.
+    // Sal's pizza went in at 11:28 on a thin base (six minutes): at 11:40 its time is up, and it is in its box, out of the oven, with nothing touched.
     w = await s.edit({ op: 'clock', running: false, at: at('11:40:00') });
-    assert.deepEqual([stageOf(w, T, 'SalsPizza').stage, membersOf(w, T.inOven)], ['baked', ['SalsPizza']]);
-    w = await move(s, w, 'SalsPizza', 'out', at('11:40:00'));
-    assert.deepEqual([stageOf(w, T, 'SalsPizza').stage, membersOf(w, T.inOven)], ['out', []]);
+    assert.deepEqual([stageOf(w, T, 'SalsPizza').stage, inTheOven(w)], ['boxed', []]);
     // Leo's own story is unchanged: back on the counter, a deep pan cannot make noon after 11:48, and once it is in the oven it is no longer too late.
     w = await move(s, w, 'LeosPizza', 'preparing', at('11:40:00'));
     w = await s.edit({ op: 'clock', running: false, at: at('11:48:30') });
@@ -126,10 +142,10 @@ test("a moment said out of order puts a pizza in two stages, the world's checks 
     w = await move(s, w, 'LeosPizza', 'baking', at('11:48:30'));
     assert.deepEqual(membersOf(w, 'TooLatePizza'), []);
     assert.ok(membersOf(w, 'LatePizza').includes('LeosPizza'));
-    // A pizza with no base has no bake time: the world cannot say it is baked, so it cannot be moved there.
+    // A pizza with no base has no bake time: when it is baked is an open question, so it cannot be moved into a box.
     w = await s.edit({ op: 'join', label: 'Plain dough' }, { op: 'state', subjectNamed: 'Plain dough', property: 'isA', object: 'Pizza' });
     const dough = w.individuals.find((i) => i.label === 'Plain dough').id;
-    assert.deepEqual(moveOps(dough, stageOf(w, T, dough), 'baked', T, { now: at('11:48:30') }), { ops: [], refused: 'no-bake-time' });
+    assert.deepEqual(moveOps(dough, stageOf(w, T, dough), 'boxed', T, { now: at('11:48:30') }), { ops: [], refused: 'no-bake-time' });
   } finally { s.app.stop(); }
 });
 
@@ -140,7 +156,8 @@ test('the three engines say the same stages, as the shop opens and after a pizza
     const [ts, pg, owl] = await Promise.all(['typescript', 'postgres', 'owl'].map(ask));
     for (const [name, other] of [['postgres', pg], ['owl', owl]]) {
       assert.deepEqual(lanesOf(other), lanesOf(ts), `${what}: ${name} puts the pizzas in the stages TypeScript does`);
-      assert.deepEqual(membersOf(other, T.inOven), membersOf(ts, T.inOven), `${what}: ${name}, in the oven`);
+      assert.deepEqual(membersOf(other, T.bakingOrBaked), membersOf(ts, T.bakingOrBaked), `${what}: ${name}, went in and not delivered`);
+      assert.equal(Number(valueOf(other, 'DeckOven', 'piesBaking')), Number(valueOf(ts, 'DeckOven', 'piesBaking')), `${what}: ${name}, how many the oven counts`);
       assert.deepEqual(other.checks, ts.checks, `${what}: ${name}, the checks`);
       for (const id of membersOf(ts, 'Pizza')) assert.equal(stageOf(other, T, id).since, stageOf(ts, T, id).since, `${what}: ${name}, how long ${id} has been in its stage`);
     }
@@ -149,12 +166,13 @@ test('the three engines say the same stages, as the shop opens and after a pizza
   try {
     let w = await agree('as the shop opens');
     w = await move(s, w, 'Mooring', 'baking', at('10:30:00'));
-    w = await move(s, w, 'TugOfWar', 'out', at('10:30:00'));
-    w = await move(s, w, 'Lasso', 'baked', at('10:30:00'));
-    w = await agree('the Mooring sent back to the oven, the Tug of War out of its box, the Lasso baked');
-    assert.deepEqual(stageOfEach(w, ['Mooring', 'TugOfWar', 'Lasso']), { Mooring: 'baking', TugOfWar: 'out', Lasso: 'baked' });
-    await s.edit({ op: 'state', subject: 'GardenKnot', property: 'boxedAt', value: at('10:29:00') });
-    w = await agree('a box said of a pizza that never went into the oven');
-    assert.deepEqual(stageOf(w, T, 'GardenKnot').lanes, ['preparing', 'boxed']);
+    w = await move(s, w, 'TugOfWar', 'boxed', at('10:30:00'));
+    w = await move(s, w, 'Lasso', 'boxed', at('10:30:00'));
+    w = await agree('the Mooring sent back to the oven, the Tug of War back in its box, the Lasso baked');
+    assert.deepEqual(stageOfEach(w, ['Mooring', 'TugOfWar', 'Lasso']), { Mooring: 'baking', TugOfWar: 'boxed', Lasso: 'boxed' });
+    assert.equal(Number(valueOf(w, 'DeckOven', 'piesBaking')), 2, 'the Margherita and the Mooring');
+    await s.edit({ op: 'state', subject: 'GardenKnot', property: 'deliveredAt', value: at('10:29:00') });
+    w = await agree('a delivery said of a pizza that never went into the oven');
+    assert.deepEqual(stageOf(w, T, 'GardenKnot').lanes, ['preparing', 'delivered']);
   } finally { s.app.stop(); }
 });

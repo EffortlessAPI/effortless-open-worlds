@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="orders.css">
 <script>if (self !== top) { document.documentElement.classList.add('in-frame'); }</script>
 </head>
-<!-- The Orders board, a visualizer of a world of type Pizza: a lane for each stage of a pizza the world works out (preparing, baking, baked and waiting in
-     the oven, out of the oven, in a box, delivered), every pizza a card in the lane of its stage, with how long it has been there on the world's own clock.
+<!-- The Orders board, a visualizer of a world of type Pizza: a lane for each stage of a pizza the world works out (preparing, baking, in a box once it is
+     baked, delivered), every pizza a card in the lane of its stage, with how long it has been there on the world's own clock.
      WHICH classes and kinds of fact it draws are the catalog's (GET /api/visualizers/Orders); plan.js reads the world's answer into lanes, orders.js draws
      them, and what a stage is and what a move states is ../pizzeria/stages.js, shared with the Pizzeria. A card dragged onto any lane, or a lane picked
      from its Move menu, is one change of the world (POST /api/world/edit); the world then says the stage. Every word it shows is a WorldTexts row

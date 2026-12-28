@@ -104,60 +104,66 @@ with each person ordering their own pizza ... more pedagogically consumable. But
 - Tests: `pizza-bites.test.mjs` (the film's story on the world's answer and on the page), `pizza-bites-engines-and-hermit.test.mjs`,
   `grow-world.test.mjs`, `visualizer-notes.test.mjs` (the notes' rule).
 
-## A pizza's stages, and the Orders board (2026-12-27)
+## A pizza's stages, and the Orders board (2026-12-27; four stages since 2026-12-28)
 
-Owner, 2026-12-27: "It needs to be taken out of the oven when it is baked ... There just needs to be additional state so that it goes from preparing to
-in the oven to being baked, then coming out of the oven, going in a box and being delivered. That should be a state machine for the whole process, with
-an admin dashboard that lets us see/manage all of those. So - we need to be able to manage the thing at any state."
+Owner, 2026-12-27: "There just needs to be additional state so that it goes from preparing to in the oven to being baked ... That should be a state machine
+for the whole process, with an admin dashboard that lets us see/manage all of those. So - we need to be able to manage the thing at any state." Owner,
+2026-12-28: "the pizza now shows in an oven when it is baking, and in a box when it is baked. The 'take it out of the oven' step is not necessary anymore."
+Asked whether the app itself should put a baked pizza straight into a box, so that "baked" means "in a box", he said yes.
 
-- **The states are classes the world works out, in all four Pizza worlds** (one ontology: Pizza Bites still grows into the shop). Somebody states up to
-  four moments of a pizza (`wentInAt`, and new: `cameOutAt`, `boxedAt`, `deliveredAt`); each stage is a defined class that reads its own moment and the
-  absence of the next, over the facts in hand (closed world):
+- **The stages are classes the world works out, in all four Pizza worlds** (one ontology: Pizza Bites still grows into the shop). Somebody states up to
+  two moments of a pizza (`wentInAt`, `deliveredAt`); each stage is a defined class over them and the world's clock, closed world:
 
   | Class | Label | A member is |
   |---|---|---|
   | `PreparingPizza` | Preparing | a pizza with no `wentInAt` said |
-  | `PizzaInTheOven` | Baking | `InTheOven` (went in, no `cameOutAt` said) whose time is not up (`isBaking`) |
-  | `BakedPizza` | Baked | `InTheOven` whose time is up (`isBaked`): done, and still in the oven until somebody takes it out |
-  | `OutOfTheOvenPizza` | Out of the oven | `cameOutAt` said, no `boxedAt` said |
-  | `BoxedPizza` | In a box | `boxedAt` said, no `deliveredAt` said |
+  | `PizzaInTheOven` | Baking | `BakingOrBaked` whose time is not up (`isBaking`) |
+  | `BakedPizza` | In a box | `BakingOrBaked` whose time is up (`isBaked`): baked, out of the oven, in its box, with nothing touched |
   | `DeliveredPizza` | Delivered | `deliveredAt` said: the last stage |
 
-  The helpers `NotOutYet`, `NotBoxedYet`, `NotDeliveredYet` (each "no such moment said") and `InTheOven` are rows of `definitions` too, because a definition
-  row says one thing of its property. The six stage classes are also `classes` of the world with `disjointWith` the later ones, so a pizza in two stages is
-  a contradiction the world's checks name (`disjoint-classes`): a moment said out of order (delivered, never in the oven) does that. They have no
-  `subClassOf` Pizza: their definitions read Pizza, and a subclass axiom back to it is a recursion the tables refuse.
-- **Baked means "done, still in the oven"**, not finished. The oven counts a pizza until it comes out: `piesBaking` (label "pizzas in it now") is the
-  pizzas it bakes that went in by now less those that came out by now, so a full oven takes nothing new until somebody empties it. `TooLatePizza` is now
-  `PastItsStart` and `PreparingPizza` (before, "not baking and not baked", which a delivered pizza also was).
-- **How long a pizza has been in its stage is the world's**: `secondsSinceIn`, `secondsSinceReady`, `secondsSinceOut`, `secondsSinceBoxed`,
-  `secondsSinceDelivered`, and `bakedNowIfInAt` (the moment it would have gone in to be baked now), all workings. `isBaking` is a working too: an early
-  pulled pizza still has baking time left, and its stage is the class.
-- **A move is one change, any stage to any stage** (`app/public/pizzeria/stages.js` `moveOps`, shared by the Pizzeria and the board): every moment up to
-  the target stage is said (one already stated is kept; a missing one is the world's now, and a missing "went in" is `bakedNowIfInAt`), every later one is
-  taken back. To Baking says "went in" again at now unless the pizza is baking; to Baked says it at `bakedNowIfInAt` unless the world already says its time
-  is up (a pizza with no base has no bake time and cannot be moved there); into the oven, the pizza goes into one of the world's ovens (`bakes`); back to
-  Preparing takes the stated `bakes` away. So a moved pizza's moments are always a beginning of the four, and the world puts it in exactly one stage.
-  Moments are stated to the whole second (`toTheSecond`), so the three engines compute the same seconds from them.
-- **The catalog's widget `OrderStages`** binds the six classes, the helpers, the moments and the workings. The Pizzeria implements it: an oven round a pizza
-  the world says is `InTheOven` (baking, or baked with a green rim and "Done: take it out" in the oven's mouth), a box while it is `BoxedPizza`, nothing once
-  it is out, and a delivered pizza moved down out of the counter into a "Delivered" section (closed until opened). Under each picture the stage's words, the
-  button to the next stage and a Stage menu to any stage. A world saved before the stages (no `InTheOven` defined) is drawn as before: oven while baking,
-  box once baked. The page's link to the board is whichever other visualizer of the catalog implements `OrderStages`, installed in the world's views when
-  it is not there yet.
+  The helpers `NotDeliveredYet` ("no delivery said") and `BakingOrBaked` (went in, not delivered) are rows of `definitions` too, because a definition row
+  says one thing of its property, and `isBaked` on its own reads a blank `readyAt` as 0 on two engines. The four stage classes are also `classes` of the
+  world with `disjointWith` the later ones, so a pizza in two stages is a contradiction the world's checks name (`disjoint-classes`): a moment said out of
+  order (delivered, never in the oven) does that. They have no `subClassOf` Pizza: their definitions read Pizza, and a subclass axiom back to it is a
+  recursion the tables refuse.
+- **"In a box" is the class `BakedPizza`**, the class the PizzaOven widget has always bound as `baked`: one class for "baked" and "in a box", as the owner
+  ruled, so the Pizzeria's frame (oven while `baking`, box once `baked`) and the board's lane are the same fact of the world, and a world saved before the
+  stages still draws its box from the same class.
+- **The oven counts a pizza only while it bakes**: `piesBaking` ("pizzas baking in it now") is the pizzas it bakes that went in by now less those whose
+  `readyAt` is by now, so a pizza leaves the oven by itself when its time is up and a full oven makes room on the clock. A pizza in the oven with no base
+  (no `readyAt`) stays counted: when it is baked is an open question. `TooLatePizza` is `PastItsStart` and `PreparingPizza`.
+- **How long a pizza has been in its stage is the world's**: `secondsSinceIn` (Baking), `secondsSinceReady` (In a box), `secondsSinceDelivered`, and
+  `bakedNowIfInAt` (the moment it would have gone in to be baked now), all workings. `isBaking` is a working too.
+- **A move is one change, any stage to any stage** (`app/public/pizzeria/stages.js` `moveOps`, shared by the Pizzeria and the board): to Preparing takes
+  both moments back and the stated `bakes`; to Baking says "went in" at now unless the pizza is baking, and puts it into one of the world's ovens (`bakes`);
+  to In a box says "went in" at `bakedNowIfInAt` unless the world already says its time is up (a pizza with no base has no bake time and cannot be moved
+  there), and takes back a delivery; to Delivered does the same for "went in" and says the delivery at now. So a moved pizza's moments are a beginning of
+  the two, and the world puts it in exactly one stage. Moments are stated to the whole second (`toTheSecond`), so the three engines compute the same
+  seconds from them. A move to In a box states no oven: which oven baked it is not known, and the oven would not count it anyway.
+- **The catalog's widget `OrderStages`** binds the four classes, the two helpers, the two moments and the workings. The Pizzeria implements it: an oven
+  round a pizza the world says is baking (or in the oven with no bake time), an open box round one it says is baked, and a delivered pizza moved down out of
+  the counter into a "Delivered" section (closed until opened). Under each picture the stage's words, a Delivered button on a pizza in its box, and a Stage
+  menu to any stage. Nothing offers to take a pizza out of the oven. A world saved without `BakingOrBaked` defined (before the stages, or with the six of
+  2026-12-27) is drawn as before the stages: oven while `PizzaInTheOven`, box while `BakedPizza`. The page's link to the board is whichever other
+  visualizer of the catalog implements `OrderStages`, installed in the world's views when it is not there yet.
 - **Orders** (`app/public/orders/`, catalog visualizer `Orders`, named in the views of Pizza Bites and Rocco's shop, the whole width: `showsGraphBeside`
   false): a lane per stage in the stages' order, named by the world's labels, each pizza a card with its portrait, name and time in its stage counted on
   between looks; a card dragged onto any lane is the move, said before the drop; each card's Move menu does the same on a phone; the Baking lane shows each
-  oven's "n of m in it"; a pizza in no stage or two stands apart under the lanes, red with the world's check. It looks every second while the clock runs
+  oven's "n of m baking"; a pizza in no stage or two stands apart under the lanes, red with the world's check. It looks every second while the clock runs
   (2.5 s stopped) and at once when another page of the browser changes the world.
-- **Rocco's shop opens with a pizza in every lane** at 10:30 (Lasso, Garden Knot, Bare Rope preparing; Margherita baking; Four Cheese Twist baked; the
-  Mooring out; Sunday Gravy boxed; the Tug of War delivered). Pizza Bites keeps its film's story (12 individuals: no room for more pizzas).
-- **HermiT and a class that is both a class of the world and defined**: the file HermiT read carried no definition (`to_owl`, switched), so the stage
-  memberships were "only here" in its comparison. Since 2026-12-28 the file states every definition OWL 2 DL can (Vegetarian, Cheesy, Interesting, Rocco's),
-  and the stages' definitions, which count over the facts in hand or read the clock, are left out of it by name: the comparison lists what the world holds
-  of them (`notInFile`) and holds HermiT to the rest (`notes/the-validator.md`, "Defined classes and closures").
-- Tests: `pizza-stages.test.mjs` (the classes across the clock, every move both ways, the clash, three engines), `pizza-orders-board.test.mjs` (lanes,
-  drags, the clock, the phone, the Pizzeria's frames and Delivered section), `pizzeria-oven-and-box.test.mjs` (baked stays in the oven).
+- **Rocco's shop opens with a pizza in every lane** at 10:30: the Lasso, the Garden Knot and the Bare Rope preparing; the Margherita baking (the oven
+  counts 1 of 4); the Four Cheese Twist, the Mooring and Sunday Gravy in their boxes; the Tug of War delivered. Pizza Bites keeps its film's story
+  (12 individuals: no room for more pizzas): Sal's pizza bakes from 11:28 and is in its box at 11:34.
+- **A saved world that states `cameOutAt` or `boxedAt`** (one saved on 2026-12-27) is not upgraded (`app/lib/upgrades.mjs` brings the platform's renames
+  level, and these are the world's own terms and facts, which a saved version keeps): it keeps its six classes and is drawn as a world without the stages.
+- **HermiT and a class that is both a class of the world and defined**: the file HermiT reads states every definition OWL 2 DL can (Vegetarian, Cheesy,
+  Interesting, Rocco's), and the stages' definitions, which count over the facts in hand or read the clock, are left out of it by name: the comparison lists
+  what the world holds of them (`notInFile`) and holds HermiT to the rest (`notes/the-validator.md`, "Defined classes and closures").
+- History: from 2026-12-27 to 2026-12-28 there were six stages, with "Baked" (done, still in the oven, "Done: take it out"), "Out of the oven" and "In a
+  box" read from two more moments, `cameOutAt` and `boxedAt`; the owner dropped the taking out the next day.
+- Tests: `pizza-stages.test.mjs` (the classes across the clock, the oven's count, every move both ways, the clash, three engines),
+  `pizza-orders-board.test.mjs` (four lanes, drags, the clock, the phone, the Pizzeria's frames and Delivered section), `pizzeria-oven-and-box.test.mjs`
+  (an oven while baking, a box once baked, nothing to take out).
 
 ## What the page may not do
 
@@ -177,7 +183,7 @@ range rule off nobody is a pizza, and the page draws none and lists them as not 
   definitions say what makes somebody a member; they cannot yet say what follows from being one.
 - The OWL of a Pizza world still names the platform's first kinds (`pizza:Person`, `pizza:isParentOf`, `pizza:BigSchool`), which the world does not
   hold and no page lists: the export writes every row of the rulebook, as the Garages export does. It is `PLAN.md`'s to move with the namespaces.
-- The stages (2026-12-27): the Open Crust pair has the stage classes and no pizza past the oven, and does not name the Orders board in its views (the +
+- The stages (2026-12-27): the Open Crust pair has the stage classes and no pizza delivered, and does not name the Orders board in its views (the +
   offers it); Pizza Bites has three pizzas, so at most three lanes have a card. Winding the clock back before a moment does not move a pizza back a
   stage (a moment is evidence whatever the clock says, unlike "went in", whose bake time reads the clock). A delivered pizza is not judged late or on time
   by when it was delivered: OnTime and Late still read when it is ready.

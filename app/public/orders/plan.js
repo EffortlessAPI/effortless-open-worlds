@@ -2,10 +2,10 @@
 // catalog's bindings of the board's widgets (GET /api/visualizers/Orders) in, the plan out. It names no class and no property: each term is a role of a
 // widget, as the catalog binds it (worlds/administration.world.json), and what a stage is, is the world's (stages.js, shared with the Pizzeria).
 //
-//   OrderStages   the six stages as lanes, in their order (preparing, baking, baked, out of the oven, in a box, delivered: each a class the world works
+//   OrderStages   the four stages as lanes, in their order (preparing, baking, in a box once it is baked, delivered: each a class the world works
 //                 out), each pizza a card in the lane of the class the world puts it in, with how long it has been there (the world's value)
 //   PizzaOven     how long a pizza in the oven has left (secondsLeft), for the card in the Baking lane
-//   OvenRoom      the ovens (oven), how many each holds (holds) and has in it now (count), whether the world calls it full (full) and the pizzas it bakes
+//   OvenRoom      the ovens (oven), how many each holds (holds) and has baking in it now (count), whether the world calls it full (full) and the pizzas it bakes
 //                 (bakes): a move into the oven goes into one of them
 //   Clashes       a pizza the world puts in two stages at once: its card stands apart, with the world's own check
 //
