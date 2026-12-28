@@ -34,8 +34,10 @@ test('the plan is the world\'s stated tree of classes, with who is stated to be 
     assert.deepEqual([jalapeno('PepperTopping').stated, jalapeno('PepperTopping').narrowest], [true, true]);
     assert.deepEqual([jalapeno('VegetableTopping').stated, jalapeno('VegetableTopping').narrowest, jalapeno('VegetableTopping').rules], [false, false, ['subclass']]);
     assert.deepEqual([node('PizzaTopping').count, node('PizzaTopping').statedCount], [4, 0]);
-    // Nobody is stated a pizza: both are concluded ones (Domain and range), listed under Pizza and under each class the world works out for them.
-    assert.deepEqual(node('Pizza').members.map((m) => [m.id, m.stated, m.narrowest, m.rules]), [['Margherita', false, true, ['domain']], ['Firecracker', false, true, ['domain']]]);
+    // Nobody is stated a pizza: both are concluded ones, listed under Pizza and under each class the world works out for them. The rules that conclude
+    // Pizza are Domain and range and, since a pizza's stages are classes of the world defined as kinds of pizza (2026-12-27), Subclass: somebody stated
+    // to be delivered is a pizza.
+    assert.deepEqual(node('Pizza').members.map((m) => [m.id, m.stated, m.narrowest, m.rules]), [['Margherita', false, true, ['domain', 'subclass']], ['Firecracker', false, true, ['domain', 'subclass']]]);
     assert.deepEqual(node('SpicyPizza').members.map((m) => [m.id, m.rules, m.at.field]), [['Firecracker', ['definition'], 'IsSpicyPizza']]);
     // The classes that share no member are the world's own checks, and so is the class nothing can be.
     assert.deepEqual(node('Pizza').disjointWith.map((c) => c.id).sort(), ['IceCream', 'PizzaBase', 'PizzaTopping']);
@@ -62,7 +64,7 @@ test('on the page: somebody dragged onto a class is stated to be of it, the worl
     // A stated member is solid with a cross; a concluded one is dashed, wears the mark of the rule that put it there and is marked for the explainer.
     assert.equal(await page.run('document.querySelector("[data-class=PepperTopping] > .members [data-member=Jalapeno]").classList.contains("stated")'), true);
     const pizza = await page.run('(() => { const c = document.querySelector("[data-class=Pizza] > .members [data-member=Margherita]"); const i = c.querySelector(".why-icon"); return [c.classList.contains("concluded"), i.dataset.erDag, i.dataset.erRow, c.querySelector(".by").textContent, !!c.querySelector(".off")]; })()');
-    assert.deepEqual(pizza, [true, 'Individuals.IsPizza', 'Margherita', '⇥', false]);
+    assert.deepEqual(pizza, [true, 'Individuals.IsPizza', 'Margherita', '⇥⊑', false]);
     assert.match(await page.run('document.querySelector("[data-class=CheesyVegetableTopping] .never").textContent'), /Nothing can be a Cheesy vegetable topping/);
     await shot(page, 'class-tree.png');
     // "Stated only": what the world worked out steps out of the tree, and what was said stays.

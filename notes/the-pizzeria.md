@@ -176,4 +176,8 @@ range rule off nobody is a pizza, and the page draws none and lists them as not 
   definitions say what makes somebody a member; they cannot yet say what follows from being one.
 - The OWL of a Pizza world still names the platform's first kinds (`pizza:Person`, `pizza:isParentOf`, `pizza:BigSchool`), which the world does not
   hold and no page lists: the export writes every row of the rulebook, as the Garages export does. It is `PLAN.md`'s to move with the namespaces.
+- The stages (2026-12-27): the Open Crust pair has the stage classes and no pizza past the oven, and does not name the Orders board in its views (the +
+  offers it); Pizza Bites has three pizzas, so at most three lanes have a card. Winding the clock back before a moment does not move a pizza back a
+  stage (a moment is evidence whatever the clock says, unlike "went in", whose bake time reads the clock). A delivered pizza is not judged late or on time
+  by when it was delivered: OnTime and Late still read when it is ready.
 - A third picture worth building: the menu as a printed card, each line a pizza with the classes it earns, for a projector.

@@ -1,7 +1,7 @@
 {
- "rulebook": "74a2ee268a3efa9e31644a01a0928623afa82923fee5379f80cf88a68e2f2195",
+ "rulebook": "bbfcc032102b25053e923b9e8384b5bef0412fd9f8627222f95251490c17f9cf",
  "versionOne": {
-  "rows": "3fd3867a46b419e023677c315a8d3ba1589cb12968be498a20819ca4236b45cb",
+  "rows": "e4adbfd932a14e1ff393995ac1d9a07e3d379ce01e718645049900cdbe7d9bda",
   "says": {
    "view": {
     "features": [
@@ -1913,7 +1913,7 @@
    }
   },
   "pizza-bites": {
-   "file": "c2f0e86e928fae3385bc2a012072833f7306232c28c124882986c810ad147422",
+   "file": "270ddb7710d80654a02f18e22ba9b8a3f19bbfbe2753219cc9fbec1b05867e68",
    "says": {
     "view": {
      "features": [
@@ -2046,9 +2046,18 @@
       "isReadyOnTime",
       "mustGoInBy",
       "secondsPastStart",
-      "hasMissedItsStart"
+      "hasMissedItsStart",
+      "cameOutAt",
+      "boxedAt",
+      "deliveredAt",
+      "secondsSinceIn",
+      "secondsSinceReady",
+      "secondsSinceOut",
+      "secondsSinceBoxed",
+      "secondsSinceDelivered",
+      "bakedNowIfInAt"
      ],
-     "propertyCount": 39,
+     "propertyCount": 48,
      "defined": [
       {
        "id": "BigSchool",
@@ -2212,7 +2221,7 @@
    }
   },
   "roccos-rope-crust": {
-   "file": "053d996862aca0675a011460965632dee6ef1798456bec9bb47f0a632e8c2d1d",
+   "file": "445615c39981d16a14b7ad786b0339204c0cb4d9b19abf12ca01fed858eacb52",
    "says": {
     "view": {
      "features": [
@@ -2358,9 +2367,18 @@
       "isBakedIn",
       "holds",
       "piesBaking",
-      "isFull"
+      "isFull",
+      "cameOutAt",
+      "boxedAt",
+      "deliveredAt",
+      "secondsSinceIn",
+      "secondsSinceReady",
+      "secondsSinceOut",
+      "secondsSinceBoxed",
+      "secondsSinceDelivered",
+      "bakedNowIfInAt"
      ],
-     "propertyCount": 52,
+     "propertyCount": 61,
      "defined": [
       {
        "id": "BigSchool",
@@ -2609,7 +2627,7 @@
        "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bsvg%26quot%3B%3A%26quot%3B%26lt%3Bsvg%20viewBox%3D%5C%26quot%3B0%200%2064%2064%5C%26quot%3B%26gt%3B%26lt%3Bpath%20d%3D%5C%26quot%3BM17%2030h30l-9%2022H26z%5C%26quot%3B%20fill%3D%5C%26quot%3B%23dfeef5%5C%26quot%3B%20stroke%3D%5C%26quot%3B%239fb9c6%5C%26quot%3B%20stroke-width%3D%5C%26quot%3B2%5C%26quot%3B%20stroke-linejoin%3D%5C%26quot%3Bround%5C%26quot%3B%2F%26gt%3B%26lt%3Bcircle%20cx%3D%5C%26quot%3B24%5C%26quot%3B%20cy%3D%5C%26quot%3B24%5C%26quot%3B%20r%3D%5C%26quot%3B10%5C%26quot%3B%20fill%3D%5C%26quot%3B%23fff3d6%5C%26quot%3B%2F%26gt%3B%26lt%3Bcircle%20cx%3D%5C%26quot%3B40%5C%26quot%3B%20cy%3D%5C%26quot%3B24%5C%26quot%3B%20r%3D%5C%26quot%3B10%5C%26quot%3B%20fill%3D%5C%26quot%3B%23f7c6d4%5C%26quot%3B%2F%26gt%3B%26lt%3Bcircle%20cx%3D%5C%26quot%3B32%5C%26quot%3B%20cy%3D%5C%26quot%3B15%5C%26quot%3B%20r%3D%5C%26quot%3B9.5%5C%26quot%3B%20fill%3D%5C%26quot%3B%238a5a3c%5C%26quot%3B%2F%26gt%3B%26lt%3Bcircle%20cx%3D%5C%26quot%3B32%5C%26quot%3B%20cy%3D%5C%26quot%3B5.5%5C%26quot%3B%20r%3D%5C%26quot%3B3.6%5C%26quot%3B%20fill%3D%5C%26quot%3B%23d7261e%5C%26quot%3B%2F%26gt%3B%26lt%3Brect%20x%3D%5C%26quot%3B21%5C%26quot%3B%20y%3D%5C%26quot%3B52%5C%26quot%3B%20width%3D%5C%26quot%3B22%5C%26quot%3B%20height%3D%5C%26quot%3B5%5C%26quot%3B%20rx%3D%5C%26quot%3B2.5%5C%26quot%3B%20fill%3D%5C%26quot%3B%239fb9c6%5C%26quot%3B%2F%26gt%3B%26lt%3B%2Fsvg%26gt%3B%26quot%3B%7D%3C%2Fmetadata%3E%3Cpath%20d%3D%22M17%2030h30l-9%2022H26z%22%20fill%3D%22%23dfeef5%22%20stroke%3D%22%239fb9c6%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2224%22%20r%3D%2210%22%20fill%3D%22%23fff3d6%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2224%22%20r%3D%2210%22%20fill%3D%22%23f7c6d4%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2215%22%20r%3D%229.5%22%20fill%3D%22%238a5a3c%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%225.5%22%20r%3D%223.6%22%20fill%3D%22%23d7261e%22%2F%3E%3Crect%20x%3D%2221%22%20y%3D%2252%22%20width%3D%2222%22%20height%3D%225%22%20rx%3D%222.5%22%20fill%3D%22%239fb9c6%22%2F%3E%3C%2Fsvg%3E"
       }
      ],
-     "facts": 124,
+     "facts": 137,
      "concluded": 0,
      "kinds": [
       {
@@ -2658,13 +2676,38 @@
        "count": 2
       },
       {
+       "id": "wentInAt",
+       "label": "went into the oven at",
+       "count": 5
+      },
+      {
        "id": "crustEdge",
        "label": "has a crust whose edge is a",
        "count": 8
       },
       {
+       "id": "bakes",
+       "label": "bakes",
+       "count": 2
+      },
+      {
        "id": "holds",
        "label": "holds this many pizzas at once",
+       "count": 1
+      },
+      {
+       "id": "cameOutAt",
+       "label": "came out of the oven at",
+       "count": 3
+      },
+      {
+       "id": "boxedAt",
+       "label": "went into a box at",
+       "count": 2
+      },
+      {
+       "id": "deliveredAt",
+       "label": "was delivered at",
        "count": 1
       }
      ]
@@ -2672,7 +2715,7 @@
    }
   },
   "open-crust": {
-   "file": "72f061b3ced5a166a728cb56a4e16a3c5b0bcf0fd5ed46b9fb42c181bf7a82b2",
+   "file": "298aed017a9a0e93112a4147edcbcfed5bb7bc4a63683ce9baa22700491a76f5",
    "says": {
     "view": {
      "features": [
@@ -2804,9 +2847,18 @@
       "readyAt",
       "secondsToReady",
       "isBaking",
-      "isBaked"
+      "isBaked",
+      "cameOutAt",
+      "boxedAt",
+      "deliveredAt",
+      "secondsSinceIn",
+      "secondsSinceReady",
+      "secondsSinceOut",
+      "secondsSinceBoxed",
+      "secondsSinceDelivered",
+      "bakedNowIfInAt"
      ],
-     "propertyCount": 38,
+     "propertyCount": 47,
      "defined": [
       {
        "id": "BigSchool",
@@ -2970,7 +3022,7 @@
    }
   },
   "open-crust-menu": {
-   "file": "9a6b546e10bac1fbbc5d9ad4c29bf334312160c4b22b3bbed6c7a8dc0b1a6cf8",
+   "file": "babdff628064c674e5bc2a65b46d04d1da67476349dda58dc5f3e51e0685f76d",
    "says": {
     "view": {
      "features": [
@@ -3102,9 +3154,18 @@
       "readyAt",
       "secondsToReady",
       "isBaking",
-      "isBaked"
+      "isBaked",
+      "cameOutAt",
+      "boxedAt",
+      "deliveredAt",
+      "secondsSinceIn",
+      "secondsSinceReady",
+      "secondsSinceOut",
+      "secondsSinceBoxed",
+      "secondsSinceDelivered",
+      "bakedNowIfInAt"
      ],
-     "propertyCount": 38,
+     "propertyCount": 47,
      "defined": [
       {
        "id": "BigSchool",
@@ -5403,7 +5464,7 @@
    }
   },
   "administration": {
-   "file": "80588a8c275575bdc5229b10bdf0370cd09abdcd4f9559b1555b7bed58b6fc38",
+   "file": "d6188b1d137054a76328deb341ab07c38d74ed486b81a49fddcc822a9592e5d0",
    "says": {
     "view": {
      "features": [
@@ -6275,6 +6336,12 @@
        "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%94%A5%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%94%A5%3C%2Ftext%3E%3C%2Fsvg%3E"
       },
       {
+       "id": "OrderStages",
+       "label": "Order stages",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%93%8B%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%93%8B%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
        "id": "IngredientList",
        "label": "Ingredient list",
        "kind": "person",
@@ -6329,6 +6396,12 @@
        "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8C%B3%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8C%B3%3C%2Ftext%3E%3C%2Fsvg%3E"
       },
       {
+       "id": "Orders",
+       "label": "Orders",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%A7%BE%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%A7%BE%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
        "id": "ClassBranches",
        "label": "Class branches",
        "kind": "person",
@@ -6359,28 +6432,28 @@
        "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8E%AB%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8E%AB%3C%2Ftext%3E%3C%2Fsvg%3E"
       }
      ],
-     "facts": 1294,
+     "facts": 1354,
      "concluded": 0,
      "kinds": [
       {
        "id": "isA",
        "label": "is a",
-       "count": 130
+       "count": 132
       },
       {
        "id": "implements",
        "label": "implements",
-       "count": 107
+       "count": 113
       },
       {
        "id": "shows",
        "label": "shows",
-       "count": 91
+       "count": 92
       },
       {
        "id": "uses",
        "label": "uses",
-       "count": 82
+       "count": 83
       },
       {
        "id": "isStoryOf",
@@ -6395,27 +6468,27 @@
       {
        "id": "hasPage",
        "label": "has page",
-       "count": 26
+       "count": 27
       },
       {
        "id": "hosting",
        "label": "is hosted",
-       "count": 27
+       "count": 28
       },
       {
        "id": "requiresTerm",
        "label": "requires term",
-       "count": 82
+       "count": 88
       },
       {
        "id": "supportsTerm",
        "label": "supports term",
-       "count": 259
+       "count": 275
       },
       {
        "id": "binds",
        "label": "binds",
-       "count": 338
+       "count": 360
       },
       {
        "id": "opensIn",
@@ -6435,17 +6508,17 @@
       {
        "id": "reads",
        "label": "reads",
-       "count": 27
+       "count": 28
       },
       {
        "id": "writes",
        "label": "writes",
-       "count": 27
+       "count": 28
       },
       {
        "id": "hasDescription",
        "label": "has description",
-       "count": 27
+       "count": 28
       },
       {
        "id": "wearsStop",
@@ -6455,7 +6528,7 @@
       {
        "id": "showsGraphBeside",
        "label": "shows the graph beside it",
-       "count": 2
+       "count": 3
       }
      ]
     }

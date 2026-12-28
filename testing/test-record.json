@@ -2,7 +2,7 @@
  "files": {
   "testing/app/administration-entry.test.mjs": {
    "green": true,
-   "seconds": 22,
+   "seconds": 29,
    "pass": 3,
    "fail": 0,
    "skipped": 0
@@ -212,7 +212,7 @@
   },
   "testing/app/catalog-keeps-up-with-the-platform.test.mjs": {
    "green": true,
-   "seconds": 7,
+   "seconds": 6,
    "pass": 1,
    "fail": 0,
    "skipped": 0
@@ -233,7 +233,7 @@
   },
   "testing/app/class-tree-visualizer.test.mjs": {
    "green": true,
-   "seconds": 12,
+   "seconds": 17,
    "pass": 3,
    "fail": 0,
    "skipped": 0
@@ -877,7 +877,7 @@
   },
   "testing/app/grow-world.test.mjs": {
    "green": true,
-   "seconds": 14,
+   "seconds": 33,
    "pass": 6,
    "fail": 0,
    "skipped": 0
@@ -1080,8 +1080,8 @@
   },
   "testing/app/namespaces.test.mjs": {
    "green": true,
-   "seconds": 4,
-   "pass": 7,
+   "seconds": 9,
+   "pass": 10,
    "fail": 0,
    "skipped": 0
   },
@@ -1171,8 +1171,8 @@
   },
   "testing/app/owl.test.mjs": {
    "green": true,
-   "seconds": 10,
-   "pass": 8,
+   "seconds": 15,
+   "pass": 10,
    "fail": 0,
    "skipped": 0
   },
@@ -1185,36 +1185,50 @@
   },
   "testing/app/pizza-bites-engines-and-hermit.test.mjs": {
    "green": true,
-   "seconds": 38,
+   "seconds": 42,
    "pass": 2,
    "fail": 0,
    "skipped": 0
   },
   "testing/app/pizza-bites.test.mjs": {
    "green": true,
-   "seconds": 20,
+   "seconds": 14,
    "pass": 5,
    "fail": 0,
    "skipped": 0
   },
   "testing/app/pizza-engines-and-hermit.test.mjs": {
    "green": true,
-   "seconds": 85,
+   "seconds": 34,
    "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/pizza-orders-board.test.mjs": {
+   "green": true,
+   "seconds": 12,
+   "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/pizza-stages.test.mjs": {
+   "green": true,
+   "seconds": 30,
+   "pass": 4,
    "fail": 0,
    "skipped": 0
   },
   "testing/app/pizzeria-oven-and-box.test.mjs": {
    "green": true,
-   "seconds": 13,
+   "seconds": 11,
    "pass": 2,
    "fail": 0,
    "skipped": 0
   },
   "testing/app/pizzeria-visualizer.test.mjs": {
    "green": true,
-   "seconds": 29,
-   "pass": 5,
+   "seconds": 35,
+   "pass": 6,
    "fail": 0,
    "skipped": 0
   },
@@ -1387,10 +1401,10 @@
    "skipped": 0
   },
   "testing/app/shipped-worlds.test.mjs": {
-   "green": true,
-   "seconds": 6,
-   "pass": 3,
-   "fail": 0,
+   "green": false,
+   "seconds": 9,
+   "pass": 2,
+   "fail": 1,
    "skipped": 0
   },
   "testing/app/shutdown-closes-copies.test.mjs": {
@@ -1766,21 +1780,21 @@
   },
   "testing/app/visualizer-notes.test.mjs": {
    "green": true,
-   "seconds": 6,
+   "seconds": 3,
    "pass": 3,
    "fail": 0,
    "skipped": 0
   },
   "testing/app/visualizer-per-world.test.mjs": {
    "green": true,
-   "seconds": 4,
+   "seconds": 5,
    "pass": 1,
    "fail": 0,
    "skipped": 0
   },
   "testing/app/visualizers-draw-what-the-catalog-implements.test.mjs": {
    "green": true,
-   "seconds": 5,
+   "seconds": 13,
    "pass": 1,
    "fail": 0,
    "skipped": 0
@@ -1941,7 +1955,7 @@
   },
   "testing/app/world-files.test.mjs": {
    "green": true,
-   "seconds": 5,
+   "seconds": 9,
    "pass": 11,
    "fail": 0,
    "skipped": 0
@@ -1976,15 +1990,15 @@
   },
   "testing/app/world-views.test.mjs": {
    "green": true,
-   "seconds": 246,
+   "seconds": 308,
    "pass": 8,
    "fail": 0,
    "skipped": 0
   },
   "testing/app/worlds-hold-only-their-own.test.mjs": {
    "green": true,
-   "seconds": 13,
-   "pass": 9,
+   "seconds": 21,
+   "pass": 10,
    "fail": 0,
    "skipped": 0
   },
@@ -2060,7 +2074,7 @@
   },
   "testing/tables/world-tables.test.mjs": {
    "green": true,
-   "seconds": 88,
+   "seconds": 164,
    "pass": 5,
    "fail": 0,
    "skipped": 0
