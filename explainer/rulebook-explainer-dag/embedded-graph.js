@@ -7281,7 +7281,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "kitchen-title", "Text": "Kitchen", "Name": "kitchen-title"},
       {"WorldTextId": "kitchen-lede", "Text": "A restaurant kitchen seen from the pass, drawn from the world's facts: each cook at their stove with the ingredients they need, each dish up on the pass with its ticket and the suppliers it depends on, the pantry, and the suppliers' vans at the delivery door. Which ingredients a cook needs and which suppliers a dish depends on are the world's conclusions. Click a van to see what is at risk if it is late; drag an ingredient off a dish, or from the pantry onto one; drag a cook onto a dish to give it to them. A crate dragged off a van into the bin is no longer supplied by it; an ingredient dragged from the pantry onto a van is. Somebody new in the list is dragged onto the free stove to take them on as a line cook.", "Name": "kitchen-lede"},
       {"WorldTextId": "kitchen-none", "Text": "{world} has no kitchen: nothing in it is stated or concluded to be a {dish}, a {cook}, an {ingredient} or a {supplier}. Everything it holds is carried, and listed at the side.", "Name": "kitchen-none"},
-      {"WorldTextId": "kitchen-carried", "Text": "Not drawn here", "Name": "kitchen-carried"},
+      {"WorldTextId": "kitchen-carried", "Text": "Not in the kitchen", "Name": "kitchen-carried"},
       {"WorldTextId": "kitchen-carried-title", "Text": "The Kitchen has no drawing for these. They stay in the world as they are: the Street, the Board and the graph show them.", "Name": "kitchen-carried-title"},
       {"WorldTextId": "kitchen-carried-item", "Text": "{name}: the Kitchen has no drawing for this. Click to see its card.", "Name": "kitchen-carried-item"},
       {"WorldTextId": "kitchen-carried-kinds", "Text": "Carried facts", "Name": "kitchen-carried-kinds"},
@@ -7668,10 +7668,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "validator-tally-hermit-only", "Text": "HermiT also concludes, not counted", "Name": "validator-tally-hermit-only"},
       {"WorldTextId": "validator-tally-difference", "Text": "differ", "Name": "validator-tally-difference"},
       {"WorldTextId": "validator-tally-nobody", "Text": "nobody else asked", "Name": "validator-tally-nobody"},
-      {"WorldTextId": "validator-mark-stated", "Text": "On record: somebody stated it. Ground truth needs nobody to vouch for it.", "Name": "validator-mark-stated"},
+      {"WorldTextId": "validator-mark-stated", "Text": "On record: it is stated. A stated fact is ground truth, and needs no voucher.", "Name": "validator-mark-stated"},
       {"WorldTextId": "validator-mark-hermit", "Text": "HermiT agrees: the reasoner reaches it too, from this world read as OWL 2 DL.", "Name": "validator-mark-hermit"},
       {"WorldTextId": "validator-mark-hermit-aside", "Text": "HermiT agrees, asked without the axioms that only forbid.", "Name": "validator-mark-hermit-aside"},
-      {"WorldTextId": "validator-mark-engines", "Text": "The engines alone vouch for this one: each of them gives the same cell. OWL 2 DL cannot state it, or HermiT gave no answer.", "Name": "validator-mark-engines"},
+      {"WorldTextId": "validator-mark-engines", "Text": "The engines alone vouch for this one: each of them gives the same cell, and HermiT is not asked about it.", "Name": "validator-mark-engines"},
+      {"WorldTextId": "validator-mark-engines-definition", "Text": "The engines alone vouch for this one: each of them gives the same cell. HermiT is not asked about it, because its definition is not in the file HermiT reads: {why}.", "Name": "validator-mark-engines-definition"},
+      {"WorldTextId": "validator-mark-engines-formula", "Text": "The engines alone vouch for this one: each of them gives the same cell. It is a value a formula works out, and OWL 2 DL has no formulas.", "Name": "validator-mark-engines-formula"},
+      {"WorldTextId": "validator-mark-engines-no-answer", "Text": "The engines alone vouch for this one: each of them gives the same cell. HermiT gave no answer about this world as it stands.", "Name": "validator-mark-engines-no-answer"},
       {"WorldTextId": "validator-mark-hermit-only", "Text": "HermiT concludes this, and this world does not. It is not counted.", "Name": "validator-mark-hermit-only"},
       {"WorldTextId": "validator-mark-difference-hermit", "Text": "A difference: this world holds it, and HermiT does not.", "Name": "validator-mark-difference-hermit"},
       {"WorldTextId": "validator-mark-difference-engines", "Text": "A difference between the engines: {values}", "Name": "validator-mark-difference-engines"},
@@ -7739,8 +7742,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "validator-say-aside-nothing", "Text": "Asked again without the axioms that only forbid ({rules}), HermiT answers. No line about {name} is a conclusion OWL 2 DL can state.", "Name": "validator-say-aside-nothing"},
       {"WorldTextId": "validator-say-hermit-agrees-one", "Text": "HermiT, a reasoner from outside this project, read this world as OWL 2 DL, finds it consistent, and reaches the one conclusion about {name} that OWL 2 DL can state.", "Name": "validator-say-hermit-agrees-one"},
       {"WorldTextId": "validator-say-self-one", "Text": "HermiT also concludes one fact about {name} that this world does not: a link from a thing to itself, or what may follow from one. No rule of this world concludes that a thing is linked to itself. That is this world’s own decision. It is listed under {name} and is not counted above.", "Name": "validator-say-self-one"},
-      {"WorldTextId": "validator-say-engines-agree-some", "Text": "{engines} each worked this world out, and give the same answer on every line about {name} that an engine works out ({cells} of the {lines}: a value somebody typed is nobody’s to work out).", "Name": "validator-say-engines-agree-some"},
-      {"WorldTextId": "validator-say-engines-none", "Text": "{engines} each worked this world out. No line about {name} is worked out by an engine: all of it was typed.", "Name": "validator-say-engines-none"},
+      {"WorldTextId": "validator-say-engines-agree-some", "Text": "{engines} each worked this world out, and give the same answer on every line about {name} that an engine works out ({cells} of the {lines}: a value stated is not worked out).", "Name": "validator-say-engines-agree-some"},
+      {"WorldTextId": "validator-say-engines-none", "Text": "{engines} each worked this world out. The lines about {name} are stated, not worked out.", "Name": "validator-say-engines-none"},
       {"WorldTextId": "validator-say-engines-whole", "Text": "The same goes for all {all} cells of the whole world.", "Name": "validator-say-engines-whole"},
       {"WorldTextId": "validator-say-engines-elsewhere", "Text": "Elsewhere in this world {count} of the {all} cells are not the same on every engine: Compare engines, under More, lists them.", "Name": "validator-say-engines-elsewhere"},
       {"WorldTextId": "validator-say-engines-skipped", "Text": "Left out, because it cannot run here: {engines}.", "Name": "validator-say-engines-skipped"},
@@ -96522,4 +96525,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "61907b58cddc45a0" };
+}, stamp: "bab84bfee6d1583a" };

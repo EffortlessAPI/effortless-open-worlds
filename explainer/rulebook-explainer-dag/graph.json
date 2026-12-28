@@ -301122,7 +301122,7 @@
       },
       {
         "WorldTextId": "kitchen-carried",
-        "Text": "Not drawn here",
+        "Text": "Not in the kitchen",
         "Name": "kitchen-carried"
       },
       {
@@ -303057,7 +303057,7 @@
       },
       {
         "WorldTextId": "validator-mark-stated",
-        "Text": "On record: somebody stated it. Ground truth needs nobody to vouch for it.",
+        "Text": "On record: it is stated. A stated fact is ground truth, and needs no voucher.",
         "Name": "validator-mark-stated"
       },
       {
@@ -303072,8 +303072,23 @@
       },
       {
         "WorldTextId": "validator-mark-engines",
-        "Text": "The engines alone vouch for this one: each of them gives the same cell. OWL 2 DL cannot state it, or HermiT gave no answer.",
+        "Text": "The engines alone vouch for this one: each of them gives the same cell, and HermiT is not asked about it.",
         "Name": "validator-mark-engines"
+      },
+      {
+        "WorldTextId": "validator-mark-engines-definition",
+        "Text": "The engines alone vouch for this one: each of them gives the same cell. HermiT is not asked about it, because its definition is not in the file HermiT reads: {why}.",
+        "Name": "validator-mark-engines-definition"
+      },
+      {
+        "WorldTextId": "validator-mark-engines-formula",
+        "Text": "The engines alone vouch for this one: each of them gives the same cell. It is a value a formula works out, and OWL 2 DL has no formulas.",
+        "Name": "validator-mark-engines-formula"
+      },
+      {
+        "WorldTextId": "validator-mark-engines-no-answer",
+        "Text": "The engines alone vouch for this one: each of them gives the same cell. HermiT gave no answer about this world as it stands.",
+        "Name": "validator-mark-engines-no-answer"
       },
       {
         "WorldTextId": "validator-mark-hermit-only",
@@ -303412,12 +303427,12 @@
       },
       {
         "WorldTextId": "validator-say-engines-agree-some",
-        "Text": "{engines} each worked this world out, and give the same answer on every line about {name} that an engine works out ({cells} of the {lines}: a value somebody typed is nobody’s to work out).",
+        "Text": "{engines} each worked this world out, and give the same answer on every line about {name} that an engine works out ({cells} of the {lines}: a value stated is not worked out).",
         "Name": "validator-say-engines-agree-some"
       },
       {
         "WorldTextId": "validator-say-engines-none",
-        "Text": "{engines} each worked this world out. No line about {name} is worked out by an engine: all of it was typed.",
+        "Text": "{engines} each worked this world out. The lines about {name} are stated, not worked out.",
         "Name": "validator-say-engines-none"
       },
       {

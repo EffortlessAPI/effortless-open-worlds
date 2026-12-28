@@ -65729,7 +65729,7 @@ effortless-open-worlds:kitchen-none a owl:NamedIndividual , effortless-open-worl
 effortless-open-worlds:kitchen-carried a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "kitchen-carried" ;
     effortless-open-worlds:worldTextId "kitchen-carried" ;
-    effortless-open-worlds:text "Not drawn here" .
+    effortless-open-worlds:text "Not in the kitchen" .
 
 effortless-open-worlds:kitchen-carried-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "kitchen-carried-title" ;
@@ -67664,7 +67664,7 @@ effortless-open-worlds:validator-tally-nobody a owl:NamedIndividual , effortless
 effortless-open-worlds:validator-mark-stated a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-mark-stated" ;
     effortless-open-worlds:worldTextId "validator-mark-stated" ;
-    effortless-open-worlds:text "On record: somebody stated it. Ground truth needs nobody to vouch for it." .
+    effortless-open-worlds:text "On record: it is stated. A stated fact is ground truth, and needs no voucher." .
 
 effortless-open-worlds:validator-mark-hermit a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-mark-hermit" ;
@@ -67679,7 +67679,22 @@ effortless-open-worlds:validator-mark-hermit-aside a owl:NamedIndividual , effor
 effortless-open-worlds:validator-mark-engines a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-mark-engines" ;
     effortless-open-worlds:worldTextId "validator-mark-engines" ;
-    effortless-open-worlds:text "The engines alone vouch for this one: each of them gives the same cell. OWL 2 DL cannot state it, or HermiT gave no answer." .
+    effortless-open-worlds:text "The engines alone vouch for this one: each of them gives the same cell, and HermiT is not asked about it." .
+
+effortless-open-worlds:validator-mark-engines-definition a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-mark-engines-definition" ;
+    effortless-open-worlds:worldTextId "validator-mark-engines-definition" ;
+    effortless-open-worlds:text "The engines alone vouch for this one: each of them gives the same cell. HermiT is not asked about it, because its definition is not in the file HermiT reads: {why}." .
+
+effortless-open-worlds:validator-mark-engines-formula a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-mark-engines-formula" ;
+    effortless-open-worlds:worldTextId "validator-mark-engines-formula" ;
+    effortless-open-worlds:text "The engines alone vouch for this one: each of them gives the same cell. It is a value a formula works out, and OWL 2 DL has no formulas." .
+
+effortless-open-worlds:validator-mark-engines-no-answer a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-mark-engines-no-answer" ;
+    effortless-open-worlds:worldTextId "validator-mark-engines-no-answer" ;
+    effortless-open-worlds:text "The engines alone vouch for this one: each of them gives the same cell. HermiT gave no answer about this world as it stands." .
 
 effortless-open-worlds:validator-mark-hermit-only a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-mark-hermit-only" ;
@@ -68019,12 +68034,12 @@ effortless-open-worlds:validator-say-self-one a owl:NamedIndividual , effortless
 effortless-open-worlds:validator-say-engines-agree-some a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-say-engines-agree-some" ;
     effortless-open-worlds:worldTextId "validator-say-engines-agree-some" ;
-    effortless-open-worlds:text "{engines} each worked this world out, and give the same answer on every line about {name} that an engine works out ({cells} of the {lines}: a value somebody typed is nobody’s to work out)." .
+    effortless-open-worlds:text "{engines} each worked this world out, and give the same answer on every line about {name} that an engine works out ({cells} of the {lines}: a value stated is not worked out)." .
 
 effortless-open-worlds:validator-say-engines-none a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-say-engines-none" ;
     effortless-open-worlds:worldTextId "validator-say-engines-none" ;
-    effortless-open-worlds:text "{engines} each worked this world out. No line about {name} is worked out by an engine: all of it was typed." .
+    effortless-open-worlds:text "{engines} each worked this world out. The lines about {name} are stated, not worked out." .
 
 effortless-open-worlds:validator-say-engines-whole a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-say-engines-whole" ;

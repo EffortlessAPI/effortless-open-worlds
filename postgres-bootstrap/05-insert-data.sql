@@ -20104,7 +20104,7 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('kitchen-none', '{world} has no kitchen: nothing in it is stated or concluded to be a {dish}, a {cook}, an {ingredient} or a {supplier}. Everything it holds is carried, and listed at the side.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('kitchen-carried', 'Not drawn here') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('kitchen-carried', 'Not in the kitchen') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('kitchen-carried-title', 'The Kitchen has no drawing for these. They stay in the world as they are: the Street, the Board and the graph show them.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -21265,7 +21265,7 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('validator-tally-nobody', 'nobody else asked') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('validator-mark-stated', 'On record: somebody stated it. Ground truth needs nobody to vouch for it.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('validator-mark-stated', 'On record: it is stated. A stated fact is ground truth, and needs no voucher.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('validator-mark-hermit', 'HermiT agrees: the reasoner reaches it too, from this world read as OWL 2 DL.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -21274,7 +21274,16 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('validator-mark-hermit-aside', 'HermiT agrees, asked without the axioms that only forbid.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('validator-mark-engines', 'The engines alone vouch for this one: each of them gives the same cell. OWL 2 DL cannot state it, or HermiT gave no answer.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('validator-mark-engines', 'The engines alone vouch for this one: each of them gives the same cell, and HermiT is not asked about it.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('validator-mark-engines-definition', 'The engines alone vouch for this one: each of them gives the same cell. HermiT is not asked about it, because its definition is not in the file HermiT reads: {why}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('validator-mark-engines-formula', 'The engines alone vouch for this one: each of them gives the same cell. It is a value a formula works out, and OWL 2 DL has no formulas.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('validator-mark-engines-no-answer', 'The engines alone vouch for this one: each of them gives the same cell. HermiT gave no answer about this world as it stands.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('validator-mark-hermit-only', 'HermiT concludes this, and this world does not. It is not counted.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -21478,10 +21487,10 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('validator-say-self-one', 'HermiT also concludes one fact about {name} that this world does not: a link from a thing to itself, or what may follow from one. No rule of this world concludes that a thing is linked to itself. That is this world’s own decision. It is listed under {name} and is not counted above.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('validator-say-engines-agree-some', '{engines} each worked this world out, and give the same answer on every line about {name} that an engine works out ({cells} of the {lines}: a value somebody typed is nobody’s to work out).') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('validator-say-engines-agree-some', '{engines} each worked this world out, and give the same answer on every line about {name} that an engine works out ({cells} of the {lines}: a value stated is not worked out).') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('validator-say-engines-none', '{engines} each worked this world out. No line about {name} is worked out by an engine: all of it was typed.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('validator-say-engines-none', '{engines} each worked this world out. The lines about {name} are stated, not worked out.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('validator-say-engines-whole', 'The same goes for all {all} cells of the whole world.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
