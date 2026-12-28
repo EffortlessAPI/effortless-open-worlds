@@ -1393,6 +1393,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/session-download-retries.test.mjs": {
+   "green": true,
+   "seconds": 1,
+   "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/setting-is-unsaved.test.mjs": {
    "green": true,
    "seconds": 2,

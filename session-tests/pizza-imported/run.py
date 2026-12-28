@@ -67,15 +67,7 @@ PROV = "http://www.w3.org/ns/prov#"
 
 def download() -> Path:
     """The same pinned file `pizza/run.py` reads, downloaded into this folder and checked by its hash."""
-    path = OUT / "pizza.owl"
-    if not path.exists():
-        run = subprocess.run(["curl", "-sSfL", "-o", str(path), hand.URL], capture_output=True, text=True, timeout=300)
-        if run.returncode != 0:
-            raise SystemExit(f"Could not download {hand.URL}:\n{run.stderr}")
-    digest = hashlib.sha256(path.read_bytes()).hexdigest()
-    if digest != hand.SHA256:
-        raise SystemExit(f"{path} is not the published file (sha256 {digest}).")
-    return path
+    return erb.download_pinned(hand.URL, hand.SHA256, OUT / "pizza.owl")
 
 
 def as_turtle(published: Path) -> tuple[Path, dict]:
