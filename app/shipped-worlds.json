@@ -1,7 +1,7 @@
 {
- "rulebook": "cf02da2c83f346b25894f9b660861f0ef6b1489d99ada3248c9f8c4ee9b223c7",
+ "rulebook": "b27aa75e637ab7a8905f9ab5caf392be10a8d846e024d952cc66a7a39be11ae8",
  "versionOne": {
-  "rows": "34aa294891cf51d150120ebb51ff2a98038bd24d9bfccd0a0065941d1191261b",
+  "rows": "d8e7248a2023cc821492f98eedc885b9d58091987ddf907ba7c9973445fcf34d",
   "says": {
    "view": {
     "features": [
@@ -354,7 +354,7 @@
  },
  "worlds": {
   "corner-kitchen": {
-   "file": "50eba708bbce4e32cce27a31e91bc8835d11a958b561957ae20c27f7bae452dd",
+   "file": "5bf6d230bc51c09a40de00c24bec9fb1fa7a9862f3fccb26481ac41db59e8561",
    "says": {
     "view": {
      "features": [
@@ -473,6 +473,7 @@
       "isCookedBy",
       "needs",
       "comesFrom",
+      "standsInFor",
       "supplies",
       "needsIngredient",
       "dependsOn",
@@ -496,7 +497,7 @@
       "wasServed",
       "isPastServe"
      ],
-     "propertyCount": 46,
+     "propertyCount": 47,
      "defined": [
       {
        "id": "BigSchool",
@@ -589,6 +590,18 @@
        "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%A5%9A%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%A5%9A%3C%2Ftext%3E%3C%2Fsvg%3E"
       },
       {
+       "id": "PantryTomatoes",
+       "label": "Pantry tomatoes",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8D%85%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8D%85%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+       "id": "PantryCream",
+       "label": "Pantry cream",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%A5%9B%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%A5%9B%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
        "id": "Pastry",
        "label": "Pastry",
        "kind": "person",
@@ -607,13 +620,13 @@
        "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%A5%96%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%A5%96%3C%2Ftext%3E%3C%2Fsvg%3E"
       }
      ],
-     "facts": 41,
-     "concluded": 10,
+     "facts": 47,
+     "concluded": 0,
      "kinds": [
       {
        "id": "isA",
        "label": "is a",
-       "count": 12
+       "count": 16
       },
       {
        "id": "cooks",
@@ -629,6 +642,11 @@
        "id": "comesFrom",
        "label": "comes from",
        "count": 3
+      },
+      {
+       "id": "standsInFor",
+       "label": "stands in for",
+       "count": 2
       },
       {
        "id": "supplies",
@@ -5464,7 +5482,7 @@
    }
   },
   "administration": {
-   "file": "d6188b1d137054a76328deb341ab07c38d74ed486b81a49fddcc822a9592e5d0",
+   "file": "766d43c5599508650f5e1e296a6db0ba0fc59637174bddf6503bf6647fac0c31",
    "says": {
     "view": {
      "features": [
@@ -6432,7 +6450,7 @@
        "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8E%AB%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8E%AB%3C%2Ftext%3E%3C%2Fsvg%3E"
       }
      ],
-     "facts": 1354,
+     "facts": 1358,
      "concluded": 0,
      "kinds": [
       {
@@ -6483,12 +6501,12 @@
       {
        "id": "supportsTerm",
        "label": "supports term",
-       "count": 275
+       "count": 277
       },
       {
        "id": "binds",
        "label": "binds",
-       "count": 360
+       "count": 362
       },
       {
        "id": "opensIn",

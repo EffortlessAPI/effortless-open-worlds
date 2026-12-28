@@ -201,3 +201,9 @@ html.in-frame #message:empty { display: none; }
 .dish.served { opacity: 0.55; }
 .dish.served .stamp { opacity: 0; }
 .ticket text.ticket-left.over { }
+
+/* the question beside a ticket when the pantry's own ingredient is dropped on it in place of a delivered one */
+.swap-ask { position: fixed; z-index: 50; width: 300px; padding: 12px 14px; background: #fff; border: 2px solid #1c2a3a; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.3); font: 600 15px Figtree, system-ui, sans-serif; color: #1c2a3a; }
+.swap-ask p { margin: 0 0 10px; }
+.swap-ask button { font: 800 14px Figtree, system-ui, sans-serif; padding: 6px 16px; margin-right: 8px; border-radius: 8px; border: 2px solid #1c2a3a; cursor: pointer; background: #fff; color: #1c2a3a; }
+.swap-ask button.yes { background: #2d8a57; border-color: #2d8a57; color: #fff; }

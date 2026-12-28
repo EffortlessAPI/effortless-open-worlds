@@ -15,8 +15,8 @@
     dcterms:title "Effortless Open Worlds, with a rulebook underneath" ;
     dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
     dcterms:source <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/administration/version/a6eefc3c6355284b> ;
-    owl:versionInfo "a6eefc3c6355284b" .
+    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/administration/version/fea0969f8b0c3f58> ;
+    owl:versionInfo "fea0969f8b0c3f58" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -552,8 +552,8 @@ admin:Pantry a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Pantry" ;
     rdfs:seeAlso <world:administration> ;
     admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Ingredient"^^xsd:string ;
-    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#comesFrom"^^xsd:string ;
-    admin:binds "ingredient=Ingredient"^^xsd:string, "comesFrom=comesFrom"^^xsd:string .
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#comesFrom"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#InStock"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#standsInFor"^^xsd:string ;
+    admin:binds "ingredient=Ingredient"^^xsd:string, "comesFrom=comesFrom"^^xsd:string, "stock=InStock"^^xsd:string, "standsInFor=standsInFor"^^xsd:string .
 
 admin:DeliveryDoor a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Delivery door" ;

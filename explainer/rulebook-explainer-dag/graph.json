@@ -301536,6 +301536,26 @@
         "Name": "kitchen-ask-manager"
       },
       {
+        "WorldTextId": "kitchen-in-stock",
+        "Text": "already in the pantry",
+        "Name": "kitchen-in-stock"
+      },
+      {
+        "WorldTextId": "kitchen-swap-ask",
+        "Text": "Replace {replaced} on the {dish} ticket with {ingredient}?",
+        "Name": "kitchen-swap-ask"
+      },
+      {
+        "WorldTextId": "kitchen-swap-yes",
+        "Text": "Yes, use it",
+        "Name": "kitchen-swap-yes"
+      },
+      {
+        "WorldTextId": "kitchen-swap-no",
+        "Text": "No",
+        "Name": "kitchen-swap-no"
+      },
+      {
         "WorldTextId": "kitchen-call-ring",
         "Text": "Calling the driver",
         "Name": "kitchen-call-ring"

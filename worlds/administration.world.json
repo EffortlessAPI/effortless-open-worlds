@@ -3323,6 +3323,26 @@
       "comesFrom=comesFrom"
     ],
     [
+      "Pantry",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#InStock"
+    ],
+    [
+      "Pantry",
+      "binds",
+      "stock=InStock"
+    ],
+    [
+      "Pantry",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#standsInFor"
+    ],
+    [
+      "Pantry",
+      "binds",
+      "standsInFor=standsInFor"
+    ],
+    [
       "DeliveryDoor",
       "isA",
       "Widget"

@@ -32,7 +32,7 @@ export function kitchenPlan(view, bindings) {
     needsIngredient: term('Stove', 'needsIngredient'), reliesOn: term('Stove', 'reliesOn'),
     dish: term('Pass', 'dish'), soup: term('Pass', 'soup'), main: term('Pass', 'main'), dessert: term('Pass', 'dessert'), table: term('Pass', 'table'),
     cookedBy: term('Pass', 'cookedBy'), needs: term('Pass', 'needs'), dependsOn: term('Pass', 'dependsOn'),
-    ingredient: term('Pantry', 'ingredient'), comesFrom: term('Pantry', 'comesFrom'),
+    ingredient: term('Pantry', 'ingredient'), comesFrom: term('Pantry', 'comesFrom'), stock: term('Pantry', 'stock'), standsInFor: term('Pantry', 'standsInFor'),
     supplier: term('DeliveryDoor', 'supplier'), farm: term('DeliveryDoor', 'farm'), bakery: term('DeliveryDoor', 'bakery'), supplies: term('DeliveryDoor', 'supplies'),
     due: term('DeliveryClock', 'due'), arrived: term('DeliveryClock', 'arrived'), secondsLate: term('DeliveryClock', 'secondsLate'), minutesLate: term('DeliveryClock', 'minutesLate'),
     pastDue: term('DeliveryClock', 'pastDue'), window: term('DeliveryClock', 'window'), soon: term('DeliveryClock', 'soon'), departed: term('DeliveryClock', 'departed'), nearDue: term('DeliveryClock', 'nearDue'), hasLeft: term('DeliveryClock', 'hasLeft'), called: term('DeliveryClock', 'called'), late: term('DeliveryClock', 'late'), atRisk: term('DeliveryClock', 'atRisk'), worried: term('DeliveryClock', 'worried'),
@@ -64,7 +64,10 @@ export function kitchenPlan(view, bindings) {
   const cooks = cookIds.map((id) => ({ ...face(id), kind: is(id, T.chef) ? 'chef' : is(id, T.lineCook) ? 'lineCook' : 'cook', station: valueOf(T.station, id),
     cooks: objects(T.cooks, id).filter(among(dishIds)), needs: objects(T.needsIngredient, id).filter(among(ingredientIds)),
     reliesOn: objects(T.reliesOn, id).filter(among(supplierIds)), worried: !!T.worried && is(id, T.worried), nervous: !!T.nervous && is(id, T.nervous) }));
-  const ingredients = ingredientIds.map((id) => ({ ...face(id), from: objects(T.comesFrom, id).filter(among(supplierIds)) }));
+  // (stock: what the pantry already holds, in the world's own class; stands in for: the delivered ingredient it can take the place of; taken: a ticket already needs it, so it is no longer on the shelf)
+  const ingredients = ingredientIds.map((id) => ({ ...face(id), from: objects(T.comesFrom, id).filter(among(supplierIds)), stock: !!T.stock && is(id, T.stock),
+    standsInFor: T.standsInFor ? objects(T.standsInFor, id).filter(among(ingredientIds)) : [], taken: dishes.some((d) => d.needs.includes(id)) }));
+  const shelf = ingredients.filter((i) => !(i.stock && i.taken));
   const suppliers = supplierIds.map((id) => ({ ...face(id), kind: is(id, T.farm) ? 'farm' : is(id, T.bakery) ? 'bakery' : 'supplier',
     supplies: objects(T.supplies, id).filter(among(ingredientIds)),
     // (the delivery on the world's clock: the world's own values and classes, read as they are; null where the world says nothing)
@@ -106,6 +109,6 @@ export function kitchenPlan(view, bindings) {
     const k = kinds.get(f.property) ?? { property: f.property, words: f.words || f.property, count: 0 };
     k.count += 1; kinds.set(f.property, k);
   }
-  return { clock: view.clock ?? null, terms: T, cooks, dishes, ingredients, suppliers, stoveOf: Object.fromEntries(stoveOf), risks, warns, carried, newcomers, waiting, carriedKinds: [...kinds.values()],
+  return { clock: view.clock ?? null, terms: T, cooks, dishes, ingredients, shelf, suppliers, stoveOf: Object.fromEntries(stoveOf), risks, warns, carried, newcomers, waiting, carriedKinds: [...kinds.values()],
     none: !dishes.length && !cooks.length && !ingredients.length && !suppliers.length, drawn: [...taken] };
 }

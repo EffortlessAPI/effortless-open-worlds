@@ -114,7 +114,7 @@ function layout() {
   const loose = under(null);
   const spare = loose.length ? { id: null, x, w: Math.max(200, loose.length * SLOT + 40), dishes: loose, first: x + 20 } : null;
   if (spare) { spare.cx = spare.x + spare.w / 2; x += spare.w; }
-  const n = plan.ingredients.length, perShelf = Math.min(4, Math.max(3, Math.ceil(n / 2))), itemW = (PANTRY_W - 36) / perShelf;
+  const n = plan.shelf.length, perShelf = Math.min(4, Math.max(3, Math.ceil(n / 2))), itemW = (PANTRY_W - 36) / perShelf;
   const shelves = Math.max(1, Math.ceil(n / perShelf));
   // (the picture is never narrower than 2.2 times its height, so it fits under the stop's header at the film's size: the pantry then stands at the right end)
   const KX1 = Math.max(x + 24 + PANTRY_W + 26, Math.ceil(H * 2.2) - DOOR_W - YARD_W);
@@ -126,7 +126,7 @@ function layout() {
   const target = new Map();
   for (const s of [...stoves, ...(spare ? [spare] : [])]) s.dishes.forEach((d, k) => target.set(d, { x: s.first + SLOT / 2 + k * SLOT + (s.x + s.w - 16 - s.first - s.dishes.length * SLOT) / 2, y: PASS_Y }));
   for (const s of stoves) target.set(s.id, { x: s.x + 62, y: FEET });
-  plan.ingredients.forEach((g, i) => target.set(g.id, { x: pantry.x + 18 + itemW * (i % perShelf) + itemW / 2, y: shelfY(Math.floor(i / perShelf)) }));
+  plan.shelf.forEach((g, i) => target.set(g.id, { x: pantry.x + 18 + itemW * (i % perShelf) + itemW / 2, y: shelfY(Math.floor(i / perShelf)) }));
   plan.suppliers.forEach((s, i) => target.set(s.id, { x: yard.x + 112, y: VAN_Y0 + i * vanPitch(plan.suppliers.length) }));
   const H2 = Math.max(H, ...plan.suppliers.map((_, i) => VAN_Y0 + i * vanPitch(plan.suppliers.length) + 60));
   L = { W, H: H2, K0, KX1, stoves, free, spare, pantry, door, yard, target, itemW, shelves, perShelf };
@@ -420,7 +420,7 @@ function makeIngredient(i) {
   const img = imageOf(i.id);
   if (img) mk('image', { 'clip-path': 'url(#round)', href: img, x: -18, y: -6, width: 36, height: 36 }, g);
   const t = mk('text', { class: 'item-name', y: 50 }, g); t.textContent = i.label;
-  wrap(i.from.length ? words('kitchen-from', { supplier: listed(i.from) }) : words('kitchen-from-none'), 14).forEach((l, k) => { const t = mk('text', { class: 'item-from', y: 62 + k * 11 }, g); t.textContent = l; });
+  wrap(i.from.length ? words('kitchen-from', { supplier: listed(i.from) }) : i.stock ? words('kitchen-in-stock') : words('kitchen-from-none'), 14).forEach((l, k) => { const t = mk('text', { class: 'item-from', y: 62 + k * 11 }, g); t.textContent = l; });
   mk('title', {}, g);
   return { g, role: 'ingredient' };
 }
@@ -499,7 +499,7 @@ function syncThings() {
   const want = new Map();
   for (const c of plan.cooks) want.set(c.id, { sig: `cook:${c.kind}:${c.label}`, make: () => makeCook(c) });
   for (const d of plan.dishes) want.set(d.id, { sig: `dish:${JSON.stringify(d)}`, make: () => makeDish(d) });
-  for (const i of plan.ingredients) want.set(i.id, { sig: `ingredient:${JSON.stringify(i)}:${L.itemW}`, make: () => makeIngredient(i) });
+  for (const i of plan.shelf) want.set(i.id, { sig: `ingredient:${JSON.stringify(i)}:${L.itemW}`, make: () => makeIngredient(i) });
   for (const s of plan.suppliers) want.set(s.id, { sig: `van:${JSON.stringify([s.id, s.label, s.kind, s.supplies])}`, make: () => makeVan(s) });
   for (const [id, t] of things) if (!want.has(id) || want.get(id).sig !== t.sig) { t.g.remove(); things.delete(id); people.delete(id); }
   for (const [id, w] of want) {
@@ -753,7 +753,11 @@ async function endDrag(e) {
     if (role === 'crate' && (van || inBin) && van !== from) return await edit([...suppliesOps(from, id, false), ...(van ? suppliesOps(van, id, true) : [])]);
     if (role === 'crate') return;
     if (role === 'dish' && cook) await giveDish(cook, id);
-    if (role === 'ingredient' && dish) await needs(dish, id, true);
+    if (role === 'ingredient' && dish) {
+      // (an ingredient the pantry already holds that stands in for what the ticket needs from a delivery: Mara is asked, and if she says yes the ticket needs it in place of the delivered one, and it leaves the shelf)
+      const held = plan.ingredients.find((x) => x.id === id), replaced = held.standsInFor.filter((r) => plan.dishes.find((d) => d.id === dish).needs.includes(r));
+      if (replaced.length) await askSwap(dish, held, replaced); else await needs(dish, id, true);
+    }
     if (role === 'chip' && e.type === 'pointerup' && dish !== from) {
       const ops = [...needsOps(from, id, false), ...(dish ? needsOps(dish, id, true) : [])];
       await edit(ops);
@@ -762,6 +766,25 @@ async function endDrag(e) {
 }
 svg.addEventListener('pointerup', endDrag);
 svg.addEventListener('pointercancel', endDrag);
+
+// Asked beside the ticket, and answered by a button: yes states that the dish needs what the pantry holds and takes back what it needed from the delivery.
+function askSwap(dishId, held, replaced) {
+  return new Promise((resolve) => {
+    document.querySelector('.swap-ask')?.remove();
+    const dish = plan.dishes.find((d) => d.id === dishId), ticket = svg.querySelector(`[data-dish="${dishId}"] .ticket`).getBoundingClientRect();
+    const box = document.createElement('div');
+    box.className = 'swap-ask'; box.dataset.swap = held.id;
+    box.style.left = `${Math.max(8, ticket.left)}px`; box.style.top = `${ticket.bottom + 8}px`;
+    const q = document.createElement('p'); q.textContent = words('kitchen-swap-ask', { ingredient: held.label, dish: dish.label, replaced: listed(replaced) });
+    const yes = document.createElement('button'), no = document.createElement('button');
+    yes.className = 'yes'; yes.dataset.swapYes = ''; yes.textContent = words('kitchen-swap-yes');
+    no.className = 'no'; no.dataset.swapNo = ''; no.textContent = words('kitchen-swap-no');
+    const close = () => { box.remove(); resolve(); };
+    yes.addEventListener('click', async () => { yes.disabled = no.disabled = true; try { await edit([...needsOps(dishId, held.id, true), ...replaced.flatMap((r) => needsOps(dishId, r, false))]); } catch (err) { console.error(err); say(err.message); } close(); });
+    no.addEventListener('click', close);
+    box.append(q, yes, no); document.body.append(box);
+  });
+}
 
 // The world's own facts, stated or taken back: what a dish needs, and who cooks a dish.
 function needsOps(dish, ingredient, on) {

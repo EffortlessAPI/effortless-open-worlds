@@ -16,13 +16,15 @@
     { "id": "Ingredient", "label": "Ingredient" },
     { "id": "Supplier", "label": "Supplier" },
     { "id": "Farm", "label": "Farm", "subClassOf": "Supplier" },
-    { "id": "Bakery", "label": "Bakery", "subClassOf": "Supplier" }
+    { "id": "Bakery", "label": "Bakery", "subClassOf": "Supplier" },
+    { "id": "InStock", "label": "In stock" }
   ],
   "properties": [
     { "id": "cooks", "label": "cooks", "kind": "link" },
     { "id": "isCookedBy", "label": "is cooked by", "kind": "link" },
     { "id": "needs", "label": "needs", "kind": "link" },
     { "id": "comesFrom", "label": "comes from", "kind": "link" },
+    { "id": "standsInFor", "label": "stands in for", "kind": "link" },
     { "id": "supplies", "label": "supplies", "kind": "link" },
     { "id": "needsIngredient", "label": "needs the ingredient", "kind": "link" },
     { "id": "dependsOn", "label": "depends on", "kind": "link" },
@@ -76,6 +78,8 @@
     { "id": "PlumTart", "label": "Plum tart", "name": "Plum tart", "portrait": { "emoji": "🥧" } },
     { "id": "Tomatoes", "label": "Tomatoes", "name": "Tomatoes", "portrait": { "emoji": "🍅" } },
     { "id": "Eggs", "label": "Eggs", "name": "Eggs", "portrait": { "emoji": "🥚" } },
+    { "id": "PantryTomatoes", "label": "Pantry tomatoes", "name": "Pantry tomatoes", "portrait": { "emoji": "🍅" } },
+    { "id": "PantryCream", "label": "Pantry cream", "name": "Pantry cream", "portrait": { "emoji": "🥛" } },
     { "id": "Pastry", "label": "Pastry", "name": "Pastry", "portrait": { "emoji": "🥐" } },
     { "id": "GreenAcre", "label": "Green Acre Farm", "name": "Green Acre Farm", "portrait": { "emoji": "🚜" } },
     { "id": "CrumbBakery", "label": "Crumb Bakery", "name": "Crumb Bakery", "portrait": { "emoji": "🥖" } }
@@ -113,6 +117,12 @@
     ["CrumbBakery", "isA", "Bakery"],
     ["Tomatoes", "comesFrom", "GreenAcre"],
     ["Eggs", "comesFrom", "GreenAcre"],
+    ["PantryTomatoes", "isA", "Ingredient"],
+    ["PantryTomatoes", "isA", "InStock"],
+    ["PantryTomatoes", "standsInFor", "Tomatoes"],
+    ["PantryCream", "isA", "Ingredient"],
+    ["PantryCream", "isA", "InStock"],
+    ["PantryCream", "standsInFor", "Eggs"],
     ["CrumbBakery", "supplies", "Pastry"],
     ["GreenAcre", "dueAt", "2026-12-21T17:30:00Z"],
     ["GreenAcre", "dueSoonMinutes", 15],
@@ -128,7 +138,7 @@
   ],
   "rules": { "inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true },
   "uses": {
-    "cooks": true, "isCookedBy": true, "needs": true, "comesFrom": true, "supplies": true, "needsIngredient": true, "dependsOn": true,
+    "cooks": true, "isCookedBy": true, "needs": true, "comesFrom": true, "standsInFor": true, "supplies": true, "needsIngredient": true, "dependsOn": true,
     "reliesOn": true, "worksStation": true, "isForTable": true,
     "dueAt": true, "hasArrived": true, "secondsLate": true, "minutesLate": true, "hasPassedDue": true, "dueSoonMinutes": true, "isNearDue": true, "hasLeft": true, "wasCalled": true, "wasAsked": true, "servedBy": true, "takesMinutes": true, "wasServed": true, "secondsPastServe": true, "minutesPastServe": true, "isPastServe": true
   },

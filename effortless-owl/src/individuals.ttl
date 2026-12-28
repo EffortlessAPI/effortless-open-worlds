@@ -62935,6 +62935,26 @@ effortless-open-worlds:kitchen-ask-manager a effortless-open-worlds:WorldTexts ;
     effortless-open-worlds:worldTextId "kitchen-ask-manager" ;
     effortless-open-worlds:text "Ask the manager" .
 
+effortless-open-worlds:kitchen-in-stock a effortless-open-worlds:WorldTexts ;
+    erb:key "kitchen-in-stock" ;
+    effortless-open-worlds:worldTextId "kitchen-in-stock" ;
+    effortless-open-worlds:text "already in the pantry" .
+
+effortless-open-worlds:kitchen-swap-ask a effortless-open-worlds:WorldTexts ;
+    erb:key "kitchen-swap-ask" ;
+    effortless-open-worlds:worldTextId "kitchen-swap-ask" ;
+    effortless-open-worlds:text "Replace {replaced} on the {dish} ticket with {ingredient}?" .
+
+effortless-open-worlds:kitchen-swap-yes a effortless-open-worlds:WorldTexts ;
+    erb:key "kitchen-swap-yes" ;
+    effortless-open-worlds:worldTextId "kitchen-swap-yes" ;
+    effortless-open-worlds:text "Yes, use it" .
+
+effortless-open-worlds:kitchen-swap-no a effortless-open-worlds:WorldTexts ;
+    erb:key "kitchen-swap-no" ;
+    effortless-open-worlds:worldTextId "kitchen-swap-no" ;
+    effortless-open-worlds:text "No" .
+
 effortless-open-worlds:kitchen-call-ring a effortless-open-worlds:WorldTexts ;
     erb:key "kitchen-call-ring" ;
     effortless-open-worlds:worldTextId "kitchen-call-ring" ;
