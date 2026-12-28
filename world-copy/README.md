@@ -115,11 +115,10 @@ use; its peak, comparing the three engines on the tests' world three times over,
 - **The rulebook editors.** The commands they need are in the image and the app serves them under `/editor/<form>/`
   (there is no Docker in a copy), but starting one has not been tried here: each start runs the editor's own build
   against the hosted catalog and two `npm install`s, so it needs the network and takes minutes.
-- **HermiT (Ask HermiT).** No Java and no ROBOT in the image. Asked in a copy with network, the app downloads a JRE
-  and `robot.jar` into `/tmp/southpark-robot` (minutes, and gone with the copy); with no network it says it cannot.
-  To bake it in: a Java 17 runtime and the pinned `robot-v1.9.11.jar` (the checksum is in
-  `app/platform/execution-substrates/owl/take-test.py`) in a folder named by `ROBOT_LOCAL_HOME`, laid out as that
-  script looks for them (`jre/**/bin/java` and the jar beside it). About 200 MB more, and a JVM's memory when asked.
+- **HermiT (Ask HermiT).** The image carries a Java 17 runtime and the pinned `robot.jar` in `/opt/southpark-robot` (`ROBOT_LOCAL_HOME`; about 210 MB),
+  fetched while the image is built, and the build fails if the runner cannot find them. The JVM's heap is capped at 384 MB (`ROBOT_JAVA_ARGS`) so it cannot take
+  the memory the app, its Postgres and the OWL engine share. Until 2026-12-28 the first check of every copy fetched them into `/tmp` on half a CPU, and a person
+  watching the validator waited minutes. Test: `testing/app/world-copy-has-hermit.test.mjs`.
 - **Excel, LinkML and Rebuild.** Excel and LinkML call the hosted catalog tools through the CLI, so they need the
   network. The header's Rebuild needs the whole repository and the local tool bus; it cannot work in a copy.
 - **Control Plane.** Nothing here is pushed anywhere. On Control Plane a copy would be this image as a workload.
