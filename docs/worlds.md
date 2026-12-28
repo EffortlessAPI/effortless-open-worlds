@@ -66,7 +66,7 @@ in the world's file). The **+** after the last tab offers every view the world d
 added to any world. A view that cannot draw something lists it beside the picture as carried.
 
 **Pictures made for a kind of world:** Street, Board (any world, as lanes by class), Garage, Workflow, Fair,
-Railway, Kitchen, Family tree, Family map, Town hall, Pizzeria, and one example hosted on another site.
+Railway, Kitchen, Family tree, Family map, Town hall, Pizzeria, Orders, and one example hosted on another site.
 
 The Workflow draws a step as done, ready or waiting because the world says so: Ready and Waiting are classes the world's own
 rules conclude (a step is ready when it is not done and no step before it is not done), on every engine, and the picture only
@@ -129,6 +129,13 @@ between them, while the crust is open; tied in a knot once it is closed. Pressin
 Pizza Bites adds a guest for each pizza and a time it is promised for. A pizza in the oven is on time or late by when it is ready. A pizza still on the
 counter cannot make its time once the last moment it could go in has passed, and the world says so when its clock gets there, with nothing touched. A
 pizza for a vegetarian guest that is proven not vegetarian is wrong for its guest.
+
+A pizza goes through six stages: preparing, baking, baked (done, and still in the oven until somebody takes it out), out of the oven, in a box, and
+delivered. Each stage is a class the world works out from the moments somebody stated (it went into the oven at, came out at, went into a box at, was
+delivered at) and from its clock, and the six classes share no member. A moment stated out of order, delivered and never in the oven, puts a pizza in two
+stages, and the world says that cannot be. The Pizzeria stands a pizza in its oven while it is baking or baked, in a box while it is in one, and moves a
+delivered pizza down into a section of its own. The **Orders** board shows the same stages as lanes, a card for each pizza with how long it has been in
+its stage. A card dragged onto any lane, forward or back, is one change: the moments up to that stage are said and the later ones taken back.
 
 A person can build on Pizza Bites and then grow it into the shop from the gear: every class, kind of fact, axiom, definition and individual the shop has
 and the kitchen lacks comes in as one change, and everything the kitchen had stays as it was. `worlds/README.md`, "Growing a world", says what has to

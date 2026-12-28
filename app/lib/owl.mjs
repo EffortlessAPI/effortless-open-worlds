@@ -20,6 +20,12 @@ import { hiddenInRows, withoutHidden, withHidden } from './world-kinds.mjs';
 const CHECK_LIMIT_MS = 6 * 60 * 1000;   // the reasoner's own limit is 5 minutes (owl_reasoner.TIMEOUT)
 const SETTLE_MARK = '@@owl-settle ';     // owl_reasoner.SETTLE_MARK: the start of each line settle writes for its caller
 
+// The classes the rulebook defines by a row (ClassDefinitions), of the kinds the world holds. A class may also be a class of the world's own (a Things row: the
+// stages of a pizza are, so that each can say which others it shares no member with), and the file HermiT is asked about carries the axioms of the rules
+// that are switched on and no definition (ontology_owl.to_owl, switched): so what the world concludes of such a class by its definition is no fact of
+// HermiT's to hold, and is not handed to the comparison. Until 2026-12-27 a class of both kinds was: "only here: Leo's pizza is a Preparing".
+const definedClasses = (w) => { const hidden = hiddenInRows(w).definitions; return new Set(w.rows('ClassDefinitions').map((d) => d.ClassDefinitionId).filter((c) => !hidden.has(c))); };
+
 export function createOwl({ ws, concepts, worldFacts }) {
   // Whether what this app concludes of a world is what its tables hold: a world past the step-by-step size, or one that brings a kind of fact of its own.
   // (a kind of link a world brought that the platform does not model has no candidate rows, so the stored rulebook's own engine concludes nothing of it
@@ -43,6 +49,7 @@ export function createOwl({ ws, concepts, worldFacts }) {
       const label = new Map(ws.rows('Things').map((t) => [t.ThingId, t.Label ?? t.ThingId]));
       const classes = new Set(ws.rows('Things').filter((t) => t.Kind === 'class').map((t) => t.ThingId));
       const type = ws.rows('Properties').find((p) => p.PropertyKind === 'type').PropertyId;
+      const defined = definedClasses(on.ws);
       const rows = new Map(doc.Statements.data.map((r) => [r.StatementId, r]));
       for (const row of rows.values()) Object.assign(row, { Name: row.Name ?? row.StatementId, Holds: null, PendingUnit: 0 });
       const holds = (subject, property, object, words) => {
@@ -51,12 +58,11 @@ export function createOwl({ ws, concepts, worldFacts }) {
         Object.assign(rows.get(key), { Name: `${label.get(subject) ?? subject} ${words} ${label.get(object) ?? object}`, Holds: true });
       };
       for (const l of facts.links) holds(l.subject, l.property, l.object, l.words ?? l.property);
-      for (const c of facts.classes) if (classes.has(c.class)) holds(c.individual, type, c.class, 'is a');
+      for (const c of facts.classes) if (classes.has(c.class) && (c.stated || !defined.has(c.class))) holds(c.individual, type, c.class, 'is a');
       // A chain from or through a class the rulebook defines over the closed world (where people live when nobody states it: a spouse with no home stated
       // lives at the other's) holds where the tables say an individual is of that class, which OWL cannot say. So the memberships the tables hold of such
       // a class are handed to HermiT as given, a class of the file and facts of it, and HermiT is held to everything that follows from them; the engines
       // vouch for the memberships themselves (the validator says so). Without them HermiT concludes none of what follows (owl-reasoner.test.mjs, a world of 33).
-      const hidden = hiddenInRows(ws).definitions, defined = new Set(ws.rows('ClassDefinitions').map((d) => d.ClassDefinitionId).filter((c) => !hidden.has(c)));     // (not a class of a kind the world does not hold)
       const premises = new Set(ws.rows('PropertyAxioms').filter((a) => a.Kind === 'chain').flatMap((a) => [a.From, a.Through]).filter((c) => c && defined.has(c) && !classes.has(c)));
       if (premises.size) {
         const shape = doc.Things.data.find((t) => t.Kind === 'class');
@@ -78,6 +84,9 @@ export function createOwl({ ws, concepts, worldFacts }) {
         if (!c) throw new Error(`The engine gave no conclusion for the fact ${row.StatementId}`);
         Object.assign(row, { Name: c.Name, Holds: c.Holds === true ? true : null, PendingUnit: Number(c.PendingUnit) });
       }
+      // (a membership the rows conclude of a class the rulebook defines is left out, as the tables' are above: the file HermiT reads carries no definition)
+      const type = on.ws.rows('Properties').find((p) => p.PropertyKind === 'type').PropertyId, defined = definedClasses(on.ws);
+      for (const row of doc.Statements.data) if (row.Property === type && defined.has(row.ObjectThing) && row.IsStated !== true) Object.assign(row, { Holds: null, PendingUnit: 0 });
       const graphs = new Map((await engine.read('Graphs', ['GraphId', 'IsConsistent', 'IsComplete'])).map((r) => [r.GraphId, r]));
       for (const row of doc.Graphs.data) {
         const c = graphs.get(row.GraphId);

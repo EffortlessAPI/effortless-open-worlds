@@ -267,3 +267,26 @@ html.dragging, html.dragging * { cursor: grabbing !important; }
 .pizzeria-carried .carried-kind { display: flex; justify-content: space-between; gap: 6px; padding: 2px 4px; font-size: 11.5px; color: #3c4a58; }
 .pizzeria-carried .carried-kind b { color: #8a96a3; font-weight: 600; }
 
+
+/* ---------------------------------------------------------------- a pizza's stages (stages.js): the world's class, said under the picture */
+.bake { flex-wrap: wrap; }
+.bake .stage-menu { margin-left: auto; border-color: #c9b594; color: var(--quiet); }
+.bake.stage-out { color: #7a4a12; font-weight: 600; } .bake.stage-boxed { color: #6d4f2a; font-weight: 600; } .bake.stage-delivered { color: var(--quiet); }
+.bake .take-out, .plate .take-out-now { border-color: var(--basil); background: var(--basil); color: #fff; font-weight: 700; }
+/* A pizza the world says is baked waits in the oven: the fire is low, a green glow says it is done, and the oven's mouth has a button that takes it out. */
+.frame.oven-frame.done .oven-fire { animation: none; opacity: .55; }
+.frame.oven-frame.done .oven-rim { stroke: #5fbf7a; stroke-width: 8; }
+.pizza.stage-baked .plate::after { content: ''; position: absolute; inset: 6%; border-radius: 50%; box-shadow: 0 0 30px 6px rgb(60 190 100 / .5); pointer-events: none; animation: glow 1.4s ease-in-out infinite alternate; }
+.plate .take-out-now { position: absolute; z-index: 2; left: 50%; bottom: -30px; translate: -50% 0; padding: 5px 14px; border-radius: 99px; border: 1px solid; font-size: .82rem; white-space: nowrap; box-shadow: 0 4px 12px -4px rgb(0 0 0 / .4); }
+/* The way to the board of the stages, beside the counter's heading. */
+.counter-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.counter-head h2 { margin-bottom: 6px; }
+.to-board { margin-left: auto; padding: 3px 12px; border-radius: 99px; border: 1px solid var(--tomato); background: #fff; color: var(--tomato); font-size: .8rem; font-weight: 600; }
+/* The pizzas the world says were delivered: below the counter, closed until opened, each card quieter. */
+.delivered-wrap { margin-top: 14px; }
+.delivered-wrap summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; padding: 6px 0; border-top: 1px dashed var(--line); }
+.delivered-wrap summary::before { content: '▸'; color: var(--quiet); }
+.delivered-wrap details[open] summary::before { content: '▾'; }
+.delivered-wrap summary h2 { margin: 0; }
+.pizza.quiet { background: #f6efe2; box-shadow: none; opacity: .86; }
+.pizza.quiet .plate { width: min(100%, 170px); }

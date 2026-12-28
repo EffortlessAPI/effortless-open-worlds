@@ -32,12 +32,19 @@
 //                 it the pizza comes out (onTime, late, over the two values isOnTime and isLate); and, of a pizza not in the oven, the last moment it can
 //                 go in (goInBy), the seconds past it (secondsPastStart), the value that says the moment has gone (missedStart) and the classes the world
 //                 works out from it (pastStart, tooLate)
-//   OvenRoom      the ovens (oven), the pizzas each bakes (bakes), how many it holds at once (holds), how many are baking in it now (count) and the
+//   OvenRoom      the ovens (oven), the pizzas each bakes (bakes), how many it holds at once (holds), how many are in it now (count) and the
 //                 class of an oven that is full (full)
+//   OrderStages   a pizza's stages (stages.js, shared with the Orders board): the class the world puts it in (preparing, baking, baked, out of the oven,
+//                 in a box, delivered), the moments they are worked out from and how long it has been in its stage. Where the world has them, a pizza
+//                 stands in the oven while the world says it is in it (baking, or baked and waiting to be taken out), in a box while it says it is in one,
+//                 and a delivered one is drawn apart (`delivered`), below the counter. A world without them (one saved before 2026-12-27) is drawn as
+//                 before: an oven while baking, a box once baked
 //   Clashes       the contradictions the world found (its checks): drawn on whoever they are about; and the classes the world says nothing can be
 //
 // Each individual is drawn as ONE thing, the first of: pizza, base, topping, spiciness level, country, dessert, guest, oven. Whatever is none of them is carried: kept
 // in the world as it is, listed at the side, never drawn as something it is not. A kind of fact no widget reads is carried too.
+import { stageTerms, stageOf } from './stages.js';
+
 export function pizzeriaPlan(view, bindings) {
   const term = (widget, role) => {
     if (!bindings?.[widget]) return null;                    // (a widget the catalog does not say this picture implements: not drawn, what it would draw is carried)
@@ -62,6 +69,7 @@ export function pizzeriaPlan(view, bindings) {
     promise: roles('PromisedTime', ['promised', 'secondsLate', 'isOnTime', 'isLate', 'onTime', 'late', 'goInBy', 'secondsPastStart', 'missedStart', 'pastStart', 'tooLate']),
     room: roles('OvenRoom', ['oven', 'bakes', 'holds', 'count', 'full']),
     clashes: bindings?.Clashes ? {} : null,
+    stages: stageTerms(bindings),
   };
   for (const key of ['individuals', 'isA', 'links', 'values']) if (!Array.isArray(view?.[key])) throw new Error(`The world's answer has no list of ${key}`);
   const who = new Map(view.individuals.map((i) => [i.id, i]));
@@ -133,7 +141,10 @@ export function pizzeriaPlan(view, bindings) {
 
   // The classes the world works out, each a badge on whoever is in it: the ones another widget draws in its own way (the oven's, the closure's) are that widget's.
   const drawnElsewhere = new Set([W.oven.baking, W.oven.baked, W.closure.vegetarian, W.closure.nonVegetarian, W.closure.vegetarianTopping, W.spice.spicy,
-    W.guests.wrong, W.promise.onTime, W.promise.late, W.promise.pastStart, W.promise.tooLate, W.room.full].filter(Boolean));
+    W.guests.wrong, W.promise.onTime, W.promise.late, W.promise.pastStart, W.promise.tooLate, W.room.full,
+    ...(W.stages ? ['preparing', 'baking', 'baked', 'out', 'boxed', 'delivered', 'inOven', 'notOut', 'notBoxed', 'notDelivered'].map((r) => W.stages[r]) : [])].filter(Boolean));
+  // (the world has the stages when it defines the class of a pizza in the oven: a world saved before them is drawn as it was)
+  const staged = !!W.stages && definitions.has(W.stages.inOven);
   // (the rope crust's class is a badge like any other, with the mark of the rope: the crust is drawn from the same line of the world's answer)
   const markOf = new Map([...['cheesy', 'meaty', 'spicy', 'interesting', 'italian'].map((r) => [W.badges[r], r]), [W.rope.rope, 'rope']].filter(([c]) => c));
   const badgesOf = (id) => (W.badges.pizza ? [...(memberships.get(id)?.values() ?? [])].filter((m) => definitions.has(m.class) && !drawnElsewhere.has(m.class))
@@ -161,6 +172,7 @@ export function pizzeriaPlan(view, bindings) {
     for (const c of from) countries.find((x) => x.id === c.id).of.push(id);
     const veg = lineOf(id, W.closure.vegetarian), nonVeg = lineOf(id, W.closure.nonVegetarian);
     const wentIn = text(W.oven.wentIn, id);
+    const stage = staged ? stageOf(view, W.stages, id) : null;
     const forWhom = linksOf(W.guests.for, id).filter((l) => guestIds.includes(l.object)).map((l) => ({ id: l.object, stated: l.stated === true }));
     for (const g of forWhom) guests.find((x) => x.id === g.id).pizzas.push(id);
     const ropeLine = lineOf(id, W.rope.rope), promisedBy = text(W.promise.promised, id);
@@ -172,8 +184,11 @@ export function pizzeriaPlan(view, bindings) {
       badges: badgesOf(id), price: number(W.pie.price, id), priceAt: (() => { const v = valueOf(W.pie.price, id); return v?.at?.field ? { table: v.at.table, field: v.at.field, key: v.at.key } : null; })(),
       // (baking, on the world's clock: the world's own values and classes; null where the world says nothing)
       oven: W.oven.wentIn ? { wentIn, readyAt: text(W.oven.readyAt, id), secondsLeft: number(W.oven.secondsLeft, id), baking: is(id, W.oven.baking), baked: is(id, W.oven.baked) } : null,
-      // (what stands round the pizza's picture: an oven while the world says it is baking, an open box once the world says it is baked, nothing otherwise)
-      frame: W.oven.wentIn && is(id, W.oven.baking) ? 'oven' : W.oven.wentIn && is(id, W.oven.baked) ? 'box' : null,
+      // (what stands round the pizza's picture: an oven while the world says it is in one, a box while it says it is in a box, nothing otherwise; in a
+      // world without the stages, an oven while it says baking and a box once it says baked)
+      frame: stage ? (stage.inOven ? 'oven' : stage.stage === 'boxed' ? 'box' : null) : W.oven.wentIn && is(id, W.oven.baking) ? 'oven' : W.oven.wentIn && is(id, W.oven.baked) ? 'box' : null,
+      // (its stage, as the world says it: stages.js stageOf; null in a world without them)
+      stage, inOven: stage ? stage.inOven : !!(W.oven.wentIn && wentIn), delivered: stage?.stage === 'delivered',
       ingredients: W.ingredients.ingredient ? linksOf(W.ingredients.ingredient, id).map((l) => ({ id: l.object, label: who.get(l.object)?.label ?? l.object, stated: l.stated === true })) : [],
       // (the rope crust: the world says the pizza is of the class, and whether the fact that makes it one is stated of it)
       rope: !!ropeLine, ropeStated: !!ropeSays && view.values.some((v) => v.property === ropeSays.property && v.individual === id && String(v.value) === ropeSays.value),

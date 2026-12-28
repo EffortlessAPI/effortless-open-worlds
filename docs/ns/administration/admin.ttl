@@ -15,8 +15,8 @@
     dcterms:title "Effortless Open Worlds, with a rulebook underneath" ;
     dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
     dcterms:source <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/administration/version/da4844c08c9dbf68> ;
-    owl:versionInfo "da4844c08c9dbf68" .
+    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/administration/version/a6eefc3c6355284b> ;
+    owl:versionInfo "a6eefc3c6355284b" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -938,7 +938,7 @@ admin:Pizzeria a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
     admin:hasDescription "A pizzeria: each pizza from above with its toppings and its crust, the topping classes as a tree, and what the world works out of them."^^xsd:string ;
-    admin:implements admin:PizzaPie, admin:PizzaCrust, admin:ClosedCrust, admin:ToppingTray, admin:MenuBadges, admin:SpiceRack, admin:CountryOfOrigin, admin:PizzaOven, admin:IngredientList, admin:ColdCase, admin:RopeCrust, admin:TableGuests, admin:PromisedTime, admin:OvenRoom, admin:Clashes, admin:Unknowns, admin:LinksOnHover .
+    admin:implements admin:PizzaPie, admin:PizzaCrust, admin:ClosedCrust, admin:ToppingTray, admin:MenuBadges, admin:SpiceRack, admin:CountryOfOrigin, admin:PizzaOven, admin:IngredientList, admin:ColdCase, admin:RopeCrust, admin:TableGuests, admin:PromisedTime, admin:OvenRoom, admin:Clashes, admin:Unknowns, admin:LinksOnHover, admin:OrderStages .
 
 admin:PizzaPie a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Pizza pie" ;
@@ -996,6 +996,13 @@ admin:PizzaOven a owl:NamedIndividual, admin:Widget ;
     admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#bakeMinutes"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#readyAt"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#secondsToReady"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#PizzaInTheOven"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#BakedPizza"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#isBaking"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#isBaked"^^xsd:string ;
     admin:binds "wentIn=wentInAt"^^xsd:string, "minutes=bakeMinutes"^^xsd:string, "readyAt=readyAt"^^xsd:string, "secondsLeft=secondsToReady"^^xsd:string, "baking=PizzaInTheOven"^^xsd:string, "baked=BakedPizza"^^xsd:string, "isBaking=isBaking"^^xsd:string, "isBaked=isBaked"^^xsd:string .
 
+admin:OrderStages a owl:NamedIndividual, admin:Widget ;
+    rdfs:label "Order stages" ;
+    rdfs:seeAlso <world:administration> ;
+    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#PreparingPizza"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#PizzaInTheOven"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#BakedPizza"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#OutOfTheOvenPizza"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#BoxedPizza"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#DeliveredPizza"^^xsd:string ;
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#InTheOven"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#NotOutYet"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#NotBoxedYet"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#NotDeliveredYet"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#wentInAt"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#cameOutAt"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#boxedAt"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#deliveredAt"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#secondsSinceIn"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#secondsToReady"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#secondsSinceReady"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#secondsSinceOut"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#secondsSinceBoxed"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#secondsSinceDelivered"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#isBaked"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#bakedNowIfInAt"^^xsd:string ;
+    admin:binds "preparing=PreparingPizza"^^xsd:string, "baking=PizzaInTheOven"^^xsd:string, "baked=BakedPizza"^^xsd:string, "out=OutOfTheOvenPizza"^^xsd:string, "boxed=BoxedPizza"^^xsd:string, "delivered=DeliveredPizza"^^xsd:string, "inOven=InTheOven"^^xsd:string, "notOut=NotOutYet"^^xsd:string, "notBoxed=NotBoxedYet"^^xsd:string, "notDelivered=NotDeliveredYet"^^xsd:string, "wentIn=wentInAt"^^xsd:string, "cameOut=cameOutAt"^^xsd:string, "boxedAt=boxedAt"^^xsd:string, "deliveredAt=deliveredAt"^^xsd:string, "sinceIn=secondsSinceIn"^^xsd:string, "toReady=secondsToReady"^^xsd:string, "sinceReady=secondsSinceReady"^^xsd:string, "sinceOut=secondsSinceOut"^^xsd:string, "sinceBoxed=secondsSinceBoxed"^^xsd:string, "sinceDelivered=secondsSinceDelivered"^^xsd:string, "isBaked=isBaked"^^xsd:string, "bakedIfInAt=bakedNowIfInAt"^^xsd:string .
+
 admin:IngredientList a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Ingredient list" ;
     rdfs:seeAlso <world:administration> ;
@@ -1045,7 +1052,7 @@ admin:PizzaLessons a owl:NamedIndividual, admin:Story ;
     rdfs:label "Pizza lessons" ;
     rdfs:seeAlso <world:administration> ;
     admin:isStoryOf admin:Pizza ;
-    admin:uses admin:PizzaPie, admin:PizzaCrust, admin:ClosedCrust, admin:ToppingTray, admin:MenuBadges, admin:SpiceRack, admin:CountryOfOrigin, admin:PizzaOven, admin:IngredientList, admin:ColdCase, admin:OvenRoom, admin:PromisedTime, admin:TableGuests, admin:RopeCrust, admin:Clashes, admin:ClassBranches, admin:ClassMembers .
+    admin:uses admin:PizzaPie, admin:PizzaCrust, admin:ClosedCrust, admin:ToppingTray, admin:MenuBadges, admin:SpiceRack, admin:CountryOfOrigin, admin:PizzaOven, admin:IngredientList, admin:ColdCase, admin:OvenRoom, admin:PromisedTime, admin:TableGuests, admin:RopeCrust, admin:Clashes, admin:ClassBranches, admin:ClassMembers, admin:OrderStages .
 
 admin:ClassTree a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Class tree" ;
@@ -1057,6 +1064,18 @@ admin:ClassTree a owl:NamedIndividual, admin:Visualizer ;
     admin:hasDescription "Every class as the tree it is: who is stated to be in it, who the rules put there, and which classes share no member."^^xsd:string ;
     admin:shows admin:Pizza, admin:Town, admin:Administration, admin:Process, admin:Garages ;
     admin:implements admin:ClassBranches, admin:ClassMembers, admin:Clashes .
+
+admin:Orders a owl:NamedIndividual, admin:Visualizer ;
+    rdfs:label "Orders" ;
+    rdfs:seeAlso <world:administration> ;
+    admin:hasPage "/orders/"^^xsd:string ;
+    admin:hosting "in-page"^^xsd:string ;
+    admin:showsGraphBeside "false"^^xsd:boolean ;
+    admin:shows admin:Pizza ;
+    admin:reads "facts"^^xsd:string ;
+    admin:writes "facts"^^xsd:string ;
+    admin:hasDescription "The orders of a pizzeria as a board: a lane for each stage the world works out (preparing, baking, baked, out of the oven, in a box, delivered), every pizza a card in the lane of its stage, moved to any other by a drag or its menu."^^xsd:string ;
+    admin:implements admin:OrderStages, admin:PizzaOven, admin:OvenRoom, admin:Clashes, admin:Unknowns .
 
 admin:ClassBranches a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Class branches" ;

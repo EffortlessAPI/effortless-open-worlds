@@ -30,8 +30,10 @@
   <section id="clashes" class="clashes" role="alert" hidden></section>
   <div class="floor">
     <section class="counter-wrap">
-      <h2 id="counter-title"></h2>
+      <div class="counter-head"><h2 id="counter-title"></h2><button type="button" id="to-board" class="to-board" data-to-board hidden></button></div>
       <div id="counter" class="counter" data-drop="counter"></div>
+      <!-- The pizzas the world says were delivered, moved down out of the counter into a section of their own (closed until opened). -->
+      <section id="delivered" class="delivered-wrap" hidden></section>
     </section>
     <div class="side">
       <section id="oven" class="panel oven" data-drop="oven" hidden></section>

@@ -104,6 +104,60 @@ with each person ordering their own pizza ... more pedagogically consumable. But
 - Tests: `pizza-bites.test.mjs` (the film's story on the world's answer and on the page), `pizza-bites-engines-and-hermit.test.mjs`,
   `grow-world.test.mjs`, `visualizer-notes.test.mjs` (the notes' rule).
 
+## A pizza's stages, and the Orders board (2026-12-27)
+
+Owner, 2026-12-27: "It needs to be taken out of the oven when it is baked ... There just needs to be additional state so that it goes from preparing to
+in the oven to being baked, then coming out of the oven, going in a box and being delivered. That should be a state machine for the whole process, with
+an admin dashboard that lets us see/manage all of those. So - we need to be able to manage the thing at any state."
+
+- **The states are classes the world works out, in all four Pizza worlds** (one ontology: Pizza Bites still grows into the shop). Somebody states up to
+  four moments of a pizza (`wentInAt`, and new: `cameOutAt`, `boxedAt`, `deliveredAt`); each stage is a defined class that reads its own moment and the
+  absence of the next, over the facts in hand (closed world):
+
+  | Class | Label | A member is |
+  |---|---|---|
+  | `PreparingPizza` | Preparing | a pizza with no `wentInAt` said |
+  | `PizzaInTheOven` | Baking | `InTheOven` (went in, no `cameOutAt` said) whose time is not up (`isBaking`) |
+  | `BakedPizza` | Baked | `InTheOven` whose time is up (`isBaked`): done, and still in the oven until somebody takes it out |
+  | `OutOfTheOvenPizza` | Out of the oven | `cameOutAt` said, no `boxedAt` said |
+  | `BoxedPizza` | In a box | `boxedAt` said, no `deliveredAt` said |
+  | `DeliveredPizza` | Delivered | `deliveredAt` said: the last stage |
+
+  The helpers `NotOutYet`, `NotBoxedYet`, `NotDeliveredYet` (each "no such moment said") and `InTheOven` are rows of `definitions` too, because a definition
+  row says one thing of its property. The six stage classes are also `classes` of the world with `disjointWith` the later ones, so a pizza in two stages is
+  a contradiction the world's checks name (`disjoint-classes`): a moment said out of order (delivered, never in the oven) does that. They have no
+  `subClassOf` Pizza: their definitions read Pizza, and a subclass axiom back to it is a recursion the tables refuse.
+- **Baked means "done, still in the oven"**, not finished. The oven counts a pizza until it comes out: `piesBaking` (label "pizzas in it now") is the
+  pizzas it bakes that went in by now less those that came out by now, so a full oven takes nothing new until somebody empties it. `TooLatePizza` is now
+  `PastItsStart` and `PreparingPizza` (before, "not baking and not baked", which a delivered pizza also was).
+- **How long a pizza has been in its stage is the world's**: `secondsSinceIn`, `secondsSinceReady`, `secondsSinceOut`, `secondsSinceBoxed`,
+  `secondsSinceDelivered`, and `bakedNowIfInAt` (the moment it would have gone in to be baked now), all workings. `isBaking` is a working too: an early
+  pulled pizza still has baking time left, and its stage is the class.
+- **A move is one change, any stage to any stage** (`app/public/pizzeria/stages.js` `moveOps`, shared by the Pizzeria and the board): every moment up to
+  the target stage is said (one already stated is kept; a missing one is the world's now, and a missing "went in" is `bakedNowIfInAt`), every later one is
+  taken back. To Baking says "went in" again at now unless the pizza is baking; to Baked says it at `bakedNowIfInAt` unless the world already says its time
+  is up (a pizza with no base has no bake time and cannot be moved there); into the oven, the pizza goes into one of the world's ovens (`bakes`); back to
+  Preparing takes the stated `bakes` away. So a moved pizza's moments are always a beginning of the four, and the world puts it in exactly one stage.
+  Moments are stated to the whole second (`toTheSecond`), so the three engines compute the same seconds from them.
+- **The catalog's widget `OrderStages`** binds the six classes, the helpers, the moments and the workings. The Pizzeria implements it: an oven round a pizza
+  the world says is `InTheOven` (baking, or baked with a green rim and "Done: take it out" in the oven's mouth), a box while it is `BoxedPizza`, nothing once
+  it is out, and a delivered pizza moved down out of the counter into a "Delivered" section (closed until opened). Under each picture the stage's words, the
+  button to the next stage and a Stage menu to any stage. A world saved before the stages (no `InTheOven` defined) is drawn as before: oven while baking,
+  box once baked. The page's link to the board is whichever other visualizer of the catalog implements `OrderStages`, installed in the world's views when
+  it is not there yet.
+- **Orders** (`app/public/orders/`, catalog visualizer `Orders`, named in the views of Pizza Bites and Rocco's shop, the whole width: `showsGraphBeside`
+  false): a lane per stage in the stages' order, named by the world's labels, each pizza a card with its portrait, name and time in its stage counted on
+  between looks; a card dragged onto any lane is the move, said before the drop; each card's Move menu does the same on a phone; the Baking lane shows each
+  oven's "n of m in it"; a pizza in no stage or two stands apart under the lanes, red with the world's check. It looks every second while the clock runs
+  (2.5 s stopped) and at once when another page of the browser changes the world.
+- **Rocco's shop opens with a pizza in every lane** at 10:30 (Lasso, Garden Knot, Bare Rope preparing; Margherita baking; Four Cheese Twist baked; the
+  Mooring out; Sunday Gravy boxed; the Tug of War delivered). Pizza Bites keeps its film's story (12 individuals: no room for more pizzas).
+- **HermiT and a class that is both a class of the world and defined**: the file HermiT reads carries no definition (`to_owl`, switched), so the stage
+  memberships were "only here" in its comparison. `app/lib/owl.mjs` now leaves out what a defined class's definition concludes (stated memberships stay), in
+  both forms, as its comment already said it did.
+- Tests: `pizza-stages.test.mjs` (the classes across the clock, every move both ways, the clash, three engines), `pizza-orders-board.test.mjs` (lanes,
+  drags, the clock, the phone, the Pizzeria's frames and Delivered section), `pizzeria-oven-and-box.test.mjs` (baked stays in the oven).
+
 ## What the page may not do
 
 It never works out a class. Vegetarian, spicy, cheesy, a clash, a class nothing can be: each is read from `GET /api/world`. With the Domain and
