@@ -81,7 +81,7 @@
   // ---- the world, as it answers
   const isBlank = (v) => v === null || v === undefined || v === '';
   const things = () => V.individuals;                                       // who is in the world, in the cast's order: { id, label, image, portrait, ... }
-  const person = (id) => V.individuals.find((r) => r.id === String(id));
+  const person = (id) => V?.individuals.find((r) => r.id === String(id));      // (nobody, before the world has answered: a hover or a message can come first)
   const nameOf = (id) => person(id)?.label ?? id;
   // An individual named on a card is a link to its card, whatever it is (a person, a ride, a turn): clicked, the card shows that one (see `to-card` below).
   const toCard = (id) => (person(id) ? `<a href="#" class="to-card" data-to-card="${esc(id)}">${esc(nameOf(id))}</a>` : esc(nameOf(id)));
@@ -2055,6 +2055,9 @@
   // it is in use (drawing it again closed the list and put back the first kind of fact: owner, 2026-12-19, "as soon as we've picked a predicate,
   // the drop down goes away and it goes back to the default predicate"), and what the reader picked or typed in it stays as it was.
   let popDrawn = null, popWaiting = false;
+  // A box that offers names (State a fact) is showing its list once the reader presses or types in it, and drawing the card again closes it: the card
+  // waits then, as for a list. (A box the page only put the caret in offers nothing, and the card is drawn as ever.)
+  for (const type of ['pointerdown', 'input']) document.addEventListener(type, (e) => { if (e.target.matches?.('input[list]')) e.target.dataset.offering = '1'; }, true);
   function fillPop() {
     const pop = document.getElementById('person-pop');
     if (!pop || popped === null) return;
@@ -2062,13 +2065,18 @@
     if (!row) { pop.close(); return; }
     const html = `<form method="dialog" class="pop-close"><button class="x" title="${esc(T('close'))}" aria-label="${esc(T('close'))}">×</button></form>${card(row)}<p class="card-said" role="status" hidden></p>`;
     if (html === popDrawn && pop.firstChild) return;
+    // The popup a + opened is inside what is drawn again (owner, 2026-12-28: "it pops up my options, and then that window dissapears about 5s later"):
+    // the card waits for it to be shut, and is drawn then. card-popup-stays.test.mjs
+    if (pop.querySelector('.fact-pop')) { pop.addEventListener('fact-pop-closed', fillPop, { once: true }); return; }
     const using = pop.contains(document.activeElement) ? document.activeElement : null;
-    if (using && using.matches('select, input[data-moment-for]')) {      // (a list, or a moment's chooser, open: drawn again once it is left)
-      if (!popWaiting) { popWaiting = true; using.addEventListener('blur', () => { popWaiting = false; fillPop(); }, { once: true }); }
+    if (using && using.matches('select, input[data-moment-for], input[list][data-offering]')) {      // (a list, or a moment's chooser, open: drawn again once it is left)
+      if (!popWaiting) { popWaiting = true; using.addEventListener('blur', () => { popWaiting = false; setTimeout(fillPop, 0); }, { once: true }); }
       return;
     }
     const controls = () => [...pop.querySelectorAll('select, input:not([type=checkbox]):not([type=hidden]), textarea')];
-    const kept = controls().map((el) => ({ value: el.value, checked: el.checked, focused: el === using, at: el === using && 'selectionStart' in el ? [el.selectionStart, el.selectionEnd] : null }));
+    // (only what the reader changed or is in is put back: a box left as it was drawn takes the world's value of now, not the one it showed before)
+    const kept = controls().map((el) => ({ value: el.value, checked: el.checked, focused: el === using, at: el === using && 'selectionStart' in el ? [el.selectionStart, el.selectionEnd] : null,
+      theirs: el === using || el.type === 'radio' || el.matches('select') || el.value !== el.defaultValue }));
     const sameCard = pop.firstElementChild?.nextElementSibling?.dataset?.id === String(popped);
     drawingPop = true;      // (the field in use is taken out here, and the browser sends its change as it goes: nothing is stated by that, see stateValue)
     try { pop.innerHTML = html; } finally { drawingPop = false; }
@@ -2076,7 +2084,7 @@
     paintSaid(pop.querySelector('.card-said'));
     if (sameCard) controls().forEach((el, i) => {
       const k = kept[i];
-      if (!k) return;
+      if (!k || !k.theirs) return;
       if (el.type === 'radio') el.checked = k.checked;       // (which kind of property is being added: a formula's box shows while it is the choice)
       else if (el.matches('select') ? [...el.options].some((o) => o.value === k.value) : true) el.value = k.value;
       if (k.focused) { el.focus(); if (k.at) try { el.setSelectionRange(k.at[0], k.at[1]); } catch { /* a field with no caret */ } }
