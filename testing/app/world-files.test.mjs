@@ -74,6 +74,8 @@ test('every built-in world lays over this build: small enough to reason about, e
     // before the vote, after it and with the clock past the rule's time (differingCount 0); after the first answer, a change took 12 ms, 1.5 s and 2.8 s.
     // And the Corner Kitchen (2026-12-22): 12, exactly the step-by-step size, for table one's roast chicken (never at risk) and the farm it comes from, which the
     // seventh cut of the Kitchen film needs beside the two at-risk dishes; its form is the small one.
+    // Then 14 (2026-12-27), for the pantry's own tomatoes and cream, which stand in for a delivered ingredient when dropped on its ticket (the film's fifth
+    // and sixth scenes; testing/app/kitchen-pantry-swap.test.mjs): past 12 the Kitchen is reasoned from its tables, as the Fair is (to confirm with the owner).
     // And Four Generations (2026-12-22): 54, the built-in world that shows the platform past what a small example reaches. It has no candidate rows (it
     // is past the size the stored rulebook reasons step by step) and is computed from its tables; testing/app/four-generations.test.mjs holds the three
     // engines to each other and to ten seconds on it.
@@ -83,7 +85,7 @@ test('every built-in world lays over this build: small enough to reason about, e
     // stored rulebook reasons step by step, so the Fair is reasoned from its tables from the opening (owner: yes). Then 15 (2026-12-23), for Gran,
     // already in the world with her name and her face and nothing else (the Max film's cut 9: she is in the list of what is not drawn until she buys).
     // And Ann's Brakes (2026-12-22): 11, for the parts supplier Rosa walks to for the brake pads (the film "Rosa's Garage"); its form is the small one.
-    const cap = { 'linden-family': 14, 'town-hall': 11, 'corner-kitchen': 12, 'four-generations': 54, 'family-fair': 15, 'anns-brakes': 12 }[t.id] ?? 10;
+    const cap = { 'linden-family': 14, 'town-hall': 11, 'corner-kitchen': 14, 'four-generations': 54, 'family-fair': 15, 'anns-brakes': 12 }[t.id] ?? 10;
     // (2026-12-25: what is counted is what the step-by-step form grows with, the most individuals one kind of link a rule reads can join: a world's homes,
     // which no person-to-person link can join, are not counted; candidates.mjs stepByStepOf, the one reading of it)
     const sized = new Workspace(HUB); sized.replaceAll(rows);
