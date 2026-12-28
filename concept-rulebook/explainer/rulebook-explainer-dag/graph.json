@@ -1309,7 +1309,28 @@
         "RelatedTo": "Things"
       }
     ],
-    "data": []
+    "data": [
+      {
+        "teachesId": "MsCarter|teaches|Donny",
+        "Subject": "MsCarter",
+        "Object": "Donny"
+      },
+      {
+        "teachesId": "MsCarter|teaches|Dax",
+        "Subject": "MsCarter",
+        "Object": "Dax"
+      },
+      {
+        "teachesId": "MsCarter|teaches|Cleo",
+        "Subject": "MsCarter",
+        "Object": "Cleo"
+      },
+      {
+        "teachesId": "MsCarter|teaches|Rory",
+        "Subject": "MsCarter",
+        "Object": "Rory"
+      }
+    ]
   },
   "isClassmateOf": {
     "Description": "is classmate of: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
@@ -1338,7 +1359,18 @@
         "RelatedTo": "Things"
       }
     ],
-    "data": []
+    "data": [
+      {
+        "isClassmateOfId": "Donny|isClassmateOf|Dax",
+        "Subject": "Donny",
+        "Object": "Dax"
+      },
+      {
+        "isClassmateOfId": "Cleo|isClassmateOf|Rory",
+        "Subject": "Cleo",
+        "Object": "Rory"
+      }
+    ]
   },
   "playsAt": {
     "Description": "plays at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
@@ -1367,7 +1399,28 @@
         "RelatedTo": "Things"
       }
     ],
-    "data": []
+    "data": [
+      {
+        "playsAtId": "Donny|playsAt|TownBandstand",
+        "Subject": "Donny",
+        "Object": "TownBandstand"
+      },
+      {
+        "playsAtId": "Dax|playsAt|TownBandstand",
+        "Subject": "Dax",
+        "Object": "TownBandstand"
+      },
+      {
+        "playsAtId": "Cleo|playsAt|TownBandstand",
+        "Subject": "Cleo",
+        "Object": "TownBandstand"
+      },
+      {
+        "playsAtId": "Rory|playsAt|TownBandstand",
+        "Subject": "Rory",
+        "Object": "TownBandstand"
+      }
+    ]
   },
   "teachesAt": {
     "Description": "teaches at: one row per fact in effect. A property of the ontology; its attributes are its ERBTables row.",
@@ -2632,7 +2685,7 @@
         "SubClassOf": null,
         "DisjointWith": null,
         "IsCarried": true,
-        "IsOutOfOntology": true,
+        "IsOutOfOntology": false,
         "Badge": null,
         "ClosedProperties": null,
         "IsUserAddable": true,
@@ -2668,7 +2721,7 @@
         "SubClassOf": null,
         "DisjointWith": null,
         "IsCarried": true,
-        "IsOutOfOntology": true,
+        "IsOutOfOntology": false,
         "Badge": null,
         "ClosedProperties": null,
         "IsUserAddable": true,
@@ -2704,7 +2757,7 @@
         "SubClassOf": null,
         "DisjointWith": null,
         "IsCarried": true,
-        "IsOutOfOntology": true,
+        "IsOutOfOntology": false,
         "Badge": null,
         "ClosedProperties": null,
         "IsUserAddable": true,
@@ -2740,7 +2793,7 @@
         "SubClassOf": null,
         "DisjointWith": null,
         "IsCarried": true,
-        "IsOutOfOntology": true,
+        "IsOutOfOntology": false,
         "Badge": null,
         "ClosedProperties": null,
         "IsUserAddable": true,

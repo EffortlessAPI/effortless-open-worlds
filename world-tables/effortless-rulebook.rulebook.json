@@ -540,7 +540,9 @@
       {"name": "ConclusionCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many conclusions are counted on this row.", "formula": "=IF({{TeachesAtIsConcluded}}, 1, 0)"},
       {"name": "StatedCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many facts this row states.", "formula": "=IF({{TeachesAtIsStatedAndIn}}, 1, 0)"}
     ],
-    "data": []
+    "data": [
+      {"TeachesAtLinksId": "MsCarter|teachesAt|BremenElementary", "Subject": "MsCarter", "Object": "BremenElementary", "IsStated": false, "Reasoning": "world"}
+    ]
   },
   "IsClassmateOfLinks": {
     "Description": "isClassmateOf: one row per pair it links.",
@@ -564,7 +566,12 @@
       {"name": "ConclusionCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many conclusions are counted on this row.", "formula": "=IF({{IsClassmateOfIsConcluded}}, 1, 0)"},
       {"name": "StatedCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many facts this row states.", "formula": "=IF({{IsClassmateOfIsStatedAndIn}}, 1, 0)"}
     ],
-    "data": []
+    "data": [
+      {"IsClassmateOfLinksId": "Cleo|isClassmateOf|Rory", "Subject": "Cleo", "Object": "Rory", "IsStated": true, "Reasoning": "world"},
+      {"IsClassmateOfLinksId": "Donny|isClassmateOf|Dax", "Subject": "Donny", "Object": "Dax", "IsStated": true, "Reasoning": "world"},
+      {"IsClassmateOfLinksId": "Dax|isClassmateOf|Donny", "Subject": "Dax", "Object": "Donny", "IsStated": false, "Reasoning": "world"},
+      {"IsClassmateOfLinksId": "Rory|isClassmateOf|Cleo", "Subject": "Rory", "Object": "Cleo", "IsStated": false, "Reasoning": "world"}
+    ]
   },
   "PlaysAtLinks": {
     "Description": "playsAt: one row per pair it links.",
@@ -584,7 +591,12 @@
       {"name": "ConclusionCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many conclusions are counted on this row.", "formula": "=IF({{PlaysAtIsConcluded}}, 1, 0)"},
       {"name": "StatedCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many facts this row states.", "formula": "=IF({{PlaysAtIsStatedAndIn}}, 1, 0)"}
     ],
-    "data": []
+    "data": [
+      {"PlaysAtLinksId": "Cleo|playsAt|TownBandstand", "Subject": "Cleo", "Object": "TownBandstand", "IsStated": true, "Reasoning": "world"},
+      {"PlaysAtLinksId": "Dax|playsAt|TownBandstand", "Subject": "Dax", "Object": "TownBandstand", "IsStated": true, "Reasoning": "world"},
+      {"PlaysAtLinksId": "Donny|playsAt|TownBandstand", "Subject": "Donny", "Object": "TownBandstand", "IsStated": true, "Reasoning": "world"},
+      {"PlaysAtLinksId": "Rory|playsAt|TownBandstand", "Subject": "Rory", "Object": "TownBandstand", "IsStated": true, "Reasoning": "world"}
+    ]
   },
   "TeachesLinks": {
     "Description": "teaches: one row per pair it links.",
@@ -604,7 +616,12 @@
       {"name": "ConclusionCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many conclusions are counted on this row.", "formula": "=IF({{TeachesIsConcluded}}, 1, 0)"},
       {"name": "StatedCount", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many facts this row states.", "formula": "=IF({{TeachesIsStatedAndIn}}, 1, 0)"}
     ],
-    "data": []
+    "data": [
+      {"TeachesLinksId": "MsCarter|teaches|Cleo", "Subject": "MsCarter", "Object": "Cleo", "IsStated": true, "Reasoning": "world"},
+      {"TeachesLinksId": "MsCarter|teaches|Dax", "Subject": "MsCarter", "Object": "Dax", "IsStated": true, "Reasoning": "world"},
+      {"TeachesLinksId": "MsCarter|teaches|Donny", "Subject": "MsCarter", "Object": "Donny", "IsStated": true, "Reasoning": "world"},
+      {"TeachesLinksId": "MsCarter|teaches|Rory", "Subject": "MsCarter", "Object": "Rory", "IsStated": true, "Reasoning": "world"}
+    ]
   },
   "ERBTables": {
     "schema": [
@@ -1185,7 +1202,7 @@
       {"name": "CountOfUnsatisfiableClasses", "datatype": "integer", "type": "calculated", "nullable": true, "Description": "How many classes can have no member (each a kind of two disjoint classes).", "formula": "=0"}
     ],
     "data": [
-      {"ReasoningId": "world", "InverseIsOn": true, "SymmetricIsOn": true, "SubpropertyIsOn": true, "ChainIsOn": true, "TransitiveIsOn": true, "DomainRangeIsOn": true, "SubclassIsOn": true, "DisjointIsOn": true, "AttendsIsIn": true, "HasHomeIsIn": true, "IsAncestorOfIsIn": false, "IsChildOfIsIn": true, "IsClassmateOfIsIn": false, "IsFriendOfIsIn": true, "IsGrandparentOfIsIn": false, "IsParentOfIsIn": true, "IsSiblingOfIsIn": true, "IsSpouseOfIsIn": true, "KeepsHouseAtIsIn": true, "LivesAtIsIn": true, "ParentHomeIsIn": true, "PlaysAtIsIn": false, "SpouseHomeIsIn": true, "TeachesIsIn": false, "TeachesAtIsIn": false, "BandstandClassIsIn": true, "BigSchoolClassIsIn": true, "BigSchoolStudentClassIsIn": true, "BuildingClassIsIn": true, "ChildAtHomeClassIsIn": true, "EmptyBuildingClassIsIn": true, "HasNoHomeStatedClassIsIn": true, "HouseClassIsIn": true, "JugglesClassIsIn": true, "NotAParentClassIsIn": true, "PersonClassIsIn": true, "SchoolClassIsIn": true, "StudentClassIsIn": true, "TeacherClassIsIn": true, "ClockInstant": "2026-12-20T12:00:00Z", "ClockSetAt": "2026-12-20T12:00:00Z", "ClockIsRunning": true, "ClockSpeed": 1, "BigSchoolMinSize": 3}
+      {"ReasoningId": "world", "InverseIsOn": true, "SymmetricIsOn": true, "SubpropertyIsOn": true, "ChainIsOn": true, "TransitiveIsOn": true, "DomainRangeIsOn": true, "SubclassIsOn": true, "DisjointIsOn": true, "AttendsIsIn": true, "HasHomeIsIn": true, "IsAncestorOfIsIn": false, "IsChildOfIsIn": true, "IsClassmateOfIsIn": true, "IsFriendOfIsIn": true, "IsGrandparentOfIsIn": false, "IsParentOfIsIn": true, "IsSiblingOfIsIn": true, "IsSpouseOfIsIn": true, "KeepsHouseAtIsIn": true, "LivesAtIsIn": true, "ParentHomeIsIn": true, "PlaysAtIsIn": true, "SpouseHomeIsIn": true, "TeachesIsIn": true, "TeachesAtIsIn": true, "BandstandClassIsIn": true, "BigSchoolClassIsIn": true, "BigSchoolStudentClassIsIn": true, "BuildingClassIsIn": true, "ChildAtHomeClassIsIn": true, "EmptyBuildingClassIsIn": true, "HasNoHomeStatedClassIsIn": true, "HouseClassIsIn": true, "JugglesClassIsIn": true, "NotAParentClassIsIn": true, "PersonClassIsIn": true, "SchoolClassIsIn": true, "StudentClassIsIn": true, "TeacherClassIsIn": true, "ClockInstant": "2026-12-20T12:00:00Z", "ClockSetAt": "2026-12-20T12:00:00Z", "ClockIsRunning": true, "ClockSpeed": 1, "BigSchoolMinSize": 3}
     ]
   },
   "IsGrandparentOfPaths": {
@@ -1306,7 +1323,12 @@
       {"name": "MiddleLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the path passes through.", "formula": "=INDEX(TeachesLinks!{{ObjectLabel}}, MATCH({{Upper}}, TeachesLinks!{{TeachesLinksId}}, 0))", "Cache": true},
       {"name": "PathEndLabel", "datatype": "string", "type": "lookup", "nullable": true, "Description": "The name of the individual the path ends at.", "formula": "=INDEX(AttendsLinks!{{ObjectLabel}}, MATCH({{Lower}}, AttendsLinks!{{AttendsLinksId}}, 0))", "Cache": true}
     ],
-    "data": []
+    "data": [
+      {"TeachesAtPathsId": "MsCarter|teaches|Cleo~Cleo|attends|BremenElementary", "Upper": "MsCarter|teaches|Cleo", "Lower": "Cleo|attends|BremenElementary", "Reasoning": "world"},
+      {"TeachesAtPathsId": "MsCarter|teaches|Dax~Dax|attends|BremenElementary", "Upper": "MsCarter|teaches|Dax", "Lower": "Dax|attends|BremenElementary", "Reasoning": "world"},
+      {"TeachesAtPathsId": "MsCarter|teaches|Donny~Donny|attends|BremenElementary", "Upper": "MsCarter|teaches|Donny", "Lower": "Donny|attends|BremenElementary", "Reasoning": "world"},
+      {"TeachesAtPathsId": "MsCarter|teaches|Rory~Rory|attends|BremenElementary", "Upper": "MsCarter|teaches|Rory", "Lower": "Rory|attends|BremenElementary", "Reasoning": "world"}
+    ]
   },
   "ERBFactSources": {
     "Description": "Where each kind of fact holds, one row for each property and class: the contract for whoever lists the facts.",

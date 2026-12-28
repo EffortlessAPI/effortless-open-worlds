@@ -2414,6 +2414,8 @@ effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:object ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
 
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:Cleo-isClassmateOf-Rory effortless-open-worlds-with-a-rulebook-underneath:Donny-isClassmateOf-Dax effortless-open-worlds-with-a-rulebook-underneath:Dax-isClassmateOf-Donny effortless-open-worlds-with-a-rulebook-underneath:Rory-isClassmateOf-Cleo ) .
+
 effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:subject ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:object ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
@@ -2485,6 +2487,8 @@ effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:object ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
 
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:Cleo-playsAt-TownBandstand effortless-open-worlds-with-a-rulebook-underneath:Dax-playsAt-TownBandstand effortless-open-worlds-with-a-rulebook-underneath:Donny-playsAt-TownBandstand effortless-open-worlds-with-a-rulebook-underneath:Rory-playsAt-TownBandstand ) .
+
 effortless-open-worlds-with-a-rulebook-underneath:Reasoning
     owl:hasKey ( erb:key ) .
 
@@ -2512,10 +2516,14 @@ effortless-open-worlds-with-a-rulebook-underneath:TeachesAtPaths
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:lower ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
 
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teaches-Cleo-Cleo-attends-BremenElementary effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teaches-Dax-Dax-attends-BremenElementary effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teaches-Donny-Donny-attends-BremenElementary effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teaches-Rory-Rory-attends-BremenElementary ) .
+
 effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:subject ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:object ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teaches-Cleo effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teaches-Dax effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teaches-Donny effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teaches-Rory ) .
 
 effortless-open-worlds-with-a-rulebook-underneath:Vocabularies
     owl:hasKey ( erb:key ) .
@@ -5975,6 +5983,40 @@ effortless-open-worlds-with-a-rulebook-underneath:Otto-isAncestorOf-Martin a owl
     effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
     effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
 
+# === Individuals: IsClassmateOfLinks ===
+
+effortless-open-worlds-with-a-rulebook-underneath:Cleo-isClassmateOf-Rory a owl:NamedIndividual , effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks ;
+    erb:key "Cleo|isClassmateOf|Rory" ;
+    effortless-open-worlds-with-a-rulebook-underneath:isClassmateOfLinksId "Cleo|isClassmateOf|Rory" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Cleo ;
+    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Rory ;
+    effortless-open-worlds-with-a-rulebook-underneath:isStated true ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+effortless-open-worlds-with-a-rulebook-underneath:Donny-isClassmateOf-Dax a owl:NamedIndividual , effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks ;
+    erb:key "Donny|isClassmateOf|Dax" ;
+    effortless-open-worlds-with-a-rulebook-underneath:isClassmateOfLinksId "Donny|isClassmateOf|Dax" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Donny ;
+    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Dax ;
+    effortless-open-worlds-with-a-rulebook-underneath:isStated true ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+effortless-open-worlds-with-a-rulebook-underneath:Dax-isClassmateOf-Donny a owl:NamedIndividual , effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks ;
+    erb:key "Dax|isClassmateOf|Donny" ;
+    effortless-open-worlds-with-a-rulebook-underneath:isClassmateOfLinksId "Dax|isClassmateOf|Donny" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Dax ;
+    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Donny ;
+    effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+effortless-open-worlds-with-a-rulebook-underneath:Rory-isClassmateOf-Cleo a owl:NamedIndividual , effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks ;
+    erb:key "Rory|isClassmateOf|Cleo" ;
+    effortless-open-worlds-with-a-rulebook-underneath:isClassmateOfLinksId "Rory|isClassmateOf|Cleo" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Rory ;
+    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Cleo ;
+    effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
 # === Individuals: IsFriendOfLinks ===
 
 effortless-open-worlds-with-a-rulebook-underneath:Cleo-isFriendOf-Rory a owl:NamedIndividual , effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks ;
@@ -6322,6 +6364,40 @@ effortless-open-worlds-with-a-rulebook-underneath:Otto-isParentOf-Martin-Otto-ke
     effortless-open-worlds-with-a-rulebook-underneath:lower effortless-open-worlds-with-a-rulebook-underneath:Otto-keepsHouseAt-Home14OldMillRd ;
     effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
 
+# === Individuals: PlaysAtLinks ===
+
+effortless-open-worlds-with-a-rulebook-underneath:Cleo-playsAt-TownBandstand a owl:NamedIndividual , effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks ;
+    erb:key "Cleo|playsAt|TownBandstand" ;
+    effortless-open-worlds-with-a-rulebook-underneath:playsAtLinksId "Cleo|playsAt|TownBandstand" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Cleo ;
+    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:TownBandstand ;
+    effortless-open-worlds-with-a-rulebook-underneath:isStated true ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+effortless-open-worlds-with-a-rulebook-underneath:Dax-playsAt-TownBandstand a owl:NamedIndividual , effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks ;
+    erb:key "Dax|playsAt|TownBandstand" ;
+    effortless-open-worlds-with-a-rulebook-underneath:playsAtLinksId "Dax|playsAt|TownBandstand" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Dax ;
+    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:TownBandstand ;
+    effortless-open-worlds-with-a-rulebook-underneath:isStated true ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+effortless-open-worlds-with-a-rulebook-underneath:Donny-playsAt-TownBandstand a owl:NamedIndividual , effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks ;
+    erb:key "Donny|playsAt|TownBandstand" ;
+    effortless-open-worlds-with-a-rulebook-underneath:playsAtLinksId "Donny|playsAt|TownBandstand" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Donny ;
+    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:TownBandstand ;
+    effortless-open-worlds-with-a-rulebook-underneath:isStated true ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+effortless-open-worlds-with-a-rulebook-underneath:Rory-playsAt-TownBandstand a owl:NamedIndividual , effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks ;
+    erb:key "Rory|playsAt|TownBandstand" ;
+    effortless-open-worlds-with-a-rulebook-underneath:playsAtLinksId "Rory|playsAt|TownBandstand" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:Rory ;
+    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:TownBandstand ;
+    effortless-open-worlds-with-a-rulebook-underneath:isStated true ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
 # === Individuals: Reasoning ===
 
 effortless-open-worlds-with-a-rulebook-underneath:world a owl:NamedIndividual , effortless-open-worlds-with-a-rulebook-underneath:Reasoning ;
@@ -6339,7 +6415,7 @@ effortless-open-worlds-with-a-rulebook-underneath:world a owl:NamedIndividual , 
     effortless-open-worlds-with-a-rulebook-underneath:hasHomeIsIn true ;
     effortless-open-worlds-with-a-rulebook-underneath:isAncestorOfIsIn false ;
     effortless-open-worlds-with-a-rulebook-underneath:isChildOfIsIn true ;
-    effortless-open-worlds-with-a-rulebook-underneath:isClassmateOfIsIn false ;
+    effortless-open-worlds-with-a-rulebook-underneath:isClassmateOfIsIn true ;
     effortless-open-worlds-with-a-rulebook-underneath:isFriendOfIsIn true ;
     effortless-open-worlds-with-a-rulebook-underneath:isGrandparentOfIsIn false ;
     effortless-open-worlds-with-a-rulebook-underneath:isParentOfIsIn true ;
@@ -6348,10 +6424,10 @@ effortless-open-worlds-with-a-rulebook-underneath:world a owl:NamedIndividual , 
     effortless-open-worlds-with-a-rulebook-underneath:keepsHouseAtIsIn true ;
     effortless-open-worlds-with-a-rulebook-underneath:livesAtIsIn true ;
     effortless-open-worlds-with-a-rulebook-underneath:parentHomeIsIn true ;
-    effortless-open-worlds-with-a-rulebook-underneath:playsAtIsIn false ;
+    effortless-open-worlds-with-a-rulebook-underneath:playsAtIsIn true ;
     effortless-open-worlds-with-a-rulebook-underneath:spouseHomeIsIn true ;
-    effortless-open-worlds-with-a-rulebook-underneath:teachesIsIn false ;
-    effortless-open-worlds-with-a-rulebook-underneath:teachesAtIsIn false ;
+    effortless-open-worlds-with-a-rulebook-underneath:teachesIsIn true ;
+    effortless-open-worlds-with-a-rulebook-underneath:teachesAtIsIn true ;
     effortless-open-worlds-with-a-rulebook-underneath:bandstandClassIsIn true ;
     effortless-open-worlds-with-a-rulebook-underneath:bigSchoolClassIsIn true ;
     effortless-open-worlds-with-a-rulebook-underneath:bigSchoolStudentClassIsIn true ;
@@ -6404,6 +6480,80 @@ effortless-open-worlds-with-a-rulebook-underneath:Martin-isSpouseOf-Clara-Clara-
     effortless-open-worlds-with-a-rulebook-underneath:spouseHomePathsId "Martin|isSpouseOf|Clara~Clara|hasHome|Home12OldMillRd" ;
     effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:Martin-isSpouseOf-Clara ;
     effortless-open-worlds-with-a-rulebook-underneath:lower effortless-open-worlds-with-a-rulebook-underneath:Clara-hasHome-Home12OldMillRd ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+# === Individuals: TeachesAtLinks ===
+
+effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teachesAt-BremenElementary a owl:NamedIndividual , effortless-open-worlds-with-a-rulebook-underneath:TeachesAtLinks ;
+    erb:key "MsCarter|teachesAt|BremenElementary" ;
+    effortless-open-worlds-with-a-rulebook-underneath:teachesAtLinksId "MsCarter|teachesAt|BremenElementary" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:MsCarter ;
+    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:BremenElementary ;
+    effortless-open-worlds-with-a-rulebook-underneath:isStated false ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+# === Individuals: TeachesAtPaths ===
+
+effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teaches-Cleo-Cleo-attends-BremenElementary a owl:NamedIndividual , effortless-open-worlds-with-a-rulebook-underneath:TeachesAtPaths ;
+    erb:key "MsCarter|teaches|Cleo~Cleo|attends|BremenElementary" ;
+    effortless-open-worlds-with-a-rulebook-underneath:teachesAtPathsId "MsCarter|teaches|Cleo~Cleo|attends|BremenElementary" ;
+    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teaches-Cleo ;
+    effortless-open-worlds-with-a-rulebook-underneath:lower effortless-open-worlds-with-a-rulebook-underneath:Cleo-attends-BremenElementary ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teaches-Dax-Dax-attends-BremenElementary a owl:NamedIndividual , effortless-open-worlds-with-a-rulebook-underneath:TeachesAtPaths ;
+    erb:key "MsCarter|teaches|Dax~Dax|attends|BremenElementary" ;
+    effortless-open-worlds-with-a-rulebook-underneath:teachesAtPathsId "MsCarter|teaches|Dax~Dax|attends|BremenElementary" ;
+    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teaches-Dax ;
+    effortless-open-worlds-with-a-rulebook-underneath:lower effortless-open-worlds-with-a-rulebook-underneath:Dax-attends-BremenElementary ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teaches-Donny-Donny-attends-BremenElementary a owl:NamedIndividual , effortless-open-worlds-with-a-rulebook-underneath:TeachesAtPaths ;
+    erb:key "MsCarter|teaches|Donny~Donny|attends|BremenElementary" ;
+    effortless-open-worlds-with-a-rulebook-underneath:teachesAtPathsId "MsCarter|teaches|Donny~Donny|attends|BremenElementary" ;
+    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teaches-Donny ;
+    effortless-open-worlds-with-a-rulebook-underneath:lower effortless-open-worlds-with-a-rulebook-underneath:Donny-attends-BremenElementary ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teaches-Rory-Rory-attends-BremenElementary a owl:NamedIndividual , effortless-open-worlds-with-a-rulebook-underneath:TeachesAtPaths ;
+    erb:key "MsCarter|teaches|Rory~Rory|attends|BremenElementary" ;
+    effortless-open-worlds-with-a-rulebook-underneath:teachesAtPathsId "MsCarter|teaches|Rory~Rory|attends|BremenElementary" ;
+    effortless-open-worlds-with-a-rulebook-underneath:upper effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teaches-Rory ;
+    effortless-open-worlds-with-a-rulebook-underneath:lower effortless-open-worlds-with-a-rulebook-underneath:Rory-attends-BremenElementary ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+# === Individuals: TeachesLinks ===
+
+effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teaches-Cleo a owl:NamedIndividual , effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks ;
+    erb:key "MsCarter|teaches|Cleo" ;
+    effortless-open-worlds-with-a-rulebook-underneath:teachesLinksId "MsCarter|teaches|Cleo" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:MsCarter ;
+    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Cleo ;
+    effortless-open-worlds-with-a-rulebook-underneath:isStated true ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teaches-Dax a owl:NamedIndividual , effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks ;
+    erb:key "MsCarter|teaches|Dax" ;
+    effortless-open-worlds-with-a-rulebook-underneath:teachesLinksId "MsCarter|teaches|Dax" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:MsCarter ;
+    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Dax ;
+    effortless-open-worlds-with-a-rulebook-underneath:isStated true ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teaches-Donny a owl:NamedIndividual , effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks ;
+    erb:key "MsCarter|teaches|Donny" ;
+    effortless-open-worlds-with-a-rulebook-underneath:teachesLinksId "MsCarter|teaches|Donny" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:MsCarter ;
+    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Donny ;
+    effortless-open-worlds-with-a-rulebook-underneath:isStated true ;
+    effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
+
+effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teaches-Rory a owl:NamedIndividual , effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks ;
+    erb:key "MsCarter|teaches|Rory" ;
+    effortless-open-worlds-with-a-rulebook-underneath:teachesLinksId "MsCarter|teaches|Rory" ;
+    effortless-open-worlds-with-a-rulebook-underneath:subject effortless-open-worlds-with-a-rulebook-underneath:MsCarter ;
+    effortless-open-worlds-with-a-rulebook-underneath:object effortless-open-worlds-with-a-rulebook-underneath:Rory ;
+    effortless-open-worlds-with-a-rulebook-underneath:isStated true ;
     effortless-open-worlds-with-a-rulebook-underneath:reasoning effortless-open-worlds-with-a-rulebook-underneath:world .
 
 # === Individuals: Vocabularies ===

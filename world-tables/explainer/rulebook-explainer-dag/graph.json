@@ -3785,7 +3785,15 @@
         "formula": "=IF({{TeachesAtIsStatedAndIn}}, 1, 0)"
       }
     ],
-    "data": []
+    "data": [
+      {
+        "TeachesAtLinksId": "MsCarter|teachesAt|BremenElementary",
+        "Subject": "MsCarter",
+        "Object": "BremenElementary",
+        "IsStated": false,
+        "Reasoning": "world"
+      }
+    ]
   },
   "IsClassmateOfLinks": {
     "Description": "isClassmateOf: one row per pair it links.",
@@ -3936,7 +3944,36 @@
         "formula": "=IF({{IsClassmateOfIsStatedAndIn}}, 1, 0)"
       }
     ],
-    "data": []
+    "data": [
+      {
+        "IsClassmateOfLinksId": "Cleo|isClassmateOf|Rory",
+        "Subject": "Cleo",
+        "Object": "Rory",
+        "IsStated": true,
+        "Reasoning": "world"
+      },
+      {
+        "IsClassmateOfLinksId": "Donny|isClassmateOf|Dax",
+        "Subject": "Donny",
+        "Object": "Dax",
+        "IsStated": true,
+        "Reasoning": "world"
+      },
+      {
+        "IsClassmateOfLinksId": "Dax|isClassmateOf|Donny",
+        "Subject": "Dax",
+        "Object": "Donny",
+        "IsStated": false,
+        "Reasoning": "world"
+      },
+      {
+        "IsClassmateOfLinksId": "Rory|isClassmateOf|Cleo",
+        "Subject": "Rory",
+        "Object": "Cleo",
+        "IsStated": false,
+        "Reasoning": "world"
+      }
+    ]
   },
   "PlaysAtLinks": {
     "Description": "playsAt: one row per pair it links.",
@@ -4053,7 +4090,36 @@
         "formula": "=IF({{PlaysAtIsStatedAndIn}}, 1, 0)"
       }
     ],
-    "data": []
+    "data": [
+      {
+        "PlaysAtLinksId": "Cleo|playsAt|TownBandstand",
+        "Subject": "Cleo",
+        "Object": "TownBandstand",
+        "IsStated": true,
+        "Reasoning": "world"
+      },
+      {
+        "PlaysAtLinksId": "Dax|playsAt|TownBandstand",
+        "Subject": "Dax",
+        "Object": "TownBandstand",
+        "IsStated": true,
+        "Reasoning": "world"
+      },
+      {
+        "PlaysAtLinksId": "Donny|playsAt|TownBandstand",
+        "Subject": "Donny",
+        "Object": "TownBandstand",
+        "IsStated": true,
+        "Reasoning": "world"
+      },
+      {
+        "PlaysAtLinksId": "Rory|playsAt|TownBandstand",
+        "Subject": "Rory",
+        "Object": "TownBandstand",
+        "IsStated": true,
+        "Reasoning": "world"
+      }
+    ]
   },
   "TeachesLinks": {
     "Description": "teaches: one row per pair it links.",
@@ -4170,7 +4236,36 @@
         "formula": "=IF({{TeachesIsStatedAndIn}}, 1, 0)"
       }
     ],
-    "data": []
+    "data": [
+      {
+        "TeachesLinksId": "MsCarter|teaches|Cleo",
+        "Subject": "MsCarter",
+        "Object": "Cleo",
+        "IsStated": true,
+        "Reasoning": "world"
+      },
+      {
+        "TeachesLinksId": "MsCarter|teaches|Dax",
+        "Subject": "MsCarter",
+        "Object": "Dax",
+        "IsStated": true,
+        "Reasoning": "world"
+      },
+      {
+        "TeachesLinksId": "MsCarter|teaches|Donny",
+        "Subject": "MsCarter",
+        "Object": "Donny",
+        "IsStated": true,
+        "Reasoning": "world"
+      },
+      {
+        "TeachesLinksId": "MsCarter|teaches|Rory",
+        "Subject": "MsCarter",
+        "Object": "Rory",
+        "IsStated": true,
+        "Reasoning": "world"
+      }
+    ]
   },
   "ERBTables": {
     "schema": [
@@ -15255,7 +15350,7 @@
         "HasHomeIsIn": true,
         "IsAncestorOfIsIn": false,
         "IsChildOfIsIn": true,
-        "IsClassmateOfIsIn": false,
+        "IsClassmateOfIsIn": true,
         "IsFriendOfIsIn": true,
         "IsGrandparentOfIsIn": false,
         "IsParentOfIsIn": true,
@@ -15264,10 +15359,10 @@
         "KeepsHouseAtIsIn": true,
         "LivesAtIsIn": true,
         "ParentHomeIsIn": true,
-        "PlaysAtIsIn": false,
+        "PlaysAtIsIn": true,
         "SpouseHomeIsIn": true,
-        "TeachesIsIn": false,
-        "TeachesAtIsIn": false,
+        "TeachesIsIn": true,
+        "TeachesAtIsIn": true,
         "BandstandClassIsIn": true,
         "BigSchoolClassIsIn": true,
         "BigSchoolStudentClassIsIn": true,
@@ -16092,7 +16187,32 @@
         "Cache": true
       }
     ],
-    "data": []
+    "data": [
+      {
+        "TeachesAtPathsId": "MsCarter|teaches|Cleo~Cleo|attends|BremenElementary",
+        "Upper": "MsCarter|teaches|Cleo",
+        "Lower": "Cleo|attends|BremenElementary",
+        "Reasoning": "world"
+      },
+      {
+        "TeachesAtPathsId": "MsCarter|teaches|Dax~Dax|attends|BremenElementary",
+        "Upper": "MsCarter|teaches|Dax",
+        "Lower": "Dax|attends|BremenElementary",
+        "Reasoning": "world"
+      },
+      {
+        "TeachesAtPathsId": "MsCarter|teaches|Donny~Donny|attends|BremenElementary",
+        "Upper": "MsCarter|teaches|Donny",
+        "Lower": "Donny|attends|BremenElementary",
+        "Reasoning": "world"
+      },
+      {
+        "TeachesAtPathsId": "MsCarter|teaches|Rory~Rory|attends|BremenElementary",
+        "Upper": "MsCarter|teaches|Rory",
+        "Lower": "Rory|attends|BremenElementary",
+        "Reasoning": "world"
+      }
+    ]
   },
   "ERBFactSources": {
     "Description": "Where each kind of fact holds, one row for each property and class: the contract for whoever lists the facts.",

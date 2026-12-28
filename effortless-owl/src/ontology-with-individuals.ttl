@@ -3204,7 +3204,7 @@ effortless-open-worlds:VocabularyLinks
 effortless-open-worlds:WorldTemplates
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds:hack-q effortless-open-worlds:bremen-musician-town effortless-open-worlds:st-petersburg effortless-open-worlds:plainville effortless-open-worlds:ascii-town effortless-open-worlds:emoji-town effortless-open-worlds:transitive-town effortless-open-worlds:administration effortless-open-worlds:rosas-garage effortless-open-worlds:brake-job effortless-open-worlds:family-fair effortless-open-worlds:valley-line effortless-open-worlds:corner-kitchen effortless-open-worlds:linden-family effortless-open-worlds:town-hall effortless-open-worlds:valley-line-day-one effortless-open-worlds:anns-brakes effortless-open-worlds:four-generations effortless-open-worlds:open-crust effortless-open-worlds:open-crust-menu effortless-open-worlds:pizza-bites effortless-open-worlds:roccos-rope-crust ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds:hack-q effortless-open-worlds:bremen-musician-town effortless-open-worlds:ascii-town effortless-open-worlds:emoji-town effortless-open-worlds:administration effortless-open-worlds:rosas-garage effortless-open-worlds:brake-job effortless-open-worlds:family-fair effortless-open-worlds:valley-line effortless-open-worlds:corner-kitchen effortless-open-worlds:linden-family effortless-open-worlds:town-hall effortless-open-worlds:valley-line-day-one effortless-open-worlds:anns-brakes effortless-open-worlds:four-generations effortless-open-worlds:open-crust effortless-open-worlds:open-crust-menu effortless-open-worlds:pizza-bites effortless-open-worlds:roccos-rope-crust ) .
 
 effortless-open-worlds:WorldTexts
     owl:hasKey ( erb:key ) .
@@ -43437,7 +43437,7 @@ effortless-open-worlds:teaches a owl:NamedIndividual , effortless-open-worlds:Pr
     effortless-open-worlds:hasOneCurrentValue false ;
     effortless-open-worlds:isSymmetric false ;
     effortless-open-worlds:isTransitive false ;
-    effortless-open-worlds:isOutOfOntology true ;
+    effortless-open-worlds:isOutOfOntology false ;
     effortless-open-worlds:isCarried true ;
     effortless-open-worlds:sortOrder 25 ;
     effortless-open-worlds:isAWorking false .
@@ -43451,7 +43451,7 @@ effortless-open-worlds:isClassmateOf a owl:NamedIndividual , effortless-open-wor
     effortless-open-worlds:hasOneCurrentValue false ;
     effortless-open-worlds:isSymmetric true ;
     effortless-open-worlds:isTransitive false ;
-    effortless-open-worlds:isOutOfOntology true ;
+    effortless-open-worlds:isOutOfOntology false ;
     effortless-open-worlds:isCarried true ;
     effortless-open-worlds:sortOrder 26 ;
     effortless-open-worlds:isAWorking false .
@@ -43465,7 +43465,7 @@ effortless-open-worlds:playsAt a owl:NamedIndividual , effortless-open-worlds:Pr
     effortless-open-worlds:hasOneCurrentValue false ;
     effortless-open-worlds:isSymmetric false ;
     effortless-open-worlds:isTransitive false ;
-    effortless-open-worlds:isOutOfOntology true ;
+    effortless-open-worlds:isOutOfOntology false ;
     effortless-open-worlds:isCarried true ;
     effortless-open-worlds:sortOrder 27 ;
     effortless-open-worlds:isAWorking false .
@@ -43479,7 +43479,7 @@ effortless-open-worlds:teachesAt a owl:NamedIndividual , effortless-open-worlds:
     effortless-open-worlds:hasOneCurrentValue false ;
     effortless-open-worlds:isSymmetric false ;
     effortless-open-worlds:isTransitive false ;
-    effortless-open-worlds:isOutOfOntology true ;
+    effortless-open-worlds:isOutOfOntology false ;
     effortless-open-worlds:isCarried true ;
     effortless-open-worlds:sortOrder 28 ;
     effortless-open-worlds:isAWorking false .
@@ -63748,73 +63748,40 @@ effortless-open-worlds:hack-q a owl:NamedIndividual , effortless-open-worlds:Wor
     effortless-open-worlds:file "hack-q.world.json" ;
     effortless-open-worlds:isDefault false ;
     effortless-open-worlds:isRandom false ;
-    effortless-open-worlds:sortOrder -5 ;
+    effortless-open-worlds:sortOrder 4 ;
     effortless-open-worlds:worldType "Town" .
 
 effortless-open-worlds:bremen-musician-town a owl:NamedIndividual , effortless-open-worlds:WorldTemplates ;
     erb:key "bremen-musician-town" ;
     effortless-open-worlds:worldTemplateId "bremen-musician-town" ;
     effortless-open-worlds:label "Bremen Musician Town" ;
-    effortless-open-worlds:description "Four friends in third grade, nicknamed for the donkey, the dog, the cat and the rooster of the old tale, with their families, two schools, a teacher and the bandstand on the square." ;
+    effortless-open-worlds:description "Four classmates play at the bandstand. Find out where Ms Carter teaches by following her pupils to school." ;
     effortless-open-worlds:file "bremen-musician-town.world.json" ;
     effortless-open-worlds:isDefault true ;
     effortless-open-worlds:isRandom false ;
-    effortless-open-worlds:sortOrder 10 ;
-    effortless-open-worlds:worldType "Town" .
-
-effortless-open-worlds:st-petersburg a owl:NamedIndividual , effortless-open-worlds:WorldTemplates ;
-    erb:key "st-petersburg" ;
-    effortless-open-worlds:worldTemplateId "st-petersburg" ;
-    effortless-open-worlds:label "St. Petersburg" ;
-    effortless-open-worlds:description "Tom Sawyer's village on the Mississippi: an aunt who is a guardian and not a parent, a judge and his daughter, a schoolmaster and a boy with no school at all." ;
-    effortless-open-worlds:file "st-petersburg.world.json" ;
-    effortless-open-worlds:isDefault false ;
-    effortless-open-worlds:isRandom false ;
-    effortless-open-worlds:sortOrder 13 ;
-    effortless-open-worlds:worldType "Town" .
-
-effortless-open-worlds:plainville a owl:NamedIndividual , effortless-open-worlds:WorldTemplates ;
-    erb:key "plainville" ;
-    effortless-open-worlds:worldTemplateId "plainville" ;
-    effortless-open-worlds:label "Plainville" ;
-    effortless-open-worlds:description "A plain world of ordinary people that begins differently every time: who lives here and how they are related is drawn by chance." ;
-    effortless-open-worlds:file "plainville.world.json" ;
-    effortless-open-worlds:isDefault false ;
-    effortless-open-worlds:isRandom true ;
-    effortless-open-worlds:sortOrder 14 ;
+    effortless-open-worlds:sortOrder 17 ;
     effortless-open-worlds:worldType "Town" .
 
 effortless-open-worlds:ascii-town a owl:NamedIndividual , effortless-open-worlds:WorldTemplates ;
     erb:key "ascii-town" ;
     effortless-open-worlds:worldTemplateId "ascii-town" ;
     effortless-open-worlds:label "ASCII Town" ;
-    effortless-open-worlds:description "A small world where everybody and everything is named for a keyboard symbol (Caret, Tilde, Asterisk) and drawn in a few lines of coloured typewriter characters." ;
+    effortless-open-worlds:description "Who helps Caret find a book? Follow the borrowers at Bracket Library to their librarian. Everyone on this street is drawn with keyboard characters." ;
     effortless-open-worlds:file "ascii-town.world.json" ;
     effortless-open-worlds:isDefault false ;
     effortless-open-worlds:isRandom false ;
-    effortless-open-worlds:sortOrder 11 ;
+    effortless-open-worlds:sortOrder 19 ;
     effortless-open-worlds:worldType "Town" .
 
 effortless-open-worlds:emoji-town a owl:NamedIndividual , effortless-open-worlds:WorldTemplates ;
     erb:key "emoji-town" ;
     effortless-open-worlds:worldTemplateId "emoji-town" ;
     effortless-open-worlds:label "Emoji Town" ;
-    effortless-open-worlds:description "A small world whose every face and building is one emoji." ;
+    effortless-open-worlds:description "Rosa and Theo work at Bell Bakery. Follow the bakery’s staff and the families behind the emoji faces." ;
     effortless-open-worlds:file "emoji-town.world.json" ;
     effortless-open-worlds:isDefault false ;
     effortless-open-worlds:isRandom false ;
-    effortless-open-worlds:sortOrder 12 ;
-    effortless-open-worlds:worldType "Town" .
-
-effortless-open-worlds:transitive-town a owl:NamedIndividual , effortless-open-worlds:WorldTemplates ;
-    erb:key "transitive-town" ;
-    effortless-open-worlds:worldTemplateId "transitive-town" ;
-    effortless-open-worlds:label "Transitive Town" ;
-    effortless-open-worlds:description "Five generations of one family on one street, with only who is whose parent stated: every ancestor above somebody follows from the world's rule that an ancestor of an ancestor is an ancestor, and goes when one parent link in the middle is pulled out." ;
-    effortless-open-worlds:file "transitive-town.world.json" ;
-    effortless-open-worlds:isDefault false ;
-    effortless-open-worlds:isRandom false ;
-    effortless-open-worlds:sortOrder 15 ;
+    effortless-open-worlds:sortOrder 18 ;
     effortless-open-worlds:worldType "Town" .
 
 effortless-open-worlds:administration a owl:NamedIndividual , effortless-open-worlds:WorldTemplates ;
@@ -63825,7 +63792,7 @@ effortless-open-worlds:administration a owl:NamedIndividual , effortless-open-wo
     effortless-open-worlds:file "administration.world.json" ;
     effortless-open-worlds:isDefault false ;
     effortless-open-worlds:isRandom false ;
-    effortless-open-worlds:sortOrder 9 ;
+    effortless-open-worlds:sortOrder 16 ;
     effortless-open-worlds:worldType "Administration" .
 
 effortless-open-worlds:rosas-garage a owl:NamedIndividual , effortless-open-worlds:WorldTemplates ;
@@ -63847,7 +63814,7 @@ effortless-open-worlds:brake-job a owl:NamedIndividual , effortless-open-worlds:
     effortless-open-worlds:file "brake-job.world.json" ;
     effortless-open-worlds:isDefault false ;
     effortless-open-worlds:isRandom false ;
-    effortless-open-worlds:sortOrder 7 ;
+    effortless-open-worlds:sortOrder 13 ;
     effortless-open-worlds:worldType "Process" .
 
 effortless-open-worlds:family-fair a owl:NamedIndividual , effortless-open-worlds:WorldTemplates ;
@@ -63858,7 +63825,7 @@ effortless-open-worlds:family-fair a owl:NamedIndividual , effortless-open-world
     effortless-open-worlds:file "family-fair.world.json" ;
     effortless-open-worlds:isDefault false ;
     effortless-open-worlds:isRandom false ;
-    effortless-open-worlds:sortOrder 1 ;
+    effortless-open-worlds:sortOrder 3 ;
     effortless-open-worlds:worldType "Town" .
 
 effortless-open-worlds:valley-line a owl:NamedIndividual , effortless-open-worlds:WorldTemplates ;
@@ -63869,7 +63836,7 @@ effortless-open-worlds:valley-line a owl:NamedIndividual , effortless-open-world
     effortless-open-worlds:file "valley-line.world.json" ;
     effortless-open-worlds:isDefault false ;
     effortless-open-worlds:isRandom false ;
-    effortless-open-worlds:sortOrder 3 ;
+    effortless-open-worlds:sortOrder 5 ;
     effortless-open-worlds:worldType "Town" .
 
 effortless-open-worlds:corner-kitchen a owl:NamedIndividual , effortless-open-worlds:WorldTemplates ;
@@ -63880,7 +63847,7 @@ effortless-open-worlds:corner-kitchen a owl:NamedIndividual , effortless-open-wo
     effortless-open-worlds:file "corner-kitchen.world.json" ;
     effortless-open-worlds:isDefault false ;
     effortless-open-worlds:isRandom false ;
-    effortless-open-worlds:sortOrder 5 ;
+    effortless-open-worlds:sortOrder 1 ;
     effortless-open-worlds:worldType "Town" .
 
 effortless-open-worlds:linden-family a owl:NamedIndividual , effortless-open-worlds:WorldTemplates ;
@@ -63891,7 +63858,7 @@ effortless-open-worlds:linden-family a owl:NamedIndividual , effortless-open-wor
     effortless-open-worlds:file "linden-family.world.json" ;
     effortless-open-worlds:isDefault false ;
     effortless-open-worlds:isRandom false ;
-    effortless-open-worlds:sortOrder 16 ;
+    effortless-open-worlds:sortOrder 15 ;
     effortless-open-worlds:worldType "Town" .
 
 effortless-open-worlds:town-hall a owl:NamedIndividual , effortless-open-worlds:WorldTemplates ;
@@ -63902,7 +63869,7 @@ effortless-open-worlds:town-hall a owl:NamedIndividual , effortless-open-worlds:
     effortless-open-worlds:file "town-hall.world.json" ;
     effortless-open-worlds:isDefault false ;
     effortless-open-worlds:isRandom false ;
-    effortless-open-worlds:sortOrder 6 ;
+    effortless-open-worlds:sortOrder 12 ;
     effortless-open-worlds:worldType "Town" .
 
 effortless-open-worlds:valley-line-day-one a owl:NamedIndividual , effortless-open-worlds:WorldTemplates ;
@@ -63913,7 +63880,7 @@ effortless-open-worlds:valley-line-day-one a owl:NamedIndividual , effortless-op
     effortless-open-worlds:file "valley-line-day-one.world.json" ;
     effortless-open-worlds:isDefault false ;
     effortless-open-worlds:isRandom false ;
-    effortless-open-worlds:sortOrder 4 ;
+    effortless-open-worlds:sortOrder 11 ;
     effortless-open-worlds:worldType "Town" .
 
 effortless-open-worlds:anns-brakes a owl:NamedIndividual , effortless-open-worlds:WorldTemplates ;
@@ -63924,7 +63891,7 @@ effortless-open-worlds:anns-brakes a owl:NamedIndividual , effortless-open-world
     effortless-open-worlds:file "anns-brakes.world.json" ;
     effortless-open-worlds:isDefault false ;
     effortless-open-worlds:isRandom false ;
-    effortless-open-worlds:sortOrder 8 ;
+    effortless-open-worlds:sortOrder 14 ;
     effortless-open-worlds:worldType "Garages" .
 
 effortless-open-worlds:four-generations a owl:NamedIndividual , effortless-open-worlds:WorldTemplates ;
@@ -63935,7 +63902,7 @@ effortless-open-worlds:four-generations a owl:NamedIndividual , effortless-open-
     effortless-open-worlds:file "four-generations.world.json" ;
     effortless-open-worlds:isDefault false ;
     effortless-open-worlds:isRandom false ;
-    effortless-open-worlds:sortOrder 0 ;
+    effortless-open-worlds:sortOrder 10 ;
     effortless-open-worlds:worldType "Town" .
 
 effortless-open-worlds:open-crust a owl:NamedIndividual , effortless-open-worlds:WorldTemplates ;
@@ -63946,7 +63913,7 @@ effortless-open-worlds:open-crust a owl:NamedIndividual , effortless-open-worlds
     effortless-open-worlds:file "open-crust.world.json" ;
     effortless-open-worlds:isDefault false ;
     effortless-open-worlds:isRandom false ;
-    effortless-open-worlds:sortOrder -2 ;
+    effortless-open-worlds:sortOrder 8 ;
     effortless-open-worlds:worldType "Pizza" .
 
 effortless-open-worlds:open-crust-menu a owl:NamedIndividual , effortless-open-worlds:WorldTemplates ;
@@ -63957,7 +63924,7 @@ effortless-open-worlds:open-crust-menu a owl:NamedIndividual , effortless-open-w
     effortless-open-worlds:file "open-crust-menu.world.json" ;
     effortless-open-worlds:isDefault false ;
     effortless-open-worlds:isRandom false ;
-    effortless-open-worlds:sortOrder -1 ;
+    effortless-open-worlds:sortOrder 9 ;
     effortless-open-worlds:worldType "Pizza" .
 
 effortless-open-worlds:pizza-bites a owl:NamedIndividual , effortless-open-worlds:WorldTemplates ;
@@ -63968,7 +63935,7 @@ effortless-open-worlds:pizza-bites a owl:NamedIndividual , effortless-open-world
     effortless-open-worlds:file "pizza-bites.world.json" ;
     effortless-open-worlds:isDefault false ;
     effortless-open-worlds:isRandom false ;
-    effortless-open-worlds:sortOrder -4 ;
+    effortless-open-worlds:sortOrder 6 ;
     effortless-open-worlds:worldType "Pizza" .
 
 effortless-open-worlds:roccos-rope-crust a owl:NamedIndividual , effortless-open-worlds:WorldTemplates ;
@@ -63979,7 +63946,7 @@ effortless-open-worlds:roccos-rope-crust a owl:NamedIndividual , effortless-open
     effortless-open-worlds:file "roccos-rope-crust.world.json" ;
     effortless-open-worlds:isDefault false ;
     effortless-open-worlds:isRandom false ;
-    effortless-open-worlds:sortOrder -3 ;
+    effortless-open-worlds:sortOrder 7 ;
     effortless-open-worlds:worldType "Pizza" .
 
 # === Individuals: WorldTexts ===
@@ -65663,6 +65630,11 @@ effortless-open-worlds:garage-job-title a owl:NamedIndividual , effortless-open-
     erb:key "garage-job-title" ;
     effortless-open-worlds:worldTextId "garage-job-title" ;
     effortless-open-worlds:text "{vehicle}: quoted {quoted} minutes, dropped off at {dropped}, promised by {promised}. {state}." .
+
+effortless-open-worlds:garage-job-ready a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "garage-job-ready" ;
+    effortless-open-worlds:worldTextId "garage-job-ready" ;
+    effortless-open-worlds:text "ready about {time}" .
 
 effortless-open-worlds:garage-job-late a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "garage-job-late" ;

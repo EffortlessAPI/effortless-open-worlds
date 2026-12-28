@@ -256,6 +256,57 @@ INSERT INTO lives_at_links (lives_at_links_id, subject, object, is_stated, reaso
 VALUES ('Rory|livesAt|Home3MarketSq', 'Rory', 'Home3MarketSq', FALSE, 'world') ON CONFLICT (lives_at_links_id) DO UPDATE SET subject = EXCLUDED.subject, object = EXCLUDED.object, is_stated = EXCLUDED.is_stated, reasoning = EXCLUDED.reasoning;
 
 -- ----------------------------------------------------------------------------
+-- TeachesAtLinks: teachesAt: one row per pair it links.
+-- ----------------------------------------------------------------------------
+INSERT INTO teaches_at_links (teaches_at_links_id, subject, object, is_stated, reasoning)
+VALUES ('MsCarter|teachesAt|BremenElementary', 'MsCarter', 'BremenElementary', FALSE, 'world') ON CONFLICT (teaches_at_links_id) DO UPDATE SET subject = EXCLUDED.subject, object = EXCLUDED.object, is_stated = EXCLUDED.is_stated, reasoning = EXCLUDED.reasoning;
+
+-- ----------------------------------------------------------------------------
+-- IsClassmateOfLinks: isClassmateOf: one row per pair it links.
+-- ----------------------------------------------------------------------------
+INSERT INTO is_classmate_of_links (is_classmate_of_links_id, subject, object, is_stated, reasoning)
+VALUES ('Cleo|isClassmateOf|Rory', 'Cleo', 'Rory', TRUE, 'world') ON CONFLICT (is_classmate_of_links_id) DO UPDATE SET subject = EXCLUDED.subject, object = EXCLUDED.object, is_stated = EXCLUDED.is_stated, reasoning = EXCLUDED.reasoning;
+
+INSERT INTO is_classmate_of_links (is_classmate_of_links_id, subject, object, is_stated, reasoning)
+VALUES ('Donny|isClassmateOf|Dax', 'Donny', 'Dax', TRUE, 'world') ON CONFLICT (is_classmate_of_links_id) DO UPDATE SET subject = EXCLUDED.subject, object = EXCLUDED.object, is_stated = EXCLUDED.is_stated, reasoning = EXCLUDED.reasoning;
+
+INSERT INTO is_classmate_of_links (is_classmate_of_links_id, subject, object, is_stated, reasoning)
+VALUES ('Dax|isClassmateOf|Donny', 'Dax', 'Donny', FALSE, 'world') ON CONFLICT (is_classmate_of_links_id) DO UPDATE SET subject = EXCLUDED.subject, object = EXCLUDED.object, is_stated = EXCLUDED.is_stated, reasoning = EXCLUDED.reasoning;
+
+INSERT INTO is_classmate_of_links (is_classmate_of_links_id, subject, object, is_stated, reasoning)
+VALUES ('Rory|isClassmateOf|Cleo', 'Rory', 'Cleo', FALSE, 'world') ON CONFLICT (is_classmate_of_links_id) DO UPDATE SET subject = EXCLUDED.subject, object = EXCLUDED.object, is_stated = EXCLUDED.is_stated, reasoning = EXCLUDED.reasoning;
+
+-- ----------------------------------------------------------------------------
+-- PlaysAtLinks: playsAt: one row per pair it links.
+-- ----------------------------------------------------------------------------
+INSERT INTO plays_at_links (plays_at_links_id, subject, object, is_stated, reasoning)
+VALUES ('Cleo|playsAt|TownBandstand', 'Cleo', 'TownBandstand', TRUE, 'world') ON CONFLICT (plays_at_links_id) DO UPDATE SET subject = EXCLUDED.subject, object = EXCLUDED.object, is_stated = EXCLUDED.is_stated, reasoning = EXCLUDED.reasoning;
+
+INSERT INTO plays_at_links (plays_at_links_id, subject, object, is_stated, reasoning)
+VALUES ('Dax|playsAt|TownBandstand', 'Dax', 'TownBandstand', TRUE, 'world') ON CONFLICT (plays_at_links_id) DO UPDATE SET subject = EXCLUDED.subject, object = EXCLUDED.object, is_stated = EXCLUDED.is_stated, reasoning = EXCLUDED.reasoning;
+
+INSERT INTO plays_at_links (plays_at_links_id, subject, object, is_stated, reasoning)
+VALUES ('Donny|playsAt|TownBandstand', 'Donny', 'TownBandstand', TRUE, 'world') ON CONFLICT (plays_at_links_id) DO UPDATE SET subject = EXCLUDED.subject, object = EXCLUDED.object, is_stated = EXCLUDED.is_stated, reasoning = EXCLUDED.reasoning;
+
+INSERT INTO plays_at_links (plays_at_links_id, subject, object, is_stated, reasoning)
+VALUES ('Rory|playsAt|TownBandstand', 'Rory', 'TownBandstand', TRUE, 'world') ON CONFLICT (plays_at_links_id) DO UPDATE SET subject = EXCLUDED.subject, object = EXCLUDED.object, is_stated = EXCLUDED.is_stated, reasoning = EXCLUDED.reasoning;
+
+-- ----------------------------------------------------------------------------
+-- TeachesLinks: teaches: one row per pair it links.
+-- ----------------------------------------------------------------------------
+INSERT INTO teaches_links (teaches_links_id, subject, object, is_stated, reasoning)
+VALUES ('MsCarter|teaches|Cleo', 'MsCarter', 'Cleo', TRUE, 'world') ON CONFLICT (teaches_links_id) DO UPDATE SET subject = EXCLUDED.subject, object = EXCLUDED.object, is_stated = EXCLUDED.is_stated, reasoning = EXCLUDED.reasoning;
+
+INSERT INTO teaches_links (teaches_links_id, subject, object, is_stated, reasoning)
+VALUES ('MsCarter|teaches|Dax', 'MsCarter', 'Dax', TRUE, 'world') ON CONFLICT (teaches_links_id) DO UPDATE SET subject = EXCLUDED.subject, object = EXCLUDED.object, is_stated = EXCLUDED.is_stated, reasoning = EXCLUDED.reasoning;
+
+INSERT INTO teaches_links (teaches_links_id, subject, object, is_stated, reasoning)
+VALUES ('MsCarter|teaches|Donny', 'MsCarter', 'Donny', TRUE, 'world') ON CONFLICT (teaches_links_id) DO UPDATE SET subject = EXCLUDED.subject, object = EXCLUDED.object, is_stated = EXCLUDED.is_stated, reasoning = EXCLUDED.reasoning;
+
+INSERT INTO teaches_links (teaches_links_id, subject, object, is_stated, reasoning)
+VALUES ('MsCarter|teaches|Rory', 'MsCarter', 'Rory', TRUE, 'world') ON CONFLICT (teaches_links_id) DO UPDATE SET subject = EXCLUDED.subject, object = EXCLUDED.object, is_stated = EXCLUDED.is_stated, reasoning = EXCLUDED.reasoning;
+
+-- ----------------------------------------------------------------------------
 -- ERBTables: Seed data for ERBTables
 -- ----------------------------------------------------------------------------
 INSERT INTO erb_tables (erb_table_id, table_name, ontology_role, ontology_label, rdfs_label, subject_field, object_field, value_field, stated_field, inverse_label, inverse_rdfs_label, inverse_stated_field, is_symmetric, is_transitive, is_functional, is_irreflexive, is_asymmetric, sub_property_of, disjoint_with, chain_of, chain_from, domain_class, range_class)
@@ -1402,7 +1453,7 @@ VALUES ('isSpouseOf~schema:spouse~rdfs:subPropertyOf', NULL, 'isSpouseOf', 'rdfs
 -- Reasoning: Which rules are switched on. One row; every table reads its switches from it.
 -- ----------------------------------------------------------------------------
 INSERT INTO reasoning (reasoning_id, inverse_is_on, symmetric_is_on, subproperty_is_on, chain_is_on, transitive_is_on, domain_range_is_on, subclass_is_on, disjoint_is_on, attends_is_in, has_home_is_in, is_ancestor_of_is_in, is_child_of_is_in, is_classmate_of_is_in, is_friend_of_is_in, is_grandparent_of_is_in, is_parent_of_is_in, is_sibling_of_is_in, is_spouse_of_is_in, keeps_house_at_is_in, lives_at_is_in, parent_home_is_in, plays_at_is_in, spouse_home_is_in, teaches_is_in, teaches_at_is_in, bandstand_class_is_in, big_school_class_is_in, big_school_student_class_is_in, building_class_is_in, child_at_home_class_is_in, empty_building_class_is_in, has_no_home_stated_class_is_in, house_class_is_in, juggles_class_is_in, not_a_parent_class_is_in, person_class_is_in, school_class_is_in, student_class_is_in, teacher_class_is_in, clock_instant, clock_set_at, clock_is_running, clock_speed, big_school_min_size)
-VALUES ('world', TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, FALSE, TRUE, FALSE, TRUE, FALSE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, FALSE, TRUE, FALSE, FALSE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, '2026-12-20T12:00:00Z', '2026-12-20T12:00:00Z', TRUE, 1, 3) ON CONFLICT (reasoning_id) DO UPDATE SET inverse_is_on = EXCLUDED.inverse_is_on, symmetric_is_on = EXCLUDED.symmetric_is_on, subproperty_is_on = EXCLUDED.subproperty_is_on, chain_is_on = EXCLUDED.chain_is_on, transitive_is_on = EXCLUDED.transitive_is_on, domain_range_is_on = EXCLUDED.domain_range_is_on, subclass_is_on = EXCLUDED.subclass_is_on, disjoint_is_on = EXCLUDED.disjoint_is_on, attends_is_in = EXCLUDED.attends_is_in, has_home_is_in = EXCLUDED.has_home_is_in, is_ancestor_of_is_in = EXCLUDED.is_ancestor_of_is_in, is_child_of_is_in = EXCLUDED.is_child_of_is_in, is_classmate_of_is_in = EXCLUDED.is_classmate_of_is_in, is_friend_of_is_in = EXCLUDED.is_friend_of_is_in, is_grandparent_of_is_in = EXCLUDED.is_grandparent_of_is_in, is_parent_of_is_in = EXCLUDED.is_parent_of_is_in, is_sibling_of_is_in = EXCLUDED.is_sibling_of_is_in, is_spouse_of_is_in = EXCLUDED.is_spouse_of_is_in, keeps_house_at_is_in = EXCLUDED.keeps_house_at_is_in, lives_at_is_in = EXCLUDED.lives_at_is_in, parent_home_is_in = EXCLUDED.parent_home_is_in, plays_at_is_in = EXCLUDED.plays_at_is_in, spouse_home_is_in = EXCLUDED.spouse_home_is_in, teaches_is_in = EXCLUDED.teaches_is_in, teaches_at_is_in = EXCLUDED.teaches_at_is_in, bandstand_class_is_in = EXCLUDED.bandstand_class_is_in, big_school_class_is_in = EXCLUDED.big_school_class_is_in, big_school_student_class_is_in = EXCLUDED.big_school_student_class_is_in, building_class_is_in = EXCLUDED.building_class_is_in, child_at_home_class_is_in = EXCLUDED.child_at_home_class_is_in, empty_building_class_is_in = EXCLUDED.empty_building_class_is_in, has_no_home_stated_class_is_in = EXCLUDED.has_no_home_stated_class_is_in, house_class_is_in = EXCLUDED.house_class_is_in, juggles_class_is_in = EXCLUDED.juggles_class_is_in, not_a_parent_class_is_in = EXCLUDED.not_a_parent_class_is_in, person_class_is_in = EXCLUDED.person_class_is_in, school_class_is_in = EXCLUDED.school_class_is_in, student_class_is_in = EXCLUDED.student_class_is_in, teacher_class_is_in = EXCLUDED.teacher_class_is_in, clock_instant = EXCLUDED.clock_instant, clock_set_at = EXCLUDED.clock_set_at, clock_is_running = EXCLUDED.clock_is_running, clock_speed = EXCLUDED.clock_speed, big_school_min_size = EXCLUDED.big_school_min_size;
+VALUES ('world', TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, FALSE, TRUE, TRUE, TRUE, FALSE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, '2026-12-20T12:00:00Z', '2026-12-20T12:00:00Z', TRUE, 1, 3) ON CONFLICT (reasoning_id) DO UPDATE SET inverse_is_on = EXCLUDED.inverse_is_on, symmetric_is_on = EXCLUDED.symmetric_is_on, subproperty_is_on = EXCLUDED.subproperty_is_on, chain_is_on = EXCLUDED.chain_is_on, transitive_is_on = EXCLUDED.transitive_is_on, domain_range_is_on = EXCLUDED.domain_range_is_on, subclass_is_on = EXCLUDED.subclass_is_on, disjoint_is_on = EXCLUDED.disjoint_is_on, attends_is_in = EXCLUDED.attends_is_in, has_home_is_in = EXCLUDED.has_home_is_in, is_ancestor_of_is_in = EXCLUDED.is_ancestor_of_is_in, is_child_of_is_in = EXCLUDED.is_child_of_is_in, is_classmate_of_is_in = EXCLUDED.is_classmate_of_is_in, is_friend_of_is_in = EXCLUDED.is_friend_of_is_in, is_grandparent_of_is_in = EXCLUDED.is_grandparent_of_is_in, is_parent_of_is_in = EXCLUDED.is_parent_of_is_in, is_sibling_of_is_in = EXCLUDED.is_sibling_of_is_in, is_spouse_of_is_in = EXCLUDED.is_spouse_of_is_in, keeps_house_at_is_in = EXCLUDED.keeps_house_at_is_in, lives_at_is_in = EXCLUDED.lives_at_is_in, parent_home_is_in = EXCLUDED.parent_home_is_in, plays_at_is_in = EXCLUDED.plays_at_is_in, spouse_home_is_in = EXCLUDED.spouse_home_is_in, teaches_is_in = EXCLUDED.teaches_is_in, teaches_at_is_in = EXCLUDED.teaches_at_is_in, bandstand_class_is_in = EXCLUDED.bandstand_class_is_in, big_school_class_is_in = EXCLUDED.big_school_class_is_in, big_school_student_class_is_in = EXCLUDED.big_school_student_class_is_in, building_class_is_in = EXCLUDED.building_class_is_in, child_at_home_class_is_in = EXCLUDED.child_at_home_class_is_in, empty_building_class_is_in = EXCLUDED.empty_building_class_is_in, has_no_home_stated_class_is_in = EXCLUDED.has_no_home_stated_class_is_in, house_class_is_in = EXCLUDED.house_class_is_in, juggles_class_is_in = EXCLUDED.juggles_class_is_in, not_a_parent_class_is_in = EXCLUDED.not_a_parent_class_is_in, person_class_is_in = EXCLUDED.person_class_is_in, school_class_is_in = EXCLUDED.school_class_is_in, student_class_is_in = EXCLUDED.student_class_is_in, teacher_class_is_in = EXCLUDED.teacher_class_is_in, clock_instant = EXCLUDED.clock_instant, clock_set_at = EXCLUDED.clock_set_at, clock_is_running = EXCLUDED.clock_is_running, clock_speed = EXCLUDED.clock_speed, big_school_min_size = EXCLUDED.big_school_min_size;
 
 -- ----------------------------------------------------------------------------
 -- IsGrandparentOfPaths: isGrandparentOf: every pair of rows that meet, a isParentOf fact then a isParentOf fact. A path holds when both do.
@@ -1433,6 +1484,21 @@ VALUES ('MsCarter|isParentOf|Rory~MsCarter|keepsHouseAt|Home3MarketSq', 'MsCarte
 
 INSERT INTO parent_home_paths (parent_home_paths_id, upper, lower, reasoning)
 VALUES ('Otto|isParentOf|Martin~Otto|keepsHouseAt|Home14OldMillRd', 'Otto|isParentOf|Martin', 'Otto|keepsHouseAt|Home14OldMillRd', 'world') ON CONFLICT (parent_home_paths_id) DO UPDATE SET upper = EXCLUDED.upper, lower = EXCLUDED.lower, reasoning = EXCLUDED.reasoning;
+
+-- ----------------------------------------------------------------------------
+-- TeachesAtPaths: teachesAt: every pair of rows that meet, a teaches fact then a attends fact. A path holds when both do.
+-- ----------------------------------------------------------------------------
+INSERT INTO teaches_at_paths (teaches_at_paths_id, upper, lower, reasoning)
+VALUES ('MsCarter|teaches|Cleo~Cleo|attends|BremenElementary', 'MsCarter|teaches|Cleo', 'Cleo|attends|BremenElementary', 'world') ON CONFLICT (teaches_at_paths_id) DO UPDATE SET upper = EXCLUDED.upper, lower = EXCLUDED.lower, reasoning = EXCLUDED.reasoning;
+
+INSERT INTO teaches_at_paths (teaches_at_paths_id, upper, lower, reasoning)
+VALUES ('MsCarter|teaches|Dax~Dax|attends|BremenElementary', 'MsCarter|teaches|Dax', 'Dax|attends|BremenElementary', 'world') ON CONFLICT (teaches_at_paths_id) DO UPDATE SET upper = EXCLUDED.upper, lower = EXCLUDED.lower, reasoning = EXCLUDED.reasoning;
+
+INSERT INTO teaches_at_paths (teaches_at_paths_id, upper, lower, reasoning)
+VALUES ('MsCarter|teaches|Donny~Donny|attends|BremenElementary', 'MsCarter|teaches|Donny', 'Donny|attends|BremenElementary', 'world') ON CONFLICT (teaches_at_paths_id) DO UPDATE SET upper = EXCLUDED.upper, lower = EXCLUDED.lower, reasoning = EXCLUDED.reasoning;
+
+INSERT INTO teaches_at_paths (teaches_at_paths_id, upper, lower, reasoning)
+VALUES ('MsCarter|teaches|Rory~Rory|attends|BremenElementary', 'MsCarter|teaches|Rory', 'Rory|attends|BremenElementary', 'world') ON CONFLICT (teaches_at_paths_id) DO UPDATE SET upper = EXCLUDED.upper, lower = EXCLUDED.lower, reasoning = EXCLUDED.reasoning;
 
 -- ----------------------------------------------------------------------------
 -- ERBFactSources: Where each kind of fact holds, one row for each property and class: the contract for whoever lists the facts.

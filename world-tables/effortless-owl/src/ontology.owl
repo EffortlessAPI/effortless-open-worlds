@@ -2414,6 +2414,8 @@ effortless-open-worlds-with-a-rulebook-underneath:IsClassmateOfLinks
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:object ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
 
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:Cleo-isClassmateOf-Rory effortless-open-worlds-with-a-rulebook-underneath:Donny-isClassmateOf-Dax effortless-open-worlds-with-a-rulebook-underneath:Dax-isClassmateOf-Donny effortless-open-worlds-with-a-rulebook-underneath:Rory-isClassmateOf-Cleo ) .
+
 effortless-open-worlds-with-a-rulebook-underneath:IsFriendOfLinks
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:subject ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:object ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
@@ -2485,6 +2487,8 @@ effortless-open-worlds-with-a-rulebook-underneath:PlaysAtLinks
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:object ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
 
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:Cleo-playsAt-TownBandstand effortless-open-worlds-with-a-rulebook-underneath:Dax-playsAt-TownBandstand effortless-open-worlds-with-a-rulebook-underneath:Donny-playsAt-TownBandstand effortless-open-worlds-with-a-rulebook-underneath:Rory-playsAt-TownBandstand ) .
+
 effortless-open-worlds-with-a-rulebook-underneath:Reasoning
     owl:hasKey ( erb:key ) .
 
@@ -2512,10 +2516,14 @@ effortless-open-worlds-with-a-rulebook-underneath:TeachesAtPaths
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:lower ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
 
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teaches-Cleo-Cleo-attends-BremenElementary effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teaches-Dax-Dax-attends-BremenElementary effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teaches-Donny-Donny-attends-BremenElementary effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teaches-Rory-Rory-attends-BremenElementary ) .
+
 effortless-open-worlds-with-a-rulebook-underneath:TeachesLinks
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:subject ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds-with-a-rulebook-underneath:object ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teaches-Cleo effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teaches-Dax effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teaches-Donny effortless-open-worlds-with-a-rulebook-underneath:MsCarter-teaches-Rory ) .
 
 effortless-open-worlds-with-a-rulebook-underneath:Vocabularies
     owl:hasKey ( erb:key ) .
