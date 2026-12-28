@@ -497,6 +497,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/fair-first-frame-moves-nothing.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/fair-lights-chosen-links.test.mjs": {
    "green": true,
    "seconds": 4,

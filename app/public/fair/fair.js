@@ -1062,9 +1062,11 @@ Links.install(scene);
 // no clock has no time of its own, and moves as the time outside it. The clouds drift and the bulbs twinkle whatever the clock says: they are no time.
 // (The clock is the world's answer, view.clock, as the countdowns read it: no second clock here.)
 const pace = () => { const c = view?.clock; if (!c) return 1; return c.running ? Math.max(0, Math.min(10, Number(c.speed) || 0)) : 0; };
-let last = performance.now(), motion = 0;
+// (the first frame moves nothing: the time since the page was loaded is not a frame's time, and counted as one, up to a tenth of a second times the clock's
+// speed, it turned the Big Wheel 9 degrees at once at a clock running ten times, where a frame turns it 1.5; the Garage had the same clock)
+let last = null, motion = 0;
 function frame(now) {
-  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  const dt = last === null ? 0 : Math.min(0.1, (now - last) / 1000); last = now;
   const t = now / 1000, still = pace() === 0;
   motion += dt * pace();
   const mt = motion, mnow = mt * 1000;
