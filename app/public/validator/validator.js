@@ -59,14 +59,19 @@ function markTitle(line, v) {
   if (!v) return words('validator-mark-pending');
   if (v.by === 'open') return words(v.hermit === true ? 'validator-mark-open-hermit' : 'validator-mark-open');
   if (v.by === 'difference') {
-    if (v.engines === false) return words('validator-mark-difference-engines', { values: v.values ? Object.entries(v.values).map(([k, x]) => `${world.engineLabels?.[k] ?? k}: ${JSON.stringify(x)}`).join(', ') : '' });
-    return words(line.part === 'reasoner' ? 'validator-mark-difference-reasoner' : 'validator-mark-difference-hermit');
+    // (both sides are said: what each produced, never only that they differ)
+    const d = v.detail ?? {}, list = (xs, none) => (xs === null || xs === undefined ? words(none) : xs.length ? xs.join(', ') : words('validator-detail-none'));
+    const side = { subject: d.subject ?? '', property: d.property ?? '', world: list(d.world, 'validator-detail-none'), hermit: list(d.hermit, line.kind === 'value' ? 'validator-detail-no-say' : 'validator-detail-not-asked') };
+    if (v.engines === false) return words('validator-mark-difference-engines', { ...side, values: v.values ? Object.entries(v.values).map(([k, x]) => `${world.engineLabels?.[k] ?? k}: ${JSON.stringify(x)}`).join(', ') : '' });
+    return words(line.part === 'reasoner' ? 'validator-mark-difference-reasoner' : 'validator-mark-difference-hermit', side);
   }
   if (v.by === 'hermit') return words(pov?.audit?.hermit?.aside ? 'validator-mark-hermit-aside' : 'validator-mark-hermit');
   // (why the engines alone vouch for the line is the server's: a definition the file HermiT reads does not state, a formula's value, or no answer)
+  if (v.by === 'engines' && v.why === 'beyond-owl') { const d = v.detail ?? {}; return words('validator-mark-engines-beyond-owl', { subject: d.subject ?? '', property: d.property ?? '', hermit: d.hermit?.length ? d.hermit.join(', ') : words('validator-detail-none') }); }
   if (v.by === 'engines' && v.why) return words(`validator-mark-engines-${v.why}`, v.why === 'definition' ? { why: v.notInOwl } : undefined);
   return words(`validator-mark-${v.by}`);
 }
+const differs = (line) => { const v = vouchOf(line); return v?.by === 'difference' ? `<small class="differs">${esc(markTitle(line, v))}</small>` : ''; };
 const mark = (line) => { const v = vouchOf(line), by = v ? v.by : 'pending'; return `<span class="mark" data-by="${by}" title="${esc(markTitle(line, v))}" role="img" aria-label="${esc(markTitle(line, v))}">${GLYPH[by]}</span>`; };
 // A line's "why": the explainer's own mark on the cell that holds it (the rule behind it and the values it came from, down to what was stated).
 const why = (line) => (line.at ? `<span class="why-icon" role="img" aria-label="${esc(words('explain-icon'))}" data-er-dag="${esc(line.at.table)}.${esc(line.at.field)}" data-er-row="${esc(line.at.key)}">i</span>` : '');
@@ -141,13 +146,13 @@ const valueText = (line) => {
 function valueRow(line) {
   const label = `${pov.thing.label} ${line.words}`;
   if (line.part === 'worked-out') {
-    return `<li class="line" data-line="${esc(line.id)}" data-by="${byOf(line)}"><span class="wording">${esc(line.words)}</span><b class="value worked" title="${esc(line.formula ? words('derived-title', { formula: line.formula }) : '')}">${esc(valueText(line))}</b>${mark(line)}${why(line)}</li>`;
+    return `<li class="line" data-line="${esc(line.id)}" data-by="${byOf(line)}"><span class="wording">${esc(line.words)}</span><b class="value worked" title="${esc(line.formula ? words('derived-title', { formula: line.formula }) : '')}">${esc(valueText(line))}</b>${mark(line)}${why(line)}${differs(line)}</li>`;
   }
   // (a value on record is changed where it stands: a yes is a ticked box, anything else is typed; a moment is typed as the world reads it and said beside the box as a person reads it)
   const box = line.shape === 'yes-no'
     ? `<input type="checkbox" data-value="${esc(line.property)}" data-was="${String(line.value) === 'true' ? 'true' : ''}"${String(line.value) === 'true' ? ' checked' : ''} aria-label="${esc(label)}">`
     : `${line.shape === 'instant' && Number.isFinite(instantMs(line.value)) ? `<small class="as-time">${esc(valueText(line))}</small>` : ''}<input type="${line.shape === 'number' ? 'number' : 'text'}" data-shape="${esc(line.shape)}" data-value="${esc(line.property)}" data-was="${esc(line.value)}" value="${esc(line.value)}" aria-label="${esc(label)}">`;
-  return `<li class="line" data-line="${esc(line.id)}" data-by="${byOf(line)}"><span class="wording">${esc(line.words)}</span>${box}${mark(line)}</li>`;
+  return `<li class="line" data-line="${esc(line.id)}" data-by="${byOf(line)}"><span class="wording">${esc(line.words)}</span>${box}${mark(line)}${differs(line)}</li>`;
 }
 function drawMe() {
   const id = pov.thing.id, name = pov.thing.label;
@@ -192,7 +197,7 @@ function drawMe() {
     ${draws('Questions') ? section('questions', words('validator-part-questions'), pov.questions.length ? `<ul class="questions">${pov.questions.map((row) => `<li data-question="${esc(row.id)}"><p class="q">${esc(row.question)} ${expected(row)}</p>${asked(row)}</li>`).join('')}</ul>` : '') : ''}
     ${draws('PointOfView') ? section('record', words('validator-part-record'), record.length ? `<ul class="lines">${record.map(valueRow).join('')}</ul>` : '') : ''}
     ${draws('PointOfView') ? section('worked-out', words('validator-part-worked-out'), worked.length ? `<ul class="lines">${shown.map(valueRow).join('')}</ul>${noes.length ? `<details class="fold" data-fold="noes"><summary>${esc(words('validator-noes', { n: noes.length }))}</summary><ul class="lines">${noes.map(valueRow).join('')}</ul></details>` : ''}${workings.length ? `<details class="fold" data-fold="workings"><summary>${esc(words('validator-workings', { n: workings.length }))}</summary><ul class="lines">${workings.map(valueRow).join('')}</ul></details>` : ''}` : '') : ''}
-    ${draws('Vouchers') ? section('reasoner', words('validator-part-reasoner'), only.length ? `<ul class="lines">${only.map((l) => `<li class="line" data-line="${esc(l.id)}" data-by="${byOf(l)}"><span class="said">${l.kind === 'class' ? `${esc(nameOf(l.subject))} ${esc(Tools.isWording('is a', l.words))} ${esc(l.words)}` : `${l.subject === id ? esc(nameOf(l.subject)) : `<button type="button" class="to" data-walk="${esc(l.subject)}">${esc(nameOf(l.subject))}</button>`} ${esc(l.words)} ${l.object === id ? esc(nameOf(l.object)) : `<button type="button" class="to" data-walk="${esc(l.object)}">${esc(nameOf(l.object))}</button>`}`}</span><small>${esc(words(`validator-why-${l.why}`))}</small>${mark(l)}</li>`).join('')}</ul>` : '') : ''}
+    ${draws('Vouchers') ? section('reasoner', words('validator-part-reasoner'), only.length ? `<ul class="lines">${only.map((l) => `<li class="line" data-line="${esc(l.id)}" data-by="${byOf(l)}"><span class="said">${l.kind === 'class' ? `${esc(nameOf(l.subject))} ${esc(Tools.isWording('is a', l.words))} ${esc(l.words)}` : `${l.subject === id ? esc(nameOf(l.subject)) : `<button type="button" class="to" data-walk="${esc(l.subject)}">${esc(nameOf(l.subject))}</button>`} ${esc(l.words)} ${l.object === id ? esc(nameOf(l.object)) : `<button type="button" class="to" data-walk="${esc(l.object)}">${esc(nameOf(l.object))}</button>`}`}</span><small>${esc(words(`validator-why-${l.why}`))}</small>${mark(l)}${differs(l)}</li>`).join('')}</ul>` : '') : ''}
     ${draws('Blanks') ? section('not-known', words('validator-part-not-known'), `<div class="blanks">${near.map(blank).join('')}<button type="button" class="blank state" id="state" title="${esc(words('validator-state-title', { name }))}"><span class="plus">+</span>${esc(words('validator-state'))}</button></div>${far.length ? `<details class="fold"><summary>${esc(words('validator-more-kinds', { n: far.length }))}</summary><div class="blanks">${far.map(blank).join('')}</div></details>` : ''}`) : ''}`;
 }
 
@@ -276,12 +281,30 @@ function drawThreads() {
   }
 }
 
+// "Everybody in the world" is a button (owner, 2026-12-28: "so that we can always click it and switch to any node in the tree"): it opens everybody in the world
+// under their classes, the class tree, and a click on anybody goes there, however many the strip beside it leaves out.
+let treeOpen = false;
+function castTree() {
+  const classes = new Map(world.classes.map((c) => [c.id, c])), mine = new Map();
+  for (const m of world.isA ?? []) if (classes.has(m.class)) (mine.get(m.individual) ?? mine.set(m.individual, new Set()).get(m.individual)).add(m.class);
+  const above = (c, seen = new Set()) => { const up = classes.get(c)?.subClassOf; if (up && !seen.has(up)) { seen.add(up); above(up, seen); } return seen; };
+  const direct = (i) => { const set = mine.get(i.id) ?? new Set(); return [...set].filter((c) => ![...set].some((d) => d !== c && above(d).has(c))); };
+  const members = new Map();
+  for (const i of world.individuals) for (const c of (direct(i).length ? direct(i) : [''])) (members.get(c) ?? members.set(c, []).get(c)).push(i);
+  const kids = new Map();
+  for (const c of classes.values()) { const up = classes.has(c.subClassOf) ? c.subClassOf : ''; (kids.get(up) ?? kids.set(up, []).get(up)).push(c); }
+  const has = (c) => (members.get(c.id)?.length ?? 0) > 0 || (kids.get(c.id) ?? []).some(has);
+  const one = (i) => `<li><button type="button" class="tree-one${i.id === pov.thing.id ? ' here' : ''}" data-walk="${esc(i.id)}">${face(i.id, 'mini')}<span>${esc(i.label)}</span></button></li>`;
+  const node = (c) => `<li class="tree-class"><span class="tree-name">${esc(c.label ?? c.id)}</span><ul>${(kids.get(c.id) ?? []).filter(has).map(node).join('')}${(members.get(c.id) ?? []).map(one).join('')}</ul></li>`;
+  const loose = members.get('') ?? [];
+  return `<nav id="everybody-tree" aria-label="${esc(words('validator-cast', { world: world.world.Label ?? '' }))}"><ul>${(kids.get('') ?? []).filter(has).map(node).join('')}${loose.map(one).join('')}</ul></nav>`;
+}
 // The cast: everybody in the world, for a jump to anybody.
 function drawCast() {
   if (!draws('Cast')) { $('cast').innerHTML = ''; return; }
   const MOST = 60, all = world.individuals, id = pov.thing.id;
   const shown = all.length > MOST ? all.filter((i) => i.id === id || trail.includes(i.id)).concat(all.filter((i) => i.id !== id && !trail.includes(i.id)).slice(0, MOST - trail.length)) : all;
-  $('cast').innerHTML = `<span class="cast-title">${esc(words('validator-cast', { world: world.world.Label ?? '' }))}</span><div class="cast-row">${shown.map((i) => `<button type="button" class="cast-one${i.id === id ? ' here' : ''}${trail.includes(i.id) ? ' walked' : ''}" data-walk="${esc(i.id)}" data-thing="${esc(i.id)}" title="${esc(i.label)}">${face(i.id, 'mini')}<span>${esc(i.label)}</span></button>`).join('')}</div>`
+  $('cast').innerHTML = `<button type="button" class="cast-title" id="everybody" aria-expanded="${treeOpen}" aria-controls="everybody-tree">${esc(words('validator-cast', { world: world.world.Label ?? '' }))}</button>${treeOpen ? castTree() : ''}<div class="cast-row">${shown.map((i) => `<button type="button" class="cast-one${i.id === id ? ' here' : ''}${trail.includes(i.id) ? ' walked' : ''}" data-walk="${esc(i.id)}" data-thing="${esc(i.id)}" title="${esc(i.label)}">${face(i.id, 'mini')}<span>${esc(i.label)}</span></button>`).join('')}</div>`
     + `<input type="text" id="go" list="cast-names" placeholder="${esc(words('validator-go'))}" aria-label="${esc(words('validator-go'))}" autocomplete="off"><datalist id="cast-names">${all.map((i) => `<option value="${esc(i.label)}">`).join('')}</datalist>`;
 }
 
@@ -449,12 +472,16 @@ document.addEventListener('click', (e) => {
   const blank = t.closest('[data-blank]');
   if (blank) { window.FactPop.open({ anchor: blank, view: world, words, edit, subject: pov.thing.id, property: blank.dataset.blank }); return; }
   if (t.closest('#state')) { window.FactPop.open({ anchor: t.closest('#state'), view: world, words, edit, subject: pov.thing.id }); return; }
+  if (t.closest('#everybody')) { treeOpen = !treeOpen; drawCast(); return; }
+  if (treeOpen && !t.closest('#everybody-tree')) { treeOpen = false; drawCast(); }
   const to = t.closest('[data-walk]');
+  if (to && t.closest('#everybody-tree')) { treeOpen = false; drawCast(); }
   if (to && !t.closest('input, .x, .ring')) walk(to.dataset.walk, { from: to });
 });
 document.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.door')) { e.preventDefault(); walk(e.target.dataset.walk, { from: e.target }); }
   if (e.key === 'Enter' && e.target.id === 'go') go(e.target);
+  if (e.key === 'Escape' && treeOpen) { treeOpen = false; drawCast(); }
 });
 // Go to somebody: by the name as it is written, else by how it begins, else by a part of it, when exactly one fits. Nobody found is said.
 function go(box) {

@@ -168,6 +168,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/card-popup-stays.test.mjs": {
+   "green": true,
+   "seconds": 17,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/card-property-home.test.mjs": {
    "green": true,
    "seconds": 5,
@@ -651,6 +658,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/fair-zoom-and-slow.test.mjs": {
+   "green": true,
+   "seconds": 50,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/family-map-lights-chosen-links.test.mjs": {
    "green": true,
    "seconds": 2,
@@ -864,6 +878,13 @@
   "testing/app/graph-group.test.mjs": {
    "green": true,
    "seconds": 3,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/graph-hover-before-world.test.mjs": {
+   "green": true,
+   "seconds": 2,
    "pass": 1,
    "fail": 0,
    "skipped": 0
@@ -1789,6 +1810,13 @@
    "green": true,
    "seconds": 15,
    "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/validator-fair-watching-is-extra.test.mjs": {
+   "green": true,
+   "seconds": 6,
+   "pass": 1,
    "fail": 0,
    "skipped": 0
   },

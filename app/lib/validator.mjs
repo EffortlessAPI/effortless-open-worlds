@@ -143,9 +143,28 @@ export function vouch(view, pov, reading, compared) {
     if (notInOwl[cls] == null) throw new Error(`The file HermiT read neither states the definition of ${cls} nor says why it leaves it out`);
     return notInOwl[cls];
   };
+  // A kind of fact whose conclusions come, one way or another, from a defined class the file HermiT reads leaves out (a chain through it, or from it), or from
+  // a kind that does (the Fair: isWatching is a chain over isRiding, which is a chain through RidingTurn, a class its stage and clock define): HermiT cannot
+  // reach what the world reaches there, so what it does not conclude is not a difference of the two.
+  const leftOutClasses = new Set(Object.keys(notInOwl));
+  const seen = new Map();
+  const beyondOf = (p, path = new Set()) => {
+    if (seen.has(p)) return seen.get(p);
+    if (path.has(p)) return false;
+    path.add(p);
+    const yes = (view.axioms ?? []).filter((a) => a.property === p).some((a) => (a.through && leftOutClasses.has(a.through)) || (a.from && leftOutClasses.has(a.from))
+      || (a.kind === 'chain' || a.kind === 'inverse' || a.kind === 'subproperty') && [a.first, a.second].some((q) => q && beyondOf(q, path)));
+    path.delete(p);
+    seen.set(p, yes);
+    return yes;
+  };
   // What the world itself holds, as HermiT would say it: every link, and every class somebody is of.
   const here = new Set([...view.links.map((l) => `${l.subject}|${l.property}|${l.object}`), ...view.isA.map((m) => `${m.individual}|${typeId}|${m.class}`)]);
 
+  // What each side has for one subject and property (a difference says both, never only that they differ): the world's own objects, and the objects HermiT worked out.
+  const objectsOf = (keys, s, p) => (keys ? [...keys].map((k) => k.split('|')).filter((k) => k[0] === s && k[1] === p).map((k) => nameOf(k.slice(2).join('|'))) : null);
+  const propertyWords = (p) => (p === typeId ? 'is a' : property.get(p)?.Label ?? p);
+  const detailOf = (s, p) => ({ subject: nameOf(s), property: propertyWords(p), world: objectsOf(here, s, p), hermit: objectsOf(holds, s, p) });
   // The engines: which cells differ, and which rows an engine lacks.
   const engines = !compared.failed;
   const differing = new Map(), missing = new Set();
@@ -169,7 +188,12 @@ export function vouch(view, pov, reading, compared) {
     if (line.part === 'contradiction') h = asked ? reading.consistent === false : null;      // (HermiT's own word for a contradiction: the ontology is inconsistent)
     else if (line.state === 'defined' && !written.has(line.class)) h = null;
     else if (line.hermitKey && holds) h = holds.has(line.hermitKey);
+    // (a conclusion the world works out from its own formulas, lookups and aggregations, which OWL 2 DL cannot state, is extra information when HermiT's
+    // file leaves such things out and every engine agrees on it: owner, 2026-12-28, "not a red error, a green EXTRA piece of information, based on the
+    // SDLAF model + world now". It stays a difference when the file states every definition, so there is nothing HermiT could not see.)
+    const beyondOwl = h === false && e.agree !== false && !line.stated && line.kind === 'link' && beyondOf(line.property);
     const by = e.agree === false ? 'difference'
+      : beyondOwl ? 'engines'
       : h === false ? 'difference'
       : line.stated ? 'stated'
       : h === true ? 'hermit'
@@ -177,8 +201,8 @@ export function vouch(view, pov, reading, compared) {
     // (why the engines alone vouch, when they do: a definition the file HermiT reads does not state, with the reason; a value a formula works out, which
     // OWL 2 DL has no way to say; or HermiT gave no list to hold the line to)
     const notInFile = line.state === 'defined' && list && !written.has(line.class);
-    line.vouch = { by, hermit: h, engines: e.agree, ...(e.values ? { values: e.values } : {}), ...(notInFile ? { notInOwl: notInOwlOf(line.class) } : {}),
-      ...(by === 'engines' ? { why: notInFile ? 'definition' : line.kind === 'value' ? 'formula' : 'no-answer' } : {}) };
+    line.vouch = { by, hermit: h, engines: e.agree, ...(by === 'difference' || beyondOwl ? { detail: line.hermitKey ? detailOf(line.subject, line.property) : { subject: nameOf(id), property: line.words ?? '', world: null, hermit: null } } : {}), ...(e.values ? { values: e.values } : {}), ...(notInFile ? { notInOwl: notInOwlOf(line.class) } : {}),
+      ...(by === 'engines' ? { why: beyondOwl ? 'beyond-owl' : notInFile ? 'definition' : line.kind === 'value' ? 'formula' : 'no-answer' } : {}) };
   }
   // A blank link: HermiT concludes none of that kind of this thing either (when it gave a list).
   for (const b of pov.blanks) b.vouch = { by: 'open', hermit: b.kind === 'link' && holds ? ![...holds].some((k) => k.startsWith(`${id}|${b.property}|`)) : null };
@@ -194,7 +218,7 @@ export function vouch(view, pov, reading, compared) {
       const isClass = p === typeId;
       const kind = s === o ? 'self' : selfLinks.length ? 'after-self' : 'difference';
       reasonerOnly.push({ id: `reasoner:${s}|${p}|${o}`, part: 'reasoner', kind: isClass ? 'class' : 'link', subject: s, property: p, object: o, other: isClass || s === o ? null : (s === id ? o : s),
-        words: isClass ? nameOf(o) : property.get(p)?.Label ?? p, why: kind, vouch: { by: kind === 'difference' ? 'difference' : 'hermit-only', hermit: true, engines: null } });
+        words: isClass ? nameOf(o) : property.get(p)?.Label ?? p, why: kind, vouch: { by: kind === 'difference' ? 'difference' : 'hermit-only', hermit: true, engines: null, ...(kind === 'difference' ? { detail: detailOf(s, p) } : {}) } });
     }
   }
 

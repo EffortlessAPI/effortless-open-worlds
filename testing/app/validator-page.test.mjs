@@ -289,3 +289,26 @@ test('the questions asked of the world: above the fold, four answers each, and p
     assert.deepEqual(page.errors(), [], 'the page threw nothing');
   } finally { await page.close(); await app.stop(); }
 });
+
+// Owner, 2026-12-28: "Everybody needs to be a button instead of the sliding wheel at the bottom, so that we can always click it and switch to any node in the tree."
+test('"Everybody in the world" is a button: it opens everybody under their classes, and a click on anybody goes there', { skip, timeout: 5 * 60 * 1000 }, async () => {
+  const PORT = 44306;
+  const app = await startApp({ port: PORT, engine: 'typescript', env: { RULEBOOK_PATH: linden('validator-everybody-') } });
+  const page = await openPage(`http://127.0.0.1:${PORT}/validator/`, { timeoutMs: 60000 });
+  try {
+    await page.size(1920, 1080);
+    await page.until(`window.validator?.thing() && window.validator.checked()`, 'the validator');
+    const world = await app.api('GET', '/api/world');
+    assert.equal(await page.run(`document.getElementById('everybody')?.tagName`), 'BUTTON', 'the words at the foot are a button');
+    assert.equal(await page.run(`!!document.getElementById('everybody-tree')`), false, 'shut until pressed');
+    await page.run(`document.getElementById('everybody').click()`);
+    await page.until(`!!document.getElementById('everybody-tree')`, 'the tree opens');
+    const names = await page.run(`[...document.querySelectorAll('#everybody-tree .tree-one')].map((b) => b.dataset.walk)`);
+    assert.deepEqual([...names].sort(), world.individuals.map((i) => i.id).sort(), 'everybody in the world is in it, once');
+    assert.ok((await page.run(`document.querySelectorAll('#everybody-tree .tree-class').length`)) > 0, 'under their classes');
+    const other = names.find((id) => id !== (world.individuals[0].id === 'MapleCourt' ? '' : '') && id !== 'Ada');
+    await page.run(`document.querySelector('#everybody-tree .tree-one[data-walk=${JSON.stringify(other)}]').click()`);
+    await page.until(`window.validator.thing() === ${JSON.stringify(other)}`, `the walk goes to ${other}`);
+    assert.equal(await page.run(`!!document.getElementById('everybody-tree')`), false, 'and the tree shuts');
+  } finally { await page.close(); app.stop(); }
+});

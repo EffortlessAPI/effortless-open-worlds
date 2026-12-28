@@ -334,11 +334,30 @@ test('a line HermiT does not hold, a cell the engines differ on, and nobody to a
     assert.match(a.headline, /^12 of 13 lines about Ella are vouched for: look at the red ones$/);
     assert.equal(a.state, 'bad');
     assert.ok(a.says.some((s) => s.tone === 'bad' && /the two differ about Ella/.test(s.text)));
+    const off = pov.lines.find((l) => l.id === 'link:Ella|isChildOf|Carla').vouch.detail;
+    assert.deepEqual([off.subject, off.world.includes('Carla'), off.hermit.includes('Carla')], ['Ella', true, false], 'the world has Carla for her; HermiT worked out others, not Carla');
+    // The same kind of line is extra information, not red, when it is a conclusion HermiT's file cannot reach: a chain through a defined class its file leaves
+    // out, and a chain over such a kind (owner, 2026-12-28: "not a red error, a green EXTRA piece of information, based on the SDLAF model + world now").
+    pov = of();
+    const fewer = hermit(all.filter((f) => f.join('|') !== 'Ella|isChildOf|Carla'));
+    fewer.definitions = { asked: true, written: [], leftOut: { SomeDefinedClass: 'OWL 2 DL cannot state it' } };
+    const viaClass = { ...view, axioms: [...view.axioms, { id: 'chain:isChildOf', kind: 'chain', property: 'isChildOf', first: 'isParentOf', second: null, through: 'SomeDefinedClass', from: null }] };
+    a = vouch(viaClass, pov, fewer, agreed);
+    const extra = pov.lines.find((l) => l.id === 'link:Ella|isChildOf|Carla').vouch;
+    assert.deepEqual([extra.by, extra.why, a.counts.difference, extra.detail.world.includes('Carla'), extra.detail.hermit.includes('Carla')], ['engines', 'beyond-owl', 0, true, false]);
+    // (and over a kind that is one: a chain over it is too)
+    pov = of();
+    const overIt = { ...viaClass, axioms: [...viaClass.axioms.filter((x) => x.id !== 'chain:isChildOf'), { id: 'chain:isChildOf', kind: 'chain', property: 'isChildOf', first: 'isParentOf', second: 'isChildOf2', through: null, from: null },
+      { id: 'chain:isChildOf2', kind: 'chain', property: 'isChildOf2', first: 'x', second: null, through: 'SomeDefinedClass', from: null }] };
+    a = vouch(overIt, pov, fewer, agreed);
+    assert.equal(pov.lines.find((l) => l.id === 'link:Ella|isChildOf|Carla').vouch.why, 'beyond-owl');
     // HermiT holds a fact about her that the world does not, with no self link to explain it
     pov = of();
     a = vouch(view, pov, hermit([...all, ['Ella', 'isParentOf', 'Finn']]), agreed);
     assert.deepEqual(a.reasonerOnly.map((l) => [l.id, l.why, l.vouch.by]), [['reasoner:Ella|isParentOf|Finn', 'difference', 'difference']]);
     assert.deepEqual([a.counts.difference, a.counts.lines, a.counts.verified], [1, 14, 13]);
+    // (owner, 2026-12-28: "hard to debug when all we know is that the results differed": each difference says what the world has and what HermiT worked out)
+    assert.deepEqual(a.reasonerOnly[0].vouch.detail, { subject: 'Ella', property: view.properties.find((p) => p.PropertyId === 'isParentOf').Label, world: ['Hugo'], hermit: ['Hugo', 'Finn'] });
     // two engines give different cells for one of her lines
     pov = of();
     const cell = pov.lines.find((l) => l.id === 'is:Ella|Person').at;
