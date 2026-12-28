@@ -749,6 +749,11 @@ test('the Postgres stop: the world\'s tables as a database tool shows them, one 
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   await app.api('POST', '/api/rules/chain/switch', { on: false });      // (every rule is on in version 1)
   const page = await openPage(`${BASE}/?stop=postgres`);
+  // The nightly of 03e392c pressed the chain rule's switch on the graph beside the tables before that graph had drawn its rules (the whole test up to
+  // the press took under two seconds there). Here the graph's first look at the world comes 4 s late, as on a busy runner.
+  await page.inEveryPage(`(() => { if (location.pathname !== '/graph.html') return; const real = window.fetch;
+    window.fetch = async (what, ...rest) => { if (/\\/api\\/world$/.test(new URL(what?.url ?? what, location.href).pathname) && !window.__graphLate) { window.__graphLate = true; await new Promise((ok) => setTimeout(ok, 4000)); } return real.call(window, what, ...rest); }; })()`);
+  await page.goto(`${BASE}/?stop=postgres`);
   const left = (expression) => inFrame('stop-editor', expression);
   const show = (name) => page.run(left(`d.querySelector('#model-index [data-show-table="${name}"]').click() || true`));
   const listed = (name, count) => left(`d.querySelector('#model table.rows').dataset.table === '${name}' && d.querySelectorAll('#model table.rows tbody tr[data-key]').length === ${count}`);
@@ -773,6 +778,7 @@ test('the Postgres stop: the world\'s tables as a database tool shows them, one 
     await page.until(listed(grand.TableName, all), 'with the filter off, every candidate row');
     await page.run(left(`d.querySelector('[data-only-used]').click() || true`));
     // A rule switched on the graph beside it is the tables' at once: the chain rule concludes the grandparent links.
+    await page.until(inFrame('stop-world', `d.querySelector('#rules input[data-rule="chain"]')?.checked === false`), 'the graph beside the tables, with the chain rule\'s switch, off');
     await page.run(inFrame('stop-world', `d.querySelector('#rules input[data-rule="chain"]').click() || true`));
     const held = async () => (await rowsOf(grand.TableName)).filter((r) => r[grand.HoldsField] === true).length;
     await page.until(left(`d.querySelector('#model table.rows').dataset.table === '${grand.TableName}' && d.querySelectorAll('#model table.rows tbody tr[data-key]').length > 0`), 'the grandparent links the chain rule concludes are now in use, and listed');
