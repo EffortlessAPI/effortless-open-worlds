@@ -23,7 +23,7 @@ import { turnOps, turnLabel } from './fair-turn.mjs';
 
 const ENGINES = ['typescript', 'postgres', 'owl'];
 const AT = (hms) => `2026-12-20T${hms}Z`;
-const WORLD = path.join(PROJECT, 'worlds', 'family-fair.world.json');
+const WORLD = path.join(PROJECT, 'testing', 'fixtures', 'family-fair-whole-family.world.json');
 
 function familyFair() {
   const hubPath = path.join(tempDir('fair-with-a-parent-'), 'effortless-rulebook.json');

@@ -518,6 +518,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/fair-grass-people-chill.test.mjs": {
+   "green": true,
+   "seconds": 20,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/fair-lights-chosen-links.test.mjs": {
    "green": true,
    "seconds": 4,
@@ -535,6 +542,13 @@
   "testing/app/fair-no-maximum-is-blank.test.mjs": {
    "green": true,
    "seconds": 25,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-pick-a-ride-zooms.test.mjs": {
+   "green": true,
+   "seconds": 3,
    "pass": 1,
    "fail": 0,
    "skipped": 0
@@ -667,7 +681,14 @@
   },
   "testing/app/fair-zoom-nobody-over-anybody.test.mjs": {
    "green": true,
-   "seconds": 10,
+   "seconds": 14,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-zoom-riders-line-up.test.mjs": {
+   "green": true,
+   "seconds": 37,
    "pass": 1,
    "fail": 0,
    "skipped": 0
@@ -1803,13 +1824,6 @@
    "green": true,
    "seconds": 4,
    "pass": 4,
-   "fail": 0,
-   "skipped": 0
-  },
-  "testing/app/unknowns-are-a-toolbar-button.test.mjs": {
-   "green": true,
-   "seconds": 10,
-   "pass": 1,
    "fail": 0,
    "skipped": 0
   },

@@ -11,7 +11,7 @@ import { PROJECT, startApp } from '../her-app/lib.mjs';
 import { askedWorld } from '../../app/lib/asked-world.mjs';
 import { openPage } from './browser.mjs';
 
-const fair = () => JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds', 'family-fair.world.json'), 'utf8'));
+const fair = () => JSON.parse(fs.readFileSync(path.join(PROJECT, 'testing', 'fixtures', 'family-fair-whole-family.world.json'), 'utf8'));
 const said = (file, subject, of) => file.facts.filter((f) => f[0] === subject && f[1] === of).map((f) => f[2]);
 
 test('an address says all of one individual\'s facts of a kind, somebody new, a setting and a name; the file it began from is not touched', () => {
