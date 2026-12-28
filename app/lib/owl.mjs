@@ -128,13 +128,17 @@ export function createOwl({ ws, concepts, worldFacts }) {
 
     // A Turtle file laid over the live rows: its classes, properties, axioms, individuals and facts become the
     // ontology's, and what it does not name goes. What the model cannot hold refuses the whole file, by name.
-    take: (engine, turtle) => concepts.inTemp(async (dir) => {
+    // everyRow: the file was written from every row, the kinds the world does not hold among them, and is laid over every row. The OWL the world's
+    // tables state is (tables.mjs `take`): the tables are written from every row, so they define the Town's classes in a Pizza world or the Corner
+    // Kitchen, and laid over the world's rows alone those definitions name classes and properties the base does not have and refuse the whole file
+    // (2026-12-27, workbook-instants.test.mjs: a workbook sent out and straight back was refused on BigSchool, BigSchoolStudent and Juggles).
+    take: (engine, turtle, { everyRow = false } = {}) => concepts.inTemp(async (dir) => {
       if (typeof turtle !== 'string' || !turtle.trim()) throw new Error('Send the ontology as Turtle text');
       await ensurePythonPackages();   // the tool reads the file with rdflib
       // (laid over what the world holds, as the file was written from it: the platform's rows the world does not hold are no part of the file, and are
       // given back as they were, not removed as terms the file does not name)
       const { doc: whole, nextCandidate } = await live(engine);
-      const { doc, left } = withoutHidden(whole, hiddenInRows(ws));
+      const { doc, left } = everyRow ? { doc: whole, left: {} } : withoutHidden(whole, hiddenInRows(ws));
       const file = path.join(dir, 'upload.ttl'), back = path.join(dir, 'back.json');
       fs.writeFileSync(file, turtle, 'utf8');
       const changes = JSON.parse(await concepts.platform('ontology_owl.py', ['import', file, concepts.put(dir, 'ontology.json', doc), back], { packages: true }));

@@ -61,6 +61,10 @@ is asked the same questions.
   `ontology/` file and `docs/ns/towns/towns.ttl` are still the export of the whole rulebook, every term of the type, so `.../ns/towns#isAncestorOf`
   still answers. The other types' pages (`tools/publish-namespace.py`) are drawn from the rows the world holds, the Turtle and the `index.html` both.
 - Test: `testing/app/owl.test.mjs`, "a Pizza world's file declares only what the world holds".
+- The world's tables are still written from every row (`app/lib/tables.mjs`; the tables engine computes from them), so the OWL they state is laid
+  over every row (`owl.take(..., { everyRow: true })`). Laid over the world's rows alone, as the change above first did, the tables' definitions of
+  the Town's classes named classes and properties the base did not have, and the Corner Kitchen's workbook sent out and straight back was refused
+  on `BigSchool`, `BigSchoolStudent` and `Juggles` (`testing/tables/workbook-instants.test.mjs`).
 
 ## Closures and class expressions in the file, and classes HermiT says nothing can be (2026-12-25)
 

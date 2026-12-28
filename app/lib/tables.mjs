@@ -50,7 +50,8 @@ export function createTables({ concepts, owl }) {
       const turtle = path.join(dir, `${path.basename(file).replace(/\.json$/, '')}.ttl`);
       if (!fs.existsSync(turtle)) throw new Error(`rulebook-to-ontology wrote no ${path.basename(turtle)} for the tables it was handed`);
       const said = JSON.parse(await concepts.platform(`${RUNTIME}/reasoning.py`, ['said', file]));
-      return { ...(await owl.take(engine, fs.readFileSync(turtle, 'utf8'))), said };
+      // (laid over every row, as `rulebook` above writes the tables from every row: owl.mjs `take`)
+      return { ...(await owl.take(engine, fs.readFileSync(turtle, 'utf8'), { everyRow: true })), said };
     }),
   };
 }
