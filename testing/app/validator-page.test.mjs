@@ -45,7 +45,13 @@ test('the validator as a view: the count, the marks, the walk and its trail, the
   assert.ok(offered, 'the + of the row of views offers the validator');
   assert.deepEqual([offered.label, offered.graphBeside, offered.reads, offered.writes], ['HermiT validator', false, ['facts'], ['facts']]);
   await app.api('POST', '/api/world/edit', { ops: [{ op: 'view', id: 'Validator', on: true }] });
-  const page = await openPage(`http://127.0.0.1:${PORT}/?stop=Validator&thing=Ella`, { timeoutMs: 60000 });
+  const page = await openPage('about:blank', { timeoutMs: 60000 });
+  // The page wires its explainer's marks once the server has said which explainer is the world's (stamp.json), and a world whose explainer is not made yet has it
+  // made then, in some seconds. This test read the mark at once: red wherever that explainer was not kept from an earlier run, and red again there each time, as the
+  // app was stopped before the making was done (2026-12-28). The first answer comes 4 s late here, on any machine.
+  await page.inEveryPage(`(() => { const real = window.fetch;
+    window.fetch = async (what, ...rest) => { if (/stamp\\.json$/.test(new URL(what?.url ?? what, location.href).pathname) && !window.__stampLate) { window.__stampLate = true; await new Promise((ok) => setTimeout(ok, 4000)); } return real.call(window, what, ...rest); }; })()`);
+  await page.goto(`http://127.0.0.1:${PORT}/?stop=Validator&thing=Ella`);
   const V = `document.getElementById('stop-editor')?.contentWindow`;
   const D = `${V}.document`;
   // a point of the validator's frame, in the stop page's coordinates
@@ -79,7 +85,9 @@ test('the validator as a view: the count, the marks, the walk and its trail, the
     await page.shot(path.join(SHOTS, 'ella.png'), { width: 1920, height: 1080 });
 
     // the why of a concluded line: the explainer's own mark, opened as a window over the stop's page
-    const i = await at('.door[data-door="Carla"] [data-line="link:Ella|isChildOf|Carla"] .why-icon .dag-cell-fx-glyph');
+    const mark = '.door[data-door="Carla"] [data-line="link:Ella|isChildOf|Carla"] .why-icon .dag-cell-fx-glyph';
+    await page.until(`!!${D}.querySelector(${JSON.stringify(mark)})`, 'the concluded line\'s mark, wired once the world\'s explainer is known');
+    const i = await at(mark);
     assert.ok(i, 'the concluded line has the explainer\'s mark');
     await page.hover(i.x, i.y);
     await page.until(`!!document.querySelector('.dag-hovercard-shell .dag-hovercard')`, 'the explainer\'s card, on the stop page');
