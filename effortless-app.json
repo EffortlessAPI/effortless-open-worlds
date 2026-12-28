@@ -16,7 +16,9 @@
     "WORLD_COPY_SWEEP": "../world-copy/cpln/sweep-copies.mjs",
     "WORLD_COPY_CPLN_ORG": "effortlessapi",
     "WORLD_COPY_CPLN_GVC": "talismans-southpark-ontology",
-    "WORLD_COPY_IMAGE": "//image/southpark-town-copy:2026-12-28b",
+    "WORLD_COPY_IMAGE": "//image/southpark-town-copy:2026-12-28c",
+    "WORLD_COPY_CPU": "1000m",
+    "WORLD_COPY_MEMORY": "2048Mi",
     "WORLD_COPY_START_LIMIT_MS": "420000"
   },
   "publishToMain": true
