@@ -10,7 +10,7 @@ import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
-import { openPage } from './browser.mjs';
+import { openPage, FRAMES_HELD } from './browser.mjs';
 
 function world() {
   const hubPath = path.join(tempDir('garage-lift-'), 'effortless-rulebook.json');
@@ -75,11 +75,20 @@ test('the Garage remembers where it drew things: a change made while the page wa
     await pause(1500);
     await page.goto('about:blank');
     await edit(app, { op: 'unstate', subject: 'AnnsCar', property: 'isParkedIn', object: 'Bay2' }, { op: 'state', subject: 'AnnsCar', property: 'isParkedIn', object: 'Bay1' });
+    // The page's frames are held on its return, so what is read is where the car was drawn first, however many frames a slow runner would have drawn
+    // before the test reads it (the quick run of 8f3c4c2 read it 120 px and more on its way to Bay 1)
+    await page.inEveryPage(FRAMES_HELD);
     await page.goto(url);
     await page.until(`window.garage?.plan() && window.garage.at('AnnsCar')`, 'the garage again');
     const first = await page.run(`window.garage.at('AnnsCar')`);
     assert.ok(Math.abs(first.x - first.tx) > 50, `the car starts where it was left (x ${first.x}), not at its target (${first.tx})`);
     assert.ok(Math.abs(first.x - bay2x) < 120, 'and that was Bay 2');
+    // and it drives from there: its first frame eases it on by a frame's drive, never a third of the way at once (the page's first frame counted the
+    // time since the page was loaded, up to a tenth of a second, as the time since the frame before)
+    await page.run(`window.__frames.step()`);
+    const next = await page.run(`window.garage.at('AnnsCar')`);
+    assert.ok(Math.abs(next.x - first.x) < 20, `its first frame drove it ${Math.round(Math.abs(next.x - first.x))} px (from ${first.x} to ${next.x})`);
+    await page.run(`window.__frames.go()`);
     await page.until(`(() => { const a = window.garage.at('AnnsCar'); return Math.abs(a.x - a.tx) < 1; })()`, 'the car reaching Bay 1');
     // A world's thing never drawn before starts at its target: a different world key has nothing kept
     assert.deepEqual(await page.errors(), []);

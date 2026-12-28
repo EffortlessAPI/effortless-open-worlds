@@ -8,7 +8,7 @@ import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
-import { openPage } from './browser.mjs';
+import { openPage, FRAMES_HELD } from './browser.mjs';
 
 function world() {
   const hubPath = path.join(tempDir('garage-signs-'), 'effortless-rulebook.json');
@@ -63,10 +63,15 @@ test('the Garage signs a ready car with no plate MISSING PLATE, then READY TO GO
     assert.equal(await page.run(`document.querySelector('[data-job-ready="AnnsCar"]').textContent`), `ready about ${twelve(expected)}`);
     assert.equal(await page.run(`getComputedStyle(document.querySelector('[data-job-ready="AnnsCar"]')).pointerEvents`), 'none', 'the label never takes a click meant for the car\'s pencil under it');
     assert.equal(await page.run(`!!document.querySelector('[data-job="AnnsCar"] [data-job-ready="AnnsCar"]')`), true, 'it is in the ring\'s own group, so it goes where the ring goes');
+    // The look that draws the sign takes the ring away with it, not a frame of the scene's later: with the page's frames held (a slow runner draws few
+    // between two steps of a test; the quick run of 8f3c4c2 read the ring still there), the sign and the ring are one world's
+    await page.run(FRAMES_HELD);
     await edit(app, ...allDone);
     await page.until(`document.querySelector('[data-vehicle="AnnsCar"] .job-sign')?.dataset.sign === 'missing-plate'`, 'MISSING PLATE');
     assert.deepEqual(await sign(), ['missing-plate', 'MISSING PLATE']);
     assert.equal(await page.run(`document.querySelector('[data-job-ready="AnnsCar"]') === null`), true, 'ready: the ring and its label are gone');
+    assert.equal(await page.run(`document.querySelector('[data-job="AnnsCar"]') === null`), true, 'the ring too');
+    await page.run(`window.__frames.go()`);
     await edit(app, { op: 'state', subject: 'AnnsCar', property: 'hasPlate', value: '7KQ 214' });
     await page.until(`document.querySelector('[data-vehicle="AnnsCar"] .job-sign')?.dataset.sign === 'ready'`, 'READY TO GO');
     assert.deepEqual(await sign(), ['ready', 'READY TO GO']);

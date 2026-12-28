@@ -669,6 +669,7 @@ async function look() {
   note.hidden = !plan.none;
   note.textContent = plan.none ? words('garage-none', { world: view.world?.Label ?? '', garage: classLabel(plan.terms.garage) }) : '';
   layout(); drawStatic(); syncThings(); carriedList();
+  paintJobs();      // (the rings with the signs: a car the world now says is ready loses its ring in this look, not in a frame of the scene's later)
   Pick.sync(drawn);
   pencils(svg, { label: (id) => labelOf(id), open: (id, el) => Card.show(id, el) });
   say('');
@@ -734,9 +735,11 @@ function anchorOf(id) {
   return null;
 }
 Links.install(scene);
-let last = performance.now();
+// (the first frame moves nothing: the time since the page was loaded is not a frame's time, and counted as one, up to a tenth of a second, it moved a
+// thing a third of the way at once, a car back from another page jumping off where it was left instead of driving from there)
+let last = null;
 function frame(now) {
-  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  const dt = last === null ? 0 : Math.min(0.1, (now - last) / 1000); last = now;
   for (const c of svg.querySelectorAll('.cloud')) {
     const x = ((Number(c.dataset.x) + (now / 1000) * Number(c.dataset.speed)) % (L ? L.W + 160 : 1200)) - 80;
     c.setAttribute('transform', `translate(${x.toFixed(1)} ${c.dataset.y})`);
