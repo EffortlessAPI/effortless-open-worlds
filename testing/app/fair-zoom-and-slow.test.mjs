@@ -14,7 +14,7 @@ import { openPage } from './browser.mjs';
 function familyFair() {
   const hubPath = path.join(tempDir('fair-zoom-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', 'family-fair.world.json'), 'utf8'), hubPath);
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'testing', 'fixtures', 'family-fair-whole-family.world.json'), 'utf8'), hubPath);
   layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }
@@ -45,7 +45,7 @@ test('a click on a ride shows it alone in a square, the others standing still al
     await sleep(8000);
     const after = await people();
     for (const p of after) {
-      assert.ok(p.y > 500 && p.x > x && p.x < x + side, `${p.id} stands along the bottom of the square (${Math.round(p.x)}, ${Math.round(p.y)})`);
+      assert.ok(p.y > 500 && p.x > x + side / 2 && p.x < x + side, `${p.id} stands along the bottom of the square's right half (${Math.round(p.x)}, ${Math.round(p.y)})`);
       const was = before.find((q) => q.id === p.id);
       assert.ok(Math.hypot(p.x - was.x, p.y - was.y) < 0.5, `${p.id} stands still`);
     }

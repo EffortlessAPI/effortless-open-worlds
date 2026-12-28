@@ -12,16 +12,17 @@ import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
 import { worldOf, holds } from './world.mjs';
-import { openPage } from './browser.mjs';
+import { openPage, openListFor } from './browser.mjs';
 
 function familyFair() {
   const hubPath = path.join(tempDir('fair-purchase-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
-  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'worlds', 'family-fair.world.json'), 'utf8'), hubPath);
+  const rows = worldRows(fs.readFileSync(path.join(PROJECT, 'testing', 'fixtures', 'family-fair-whole-family.world.json'), 'utf8'), hubPath);
   layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }
-const centre = (page, sel) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+const centre0 = (page, sel) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+const centre = async (page, selector) => { await openListFor(page, selector); return centre0(page, selector); };
 
 test('each stand has its vendor; a page that opens on people already holding things has nobody walk; a purchase newly stated is walked to the counter, handed over, and walked away from', { timeout: 300000 }, async () => {
   const app = await startApp({ port: 44101, env: { RULEBOOK_PATH: familyFair() } });

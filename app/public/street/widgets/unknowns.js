@@ -11,7 +11,24 @@ export function unknownsInto(box, items, { heading, headingTitle = '', itemTitle
   const face = (p, blank) => (p.image ? `<img src="${esc(p.image)}" alt="">` : `<span class="face">${blank}</span>`);
   box.innerHTML = (items.length ? (heading ? `<h3 title="${esc(headingTitle)}">${esc(heading)}</h3>` : '')
     + items.map((p) => `<button type="button" class="unknown" data-unknown="${esc(p.id)}" title="${esc(itemTitle(p))}">${face(p, '?')}<span>${esc(p.label)}</span></button>`).join('') : '');
+  const aside = box.closest('.unknowns') ?? box;
+  toolbarButton(aside);
   for (const b of box.querySelectorAll('[data-unknown]')) b.addEventListener('pointerdown', (e) => onPress(b, e));
+}
+// What a picture does not draw is a button at the picture's corner (owner, 2026-12-28: "The facts carried need to be in a toolbar button so that they
+// never cover the story"): the list opens under it when asked, and stays open (somebody is dragged out of it, or onto another in it) until the button is pressed again or Escape. Said once
+// here, for every visualizer that lists what it does not draw; the words are the list's own label.
+function toolbarButton(aside) {
+  let b = [...aside.children].find((c) => c.classList.contains('unknowns-toggle'));
+  if (!b) {
+    b = document.createElement('button');
+    b.type = 'button'; b.className = 'unknowns-toggle';
+    b.addEventListener('click', () => { aside.classList.toggle('open'); b.setAttribute('aria-expanded', String(aside.classList.contains('open'))); });
+    aside.prepend(b);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && aside.classList.contains('open')) { aside.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); } });
+  }
+  b.textContent = `${aside.getAttribute('aria-label') ?? ''} ▾`;
+  b.setAttribute('aria-expanded', String(aside.classList.contains('open')));
 }
 // Somebody in a list of what a picture does not draw, dragged out of it onto the picture (the Family Map's, the Family Tree's): a ghost of their face follows the
 // pointer, `onto(event, id)` says what is under it (null for nothing), `show(target)` marks it as where they would land (null clears), `drop(id, target, event)` is

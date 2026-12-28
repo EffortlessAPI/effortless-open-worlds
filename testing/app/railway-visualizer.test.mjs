@@ -14,7 +14,7 @@ import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
 import { widgetBindings } from '../../app/lib/catalog.mjs';
 import { railwayPlan, mapOf, riverOf } from '../../app/public/railway/plan.js';
-import { openPage } from './browser.mjs';
+import { openPage, openListFor } from './browser.mjs';
 import { shotsDir } from '../her-app/lib.mjs';
 
 const SHOTS = shotsDir('railway');
@@ -417,6 +417,7 @@ test('The Valley Line, day one: grown one rule and one station at a time, a trai
     };
     const drag = async (fromSel, to) => {
       await page.size(1500, 1150);              // (the whole map on screen: the depot is at its foot)
+      await openListFor(page, fromSel);
       const a = await page.run(box(fromSel)); const b = typeof to === 'string' ? await page.run(box(to)) : await to(); await page.drag(a.x, a.y, b.x, b.y, { steps: 14 });
     };
     const ground = async (station, dx, y) => { const p = await page.run(`window.railway.stationAt(${JSON.stringify(station)})`); return page.run(onScreen(p.x + dx, y)); };

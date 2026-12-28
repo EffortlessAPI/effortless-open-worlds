@@ -665,6 +665,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/fair-zoom-nobody-over-anybody.test.mjs": {
+   "green": true,
+   "seconds": 10,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/family-map-lights-chosen-links.test.mjs": {
    "green": true,
    "seconds": 2,
@@ -1796,6 +1803,13 @@
    "green": true,
    "seconds": 4,
    "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/unknowns-are-a-toolbar-button.test.mjs": {
+   "green": true,
+   "seconds": 10,
+   "pass": 1,
    "fail": 0,
    "skipped": 0
   },

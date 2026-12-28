@@ -11,7 +11,7 @@ import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
-import { openPage } from './browser.mjs';
+import { openPage, openListFor } from './browser.mjs';
 
 function cornerKitchen() {
   const hubPath = path.join(tempDir('kitchen-'), 'effortless-rulebook.json');
@@ -22,7 +22,8 @@ function cornerKitchen() {
 }
 const plan = (page) => page.run('window.kitchen.plan()');
 const dishOf = async (page, id) => (await plan(page)).dishes.find((d) => d.id === id);
-const centre = (page, selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+const centre0 = (page, selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+const centre = async (page, selector) => { await openListFor(page, selector); return centre0(page, selector); };
 
 test('a crate dragged off a van into the bin takes back what it supplies; the pantry onto a van states it; a crate moves to the other van', { timeout: 240000 }, async () => {
   const app = await startApp({ port: 44055, env: { RULEBOOK_PATH: cornerKitchen() } });

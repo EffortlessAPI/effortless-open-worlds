@@ -13,7 +13,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { startApp, PROJECT } from '../her-app/lib.mjs';
-import { openPage } from './browser.mjs';
+import { openPage, openListFor } from './browser.mjs';
 import { worldSays } from './world.mjs';
 
 const PORT = 43647;
@@ -22,7 +22,8 @@ const Tools = (() => { const module = { exports: {} }; new Function('module', fs
 const worldNow = (app) => app.api('GET', '/api/world');
 const edit = (app, ops) => app.api('POST', '/api/world/edit', { ops });
 const sentence = (f) => `${f.subjectLabel} ${f.words} ${f.objectLabel}`;
-const centre = (page, selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+const centre0 = (page, selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+const centre = async (page, selector) => { await openListFor(page, selector); return centre0(page, selector); };
 
 test('what the world offers to change it with is read from its own answer: who could join, what is stated and what follows, and what each pick needs', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT });

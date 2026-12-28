@@ -201,3 +201,12 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
     return { run, until, reload, goto, inEveryPage, clickUntil, close, shot, size, click, drag, type, hover, frame, errors: () => [...thrown] };
   } catch (e) { await close(); throw e; }
 }
+
+// The list of what a picture does not draw is closed to a button (street/widgets/unknowns.js): somebody about to press or drag a name in it opens it first, as a person does.
+export async function openListFor(page, selector) {
+  const at = await page.run(`(() => { const el = document.querySelector(${JSON.stringify(selector)}), a = el?.closest('.unknowns'); if (!a || a.classList.contains('open')) return null;
+    const r = a.querySelector(':scope > .unknowns-toggle').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+  if (!at) return;
+  await page.click(at[0], at[1]);
+  await page.until(`document.querySelector(${JSON.stringify(selector)}).closest('.unknowns').classList.contains('open')`, 'the list of what is not drawn, open');
+}

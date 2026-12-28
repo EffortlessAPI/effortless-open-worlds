@@ -14,7 +14,7 @@ import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
-import { openPage } from './browser.mjs';
+import { openPage, openListFor } from './browser.mjs';
 
 // A built-in world, laid over a copy of the build's rulebook file: the rows a copy of the site is handed its world by.
 function world(file) {
@@ -27,7 +27,8 @@ function world(file) {
 const plan = (page) => page.run('window.familyMap.plan()');
 // A thing's place is read once the page has drawn it: the world's model puts a new person at their place the moment they exist, and the picture follows on the next frame
 // (measured before that, a new person's name is still at the picture's corner: the year box never opened under it, 1 run in 8).
-const centre = (page, selector) => page.run(`new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))`).then(() => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`));
+const centre0 = (page, selector) => page.run(`new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))`).then(() => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`));
+const centre = async (page, selector) => { await openListFor(page, selector); return centre0(page, selector); };
 const edit = (app, ...ops) => app.api('POST', '/api/world/edit', { ops });
 const valueOf = (world, individual, property) => world.values.find((v) => v.individual === individual && v.property === property)?.value ?? null;
 

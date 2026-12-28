@@ -263,12 +263,15 @@ function drawRide(r, s) {
 }
 
 // The way out of a ride: from the end of its fence down to the green, a path with its sign.
-const exitPath = (s) => ({ x0: s.x + s.w - 14, y0: FENCE_Y + 8, x1: s.x + s.w + GAP / 2 + 4, y1: GREEN_TOP + 18 });
+// (owner, 2026-12-28: "the exit signs can be more like 10 pt, and closer to the end of the fence than out in the middle of the park. And so that's where the exit
+// ends, and then they walk back to the green": the path is a short step past the end of the fence, and from its end whoever has ridden walks to the green)
+const exitPath = (s) => ({ x0: s.x + s.w - 14, y0: FENCE_Y + 8, x1: s.x + s.w - 2, y1: FENCE_Y + 44 });
 function drawExit(r, s) {
   const e = exitPath(s), g = mk('g', { class: 'exit-path', 'data-exit': r.id }, layers.back);
   mk('path', { d: `M${e.x0} ${e.y0 + 26}L${e.x1} ${e.y1 + 6}`, class: 'exit-track' }, g);
   const sign = plate(layers.front, e.x0 + 6, FENCE_Y - 18, words('fair-exit'), 'exit-sign');
   sign.dataset.exit = r.id;
+  sign.setAttribute('transform', `translate(${e.x0 + 2} ${FENCE_Y - 18}) scale(0.85)`);      // (the sign's 12 px text is then 10)
 }
 // The height check: a lamp on the board's post, lit while somebody is being measured (amber), and with the world's answer as their check ends
 // (green: the turn fits the ride; red: too short or too tall, the classes the world concludes). The bar comes down to the top of their head.
@@ -715,10 +718,11 @@ function syncPeople() {
 }
 
 // Where a person's head is meant to be now, its size and its turn, and how they stand: in a seat of a ride, in a line, at a fence, or with their group.
-// (each group strolls about a stretch of the green of its own, to a new spot every few seconds: placed from the group's number, never by chance)
-const greenAt = (p, now) => {
+// (each group has one spot on a stretch of the green of its own, placed from the group's number, never by chance: they walk down to it and stay, as the owner said
+// on 2026-12-28, "walk down to the grass when they get off a ride, and then chill ... we don't need to create the illusion of a big crowd")
+const greenAt = (p) => {
   const g = plan.groups[p.group] ?? [p.id], k = g.indexOf(p.id), gi = p.group ?? 0, n = Math.max(1, plan.groups.length);
-  const slotTime = Math.floor(now / 7000 + gi * 0.37), seed = (m) => { const x = Math.sin(m * 12.9898 + gi * 78.233) * 43758.5453; return x - Math.floor(x); };
+  const slotTime = 0, seed = (m) => { const x = Math.sin(m * 12.9898 + gi * 78.233) * 43758.5453; return x - Math.floor(x); };
   const home = 160 + ((gi + 0.5) / n) * (L.W - 320), reach = Math.min(160, (L.W - 320) / n / 2);
   const cx = home - reach + seed(slotTime) * reach * 2 - (g.length - 1) * 20, cy = GREEN_TOP + 6 + seed(slotTime + 0.5) * (GREEN_BOTTOM - GREEN_TOP - 6);
   return { x: cx + k * 40, y: cy + (k % 2) * 6 };
@@ -743,12 +747,21 @@ function turnedLines(r, s) {
 // whoever is in this ride's line, at its board or on its way out is drawn there as ever; everybody else stands in rows along the bottom, still.
 let zoomed = null;
 const ROW_Y = 582, ROW_STEP = 46;
-const zoomBox = () => { const s = L.rides.get(zoomed), side = Math.max(500, s.w + 20); return { x: s.cx - side / 2, y: H - side, side }; };
+// (the square holds the whole ride and the way out of it, to its sign and a little past: whoever steps off is seen walking off, never out of the picture)
+const zoomBox = () => { const s = L.rides.get(zoomed), left = s.x - 10, right = s.x + s.w + GAP / 2 + 4 + 70, side = Math.max(500, right - left); return { x: (left + right) / 2 - side / 2, y: H - side, side }; };
 const inTheRide = (p) => p.where === 'riding' || p.where === 'exiting' || (p.at === zoomed && (p.where === 'queue' || p.where === 'check' || !!L.stand.get(p.id)?.turned));
+// Who stands along the bottom, in the order they came there: somebody who steps off the ride joins the end of the row, in the order they left, and nobody
+// who was standing there is moved to make room (owner, 2026-12-28: "the riders should all line up. Right now when Max gets off the ride it's kind of funky").
+let rowOrder = [];
+function rowNow() {
+  const here = plan.people.filter((q) => !inTheRide(q)).map((q) => q.id);
+  rowOrder = [...rowOrder.filter((id) => here.includes(id)), ...here.filter((id) => !rowOrder.includes(id))];
+  return rowOrder;
+}
 function parkedAt(p, s) {
-  const { x, side } = zoomBox(), parked = plan.people.filter((q) => !inTheRide(q)), per = Math.max(1, Math.floor((side - 20) / ROW_STEP));
-  const k = parked.findIndex((q) => q.id === p.id), row = Math.floor(k / per), inRow = Math.min(per, parked.length - row * per);
-  return { x: x + side / 2 + ((k % per) - (inRow - 1) / 2) * ROW_STEP, y: ROW_Y - row * 84 - headAbove(s), r: 0, s, pose: 'still', seated: false, parked: true };
+  const { x, side } = zoomBox(), parked = rowNow(), per = Math.max(1, Math.floor((side / 2 - 20) / ROW_STEP));      // (the right half only: the left has the line to go in, and the height sign under it)
+  const k = parked.indexOf(p.id), row = Math.floor(k / per);
+  return { x: x + side - 30 - (k % per) * ROW_STEP, y: ROW_Y - row * 84 - headAbove(s), r: 0, s, pose: 'still', seated: false, parked: true };
 }
 function showView() {
   if (zoomed && !L.rides.has(zoomed)) zoomed = null;
@@ -757,11 +770,14 @@ function showView() {
   svg.classList.toggle('zoomed', !!zoomed);
   $('unzoom').hidden = !zoomed;
   // (as big as the window has room for under the page's head)
-  svg.style.width = zoomed ? `${Math.max(320, Math.min(svg.parentElement.clientWidth, innerHeight - (svg.getBoundingClientRect().top + scrollY) - 12))}px` : '';
+  svg.style.width = zoomed ? `${Math.max(320, Math.min(svg.parentElement.clientWidth, innerHeight - (svg.getBoundingClientRect().top + scrollY) - 24))}px` : '';
   $('unzoom').style.left = `${svg.getBoundingClientRect().left - svg.parentElement.getBoundingClientRect().left + 10}px`;      // (the square's top left: the world's bar has the right)
 }
 addEventListener('resize', () => { if (L) showView(); });
-function zoom(id) { if (zoomed === id || !L) return; zoomed = id; showView(); }
+// (the room under the page's head is whatever the head takes once its words are in, so it is asked again whenever the page's height changes: owner, 2026-12-28,
+// "this is by default how the fair loads when I zoom in ... we need a little bit less height")
+new ResizeObserver(() => { if (zoomed && L) showView(); }).observe(document.body);
+function zoom(id) { if (zoomed === id || !L) return; zoomed = id; rowOrder = []; showView(); }
 $('unzoom').addEventListener('click', () => zoom(null));
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && zoomed && !Card.isOpen()) zoom(null); });
 function targetOf(t, now) {
@@ -778,7 +794,7 @@ function targetOf(t, now) {
   }
   const counter = p.where === 'riding' ? null : counterOf(p);
   if (counter) return { x: counter.x, y: counter.y - headAbove(s), r: 0, s, pose: 'walk', seated: false };
-  const at = L.stand.get(p.id) ?? greenAt(p, now);
+  const at = L.stand.get(p.id) ?? greenAt(p);
   return { x: at.x, y: at.y - headAbove(s), r: 0, s, pose: at.watching ? 'wave' : p.where === 'queue' ? 'wait' : 'walk', seated: false, turned: !!at.turned };
 }
 
@@ -802,8 +818,11 @@ const linksOf = (id) => view.links.filter((l) => l.subject === id || l.object ==
 // What the pointer is on has its links drawn; with nothing pointed at, the one picked has (owner, 2026-12-19: "The click in the fair should select that
 // thing - and it should have an edit pencil just like the main world graph"). A click picks a person, a ride or a stand, a click on it again or on the
 // ground lets it go, and the graph beside the stop picks the same one: ../street/scene/pick.js, the same in every visualizer. Its card is its pencil's.
-const Pick = picking({ root: svg, label: (id) => labelOf(id), changed: (at) => {
+let lastChosen = null;
+const Pick = picking({ root: svg, label: (id) => labelOf(id), changed: (at, chosen) => {
   if (face === 'board' && plan) Board.render(view, plan, at);          // (the board shows the same pick)
+  // (a ride picked by any road, not only by a click on its building, is shown alone in its square: once, when it becomes the one picked, never because the pointer is over it)
+  if (chosen !== lastChosen) { lastChosen = chosen; if (chosen && face === 'picture' && L?.rides.has(chosen)) zoom(chosen); }
   if (!at) return Links.show([], null);
   const lines = linksOf(at);
   Links.show(lines, [at, ...lines.flatMap((l) => [l.s, l.o])]);
