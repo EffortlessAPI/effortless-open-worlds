@@ -504,6 +504,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/fair-exit-sign-above-the-fence.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/fair-facts-bar.test.mjs": {
    "green": true,
    "seconds": 2,

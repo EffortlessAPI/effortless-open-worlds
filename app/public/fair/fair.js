@@ -271,7 +271,8 @@ function drawExit(r, s) {
   mk('path', { d: `M${e.x0} ${e.y0 + 26}L${e.x1} ${e.y1 + 6}`, class: 'exit-track' }, g);
   const sign = plate(layers.front, e.x0 + 6, FENCE_Y - 18, words('fair-exit'), 'exit-sign');
   sign.dataset.exit = r.id;
-  sign.setAttribute('transform', `translate(${e.x0 + 2} ${FENCE_Y - 18}) scale(0.85)`);      // (the sign's 12 px text is then 10)
+  // (the sign's 12 px text is then 10; it stands up on the fence, inside the end of the ride, and not under it where people walk out: owner, 2026-12-28, in a picture)
+  sign.setAttribute('transform', `translate(${e.x0 - 46} ${FENCE_Y - 66}) scale(0.85)`);
 }
 // The height check: a lamp on the board's post, lit while somebody is being measured (amber), and with the world's answer as their check ends
 // (green: the turn fits the ride; red: too short or too tall, the classes the world concludes). The bar comes down to the top of their head.
