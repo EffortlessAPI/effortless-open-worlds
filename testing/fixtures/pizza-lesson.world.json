@@ -1,0 +1,333 @@
+{
+  "format": "effortless-world/1",
+  "type": "Process",
+  "id": "pizza-lesson",
+  "name": "The Pizza Lesson",
+  "description": "A few pizzas, their toppings and how hot each topping is: the class expressions the OWL Pizza tutorial teaches, for the tests. A vegetarian pizza has only vegetarian toppings, and the world says so only of a pizza whose toppings are closed.",
+  "source": "Written for the tests of this platform, after the shape of the OWL Pizza tutorial's lessons. Every name is a common word for a food.",
+  "classes": [
+    {
+      "id": "Pizza",
+      "label": "Pizza",
+      "disjointWith": [
+        "PizzaTopping",
+        "IceCream",
+        "Spiciness"
+      ]
+    },
+    {
+      "id": "PizzaTopping",
+      "label": "Topping",
+      "disjointWith": [
+        "IceCream",
+        "Spiciness"
+      ]
+    },
+    {
+      "id": "CheeseTopping",
+      "label": "Cheese topping",
+      "subClassOf": "PizzaTopping",
+      "disjointWith": [
+        "MeatTopping",
+        "VegetableTopping"
+      ]
+    },
+    {
+      "id": "VegetableTopping",
+      "label": "Vegetable topping",
+      "subClassOf": "PizzaTopping",
+      "disjointWith": [
+        "MeatTopping"
+      ]
+    },
+    {
+      "id": "MeatTopping",
+      "label": "Meat topping",
+      "subClassOf": "PizzaTopping"
+    },
+    {
+      "id": "IceCream",
+      "label": "Ice cream"
+    },
+    {
+      "id": "Spiciness",
+      "label": "Spiciness"
+    }
+  ],
+  "properties": [
+    {
+      "id": "hasTopping",
+      "label": "has topping",
+      "kind": "link",
+      "domain": "Pizza",
+      "range": "PizzaTopping"
+    },
+    {
+      "id": "hasSpecialTopping",
+      "label": "has special topping",
+      "kind": "link"
+    },
+    {
+      "id": "hasSpiciness",
+      "label": "has spiciness",
+      "kind": "link",
+      "range": "Spiciness"
+    }
+  ],
+  "axioms": [
+    {
+      "kind": "subproperty",
+      "property": "hasSpecialTopping",
+      "first": "hasTopping"
+    }
+  ],
+  "definitions": [
+    {
+      "ClassDefinitionId": "VegetarianTopping",
+      "Label": "Vegetarian topping",
+      "Meaning": "A cheese topping or a vegetable topping (a union).",
+      "UnionOf": "CheeseTopping, VegetableTopping",
+      "SortOrder": 40
+    },
+    {
+      "ClassDefinitionId": "VegetarianPizza",
+      "Label": "Vegetarian pizza",
+      "Meaning": "A pizza whose toppings are all vegetarian toppings. Concluded only of a pizza whose toppings are closed: the ones stated are all it has.",
+      "IntersectionOf": "Pizza",
+      "OnProperty": "hasTopping",
+      "AllValuesFrom": "VegetarianTopping",
+      "SortOrder": 41
+    },
+    {
+      "ClassDefinitionId": "NonVegetarianPizza",
+      "Label": "Non-vegetarian pizza",
+      "Meaning": "A pizza proven not to be a vegetarian pizza: it has a topping that is no vegetarian topping (an open world's complement).",
+      "IntersectionOf": "Pizza",
+      "NotIn": "VegetarianPizza",
+      "SortOrder": 42
+    },
+    {
+      "ClassDefinitionId": "SpicyTopping",
+      "Label": "Spicy topping",
+      "Meaning": "A topping whose spiciness is Hot.",
+      "IntersectionOf": "PizzaTopping",
+      "OnProperty": "hasSpiciness",
+      "HasValue": "Hot",
+      "SortOrder": 43
+    },
+    {
+      "ClassDefinitionId": "SpicyPizza",
+      "Label": "Spicy pizza",
+      "Meaning": "A pizza with some topping that is a spicy topping (a restriction inside a restriction, as two rows).",
+      "IntersectionOf": "Pizza",
+      "OnProperty": "hasTopping",
+      "SomeValuesFrom": "SpicyTopping",
+      "SortOrder": 44
+    },
+    {
+      "ClassDefinitionId": "MeatyPizza",
+      "Label": "Meaty pizza",
+      "Meaning": "A pizza with some topping that is a meat topping.",
+      "IntersectionOf": "Pizza",
+      "OnProperty": "hasTopping",
+      "SomeValuesFrom": "MeatTopping",
+      "SortOrder": 45
+    },
+    {
+      "ClassDefinitionId": "MeatFreePizza",
+      "Label": "Meat-free pizza",
+      "Meaning": "A pizza proven to have no meat topping: its toppings are closed, and each is proven no meat.",
+      "IntersectionOf": "Pizza",
+      "NotIn": "MeatyPizza",
+      "SortOrder": 46
+    },
+    {
+      "ClassDefinitionId": "CheesePizza",
+      "Label": "Cheese pizza",
+      "Meaning": "A pizza whose toppings are all cheese toppings.",
+      "IntersectionOf": "Pizza",
+      "OnProperty": "hasTopping",
+      "AllValuesFrom": "CheeseTopping",
+      "SortOrder": 47
+    }
+  ],
+  "individuals": [
+    {
+      "id": "Hot",
+      "label": "Hot"
+    },
+    {
+      "id": "Mild",
+      "label": "Mild"
+    },
+    {
+      "id": "Mozzarella",
+      "label": "Mozzarella"
+    },
+    {
+      "id": "Tomato",
+      "label": "Tomato"
+    },
+    {
+      "id": "Jalapeno",
+      "label": "Jalapeño"
+    },
+    {
+      "id": "Ham",
+      "label": "Ham"
+    },
+    {
+      "id": "Margherita",
+      "label": "Margherita"
+    },
+    {
+      "id": "OpenMargherita",
+      "label": "Open Margherita"
+    },
+    {
+      "id": "American",
+      "label": "American"
+    },
+    {
+      "id": "Fiery",
+      "label": "Fiery"
+    },
+    {
+      "id": "Plain",
+      "label": "Plain"
+    }
+  ],
+  "facts": [
+    [
+      "Hot",
+      "isA",
+      "Spiciness"
+    ],
+    [
+      "Mild",
+      "isA",
+      "Spiciness"
+    ],
+    [
+      "Mozzarella",
+      "isA",
+      "CheeseTopping"
+    ],
+    [
+      "Mozzarella",
+      "hasSpiciness",
+      "Mild"
+    ],
+    [
+      "Tomato",
+      "isA",
+      "VegetableTopping"
+    ],
+    [
+      "Tomato",
+      "hasSpiciness",
+      "Mild"
+    ],
+    [
+      "Jalapeno",
+      "isA",
+      "VegetableTopping"
+    ],
+    [
+      "Jalapeno",
+      "hasSpiciness",
+      "Hot"
+    ],
+    [
+      "Ham",
+      "isA",
+      "MeatTopping"
+    ],
+    [
+      "Ham",
+      "hasSpiciness",
+      "Mild"
+    ],
+    [
+      "Margherita",
+      "hasTopping",
+      "Mozzarella"
+    ],
+    [
+      "Margherita",
+      "hasTopping",
+      "Tomato"
+    ],
+    [
+      "OpenMargherita",
+      "hasTopping",
+      "Mozzarella"
+    ],
+    [
+      "OpenMargherita",
+      "hasTopping",
+      "Tomato"
+    ],
+    [
+      "American",
+      "hasTopping",
+      "Mozzarella"
+    ],
+    [
+      "American",
+      "hasTopping",
+      "Ham"
+    ],
+    [
+      "Fiery",
+      "hasTopping",
+      "Jalapeno"
+    ],
+    [
+      "Fiery",
+      "hasTopping",
+      "Mozzarella"
+    ],
+    [
+      "Plain",
+      "isA",
+      "Pizza"
+    ]
+  ],
+  "closed": [
+    [
+      "Margherita",
+      "hasTopping"
+    ],
+    [
+      "American",
+      "hasTopping"
+    ],
+    [
+      "Fiery",
+      "hasTopping"
+    ],
+    [
+      "Plain",
+      "hasTopping"
+    ]
+  ],
+  "rules": {
+    "inverse": true,
+    "symmetric": true,
+    "chain": true,
+    "domain": true,
+    "disjoint": true,
+    "subproperty": true,
+    "transitive": true,
+    "subclass": true
+  },
+  "uses": {
+    "hasTopping": true,
+    "hasSpecialTopping": true,
+    "hasSpiciness": true
+  },
+  "views": [
+    "Board"
+  ]
+}

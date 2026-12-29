@@ -211,13 +211,20 @@ label.tick input { width: 16px; height: 16px; margin: 0; accent-color: var(--fx)
 .model-index { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; margin-bottom: 10px; font-size: 0.9rem; }
 .model-index span { color: var(--quiet); }
 .gridwrap { overflow: auto; max-height: 70vh; border: 1px solid var(--line); border-radius: 10px; margin: 6px 0 18px; background: var(--panel); }
+/* A grid whose first column is frozen rests only where a column starts at that column's edge (--frozen: its width, set by the page), so no column is ever
+   half covered by it. Sideways only: up and down it scrolls as it did. */
+.gridwrap.snaps { scroll-snap-type: x mandatory; scroll-padding-left: var(--frozen, 0px); }
+/* (the columns are marked on the first row of the body, not on the heads: a head is itself held in place while the grid scrolls, and a place to rest that
+   moves with the scroll never comes to rest) */
+.gridwrap.snaps table.rows tbody tr:first-child td:not(:first-child) { scroll-snap-align: start; }
 table.rows { border-collapse: collapse; font-size: 0.84rem; width: 100%; }
 table.rows th, table.rows td { border-bottom: 1px solid var(--line); padding: 4px 8px; text-align: left; white-space: nowrap; vertical-align: top; }
 table.rows th { position: sticky; top: 0; z-index: 1; background: var(--panel); font-weight: 600; }
 table.rows th.computed { color: var(--fx); }
 table.rows th .kind { display: block; font-weight: 400; font-size: 0.7rem; color: var(--quiet); text-transform: uppercase; letter-spacing: 0.04em; }
 table.rows td.computed { color: var(--fx); background: color-mix(in srgb, var(--fx-soft) 40%, var(--panel)); }
-table.rows td input[type="text"], table.rows td input[type="number"] { width: 9em; padding: 2px 5px; font: inherit; font-size: 0.84rem; border-radius: 6px; border: 1px solid var(--line); background: var(--snow); color: var(--ink); }
+/* a box is as wide as what it says (--chars: the value's length, set by the page that draws the grid), and never narrower than nine letters */
+table.rows td input[type="text"], table.rows td input[type="number"] { width: max(9em, calc(var(--chars, 0) * 1ch + 1.6em)); padding: 2px 5px; font: inherit; font-size: 0.84rem; border-radius: 6px; border: 1px solid var(--line); background: var(--snow); color: var(--ink); }
 table.rows td select { width: auto; padding: 2px 5px; font-size: 0.84rem; border-radius: 6px; }
 table.rows input[type="checkbox"] { accent-color: var(--fx); }
 
@@ -313,6 +320,14 @@ body.owl pre.turtle { max-height: 60vh; overflow: auto; font-size: 0.8rem; backg
 .person-pop .card-said.bad { color: #b3261e; font-weight: 600; }
 /* A value worked out by a formula, on a card: computed, never typed in. */
 .chip.derived { border-style: dotted; font-variant-numeric: tabular-nums; }
+/* A moment's calendar, under its box, before the time as a person reads it (graph.js): the browser's own date and time chooser behind it, opened by it. */
+.moment-line { flex: 1 0 100%; display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin-top: 1px; }
+.moment-line .as-time { flex: none; margin-top: 0; }
+.moment-pick-wrap { position: relative; flex: none; display: inline-flex; }
+.moment-pick { display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--snow); color: var(--ink); cursor: pointer; }
+.moment-pick:hover, .moment-pick:focus-visible { border-color: var(--ink); }
+.moment-pick svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+.moment-pick-wrap .moment-picker { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
 .as-time { flex: 1 0 100%; text-align: right; margin-top: -1px; color: #5b6b7d; font-weight: 700; font-size: 12px; white-space: nowrap; }      /* a stated moment, as a person reads it, under its box (graph.js): the box keeps its whole width */
 .seg span { display: block; padding: 3px 9px; font-size: 0.76rem; font-weight: 600; color: var(--quiet); }
 .seg input:checked + span { background: var(--ink); color: var(--panel); }

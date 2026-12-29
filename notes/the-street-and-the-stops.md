@@ -140,7 +140,8 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
   `ERBFields` has no row for it (OWL cannot conclude absence), so the town's OWL does not carry it. On the street (`plan.schools[].empty`) it is a shuttered school, its playground bare (sand and fence, no swings, slide or seesaw: `playground(..., { equipment: false })`; owner, 2026-12-13), that takes a drop like any other, with an EMPTY neon sign across its front (2026-12-11, owner: "Just like we get the BIG sign, we need an EMPTY sign and badge": `emptyNeon` in `street.js`, cold blue, flickering on and off as the BIG sign does, after the BIG sign has gone out when a big school's last student leaves); a place nothing says is a school (no class stated or concluded) is drawn as a person, so it must be stated a School first.
 - **Riders are in the bus (2026-12-10)**: a child on the bus is drawn at a window of it (side on: along its six windows; end on: at the windscreen or rear
   window), clipped to them (`bus-clip-<school>`, its polygons moved with the bus each frame) and carried exactly with it, never easing after it (they ease in over
-  a quarter second as they step on, `p.ride`). The bus turns through every angle (it is drawn for the heading it has), corners are swung wide
+  a quarter second as they step on, `p.ride`, and are clipped to the windows only once they are at theirs: 2026-12-27, when they were clipped for the last
+  fifth of the way, a frame showed them through a window up to 44 away, and `street.test.mjs` now looks at every frame, not only its samples). The bus turns through every angle (it is drawn for the heading it has), corners are swung wide
   (`rounded(..., 30)`) and the end of each road is a turning circle (`L.pads`, drawn, with `uTurn`'s wide half ellipse). `testing/app/street.test.mjs` samples them
   while it moves at 10x.
 - **The night goes by 1.5 times as fast as the day (2026-12-13; owner: "have the nighttime go 1.5x as fast as it does right now")**: `advance` in `street.js` is the clock's one
@@ -237,3 +238,29 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
   gap. Run it before a change to an export, an import, `FORMS`, `sdlaf.mjs` or either rulebook's facts is pushed.
 
 - **The street's day is the world's clock (2026-12-23; Family Fair film: the sky went to night while the world's clock read 15:08)**: a world with a clock (`view.clock`, running or stopped) tells the street the hour (`uOfHour`, the inverse of `hourOf`, in `scene/clock.js`; `worldNowOf` for the moving reading); the sky, light, wall clock and people follow it. A day taken in hand (the picker's speed, Morning/Day/Evening/Night, `setTime`, `jump`, `setPace`, `resume`) is the street's own (`byHand`), as is any world with no clock. `testing/app/street-sky-follows-world-clock.test.mjs`. The graph shows whoever the pointer is on as though picked, and the street no longer moves under a still pointer: a test that lets go of somebody moves the pointer off them (`street-settings`).
+
+- **Where people live is the world's (2026-12-25; owner: "I want whatever the RIGHT answer is - and do not want to do anything later")**: the paragraphs
+  above that say `plan.js` decides who lives with whom, numbers houses or picks a house "at random", and that `street.js` marries somebody dropped on a
+  house, are history. A home is a House of the world (platform class `House`, disjoint with Person), its number and street stated of it (`houseNumber`,
+  `onStreet`); `hasHome` (stated) is under `keepsHouseAt`, which is under `livesAt`, and the rulebook concludes the rest with two chains that begin FROM a class:
+  `spouseHome` (lives at their spouse's home: `isSpouseOf` then `hasHome`, from `HasNoHomeStated`) under `keepsHouseAt`, and `parentHome` (lives at a
+  parent's home: `isChildOf` then `keepsHouseAt`, from `ChildAtHome`: `HasNoHomeStated` and `NotAParent`, closed world) under `livesAt`. Every link
+  goes from a person to a house, so nothing links a person to themself. The chain from a class is rulebook-to-ontology's (v2026.12.25.1123,
+  `PropertyAxioms.From`). Two designs came before it the same day: a chain whose head is one of its own links (makes their home with, then lives at),
+  whose closure rulebook-to-owl cannot write (`StepFrom is not a relationship`); then a transitive person-to-person `homeWith`, which HermiT, handed
+  the memberships the tables hold of the closed-world classes (`app/lib/owl.mjs`), read as two spouses with no home each making their home with
+  themself (a self link the tables never conclude, in a world past the step-by-step size, where the rows with it stated cannot be computed). No class
+  here may intersect a class whose membership reads these links (a domain of Person on them made Person read `parentHome`): `livesAt`,
+  `keepsHouseAt` and the two chains have no domain, only the range House. rulebook-to-postgres cut a memo table's name at 63 characters without
+  making it unique (two counts of one long link were one table: `duplicate key ... erb_memo_..._pkey`); it ends a longer one in a hash since
+  v2026.12.25.1515 (`MemoLongNameTests`). The owner's address ruling (2026-12-13, "we can put anyone in the same house by just explicitly setting
+  their address") is a stated `hasHome`; "every house has a number" is each House's stated number, and a new home made on the street (the empty lot)
+  takes `Graphs.NextHouseNumber` (`{ op: 'home' }`). A child of parents in two houses lives at both and is drawn at the first in the world's order.
+  Dropped on another house a person is asked what is true (their home; a spouse there); dragged out, which stated fact to take back; the world
+  reports a marriage of a parent and child (the `disjoint:isParentOf~isSpouseOf` axiom). Every sentence the street shows is a `WorldTexts` row
+  (`street-*`). A saved world's or an old file's addresses are read as homes (`upgrades.mjs`). Bremen and the other Town worlds state their homes, so
+  they stay step by step (candidates.mjs: no candidate a stated fact rules out, and a world's size is what one kind of link can join). The step-by-step
+  form holds no candidates for a chain from a class, nor for the kinds only it makes true (`spouseHome`, `parentHome`), as it holds none for a
+  carried kind: a home somebody follows is the tables' conclusion alone, and a world stays step by step when a child with no home stated is added (her page's
+  rounds, `rounds.test.mjs`).
+  `node --test testing/app/street-homes-are-the-worlds.test.mjs`.

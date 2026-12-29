@@ -2,7 +2,7 @@
 // address, and the app's public folder (registered last: any route above answers first).
 import path from 'node:path';
 import express from 'express';
-import { HERE, PROJECT, HUB, AS_WORLD, ENGINE_ONLY, FRONT, WORLD_ADDRESS } from '../core/env.mjs';
+import { HERE, PROJECT, HUB, AS_WORLD, ENGINE_ONLY, FRONT, WORLD_ADDRESS, NEW_WORLD_ADDRESS } from '../core/env.mjs';
 import { tablesEngine, engineOf } from '../core/rows.mjs';
 
 const explainerFolders = new Map();
@@ -48,7 +48,8 @@ app.get('/', (req, res, next) => (AS_WORLD || ENGINE_ONLY || Object.keys(req.que
 // Home is /worlds, and a house and the place in it are /worlds/<slug>/v<number>/<stop or page> (see worldSlugs). The page there is the one that frames the world
 // (world.html): it opens the house the address names, wherever the world runs (a copy, or the site itself), and keeps the address where its person is.
 if (FRONT) {
-  app.get('/worlds', (req, res) => res.sendFile(path.join(HERE, 'public/worlds.html')));
+  // (an address that asks for a new world is home too: home.js makes the world once somebody is signed in, and goes into it)
+  app.get(['/worlds', NEW_WORLD_ADDRESS], (req, res) => res.sendFile(path.join(HERE, 'public/worlds.html')));
   app.get(['/worlds.html', '/world.html'], (req, res) => res.redirect('/worlds'));
   app.get(WORLD_ADDRESS, (req, res) => res.sendFile(path.join(HERE, 'public/world.html')));
 }

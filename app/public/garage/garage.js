@@ -20,6 +20,7 @@ import { countdownRing, passed } from '../street/scene/countdown.js';
 import { worldNowOf, clockFace, paintClockFace } from '../street/scene/clock.js';
 import { clockTime as clockTimeOf, instantMs } from '../time-words.js';
 import { garagePlan } from './plan.js';
+import { worldChanged, onWorldChanged } from '../world-changes.js';
 
 const $ = (id) => document.getElementById(id);
 const engine = () => new URLSearchParams(location.search).get('backend') || '';
@@ -276,14 +277,17 @@ function drawBay(b, parent) {
   plate(g, b.cx, OPEN_TOP - 24, labelOf(b.id), 'plate-sign bay-plate');
   mk('title', {}, g).textContent = labelOf(b.id);
   // The lift, when a vehicle here is up on one: two posts, and arms that rise with the vehicle (moved each frame).
+  // (a lift the world says the bay has is drawn with or without a vehicle; its arms ride only a vehicle that is up on it)
   const v = plan.vehicles.find((x) => x.bay === b.id);
-  if (v?.lift) {
-    const lift = mk('g', { class: 'lift', 'data-lift-of': v.id }, layers.front);
+  const own = plan.bays.find((x) => x.id === b.id)?.lift ?? null;
+  const tool = own ?? v?.lift?.tool ?? null, up = v?.lift && v.lift.tool === tool ? v : null;
+  if (tool) {
+    const lift = mk('g', { class: 'lift', 'data-lift': tool, ...(up ? { 'data-lift-of': up.id } : {}) }, layers.front);
     for (const px of [b.x + 1, b.x + b.w - 11]) { mk('rect', { x: px, y: FLOOR - 170, width: 10, height: 166, rx: 2, fill: '#f4c430', stroke: '#8a6d1b', 'stroke-width': 1.5 }, lift); mk('rect', { x: px - 3, y: FLOOR - 8, width: 16, height: 6, fill: '#3b3f46' }, lift); }
     const arms = mk('g', { class: 'lift-arms' }, lift);
     mk('rect', { x: b.x + 6, y: FLOOR - 12, width: b.w - 12, height: 6, rx: 2, fill: '#e0a81c', stroke: '#8a6d1b', 'stroke-width': 1.2 }, arms);
     for (const px of [b.x + 40, b.x + b.w - 52]) mk('rect', { x: px, y: FLOOR - 16, width: 14, height: 5, rx: 1.5, fill: '#1c2a3a' }, arms);
-    mk('title', {}, lift).textContent = `${labelOf(v.lift.tool)}: ${words('garage-on-lift', { lift: labelOf(v.lift.tool) })}`;
+    mk('title', {}, lift).textContent = up ? `${labelOf(tool)}: ${words('garage-on-lift', { lift: labelOf(tool) })}` : labelOf(tool);
   }
   // A bench in front of the bay for whoever waits by it.
   if (plan.bays.find((x) => x.id === b.id)?.waiting.length) {
@@ -455,31 +459,31 @@ function sparkles(t, on) {
   }
   t.g.dataset.sparkling = 'true';
 }
-// A sign on a vehicle for what the world concludes of its job: not safe to drive (a step of it ticked too early), or ready to go (its bill is ready to pay
-// and nothing says it is not safe). The words are the classes' own labels, as the world names them (JobClock's notSafe, readyToGo).
+// A sign on a vehicle for what the world concludes of its job: not safe to drive (a step of it ticked too early), ready to go but with no plate (the first of
+// these the world concludes wins, in that order), or ready to go (its bill is ready to pay and nothing says it is not safe). The words are the classes' own labels, as the world names them (JobClock's notSafe, readyToGo).
 function jobSign(t, v) {
-  const want = v.job.notSafe ? 'not-safe' : v.job.readyToGo ? 'ready' : null;
+  const want = v.job.notSafe ? 'not-safe' : v.job.plateHold ? 'missing-plate' : v.job.readyToGo ? 'ready' : null;
   const had = t.g.querySelector(':scope > .job-sign');
   if (had?.dataset.sign === want) return;
   had?.remove();
   if (!want) return;
-  const text = classLabel(want === 'not-safe' ? plan.terms.notSafe : plan.terms.readyToGo).toUpperCase();
+  const text = classLabel({ 'not-safe': plan.terms.notSafe, 'missing-plate': plan.terms.plateHold, ready: plan.terms.readyToGo }[want]).toUpperCase();
   const g = mk('g', { class: `job-sign ${want}`, 'data-sign': want, transform: `translate(-48 ${v.kind === 'truck' ? -118 : -106})` }, t.g);   // (left of the car's middle: the job's ring stands to its right)
   const w = text.length * 8.6 + 22;
   mk('rect', { x: -w / 2, y: -13, width: w, height: 24, rx: 5 }, g);
   const tx = mk('text', { y: 4 }, g); tx.textContent = text;
 }
-// A customer the world concludes is fuming (owns an overdue vehicle) or furious (nobody is repairing it) wears it over their head, and shows it: steam, or a
-// shake. The words are the classes' own labels (WaitingRoom's fuming, furious).
+// A customer the world concludes is stressed (owns an overdue vehicle) or fuming (nobody is repairing it) wears it over their head, and shows it: steam, or a
+// shake. The words are the classes' own labels (WaitingRoom's stressed, fuming).
 function mood(t, which) {
+  t.g.classList.toggle('stressed', which === 'stressed');
   t.g.classList.toggle('fuming', which === 'fuming');
-  t.g.classList.toggle('furious', which === 'furious');
   const had = t.g.querySelector('.mood');
   if (had?.dataset.mood === (which ?? '')) return;
   had?.remove();
   if (!which) { delete t.g.dataset.mood; return; }
   t.g.dataset.mood = which;
-  const text = classLabel(which === 'furious' ? plan.terms.furious : plan.terms.fuming).toUpperCase();
+  const text = classLabel(which === 'fuming' ? plan.terms.fuming : plan.terms.stressed).toUpperCase();
   const g = mk('g', { class: `mood ${which}`, 'data-mood': which, transform: 'translate(0 -40)' }, t.g.querySelector('.figure'));
   for (const dx of [-12, 0, 12]) mk('path', { class: 'puff', d: `M${dx} -14q-3 -5 0 -9t0 -9`, style: `animation-delay:${(dx + 12) * 0.05}s` }, g);
   const w = text.length * 6.6 + 14;
@@ -495,7 +499,7 @@ function syncThings() {
   for (const [id, w] of want) {
     let t = things.get(id);
     const to = L.target.get(id);
-    if (!t) { t = { ...w.make(), sig: w.kind, x: to.x, y: to.y }; things.set(id, t); people.set(id, t); wire(id, t); }
+    if (!t) { const from = startedFrom(id, to); t = { ...w.make(), sig: w.kind, x: from.x, y: from.y }; things.set(id, t); people.set(id, t); wire(id, t); }
     t.tx = to.x; t.ty = to.y;
   }
   for (const m of plan.mechanics) { const t = things.get(m.id); if (t) { holdTool(t, m.tool ? m.toolKind : null); t.working = !!m.repairs; t.under = !!m.repairs && plan.vehicles.find((v) => v.id === m.repairs)?.lift?.by === m.id; } }
@@ -519,7 +523,7 @@ const Card = cardPopup({ engine, keepOpenOn: '.pencil, .unknown', onChanged: () 
 const Bar = worldBar({ engine, onChanged: () => { look(); tellParent(); } });
 // What is stated, what follows and what is defined (scene/factsbar.js): while something is picked, the facts that name it; a line pointed at is lit on the picture.
 const Facts = factsBar({ tools: await loadTools(), words, view: () => view, picked: () => Pick.picked(), draw: lightFacts({ Links, pick: () => Pick, view: () => view }), watch: true });
-const tellParent = () => { if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); };
+const tellParent = () => worldChanged();      // (the page around this one, or the browser's other pages: ../world-changes.js)
 const linksOf = (id) => view.links.filter((l) => l.subject === id || l.object === id).map((l) => ({ s: l.subject, o: l.object, words: l.words || l.property, state: l.stated ? 'stated' : 'concluded' }));
 // What the pointer is on has its links drawn, else the one picked; a click picks, the graph beside the stop picks the same one, and the card is the
 // thing's pencil's (../street/scene/pick.js, the same in every visualizer).
@@ -611,7 +615,7 @@ async function park(id, bay) {
 
 // A mechanic dropped on a vehicle is repairing it (and no other vehicle); dropped on a garage's bench they are on no job and work at that garage; dropped
 // in the lot they work at no garage and repair nothing. Each is the world's own facts, stated or taken back (a fact the world only concludes cannot be
-// taken back here: it is said, and nothing changes). The page decides no fact: what follows (who is served, who is furious, a garage closed) is the world's.
+// taken back here: it is said, and nothing changes). The page decides no fact: what follows (who is served, who is fuming, a garage closed) is the world's.
 async function putMechanic(id, where) {
   const T = plan.terms, mine = (property) => view.links.filter((l) => l.property === property && l.subject === id && l.stated);
   const holds = (property, object) => view.links.some((l) => l.property === property && l.subject === id && l.object === object);
@@ -665,12 +669,42 @@ async function look() {
   note.hidden = !plan.none;
   note.textContent = plan.none ? words('garage-none', { world: view.world?.Label ?? '', garage: classLabel(plan.terms.garage) }) : '';
   layout(); drawStatic(); syncThings(); carriedList();
+  paintJobs();      // (the rings with the signs: a car the world now says is ready loses its ring in this look, not in a frame of the scene's later)
   Pick.sync(drawn);
   pencils(svg, { label: (id) => labelOf(id), open: (id, el) => Card.show(id, el) });
   say('');
 }
+// Where each thing was drawn is kept per world (about once a second, and when the page goes), so a change made on another page is seen on return as the thing
+// walking or driving there: a thing drawn for the first time on this visit starts where the last visit left it, when that was under half an hour ago and the
+// world's clock has not been set again since, and eases to its target as any move does. A thing not drawn before starts at its target.
+const DRAWN = 'worlds.garage.drawn', DRAWN_FRESH_MS = 30 * 60 * 1000;
+const worldKey = () => String(view?.world?.WorldId ?? view?.world?.Label ?? '');
+const clockSetAt = () => String(view?.world?.ClockSetAt ?? '');
+const keptAll = () => { try { return JSON.parse(localStorage.getItem(DRAWN) || '{}'); } catch { return {}; } };
+const before = new Map();      // (this world's kept positions, read once, for the things this visit draws for the first time)
+let beforeRead = false;
+function startedFrom(id, to) {
+  if (!beforeRead && view) {
+    beforeRead = true;
+    const k = keptAll()[worldKey()];
+    if (k && Date.now() - k.at < DRAWN_FRESH_MS && k.clock === clockSetAt()) for (const [thing, xy] of Object.entries(k.things ?? {})) before.set(thing, xy);
+  }
+  const xy = before.get(id);
+  before.delete(id);
+  return xy && Number.isFinite(xy[0]) && Number.isFinite(xy[1]) ? { x: xy[0], y: xy[1] } : { x: to.x, y: to.y };
+}
+function keepDrawn() {
+  if (!view || !things.size || !beforeRead) return;
+  try {
+    const all = keptAll();
+    all[worldKey()] = { at: Date.now(), clock: clockSetAt(), things: Object.fromEntries([...things].map(([id, t]) => [id, [Math.round(t.x * 10) / 10, Math.round(t.y * 10) / 10]])) };
+    localStorage.setItem(DRAWN, JSON.stringify(all));
+  } catch { /* a private window: not kept */ }
+}
+setInterval(keepDrawn, 1000);
+addEventListener('pagehide', keepDrawn);
 const guard = () => look().catch((e) => { console.error(e); say(e.message); });
-window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') guard(); });
+onWorldChanged(() => guard());      // (the page around says look, or another page of the browser changed the world: ../world-changes.js)
 setInterval(guard, 2500);
 
 // ------------------------------------------------------------------------------------------------ the scene's motion
@@ -687,6 +721,11 @@ function anchorOf(id) {
   const vend = L?.vendors.find((x) => x.id === id);
   if (vend) return { x: vend.cx, y: FLOOR - 190 + 32, r: 30 };
   const tool = plan?.tools.find((x) => x.id === id);
+  if (tool?.bay && L?.bays.get(tool.bay)) {
+    // a lift the world says a bay has stands in that bay (its arms rise with the vehicle up on it)
+    const up = plan.vehicles.find((v) => v.lift?.tool === id), t = up && things.get(up.id);
+    return { x: L.bays.get(tool.bay).cx, y: (t ? t.y - t.lift : FLOOR) - 8, r: 12 };
+  }
   if (tool) {
     const user = tool.user && things.get(tool.user);
     if (user) return { x: user.x + 12, y: user.y - HEAD_ABOVE_FEET + 20, r: 6 };
@@ -696,9 +735,11 @@ function anchorOf(id) {
   return null;
 }
 Links.install(scene);
-let last = performance.now();
+// (the first frame moves nothing: the time since the page was loaded is not a frame's time, and counted as one, up to a tenth of a second, it moved a
+// thing a third of the way at once, a car back from another page jumping off where it was left instead of driving from there)
+let last = null;
 function frame(now) {
-  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  const dt = last === null ? 0 : Math.min(0.1, (now - last) / 1000); last = now;
   for (const c of svg.querySelectorAll('.cloud')) {
     const x = ((Number(c.dataset.x) + (now / 1000) * Number(c.dataset.speed)) % (L ? L.W + 160 : 1200)) - 80;
     c.setAttribute('transform', `translate(${x.toFixed(1)} ${c.dataset.y})`);
@@ -746,7 +787,7 @@ function frame(now) {
 // The world's seconds past a vehicle's promise (its derived pastPromise: below zero, still to come), moved on between two looks at the clock's speed while it
 // runs and standing still while it is stopped. A ring over the vehicle counts down to the promise (the arc is the share of the quote still to come) and then,
 // red, counts how late it is. A vehicle the world says is ready to go has none: it comes down off the lift. When the promise is reached the page looks again
-// (a reading, never a write): the world then says the vehicle is overdue, and who is fuming.
+// (a reading, never a write): the world then says the vehicle is overdue, and who is stressed.
 const rings = new Map();
 let lookingAtTheEnd = 0;
 // A job is counted in minutes (owner, 2026-12-22: "seconds was right for the fair, but it is the wrong order of magnitude for an auto repair job"): the world's
@@ -779,6 +820,12 @@ function paintJobs() {
       title: words('garage-job-title', { vehicle: v.label, quoted: v.job.quoted ?? '?', dropped: hhmm(v.job.droppedOff), promised: hhmm(v.job.promisedBy),
         state: words(late ? 'garage-job-late' : 'garage-job-left', { time: `${late ? minutesLate(past) : minutesOf(past)} min` }) }) });
     ring.g.dataset.past = String(Math.round(past));
+    // (under the ring, in its group, so it goes where the ring goes and with it: what the world expects the job's ready time to be, when it says)
+    let note = ring.g.querySelector(':scope > .job-ready');
+    if (v.job.expectedReady && Number.isFinite(instantMs(v.job.expectedReady))) {
+      if (!note) note = mk('text', { class: 'job-ready', 'data-job-ready': v.id, y: 26 + 20 }, ring.g);
+      note.textContent = words('garage-job-ready', { time: hhmm(v.job.expectedReady) });
+    } else note?.remove();
     if (past > 0 && !v.job.late && performance.now() - lookingAtTheEnd > 1000) { lookingAtTheEnd = performance.now(); guard(); }
   }
   for (const [id, ring] of rings) if (!want.has(id)) { ring.remove(); rings.delete(id); }

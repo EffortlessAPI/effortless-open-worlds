@@ -1,5 +1,6 @@
 // The conversation (the Discuss stop): a language model that changes the world with the operations the pages use.
-import { createDiscuss } from '../lib/discuss.mjs';
+import { createDiscuss, askModel } from '../lib/discuss.mjs';
+import { AS_WORLD, WORLD } from '../core/env.mjs';
 import { ws, explainer, engineOf } from '../core/rows.mjs';
 import { route, write, worldNow } from '../core/state.mjs';
 import { changeWorld, railOf } from './world.mjs';
@@ -11,7 +12,16 @@ const worldSettings = () => ws.rows('ClassDefinitions').filter((d) => d.MinCount
 // The conversation (the Discuss stop): a language model that changes the world with the operations below, which are the ones the
 // pages use. Each is one write, so each is one change that can be undone and saved.
 const kept = write;
+// An editor (a copy of the site) has no key of its own: it asks the model through the site that started it, which knows it by its token
+// (routes/front.mjs, POST /api/copies/model) and asks with the site's own key.
+async function throughTheSite(tools, messages) {
+  const res = await fetch(`${WORLD.front}/api/copies/model`, { method: 'POST', headers: { 'content-type': 'application/json', 'X-World-Token': WORLD.token }, body: JSON.stringify({ tools, messages }) });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.error || `The site at ${WORLD.front} answered ${res.status} when asked for the language model`);
+  return body;
+}
 const discuss = createDiscuss({
+  ask: AS_WORLD ? throughTheSite : askModel,
   actionsFor: (req) => {
     const engine = engineOf(req);
     const sentence = (f) => `${f.subject_label} ${f.property_label} ${f.object_text}`;

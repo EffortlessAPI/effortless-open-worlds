@@ -18,7 +18,8 @@ import { unknownsInto } from '../street/widgets/unknowns.js';
 import { railwayPlan, mapOf, riverOf } from './plan.js';
 import { worldNowOf, steadyReadAt, clockFace, paintClockFace } from '../street/scene/clock.js';
 import { clockTime as clockTimeOf } from '../time-words.js';
-import { passed, clockText } from '../street/scene/countdown.js';
+import { passed, clockText, minutesText } from '../street/scene/countdown.js';
+import { worldChanged, onWorldChanged } from '../world-changes.js';
 
 const $ = (id) => document.getElementById(id);
 const engine = () => new URLSearchParams(location.search).get('backend') || '';
@@ -120,7 +121,8 @@ function layout() {
   const river0 = riverOf(plan, place, keptRiver);
   keptRiver = river0.right;
   const xr = river0.gap != null ? X0 + (river0.gap + 0.5) * col : W * 0.55;
-  const bez = [[xr + 120, 292], [xr + 40, 380], [xr + 40, 520], [xr - 50, H + 20]];
+  // (the lake at the river's head lies in the near hills: its bank starts below the far hills' lowest crest, 318, never up against the mountains; owner, 2026-12-25)
+  const bez = [[xr + 120, 348], [xr + 40, 404], [xr + 40, 520], [xr - 50, H + 20]];
   const river = [];
   for (let i = 0; i <= 48; i++) {
     const t = i / 48, u = 1 - t;
@@ -465,11 +467,14 @@ function drawStation(s) {
   const board = mk('g', { class: 'board', transform: 'translate(0 -80)' }, g);
   mk('rect', { x: -bw / 2, y: -11, width: bw, height: 20, rx: 4 }, board);
   const t = mk('text', { y: 4 }, board); t.textContent = name;
-  // the platform in front of the track: its paving, the yellow line along its edge, its face, two benches
-  mk('rect', { x: -60, y: 15, width: 120, height: 12, rx: 2, fill: '#e4ddcc' }, g);
-  mk('rect', { x: -60, y: 23, width: 120, height: 4, fill: '#b8ac94' }, g);
-  mk('rect', { x: -60, y: 15, width: 120, height: 2.2, fill: '#e6b43c' }, g);
-  for (const x of [-40, 24]) { mk('rect', { x, y: 18.5, width: 16, height: 3, rx: 1, fill: '#7b5b3e' }, g); mk('rect', { x: x + 1, y: 17, width: 14, height: 1.4, fill: '#9a7652' }, g); }
+  // the platform in front of the track: its paving, the yellow line along its edge, its face, two benches. Only where the track runs level past the
+  // station: the branch up to a station in the hills arrives on a slope, and a flat strip lay across its rails like a stray slab (owner, 2026-12-25)
+  if (p.y >= BASE - 1) {
+    mk('rect', { x: -60, y: 15, width: 120, height: 12, rx: 2, fill: '#e4ddcc' }, g);
+    mk('rect', { x: -60, y: 23, width: 120, height: 4, fill: '#b8ac94' }, g);
+    mk('rect', { x: -60, y: 15, width: 120, height: 2.2, fill: '#e6b43c' }, g);
+    for (const x of [-40, 24]) { mk('rect', { x, y: 18.5, width: 16, height: 3, rx: 1, fill: '#7b5b3e' }, g); mk('rect', { x: x + 1, y: 17, width: 14, height: 1.4, fill: '#9a7652' }, g); }
+  }
   if (s.kind === 'terminus') {
     // buffers at the end the track does not go on from
     const away = awayFrom(s.id);
@@ -791,7 +796,7 @@ function tagWords(x) {
   let text;
   if (x.left != null) {
     const left = Math.max(0, Math.ceil(x.left - passed(view.clock, readAt)));
-    text = words('railway-leaves-in', { station: labelOf(t.headsTo), left: clockText(left) });
+    text = words('railway-leaves-in', { station: labelOf(t.headsTo), left: minutesText(left) });
   } else {
     text = !t.at ? words('railway-depot') : !t.headsTo ? words('railway-no-destination') : t.there ? words('railway-there', { station: labelOf(t.headsTo) })
       : t.canGet ? words('railway-heads', { station: labelOf(t.headsTo) }) : words('railway-cannot', { station: labelOf(t.headsTo) });
@@ -871,7 +876,7 @@ const Card = cardPopup({ engine, keepOpenOn: '.pencil, .unknown', onChanged: () 
 const Bar = worldBar({ engine, onChanged: () => { look(); tellParent(); } });
 // What is stated, what follows and what is defined (scene/factsbar.js): while something is picked, the facts that name it; a line pointed at is lit on the picture.
 const Facts = factsBar({ tools: await loadTools(), words, view: () => view, readAt: () => readAt, picked: () => Pick.picked(), draw: lightFacts({ Links, pick: () => Pick, view: () => view }), watch: true });
-const tellParent = () => { if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); };
+const tellParent = () => worldChanged();      // (the page around this one, or the browser's other pages: ../world-changes.js)
 // The links drawn on hover are the thing's own, less where it can reach and what a train can get to: those light up the stations instead.
 function linksOf(id) {
   const quiet = new Set([plan.terms.reaches, plan.terms.canGetTo]);
@@ -1157,7 +1162,7 @@ async function look() {
   say('');
 }
 const guard = () => look().catch((e) => { console.error(e); say(e.message); });
-window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') guard(); });
+onWorldChanged(() => guard());      // (the page around says look, or another page of the browser changed the world: ../world-changes.js)
 setInterval(guard, 2500);
 // (the place the picture is shown in changed shape: drawn again to fit it, every station where it was on the map)
 let resized = 0;

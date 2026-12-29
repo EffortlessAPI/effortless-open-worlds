@@ -2,8 +2,10 @@
 // renaming), and a house opened in a person's world engine (a copy of the site of their own, or the site itself for an admin).
 import { contentHash } from '../lib/versions.mjs';
 import { createCopies, inTurn } from '../lib/copies.mjs';
+import { askModel } from '../lib/discuss.mjs';
 import { rulebookWithRows, parseHub, storedRows } from '../lib/hub.mjs';
 import { worldRows as rowsOfWorldFile, readWorldFile } from '../lib/worldfile.mjs';
+import { askedWorld } from '../lib/asked-world.mjs';
 import { typePicture, CATALOG_TYPE } from '../lib/catalog.mjs';
 import { portraitImage } from '../lib/portraits.mjs';
 import { HUB, LAUNCH, FRONT } from '../core/env.mjs';
@@ -12,7 +14,7 @@ import { ws, engines, explainer, runningEngine, fill } from '../core/rows.mjs';
 import { first, route, layHere, savedAfter, rowsNow } from '../core/state.mjs';
 import { signIn, people } from './door.mjs';
 import { BOOT_STEPS } from './explainer.mjs';
-import { saysOfSchools, changedSince, partTables } from './versions.mjs';
+import { saysOf, sinceOf, partTables, shipped } from './versions.mjs';
 import { fullRows, WORLDS_DIR, WORLD_KEY, builtIns, builtInRows, worldFileOf, savedCatalog, fromCatalog, viewsSaid, worldViews } from './views.mjs';
 
 // ------------------------------------------------------------------ the front: people, their worlds, and a house opened in a copy of its own (notes/service-plan.md)
@@ -150,7 +152,8 @@ app.get('/api/home', route(async (req) => {
   const who = whoIs(req);
   await ensureStarter(who);
   const worlds = await people.worldsOf(who.id), templates = await people.templates();
-  const say = async (h) => ({ ...h, ...(await saysOfSchools(() => people.rowsOf(h.key).then(fullRows), h.hash)) });
+  const rowsOfHouse = (h) => () => people.rowsOf(h.key).then(fullRows);
+  const say = async (h) => ({ ...h, ...(await saysOf(rowsOfHouse(h), h.hash)) });
   // Each card shows the world's own picture (owner, 2026-12-20): the one its file states (its __meta__ row world-picture), else its type's, from the catalog.
   const pictureOf = (spec, type, id) => fromCatalog((file) => portraitImage(spec ?? typePicture(ws, WORLDS_DIR, type, { file }), id));
   // ... and so does each house of the person's own worlds (owner, 2026-12-20: "We also need to use that world logo in the world instance"): the picture
@@ -167,13 +170,14 @@ app.get('/api/home', route(async (req) => {
   };
   const houses = [];
   for (const h of await people.housesOf(who.id)) houses.push({ ...(await say(h)), picture: await pictureOfHouse(h) });
-  for (const h of houses) { const was = houses.find((o) => o.world === h.world && o.number === h.baseNumber && o !== h); if (was) h.since = changedSince(h, was); }
+  // (what each house changed since the one it was saved from, in its world's own words; `key` is that house, for the comparison of the two)
+  for (const h of houses) { const was = houses.find((o) => o.world === h.world && o.number === h.baseNumber && o !== h); if (was) h.since = { ...(await sinceOf({ rows: rowsOfHouse(h), hash: h.hash }, { rows: rowsOfHouse(was), hash: was.hash, number: was.number })), key: was.key }; }
   // What a new world can start from: the worlds this build ships with. A world that begins by chance says only what it is (who is in it is not known yet).
   const offered = [];
   for (const t of builtIns()) {
-    const rows = t.isRandom ? null : builtInRows(t);
+    const says = t.isRandom ? null : shipped.ofWorld(ws.hub, t) ?? await (async (rows) => saysOf(rows, contentHash(ws.hub, rows)))(builtInRows(t));      // (written down by the build: lib/shipped.mjs)
     offered.push({ key: WORLD_KEY + t.id, name: t.label, description: t.description, builtIn: true, isDefault: t.isDefault, isRandom: t.isRandom, engine: engines.defaultId(),
-      picture: await pictureOf(t.read().picture, t.worldType, t.id), ...(rows ? await saysOfSchools(rows, contentHash(ws.hub, rows)) : {}) });
+      picture: await pictureOf(t.read().picture, t.worldType, t.id), ...(says ?? {}) });
   }
   // ... and every world of an admin at its newest version (owner, 2026-12-15), after the built-in ones.
   for (const t of templates) {
@@ -207,6 +211,17 @@ app.post('/api/worlds', route(async (req) => {
   }
   const t = await houseFor(who, from);
   return { world: await newWorld(who, { rows: await people.rowsOf(t.key), label, from: t.name, name: t.name, engine: t.engine }) };
+}));
+// A new world from an address (/new-world/<id>?<what is said differently>, lib/asked-world.mjs): a built-in world with the facts somebody chose on another
+// site. home.js asks this once they are signed in; what the address cannot say of that world is refused in words, and no world is made.
+app.post('/api/worlds/asked', route(async (req) => {
+  const who = whoIs(req), id = String(req.body?.id ?? '');
+  const t = builtIns().find((x) => x.id === id && !x.isRandom);
+  if (!t) throw new Error(`There is no built-in world ${JSON.stringify(id)}`);
+  const file = askedWorld(t.read(), String(req.body?.asked ?? ''));
+  await ensureStarter(who);                 // (home.js comes here before home, so somebody new is given their starter world here as they would be there)
+  const world = await newWorld(who, { rows: rowsOfWorldFile(file, HUB), label: file.name, from: t.label, name: file.name });
+  return { world, label: file.name, at: { world: await slugOfWorld(who, world), number: 1 } };
 }));
 // Administration (owner, 2026-12-19: "in an admin area within the tool, we need an entire world builder model - which is itself an open world implementation of
 // this whole platform"; 2026-12-20: "I am logged in as an admin but I am not seeing ..."): an admin's own world of type Administration, begun from the built-in
@@ -351,6 +366,13 @@ app.post('/api/copies/:id/touch', route(async (req) => {
   if (copy && copy !== SITE && req.body?.active === true) copies.touch(copy.id);
   return { open: !!copy, offInMs: copy && copy !== SITE ? statusOf(copy).offInMs : null };
 }));
+// An editor asks the language model through the site (lib/discuss.mjs): the site knows it by the token it gave it, and asks with its own key. Nobody
+// else is answered, a signed-in person included (the seed lets the path through: magic-links.config.json publicPaths).
+app.post('/api/copies/model', route(async (req) => {
+  const copy = copies?.byToken(req.get('X-World-Token'));
+  if (!copy) throw Object.assign(new Error('Only an editor this site started may ask its language model'), { status: 403 });
+  return askModel(req.body?.tools, req.body?.messages);
+}));
 app.get('/api/copies/:id', route(async (req) => ({ open: !!myCopy(req) })));        // asked without it counting as a look
 app.post('/api/copies/:id/pull', route(async (req) => {
   const copy = myCopy(req);
@@ -370,4 +392,4 @@ app.post('/api/copies/:id/close', route(async (req) => {
 if (copies) onShutdown('the copies', () => copies.closeAll(), { left: () => `copies not closed: ${copies.unfinished().join(', ')}` });
 }
 
-export { frontOf };
+export { frontOf, whoIs, houseFor, houseAt, slugOfWorld };

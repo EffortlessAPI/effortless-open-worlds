@@ -47,52 +47,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # The tests listen on fixed ports between 43200 and 44500. A Linux runner hands out ITS OWN outgoing connections' local ports from 32768-60999,
-      # so a test's port is sometimes already taken by a connection of another process ("listen EADDRINUSE 127.0.0.1:44046", 44086: a different test
-      # file each run). macOS (the machine the ports were chosen on) hands them out from 49152: the runner is told the same.
-      - name: Outgoing ports above the tests' ports
-        run: sudo sysctl -w net.ipv4.ip_local_port_range="49152 65535"
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      # Every package-lock.json of the repository (app/, server/, server/magic-links/)
-      - name: npm ci
-        run: |
-          for lock in $(git ls-files '*package-lock.json'); do
-            echo "== npm ci in $(dirname "$lock")"
-            (cd "$(dirname "$lock")" && npm ci)
-          done
-
-      # What the tests' python3 imports (app/platform: the ontology form, its OWL writer, the SHACL checks). run-all.mjs puts /usr/local/bin first on
-      # the PATH, so the same order is used here to install into the python3 the tests will find.
-      - name: Python packages
-        run: |
-          export PATH="/usr/local/bin:$PATH"
-          # openpyxl: testing/tables/workbook-instants.test.mjs edits one cell of a workbook (in the quick set since it was timed at 10 s).
-          python3 -m pip install psycopg2-binary rdflib owlrl pyshacl pyoxigraph pyyaml tzdata openpyxl
-          python3 -c "import psycopg2, rdflib, owlrl, pyshacl, pyoxigraph, openpyxl; print('python3', __import__('sys').executable)"
-
-      # The database as README.md says: made, and loaded from the build's reset script (the tests make copies of it for themselves)
-      - name: The database
-        run: |
-          unset DATABASE_URL
-          createdb erb_effortless_open_worlds
-          bash postgres-bootstrap/reset-rulebook-db.sh postgresql://postgres@localhost:5432/erb_effortless_open_worlds
-
-      # The hosted CLI keeps an index of the hosted tools in the home folder and makes it on its first call, which administration-entry.test.mjs (the first file
-      # of a run) was making in the middle of a test, and failing with "Airtable lookup failed: OutOfMemoryException / Remote tools index refresh failed"
-      # (runs 51505669387, 51518471285, 51528882949; green in two others). Made here once, in view: the step fails, with the CLI's own words, when it cannot.
-      - name: The hosted CLI's tool index
-        run: |
-          out=$(cd "$(mktemp -d)" && node "$GITHUB_WORKSPACE/app/node_modules/@effortlessapi/cli/cli.js" rulebook-to-typescript -i none.json 2>&1 || true)
-          echo "$out"
-          if echo "$out" | grep -q "refresh failed\|OutOfMemory"; then echo "the CLI could not make its tool index" >&2; exit 1; fi
+      # The machine: ports, Node, Python and its packages, npm packages, the database, the hosted CLI's tool index (nightly.yml sets up the same way)
+      - uses: ./.github/actions/setup
 
       - name: The quick tests
         env:

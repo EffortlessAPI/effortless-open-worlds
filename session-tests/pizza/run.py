@@ -43,15 +43,7 @@ TOPPING_CLASSES = ["VegetarianTopping", "SpicyTopping", "CheeseTopping", "MeatTo
 
 
 def download() -> Path:
-    path = HERE / "pizza.owl"
-    if not path.exists():
-        run = subprocess.run(["curl", "-sSfL", "-o", str(path), URL], capture_output=True, text=True, timeout=300)
-        if run.returncode != 0:
-            raise SystemExit(f"Could not download {URL}:\n{run.stderr}")
-    digest = hashlib.sha256(path.read_bytes()).hexdigest()
-    if digest != SHA256:
-        raise SystemExit(f"{path} is not the published file this test was written for (sha256 {digest}).")
-    return path
+    return erb.download_pinned(URL, SHA256, HERE / "pizza.owl")
 
 
 def read_axioms(path: Path):

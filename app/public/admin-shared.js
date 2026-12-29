@@ -162,7 +162,7 @@ window.RulebookAdmin = (function () {
         bad.textContent = e.message;
       }
     };
-    const go = (id) => { location.href = `/?stop=${encodeURIComponent(id)}`; };
+    const go = (id) => { const thing = new URLSearchParams(location.search).get('thing'); location.href = `/?stop=${encodeURIComponent(id)}${thing ? `&thing=${encodeURIComponent(thing)}` : ''}`; };
     add.onclick = async () => {
       let body;
       try { const res = await fetch('/api/views'); body = await res.json(); if (!res.ok) throw new Error(body.error || `/api/views answered ${res.status}`); } catch (e) { console.error(e); body = { available: [], error: e.message }; }
@@ -354,21 +354,81 @@ window.RulebookAdmin = (function () {
     }).join('');
   }
 
-  // Ask HermiT: the ontology as OWL, read by a description-logic reasoner, and its conclusions held against
-  // this page's. The server says it in the rulebook's words; here it is only shown.
-  async function askReasoner({ api, T, box }) {
-    box.className = 'conformance';
-    box.textContent = T('owl-check-running');
-    try {
-      const r = await api('POST', '/api/owl/check');
-      const good = r.ran && r.agree;
-      box.className = 'conformance' + (good ? '' : ' differ');
-      box.innerHTML = `<button type="button" class="x close" data-close-conformance aria-label="${esc(T('bar-close'))}">×</button>` + esc(r.message) +
-        (r.ran ? `<div class="muted">${esc(r.reasoner)}</div>` : '');
-    } catch (e) {
-      box.className = 'conformance differ';
-      box.textContent = e.message;
+  // Ask HermiT: the HermiT validator (/validator/, notes/the-validator.md) as a window over this page, on whatever is picked here (a frame of the page
+  // says erb-select when a thing is picked in it: the stop's picture, the world's graph beside it), or, with nothing picked, on the thing the server opens
+  // it on. Until 2026-12-24 the button asked POST /api/owl/check and printed its one line of text in the tray (owner: "hermit is currently REALLY
+  // underrepresented ... from any page we can click that - and it will validate the conformance details ... with hermit audit trail, and integrated
+  // explainability down to ground truth"). The window is the visualizer's own page in a frame: what it changes it says to this page (erb-changed), which
+  // looks again as for any frame; a thing picked behind it while it is open walks it there. Its head moves it; its cross, Escape or a press beside it shuts it.
+  let pickedHere = null;
+  window.addEventListener('message', (e) => {
+    if (e.origin !== location.origin || e.data?.type !== 'erb-select') return;
+    const frame = document.querySelector('#validator-window iframe');
+    if (frame && e.source === frame.contentWindow) return;                       // (its own walk: the page behind hears of it, the window is not sent back there)
+    pickedHere = e.data.id ? String(e.data.id) : null;
+    if (frame && pickedHere && !document.getElementById('validator-window').hidden) frame.contentWindow?.postMessage({ type: 'erb-validator-thing', id: pickedHere }, location.origin);
+  });
+  function askReasoner({ T, engine = null }) {
+    let win = document.getElementById('validator-window');
+    if (!win) {
+      if (!document.getElementById('validator-window-style')) {
+        const css = document.createElement('style');
+        css.id = 'validator-window-style';
+        css.textContent = `#validator-window { position: fixed; inset: 0; z-index: 900; display: grid; place-items: center; background: rgba(18, 28, 40, .38); }
+#validator-window[hidden] { display: none; }
+#validator-window .vw { position: relative; display: flex; flex-direction: column; width: min(1560px, calc(100vw - 48px)); height: min(960px, calc(100vh - 48px)); border-radius: 16px; overflow: hidden; background: #eef2f6; box-shadow: 0 24px 80px rgba(0, 0, 0, .45); }
+#validator-window .vw-head { display: flex; align-items: center; gap: 12px; flex: none; padding: 8px 10px 8px 16px; background: #1c2a3a; color: #fff; cursor: grab; user-select: none; touch-action: none; font: 600 15px/1.2 Figtree, system-ui, sans-serif; }
+#validator-window .vw-head:active { cursor: grabbing; }
+#validator-window .vw-head b { flex: 1 1 auto; font-family: 'Bricolage Grotesque', Figtree, system-ui, sans-serif; font-size: 17px; }
+#validator-window .vw-head button { font: inherit; color: #fff; cursor: pointer; border: 1px solid rgba(255, 255, 255, .45); border-radius: 9px; background: none; padding: 4px 12px; }
+#validator-window .vw-head button:hover { background: rgba(255, 255, 255, .16); }
+#validator-window .vw-head .vw-close { width: 32px; height: 32px; padding: 0 0 2px; border-radius: 50%; font-size: 20px; line-height: 1; }
+#validator-window iframe { flex: 1 1 auto; width: 100%; min-height: 0; border: 0; display: block; background: #eef2f6; }
+@media (max-width: 700px) { #validator-window .vw { width: 100vw; height: 100vh; border-radius: 0; } }`;
+        document.head.append(css);
+      }
+      win = document.createElement('div');
+      win.id = 'validator-window'; win.hidden = true;
+      win.innerHTML = `<div class="vw" role="dialog" aria-modal="true" aria-label="${esc(T('validator-window-title'))}"><div class="vw-head"><b>${esc(T('validator-window-title'))}</b>` +
+        `<button type="button" class="vw-open">${esc(T('validator-window-open'))}</button><button type="button" class="vw-close" aria-label="${esc(T('validator-window-close'))}" title="${esc(T('validator-window-close'))}">×</button></div>` +
+        `<iframe title="${esc(T('validator-window-title'))}"></iframe></div>`;
+      document.body.append(win);
+      const box = win.querySelector('.vw'), head = win.querySelector('.vw-head'), frame = win.querySelector('iframe');
+      const shut = () => { win.hidden = true; frame.src = 'about:blank'; box.style.transform = ''; document.getElementById('ask-hermit')?.focus?.(); };
+      win.querySelector('.vw-close').addEventListener('click', shut);
+      win.addEventListener('pointerdown', (e) => { if (e.target === win) shut(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !win.hidden) shut(); });
+      // Moved by its head, and kept where it is put until it is shut.
+      let from = null, at = { x: 0, y: 0 };
+      head.addEventListener('pointerdown', (e) => { if (e.button !== 0 || e.target.closest('button')) return; from = { x: e.clientX - at.x, y: e.clientY - at.y }; head.setPointerCapture(e.pointerId); frame.style.pointerEvents = 'none'; });
+      head.addEventListener('pointermove', (e) => { if (!from) return; at = { x: e.clientX - from.x, y: e.clientY - from.y }; box.style.transform = `translate(${at.x}px, ${at.y}px)`; });
+      for (const type of ['pointerup', 'pointercancel']) head.addEventListener(type, () => { from = null; frame.style.pointerEvents = ''; });
+      win.addEventListener('close-window', () => { at = { x: 0, y: 0 }; });
+      // As a view of this world: installed in its row of views when it is not there yet (the + of the row does the same), then gone to, on the thing in the window.
+      win.querySelector('.vw-open').addEventListener('click', async () => {
+        try {
+          const thing = frame.contentWindow?.validator?.thing?.() ?? null;
+          const views = await (await fetch('/api/views')).json();
+          if (!views.views?.some((v) => v.id === 'Validator')) {
+            const res = await fetch('/api/world/edit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ops: [{ op: 'view', id: 'Validator', on: true }] }) });
+            if (!res.ok) throw new Error((await res.json()).error || `/api/world/edit answered ${res.status}`);
+          }
+          location.href = `/?stop=Validator${thing ? `&thing=${encodeURIComponent(thing)}` : ''}`;
+        } catch (e) { console.error(e); win.querySelector('.vw-head b').textContent = e.message; }
+      });
     }
+    const q = new URLSearchParams({ frame: 'window' });
+    if (pickedHere) q.set('thing', pickedHere);
+    if (engine) q.set('backend', engine);
+    // (its head says HermiT is being asked until the page in it has the thing's point of view)
+    const title = win.querySelector('.vw-head b'), frame = win.querySelector('iframe');
+    title.textContent = T('owl-check-running');
+    const ready = (e) => { if (e.origin === location.origin && e.source === frame.contentWindow && e.data?.type === 'erb-validator-ready') { title.textContent = T('validator-window-title'); window.removeEventListener('message', ready); } };
+    window.addEventListener('message', ready);
+    frame.src = `/validator/?${q}`;
+    win.querySelector('.vw').style.transform = ''; win.dispatchEvent(new Event('close-window'));
+    win.hidden = false;
+    win.querySelector('.vw-close').focus();
   }
 
   // Compare the engines on the current facts, and say in the conformance box how they agree.
@@ -481,6 +541,7 @@ window.RulebookAdmin = (function () {
   //   engine: an engine named for this visit. onEngine(id): the page computes on it; if it throws,
   //   the header goes back to the engine before. reload(): the page loads what it shows again.
   //   quiet(): true while the page must not be reloaded under the reader (a drag, an open dialog).
+  //   drawn(): the revision of the rows the page has drawn (a view's rowsAt), for a page that draws the answer of its own change (refresh, below).
   // Returns { ready, engine(), defaultId(), T, say, refresh(), timing(ms) }; ready resolves once
   // the words, the engines and the state have come.
   // Each form's jobs: Excel out and in, LinkML out and in.
@@ -492,7 +553,7 @@ window.RulebookAdmin = (function () {
   // them the row of views. stops: the page is a view: `stop` is the one shown. A page that is no view (the versions, a file,
   // starting an editor, an editor opened on its own) wears the same band and row, with a way back to the view it was opened from.
   const MARK = '<svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="currentColor"/><path d="M9 8h11M9 14h8M9 20h11" stroke="var(--band)" stroke-width="3" stroke-linecap="round"/></svg>';
-  function header({ el, form = 'ontology', engine: asked = null, onEngine = async () => {}, reload = async () => {}, quiet = () => false, stops = null, stop = null }) {
+  function header({ el, form = 'ontology', engine: asked = null, onEngine = async () => {}, reload = async () => {}, quiet = () => false, drawn = null, stops = null, stop = null }) {
     const $ = (id) => document.getElementById(id);
     let texts = {}, engines = [], defaultId = null, engineId = asked, copy = null, savedVersion = null, state = null, shown = '', told = 0, saving = false;
     const T = (key, values) => {
@@ -662,7 +723,14 @@ window.RulebookAdmin = (function () {
       // Inside a stop, the stop's page hears that the rows moved on, and has the pages beside this one look at once.
       if (before && before !== now && FRAME) parent.postMessage({ type: 'erb-changed' }, location.origin);
     }
-    async function refresh() { show(await api('GET', '/api/world-admin/changes')); }
+    // Asked by a page after a change of its own. Somebody else's change can come between that change's answer, which the page has drawn, and this one, which
+    // counts both: taken for drawn, it was on the page only after the next change (the nightly of 484447c: "Donny attends the school" was never shown). A page
+    // that says what it has drawn looks again then, at once, or as soon as it may be drawn again (quiet).
+    async function refresh() {
+      const s = await api('GET', '/api/world-admin/changes');
+      show(s);
+      if (drawn && drawn() < s.revision) { shown = ''; look(); }
+    }
     // The views of the world (the line of views), as GET /api/views says them.
     async function views() { return (await api('GET', '/api/views')).views; }
     // The page and the bar, loaded again.
@@ -691,10 +759,10 @@ window.RulebookAdmin = (function () {
     $('compare').addEventListener('click', () => compareEngines({ api, T, box: $('conformance'), show: 25, url: '/api/conformance' }));
     // The ontology as OWL: a reasoner's reading of it beside this page's, the file itself, and a file taken in.
     if ($('ask-reasoner')) {
-      $('ask-reasoner').addEventListener('click', () => askReasoner({ api, T, box: $('conformance') }));
+      $('ask-reasoner').addEventListener('click', () => { $('more-menu').open = false; askReasoner({ T, engine: engineId }); });
       // HermiT can be asked at any point, on every stop, not only from More or on the OWL stop (owner, 2026-12-19: "Hermit should be included at ANY point
-      // (not just the owl page)"): the same question, from a button on the band, answered in the tray under it.
-      $('ask-hermit')?.addEventListener('click', () => askReasoner({ api, T, box: $('conformance') }));
+      // (not just the owl page)"): the same button on the band. It opens the validator over the page (askReasoner).
+      $('ask-hermit')?.addEventListener('click', () => askReasoner({ T, engine: engineId }));
       // Fetched, then saved: a link the browser follows saves a refusal (JSON) as a file of its own, "ontology.json".
       $('owl-download').addEventListener('click', () => act(async () => {
         $('more-menu').open = false;
@@ -977,8 +1045,10 @@ window.RulebookAdmin = (function () {
       if ($('ask-hermit')) $('ask-hermit').title = T('reasoner-button');
       $('more-heading').textContent = T('bar-more-heading', { form: T(FORM_NAME[form]) });
       $('excel-menu').title = T('bar-excel-heading', { form: T(FORM_NAME[form]) });
-      $('export').textContent = T('admin-export');
-      $('import-text').textContent = T('admin-import');
+      // Every job's control says what it is as soon as the words are in. Its state (running, and for how long) follows from the server one job
+      // after another (`watch` below), so a label drawn only then left the LinkML import's empty for a round trip after the schema's was there.
+      for (const j of Object.values(JOBS)) $(j.text).textContent = T(j.label);
+      $('linkml-data').textContent = T('linkml-data');
       // A form the platform writes on request (the world as tables) has no rulebook editor of its own: no link is drawn for one.
       $('editor').hidden = !f.editor;
       if (f.editor) {
@@ -1083,5 +1153,18 @@ window.RulebookAdmin = (function () {
     });
     return form;
   }
-  return { rowOf, binCell, pin, remember, recall, restoreScroll, reveal, esc, isMeta, line, header, formJobs: FORM_JOBS, showVersion, nameKinds, showConflict, toolList, compareEngines, changeLines, jobs, pullChooser };
+
+  // The explainer opens a mark's card when the pointer comes onto the badge it lays over the mark (enhanceCells). A mark the pointer came to rest on
+  // before that badge was there (the page's explainer not wired yet, on its first look at the world, or a card drawn again under the pointer) heard
+  // nothing, and a pointer that does not move tells it nothing more: its card never opened (the nightly of 9f65ad4, concluded-icons.test 3, where the
+  // pointer rested on a card's icon for 20 s). wire() lays the badges (init or enhanceCells); a mark it wired that the pointer rests on opens its card.
+  function wireMarks(root, wire) {
+    const fresh = [...root.querySelectorAll('[data-er-dag]:not([data-er-enhanced])')];
+    wire();
+    const resting = fresh.findLast((el) => el.dataset.erEnhanced && el.matches(':hover'));
+    if (!resting) return;
+    const [table, field] = resting.dataset.erDag.split('.', 2);
+    window.EffortlessExplainer.openHoverCard(table, field, resting.getBoundingClientRect(), resting.getAttribute('data-er-row'));
+  }
+  return { rowOf, binCell, pin, remember, recall, restoreScroll, reveal, esc, isMeta, line, header, formJobs: FORM_JOBS, showVersion, nameKinds, showConflict, toolList, compareEngines, changeLines, jobs, pullChooser, wireMarks };
 })();

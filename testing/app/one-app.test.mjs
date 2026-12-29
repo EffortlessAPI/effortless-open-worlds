@@ -63,7 +63,7 @@ test('a catalog saved before is read in today\'s words: its pages lose /v1/, and
     { StatementId: 'OntologyEditor|hasPage|/v1/admin.html?frame=editor', Subject: 'OntologyEditor', Property: 'hasPage', ObjectThing: null, ObjectValue: '/v1/admin.html?frame=editor', IsStated: true },
     { StatementId: 'Street|hasPage|/v2/street/', Subject: 'Street', Property: 'hasPage', ObjectThing: null, ObjectValue: '/v2/street/', IsStated: true },
     { StatementId: 'Hosted|hasPage|https://a.example.org/v2/', Subject: 'Hosted', Property: 'hasPage', ObjectThing: null, ObjectValue: 'https://a.example.org/v2/', IsStated: true },
-    { StatementId: 'Otto|hasAddress|/v1/ Main St', Subject: 'Otto', Property: 'hasAddress', ObjectThing: null, ObjectValue: '/v1/ Main St', IsStated: true }] };
+    { StatementId: 'Otto|hasFavoriteColor|/v1/ blue', Subject: 'Otto', Property: 'hasFavoriteColor', ObjectThing: null, ObjectValue: '/v1/ blue', IsStated: true }] };
   const now = upgraded(structuredClone(saved)).Statements;
   assert.deepEqual([now[0].ObjectValue, now[0].StatementId], ['/admin.html?frame=editor', 'OntologyEditor|hasPage|/admin.html?frame=editor']);
   assert.deepEqual([now[1].ObjectValue, now[1].StatementId], ['/street/', 'Street|hasPage|/street/'], 'and /v2/ (2026-12-22)');

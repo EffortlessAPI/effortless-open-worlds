@@ -102,12 +102,19 @@ export function createPeople({ databaseUrl, run, adminRole }) {
     // (owner, 2026-12-20: who an administrator's change to the catalog reaches is everyone).
     async newestOfType(type, { person = null } = {}) {
       const { u, t, v } = await names();
-      return (await rows(`SELECT * FROM (SELECT DISTINCT ON (${v.col.World}) ${houseColumns(v)}, ${v.col.RowsJson} AS rows_json, tw.${t.col.Label} AS world_label, us.${u.col.DisplayName} AS by, us.${u.col.AppUserId} AS owner
+      return (await rows(`SELECT * FROM (SELECT DISTINCT ON (${v.col.World}) ${houseColumns(v)}, ${v.col.RowsJson} AS rows_json, tw.${t.col.Label} AS world_label, tw.${t.col.StartedFrom} AS started_from, us.${u.col.DisplayName} AS by, us.${u.col.AppUserId} AS owner
           FROM ${v.view} JOIN ${t.view} tw ON tw.${t.col.WorldId} = ${v.view}.${v.col.World} JOIN ${u.view} us ON us.${u.col.AppUserId} = tw.${t.col.AppUser}
           WHERE ${v.view}.${v.col.SetAsideAt} IS NULL AND ${person === null ? `us.${u.col.AppRole}` : `tw.${t.col.AppUser}`} = $2
           ORDER BY ${v.col.World}, ${v.view}.${v.col.SavedAt} DESC, ${v.view}.${v.col.Number} DESC) newest
         WHERE (newest.rows_json::jsonb -> 'Graphs' -> 0 ->> 'WorldType') = $1 ORDER BY newest.saved_at DESC, newest.id`, [type, person ?? adminRole]))
-        .map((r) => ({ ...house(r), worldLabel: r.world_label, by: r.by, owner: r.owner }));
+        .map((r) => ({ ...house(r), worldLabel: r.world_label, startedFrom: r.started_from || null, by: r.by, owner: r.owner }));
+    },
+    // The rows a world was begun with: its first version, set aside or not (what the world has changed since is measured from it).
+    async firstOf(world) {
+      const { v } = await names();
+      const found = await rows(`SELECT ${v.col.RowsJson} AS rows FROM ${v.view} WHERE ${v.col.World} = $1 ORDER BY ${v.col.Number} LIMIT 1`, [world]);
+      if (found.length !== 1) throw new Error(`The world ${world} has no version`);
+      return upgraded(JSON.parse(found[0].rows));
     },
     // One version and whose it is; null when there is none.
     async house(key) {

@@ -59,3 +59,34 @@ same evening, then CLEARED by the Fair page: below).
   generated runtime as FORMULA_NOW). `node --test testing/app/witness-clock.test.mjs`.
 - `node --test testing/app/world-clock.test.mjs` (three engines at one clock, stopped, wound, sped; `derive`; the town file; Discuss),
   `testing/app/fair-heights.test.mjs` (the timed ride).
+
+## A moment is a time of day in every list (2026-12-25)
+
+Found by the frame-by-frame review of the films: the cards, the pictures and the world's clock wrote a moment on a 12-hour clock, and the lists wrote it as
+stored ("is due at 2026-12-21T17:30:00+00:00"): the words under a picture (`street/widgets/notes.js`), the lists of the counts (`street/scene/factsbar.js`)
+and the lists and lines beside the graph (`graph.js`: the stated list, the concluded values, the line under whoever is picked). Each now writes a value
+through `valueWords` of `app/public/time-words.js` (the graph through its own `timeOfDay`, the same module): a kind of fact whose Datatype is `xsd:dateTime`
+is said as `momentWords` says it, anything else as the world spells it. What a list takes back is still the value as the page read it (`f.value`), never
+the words. Not done: a working's seconds (PLAN.md). Test: `moments-as-a-person-reads-them`.
+
+## The clock's box, copied and pasted, and a card's calendar (2026-12-27)
+
+Owner, 2026-12-27, of two screenshots: "The time window needs to be better designed. We need to be able to set the time. But also copy/paste that time. The
+speed should be a slider rather than a series of buttons. And all of the wrapping is kind of distracting at this point. That date time entry clearly knows
+it's a date - but has no date helper capabilities."
+
+- **The box of the world's clock** (`app/public/world-clock.js`, looks in `stops.css`): the time and its day are text a person can select, beside Copy,
+  which copies the shown instant as ISO-8601 to the second (`2026-12-25T18:05:18Z`). Speed is a slider whose stops are the speeds offered (1, 2, 5, 10 and
+  60, the `SPEEDS` the buttons had), said as it moves and set when it is let go (the clock op's `speed`, running, as the buttons did); a speed set elsewhere
+  stands at the nearest stop by ratio and is said with one decimal. Stop and Run is a button beside it. The six wind steps are one line. "Set to" is a field
+  a time is pasted or typed into, read by `readInstant` of `time-words.js` (ISO, or "6:05:18 PM 2026-12-25" as the box shows it and a person selects it),
+  set on Enter or Set; what cannot be read is said (`clock-unreadable`) and nothing is set. The browser's date and time chooser is behind a calendar beside
+  the field and writes what it chooses into it. Nothing wraps at the band's width or 360 px wide. Words: PageTexts `clock-copy`, `clock-copied`,
+  `clock-paste`, `clock-pick`, `clock-unreadable` and their titles. Test: `world-clock-panel.test.mjs` (`world-clock-speeds.test.mjs` now moves the slider).
+- **A moment on a card has a calendar** (`graph.js`, the card's box of a kind of fact whose Datatype is `xsd:dateTime`), under the box before the time as a
+  person reads it (beside it, it took the width a whole date and time needs: `card-values-readable.test.mjs`). It opens the browser's chooser at the box's
+  time (UTC); what is chosen is written in the box at once in the shape the box held (`fromPicker`: the zone it had when it was UTC's, none when it
+  had none) and stated as a typed value is, once, when the chooser is left or Enter is pressed in it. While the chooser has the caret the card is not
+  drawn again (`fillPop` waits, as for a list), so it stays open while the clock runs. The box still takes a typed or pasted value; the time under it is
+  as before. Word: WorldTexts `card-pick-moment`. Test: `card-moment-picker.test.mjs`. A browser's chooser is a window no test drives: the test records
+  that the calendar opened it and chooses in the box behind it.

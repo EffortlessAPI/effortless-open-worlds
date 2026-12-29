@@ -9,16 +9,19 @@
 //   node testing/run-all.mjs                      every test file
 //   node testing/run-all.mjs street garage        only files whose path contains one of these words
 //   node testing/run-all.mjs --under 30           only files that took at most 30 s the last time they were timed (the quick ones)
+//   node testing/run-all.mjs --over 30            only files that took more than 30 s, and files in no record (the complement of --under: the nightly run)
 //   node testing/run-all.mjs --red                only files that were red in the last record
 //   node testing/run-all.mjs --unrecorded         only files that are in no record yet (a test written since the last recording)
 //   node testing/run-all.mjs --record             also write testing/test-record.json (committed: what is green, and each file's time)
 //
-// A file is red when `node --test` exits non-zero or runs past its limit (TEST_LIMIT_SECONDS, 20 minutes unless said).
+// A file is red when `node --test` exits non-zero, runs past its limit (TEST_LIMIT_SECONDS, 20 minutes unless said), or when all
+// its tests were skipped or todo (run-verdict.mjs).
 // Each file's output is kept in testing/.run-all/<file>.log (git-ignored). Exit 1 when any file is red.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { verdict } from './run-verdict.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.dirname(HERE);
@@ -29,7 +32,7 @@ const LIMIT = Number(process.env.TEST_LIMIT_SECONDS || 1200) * 1000;
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
 const valueOf = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
-const words = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--under');
+const words = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--under' && args[i - 1] !== '--over');
 
 function testFiles(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -45,6 +48,11 @@ if (words.length) files = files.filter((f) => words.some((w) => f.includes(w)));
 if (flag('--under')) {
   const most = Number(valueOf('--under'));
   files = files.filter((f) => record.files[f] && record.files[f].seconds <= most);
+}
+// The complement of --under, so the two together run every file once: a file in no record has no time, and is in this set.
+if (flag('--over')) {
+  const most = Number(valueOf('--over'));
+  files = files.filter((f) => !record.files[f] || record.files[f].seconds > most);
 }
 if (flag('--red')) files = files.filter((f) => record.files[f] && !record.files[f].green);
 if (flag('--unrecorded')) files = files.filter((f) => !record.files[f]);
@@ -69,9 +77,8 @@ function run(file) {
       clearTimeout(timer);
       out.end();
       const text = fs.readFileSync(log, 'utf8');
-      const count = (name) => Number(new RegExp(`^# ${name} (\\d+)`, 'm').exec(text)?.[1] ?? 0);
-      resolve({ green: code === 0 && !late, seconds: Math.round((Date.now() - started) / 1000), pass: count('pass'), fail: count('fail'),
-        skipped: count('skipped') + count('todo'), ...(late ? { why: `past ${LIMIT / 1000} s` } : {}) });
+      const { green, pass, fail, skipped, why } = verdict({ code, late, limitSeconds: LIMIT / 1000, text });
+      resolve({ green, seconds: Math.round((Date.now() - started) / 1000), pass, fail, skipped, ...(why ? { why } : {}) });
     });
   });
 }

@@ -161,6 +161,83 @@ effortless-open-worlds-shapes:DisjointChecks_ObjectLabel a sh:NodeShape ;
             }
         """ ;
     ] .
+effortless-open-worlds-shapes:DisjointChecks_SecondObjectLabel a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds:DisjointChecks ;
+    sh:order 2 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_DisjointChecks_SecondObjectLabel" ;
+        sh:construct """
+            PREFIX effortless-open-worlds: <https://example.org/effortless-open-worlds#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds:secondObjectLabel ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds:DisjointChecks .
+                OPTIONAL { $this effortless-open-worlds:second ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds:Statements . OPTIONAL { ?j1 effortless-open-worlds:objectLabel ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-shapes:DisjointChecks_FirstProperty a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds:DisjointChecks ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_DisjointChecks_FirstProperty" ;
+        sh:construct """
+            PREFIX effortless-open-worlds: <https://example.org/effortless-open-worlds#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds:firstProperty ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds:DisjointChecks .
+                OPTIONAL { $this effortless-open-worlds:first ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds:Statements . OPTIONAL { ?j1 effortless-open-worlds:property ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-shapes:DisjointChecks_SecondProperty a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds:DisjointChecks ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_DisjointChecks_SecondProperty" ;
+        sh:construct """
+            PREFIX effortless-open-worlds: <https://example.org/effortless-open-worlds#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds:secondProperty ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds:DisjointChecks .
+                OPTIONAL { $this effortless-open-worlds:second ?j0 . OPTIONAL { ?j0 erb:key ?j2_of . } BIND(COALESCE(?j2_of, STR(?j0)) AS ?j2) ?j1 erb:key ?j2 ; a effortless-open-worlds:Statements . OPTIONAL { ?j1 effortless-open-worlds:property ?j3 . } }
+                BIND(?j3 AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-shapes:DisjointChecks_IsAboutClasses a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds:DisjointChecks ;
+    sh:order 2 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_DisjointChecks_IsAboutClasses" ;
+        sh:construct """
+            PREFIX effortless-open-worlds: <https://example.org/effortless-open-worlds#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            CONSTRUCT {
+                $this effortless-open-worlds:isAboutClasses ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds:DisjointChecks .
+    OPTIONAL { $this effortless-open-worlds:firstProperty ?first_property . OPTIONAL { ?first_property erb:key ?first_property__key . } }
+    OPTIONAL { $this effortless-open-worlds:secondProperty ?second_property . OPTIONAL { ?second_property erb:key ?second_property__key . } }
+                BIND((COALESCE((COALESCE(?first_property__key, COALESCE(IF(isIRI(?first_property), REPLACE(STR(?first_property), "^.*[#/]", ""), STR(?first_property)), "")) != ""), false) && COALESCE((COALESCE(?first_property__key, COALESCE(IF(isIRI(?first_property), REPLACE(STR(?first_property), "^.*[#/]", ""), STR(?first_property)), "")) = COALESCE(?second_property__key, COALESCE(IF(isIRI(?second_property), REPLACE(STR(?second_property), "^.*[#/]", ""), STR(?second_property)), ""))), false)) AS ?_result)
+            }
+        """ ;
+    ] .
 effortless-open-worlds-shapes:DisjointChecks_ViolationUnit a sh:NodeShape ;
     sh:targetClass effortless-open-worlds:DisjointChecks ;
     sh:order 17 ;
@@ -195,10 +272,12 @@ effortless-open-worlds-shapes:DisjointChecks_AlarmText a sh:NodeShape ;
             }
             WHERE {
     $this a effortless-open-worlds:DisjointChecks .
+    OPTIONAL { $this effortless-open-worlds:isAboutClasses ?is_about_classes . }
     OPTIONAL { $this effortless-open-worlds:objectLabel ?object_label . OPTIONAL { ?object_label erb:key ?object_label__key . } }
+    OPTIONAL { $this effortless-open-worlds:secondObjectLabel ?second_object_label . OPTIONAL { ?second_object_label erb:key ?second_object_label__key . } }
     OPTIONAL { $this effortless-open-worlds:subjectLabel ?subject_label . OPTIONAL { ?subject_label erb:key ?subject_label__key . } }
     OPTIONAL { $this effortless-open-worlds:violationUnit ?violation_unit . }
-                BIND(IF(COALESCE((COALESCE(?violation_unit, 0) = 1), false), CONCAT("Contradiction found. ", COALESCE(COALESCE(?subject_label__key, IF(isIRI(?subject_label), REPLACE(STR(?subject_label), "^.*[#/]", ""), STR(?subject_label))), ""), " is recorded as both parent and spouse of ", COALESCE(COALESCE(?object_label__key, IF(isIRI(?object_label), REPLACE(STR(?object_label), "^.*[#/]", ""), STR(?object_label))), ""), ". Check those facts and the selected disjoint rule."), "") AS ?_result)
+                BIND(IF(COALESCE((COALESCE(?violation_unit, 0) = 1), false), IF(COALESCE(?is_about_classes, false), CONCAT("Contradiction found. ", COALESCE(COALESCE(?subject_label__key, IF(isIRI(?subject_label), REPLACE(STR(?subject_label), "^.*[#/]", ""), STR(?subject_label))), ""), " is recorded as both ", COALESCE(COALESCE(?object_label__key, IF(isIRI(?object_label), REPLACE(STR(?object_label), "^.*[#/]", ""), STR(?object_label))), ""), " and ", COALESCE(COALESCE(?second_object_label__key, IF(isIRI(?second_object_label), REPLACE(STR(?second_object_label), "^.*[#/]", ""), STR(?second_object_label))), ""), ", which are disjoint. Check those facts and the selected disjoint rule."), CONCAT("Contradiction found. ", COALESCE(COALESCE(?subject_label__key, IF(isIRI(?subject_label), REPLACE(STR(?subject_label), "^.*[#/]", ""), STR(?subject_label))), ""), " is recorded as both parent and spouse of ", COALESCE(COALESCE(?object_label__key, IF(isIRI(?object_label), REPLACE(STR(?object_label), "^.*[#/]", ""), STR(?object_label))), ""), ". Check those facts and the selected disjoint rule.")), "") AS ?_result)
             }
         """ ;
     ] .
@@ -1506,6 +1585,54 @@ effortless-open-worlds-shapes:Graphs_MaxSortOrder a sh:NodeShape ;
             }
         """ ;
     ] .
+effortless-open-worlds-shapes:Graphs_MaxHouseNumber a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds:Graphs ;
+    sh:order 6 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Graphs_MaxHouseNumber" ;
+        sh:construct """
+            PREFIX effortless-open-worlds: <https://example.org/effortless-open-worlds#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-open-worlds:maxHouseNumber ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds:Graphs .
+                OPTIONAL {
+                    SELECT $this (MAX(?cval) AS ?_agg1) WHERE {
+                        SELECT $this ?child (MAX(?sumval) AS ?cval) WHERE {
+                        $this a effortless-open-worlds:Graphs .
+                    ?child a effortless-open-worlds:Statements .
+                    ?child effortless-open-worlds:graph $this .
+                    OPTIONAL { ?child effortless-open-worlds:houseNumberValue ?sumraw . }
+                    BIND(xsd:double(STR(?sumraw)) AS ?sumval)
+                    FILTER(BOUND(?sumval))
+                        } GROUP BY $this ?child
+                    } GROUP BY $this
+                }
+                BIND(?_agg1 AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-shapes:Graphs_NextHouseNumber a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds:Graphs ;
+    sh:order 7 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Graphs_NextHouseNumber" ;
+        sh:construct """
+            PREFIX effortless-open-worlds: <https://example.org/effortless-open-worlds#>
+            CONSTRUCT {
+                $this effortless-open-worlds:nextHouseNumber ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds:Graphs .
+    OPTIONAL { $this effortless-open-worlds:maxHouseNumber ?max_house_number . }
+                BIND(ROUND((IF(COALESCE((COALESCE(?max_house_number, 0) > 100), false), ?max_house_number, 100) + 1)) AS ?_result)
+            }
+        """ ;
+    ] .
 effortless-open-worlds-shapes:Graphs_NextCandidateSortOrder a sh:NodeShape ;
     sh:targetClass effortless-open-worlds:Graphs ;
     sh:order 2 ;
@@ -1681,6 +1808,35 @@ effortless-open-worlds-shapes:Properties_Name a sh:NodeShape ;
     $this a effortless-open-worlds:Properties .
     OPTIONAL { $this effortless-open-worlds:label ?label . }
                 BIND(?label AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-shapes:Properties_CountOfStatedFacts a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds:Properties ;
+    sh:order 6 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Properties_CountOfStatedFacts" ;
+        sh:construct """
+            PREFIX effortless-open-worlds: <https://example.org/effortless-open-worlds#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-open-worlds:countOfStatedFacts ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds:Properties .
+                OPTIONAL {
+                    SELECT $this (SUM(?cval) AS ?_agg1) WHERE {
+                        SELECT $this ?child (MAX(?sumval) AS ?cval) WHERE {
+                        $this a effortless-open-worlds:Properties .
+                    ?child a effortless-open-worlds:Statements .
+                    ?child effortless-open-worlds:property $this .
+                    OPTIONAL { ?child effortless-open-worlds:onRecordUnit ?sumraw . }
+                    BIND(IF(BOUND(?sumraw), xsd:double(STR(?sumraw)), 0.0) AS ?sumval)
+                        } GROUP BY $this ?child
+                    } GROUP BY $this
+                }
+                BIND(COALESCE(?_agg1, 0) AS ?_result)
             }
         """ ;
     ] .
@@ -2377,6 +2533,43 @@ effortless-open-worlds-shapes:Statements_IsInEffect a sh:NodeShape ;
             }
         """ ;
     ] .
+effortless-open-worlds-shapes:Statements_IsOnRecord a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds:Statements ;
+    sh:order 4 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Statements_IsOnRecord" ;
+        sh:construct """
+            PREFIX effortless-open-worlds: <https://example.org/effortless-open-worlds#>
+            CONSTRUCT {
+                $this effortless-open-worlds:isOnRecord ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds:Statements .
+    OPTIONAL { $this effortless-open-worlds:isInEffectWhenStated ?is_in_effect_when_stated . }
+    OPTIONAL { $this effortless-open-worlds:isStated ?is_stated . }
+                BIND((COALESCE(?is_stated, false) && COALESCE(?is_in_effect_when_stated, false)) AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-shapes:Statements_OnRecordUnit a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds:Statements ;
+    sh:order 5 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Statements_OnRecordUnit" ;
+        sh:construct """
+            PREFIX effortless-open-worlds: <https://example.org/effortless-open-worlds#>
+            CONSTRUCT {
+                $this effortless-open-worlds:onRecordUnit ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds:Statements .
+    OPTIONAL { $this effortless-open-worlds:isOnRecord ?is_on_record . }
+                BIND(ROUND(IF(COALESCE(?is_on_record, false), 1, 0)) AS ?_result)
+            }
+        """ ;
+    ] .
 effortless-open-worlds-shapes:Statements_ListedUnit a sh:NodeShape ;
     sh:targetClass effortless-open-worlds:Statements ;
     sh:order 1 ;
@@ -2749,6 +2942,28 @@ effortless-open-worlds-shapes:Statements_PlaceUnit a sh:NodeShape ;
     OPTIONAL { $this effortless-open-worlds:holds ?holds . }
     OPTIONAL { $this effortless-open-worlds:property ?property . OPTIONAL { ?property erb:key ?property__key . } }
                 BIND(ROUND(IF(COALESCE((COALESCE(?holds, false) && COALESCE((COALESCE(?property__key, COALESCE(IF(isIRI(?property), REPLACE(STR(?property), "^.*[#/]", ""), STR(?property)), "")) = "attends"), false)), false), 1, 0)) AS ?_result)
+            }
+        """ ;
+    ] .
+effortless-open-worlds-shapes:Statements_HouseNumberValue a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds:Statements ;
+    sh:order 5 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Statements_HouseNumberValue" ;
+        sh:construct """
+            PREFIX effortless-open-worlds: <https://example.org/effortless-open-worlds#>
+            PREFIX erb: <https://effortlessapi.com/ns/erb#>
+            PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+            CONSTRUCT {
+                $this effortless-open-worlds:houseNumberValue ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds:Statements .
+    OPTIONAL { $this effortless-open-worlds:inEffectUnit ?in_effect_unit . }
+    OPTIONAL { $this effortless-open-worlds:objectValue ?object_value . }
+    OPTIONAL { $this effortless-open-worlds:property ?property . OPTIONAL { ?property erb:key ?property__key . } }
+                BIND(ROUND(IF(COALESCE((COALESCE((COALESCE(?property__key, COALESCE(IF(isIRI(?property), REPLACE(STR(?property), "^.*[#/]", ""), STR(?property)), "")) = "houseNumber"), false) && COALESCE((COALESCE(?in_effect_unit, 0) = 1), false)), false), xsd:decimal(STR(?object_value)), 0)) AS ?_result)
             }
         """ ;
     ] .
@@ -3791,4 +4006,4 @@ effortless-open-worlds-shapes:WorldsCardinality a sh:NodeShape ;
     sh:targetClass effortless-open-worlds:Worlds ;
     sh:property [ sh:path effortless-open-worlds:appUser ; sh:maxCount 1 ] .
 
-# Generated 172 SHACL rules
+# Generated 182 SHACL rules

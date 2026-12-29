@@ -42,6 +42,9 @@
         "BigSchoolIsOn": "https://example.org/effortless-open-worlds#bigSchoolIsOn",
         "BigSchoolStudentIsOn": "https://example.org/effortless-open-worlds#bigSchoolStudentIsOn",
         "EmptyBuildingIsOn": "https://example.org/effortless-open-worlds#emptyBuildingIsOn",
+        "HasNoHomeStatedIsOn": "https://example.org/effortless-open-worlds#hasNoHomeStatedIsOn",
+        "NotAParentIsOn": "https://example.org/effortless-open-worlds#notAParentIsOn",
+        "ChildAtHomeIsOn": "https://example.org/effortless-open-worlds#childAtHomeIsOn",
         "StreetFriendsPlayIsOn": "https://example.org/effortless-open-worlds#streetFriendsPlayIsOn",
         "StreetJugglerIsOn": "https://example.org/effortless-open-worlds#streetJugglerIsOn",
         "StreetSiblingFightsIsOn": "https://example.org/effortless-open-worlds#streetSiblingFightsIsOn",
@@ -74,6 +77,8 @@
         "MaxListedSortOrder": "https://example.org/effortless-open-worlds#maxListedSortOrder",
         "NextListedSortOrder": "https://example.org/effortless-open-worlds#nextListedSortOrder",
         "MaxSortOrder": "https://example.org/effortless-open-worlds#maxSortOrder",
+        "MaxHouseNumber": "https://example.org/effortless-open-worlds#maxHouseNumber",
+        "NextHouseNumber": "https://example.org/effortless-open-worlds#nextHouseNumber",
         "NextCandidateSortOrder": "https://example.org/effortless-open-worlds#nextCandidateSortOrder"
       }
     },
@@ -120,6 +125,7 @@
         "IsCarried": "https://example.org/effortless-open-worlds#isCarried",
         "IsOutOfOntology": "https://example.org/effortless-open-worlds#isOutOfOntology",
         "Badge": "https://example.org/effortless-open-worlds#badge",
+        "ClosedProperties": "https://example.org/effortless-open-worlds#closedProperties",
         "PortraitName": "https://example.org/effortless-open-worlds#portraitName",
         "PortraitPage": "https://example.org/effortless-open-worlds#portraitPage",
         "PortraitImage": "https://example.org/effortless-open-worlds#portraitImage",
@@ -183,7 +189,8 @@
         "RecordOrder": "https://example.org/effortless-open-worlds#recordOrder",
         "ValueFormula": "https://example.org/effortless-open-worlds#valueFormula",
         "IsAWorking": "https://example.org/effortless-open-worlds#isAWorking",
-        "Name": "https://example.org/effortless-open-worlds#name"
+        "Name": "https://example.org/effortless-open-worlds#name",
+        "CountOfStatedFacts": "https://example.org/effortless-open-worlds#countOfStatedFacts"
       }
     },
     "PropertyAxioms": {
@@ -196,6 +203,7 @@
         "First": "https://example.org/effortless-open-worlds#first",
         "Second": "https://example.org/effortless-open-worlds#second",
         "Through": "https://example.org/effortless-open-worlds#through",
+        "From": "https://example.org/effortless-open-worlds#from",
         "IsCarried": "https://example.org/effortless-open-worlds#isCarried",
         "Name": "https://example.org/effortless-open-worlds#name"
       }
@@ -221,6 +229,8 @@
         "CompareOp": "https://example.org/effortless-open-worlds#compareOp",
         "CompareToValue": "https://example.org/effortless-open-worlds#compareToValue",
         "NotIn": "https://example.org/effortless-open-worlds#notIn",
+        "UnionOf": "https://example.org/effortless-open-worlds#unionOf",
+        "AllValuesFrom": "https://example.org/effortless-open-worlds#allValuesFrom",
         "SwitchField": "https://example.org/effortless-open-worlds#switchField",
         "Badge": "https://example.org/effortless-open-worlds#badge",
         "PickGroup": "https://example.org/effortless-open-worlds#pickGroup",
@@ -290,6 +300,8 @@
         "LatestSiblingActivationSeq": "https://example.org/effortless-open-worlds#latestSiblingActivationSeq",
         "IsInEffectWhenStated": "https://example.org/effortless-open-worlds#isInEffectWhenStated",
         "IsInEffect": "https://example.org/effortless-open-worlds#isInEffect",
+        "IsOnRecord": "https://example.org/effortless-open-worlds#isOnRecord",
+        "OnRecordUnit": "https://example.org/effortless-open-worlds#onRecordUnit",
         "ListedUnit": "https://example.org/effortless-open-worlds#listedUnit",
         "InEffectUnit": "https://example.org/effortless-open-worlds#inEffectUnit",
         "ListedOffUnit": "https://example.org/effortless-open-worlds#listedOffUnit",
@@ -308,6 +320,7 @@
         "ParentUnit": "https://example.org/effortless-open-worlds#parentUnit",
         "GrandparentUnit": "https://example.org/effortless-open-worlds#grandparentUnit",
         "PlaceUnit": "https://example.org/effortless-open-worlds#placeUnit",
+        "HouseNumberValue": "https://example.org/effortless-open-worlds#houseNumberValue",
         "FirstRoundOneOrderKey": "https://example.org/effortless-open-worlds#firstRoundOneOrderKey",
         "SnapPosition": "https://example.org/effortless-open-worlds#snapPosition",
         "FirstFiredOrderKey": "https://example.org/effortless-open-worlds#firstFiredOrderKey",
@@ -391,6 +404,10 @@
         "SecondHolds": "https://example.org/effortless-open-worlds#secondHolds",
         "SubjectLabel": "https://example.org/effortless-open-worlds#subjectLabel",
         "ObjectLabel": "https://example.org/effortless-open-worlds#objectLabel",
+        "SecondObjectLabel": "https://example.org/effortless-open-worlds#secondObjectLabel",
+        "FirstProperty": "https://example.org/effortless-open-worlds#firstProperty",
+        "SecondProperty": "https://example.org/effortless-open-worlds#secondProperty",
+        "IsAboutClasses": "https://example.org/effortless-open-worlds#isAboutClasses",
         "ViolationUnit": "https://example.org/effortless-open-worlds#violationUnit",
         "AlarmText": "https://example.org/effortless-open-worlds#alarmText",
         "Name": "https://example.org/effortless-open-worlds#name"
@@ -996,9 +1013,9 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 172,
-    "fromAbsence": 95,
-    "neverFromAbsence": 77,
+    "derivedFields": 182,
+    "fromAbsence": 102,
+    "neverFromAbsence": 80,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "DisjointChecks",
       "Firings",
@@ -1011,6 +1028,7 @@
         "field": "AlarmText",
         "restsOn": [],
         "inherits": [
+          "DisjointChecks.IsAboutClasses",
           "DisjointChecks.ViolationUnit"
         ]
       },
@@ -1021,6 +1039,17 @@
         "inherits": [
           "Statements.Holds"
         ]
+      },
+      {
+        "table": "DisjointChecks",
+        "field": "IsAboutClasses",
+        "restsOn": [
+          {
+            "kind": "blank",
+            "of": "DisjointChecks.FirstProperty"
+          }
+        ],
+        "inherits": []
       },
       {
         "table": "DisjointChecks",
@@ -1415,6 +1444,20 @@
       },
       {
         "table": "Graphs",
+        "field": "MaxHouseNumber",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Statements",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "Statements.HouseNumberValue"
+        ]
+      },
+      {
+        "table": "Graphs",
         "field": "MaxListedSortOrder",
         "restsOn": [
           {
@@ -1469,10 +1512,32 @@
       },
       {
         "table": "Graphs",
+        "field": "NextHouseNumber",
+        "restsOn": [],
+        "inherits": [
+          "Graphs.MaxHouseNumber"
+        ]
+      },
+      {
+        "table": "Graphs",
         "field": "NextListedSortOrder",
         "restsOn": [],
         "inherits": [
           "Graphs.MaxListedSortOrder"
+        ]
+      },
+      {
+        "table": "Properties",
+        "field": "CountOfStatedFacts",
+        "restsOn": [
+          {
+            "kind": "rollup",
+            "over": "Statements",
+            "declaredComplete": false
+          }
+        ],
+        "inherits": [
+          "Statements.OnRecordUnit"
         ]
       },
       {
@@ -1676,6 +1741,14 @@
       },
       {
         "table": "Statements",
+        "field": "HouseNumberValue",
+        "restsOn": [],
+        "inherits": [
+          "Statements.InEffectUnit"
+        ]
+      },
+      {
+        "table": "Statements",
         "field": "InEffectUnit",
         "restsOn": [],
         "inherits": [
@@ -1734,6 +1807,14 @@
         "inherits": [
           "Statements.ListedOffUnit",
           "Statements.NextFactSortOrder"
+        ]
+      },
+      {
+        "table": "Statements",
+        "field": "IsOnRecord",
+        "restsOn": [],
+        "inherits": [
+          "Statements.IsInEffectWhenStated"
         ]
       },
       {
@@ -1813,6 +1894,14 @@
         "restsOn": [],
         "inherits": [
           "Things.NodeKind"
+        ]
+      },
+      {
+        "table": "Statements",
+        "field": "OnRecordUnit",
+        "restsOn": [],
+        "inherits": [
+          "Statements.IsOnRecord"
         ]
       },
       {

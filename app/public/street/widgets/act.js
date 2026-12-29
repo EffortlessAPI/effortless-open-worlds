@@ -3,6 +3,8 @@
 import { mk, why } from '../scene/svg.js';
 
 let S;
+// Why they juggle: the world says they are a Juggler (its class), in the world's words.
+const jugglingWhy = (el, q) => why(el, S.words('street-juggle-head'), S.words('street-juggle-lead'), { facts: [S.classWords(S.term('Act', 'juggler'))], rows: [{ id: q.id }] });
 
 function buildActor(g, q) {
         const clown = mk('g', { class: 'clown', display: 'none' }, g);
@@ -11,10 +13,10 @@ function buildActor(g, q) {
         mk('polygon', { points: '-4.6,-34 4.6,-34 3,-40 -3,-40', fill: '#ffd84a' }, clown);
         mk('ellipse', { cx: 0, cy: -13, rx: 13, ry: 3.4, fill: '#4b32c3', stroke: '#1c2a3a', 'stroke-width': 1.2 }, clown);
         mk('circle', { cx: 0, cy: -47, r: 4.6, fill: '#ffd84a', stroke: '#1c2a3a', 'stroke-width': 1.2 }, clown);
-        why(clown, 'Juggling', 'In the afternoon they juggle beside the park in a clown hat, and ignore their friends.', { facts: ['is juggler: true'], rows: [{ id: q.id }] });
+        jugglingWhy(clown, q);
         const balls = mk('g', { class: 'balls', display: 'none' }, g);
         for (const fill of ['#e53935', '#3b8ee8', '#46b36b']) mk('circle', { r: 4.2, fill, stroke: '#1c2a3a', 'stroke-width': 1.2 }, balls);
-        why(balls, 'Juggling', 'In the afternoon they juggle beside the park in a clown hat, and ignore their friends.', { facts: ['is juggler: true'], rows: [{ id: q.id }] });
+        jugglingWhy(balls, q);
 }
 
 function syncActor(q, p) {
@@ -27,7 +29,7 @@ function syncActor(q, p) {
         mk('circle', { cx: 5, cy: 3.4, r: 3.9, fill: '#3b8ee8', stroke: '#1c2a3a', 'stroke-width': 0.9 }, b);
         mk('circle', { cx: 0, cy: -4.4, r: 3.9, fill: '#46b36b', stroke: '#1c2a3a', 'stroke-width': 0.9 }, b);
       } else if (!q.juggler && jug) jug.remove();
-      { const t = p.g.querySelector('.juggle-badge'); if (t) why(t, 'Juggling', 'In the afternoon they juggle beside the park in a clown hat, and ignore their friends.', { facts: ['is juggler: true'], rows: [{ id: q.id }] }); }
+      { const t = p.g.querySelector('.juggle-badge'); if (t) jugglingWhy(t, q); }
 }
 
 // The juggler, once there: a clown hat on, and three balls going round over their hands.

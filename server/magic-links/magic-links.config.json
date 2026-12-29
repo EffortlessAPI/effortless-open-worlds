@@ -14,7 +14,7 @@
   "sessionHours": "720",
   "claims": "",
   "protect": "/api",
-  "publicPaths": "/api/health,/api/join",
+  "publicPaths": "/api/health,/api/join,/api/copies/model",
   "cookieName": "ml_session",
   "tenantId": "13c8b3bf-e0ee-4847-97b5-5c63a0f65581",
   "magicLinkBaseUrl": "https://magiclink.effortlessapi.com"

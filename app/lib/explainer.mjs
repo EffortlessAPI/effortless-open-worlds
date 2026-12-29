@@ -2,7 +2,8 @@
 // Reads go to the engine (computed values) or the workspace (stored values);
 // writes go to the workspace. No rule lives here: a conclusion, card, alert,
 // count, button state or next number is always a field some engine computed.
-import { syncCandidates, stepByStepOf } from './candidates.mjs';
+import { syncCandidates, stepByStepOf, withoutRuleApplications } from './candidates.mjs';
+import { readerWithout } from './engines.mjs';
 
 const snake = (name) => name.replace(/([a-z0-9])([A-Z])/g, '$1_$2').toLowerCase();
 const snakeRow = (row) => Object.fromEntries(Object.entries(row).map(([k, v]) => [snake(k), v]));
@@ -102,8 +103,10 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
   // The numbers the next write needs, read once before anything changes. groups: each statement's
   // SubjectPropertyKey, whether its property keeps one current value, and IsInEffectWhenStated.
   async function nextNumbers(engine) {
-    const [g] = await engine.read('Graphs', ['NextActivationSeq', 'NextListedSortOrder', 'NextCandidateSortOrder']);
-    const groups = new Map((await engine.read('Statements', ['StatementId', 'SubjectPropertyKey', 'PropertyHasOneCurrentValue', 'IsInEffectWhenStated'])).map((r) => [r.StatementId, r]));
+    // (read from the rows without their rule applications and checks, where the engine computes a copy by its rows: none of these fields reads a round of reasoning)
+    const reading = await readerWithout(engine, ws, withoutRuleApplications);
+    const [g] = await reading.read('Graphs', ['NextActivationSeq', 'NextListedSortOrder', 'NextCandidateSortOrder']);
+    const groups = new Map((await reading.read('Statements', ['StatementId', 'SubjectPropertyKey', 'PropertyHasOneCurrentValue', 'IsInEffectWhenStated'])).map((r) => [r.StatementId, r]));
     return { seq: g.NextActivationSeq, listed: g.NextListedSortOrder, candidate: g.NextCandidateSortOrder, groups };
   }
   const listedRow = (id) => {
@@ -209,10 +212,11 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
 
   // A thing by the name a reader typed; a new name becomes a new individual,
   // with a portrait when the name is one a portrait answers to.
-  function thingNamed(label) {
+  // (an id begins with a letter, as every form of the world needs: a name that begins with a digit, "104 Main St", is given `lead` in front of it)
+  function thingNamed(label, lead = 'Thing') {
     const found = ws.rows('Things').find((thing) => thing.Label === label);
     if (found) return { thing: found, created: false };
-    const base = label.replace(/[^A-Za-z0-9]+/g, '') || 'Thing';
+    const letters = label.replace(/[^A-Za-z0-9]+/g, ''), base = !letters ? 'Thing' : /^[A-Za-z]/.test(letters) ? letters : `${lead}${letters}`;
     let id = base;
     for (let n = 2; ws.get('Things', id); n++) id = `${base}-${n}`;
     const alias = ws.get('PortraitAliases', label.toLowerCase().split(/\s+/).filter(Boolean).join(' '));
@@ -322,6 +326,8 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
         ws.insert('Statements', { StatementId: id, Graph: ws.rows('Graphs')[0].GraphId, Subject: subjectId, Property: prop.PropertyId,
           ObjectThing: objectId ?? null, ObjectValue: objectId == null ? value : null, IsListed: false, IsBuiltIn: false, IsDetail: false,
           IsStated: false, ActivationSeq: 0, SortOrder: next.candidate++ });
+        // (listed before the rows are made level: a fact that a stated fact rules out, a house as somebody's ancestor, is a row only while somebody says it)
+        addToList(id, next);
         const more = syncCandidates(ws, next.candidate);          // and the ways a rule can read this fact
         next.candidate = more.nextSortOrder;
         candidates = { added: candidates.added + more.added + 1, removed: candidates.removed + more.removed };

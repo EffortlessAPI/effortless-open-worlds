@@ -1,0 +1,364 @@
+{
+  "format": "effortless-world/1",
+  "type": "Town",
+  "id": "hack-q",
+  "name": "Hack-q",
+  "description": "Run a hackathon help desk. A request reaches mentors through their skills. Pick a call, pass it back or mark it resolved.",
+  "source": "Adapted from the Hack-q example in McCutchen, Itzhaky and Jackson, Initial report on Object Spreadsheets, MIT-CSAIL-TR-2016-001, section 5, figure 7. Fictional participants and requests.",
+  "classes": [
+    {
+      "id": "Mentor",
+      "label": "Mentor"
+    },
+    {
+      "id": "Skill",
+      "label": "Skill"
+    },
+    {
+      "id": "HelpCall",
+      "label": "Help call"
+    }
+  ],
+  "properties": [
+    {
+      "id": "hasExpertise",
+      "label": "knows",
+      "kind": "link"
+    },
+    {
+      "id": "needsSkill",
+      "label": "needs skill",
+      "kind": "link",
+      "single": true
+    },
+    {
+      "id": "hasExpert",
+      "label": "has expert",
+      "kind": "link"
+    },
+    {
+      "id": "matchesMentor",
+      "label": "matches mentor",
+      "kind": "link"
+    },
+    {
+      "id": "pickedBy",
+      "label": "picked by",
+      "kind": "link",
+      "single": true
+    },
+    {
+      "id": "forfeitedBy",
+      "label": "passed back by",
+      "kind": "link"
+    },
+    {
+      "id": "resolvedBy",
+      "label": "resolved by",
+      "kind": "link",
+      "single": true
+    },
+    {
+      "id": "atDesk",
+      "label": "at desk",
+      "kind": "value",
+      "datatype": "string",
+      "single": true
+    },
+    {
+      "id": "requestedAt",
+      "label": "requested at",
+      "kind": "value",
+      "datatype": "string",
+      "single": true
+    }
+  ],
+  "axioms": [
+    {
+      "id": "inverse:hasExpertise",
+      "kind": "inverse",
+      "property": "hasExpertise",
+      "first": "hasExpert"
+    },
+    {
+      "id": "inverse:hasExpert",
+      "kind": "inverse",
+      "property": "hasExpert",
+      "first": "hasExpertise"
+    },
+    {
+      "id": "chain:matchesMentor",
+      "kind": "chain",
+      "property": "matchesMentor",
+      "first": "needsSkill",
+      "second": "hasExpert"
+    }
+  ],
+  "individuals": [
+    {
+      "id": "Web",
+      "label": "Web",
+      "name": "Web",
+      "portrait": {
+        "emoji": "🌐"
+      }
+    },
+    {
+      "id": "Data",
+      "label": "SQL",
+      "name": "SQL",
+      "portrait": {
+        "emoji": "🗃️"
+      }
+    },
+    {
+      "id": "Mobile",
+      "label": "Mobile",
+      "name": "Mobile",
+      "portrait": {
+        "emoji": "📱"
+      }
+    },
+    {
+      "id": "Jo",
+      "label": "Jo",
+      "name": "Jo",
+      "portrait": {
+        "emoji": "🧑🏽‍💻"
+      }
+    },
+    {
+      "id": "Lin",
+      "label": "Lin",
+      "name": "Lin",
+      "portrait": {
+        "emoji": "👩🏻‍💻"
+      }
+    },
+    {
+      "id": "Sam",
+      "label": "Sam",
+      "name": "Sam",
+      "portrait": {
+        "emoji": "👨🏿‍💻"
+      }
+    },
+    {
+      "id": "Call0",
+      "label": "Mina · Map won’t load",
+      "name": "Mina · Map won’t load",
+      "portrait": {
+        "emoji": "🎫"
+      }
+    },
+    {
+      "id": "Call1",
+      "label": "Ari · Duplicate rows",
+      "name": "Ari · Duplicate rows",
+      "portrait": {
+        "emoji": "🎫"
+      }
+    },
+    {
+      "id": "Call2",
+      "label": "Remy · Camera permissions",
+      "name": "Remy · Camera permissions",
+      "portrait": {
+        "emoji": "🎫"
+      }
+    },
+    {
+      "id": "Call3",
+      "label": "Kit · Broken layout",
+      "name": "Kit · Broken layout",
+      "portrait": {
+        "emoji": "🎫"
+      }
+    }
+  ],
+  "facts": [
+    [
+      "Web",
+      "isA",
+      "Skill"
+    ],
+    [
+      "Data",
+      "isA",
+      "Skill"
+    ],
+    [
+      "Mobile",
+      "isA",
+      "Skill"
+    ],
+    [
+      "Jo",
+      "isA",
+      "Mentor"
+    ],
+    [
+      "Jo",
+      "hasExpertise",
+      "Web"
+    ],
+    [
+      "Jo",
+      "hasExpertise",
+      "Data"
+    ],
+    [
+      "Lin",
+      "isA",
+      "Mentor"
+    ],
+    [
+      "Lin",
+      "hasExpertise",
+      "Mobile"
+    ],
+    [
+      "Lin",
+      "hasExpertise",
+      "Web"
+    ],
+    [
+      "Sam",
+      "isA",
+      "Mentor"
+    ],
+    [
+      "Sam",
+      "hasExpertise",
+      "Data"
+    ],
+    [
+      "Sam",
+      "hasExpertise",
+      "Mobile"
+    ],
+    [
+      "Call0",
+      "isA",
+      "HelpCall"
+    ],
+    [
+      "Call0",
+      "needsSkill",
+      "Web"
+    ],
+    [
+      "Call0",
+      "requestedAt",
+      "10:04"
+    ],
+    [
+      "Call0",
+      "atDesk",
+      "A4"
+    ],
+    [
+      "Call1",
+      "isA",
+      "HelpCall"
+    ],
+    [
+      "Call1",
+      "needsSkill",
+      "Data"
+    ],
+    [
+      "Call1",
+      "requestedAt",
+      "10:07"
+    ],
+    [
+      "Call1",
+      "atDesk",
+      "B2"
+    ],
+    [
+      "Call1",
+      "pickedBy",
+      "Sam"
+    ],
+    [
+      "Call2",
+      "isA",
+      "HelpCall"
+    ],
+    [
+      "Call2",
+      "needsSkill",
+      "Mobile"
+    ],
+    [
+      "Call2",
+      "requestedAt",
+      "10:12"
+    ],
+    [
+      "Call2",
+      "atDesk",
+      "A1"
+    ],
+    [
+      "Call3",
+      "isA",
+      "HelpCall"
+    ],
+    [
+      "Call3",
+      "needsSkill",
+      "Web"
+    ],
+    [
+      "Call3",
+      "requestedAt",
+      "10:15"
+    ],
+    [
+      "Call3",
+      "atDesk",
+      "C5"
+    ]
+  ],
+  "rules": {
+    "inverse": true,
+    "symmetric": true,
+    "chain": true,
+    "domain": true,
+    "disjoint": true,
+    "subproperty": true,
+    "transitive": true,
+    "subclass": true
+  },
+  "uses": {
+    "hasExpertise": true,
+    "needsSkill": true,
+    "hasExpert": true,
+    "matchesMentor": true,
+    "pickedBy": true,
+    "forfeitedBy": true,
+    "resolvedBy": true,
+    "atDesk": true,
+    "requestedAt": true
+  },
+  "settings": {
+    "BigSchoolMinSize": 3,
+    "BigSchoolIsOn": false,
+    "BigSchoolStudentIsOn": false,
+    "EmptyBuildingIsOn": false
+  },
+  "views": [
+    "HelpDesk",
+    "Validator",
+    "Graph",
+    "OntologyEditor",
+    "OwlAndShacl",
+    "Docs"
+  ],
+  "picture": {
+    "emoji": "🎧"
+  }
+}

@@ -22,6 +22,10 @@ import { spawn } from 'node:child_process';
 
 // A copy that has not answered by then did not start: two minutes on this machine; a workload elsewhere pulls its image first (WORLD_COPY_START_LIMIT_MS).
 const START_LIMIT_MS = Number(process.env.WORLD_COPY_START_LIMIT_MS || 120000);
+// The start command is given the same limit (it reads WORLD_COPY_START_LIMIT_MS too) and, past it, this long to say why it gave up and delete what it made
+// before it is killed. Until 2026-12-26 it had no such time: it was killed at the very limit it was counting to, so a person only ever read "did not
+// finish in 420 s" and never what Control Plane said of the workload (testing/app/copy-start-says-why.test.mjs).
+const START_GRACE_MS = 45000;
 const CALL_LIMIT_MS = 60000;           // one call to a copy
 // A start command may say how far the copy has come, before its last line, as `PHASE <name>` (world-copy/cpln/start-copy.mjs does, from what Control Plane
 // says): `running` (the container is running: the workload is made and its image pulled), `answering` (the container answers inside). After `answering`
@@ -69,7 +73,9 @@ const portIsFree = (port) => new Promise((resolve) => {
 // steps: the ids of the steps a copy of this build reports as it gets ready (routes/explainer.mjs BOOT_STEPS), shown as waiting from the start; ground comes first.
 // One thing at a time to a copy (or to the site's own engine, which has a queue too): a world is never laid while another is laid or pulled.
 export const inTurn = (copy, fn) => { const next = copy.queue.catch(() => {}).then(fn); copy.queue = next; return next; };
-export function createCopies({ start, stop, ports = [43700, 43799], idleMs = 30 * 60 * 1000, onClose = async () => {}, steps: theirs = [] }) {
+// sweep: optional, the command that deletes the copies this stage started and no longer knows (world-copy/cpln/sweep-copies.mjs), run with the ids of
+// the copies this site knows (COPY_IDS_KNOWN) when the site starts and again every idleMs: a site that starts again has forgotten the copies it had.
+export function createCopies({ start, stop, sweep = null, ports = [43700, 43799], idleMs = 30 * 60 * 1000, onClose = async () => {}, steps: theirs = [] }) {
   if (!start || !stop) throw new Error('Copies need the two commands that start and stop one: WORLD_COPY_START and WORLD_COPY_STOP');
   const copies = new Map();          // id -> { id, person, state, steps, error, url, port, token, ticket, front, opened, seen, pulled, of, parked, ready, queue }
   const closing = new Set();         // copies closeAll is closing
@@ -141,7 +147,7 @@ export function createCopies({ start, stop, ports = [43700, 43799], idleMs = 30 
   async function boot(copy) {
     setStep(copy, 'ground', 'working');
     copy.timers = [];
-    const out = await run(start, { COPY_ID: copy.id, COPY_PORT: String(copy.port), RUN_AS: 'world', WORLD_TOKEN: copy.token, WORLD_TICKET: copy.ticket, WORLD_FRONT_ORIGIN: copy.front }, START_LIMIT_MS, (line) => phase(copy, line));
+    const out = await run(start, { COPY_ID: copy.id, COPY_PORT: String(copy.port), RUN_AS: 'world', WORLD_TOKEN: copy.token, WORLD_TICKET: copy.ticket, WORLD_FRONT_ORIGIN: copy.front, WORLD_COPY_START_LIMIT_MS: String(START_LIMIT_MS) }, START_LIMIT_MS + START_GRACE_MS, (line) => phase(copy, line));
     copy.url = out.trim().split('\n').filter((l) => !l.startsWith('PHASE ')).pop()?.trim().replace(/\/$/, '') ?? '';
     copy.url = out.trim().split('\n').pop().trim().replace(/\/$/, '');
     if (!/^https?:\/\//.test(copy.url)) throw new Error(`${start} did not say where the copy answers (its last line was ${JSON.stringify(copy.url)})`);
@@ -172,10 +178,19 @@ export function createCopies({ start, stop, ports = [43700, 43799], idleMs = 30 
     }
   }, Math.min(30000, Math.max(1000, idleMs / 4)));
   reaper.unref();
+  // The forgotten copies: what the sweep deleted is said in the log, and so is a sweep that failed (the next one tries again).
+  const sweepNow = () => (sweep ? run(sweep, { COPY_IDS_KNOWN: [...copies.keys()].join(','), WORLD_COPY_IDLE_MS: String(idleMs), WORLD_COPY_START_LIMIT_MS: String(START_LIMIT_MS) }, 5 * 60 * 1000)
+    .then((out) => { for (const line of out.split('\n').filter((l) => l.startsWith('SWEPT '))) console.log(`copies: ${line}`); }, (e) => console.error(`copies: the sweep failed: ${e.message}`)) : Promise.resolve());
+  const swept = sweepNow();
+  const sweeper = sweep ? setInterval(sweepNow, idleMs) : null;
+  sweeper?.unref();
 
   return {
+    swept,                 // the sweep made when the site started (the tests wait for it)
     list: () => [...copies.values()].map((c) => ({ id: c.id, person: c.person, state: c.state, of: c.of, opened: c.opened, seen: c.seen })),
     get: (id) => copies.get(id) ?? null,
+    // The copy a request comes from, by the token the front gave it (an editor asking for the language model: routes/front.mjs).
+    byToken: (token) => (typeof token === 'string' ? [...copies.values()].find((c) => c.token.length === token.length && crypto.timingSafeEqual(Buffer.from(c.token), Buffer.from(token))) ?? null : null),
     ofPerson,
     // The person's engine: theirs if it is running or starting, a new one otherwise (one that failed to start is started again). Not waited for:
     // ready(copy) is. front: the address of the pages that show it.
@@ -226,6 +241,7 @@ export function createCopies({ start, stop, ports = [43700, 43799], idleMs = 30 
     // The site is ending: what was saved in each ready copy is kept first (onClose, as for an idle one), then the copy is stopped.
     async closeAll() {
       clearInterval(reaper);
+      if (sweeper) clearInterval(sweeper);
       await Promise.all([...copies.values()].map(async (copy) => {
         closing.add(copy.id);
         if (copy.state === 'ready') try { await inTurn(copy, () => onClose(copy)); } catch (e) { console.error(`copy ${copy.id}: ${e.message}`); }

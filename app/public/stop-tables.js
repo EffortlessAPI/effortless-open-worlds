@@ -57,7 +57,8 @@
   function cell(t, f, row) {
     const v = row[f.name], says = f.stored && f.name !== t.key ? saying(t.name, f.name, row) : null;
     if (says && f.datatype === 'boolean') return `<td><input type="checkbox" data-says="${esc(f.name)}" ${v === true ? 'checked' : ''} aria-label="${esc(f.name)}"></td>`;
-    if (says) return `<td><input type="${['integer', 'number'].includes(f.datatype) ? 'number' : 'text'}" data-says="${esc(f.name)}" value="${esc(v ?? '')}" aria-label="${esc(f.name)}"></td>`;
+    // (the box is as wide as what it says: --chars is the value's length, and the grid's rule for a box reads it. tables-cell-shows-its-value.test.mjs)
+    if (says) return `<td><input type="${['integer', 'number'].includes(f.datatype) ? 'number' : 'text'}" data-says="${esc(f.name)}" value="${esc(v ?? '')}" style="--chars:${String(v ?? '').length}" aria-label="${esc(f.name)}"></td>`;
     const text = f.datatype === 'boolean' ? (v === true ? '✓' : v === false ? T('value-no') : '') : (v ?? '');
     return `<td class="${f.stored ? '' : 'computed'}" title="${esc(f.formula || '')}">${f.stored ? esc(text) : `<span data-er-dag="${esc(t.name)}.${esc(f.name)}" data-er-row="${esc(row[t.key])}">${esc(text)}</span>`}</td>`;
   }
@@ -93,6 +94,10 @@
     $('model').innerHTML = `<div class="tablehead" id="table-${esc(shown)}"><h3>${esc(shown)}</h3><p>${esc(t.description || '')}</p>` +
       `<p class="table-count">${esc(T('tables-rows', { count: rows.length }))}${left ? ` · ${esc(T('tables-hidden', { count: left }))}` : ''} · ${esc(T('tables-computed-by', { engine: V.computedBy }))}</p></div>` +
       `<div class="gridwrap" data-scroll-key="tables:${esc(shown)}"><table class="rows" data-table="${esc(shown)}"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+    // (the first column stays in place while the rest scroll under it: the grid comes to rest only where a column starts at its edge, so none is ever half
+    // covered. The edge is the first column's own width, said to the grid's rule: sdlaf.css .gridwrap.snaps. tables-no-column-fragment.test.mjs)
+    const wrap = $('model').querySelector('.gridwrap'), first = wrap.querySelector('thead th');
+    if (first) { wrap.style.setProperty('--frozen', `${first.getBoundingClientRect().width}px`); wrap.classList.add('snaps'); }
     window.RulebookAdmin.restoreScroll($('model'));
   }
   async function load() {
@@ -127,6 +132,8 @@
     const says = saying(shown, t.dataset.says, row);
     await change(t.type === 'checkbox' ? says(t.checked) : says(t.value.trim(), row[t.dataset.says]));
   }));
+  // a box grows with what is typed into it, so the value is whole while it is typed
+  document.addEventListener('input', (e) => { if (e.target.matches?.('#model table.rows input[data-says]:not([type="checkbox"])')) e.target.style.setProperty('--chars', e.target.value.length); });
   window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') act(load); });
   (async () => { await H.ready; await load(); })().catch((e) => { console.error(e); H.say(e.message, true); });
 })();

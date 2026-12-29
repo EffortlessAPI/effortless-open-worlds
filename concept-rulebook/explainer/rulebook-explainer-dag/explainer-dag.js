@@ -2541,16 +2541,23 @@
     root.querySelectorAll("details[data-w-lazy]").forEach((d) => {
       if (d.dataset.wWired) return;
       d.dataset.wWired = "1";
-      d.addEventListener("toggle", () => {
+      // The row is drawn when the witness is ready: a host that hands the explainer its rows again (an app looking at its world every couple of seconds)
+      // sets the witness back to idle, and an idle witness answers nothing. The row keeps its data-w-lazy until it has been drawn, so it is never left open
+      // and empty (found 2026-12-27: it was removed first).
+      const draw = () => {
         if (!d.open || !d.hasAttribute("data-w-lazy")) return;
         const trail = d.getAttribute("data-w-lazy").split("|").filter(Boolean);
-        d.removeAttribute("data-w-lazy");
-        const node = W().witness(d.dataset.wTable, d.dataset.wField, d.dataset.wId);
+        const node = W() && W().state() === "ready" ? W().witness(d.dataset.wTable, d.dataset.wField, d.dataset.wId) : null;
         const body = d.querySelector(".dag-w-body");
         if (!node || node.missing || !body) return;
+        d.removeAttribute("data-w-lazy");
         body.innerHTML = witnessBodyHtml(node, 1, trail, false);
         wireRefLinks(body);
         wireWitness(body);
+      };
+      d.addEventListener("toggle", () => {
+        if (!d.open || !d.hasAttribute("data-w-lazy")) return;
+        if (witnessState(draw) === "ready") draw();
       });
     });
     root.querySelectorAll("a[data-w-row]").forEach((a) => {
@@ -3548,6 +3555,9 @@
   function openHoverCard(table, field, anchor, rowId, opts) {
     const same = activeHover && activeHover.table === table && activeHover.field === field && activeHover.rowId === rowId;
     const placed = same ? activeHover.placed : null, pinned = (opts && opts.pinned) || (same && cardPinned);
+    // The same card drawn again while it was on its way out (the pointer had left it) still goes (2026-12-27: a witness that answered
+    // within the close's delay drew the card again and it stayed open for good).
+    const leaving = same && !pinned && hoverCloseTimer !== null;
     cancelHoverClose();
     removeHoverCard();
     if (!anchor) return;
@@ -3598,6 +3608,7 @@
     activeHover = { table, field, anchor, rowId, placed };
     wireCardWindow(shell, view);
     if (pinned) pinHoverCard();
+    else if (leaving) scheduleHoverClose();
   }
 
   // The card opens a second after the pointer comes to rest on the badge, or at once on a click (2026-12-19: a page whose every value
@@ -4198,6 +4209,7 @@
     hoverCardHtml,
     ruleBodyHtml,
     witnessHtml,
+    wireWitness,
     witnessPickerHtml,
     // Resolves when the witness has been computed (rejects with why it could not be).
     witnessReady: () => loadWitnessScript().then(() => { configureWitness(); return W().ready(); }),

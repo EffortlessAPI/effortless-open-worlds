@@ -59,8 +59,14 @@ test('the Manager lists the tickets with what is at risk and the deliveries with
     assert.equal(await page.run('document.querySelector(".delivery[data-delivery=GreenAcre] .flow li.now").dataset.state'), 'late');
     assert.equal(await page.run('document.querySelector(".delivery[data-delivery=HillFarm] .flow li.now").dataset.state'), 'arrived');
     assert.match(await page.run('document.getElementById("workflow").getAttribute("href")'), /deliveries/);
+    // what Mara asked is lit on the board, with its call button; the manager's call rings on the row and is answered there
+    await edit(port, { op: 'state', subject: 'GreenAcre', property: 'wasAsked', value: true });
+    await page.until('document.querySelector(".delivery[data-delivery=GreenAcre]").classList.contains("asked")', 'the asked delivery lit');
+    assert.match(await page.run('document.querySelector(".delivery[data-delivery=GreenAcre] .asked-tag").textContent'), /Mara asked/);
     await page.run('document.querySelector("[data-call=GreenAcre]").click()');
     await page.until('document.querySelector("[data-call=GreenAcre]").disabled', 'called');
+    await page.until('/Calling the driver/.test(document.querySelector(".delivery[data-delivery=GreenAcre] [data-call-words]").textContent)', 'the call ringing on the row');
+    await page.until('!document.querySelector(".delivery[data-delivery=GreenAcre] [data-call-words]")', 'and the ringing over: the row says the delivery\'s facts (kitchen-call-says-facts.test.mjs)', 8000);
     assert.equal(String(await valueOf(port, 'GreenAcre', 'wasCalled')), 'true', 'the call is a fact of the world');
     await page.run('document.querySelector("[data-arrived=GreenAcre]").click()');
     await page.until('document.querySelectorAll("#tickets tr.late").length === 0', 'nothing at risk once the supplier arrived');

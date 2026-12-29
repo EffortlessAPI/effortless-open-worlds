@@ -43,7 +43,12 @@ test('every engine counts a derived value among the conclusions, and What follow
       const ivy = f.follows.filter((x) => x.subject === 'Ivy' && x.kind === 'value').map((x) => x.property).sort();
       assert.deepEqual(ivy.filter((p) => DERIVED.includes(p)), [...DERIVED].sort(), `${engine}: What follows lists Ivy's derived values`);
       assert.ok(!f.stated.some((x) => DERIVED.includes(x.property)), `${engine}: and What is stated does not`);
-      assert.equal(f.follows.length + f.defined.length, world.totals.CountOfConclusions, `${engine}: what follows and what is defined are what the world counts as concluded`);
+      // (a class the world works out is counted by the world whatever its switch, and listed by no page while it is off, or while it is a class of a kind
+      // of fact the world does not hold: the Fair keeps no homes, so Has no home stated and Child at home, which everybody is there, are no class of it. 2026-12-25)
+      const things = new Set(world.classes.map((c) => c.id)), shown = new Map(world.definitions.map((d) => [d.ClassDefinitionId, d]));
+      const unlisted = Object.entries(world.totals.members).filter(([c]) => !things.has(c) && (!shown.has(c) || (shown.get(c).SwitchField && world.world[shown.get(c).SwitchField] === false)))
+        .reduce((n, [, count]) => n + count, 0);
+      assert.equal(f.follows.length + f.defined.length + unlisted, world.totals.CountOfConclusions, `${engine}: what follows and what is defined are what the world counts as concluded`);
     }
   } finally { app.stop(); }
 });

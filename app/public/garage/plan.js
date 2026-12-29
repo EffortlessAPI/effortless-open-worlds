@@ -8,13 +8,16 @@
 //                  the lot, with its plate and its problem on a tag (plate, problem)
 //   Repair         a mechanic (mechanic) at the vehicle they are repairing (repairs), with the tool they use in hand (uses, tool)
 //   Hoist          a vehicle repaired by somebody who uses a car lift (lift) is up on the lift, and so is a vehicle stated to be up on one (raisedOn), whoever
-//                  repairs it or nobody; a vehicle the world concludes is ready to go (JobClock's readyToGo) comes down off it
+//                  repairs it or nobody; a vehicle the world concludes is ready to go (JobClock's readyToGo) comes down off it. A lift the world says a bay has
+//                  (hasLift) belongs to that bay: it is drawn there, with or without a vehicle, and raises only a vehicle parked in that bay; a lift with no bay
+//                  stated raises the vehicle of whoever uses it, wherever it is parked
 //   JobClock       a job on the world's clock: how many minutes it was quoted (quoted), when it was dropped off and promised by (droppedOff, promisedBy), how
 //                  many seconds past the promise the world's clock is (pastPromise, the world's minutes made seconds: below zero, still to come), whether it is late (late), the minutes of
-//                  work in its steps (work); a vehicle the world concludes is not safe to drive (notSafe) or ready to go (readyToGo)
+//                  work in its steps (work), when the world expects it ready (expectedReady); a vehicle the world concludes is not safe to drive (notSafe),
+//                  ready to go (readyToGo) or ready to go but with no plate (plateHold)
 //   Supplier       a parts supplier (vendor), drawn to the right of the lot; a mechanic the world says is fetching parts from one (fetchesFrom) is at its counter
-//   WaitingRoom    a customer (customer) waits by the bay the world says they wait by (waitsBy), or in the lot; one the world concludes is fuming or
-//                  furious (fuming, furious) is drawn so
+//   WaitingRoom    a customer (customer) waits by the bay the world says they wait by (waitsBy), or in the lot; one the world concludes is stressed or
+//                  fuming (stressed, fuming) is drawn so
 //
 // Each individual is drawn as ONE thing, the first of: garage, bay, vehicle, mechanic, customer, a tool a drawn mechanic uses. Whatever is none of them is
 // carried: kept in the world as it is, listed at the side, never drawn as something it is not. A kind of fact no widget reads is carried too.
@@ -31,10 +34,11 @@ export function garagePlan(view, bindings) {
     plate: term('ParkedVehicle', 'plate'), problem: term('ParkedVehicle', 'problem'), brandNew: term('ParkedVehicle', 'brandNew'),
     mechanic: term('Repair', 'mechanic'), repairs: term('Repair', 'repairs'), uses: term('Repair', 'uses'), tool: term('Repair', 'tool'),
     vendor: term('Supplier', 'vendor'), fetchesFrom: term('Supplier', 'fetchesFrom'),
-    lift: term('Hoist', 'lift'), raisedOn: term('Hoist', 'raisedOn'), customer: term('WaitingRoom', 'customer'), waitsBy: term('WaitingRoom', 'waitsBy'),
-    fuming: term('WaitingRoom', 'fuming'), furious: term('WaitingRoom', 'furious'),
+    lift: term('Hoist', 'lift'), raisedOn: term('Hoist', 'raisedOn'), hasLift: term('Hoist', 'hasLift'), customer: term('WaitingRoom', 'customer'), waitsBy: term('WaitingRoom', 'waitsBy'),
+    stressed: term('WaitingRoom', 'stressed'), fuming: term('WaitingRoom', 'fuming'),
     quoted: term('JobClock', 'quoted'), droppedOff: term('JobClock', 'droppedOff'), promisedBy: term('JobClock', 'promisedBy'), pastPromise: term('JobClock', 'pastPromise'),
     late: term('JobClock', 'late'), work: term('JobClock', 'work'), notSafe: term('JobClock', 'notSafe'), readyToGo: term('JobClock', 'readyToGo'),
+    plateHold: term('JobClock', 'plateHold'), expectedReady: term('JobClock', 'expectedReady'),
   };
   for (const key of ['individuals', 'isA', 'links', 'values']) if (!Array.isArray(view?.[key])) throw new Error(`The world's answer has no list of ${key}`);
   const who = new Map(view.individuals.map((i) => [i.id, i]));
@@ -55,7 +59,7 @@ export function garagePlan(view, bindings) {
   const bayOf = new Map();
   for (const g of garages) for (const b of objects(T.hasBay, g.id)) if (bayIds.includes(b) && !bayOf.has(b)) { bayOf.set(b, g.id); g.bays.push(b); }
   for (const g of garages) g.bays.sort((a, b) => bayIds.indexOf(a) - bayIds.indexOf(b));
-  const bays = bayIds.map((id) => ({ ...face(id), garage: bayOf.get(id) ?? null, vehicle: null, waiting: [] }));
+  const bays = bayIds.map((id) => ({ ...face(id), garage: bayOf.get(id) ?? null, vehicle: null, waiting: [], lift: null }));
   const bay = new Map(bays.map((b) => [b.id, b]));
 
   // A vehicle is drawn as what it most specifically is: a truck, a car, or a plain vehicle when the world says neither.
@@ -63,7 +67,8 @@ export function garagePlan(view, bindings) {
     const v = { ...face(id), kind: is(id, T.truck) ? 'truck' : is(id, T.car) ? 'car' : 'vehicle', plate: valueOf(T.plate, id), problem: valueOf(T.problem, id), brandNew: valueOf(T.brandNew, id) === 'true', bay: null, crowded: null, mechanics: [], lift: null,
       // (the job on the world's clock: the world's own values and classes, read as they are; null where the world says nothing)
       job: { quoted: number(T.quoted, id), droppedOff: valueOf(T.droppedOff, id), promisedBy: valueOf(T.promisedBy, id), pastPromise: number(T.pastPromise, id) == null ? null : number(T.pastPromise, id) * 60,
-        late: valueOf(T.late, id) === 'true', work: number(T.work, id), notSafe: is(id, T.notSafe), readyToGo: is(id, T.readyToGo) } };
+        late: valueOf(T.late, id) === 'true', work: number(T.work, id), notSafe: is(id, T.notSafe), readyToGo: is(id, T.readyToGo), plateHold: is(id, T.plateHold),
+        expectedReady: valueOf(T.expectedReady, id) } };
     // In the first bay it is parked in that holds no other vehicle; a bay that holds one already leaves it in the lot (and says so).
     for (const b of objects(T.parkedIn, id)) {
       if (!bay.has(b)) continue;
@@ -80,27 +85,34 @@ export function garagePlan(view, bindings) {
     return m;
   });
   const customers = claim(T.customer).map((id) => {
-    const c = { ...face(id), bay: objects(T.waitsBy, id).find((x) => bay.has(x)) ?? null, mood: is(id, T.furious) ? 'furious' : is(id, T.fuming) ? 'fuming' : null };
+    const c = { ...face(id), bay: objects(T.waitsBy, id).find((x) => bay.has(x)) ?? null, mood: is(id, T.fuming) ? 'fuming' : is(id, T.stressed) ? 'stressed' : null };
     if (c.bay) bay.get(c.bay).waiting.push(id);
     return c;
   });
   // A vehicle stated to be up on a car lift is up on it, in its bay, whoever repairs it.
-  const tools = [], raised = new Set();
+  // A lift the world says a bay has is that bay's: drawn there whoever stands at it, and it raises only a vehicle parked in that bay.
+  const tools = [], raised = new Set(), liftBay = new Map();
+  if (T.hasLift) for (const b of bays) {
+    const t = objects(T.hasLift, b.id).find((x) => who.has(x) && is(x, T.lift) && !taken.has(x));
+    if (!t) continue;
+    taken.add(t); liftBay.set(t, b.id); b.lift = t; tools.push({ ...face(t), user: null, kind: 'lift', bay: b.id });
+  }
+  const fits = (lift, v) => !liftBay.has(lift) || liftBay.get(lift) === v.bay;
   for (const v of vehicles) {
-    const t = objects(T.raisedOn, v.id).find((x) => who.has(x) && is(x, T.lift) && !raised.has(x));
+    const t = objects(T.raisedOn, v.id).find((x) => who.has(x) && is(x, T.lift) && !raised.has(x) && fits(x, v));
     if (!t || !v.bay) continue;
-    raised.add(t); taken.add(t); tools.push({ ...face(t), user: null, kind: 'lift' });
+    raised.add(t); taken.add(t); if (!tools.some((x) => x.id === t)) tools.push({ ...face(t), user: null, kind: 'lift', bay: null });
     v.lift = { tool: t, by: null };
   }
   // The tool a mechanic uses is in their hand; a car lift a mechanic uses raises the vehicle they repair, when it is in a bay.
   for (const m of mechanics) {
-    const t = objects(T.uses, m.id).find((x) => who.has(x) && (!taken.has(x) || raised.has(x)) && (is(x, T.tool) || is(x, T.lift)));
+    const t = objects(T.uses, m.id).find((x) => who.has(x) && (!taken.has(x) || raised.has(x) || liftBay.has(x)) && (is(x, T.tool) || is(x, T.lift)));
     if (!t) continue;
     const had = tools.find((x) => x.id === t);
-    if (had) { if (had.user === null) had.user = m.id; } else { taken.add(t); tools.push({ ...face(t), user: m.id, kind: is(t, T.lift) ? 'lift' : 'tool' }); }
+    if (had) { if (had.user === null) had.user = m.id; } else { taken.add(t); tools.push({ ...face(t), user: m.id, kind: is(t, T.lift) ? 'lift' : 'tool', bay: null }); }
     m.tool = t; m.toolKind = is(t, T.lift) ? 'lift' : 'tool';
     const v = m.repairs && vehicle.get(m.repairs);
-    if (m.toolKind === 'lift' && v?.bay && (!v.lift || (v.lift.tool === t && v.lift.by === null))) v.lift = { tool: t, by: m.id };
+    if (m.toolKind === 'lift' && v?.bay && fits(t, v) && (!v.lift || (v.lift.tool === t && v.lift.by === null))) v.lift = { tool: t, by: m.id };
   }
   const carried = view.individuals.filter((i) => !taken.has(i.id)).map((i) => face(i.id));
   const read = new Set(Object.values(T));

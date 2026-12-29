@@ -15,7 +15,7 @@ import { PROJECT, committedHub } from '../her-app/lib.mjs';
 import { worldRows, readWorldFile } from '../../app/lib/worldfile.mjs';
 
 const HUB = committedHub();
-const FILE = readWorldFile(fs.readFileSync(path.join(PROJECT, 'worlds/transitive-town.world.json'), 'utf8'));
+const FILE = readWorldFile(fs.readFileSync(path.join(PROJECT, 'testing/fixtures/transitive-town.world.json'), 'utf8'));
 const LINE = ['Greta', 'Hanne', 'Otto', 'Lena'];                    // each the parent of the next
 const YOUNGEST = ['Piet', 'Nina'];                                  // Lena's children
 const NOT_OF_A_WORLD = { RulebookVersions: [], RulebookEdits: [], AppUsers: [], AppRoles: [], ERBCustomizations: [], Worlds: [] };

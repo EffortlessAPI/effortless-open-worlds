@@ -61,3 +61,38 @@ test('after a squash that did not start the branch again, the description lists 
   assert.match(body, /^- a new change$/m, 'the change made since the squash is listed');
   assert.doesNotMatch(body, /an old change/, 'the changes main already holds, squashed, are not listed again');
 });
+
+test("the engine's copy of the rulebook, a few commits behind the file here, is taken in and the push goes ahead", () => {
+  // 2026-12-28: the Loops engine committed its copy of the rulebook while this line had added rows since (the clock's words), so the copy said
+  // what an earlier commit here said, not what HEAD says, and the push was refused ("stored rows differ"). An older state of our own is accepted.
+  const dir = tempDir('push-engine-');
+  const origin = path.join(dir, 'origin.git'), work = path.join(dir, 'work'), engine = path.join(dir, 'engine'), bin = path.join(dir, 'bin');
+  const env = { ...process.env, GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@example.org', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@example.org' };
+  const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8', env }).trim();
+  const F = 'effortless-rulebook/effortless-rulebook.json';
+  const rulebook = rows => JSON.stringify({ Things: { schema: [{ name: 'ThingId', type: 'raw' }], data: rows.map(ThingId => ({ ThingId })) } }, null, 2) + '\n';
+
+  fs.mkdirSync(origin); git(origin, 'init', '-q', '--bare', '-b', 'main');
+  for (const d of ['tools', 'app/platform/scripts', 'effortless-rulebook']) fs.mkdirSync(path.join(work, d), { recursive: true });
+  fs.copyFileSync(path.join(PROJECT, 'tools/push-with-loops.sh'), path.join(work, 'tools/push-with-loops.sh'));
+  fs.writeFileSync(path.join(work, 'app/platform/scripts/rulebook_layout.py'), '');
+  fs.writeFileSync(path.join(work, F), rulebook(['a']));
+  git(work, 'init', '-q', '-b', 'main'); git(work, 'remote', 'add', 'origin', origin);
+  git(work, 'add', '-A'); git(work, 'commit', '-q', '-m', 'the beginning'); git(work, 'push', '-q', 'origin', 'main');
+  git(work, 'checkout', '-q', '-b', BRANCH);
+  fs.writeFileSync(path.join(work, F), rulebook(['a', 'b'])); git(work, 'commit', '-q', '-am', 'a second row'); git(work, 'push', '-q', 'origin', BRANCH);
+
+  // The engine copies the file as it is now (two rows) in its own layout, and pushes.
+  git(dir, 'clone', '-q', '-b', BRANCH, origin, engine);
+  fs.writeFileSync(path.join(engine, F), JSON.stringify(JSON.parse(rulebook(['a', 'b']))) + '\n');
+  git(engine, 'commit', '-q', '-am', 'effortless-rulebook.json v2 (git)'); git(engine, 'push', '-q', 'origin', BRANCH);
+
+  // Meanwhile this line adds a third row, which the engine has not seen.
+  fs.writeFileSync(path.join(work, F), rulebook(['a', 'b', 'c'])); git(work, 'commit', '-q', '-am', 'a third row');
+
+  fs.mkdirSync(bin);
+  fs.writeFileSync(path.join(bin, 'gh'), '#!/bin/bash\nif [ "$1 $2" = "pr list" ]; then exit 0; fi\necho https://example.org/pull/1\n', { mode: 0o755 });
+  const out = execFileSync('bash', ['tools/push-with-loops.sh'], { cwd: work, encoding: 'utf8', env: { ...env, PATH: `${bin}${path.delimiter}${process.env.PATH}` } });
+  assert.match(out, /PUSHED/, 'the push went ahead');
+  assert.equal(JSON.parse(git(work, 'show', `${BRANCH}:${F}`)).Things.data.length, 3, 'and the file kept the third row');
+});

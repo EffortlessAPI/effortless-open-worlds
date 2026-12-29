@@ -66,6 +66,11 @@ ONLY for the tests (`startApp` sets it unless a test asks for the front). `towns
   The sign-in tenant is the project's own (`tenantId` in `server/magic-links/magic-links.config.json`): with `STAGE` a published stage's name the door
   emails a code; unset, it is "pick who you are". `./start.sh` on this machine is still the site's own one town; `./start.sh --front` is the front with
   Docker copies.
+- **The app stays up while its database is dropped and loaded again** (2026-12-25). The drop ends every connection. A request in the middle of its
+  statements is refused in words and the next one opens a new connection. Until this date a connection the app was holding between two statements
+  said so as an `error` nobody listened to, and the app's process ended: on GitHub's runner `app.test.mjs` failed with "fetch failed" every night.
+  Every connection of `app/lib/dbpool.mjs` now has a listener for its whole life; a pool opened anywhere else needs the same
+  (`pool.on('connect', (client) => client.on('error', ...))`). Test: `app.test.mjs`, "a connection the app holds when the database ends it".
 - **What exists only in this machine's database is kept by the database step itself** (2026-12-20). A build's last step drops and reloads the
   database, and the people who joined, their towns, every saved version and the sign-in's signing key (`auth.ml_key`) exist ONLY there.
   `effortless.json` declares them (ProjectSettings `keepAcrossDatabaseReset`: `app_users,towns,rulebook_versions,auth.ml_key=replace`) and the
@@ -89,3 +94,8 @@ ONLY for the tests (`startApp` sets it unless a test asks for the front). `towns
 - **The image is the working tree at the time it was built**: rebuild it (`docker build -f town-copy/Dockerfile -t southpark-town-copy:dev .`) after a
   project build or a change to the app, or a copy runs yesterday's pages.
 - Tests: `town-copy.test.mjs`, `front.test.mjs`, `held-to-rls.test.mjs`. They use ports 438xx.
+- **Anybody with an email may join, and no engine starts before the email is confirmed** (owner, 2026-12-28: "before starting up an engine for any
+  user, we need to confirm their email address. At least for now"). An address that asks for a code is made a person first, and is a name in the table
+  and nothing more until the code comes back: each route that starts an engine needs a session, and a published stage gives one only for the emailed
+  code or the button beside it. `email-before-engine.test.mjs` runs the site as a published stage does and holds it. The sign-in screen said "Only
+  people this app has approved get one", the seed's words for an app that approves people; `<ml-gate anyone>` (seed 2.6.0) says what is so here.

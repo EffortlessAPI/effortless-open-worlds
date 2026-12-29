@@ -386,6 +386,16 @@ export function erbRoundup(v: Value, digits: Value): Value {
 }
 
 /** The oracle's ::integer cast on a field declared integer. */
+// VALUE(text): (text)::NUMERIC, as the Python oracle (erb_value) and Postgres read it: a blank is blank, a number is its value, and
+// text that is no number is an error.
+export function erbValue(v: Value): Value {
+  if (v.k === KNull) return v;
+  if (v.k === KStr && v.s.trim() === "") return Null;
+  const n = toNumber(v);
+  if (n === null) fail(`VALUE: ${pyStr(v)} is not a number`);
+  return n;
+}
+
 export function erbInteger(v: Value): Value {
   if (v.k === KNull || v.k === KBool) return v;
   const n = toNumber(v);

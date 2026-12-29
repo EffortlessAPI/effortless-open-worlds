@@ -33,7 +33,25 @@
   const next = views[((view ? views.indexOf(view) : -1) + 1) % views.length];
 
   const frames = [$('stop-editor'), $('stop-world'), $('stop-panel')];
+  const Pages = await import('/world-changes.js');
   let timed = false;                   // the left side has said how long its engine took
+  // The thing picked is in the address (owner, 2026-12-28: "if we select something in the graph, and then switch to the HermiT viewer, that would be the default thing
+  // we are looking at"): whoever picks says it (erb-select), this page keeps it as ?thing=<id> (the door page mirrors the address), and a tab or the next-view link
+  // is followed with it, so the view that opens is on the same thing.
+  let thing = q.get('thing');
+  const keepThing = (id) => {
+    thing = id ? String(id) : null;
+    const u = new URL(location.href);
+    if (thing) u.searchParams.set('thing', thing); else u.searchParams.delete('thing');
+    if (u.search !== location.search) history.replaceState(null, '', u.pathname + u.search);
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest?.('a.step, #next');
+    if (!a || !thing) return;
+    const u = new URL(a.href, location.origin);
+    u.searchParams.set('thing', thing);
+    a.setAttribute('href', u.pathname + u.search);
+  }, true);
   const tell = (message, except) => { for (const f of frames) if (f.contentWindow && f.contentWindow !== except) f.contentWindow.postMessage(message, location.origin); };
   const H = window.RulebookAdmin.header({
     el: $('app-header'), step: 0, form: stop.Form, stops: views, stop: view?.id ?? null,
@@ -83,6 +101,8 @@
   const pageOf = (v) => {
     const u = new URL(v.page, location.origin);
     if (v.hosting === 'external') u.searchParams.set('platform', location.origin); else if (backend) u.searchParams.set('backend', backend);
+    // (the thing a view is to open on, when the address names one: the validator's "Open it as a view" comes here from its window, on the thing it had in the middle)
+    if (v.hosting !== 'external' && q.get('thing')) u.searchParams.set('thing', q.get('thing'));
     return v.hosting === 'external' ? u.href : u.pathname + u.search;
   };
   const shown = !!view?.canShow;
@@ -111,8 +131,10 @@
       document.querySelector('.stop-page').style.setProperty('--bar-room', `${Math.max(0, Number(e.data.px) || 0)}px`);
       return null;
     }
-    // Whoever the graph picked: the page on the other side finds them.
-    if (e.origin === location.origin && e.data?.type === 'erb-select') return tell(e.data, e.source);
+    // Whoever the graph picked: the page on the other side finds them, and the address says who (?thing=), so another view opens on them (owner, 2026-12-28).
+    if (e.origin === location.origin && e.data?.type === 'erb-select') { keepThing(e.data.id); return tell(e.data, e.source); }
+    // A view that has come up asks which thing is picked (street/scene/pick.js, graph.js): the one the address names.
+    if (e.origin === location.origin && e.data?.type === 'erb-select?') { if (thing) e.source.postMessage({ type: 'erb-select', id: thing, label: null }, location.origin); return null; }
     // Whoever the pointer is on in the picture: shown on the graph as though picked there, until the pointer leaves (pick.js).
     if (e.origin === location.origin && e.data?.type === 'erb-hover') return tell(e.data, e.source);
     // The links the world's graph asks the page beside it to draw (the street does): a name or a predicate pointed at, lines marked.
@@ -129,7 +151,11 @@
     tell({ type: 'erb-look', force: !!e.data.reload }, e.source);
     H.look();
     bridge.push();
+    Pages.tellOtherPages();
   });
+  // The browser's other pages of this world (another tab, a view opened on a page of its own): a change here is said to them, and a change there has this
+  // page's frames look at once, as a change in one of its own frames does (world-changes.js).
+  Pages.onOtherPages(() => { tell({ type: 'erb-look', force: true }); H.look(); bridge.push(); });
 
   // The panel drops from the header's version at the top right (owner, 2026-12-13: the World button and the versions page "do effectively the same thing ... combine them
   // and have the big list popup ... from the top right in the header"). The version control of the header opens it; the street has no button of its own.

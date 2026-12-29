@@ -53,7 +53,9 @@ test('A Brake Job is a Process: it opens in the Workflow, the Street and the Boa
         assert.equal(await page.run(`document.querySelector('#steps .step.here')?.dataset.view`), view.id, `${view.id}: its tab is the one shown`);
         // The world's graph is beside the view, or, for the Graph view (its visualizer says it stands alone: graphBeside false), the view itself.
         const graphIn = view.graphBeside === false ? 'stop-editor' : 'stop-world';
-        await page.until(inFrame(graphIn, `d.querySelectorAll('#graph image').length === ${world.individuals.length}`), `${view.id}: the world's graph, with its ${world.individuals.length} individuals`);
+        // (the HermiT validator is the world from one thing's point of view, the second tab of every world: it draws the one thing and the cast, not the graph)
+        if (view.id === 'Validator') await page.until(inFrame('stop-editor', `d.querySelectorAll('.cast-one').length === ${world.individuals.length}`), `${view.id}: everybody in the cast`);
+        else await page.until(inFrame(graphIn, `d.querySelectorAll('#graph image').length === ${world.individuals.length}`), `${view.id}: the world's graph, with its ${world.individuals.length} individuals`);
         // The Workflow has the six steps; the Street has everybody in its list of unknowns; the Board says the world's type.
         if (view.id === 'Workflow') {
           await page.until(inFrame('stop-editor', `d.querySelectorAll('.step').length === 6`), 'the six steps');
@@ -87,7 +89,7 @@ test('home: the card of a Process says how many are in the process, and no big s
     assert.match(process, /10 in the process/);
     assert.doesNotMatch(process, /in town|big school/i);
     assert.match(starter, /\d+ in town/);
-    assert.match(starter, /big school: \d\+/);
+    assert.match(starter, /Big school from \d+/);          // (the setting a class it works out reads, under that class's own name: version-says-its-own-words.test.mjs)
     await shoot(page, 'process-home.png');
 
     // Opened from home at its address, it opens in the Workflow too.

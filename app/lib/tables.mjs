@@ -12,6 +12,7 @@
 // platform and hands back what it answers.
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { ensurePythonPackages } from './engines.mjs';
 
 const RUNTIME = 'rulebook-to-ontology/runtime';
@@ -19,16 +20,23 @@ const RUNTIME = 'rulebook-to-ontology/runtime';
 const AS_BUILT = ['--reasoning', '--no-self-links', '--property-switches'];
 
 export function createTables({ concepts, owl }) {
+  let lastWritten = null;       // { read, text }: what the writer was handed last (a hash of it) and what it wrote
   return {
     available: concepts.available,
 
-    // The live rows as tables with their reasoning, as rulebook text.
+    // The live rows as tables with their reasoning, as rulebook text. What the platform's writer reads is the facts in effect and the rest of the ontology's own
+    // rows: when those are what it read last time, its text is what it wrote then, and it is not run again (a change that is no change to them, an Undo to
+    // them as they were, the same rows asked for through another engine that says the same). It is run once for what it has not read.
     rulebook: (engine) => concepts.inTemp(async (dir) => {
+      const { doc } = await concepts.ontology(engine, { facts: true });
+      const read = crypto.createHash('sha256').update(JSON.stringify(doc)).digest('hex');
+      if (lastWritten?.read === read) return lastWritten.text;
       await ensurePythonPackages();      // the tool writes the ontology as OWL on the way, with rdflib
-      const { doc } = await concepts.ontology(engine);
       const out = path.join(dir, 'tables.json');
       await concepts.platform(`${RUNTIME}/ontology_to_rulebook.py`, [concepts.put(dir, 'ontology.json', doc), out, ...AS_BUILT], { packages: true });
-      return fs.readFileSync(out, 'utf8');
+      const text = fs.readFileSync(out, 'utf8');
+      lastWritten = { read, text };
+      return text;
     }),
 
     // The closed-world checks of the tables (SHACL), as the platform writes them from what the tables' own Schema rows say: which table is a
@@ -50,7 +58,8 @@ export function createTables({ concepts, owl }) {
       const turtle = path.join(dir, `${path.basename(file).replace(/\.json$/, '')}.ttl`);
       if (!fs.existsSync(turtle)) throw new Error(`rulebook-to-ontology wrote no ${path.basename(turtle)} for the tables it was handed`);
       const said = JSON.parse(await concepts.platform(`${RUNTIME}/reasoning.py`, ['said', file]));
-      return { ...(await owl.take(engine, fs.readFileSync(turtle, 'utf8'))), said };
+      // (laid over every row, as `rulebook` above writes the tables from every row: owl.mjs `take`)
+      return { ...(await owl.take(engine, fs.readFileSync(turtle, 'utf8'), { everyRow: true })), said };
     }),
   };
 }

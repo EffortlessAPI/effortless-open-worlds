@@ -49,7 +49,8 @@
       render(job) { writing = job.running; mark(); },
       async done() {
         schema.set(await file('schema'));
-        if (!edited()) { fromServer = await file('data'); data.set(fromServer); }
+        // (asked again once the file is here: what was typed while it was on its way stays; stop-owl.js load says the same)
+        if (!edited()) { const text = await file('data'); if (!edited()) { fromServer = text; data.set(fromServer); } }
         mark();
       },
       failed: (job) => job.error,

@@ -117,11 +117,12 @@ test('a world that named the domain itself and switched Domain and range off is 
   // (2026-12-22: since 358c8b6, 2026-12-21, "is friend of between Persons", the build gives is friend of a domain and range too, and a world that kept it
   // and left its cells blank is laid with them, which switches Domain and range on: so a world that names the domain itself names it on every kind of
   // fact the build gives one that it keeps, the friend link with the parent and spouse links.)
-  for (const p of own.Properties.data) if ([...LINKS, 'isFriendOf'].includes(p.PropertyId)) { p.DomainClass = 'Person'; p.RangeClass = 'Person'; }
+  // (and is ancestor of, between Persons since 2026-12-25: its pick names Domain and range as a home's links do)
+  for (const p of own.Properties.data) if ([...LINKS, 'isFriendOf', 'isAncestorOf'].includes(p.PropertyId)) { p.DomainClass = 'Person'; p.RangeClass = 'Person'; }
   assert.equal(laid(own).get('Rules', 'domain').IsEnabled, false, 'the world\'s own say');
   const none = fixture();
   for (const r of none.Rules.data) if (r.RuleId === 'domain') r.IsEnabled = false;
-  for (const p of none.Properties.data) if ([...LINKS, 'isFriendOf'].includes(p.PropertyId)) p.IsOutOfOntology = true;      // (the friend link too: it has a domain since 358c8b6, so a world that kept it would need the rule)
+  for (const p of none.Properties.data) if ([...LINKS, 'isFriendOf', 'isAncestorOf'].includes(p.PropertyId)) p.IsOutOfOntology = true;      // (the friend link too: it has a domain since 358c8b6, so a world that kept it would need the rule; is ancestor of since 2026-12-25)
   assert.equal(laid(none).get('Rules', 'domain').IsEnabled, false, 'nothing kept needs it');
   const before = fixture();
   for (const r of before.Rules.data) if (r.RuleId === 'domain') r.IsEnabled = false;

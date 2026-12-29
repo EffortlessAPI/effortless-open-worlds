@@ -62,7 +62,9 @@ test('beside the graph\'s title: the engine it is computed by and how long it to
   const page = await openPage(`${BASE}/?stop=street`);
   try {
     await page.size(1400, 900);
-    await page.until(`/^TypeScript · \\d+ ms$/.test(document.getElementById('graph-engine')?.textContent ?? '')`, 'TypeScript and its time, beside the title');
+    // (a time says what took it: the engine's answer. Until 2026-12-25 the header read "Postgres 2995 ms" and the graph's title "TypeScript · 12 ms", a number with no word.)
+    await page.until(`/^TypeScript answered in \\d+ ms$/.test(document.getElementById('graph-engine')?.textContent ?? '')`, 'TypeScript and how long its answer took, beside the title');
+    await page.until(`/^TypeScript answered in \\d+ ms$/.test(document.querySelector('#engines button[aria-pressed="true"]')?.textContent.trim() ?? '')`, 'the header\'s engine says how long its answer took');
   } finally { await page.close(); app.stop(); }
 });
 
@@ -196,7 +198,9 @@ test('the Graph view is the world\'s graph, alone: a rule ticked on it is ticked
     assert.notEqual(await page.run(`getComputedStyle(document.getElementById('stop-right')).display`), 'none', 'the Ontology view keeps the graph on its right');
     assert.equal(await page.run(`document.body.dataset.alone`), undefined);
     await page.run(`location.href = '/?stop=Street'`);
-    await page.until(inFrame('stop-world', `!!d.querySelector('#graph')`), 'the Street has the graph beside it');
+    // (the page is the Street's first: the Ontology view just left has a graph beside it too, so the graph alone was found on the old page while the new one
+    // was still on its way, and the line after it read a page with nothing on it: "parameter 1 is not of type 'Element'", on a busy machine, 2026-12-25)
+    await page.until(`document.body.dataset.stop === 'street' && ${inFrame('stop-world', `!!d.querySelector('#graph')`)}`, 'the Street has the graph beside it');
     assert.notEqual(await page.run(`getComputedStyle(document.getElementById('stop-right')).display`), 'none');
     await noError(page);
   } finally { await page.close(); app.stop(); }
@@ -287,7 +291,8 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
   const stated = async () => (await app.api('GET', '/api/page')).facts.filter((f) => f.is_in_effect).map((f) => `${f.subject} ${f.property} ${f.object_text}`).sort();
   const menu = (expression) => world(`(() => { const m = d.getElementById('link-menu'); return m && !m.hidden ? (${expression}) : null; })()`);
   try {
-    await page.until(world(`d.querySelectorAll('#graph .node.waiting').length === 8`), 'a blank world: nobody is linked, so all eight wait under the picture');
+    // (eleven since 2026-12-25: the six people, the two schools, and the three homes, which are individuals of the world like anybody; it was eight)
+    await page.until(world(`d.querySelectorAll('#graph .node.waiting').length === 11`), 'a blank world: nobody is linked, so all eleven wait under the picture');
     assert.deepEqual(await stated(), []);
     assert.equal(await page.run(world(`getComputedStyle(d.querySelector('#rules .rule-desc')).display`)), 'none', 'the rule switches are drawn without their descriptions');
 
@@ -321,7 +326,7 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     await page.run(fire('pointerup', martin, '#graph'));
     await page.until(menu('true'), 'the menu a third time');
     await page.run(menu(`[...m.querySelectorAll('[data-link-as]')].find((b) => b.textContent === 'Otto is parent of Martin').click() || true`));
-    await page.until(world(`d.querySelectorAll('#graph .node.waiting').length === 6 && d.querySelectorAll('#graph .edge').length === 1`), 'two people and one link in the picture; six still wait');
+    await page.until(world(`d.querySelectorAll('#graph .node.waiting').length === 9 && d.querySelectorAll('#graph .edge').length === 1`), 'two people and one link in the picture; nine still wait');
     assert.deepEqual(await stated(), ['Otto isParentOf Martin']);
     // The left side follows: the Graph view (the world's graph itself, since 2026-12-20) draws the one link too.
     await page.until(inFrame('stop-editor', `[...d.querySelectorAll('select')].some((x) => x.value === 'Martin') && [...d.querySelectorAll('select')].some((x) => x.value === 'isParentOf')`), 'the Ontology view, on the left, has the statement');
@@ -415,6 +420,16 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     assert.deepEqual(await stated(), ['Dax isFriendOf Tessa', 'Otto isFriendOf Donny']);
 
     // The bin takes a link away, and whoever it leaves unlinked waits under the picture again.
+    // (The graph then asks how things stand, for its count of what is unsaved. That question is held here until somebody else's change below is made, as a slow
+    // runner held it (the nightly of 484447c): its answer then counts that change too, and the graph took it for drawn and never showed it. The looks of every
+    // three seconds, and those a frame beside it asks for, are heard after it: one heard between the two would draw the change.)
+    await page.run(world(`(() => { const w = d.defaultView, real = w.fetch; let edited = false, asked = null, go; const held = new Promise((r) => { go = r; });
+      w.__letGo = async () => { go(); await asked; return true; };
+      w.fetch = async (what, ...rest) => { const at = new URL(what?.url ?? what, w.location.href).pathname, ask = () => real.call(w, what, ...rest);
+        if (at === '/api/world/edit') { const answer = await ask(); edited = true; return answer; }
+        if (at !== '/api/world-admin/changes' || w.fetch === real) return ask();
+        if (edited && !asked) { asked = held.then(ask); asked.then(() => { w.fetch = real; }); return asked; }
+        await held; await asked; await new Promise((r) => setTimeout(r, 500)); return ask(); }; return true; })()`));
     await page.run(world(`(() => { const hit = d.querySelector('#graph .edge[data-edge="Dax|isFriendOf|Tessa"] path.hit'); const b = hit.getBoundingClientRect(); hit.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: b.x + b.width / 2, clientY: b.y + b.height / 2 })); return true; })()`));
     await page.until(menu(`!!m.querySelector('[data-link-remove]')`), 'the menu of Dax\'s friendship');
     await page.run(menu(`m.querySelector('[data-link-remove]').click() || true`));
@@ -424,6 +439,7 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     // What somebody is, is a node of its own, as on her page: stated, or concluded by Domain and range (a dashed line).
     assert.equal(await page.run(world(`d.querySelectorAll('#graph .node.class-node').length`)), 0, 'nobody is anything yet');
     await app.api('POST', '/api/world-admin/tables/Statements/rows', { Graph: 'world', Subject: 'Donny', Property: 'attends', ObjectThing: 'BremenElementary', IsStated: true });
+    await page.run(world(`d.defaultView.__letGo()`));
     await page.until(world(`!!d.querySelector('#graph .edge[data-edge="Donny|attends|BremenElementary"]')`), 'Donny attends the school');
     await page.run(world(`d.querySelector('#rules input[data-rule="domain"]').click() || true`));
     await page.until(world(`!!d.querySelector('#graph .node.class-node[data-node="class:Student"]') && !!d.querySelector('#graph .edge.con[data-s="Donny"][data-o="class:Student"]')`), 'Student is a node, and Donny is one by a dashed line');
@@ -624,6 +640,54 @@ test('a text typed on a stop goes where the caret is, the colours stay under it,
   } finally { await page.close(); app.stop(); }
 });
 
+// Found on GitHub's runner (2026-12-25), where the test above failed every night: the two letters typed were gone seven seconds later, and the caret was
+// at the end of the text. A stop that reads its text again (the engine picked in the header, the LinkML written again) asked "is the text being edited?"
+// BEFORE it asked the server, and laid the answer over the box whenever it came. Here the answer comes within the second and a half the test above
+// waits; there it took longer, so the letters were typed while it was on its way, and it replaced them. Held here whatever the machine's speed: the
+// answer is kept back until the letters are typed.
+const holdFetch = (part) => `(() => { const real = w.fetch; w.__held = null; w.__came = false;
+  w.fetch = (url, ...rest) => !String(url).includes(${JSON.stringify(part)}) ? real(url, ...rest) : new Promise((go) => { w.__held = () => { const answer = real(url, ...rest); answer.then((r) => r.clone().text()).then(() => setTimeout(() => { w.__came = true; }, 500)); w.__held = null; go(answer); }; });
+  return true; })()`;
+test('letters typed while a stop is reading its text again stay: the answer that comes after them is not laid over them (OWL, and LinkML\'s data)', async () => {
+  const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
+  const typedInto = (id) => `(() => { const a = d.getElementById('${id}'); a.focus(); a.setSelectionRange(20, 20); a.setRangeText('ZZ', 20, 20, 'end'); a.dispatchEvent(new Event('input', { bubbles: true })); return true; })()`;
+  const boxOf = (id) => `[d.getElementById('${id}').value, d.getElementById('${id}').selectionStart]`;
+  try {
+    // OWL: the engine is picked in the header, the stop asks for its Turtle again, and the reader types before the answer comes.
+    const owl = await openPage(`${BASE}/stop-owl.html?frame=editor`);
+    try {
+      const here = (expression) => `(() => { const d = document, w = window; return (${expression}); })()`;
+      await owl.until(`document.getElementById('owl-text').value.length > 100`, 'the Turtle');
+      await owl.run(here(holdFetch('/api/owl/ontology.ttl')));
+      await owl.run(`window.dispatchEvent(new MessageEvent('message', { data: { type: 'erb-engine', engine: 'postgres' }, origin: location.origin })) || true`);
+      await owl.until(`!!window.__held`, 'the stop asks for its text again');
+      await owl.run(here(typedInto('owl-text')));
+      const typed = await owl.run(here(boxOf('owl-text')));
+      assert.equal(typed[0].slice(20, 22), 'ZZ', 'the letters are in the box');
+      await owl.run(`(() => { window.__held(); return true; })()`);
+      await owl.until(`window.__came`, 'the answer has come');
+      assert.deepEqual(await owl.run(here(boxOf('owl-text'))), typed, 'the Turtle keeps the letters, and the caret stays after them');
+      assert.equal(await owl.run(`document.getElementById('apply').disabled`), false, 'and they can still be applied');
+    } finally { await owl.close(); }
+
+    // LinkML: the tool writes the data again (Write it again), and the reader types while the file is on its way.
+    const linkml = await openPage(`${BASE}/?stop=linkml`, { timeoutMs: 90000 });
+    try {
+      const here = (expression) => inFrame('stop-editor', `(() => { const w = d.defaultView; return (${expression}); })()`);
+      await linkml.until(inFrame('stop-editor', `d.getElementById('data-text').value.includes('"isFriendOf"') && !d.getElementById('refresh').disabled`), 'the LinkML data, written by the tool');
+      await linkml.run(here(holdFetch('download?file=data')));
+      await linkml.run(inFrame('stop-editor', `(d.getElementById('refresh').click(), true)`));
+      await linkml.until(here(`!!w.__held`), 'the data is written again and the stop asks for the file');
+      await linkml.run(here(typedInto('data-text')));
+      const typed = await linkml.run(here(boxOf('data-text')));
+      assert.equal(typed[0].slice(20, 22), 'ZZ', 'the letters are in the box');
+      await linkml.run(here(`(w.__held(), true)`));
+      await linkml.until(here(`w.__came`), 'the file has come');
+      assert.deepEqual(await linkml.run(here(boxOf('data-text'))), typed, 'the data keeps the letters, and the caret stays after them');
+    } finally { await linkml.close(); }
+  } finally { app.stop(); }
+});
+
 test('the Excel stop has the download and a drop box on its own page, the footer has the buttons, and More does not offer Excel or OWL again', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   const page = await openPage(`${BASE}/?stop=excel`);
@@ -696,6 +760,11 @@ test('the Postgres stop: the world\'s tables as a database tool shows them, one 
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   await app.api('POST', '/api/rules/chain/switch', { on: false });      // (every rule is on in version 1)
   const page = await openPage(`${BASE}/?stop=postgres`);
+  // The nightly of 03e392c pressed the chain rule's switch on the graph beside the tables before that graph had drawn its rules (the whole test up to
+  // the press took under two seconds there). Here the graph's first look at the world comes 4 s late, as on a busy runner.
+  await page.inEveryPage(`(() => { if (location.pathname !== '/graph.html') return; const real = window.fetch;
+    window.fetch = async (what, ...rest) => { if (/\\/api\\/world$/.test(new URL(what?.url ?? what, location.href).pathname) && !window.__graphLate) { window.__graphLate = true; await new Promise((ok) => setTimeout(ok, 4000)); } return real.call(window, what, ...rest); }; })()`);
+  await page.goto(`${BASE}/?stop=postgres`);
   const left = (expression) => inFrame('stop-editor', expression);
   const show = (name) => page.run(left(`d.querySelector('#model-index [data-show-table="${name}"]').click() || true`));
   const listed = (name, count) => left(`d.querySelector('#model table.rows').dataset.table === '${name}' && d.querySelectorAll('#model table.rows tbody tr[data-key]').length === ${count}`);
@@ -720,6 +789,7 @@ test('the Postgres stop: the world\'s tables as a database tool shows them, one 
     await page.until(listed(grand.TableName, all), 'with the filter off, every candidate row');
     await page.run(left(`d.querySelector('[data-only-used]').click() || true`));
     // A rule switched on the graph beside it is the tables' at once: the chain rule concludes the grandparent links.
+    await page.until(inFrame('stop-world', `d.querySelector('#rules input[data-rule="chain"]')?.checked === false`), 'the graph beside the tables, with the chain rule\'s switch, off');
     await page.run(inFrame('stop-world', `d.querySelector('#rules input[data-rule="chain"]').click() || true`));
     const held = async () => (await rowsOf(grand.TableName)).filter((r) => r[grand.HoldsField] === true).length;
     await page.until(left(`d.querySelector('#model table.rows').dataset.table === '${grand.TableName}' && d.querySelectorAll('#model table.rows tbody tr[data-key]').length > 0`), 'the grandparent links the chain rule concludes are now in use, and listed');

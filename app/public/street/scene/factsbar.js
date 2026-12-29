@@ -20,7 +20,8 @@
 //   watch     true: look at what is picked every third of a second and draw the lists again when it changed (a visualizer's pick is its own; the street says so itself)
 //   readAt    () => the instant (ms) the page's look at the world is read as of (the page's own, when it keeps its clock steady: clock.js steadyReadAt), so a count in
 //             the lists moves on with the page's clock and its own counts; none given, the moment the lists were drawn from a new look
-import { passed, countsDown, countAt, clockText } from './countdown.js';
+import { countsDown, countsShown, clockText } from './countdown.js';
+import { valueWords } from '../../time-words.js';
 
 const STYLE = 'world-facts-style';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
@@ -44,7 +45,7 @@ export function factsBar({ tools, words, view, readAt = null, picked = () => nul
   if (!bar) { bar = document.createElement('div'); bar.id = 'world-facts'; bar.className = 'world-facts fixed'; bar.hidden = true; document.body.append(bar); }
   if (!box) { box = document.createElement('div'); box.id = 'facts-pop'; box.className = 'facts-pop fixed'; box.setAttribute('role', 'dialog'); box.hidden = true; document.body.append(box); }
   let open = null, now = null, hover = null, byHover = false, timer = null, drawn = null, lookedAt = 0, seenView = null;
-  const shownLeft = new Map();         // 'key' -> the count as it stands (a value that counts down between looks: scene/countdown.js)
+  const shown = countsShown();         // the counts as they stand (a value that counts down between looks: scene/countdown.js)
   const ruleFilter = new Set();         // rules whose conclusions the follows list is kept to (their icons in its header)
   const pinned = new Set();
   const put = (el, html) => { if (el.__html !== html) { el.__html = html; el.innerHTML = html; } };       // drawn again only when it says something else (a look every few seconds must not undo a hover)
@@ -81,15 +82,16 @@ export function factsBar({ tools, words, view, readAt = null, picked = () => nul
       // (a value worked out as the seconds from NOW() to an instant counts down every second between two looks, as a card's does, read as a clock reads it)
       const counts = (f) => {
         if (!f.derived || !/^\d+$/.test(String(f.value)) || !countsDown(formulaOf(f))) return null;
-        const at = `${f.subject}|${f.property}`, gone = passed(v.clock, at0()), from = countAt(shownLeft.get(at), Number(f.value), gone, v.clock?.running ? v.clock.speed : 1);
-        const n = Math.max(0, Math.ceil(from - gone)); shownLeft.set(at, n);
+        const at = `${f.subject}|${f.property}`, { from, n } = shown.look(at, f.value, v.clock, at0());
         return `<span class="count-down" data-key="${esc(at)}" data-left="${from}" data-seconds="${n}">${clockText(n)}</span>`;
       };
+      // (what a fact says of its subject: who, which class, or a value as a person reads it; a moment as a time of day, time-words.js)
+      const said = (f) => (f.kind === 'value' ? valueWords(f.value, (v.properties || []).find((p) => p.PropertyId === f.property)?.Datatype ?? null, v.clock?.now ?? null) : f.objectLabel);
       const more = (f) => (kind === 'follows' ? f.rules.map((r) => `${r.label}: ${r.explanation}`).join(' ') : kind === 'defined' ? f.definition?.Meaning ?? '' : '');
       const plus = kind === 'stated' && edit?.plus ? `<button type="button" class="fact-plus" data-stated-plus title="${esc(words('fact-pop-title'))}" aria-label="${esc(words('fact-pop-title'))}">+</button>` : '';
       const trash = (f) => (kind === 'stated' && edit?.unstate ? `<button type="button" class="trash" data-unstate="${esc(f.key)}" title="${esc(words('fact-trash'))}" aria-label="${esc(words('fact-trash'))}">${tools.TRASH}</button>` : '');
       put(box, `<div class="facts-head"><b>${esc(words(title))}</b><span class="ss-count">${rows.length}</span>${plus}${chips}<button type="button" class="x" data-facts-close aria-label="${esc(words('close'))}">×</button></div>` +
-        (rows.length ? `<ul>${rows.map((f) => `<li class="fact ${kind}${pinned.has(f.key) ? ' pinned' : ''}" data-fact="${esc(f.key)}" data-rules="${esc(f.rules.map((r) => r.id).join(' '))}"><span class="f-line"><span class="f-text"><b>${esc(f.subjectLabel)}</b> ${esc(f.words)} <b>${counts(f) ?? esc(f.objectLabel)}</b></span>${by(f)}` +
+        (rows.length ? `<ul>${rows.map((f) => `<li class="fact ${kind}${pinned.has(f.key) ? ' pinned' : ''}" data-fact="${esc(f.key)}" data-rules="${esc(f.rules.map((r) => r.id).join(' '))}"><span class="f-line"><span class="f-text"><b>${esc(f.subjectLabel)}</b> ${esc(f.words)} <b>${counts(f) ?? esc(said(f))}</b></span>${by(f)}` +
           `${trash(f)}</span>${more(f) ? `<small class="f-why">${esc(more(f))}</small>` : ''}</li>`).join('')}</ul>`
           : kind === 'follows' ? `<p class="none">${esc(words('none-concluded'))}</p>` : ''));
     }
@@ -135,12 +137,12 @@ export function factsBar({ tools, words, view, readAt = null, picked = () => nul
   box.addEventListener('pointerleave', () => { if (hover) { hover = null; lit(); } });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) close(); });
   setInterval(() => {
-    const v = view(); if (!open || !v?.clock) return;
-    const gone = passed(v.clock, readAt ? readAt() : lookedAt);
-    for (const el of box.querySelectorAll('.count-down')) {
-      const left = Math.max(0, Math.ceil(Number(el.dataset.left) - gone));
+    const v = view(), onIt = open ? [...box.querySelectorAll('.count-down')] : [];
+    shown.keep(onIt.map((el) => el.dataset.key));
+    if (!v?.clock) return;
+    for (const el of onIt) {
+      const left = shown.draw(el.dataset.key, Number(el.dataset.left), v.clock, readAt ? readAt() : lookedAt);
       if (el.dataset.seconds !== String(left)) { el.dataset.seconds = String(left); el.textContent = clockText(left); }
-      shownLeft.set(el.dataset.key, left);
     }
   }, 200);
   if (watch) setInterval(() => { if (picked() !== drawn && view()) render(); }, 300);

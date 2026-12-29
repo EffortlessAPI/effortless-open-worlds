@@ -16,7 +16,7 @@ import { worldOf, change } from './world.mjs';
 
 const WorldTools = (() => { const module = { exports: {} }; new Function('module', fs.readFileSync(path.join(PROJECT, 'app/public/world-tools.js'), 'utf8'))(module); return module.exports; })();
 const FAMILY = ['isParentOf', 'isChildOf', 'isGrandparentOf', 'isAncestorOf', 'isSiblingOf', 'isSpouseOf', 'isFriendOf'];
-const PERSON = ['hasRole', 'hasFavoriteColor', 'hasAddress', 'isJuggler'];
+const PERSON = ['hasRole', 'hasFavoriteColor', 'isJuggler', 'hasHome', 'livesAt', 'keepsHouseAt', 'parentHome', 'houseNumber', 'onStreet'];
 const SCHOOL = ['attends', 'hasGradeLevel'];
 const SCHOOL_CLASSES = ['School', 'Student', 'class:BigSchool', 'class:BigSchoolStudent', 'class:EmptyBuilding'];
 
@@ -59,7 +59,7 @@ test('the Family Fair keeps the family it states (parent, child, spouse, sibling
 test('the family worlds keep what they use: Linden keeps its family, Bremen its family and its school', { timeout: 300000 }, async () => {
   for (const [file, has, hasNot] of [['linden-family.world.json', ['isParentOf', 'isChildOf'], [...SCHOOL, 'School', 'Student', 'isGrandparentOf']],
     ['bremen-musician-town.world.json', ['isParentOf', 'isFriendOf', 'attends', 'hasGradeLevel', 'School', 'Student', 'class:BigSchool'], ['isGrandparentOf']],
-    ['transitive-town.world.json', ['isParentOf', 'isAncestorOf'], ['isGrandparentOf']]]) {
+    ['../testing/fixtures/transitive-town.world.json', ['isParentOf', 'isAncestorOf'], ['isGrandparentOf']]]) {
     const app = await startApp({ port: 43456, env: { RULEBOOK_PATH: world(file) } });
     try {
       const all = everything(listed(await worldOf(app)));
@@ -89,4 +89,20 @@ test('a kind ticked on purpose brings the platform\'s kind in: the Kitchen with 
     const l = listed(await worldOf(app));
     assert.ok(l.properties.includes('isParentOf'), 'it is part of the world now');
   } finally { app.stop(); }
+});
+
+test('the three Street starters draw different conclusions from their own ontologies', async () => {
+  const examples = [
+    ['bremen-musician-town', 'MsCarter', 'teachesAt', 'BremenElementary'],
+    ['emoji-town', 'BellBakery', 'employs', 'Theo'],
+    ['ascii-town', 'Caret', 'borrowsWithHelpFrom', 'Asterisk'],
+  ];
+  for (const [id, subject, property, object] of examples) {
+    const app = await startApp({port: 44837, engine:'typescript', env:{RULEBOOK_PATH:world(id+'.world.json')}});
+    try {
+      const view = await worldOf(app);
+      assert.ok(view.links.some(l => l.subject === subject && l.property === property && l.object === object && l.concluded), id+' concludes '+property);
+      for (const [other,,term] of examples) if (other !== id) assert.ok(!listed(view).properties.includes(term), id+' excludes '+term);
+    } finally { app.stop(); }
+  }
 });

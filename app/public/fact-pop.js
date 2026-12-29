@@ -17,7 +17,7 @@
     return [...links, ...values];
   }
 
-  function close() { if (pop) { pop.remove(); pop = null; } if (closing) { document.removeEventListener('pointerdown', closing, true); closing = null; } }
+  function close() { if (pop) { const host = pop.parentElement; pop.remove(); pop = null; host?.dispatchEvent(new CustomEvent('fact-pop-closed')); } if (closing) { document.removeEventListener('pointerdown', closing, true); closing = null; } }
 
   function open({ anchor, view, words, edit, subject = null, property = null }) {
     close();

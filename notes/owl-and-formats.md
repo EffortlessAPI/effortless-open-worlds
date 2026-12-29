@@ -25,17 +25,67 @@ is asked the same questions.
 - **Ask HermiT** (`POST /api/owl/check`, `orchestration/owl_reasoner.py`): the export with only the axioms of the
   rules that are on (`to_owl(switched=True)`), reasoned by HermiT through ROBOT in Docker (the harness's own
   runner), held against the engine's `Statements.Holds`. HermiT is the answer key, never an engine: nothing it
-  says goes into the rows. Its words are `owl-check-*` in `PageTexts`. The comparison applies no rule: a fact that
-  may follow from a self link is listed as that, and `testing/app/owl-reasoner.test.mjs` proves it by stating
-  those links here and asking again.
+  says goes into the rows. Its words are `owl-check-*` in `PageTexts`. The comparison applies no rule, so it never
+  files a fact as following from a self link (2026-12-25: until then any self link excused every other fact only HermiT
+  held, and the page said the two agree over a real difference). `owl_reasoner.settle` has the app state HermiT's self
+  links on a scratch copy (`restated` in `app/lib/owl.mjs`: a copy of the workspace, its candidates, the request's
+  engine's `evaluateRows`; Postgres in a transaction it rolls back), asks HermiT again, and compares exactly
+  (`testing/app/owl-self-links.test.mjs`). A world reasoned from its tables cannot be computed on a copy yet: there the
+  second asking fails by name. A world reasoned from its tables hands HermiT, as given, the memberships the tables hold of
+  a class defined over the closed world that a chain begins from or goes through (Has no home stated, Child at home), and
+  that class (2026-12-25, `live` in `app/lib/owl.mjs`): OWL cannot work such a membership out, so without it HermiT
+  concluded none of where people live with no home stated, and the check of a world of 33 differed on 80 facts. The
+  engines vouch for the membership; HermiT for what follows from it. The validator's own reading (`app/lib/validator.mjs` `vouch`) still files what HermiT
+  holds beyond a self link as `after-self` and does not ask again.
 - **Where there is no Docker (a published site) HermiT runs as a Java process** (2026-12-07): the runner
   (`take-test.py`, `_robot`) fetches a private JRE (Temurin 17, from Adoptium) and the pinned `robot.jar` (v1.9.11,
   sha256 checked) once into `towns-robot/` of the temporary folder and runs ROBOT on it; the first Ask HermiT
   there takes the download. Docker stays the way wherever it is installed with the image (`ROBOT_FORCE_LOCAL=1` takes
   the Java one, for a test). It needs the stage to reach github.com and api.adoptium.net.
+  A JRE is taken only if its `java -version` runs (2026-12-27): macOS deletes files in the temporary folder that nobody has read for three days, one at a
+  time, and a JRE fetched five days earlier had kept `bin/java` and lost `lib/jvm.cfg`, so every Ask HermiT failed, and went on failing until somebody deleted the
+  folder. Now the runner fetches it again (`_starts` in `take-test.py`; `owl.test.mjs`, "left in pieces").
 - `node --test testing/app/owl.test.mjs` (the file out and back in) and `node --test testing/app/owl-reasoner.test.mjs`
   (random towns, every rule, axioms the seed lacks; a few minutes; skipped with the reason when HermiT is not
   there). `python3 ../../scripts/tests/test_ontology_owl.py` and `test_owl_reasoner.py` hold the platform's side.
+
+## A world's file declares only what the world holds (2026-12-27)
+
+- A world of another type is laid over the platform's own rows (the Town's people, schools and families, and their links to schema.org, FOAF and
+  RELATIONSHIP). Until this date the download and the OWL view wrote all of them: Pizza Bites' file declared `pizza:Juggles`, `pizza:School`,
+  `pizza:isSpouseOf`, and under "Terms of other vocabularies" `foaf:Person`, `schema:School` and `rel:spouseOf`, none of which the world names.
+- Now `app/lib/owl.mjs` hands the tool the rows less the platform's kinds the world does not hold (`world-kinds.mjs` `withoutHidden`, the same rule
+  as the gear, the graph and the world file), and a vocabulary only their links name goes with them. An import is laid over the same rows and the
+  rows left out are given back (`withHidden`), so a file read back is still no change.
+- **Each domain keeps its taxonomy (owner, 2026-12-28: "Each domain should keep that taxonomy. Towns. fairs. garages. etc.").** The platform's own
+  rows are the Town's taxonomy, so a world of type Town declares every one of them in its OWL, the kinds it switched off among them (Bremen's
+  `isGrandparentOf` and `isAncestorOf`, and so `isParentOf rdfs:subPropertyOf isAncestorOf`); only a world of another type leaves out what it does not
+  hold of them (`world-kinds.mjs` `hiddenFromOwl`). The gear, the graph and the world file still leave out what a Town does not hold. The Corner
+  Kitchen, the Fair and the Valley Line are still typed Town, so their files declare the Town's taxonomy until their domains move to namespaces of their
+  own. From 846f8fa to this date a Town's file left its switched-off kinds out. The build's
+  `ontology/` file and `docs/ns/towns/towns.ttl` are still the export of the whole rulebook, every term of the type, so `.../ns/towns#isAncestorOf`
+  still answers. The other types' pages (`tools/publish-namespace.py`) are drawn from the rows the world holds, the Turtle and the `index.html` both.
+- Tests: `testing/app/owl.test.mjs`, "a Pizza world's file declares only what the world holds", and its first test (Bremen declares grandparent and ancestor).
+- The world's tables are still written from every row (`app/lib/tables.mjs`; the tables engine computes from them), so the OWL they state is laid
+  over every row (`owl.take(..., { everyRow: true })`). Laid over the world's rows alone, as the change above first did, the tables' definitions of
+  the Town's classes named classes and properties the base did not have, and the Corner Kitchen's workbook sent out and straight back was refused
+  on `BigSchool`, `BigSchoolStudent` and `Juggles` (`testing/tables/workbook-instants.test.mjs`).
+
+## Closures and class expressions in the file, and classes HermiT says nothing can be (2026-12-25)
+
+- **A closure is written with the definitions and left out with them.** The file an ontologist opens (the download, the
+  OWL stop, `ontology/`) types each closed individual `p only {the values it states}` and declares the individuals
+  distinct. Since 2026-12-28 the file HermiT reads (`switched`) has them too, with the axioms of the rules that are on
+  (`owl_reasoner.py` `_hermit_file`; `notes/the-validator.md`, "Defined classes and closures"): until then it had neither,
+  and HermiT could vouch for no defined class. Read back (`from_owl`), a file's closures are the
+  closures (`Things.ClosedProperties`); a file with none says nothing about them; a typing of that shape whose list is
+  not the values the file states is refused by name. `UnionOf`, `AllValuesFrom` and an open world's `NotIn` come back as
+  the row they were.
+- **HermiT's answer names the classes that can have no member** (`owl_reasoner.reason`, `unsatisfiable`). ROBOT stops at
+  such a class and writes no answer, so until this date a world with one was reported as "HermiT did not reason over the
+  file". Now the classes are kept as HermiT's finding and the individuals are asked about a second time with each such
+  class's own axioms left out (what it is a kind of, what it is defined as, what it is disjoint with). This file and
+  `effortless-rulebooks` `orchestration/owl_reasoner.py` are the same file.
 
 ## Each form out to a file format and back: Excel and LinkML (2026-12-06)
 

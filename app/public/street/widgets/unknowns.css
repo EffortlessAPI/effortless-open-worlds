@@ -16,3 +16,8 @@
 .unknowns .unknown { touch-action: none; }
 .unknown.ghost { position: fixed; z-index: 50; width: auto; display: flex; align-items: center; gap: 6px; padding: 3px 8px 3px 4px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 8px 20px -8px rgb(0 0 0 / 0.5); font: 12px Figtree, system-ui, sans-serif; pointer-events: none; }
 .unknown.ghost img, .unknown.ghost .face { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; object-position: top; }
+/* Closed, the list is one button (unknownsInto, unknowns.js); open, it is the list with the button as its head. */
+.unknowns-toggle { display: block; padding: 5px 12px; border: 1px dashed #8a96a3; border-radius: 999px; background: rgb(255 255 255 / 0.92); font: 600 12px/1.2 Figtree, system-ui, sans-serif; color: #1c2a3a; white-space: nowrap; cursor: pointer; box-shadow: 0 6px 18px -10px rgb(0 0 0 / 0.4); }
+.unknowns:not(.open) { width: auto; max-height: none; padding: 0; overflow: visible; background: none; border: 0; box-shadow: none; }
+.unknowns:not(.open) > :not(.unknowns-toggle) { display: none; }
+.unknowns.open > .unknowns-toggle { width: 100%; margin-bottom: 6px; border-style: solid; box-shadow: none; }

@@ -17,7 +17,8 @@ test('More on a stop and on the versions page offers no second app and no link t
     await page.size(1400, 900);
     // (a view's address is its visualizer's id since 2026-12-20: ?stop=street becomes ?stop=Street)
     for (const at of ['/?stop=Street', '/?stop=OntologyEditor', '/versions.html']) {
-      await page.run(`location.assign(${JSON.stringify(`http://127.0.0.1:${PORT}${at}`)})`);
+      // (goto waits for the new page itself: the first address is the one the page is already at, and the page being left has what this waits for)
+      await page.goto(`http://127.0.0.1:${PORT}${at}`);
       await page.until(`(location.pathname + location.search).startsWith(${JSON.stringify(at)}) && document.getElementById('more-menu') && document.getElementById('blank')?.textContent.trim() !== ''`, `the header of ${at}, with its words`);
       await page.run(`document.getElementById('more-menu').open = true`);
       const seen = await page.run(`(() => { const m = document.getElementById('more-menu'); return {

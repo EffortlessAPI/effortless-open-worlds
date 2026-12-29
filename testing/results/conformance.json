@@ -1,0 +1,69 @@
+{
+  "source": "testing/_conformance_grades.json: the conformance harness's last grades, as the harness left them (git-ignored, not regraded here)",
+  "gradedOn": "2026-12-18",
+  "gradedOnIs": "the date of that file: the harness records none",
+  "collectedAtCommit": "e26fe2a",
+  "answerKey": "each rulebook's stored computed values, made by regenerate-answer-keys.sh from Postgres, so Postgres's own answer",
+  "substrates": {
+    "effortless-postgres": {
+      "name": "Postgres",
+      "valuesGraded": 140304,
+      "passed": 140304,
+      "failed": 0,
+      "byClass": {
+        "calculated": 54446,
+        "lookup": 78577,
+        "aggregation": 7281
+      },
+      "isTheAnswerKeysOwnEngine": true
+    },
+    "effortless-typescript": {
+      "name": "TypeScript",
+      "valuesGraded": 140304,
+      "passed": 140304,
+      "failed": 0,
+      "byClass": {
+        "calculated": 54446,
+        "lookup": 78577,
+        "aggregation": 7281
+      },
+      "isTheAnswerKeysOwnEngine": false
+    },
+    "effortless-python": {
+      "name": "Python",
+      "valuesGraded": 140304,
+      "passed": 140304,
+      "failed": 0,
+      "byClass": {
+        "calculated": 54446,
+        "lookup": 78577,
+        "aggregation": 7281
+      },
+      "isTheAnswerKeysOwnEngine": false
+    },
+    "effortless-xlsx": {
+      "name": "Excel",
+      "valuesGraded": 140304,
+      "passed": 140304,
+      "failed": 0,
+      "byClass": {
+        "calculated": 54446,
+        "lookup": 78577,
+        "aggregation": 7281
+      },
+      "isTheAnswerKeysOwnEngine": false
+    },
+    "effortless-owl": {
+      "name": "OWL",
+      "valuesGraded": 140304,
+      "passed": 140304,
+      "failed": 0,
+      "byClass": {
+        "calculated": 54446,
+        "lookup": 78577,
+        "aggregation": 7281
+      },
+      "isTheAnswerKeysOwnEngine": false
+    }
+  }
+}

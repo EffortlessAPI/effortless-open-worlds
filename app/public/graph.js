@@ -47,6 +47,7 @@
     el: $('app-header'), step: 4, form: 'tables', engine: new URLSearchParams(location.search).get('backend'),
     onEngine: () => load(), reload: () => load(),
     quiet: () => !!drag || !!document.getElementById('person-pop')?.open,
+    drawn: () => V?.rowsAt,
   });
   const T = (key, values = {}) => {
     if (V.texts[key] == null) throw new Error(`The rulebook has no world text "${key}": the app was started before this page was made, so stop it and start it again (./start.sh)`);
@@ -80,7 +81,7 @@
   // ---- the world, as it answers
   const isBlank = (v) => v === null || v === undefined || v === '';
   const things = () => V.individuals;                                       // who is in the world, in the cast's order: { id, label, image, portrait, ... }
-  const person = (id) => V.individuals.find((r) => r.id === String(id));
+  const person = (id) => V?.individuals.find((r) => r.id === String(id));      // (nobody, before the world has answered: a hover or a message can come first)
   const nameOf = (id) => person(id)?.label ?? id;
   // An individual named on a card is a link to its card, whatever it is (a person, a ride, a turn): clicked, the card shows that one (see `to-card` below).
   const toCard = (id) => (person(id) ? `<a href="#" class="to-card" data-to-card="${esc(id)}">${esc(nameOf(id))}</a>` : esc(nameOf(id)));
@@ -111,9 +112,11 @@
 
   // An answer of the world that is older than the one drawn (it was asked before a change, and came back after the answer that followed it) is not drawn:
   // rowsAt counts the rows an answer was computed from, within one run of the app (boot).
+  let askedWhichIsPicked = false;
   const takes = (view) => {
     const older = V && view.boot === V.boot && view.rowsAt < V.rowsAt;
     if (!older) V = view;
+    if (!older && !askedWhichIsPicked && window.parent !== window) { askedWhichIsPicked = true; window.parent.postMessage({ type: 'erb-select?' }, location.origin); }      // (the stop answers with the thing its address names)
     return !older;
   };
   async function edit(ops) {
@@ -180,26 +183,27 @@
   // shared countdown (street/scene/countdown.js `passed`, the Fair's ring's too) moves it on at the clock's speed while the clock runs, and when it reaches zero
   // the page looks again (a reading, never a write): the world then says the ride is over. Which values count down is read from the world's own formula:
   // the seconds from NOW() to an instant (the same reading `ticking` makes of NOW()).
-  // Which values count down (countsDown) and how a look that comes back a second lower is met (meet: down by one, never by two) are the shared
+  // Which values count down (countsDown) and how a look that comes back a second lower is met (countsShown: down by one, each second long enough to read) are the shared
   // countdown's own (street/scene/countdown.js), the one definition the Fair's ring and the facts lists use too; the page has it before its first look.
   let CD = null;                      // the shared countdown module, loaded before the first look (the start, below)
-  const countdownLoaded = import('/street/scene/countdown.js').then((m) => { CD = m; });
+  const countdownLoaded = import('/street/scene/countdown.js').then((m) => { CD = m; counts = m.countsShown(); });
   let TW = null;                      // the app's one way of writing a time for a person (time-words.js: a 12-hour clock), loaded with it
   const timeWordsLoaded = import('/time-words.js').then((m) => { TW = m; });
-  const shownLeft = new Map();        // 'who|property' -> the count as it stands
-  // (what to count down from, for this look, and the count shown now: never up for a late look, CD.countAt)
-  const counted = (key, value) => {
-    const gone = CD.passed(V.clock, lookedAt), from = CD.countAt(shownLeft.get(key), Number(value), gone, V.clock?.running ? V.clock.speed : 1);
-    const n = Math.max(0, Math.ceil(from - gone)); shownLeft.set(key, n); return { from, n };
-  };
+  let counts = null;                  // the counts as they stand, by 'who|property' (CD.countsShown)
+  // (what to count down from, for this look, and the count shown now)
+  const counted = (key, value) => counts.look(key, value, V.clock, lookedAt);
   let lookedAt = 0, looksAtTheEnd = false;
+  // A moment still to come, said beside its time as the minutes to it, ticking with the world's clock: " (in 23m)" (owner, 2026-12-25: "the departs at can be 9:00 (in 23m)").
+  const worldNowMs = () => TW.instantMs(V.clock?.now) + (CD ? CD.passed(V.clock, lookedAt) * 1000 : 0);
+  const inMinutes = (atMs) => { const left = (atMs - worldNowMs()) / 1000; return Number.isFinite(left) && left > 0 && CD ? ` (in ${CD.minutesText(left)})` : ''; };
   setInterval(() => {
     if (!CD || !V?.clock) return;
-    const gone = CD.passed(V.clock, lookedAt);
-    for (const el of document.querySelectorAll('.count-down')) {
-      const was = Number(el.dataset.left), left = Math.max(0, Math.ceil(was - gone));
+    for (const el of document.querySelectorAll('.in-minutes')) { const t = inMinutes(Number(el.dataset.at)); if (el.textContent !== t) el.textContent = t; }
+    const onIt = [...document.querySelectorAll('.count-down')];
+    counts.keep(onIt.map((el) => el.dataset.key));
+    for (const el of onIt) {
+      const was = Number(el.dataset.left), left = counts.draw(el.dataset.key, was, V.clock, lookedAt);
       if (el.dataset.seconds !== String(left)) { el.dataset.seconds = String(left); el.textContent = CD.clockText(left); }
-      shownLeft.set(el.dataset.key, left);
       if (was > 0 && left <= 0 && !looksAtTheEnd) { looksAtTheEnd = true; load().catch((e) => console.error(e)); }
     }
   }, 200);
@@ -231,7 +235,10 @@
       }
       const terms = String(c.terms).split(/,\s*/), s = String(c.subject), o = String(c.object);
       for (const t of terms) clashing.add(factId(s, t, o));
-      clashes.push({ s, o, at: c.at, sentence: `${nameOf(s)} ${worded(`check-${c.kind}-${terms.join('-')}`, terms.map((t) => links.get(t)?.Wording ?? t).join(' and '))} ${nameOf(o)}`, rules: ruled([c.kind]) });
+      // (a closure that is broken: a link of a kind whose stated facts were said to be all the subject has, that holds and that nobody stated)
+      const sentence = c.kind === 'closure' ? T('check-closure', { name: nameOf(s), kind: links.get(terms[0])?.Wording ?? terms[0], other: nameOf(o) })
+        : `${nameOf(s)} ${worded(`check-${c.kind}-${terms.join('-')}`, terms.map((t) => links.get(t)?.Wording ?? t).join(' and '))} ${nameOf(o)}`;
+      clashes.push({ s, o, at: c.at, sentence, rules: ruled([c.kind]) });
     }
     const facts = [];
     for (const l of V.links) {
@@ -260,6 +267,8 @@
   // What an individual says in a property whose values are not individuals: the current value of each.
   // A moment is shown as a person reads it, as the Fair's Dashboard shows its moments: a 12-hour time of day on the world's day (2:59:55 PM), the day too on another.
   const timeOfDay = (p, value) => (p.instant && Number.isFinite(TW.instantMs(value)) ? TW.momentWords(value, V.clock?.now ?? null) : String(value));
+  // (a value in a list or a line, by its kind of fact: a moment as a time of day, anything else as the world spells it)
+  const valueSaid = (property, value) => { const p = kind('value').find((x) => x.Property === property); return p ? timeOfDay(p, value) : String(value); };
   const valuesOf = (id) => { const mine = V.values.filter((v) => String(v.individual) === String(id)); return kind('value').filter((p) => isDefined(p.Property)).map((p) => { const v = mine.find((x) => x.property === p.Property); return { p, value: v?.value ?? null, at: v?.at ?? null }; }); };
 
   // ---- which kinds of fact are part of the world's ontology now (a row per property; its switch is the stored rulebook's
@@ -382,6 +391,12 @@
     // Somebody who points down at others and nobody at them stands just above the highest of them again, now the rows have moved (a
     // teacher who is a parent beside the other parents); whoever is joined to nobody but a class stands on the lowest row of the others.
     for (const id of directed) if (!up.has(id)) layer.set(id, Math.max(0, Math.min(...of(down, id).map((c) => layer.get(c))) - 1));
+    // ... and beside a spouse who stands higher, which is still above all they point at (a spouse who states a home and is the parent of nobody points
+    // only at the house, under the children who live there, and so stood a row under her husband: 2026-12-25, the world's homes).
+    for (const id of directed) if (!up.has(id)) {
+      const partners = of(beside, id).filter((x) => layer.has(x)).map((x) => layer.get(x));
+      if (partners.length) layer.set(id, Math.min(layer.get(id), ...partners));
+    }
     const alone = people.filter((id) => !of(near, id).some((x) => !isClassNode(x)));
     const joined = people.filter((id) => !alone.includes(id));
     if (joined.length) { const lowest = Math.max(...joined.map((id) => layer.get(id))); for (const id of alone) layer.set(id, lowest); }
@@ -584,7 +599,7 @@
       const id = row.id, [x, y] = pos[id], r = radius[id];
       const classes = row.isClass ? [] : classesOf(id).filter((c) => c.state !== 'off');
       // What is said of them that is a value, not a link to somebody.
-      const values = row.isClass ? [] : valuesOf(id).filter((v) => !isBlank(v.value)).map((v) => [v.p.Wording, v.value]);
+      const values = row.isClass ? [] : valuesOf(id).filter((v) => !isBlank(v.value)).map((v) => [v.p.Wording, timeOfDay(v.p, v.value)]);
       const known = [...classes.map((c) => (c.state === 'defined' ? `${WorldTools.isWording(c.c.Wording, className(c.c))} ${className(c.c)}` : classText(c.c))), ...values.map((v) => v.join(' '))];
       // Beside a stop, whoever is picked shows their values beside them (her page draws each as a node of its own).
       if (GRAPH && selected === id && values.length) {
@@ -794,7 +809,7 @@
       // A value the world works out by its formula (a derived value) follows too, and is counted so (owner, 2026-12-20: the Fair's ride times belong
       // in the lists): its formula on hover, the explainer's mark on the value, a yes or no in words.
       ...V.values.filter((v) => isDefined(v.property) && v.derived).map((v) => {
-        const s = String(v.individual), p = kind('value').find((x) => x.Property === v.property), shown = p?.boolean ? T(String(v.value) === 'true' ? 'derived-yes' : 'derived-no') : String(v.value);
+        const s = String(v.individual), p = kind('value').find((x) => x.Property === v.property), shown = p?.boolean ? T(String(v.value) === 'true' ? 'derived-yes' : 'derived-no') : p ? timeOfDay(p, v.value) : String(v.value);
         // (a count of seconds from NOW() counts down here too, as a clock reads it: the same count as a card's, CD.countsDown)
         const count = p?.number && CD.countsDown(p.formula) && /^\d+$/.test(shown) ? counted(`${s}|${v.property}`, shown) : null;
         const said = count ? triple(nameOf(s), v.words, CD.clockText(count.n), s, null).replace(esc(CD.clockText(count.n)), `<span class="count-down" data-key="${esc(`${s}|${v.property}`)}" data-left="${count.from}" data-seconds="${count.n}">${CD.clockText(count.n)}</span>`) : triple(nameOf(s), v.words, shown, s, null);
@@ -810,7 +825,7 @@
       const key = factId(sid, property, oid ?? value);
       saidOps.set(key, oid ? { op: 'unstate', subject: sid, property, object: oid } : { op: 'unstate', subject: sid, property, value });
       return { sort: `${nameOf(sid)} ${wording} ${oid ? nameOf(oid) : value}`,
-        html: `<li data-light="fact:${esc(key)}" title="${esc(T('stated-tag'))}">${triple(nameOf(sid), wording, oid ? nameOf(oid) : String(value), sid, oid)}` +
+        html: `<li data-light="fact:${esc(key)}" title="${esc(T('stated-tag'))}">${triple(nameOf(sid), wording, oid ? nameOf(oid) : valueSaid(property, value), sid, oid)}` +
           `<button type="button" class="trash" data-unstate-said="${esc(key)}" title="${esc(T('fact-trash'))}" aria-label="${esc(T('fact-trash'))}">${Tools.TRASH}</button></li>` };
     };
     const stated = [...F.facts.filter((f) => f.state === 'stated').map((f) => said(f.s, f.p.Wording, null, f.p.Property, f.o)),
@@ -906,17 +921,21 @@
   function classFormula(p) {
     const d = p.row, parts = [];
     if (!isBlank(d.IntersectionOf)) parts.push(d.IntersectionOf);
+    if (!isBlank(d.UnionOf)) parts.push(String(d.UnionOf).split(/,\s*/).join(' or '));
     if (!isBlank(d.OnProperty)) {
       const what = labelOfRel(d.OnProperty), n = isBlank(d.MinCountFrom) ? d.MinCount : world()[String(d.MinCountFrom).split('.').pop()];
       if (!isBlank(d.MinCountFrom) || !isBlank(d.MinCount)) parts.push(`≥ ${n ?? ''} ${d.OnClass || ''} that ${what} it`.replace(/\s+/g, ' '));
       else if (!isBlank(d.MaxCount)) parts.push(Number(d.MaxCount) === 0 ? `nobody that ${what} it` : `≤ ${d.MaxCount} that ${what} it`);
       else if (!isBlank(d.SomeValuesFrom)) parts.push(`${what} some ${d.SomeValuesFrom}`);
+      else if (!isBlank(d.AllValuesFrom)) parts.push(`${what} only ${d.AllValuesFrom}`);
       else if (!isBlank(d.HasValue)) parts.push(`${what} ${d.HasValue}`);
       else if (isBlank(d.CompareOp)) parts.push(`${what} something`);
     }
     const formula = parts.join(' with ');
-    // (NotIn: the classes a member is not concluded to be of, a closed-world complement: on the ride is riding and none of the red flags)
-    return isBlank(d.NotIn) ? formula : `${formula}, and none of ${String(d.NotIn).split(/,\s*/).join(', ')}`;
+    // (NotIn: the classes a member is not of. With IsClosedWorld, not concluded to be of them over the facts in hand: on the ride is riding and none of the
+    // red flags. Without, proven not to be of them: an open world's complement.)
+    if (isBlank(d.NotIn)) return formula;
+    return d.IsClosedWorld === true ? `${formula}, and none of ${String(d.NotIn).split(/,\s*/).join(', ')}` : `${formula}, and not ${String(d.NotIn).split(/,\s*/).join(', not ')}`;
   }
   function defineClass(p) {
     const d = p.row, lines = [];
@@ -1054,7 +1073,9 @@
     if (!edits.length) return null;
     return edit(edits).then(() => { if (also.length) say(T(on ? 'world-also-on' : 'world-also-off', { rules: also.join(', '), what: pickLabel(pickId) })); });
   }
-  const says = (v) => T('world-says', { people: v.data.people.length, facts: v.data.facts, rules: v.rules.on.length, ruleCount: v.rules.count, props: v.rules.properties.length, propCount: v.rules.propertyCount, min: v.rules.bigSchoolMinSize ?? '' });
+  // (a version in a line: who is in it in its own type's words, and each setting a class it works out reads, under that class's name)
+  const says = (v) => T('world-says', { people: v.data.people.length, in: H.T(`world-in-${v.data.type}`), facts: v.data.facts, rules: v.rules.on.length, ruleCount: v.rules.count, props: v.rules.properties.length, propCount: v.rules.propertyCount,
+    settings: v.rules.settings.map((s) => ` · ${H.T('worlds-setting', s)}`).join('') });
   async function loadVersions() {
     try { [versionsView, resets] = await Promise.all([api('GET', '/api/versions'), resets ? Promise.resolve({ resets }) : api('GET', '/api/world/resets')]).then(([v, r]) => [v, r.resets]); resetsCache = resets; }
     catch (e) { console.error(e); say(e.message, true); return; }
@@ -1214,13 +1235,44 @@
     // The picks are the shared box's (./picks-box.js), the same the street's gear draws: the kinds of thing the world includes, the kinds of fact
     // it keeps, and in Advanced its rules and the classes it works out (owner, 2026-12-21: "the advanced version of the settings page has both the
     // settings AND the rules ... just one nice blue button"). Under them the setting a ticked pick reads, and Everyone leaves the world.
-    list.innerHTML = Picks.html(V) + settingsHtml();
+    list.innerHTML = growHtml() + Picks.html(V) + settingsHtml();
+    if (!list.hidden) askGrows();
     // Everyone leaves the world from here too (owner, 2026-12-18: "from the settings page as well as the add people pop up"): the same two-step ask as the plus's foot.
     const here = things().length;
     if (!here) gearLeaveArmed = false;
     if (here) list.insertAdjacentHTML('beforeend', gearLeaveArmed
       ? `<div class="join-foot armed"><span>${esc(T('leave-all-confirm', { count: here }))}</span><button type="button" class="small danger" id="props-leave-yes">${esc(T('leave-all-yes'))}</button><button type="button" class="small" id="props-leave-no">${esc(T('leave-all-cancel'))}</button></div>`
       : `<div class="join-foot"><a href="#" class="all-leave" id="props-leave-all" title="${esc(T('leave-all-title'))}">${esc(T('leave-all'))}</a></div>`);
+  }
+  // A world that can grow (owner, 2026-12-25: a small world grown into a bigger one of the same terms): the gear is the world's ontology, so the offer stands at
+  // its foot. Which worlds it can grow into is the world's own say (`growsInto` of GET /api/world, the world file's); what each would bring, or why it cannot,
+  // is the platform's answer (GET /api/world/grows), asked when the gear is open and the world has changed since. The gesture is one change,
+  // { op: 'grow', into }: Undo takes it back and Save keeps it. Nothing here knows a type of world or a term.
+  let GROWS = null, growsAt = null, growsAsked = false;
+  async function askGrows() {
+    if (!V.growsInto?.length || growsAsked || (GROWS && growsAt === `${V.boot}/${V.rowsAt}`)) return;
+    growsAsked = true;
+    const at = `${V.boot}/${V.rowsAt}`;
+    try { GROWS = (await api('GET', '/api/world/grows')).worlds; growsAt = at; } catch (e) { console.error(e); GROWS = null; say(e.message, true); return; } finally { growsAsked = false; }
+    renderProps();
+  }
+  function growHtml() {
+    if (!V.growsInto?.length || !GROWS) return '';
+    return GROWS.map((g) => `<div class="grow-box${g.refused ? ' refused' : ''}" data-grow-box="${esc(g.id)}"><b>${esc(T('grow-title'))}</b><p>${esc(T('grow-about', { world: g.label }))}</p>`
+      + (g.refused ? `<p class="grow-why">${esc(g.missing ? g.refused : `${T('grow-refused', { world: g.label })} ${g.refused}`)}</p>`
+        : g.nothing ? `<p class="grow-why">${esc(T('grow-nothing-left', { world: g.label }))}</p>`
+          : `<p class="grow-brings">${esc(T('grow-brings', g.brings))}</p><button type="button" class="grow-go" data-grow="${esc(g.id)}" title="${esc(T('grow-into-title', { world: g.label }))}">${esc(T('grow-into', { world: g.label }))}</button>`) + '</div>').join('');
+  }
+  async function grow(into) {
+    say('');
+    try {
+      const r = await api('POST', '/api/world/edit', { ops: [{ op: 'grow', into }] });
+      GROWS = null;
+      if (takes(r.view)) render();
+      await H.refresh();
+      if (WORLD) await loadVersions();
+      say(T('grow-done', { world: r.grown.into.name, ...r.grown }));
+    } catch (e) { console.error(e); say(e.message, true); await load(); }
   }
   let gearLeaveArmed = false;
   if (BARRED) {
@@ -1230,9 +1282,11 @@
       if (e.target.closest('#props-leave-all')) { e.preventDefault(); gearLeaveArmed = true; renderProps(); return; }
       if (e.target.closest('#props-leave-no')) { gearLeaveArmed = false; renderProps(); return; }
       if (e.target.closest('#props-leave-yes')) { gearLeaveArmed = false; renderProps(); everyoneLeaves(); return; }
+      const growTo = e.target.closest('#props-pop [data-grow]');
+      if (growTo) { growTo.disabled = true; grow(growTo.dataset.grow); return; }
       if (e.target.closest('#props-open')) {
         list.hidden = !list.hidden; open.setAttribute('aria-expanded', String(!list.hidden));
-        if (!list.hidden) placeGear(list, open);
+        if (!list.hidden) { placeGear(list, open); askGrows(); }
         return;
       }
       if (gearDragged) { gearDragged = false; return; }
@@ -1452,8 +1506,12 @@
       if (isBlank(value) && !fits(p.Property)) far.set(p.Wording, (far.get(p.Wording) ?? 0) + 1);
       if (p.boolean) { const on = String(value) === 'true'; lineIn(p.Property, p.Wording).push(`<input type="checkbox" data-value="${esc(p.Property)}" data-was="${on ? 'true' : ''}"${on ? ' checked' : ''} aria-label="${label}">`); }
       else lineIn(p.Property, p.Wording).push(`<input type="${p.number ? 'number' : 'text'}" data-value="${esc(p.Property)}" data-was="${esc(value ?? '')}" value="${esc(value ?? '')}" aria-label="${label}">` +
-        // (a stated moment is typed as the world reads it, and said beside the box as a person reads it: a 12-hour time)
-        (p.instant && Number.isFinite(TW.instantMs(value)) ? `<small class="as-time" data-as-time="${esc(p.Property)}">${esc(timeOfDay(p, value))}</small>` : ''));
+        // (a stated moment is typed as the world reads it, and said under the box as a person reads it, a 12-hour time; before those words a calendar opens
+        // the browser's date and time chooser, whose choice is written in the box and stated when it is left. Under the box, not beside it: the box keeps
+        // the width a whole date and time needs, card-values-readable.test.mjs)
+        (p.instant ? `<span class="moment-line"><span class="moment-pick-wrap"><button type="button" class="moment-pick" data-pick-for="${esc(p.Property)}" title="${esc(T('card-pick-moment'))}" aria-label="${esc(T('card-pick-moment'))}"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.2" y="3.2" width="11.6" height="10.6" rx="1.6"/><path d="M2.2 6.6h11.6M5.4 1.8v2.8M10.6 1.8v2.8"/></svg></button>` +
+          `<input type="datetime-local" step="1" class="moment-picker" data-moment-for="${esc(p.Property)}" tabindex="-1" aria-hidden="true"></span>` +
+          (Number.isFinite(TW.instantMs(value)) ? `<small class="as-time" data-as-time="${esc(p.Property)}">${esc(TW.clockTime(value, { seconds: false }))}<span class="in-minutes" data-at="${TW.instantMs(value)}">${inMinutes(TW.instantMs(value))}</span></small>` : '') + '</span>' : ''));
     }
     // A kind of link nobody has stated of them yet is a line too, with just its +, when a reader may state it and its domain fits what they are (no
     // domain, or one of their classes, stated or concluded): "is parked in" on a car that is parked nowhere (owner, 2026-12-20: "You can see that
@@ -1553,6 +1611,7 @@
   // The explainer opens every value marked data-er-dag: the rule behind it and the values it came from, computed from the rows of the
   // world's tables as they are now (GET /api/tables/rows) with the tables' own generated TypeScript.
   let explainerReady = false;
+  let handed = null;                  // the rows (and their instant) last handed to the explainer, as text; null when this explainer has none
   // The highest window of this site above this page (a window of another site above it cannot be read: that is where this site's page ends).
   const pageWindow = () => { let w = window; for (;;) { let up = null; try { up = w.parent !== w && w.parent.document ? w.parent : null; } catch { up = null; } if (!up) return w; w = up; } };
   async function explain() {
@@ -1564,14 +1623,21 @@
     // world's rows, so what a card says was computed by this world's own rules (owner, 2026-12-19: a card said every value behind "Person,
     // concluded" was blank). A making that failed is said.
     const served = (await api('GET', '/world-tables/explainer/rulebook-explainer-dag/stamp.json')).stamp;
-    if (served !== window.__EFFORTLESS_EXPLAINER__?.stamp) await X.refresh();
+    if (served !== window.__EFFORTLESS_EXPLAINER__?.stamp) { handed = null; await X.refresh(); }
     if (served !== window.__EFFORTLESS_EXPLAINER__?.stamp) return;        // (not this world's yet: asked again at the next look)
     // (its cards are drawn over the whole page this one is shown in: a profile is a frame inside a visualizer, itself a frame of the stop's page,
     // and drawn inside the profile a card was 360 wide, its rule and its witnessed values never on screen together; owner, 2026-12-23: "the popup
     // for the explainer needs to be a floating window that can be moved and resized")
-    if (!explainerReady) { X.init({ mode: 'modal', corner: 'bottom-right', cardWindow: pageWindow, routing: { navigateTable: (table) => X.openModal(table || null) } }); explainerReady = true; } else X.enhanceCells(document);
+    if (!explainerReady) { window.RulebookAdmin.wireMarks(document, () => X.init({ mode: 'modal', corner: 'bottom-right', cardWindow: pageWindow, routing: { navigateTable: (table) => X.openModal(table || null) } })); explainerReady = true; }
+    else window.RulebookAdmin.wireMarks(document, () => X.enhanceCells(document));
     // (with the instant the engine computed them at: the witness's NOW() is the world's look, never this browser's clock)
+    // Handed only when they are not the rows handed last: setRows throws away what the witness worked out and draws an open card again with its
+    // opened lines shut, and a line opened after that showed nothing under it (2026-12-24: "is voted for by as subject count" on June's card,
+    // empty where it lists the ballot; this page looks every few seconds with nothing changed). testing/app/witness-survives-a-look.test.mjs
     const { rows, at } = await api('GET', '/api/tables/rows');
+    const these = JSON.stringify([rows, at]);
+    if (these === handed) return;
+    handed = these;
     X.setRows(rows, { now: at });
   }
 
@@ -1585,13 +1651,45 @@
     if (el.dataset.setting) return edit([setWorld({ [el.dataset.setting]: Number(el.value) })]);
     const personCard = el.closest('.person');
     if (personCard && el.dataset.name !== undefined) return el.value.trim() ? edit([{ op: 'rename', id: personCard.dataset.id, label: el.value.trim() }]) : load();
-    if (personCard && el.dataset.value) {
-      const text = el.type === 'checkbox' ? (el.checked ? 'true' : '') : el.value.trim(), was = el.dataset.was;
-      if (text === was) return null;
-      return edit(text === '' ? [{ op: 'unstate', subject: personCard.dataset.id, property: el.dataset.value, value: was }] : [{ op: 'state', subject: personCard.dataset.id, property: el.dataset.value, value: text }]);
-    }
+    if (personCard && el.dataset.value) return stateValue(el);
     return null;
   });
+  // A value typed on a card is stated when the reader says so: Enter, or leaving the field. It is NOT stated because the card drew itself again under them.
+  // In a world whose clock runs an open card is drawn again at every look, the field being typed in is taken out of the page as that happens, and the browser
+  // sends that field's change as it goes: half a time ("17:4:00") was stated and refused, and the whole of it stated the moment its last key was typed, with no
+  // Enter (2026-12-26). While the card is drawn again (drawingPop, fillPop) nothing is stated; what was typed is put back in the new field with its caret. The
+  // browser does not count that new field as changed, so Enter and leaving the field are heard here too. card-field-is-stated-on-enter.test.mjs
+  let drawingPop = false;
+  function stateValue(el) {
+    const personCard = el.closest('.person');
+    if (drawingPop || !personCard || !el.dataset.value) return null;
+    const text = el.type === 'checkbox' ? (el.checked ? 'true' : '') : el.value.trim(), was = el.dataset.was;
+    if (text === was) return null;
+    el.dataset.was = text;      // (stated once: the browser's own change may follow the key or the leaving that stated it)
+    return edit(text === '' ? [{ op: 'unstate', subject: personCard.dataset.id, property: el.dataset.value, value: was }] : [{ op: 'state', subject: personCard.dataset.id, property: el.dataset.value, value: text }]);
+  }
+  const typedValue = (el) => (el.matches?.('.person input[data-value]:not([type="checkbox"])') ? el : null);
+  document.addEventListener('keydown', (e) => { const el = e.key === 'Enter' && !e.isComposing ? typedValue(e.target) : null; if (el) { e.preventDefault(); stateValue(el); } });
+  document.addEventListener('focusout', (e) => { const el = typedValue(e.target); if (el) stateValue(el); });
+  // A moment's calendar (owner, 2026-12-27: "That date time entry clearly knows it's a date - but has no date helper capabilities"): it opens the browser's
+  // date and time chooser at the box's time (the world's, UTC); what is chosen is written in the box at once, in the shape the box held (time-words.js
+  // fromPicker), and stated as the box's value is, once, when the chooser is left or Enter is pressed in it. While it is open the card is not drawn again
+  // (fillPop waits, as for a list), so the chooser stays open while the world's clock runs. card-moment-picker.test.mjs
+  const momentBox = (picker) => picker.closest('.person')?.querySelector(`input[data-value="${CSS.escape(picker.dataset.momentFor)}"]`);
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest?.('button.moment-pick');
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const picker = b.parentElement.querySelector('input[data-moment-for]'), box = momentBox(picker);
+    picker.value = TW.pickerValue(Number.isFinite(TW.instantMs(box?.value)) ? box.value : V.clock?.now);
+    picker.focus();
+    try { picker.showPicker(); } catch { /* a browser that will not open it from here: the chooser has the caret, and its keys choose */ }
+  }, true);
+  const choseMoment = (picker) => { const box = momentBox(picker), v = box && TW.fromPicker(picker.value, box.value || box.dataset.was); if (v) box.value = v; };
+  for (const type of ['input', 'change']) document.addEventListener(type, (e) => { if (e.target.matches?.('input[data-moment-for]')) choseMoment(e.target); });
+  // (heard as the chooser's blur begins, before the card that waited for it is drawn again and takes the chooser out of the page)
+  document.addEventListener('blur', (e) => { if (e.target.matches?.('input[data-moment-for]')) { const box = momentBox(e.target); if (box) stateValue(box); } }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches?.('input[data-moment-for]')) { e.preventDefault(); const box = momentBox(e.target); if (box) stateValue(box); } });
   document.addEventListener('submit', (e) => {
     if (e.target.method === 'dialog') return;
     e.preventDefault();
@@ -1630,7 +1728,7 @@
     const more = document.querySelector(`.person[data-id="${CSS.escape(id)}"] details.person-more`);
     if (more) more.open = false;
   }
-  document.addEventListener('change', (e) => { const form = e.target.closest?.('form[data-add]'); if (form && e.target.matches('input[type="text"]')) stateFromCard(form); });
+  document.addEventListener('change', (e) => { const form = e.target.closest?.('form[data-add]'); if (form && !drawingPop && e.target.matches('input[type="text"]')) stateFromCard(form); });
   // (a name picked from the list of names is entered at once: the browser says so as an input that replaces the text)
   document.addEventListener('input', (e) => {
     const form = e.target.closest?.('form[data-add]');
@@ -1959,6 +2057,9 @@
   // it is in use (drawing it again closed the list and put back the first kind of fact: owner, 2026-12-19, "as soon as we've picked a predicate,
   // the drop down goes away and it goes back to the default predicate"), and what the reader picked or typed in it stays as it was.
   let popDrawn = null, popWaiting = false;
+  // A box that offers names (State a fact) is showing its list once the reader presses or types in it, and drawing the card again closes it: the card
+  // waits then, as for a list. (A box the page only put the caret in offers nothing, and the card is drawn as ever.)
+  for (const type of ['pointerdown', 'input']) document.addEventListener(type, (e) => { if (e.target.matches?.('input[list]')) e.target.dataset.offering = '1'; }, true);
   function fillPop() {
     const pop = document.getElementById('person-pop');
     if (!pop || popped === null) return;
@@ -1966,25 +2067,31 @@
     if (!row) { pop.close(); return; }
     const html = `<form method="dialog" class="pop-close"><button class="x" title="${esc(T('close'))}" aria-label="${esc(T('close'))}">×</button></form>${card(row)}<p class="card-said" role="status" hidden></p>`;
     if (html === popDrawn && pop.firstChild) return;
+    // The popup a + opened is inside what is drawn again (owner, 2026-12-28: "it pops up my options, and then that window dissapears about 5s later"):
+    // the card waits for it to be shut, and is drawn then. card-popup-stays.test.mjs
+    if (pop.querySelector('.fact-pop')) { pop.addEventListener('fact-pop-closed', fillPop, { once: true }); return; }
     const using = pop.contains(document.activeElement) ? document.activeElement : null;
-    if (using && using.matches('select')) {
-      if (!popWaiting) { popWaiting = true; using.addEventListener('blur', () => { popWaiting = false; fillPop(); }, { once: true }); }
+    if (using && using.matches('select, input[data-moment-for], input[list][data-offering]')) {      // (a list, or a moment's chooser, open: drawn again once it is left)
+      if (!popWaiting) { popWaiting = true; using.addEventListener('blur', () => { popWaiting = false; setTimeout(fillPop, 0); }, { once: true }); }
       return;
     }
     const controls = () => [...pop.querySelectorAll('select, input:not([type=checkbox]):not([type=hidden]), textarea')];
-    const kept = controls().map((el) => ({ value: el.value, checked: el.checked, focused: el === using, at: el === using && 'selectionStart' in el ? [el.selectionStart, el.selectionEnd] : null }));
+    // (only what the reader changed or is in is put back: a box left as it was drawn takes the world's value of now, not the one it showed before)
+    const kept = controls().map((el) => ({ value: el.value, checked: el.checked, focused: el === using, at: el === using && 'selectionStart' in el ? [el.selectionStart, el.selectionEnd] : null,
+      theirs: el === using || el.type === 'radio' || el.matches('select') || el.value !== el.defaultValue }));
     const sameCard = pop.firstElementChild?.nextElementSibling?.dataset?.id === String(popped);
-    pop.innerHTML = html;
+    drawingPop = true;      // (the field in use is taken out here, and the browser sends its change as it goes: nothing is stated by that, see stateValue)
+    try { pop.innerHTML = html; } finally { drawingPop = false; }
     popDrawn = html;
     paintSaid(pop.querySelector('.card-said'));
     if (sameCard) controls().forEach((el, i) => {
       const k = kept[i];
-      if (!k) return;
+      if (!k || !k.theirs) return;
       if (el.type === 'radio') el.checked = k.checked;       // (which kind of property is being added: a formula's box shows while it is the choice)
       else if (el.matches('select') ? [...el.options].some((o) => o.value === k.value) : true) el.value = k.value;
       if (k.focused) { el.focus(); if (k.at) try { el.setSelectionRange(k.at[0], k.at[1]); } catch { /* a field with no caret */ } }
     });
-    if (explainerReady) window.EffortlessExplainer.enhanceCells(pop);      // a card opened between two looks at the world has its marks at once
+    if (explainerReady) window.RulebookAdmin.wireMarks(pop, () => window.EffortlessExplainer.enhanceCells(pop));      // a card opened between two looks at the world has its marks at once
   }
   svg.addEventListener('pointercancel', () => { if (drag && drag.link) rubber(null); drag = null; });
   svg.addEventListener('keydown', (e) => {

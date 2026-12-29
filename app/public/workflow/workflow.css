@@ -181,3 +181,8 @@ main { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 16px; al
 /* a fact of the lists pointed at (scene/factsbar.js): the steps it names and the arrow between them */
 .step.fact-lit { box-shadow: 0 0 0 4px #ffd54a, 0 8px 22px rgba(20,40,70,.2); }
 .arrow.fact-lit { stroke: #e0a800; stroke-width: 4.2; opacity: 1; }
+
+/* What the world concludes of each step's time: when it is expected to start, or what it actually took and how far over its estimate (owner, 2026-12-24) */
+.schedule { margin: 4px 0 0; font-size: 12px; color: #4a5568; }
+.schedule.over { color: #b4231a; font-weight: 600; }
+.job-note { white-space: normal; margin: 2px 0 0; font-size: 13px; color: #b4231a; font-weight: 600; }

@@ -35,10 +35,11 @@ test('the full world is version 1 with everything on; the basic world is her fam
     assert.ok(full.properties.every((r) => isIn(full, r.PropertyId)), 'and every property');
     // (who says a fact of a kind: a link's subject, or whoever says a value)
     const said = (t, p) => [...t.links.filter((l) => l.property === p && l.stated).map((l) => l.subject), ...t.values.filter((v) => v.property === p).map((v) => v.individual)].sort();
-    const EXTRA = ['hasAddress', 'hasFavoriteColor', 'isJuggler', 'isSiblingOf'];
+    // (the home kinds are out of the basic world too: its template keeps her family alone; 2026-12-25)
+    const EXTRA = ['hasFavoriteColor', 'hasHome', 'houseNumber', 'isJuggler', 'isSiblingOf', 'keepsHouseAt', 'livesAt', 'onStreet', 'parentHome', 'spouseHome'];
     assert.deepEqual(said(full, 'isSiblingOf'), ['Donny'], 'siblings');
     assert.deepEqual(said(full, 'isJuggler'), ['Tessa'], 'a juggler');
-    assert.equal(said(full, 'hasAddress').length, 6, 'everybody\'s address');
+    assert.equal(said(full, 'hasHome').length, 6, 'everybody\'s home');
     assert.ok(full.individuals.some((r) => r.id === 'BremenHigh'));
 
     const resets = (await app.api('GET', '/api/world/resets')).resets.map((r) => r.id);
@@ -46,7 +47,7 @@ test('the full world is version 1 with everything on; the basic world is her fam
     await app.api('POST', '/api/world/reset/basic-world');
     const basic = await worldOf(app);
     assert.ok(!basic.individuals.some((r) => r.id === 'BremenHigh'), 'Bremen High has left');
-    assert.deepEqual(EXTRA.map((p) => said(basic, p).length), [0, 0, 0, 0], 'no colour, address, juggler or sibling holds');
+    assert.deepEqual(EXTRA.map((p) => said(basic, p).length), EXTRA.map(() => 0), 'no colour, home, juggler or sibling holds');
     assert.deepEqual(basic.properties.filter((r) => !isIn(basic, r.PropertyId)).map((r) => r.PropertyId).sort(), EXTRA);
     assert.equal(are(basic, 'BigSchool').length, 0, 'the basic world has no big school (her page has none)');
     assert.equal(ruleIsOn(basic, 'chain'), false, 'the bells and whistles are off');

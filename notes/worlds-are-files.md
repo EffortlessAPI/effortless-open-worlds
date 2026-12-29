@@ -43,7 +43,10 @@ a good town); `TOWNS-PLAN.md` is what is still to do.
   and `rulebook-to-xlsx` timed out (2026-12-17). So a built-in town is **at most 10 individuals, people and places
   together** (`town-files.test.mjs` holds it), and a carried kind of link has NO candidate rows (`candidates.mjs`): only
   what is stated of it is a row, so a town carries any number of kinds at the cost of their facts. No rule concludes
-  anything for a carried kind, its `symmetric` included.
+  anything for a carried kind, its `symmetric` included. (Later: the tables do, once the kind is in the world's ontology, and a small
+  world that has one in its ontology is read from its tables (`fromTables` in `app/lib/owl.mjs`). The stored rulebook still holds no candidate rows for
+  it; `world-tables.test.mjs` holds those links to the reasoner and everything else to the stored rulebook. Do not give a carried kind candidate rows to
+  make the two forms agree.)
 - **Somebody else's town** (a show's, a film's) is a file outside this repository: `towns-local/` is git-ignored,
   and such a file is dropped on home like any other. Nothing of this repository may name it.
 - **A setting is asked for only while what reads it is on** (owner, 2026-12-17: "the dialog box will get simpler until
@@ -96,3 +99,12 @@ expected Otto failed). A test of how the app BEHAVES starts from `townHub()` / `
 (her eight individuals, every rule on) laid over the COMMITTED build's two rulebook files by `app/lib/laytown.mjs`, the same function a copy of the site is
 handed its town by. `startApp` uses it by default. `committedHub()` / `committed(path)` are only for a test ABOUT the committed files (the README's counts,
 the files being level, what is published). A field added since the fixture was made keeps the build's own value. Never point a behaviour test at version 1.
+
+## The Town Hall's worked-out values name their class (2026-12-25)
+
+Found when the validator was reviewed: a person's card listed "candidates with the most votes 0", a number of the hall's, above "has the most votes yes".
+A worked-out value with no `domain` is worked out for every individual, so the hall's counts were computed, as 0, for each person, ward and shop. The
+Town Hall's file now says the class of each of its fourteen formulas, as the Family Fair's does: the election's counts are the hall's (`Capitol`), a
+candidate's standing the candidate's (`Candidate`), a regulation's time the regulation's (`Regulation`). What the world concludes from them (Leading,
+Elected, Lost, Tied, In a runoff, Passed, In force) is as it was, on the three engines. Test: `town-hall-values-name-their-class`; every test that reads
+the Town Hall was run after it.

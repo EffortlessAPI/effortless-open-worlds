@@ -1,0 +1,257 @@
+{
+  "format": "effortless-world/1",
+  "id": "transitive-town",
+  "name": "Transitive Town",
+  "description": "Five generations of one family on one street. Only who is whose parent is stated; everybody above somebody is their ancestor because the town says an ancestor of an ancestor is an ancestor. Pull one parent link out of the middle and every ancestor above it is no longer known.",
+  "source": "The town and its people are invented for this project; nothing is taken from any existing work. The pictures are standard Unicode emoji.",
+  "classes": [
+    {
+      "id": "Elder",
+      "label": "Elder",
+      "subClassOf": "Person"
+    }
+  ],
+  "properties": [
+    {
+      "id": "knitsFor",
+      "label": "knits for",
+      "kind": "link"
+    }
+  ],
+  "individuals": [
+    {
+      "id": "Greta",
+      "label": "Greta",
+      "name": "Greta Moll",
+      "portrait": {
+        "emoji": "👵"
+      }
+    },
+    {
+      "id": "Hanne",
+      "label": "Hanne",
+      "name": "Hanne Moll",
+      "portrait": {
+        "emoji": "👩"
+      }
+    },
+    {
+      "id": "Otto",
+      "label": "Otto",
+      "name": "Otto Moll",
+      "portrait": {
+        "emoji": "👴"
+      }
+    },
+    {
+      "id": "Lena",
+      "label": "Lena",
+      "name": "Lena Moll",
+      "portrait": {
+        "emoji": "👩‍🦰"
+      }
+    },
+    {
+      "id": "Piet",
+      "label": "Piet",
+      "name": "Piet Moll",
+      "portrait": {
+        "emoji": "🧒"
+      }
+    },
+    {
+      "id": "Nina",
+      "label": "Nina",
+      "name": "Nina Moll",
+      "portrait": {
+        "emoji": "👧"
+      }
+    },
+    {
+      "id": "Home1MillLane",
+      "label": "1 Mill Lane",
+      "portrait": {
+        "emoji": "🏠"
+      }
+    },
+    {
+      "id": "Home3MillLane",
+      "label": "3 Mill Lane",
+      "portrait": {
+        "emoji": "🏠"
+      }
+    },
+    {
+      "id": "Home5MillLane",
+      "label": "5 Mill Lane",
+      "portrait": {
+        "emoji": "🏠"
+      }
+    },
+    {
+      "id": "MillSchool",
+      "label": "Mill School",
+      "name": "Mill School",
+      "portrait": {
+        "emoji": "🏫"
+      }
+    }
+  ],
+  "facts": [
+    [
+      "Greta",
+      "isParentOf",
+      "Hanne"
+    ],
+    [
+      "Hanne",
+      "isParentOf",
+      "Otto"
+    ],
+    [
+      "Otto",
+      "isParentOf",
+      "Lena"
+    ],
+    [
+      "Lena",
+      "isParentOf",
+      "Piet"
+    ],
+    [
+      "Lena",
+      "isParentOf",
+      "Nina"
+    ],
+    [
+      "Piet",
+      "isSiblingOf",
+      "Nina"
+    ],
+    [
+      "MillSchool",
+      "isA",
+      "School"
+    ],
+    [
+      "Piet",
+      "attends",
+      "MillSchool"
+    ],
+    [
+      "Nina",
+      "attends",
+      "MillSchool"
+    ],
+    [
+      "Piet",
+      "hasGradeLevel",
+      4
+    ],
+    [
+      "Nina",
+      "hasGradeLevel",
+      2
+    ],
+    [
+      "Home1MillLane",
+      "isA",
+      "House"
+    ],
+    [
+      "Home1MillLane",
+      "houseNumber",
+      1
+    ],
+    [
+      "Home1MillLane",
+      "onStreet",
+      "Mill Lane"
+    ],
+    [
+      "Home3MillLane",
+      "isA",
+      "House"
+    ],
+    [
+      "Home3MillLane",
+      "houseNumber",
+      3
+    ],
+    [
+      "Home3MillLane",
+      "onStreet",
+      "Mill Lane"
+    ],
+    [
+      "Home5MillLane",
+      "isA",
+      "House"
+    ],
+    [
+      "Home5MillLane",
+      "houseNumber",
+      5
+    ],
+    [
+      "Home5MillLane",
+      "onStreet",
+      "Mill Lane"
+    ],
+    [
+      "Greta",
+      "hasHome",
+      "Home1MillLane"
+    ],
+    [
+      "Hanne",
+      "hasHome",
+      "Home1MillLane"
+    ],
+    [
+      "Otto",
+      "hasHome",
+      "Home3MillLane"
+    ],
+    [
+      "Lena",
+      "hasHome",
+      "Home5MillLane"
+    ],
+    [
+      "Greta",
+      "isA",
+      "Elder"
+    ],
+    [
+      "Hanne",
+      "isA",
+      "Elder"
+    ],
+    [
+      "Greta",
+      "knitsFor",
+      "Piet"
+    ],
+    [
+      "Greta",
+      "knitsFor",
+      "Nina"
+    ]
+  ],
+  "rules": {
+    "inverse": true,
+    "symmetric": true,
+    "chain": true,
+    "domain": true,
+    "disjoint": true,
+    "subproperty": true,
+    "transitive": true,
+    "subclass": true
+  },
+  "uses": { "isAncestorOf": true, "livesAt": true, "keepsHouseAt": true, "spouseHome": true, "parentHome": true },
+  "settings": {
+    "BigSchoolMinSize": 3
+  },
+  "views": ["Street", "Graph", "OwlAndShacl", "PostgresTables", "OntologyEditor"]
+}

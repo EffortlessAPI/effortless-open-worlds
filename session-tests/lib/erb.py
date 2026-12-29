@@ -10,8 +10,10 @@ import json
 import os
 import shutil
 import subprocess
+import hashlib
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -237,6 +239,25 @@ def rows_by_key(doc, table_name, key):
 
 
 # ---------------------------------------------------------------- HermiT
+
+def download_pinned(url: str, sha256: str, path: Path, attempts: int = 5, wait: float = 10) -> Path:
+    """A published file, downloaded once into `path` and checked by its hash. A server that answers 5xx or
+    drops the connection is asked again (raw.githubusercontent.com answered 503 in the nightly of 87db646);
+    a file that arrives and is not the pinned one is refused at once, since asking again cannot change it."""
+    if not path.exists():
+        for attempt in range(1, attempts + 1):
+            run = subprocess.run(["curl", "-sSfL", "-o", str(path), url], capture_output=True, text=True, timeout=300)
+            if run.returncode == 0:
+                break
+            path.unlink(missing_ok=True)
+            if attempt == attempts:
+                raise SystemExit(f"Could not download {url} in {attempts} tries:\n{run.stderr}")
+            time.sleep(wait * attempt)
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    if digest != sha256:
+        raise SystemExit(f"{path} is not the published file this test was written for (sha256 {digest}).")
+    return path
+
 
 def hermit_jar() -> Path:
     override = os.environ.get("HERMIT_JAR")

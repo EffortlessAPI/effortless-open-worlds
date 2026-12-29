@@ -39,7 +39,7 @@ test('The Corner Kitchen: each cook at a stove with what the chains say they nee
     assert.deepEqual(await page.run('[...document.querySelectorAll(".cook")].map((c) => [c.dataset.cook, c.dataset.kind]).sort()'), [['Mara', 'chef'], ['Theo', 'lineCook']]);
     assert.deepEqual(await page.run('[...document.querySelectorAll(".dish")].map((d) => [d.dataset.dish, d.dataset.kind]).sort()'), [['PlumTart', 'dessert'], ['RoastChicken', 'main'], ['TomatoSoup', 'soup']]);
     assert.deepEqual(await page.run('[...document.querySelectorAll(".van")].map((d) => [d.dataset.supplier, d.dataset.kind]).sort()'), [['CrumbBakery', 'bakery'], ['GreenAcre', 'farm'], ['HillFarm', 'farm']]);
-    assert.equal(await page.run('document.querySelectorAll(".ingredient").length'), 4, 'the pantry holds the four ingredients');
+    assert.equal(await page.run('document.querySelectorAll(".ingredient").length'), 6, 'the pantry holds the four ingredients and the two it has in stock');
     // Inverse: Mara's dishes are stated from hers (cooks) and the tickets say who cooks them by the Inverse rule: the stoves and the tickets agree.
     const p = await plan(page);
     assert.deepEqual(p.cooks.map((c) => [c.id, c.cooks.sort()]), [['Mara', ['PlumTart', 'RoastChicken', 'TomatoSoup']], ['Theo', []]]);
@@ -221,9 +221,9 @@ test('the plan reads only the terms the catalog binds: other terms, other drawin
   };
   const roles = (r) => ({ roles: r });
   const bindings = { Stove: roles({ cook: 'Baker', chef: 'Boss', lineCook: 'Hand', cooks: 'makes', station: 'at', needsIngredient: 'wants', reliesOn: 'trusts' }),
-    Pass: roles({ dish: 'Plate', soup: 'Broth', main: 'Big', dessert: 'Sweet', table: 'for', cookedBy: 'madeBy', needs: 'uses', dependsOn: 'relies', served: 'by', done: 'ate', takes: 'takes', secondsPast: 'spast', pastServe: 'past' }),
-    Pantry: roles({ ingredient: 'Spice', comesFrom: 'from' }), DeliveryDoor: roles({ supplier: 'Source', farm: 'Field', bakery: 'Oven', supplies: 'gives' }),
-    DeliveryClock: roles({ due: 'due', arrived: 'here', secondsLate: 'secs', minutesLate: 'mins', pastDue: 'past', window: 'span', soon: 'Near', departed: 'Gone', nearDue: 'closing', hasLeft: 'gone', called: 'phoned', late: 'Tardy', atRisk: 'Shaky', worried: 'Anxious', warned: 'Heads', nervous: 'Edgy' }) };
+    Pass: roles({ dish: 'Plate', soup: 'Broth', main: 'Big', dessert: 'Sweet', table: 'for', cookedBy: 'madeBy', needs: 'uses', dependsOn: 'relies', served: 'by', done: 'ate', minutesPast: 'mpast', takes: 'takes', secondsPast: 'spast', pastServe: 'past' }),
+    Pantry: roles({ ingredient: 'Spice', comesFrom: 'from', stock: 'Held', standsInFor: 'swaps' }), DeliveryDoor: roles({ supplier: 'Source', farm: 'Field', bakery: 'Oven', supplies: 'gives' }),
+    DeliveryClock: roles({ due: 'due', arrived: 'here', secondsLate: 'secs', minutesLate: 'mins', pastDue: 'past', window: 'span', soon: 'Near', departed: 'Gone', nearDue: 'closing', hasLeft: 'gone', called: 'phoned', late: 'Tardy', atRisk: 'Shaky', worried: 'Anxious', warned: 'Heads', nervous: 'Edgy', asked: 'Quizzed' }) };
   view.isA.push({ individual: 'Mine', class: 'Tardy' }, { individual: 'Stew', class: 'Shaky' });
   const plan = kitchenPlan(view, bindings);
   assert.deepEqual(plan.cooks.map((c) => [c.id, c.kind, c.cooks]), [['Ann', 'cook', ['Stew']]]);

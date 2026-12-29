@@ -29,8 +29,22 @@ export function findChrome() {
 // Headless Chromium on Linux has no pointing device, so the page's `(hover: none)` and `(pointer: coarse)` media queries match, as on a phone (the pencils
 // of the street and the Fair are always shown there, by design); a test of what a person with a mouse sees says it has one, as headless Chrome on macOS does.
 // No sound card: Chrome's audio clock follows the machine's output device and stands still when it is busy or gone (street-music saw 0.005 s after 3 s), so a page's music never played a step; with the output off the clock runs on its own.
+// Headless Chrome on Linux draws classic scrollbars of 15 px (macOS's are overlays that take no room), so a page was 15 px narrower than the window
+// it was sized to ("the picture is as wide as its frame (1770 of 1785)", nightly run 51815951160): hidden, as on the Mac the figures come from.
 const LINUX_FLAGS = process.platform === 'linux'
-  ? ['--no-sandbox', '--disable-dev-shm-usage', '--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4'] : [];
+  ? ['--no-sandbox', '--hide-scrollbars', '--disable-dev-shm-usage', '--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4'] : [];
+
+// A page's animation frames, held by the test: put in with page.inEveryPage(FRAMES_HELD) (or page.run for the page already open), the page's frames wait
+// until window.__frames.step() (one frame, awaited, the frames after it held again) or .go() (they run again); .hold() holds them once more. A slow runner
+// draws few frames between two steps of a test and a fast one many: a test of what a page draws in a look, or of where a thing starts, holds them, so
+// what it reads is the same on both (garage-lift, garage-job-signs).
+export const FRAMES_HELD = `(() => { if (window.__frames) return; const real = window.requestAnimationFrame.bind(window); let held = [];
+  window.requestAnimationFrame = (cb) => (held ? (held.push(cb), 0) : real(cb));
+  window.__frames = {
+    hold() { held = held || []; return true; },
+    step() { const now = (held || []).splice(0); return new Promise((done) => { for (const cb of now) real(cb); real(() => done(true)); }); },
+    go() { const now = held || []; held = null; for (const cb of now) real(cb); return true; },
+  }; })()`;
 
 export async function openPage(url, { timeoutMs = 20000 } = {}) {
   const CHROME = findChrome();
@@ -117,6 +131,8 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
       await run(`location.href = ${JSON.stringify(url)}`).catch(() => undefined);
       await until(`window.__beforeReload === undefined && document.readyState === 'complete'`, `the page at ${url}`);
     };
+    // A script that runs first in every document the page loads from here on (a sign-in loads the page again, and what a test put on the old window is gone).
+    const inEveryPage = async (source) => { await send('Page.enable', {}, sessionId); await send('Page.addScriptToEvaluateOnNewDocument', { source }, sessionId); };
     // A click at a point, again and again as a person would when nothing happened, until the expression is truthy: for a page that takes
     // its clicks only once it has finished starting, with nothing on it to say so (the world inside a frame).
     const clickUntil = async (x, y, expression, what = expression) => {
@@ -182,6 +198,15 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
       };
       return { run: runIn, until: untilIn };
     };
-    return { run, until, reload, goto, clickUntil, close, shot, size, click, drag, type, hover, frame, errors: () => [...thrown] };
+    return { run, until, reload, goto, inEveryPage, clickUntil, close, shot, size, click, drag, type, hover, frame, errors: () => [...thrown] };
   } catch (e) { await close(); throw e; }
+}
+
+// The list of what a picture does not draw is closed to a button (street/widgets/unknowns.js): somebody about to press or drag a name in it opens it first, as a person does.
+export async function openListFor(page, selector) {
+  const at = await page.run(`(() => { const el = document.querySelector(${JSON.stringify(selector)}), a = el?.closest('.unknowns'); if (!a || a.classList.contains('open')) return null;
+    const r = a.querySelector(':scope > .unknowns-toggle').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+  if (!at) return;
+  await page.click(at[0], at[1]);
+  await page.until(`document.querySelector(${JSON.stringify(selector)}).closest('.unknowns').classList.contains('open')`, 'the list of what is not drawn, open');
 }

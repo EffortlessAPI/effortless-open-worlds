@@ -3,8 +3,9 @@
 //
 // Every world is laid over the platform's own rows (is parent of, attends, has role ...; Person, Building, School, Student; the classes Big school ...).
 // A world uses some of them and not others. One that it does not use is NOT PART OF THE WORLD: not in the gear, not on the graph or the Board, not in
-// the world's file when it goes out. This module is the ONE place that says which (lay time: worldfile.mjs `worldRows`; view time: core/state.mjs `worldNow`,
-// and the file out: `worldFile`), over plain rows, so the three cannot drift apart.
+// the world's file when it goes out, not in its OWL. This module is the ONE place that says which (lay time: worldfile.mjs `worldRows`; view time:
+// core/state.mjs `worldNow`; the file out: `worldFile`; the OWL out and back in: owl.mjs `turtle` and `take`, through `withoutHidden`), over plain rows,
+// so they cannot drift apart.
 //
 // A platform kind is the world's own when ANY of these holds:
 //   - its file says `uses: true` (a person bringing it in on purpose);
@@ -14,9 +15,11 @@
 // file says no (as it was before this module). What is none of the above, in a world with kinds of its own, and is switched out, is hidden. The rows stay in the rulebook (the engines' tables are written from them, and
 // `{ op: 'property' | 'uses', on: true }` brings one back); only the view and the file leave them out.
 const blank = (v) => v === null || v === undefined || v === '';
+// The classes a column of a definition lists (IntersectionOf, UnionOf, NotIn: separated by commas).
+const parts = (v) => String(v ?? '').split(/,\s*/).filter(Boolean);
 
 // model: { properties: [{ id, kind, group, domain, range, formula, platform }], classes: [{ id, subClassOf, platform }], axioms: [{ kind, property, first, second, through }],
-//          definitions: [{ onProperty, intersectionOf, onClass, someValuesFrom, own }], groups: Set (the platform's PickGroups) }
+//          definitions: [{ onProperty, intersectionOf, unionOf, notIn, onClass, someValuesFrom, allValuesFrom, own }], groups: Set (the platform's PickGroups) }
 // `in`: { properties: Set, classes: Set } seeds, grown to everything they need (an id in `except` is never brought in by need: the file said no).
 export function close(model, within, except = new Set()) {
   const props = new Map(model.properties.map((p) => [p.id, p])), classes = new Map(model.classes.map((c) => [c.id, c]));
@@ -39,12 +42,14 @@ export function close(model, within, except = new Set()) {
       else if (a.kind === 'chain' && within.properties.has(a.property)) {
         for (const m of [a.first, a.second]) changed = addProperty(m) || changed;
         changed = addClass(a.through) || changed;         // (a chain through a class cannot do without the class: the Fair's turns that are on the ride)
+        changed = addClass(a.from) || changed;
       }
     }
     for (const id of [...within.classes]) changed = addClass(classes.get(id).subClassOf) || changed;
     for (const d of model.definitions) if (d.own) {
       for (const p of [d.onProperty]) if (!blank(p)) changed = addProperty(p) || changed;
-      for (const c of [d.intersectionOf, d.onClass, d.someValuesFrom]) changed = addClass(c) || changed;
+      // (every class the definition reads: the ones it is all of, one of, none of, and the class its property's values are of)
+      for (const c of [...parts(d.intersectionOf), ...parts(d.unionOf), ...parts(d.notIn), d.onClass, d.someValuesFrom, d.allValuesFrom]) changed = addClass(c) || changed;
     }
   }
   return within;
@@ -72,7 +77,15 @@ export function hiddenOf(model, held, stated) {
   const properties = new Set(model.properties.filter((p) => p.platform && p.kind !== 'type' && !within.properties.has(p.id)).map((p) => p.id));
   const classes = new Set(model.classes.filter((c) => c.platform && !within.classes.has(c.id)).map((c) => c.id));
   // a defined class of the platform's is hidden with the kinds it reads (Big school reads attends, School and Student)
-  const definitions = new Set(model.definitions.filter((d) => !d.own && ((!blank(d.onProperty) && properties.has(d.onProperty)) || [d.intersectionOf, d.onClass].some((c) => !blank(c) && classes.has(c)))).map((d) => d.id));
+  // (and with a class it intersects that is hidden, the platform's or another definition: Child at home is Has no home stated and Not a parent)
+  const definitions = new Set();
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const d of model.definitions) {
+      if (d.own || definitions.has(d.id)) continue;
+      if ((!blank(d.onProperty) && properties.has(d.onProperty)) || [...parts(d.intersectionOf), ...parts(d.unionOf), d.onClass, d.allValuesFrom].some((c) => !blank(c) && (classes.has(c) || definitions.has(c)))) { definitions.add(d.id); grew = true; }
+    }
+  }
   return { properties, classes, definitions };
 }
 
@@ -84,8 +97,8 @@ export function modelOfRows(ws) {
   const model = {
     properties: properties.map((p) => ({ id: p.PropertyId, kind: p.PropertyKind, group: p.PickGroup ?? null, domain: p.DomainClass ?? null, range: p.RangeClass ?? null, formula: p.ValueFormula ?? null, platform: platformProperties.has(p.PropertyId) })),
     classes: ws.rows('Things').filter((t) => t.Kind === 'class').map((t) => ({ id: t.ThingId, subClassOf: t.SubClassOf ?? null, platform: platformClasses.has(t.ThingId) })),
-    axioms: ws.rows('PropertyAxioms').map((a) => ({ kind: a.Kind, property: a.Property, first: a.First, second: a.Second, through: a.Through ?? null })),
-    definitions: (ws.tables.ClassDefinitions ? ws.rows('ClassDefinitions') : []).map((d) => ({ id: d.ClassDefinitionId, onProperty: d.OnProperty, intersectionOf: d.IntersectionOf, onClass: d.OnClass, someValuesFrom: d.SomeValuesFrom, own: d.IsCarried === true })),
+    axioms: ws.rows('PropertyAxioms').map((a) => ({ kind: a.Kind, property: a.Property, first: a.First, second: a.Second, through: a.Through ?? null, from: a.From ?? null })),
+    definitions: (ws.tables.ClassDefinitions ? ws.rows('ClassDefinitions') : []).map((d) => ({ id: d.ClassDefinitionId, onProperty: d.OnProperty, intersectionOf: d.IntersectionOf, onClass: d.OnClass, someValuesFrom: d.SomeValuesFrom, unionOf: d.UnionOf, allValuesFrom: d.AllValuesFrom, notIn: d.NotIn, own: d.IsCarried === true })),
     groups: new Set(ws.rows('PickGroups').map((g) => g.PickGroupId)),
   };
   const stated = { properties: new Set(), classes: new Set() };
@@ -98,4 +111,57 @@ export function modelOfRows(ws) {
 export function hiddenInRows(ws) {
   const { model, stated, held } = modelOfRows(ws);
   return hiddenOf(model, held, stated);
+}
+
+// What a world's OWL leaves out (owl.mjs `turtle` and `take`, tools/publish-namespace.py). Owner, 2026-12-28: "Each domain should keep that taxonomy.
+// Towns. fairs. garages. etc." The platform's own rows are the taxonomy of the Town, the type a world is when its file names none (worldfile.mjs), so a
+// Town declares every one of them in its OWL, the kinds it switched off among them (Bremen's grandparent and ancestor); a world of another type leaves
+// out what it does not hold of them (a Pizza world declares no school and no spouse). Its gear, its graph and its world file leave out what it does not
+// hold either way (hiddenInRows). From 846f8fa (2026-12-27) to this date a Town's file left its switched-off kinds out too.
+export const PLATFORM_TYPE = 'Town';
+export function hiddenFromOwl(ws) {
+  if ((ws.rows('Graphs')[0]?.WorldType || PLATFORM_TYPE) === PLATFORM_TYPE) return { properties: new Set(), classes: new Set(), definitions: new Set() };
+  return hiddenInRows(ws);
+}
+
+// A rulebook document of the world's rows (rulebookWithRows: what the platform's tools are handed) without what the world does not hold (`hidden`, from
+// hiddenInRows): each such kind of fact with the facts of it, every axiom that names it and its links to other vocabularies; each such class and defined
+// class with the facts that something is one, the chains through or from it and its links; a vocabulary only those links name. So the OWL a world is written as declares only what the world
+// holds (until 2026-12-27 a Pizza world's file declared the Town's schools, spouses and jugglers, and foaf:Person, schema:School, rel:spouseOf).
+// Returns { doc, left }: `left` is, per table, the rows left out, which `withHidden` gives back to a document read back over `doc` (an OWL import), so the
+// platform's rows stay in the rulebook as they were. `doc` is not changed.
+export function withoutHidden(doc, hidden) {
+  const classes = new Set([...hidden.classes, ...hidden.definitions]), properties = hidden.properties;
+  const type = new Set((doc.Properties?.data || []).filter((p) => p.PropertyKind === 'type').map((p) => p.PropertyId));
+  const out = {
+    Things: (t) => classes.has(t.ThingId),
+    Properties: (p) => properties.has(p.PropertyId),
+    PropertyAxioms: (a) => [a.Property, a.First, a.Second].some((id) => id != null && properties.has(id)) || [a.Through, a.From].some((id) => id != null && classes.has(id)),
+    ClassDefinitions: (d) => classes.has(d.ClassDefinitionId),
+    Statements: (s) => properties.has(s.Property) || (type.has(s.Property) && classes.has(s.ObjectThing)) || classes.has(s.Subject),
+    VocabularyLinks: (l) => (l.Thing != null && classes.has(l.Thing)) || (l.Property != null && properties.has(l.Property)),
+  };
+  // (a vocabulary only links left out name is no part of the file either: its prefix would be the one thing of it the file said)
+  const linksOut = (doc.VocabularyLinks?.data || []).filter(out.VocabularyLinks), linksIn = (doc.VocabularyLinks?.data || []).filter((l) => !out.VocabularyLinks(l));
+  out.Vocabularies = (v) => linksOut.some((l) => l.Vocabulary === v.VocabularyId) && !linksIn.some((l) => l.Vocabulary === v.VocabularyId);
+  const kept = { ...doc }, left = {};
+  for (const [name, isOut] of Object.entries(out)) {
+    if (!Array.isArray(doc[name]?.data)) continue;
+    left[name] = doc[name].data.filter(isOut);
+    if (left[name].length) kept[name] = { ...doc[name], data: doc[name].data.filter((r) => !isOut(r)) };
+  }
+  return { doc: kept, left };
+}
+// A document read back over withoutHidden's `doc`, with the rows it left out given back (each table's own rows first, then the ones left out). A row the
+// document has under the same key is the file's own (it declared the term, so the world holds it now) and stays.
+export function withHidden(doc, left) {
+  const whole = { ...doc };
+  for (const [name, rows] of Object.entries(left)) if (rows.length) {
+    if (!Array.isArray(doc[name]?.data)) throw new Error(`The document that came back has no table ${name} to give its ${rows.length} rows of kinds the world does not hold back to`);
+    const key = doc[name].schema?.[0]?.name;
+    if (!key) throw new Error(`The document that came back says no key of its table ${name}`);
+    const there = new Set(doc[name].data.map((r) => r[key]));
+    whole[name] = { ...doc[name], data: [...doc[name].data, ...rows.filter((r) => !there.has(r[key]))] };
+  }
+  return whole;
 }

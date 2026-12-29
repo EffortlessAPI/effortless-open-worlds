@@ -10,7 +10,7 @@ import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
-import { openPage } from './browser.mjs';
+import { openPage, openListFor } from './browser.mjs';
 
 function world(file) {
   const hubPath = path.join(tempDir('family-tree-list-'), 'effortless-rulebook.json');
@@ -19,7 +19,8 @@ function world(file) {
   layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }
-const centre = (page, selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+const centre0 = (page, selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+const centre = async (page, selector) => { await openListFor(page, selector); return centre0(page, selector); };
 const edit = (app, ...ops) => app.api('POST', '/api/world/edit', { ops });
 
 test('the tree is the editor: Wren is dragged out of the list of what is not drawn onto Ella and is a child there; Iris dragged onto her is a second parent', { timeout: 300000 }, async () => {

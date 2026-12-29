@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/ticket.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Two versions, side by side</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/worlds.css">
+<link rel="stylesheet" href="/compare.css">
+</head>
+<!-- Two versions of a world compared (notes/comparing-versions.md): what is on record in one and not in the other, which rules and settings
+     differ, each conclusion that differs under its cause, and the four worlds the two make, each of which opens. The page decides nothing:
+     every line and every cause is the server's answer (GET /api/houses/compare at home, GET /api/versions/compare in an open world), computed
+     by the engine the page names; every word is a PageTexts row (compare-*). -->
+<body class="admin compare">
+<!-- In an open world: the header every page of the world wears. At home: the front's band, whose brand is the way home. -->
+<div id="app-header"></div>
+<header class="front-band" id="band" hidden><a class="front-brand" href="/worlds"><b id="front-name"></b><span id="front-sub"></span></a></header>
+<div class="wrap wide compare-page">
+  <p class="backline"><a id="back" data-kind="back"></a></p>
+  <header class="cmp-head">
+    <div class="cmp-titles"><h1 id="title"></h1><p id="lede"></p></div>
+    <div class="cmp-pair">
+      <div class="cmp-version a" id="version-a"></div>
+      <button type="button" id="swap" class="cmp-swap" aria-label=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7h11M12 4l3 3-3 3M16 13H5M8 10l-3 3 3 3"/></svg></button>
+      <div class="cmp-version b" id="version-b"></div>
+    </div>
+    <div class="cmp-engine" id="engine"></div>
+  </header>
+  <p id="said" class="cmp-said" role="status" hidden></p>
+  <main id="answer" aria-live="polite"></main>
+</div>
+<script src="/admin-shared.js"></script>
+<script src="/world-tools.js"></script>
+<script src="/compare.js"></script>
+</body>
+</html>

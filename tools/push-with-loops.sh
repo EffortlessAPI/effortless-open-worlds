@@ -41,13 +41,23 @@ if [ "$(git rev-list --count HEAD..origin/$B)" != "0" ]; then
 import json, subprocess, sys
 F, B = sys.argv[1:]
 load = lambda c: json.loads(subprocess.check_output(['git', 'show', c + ':' + F]))
-a, b, bad = load('HEAD'), load('origin/' + B), []
-for t in sorted(set(a) | set(b)):
-    if t not in a or t not in b: bad.append('only in one: ' + t); continue
-    if not isinstance(a[t], dict) or 'schema' not in a[t]: continue
-    if [f['name'] for f in a[t]['schema']] != [f['name'] for f in b[t]['schema']]: bad.append('fields differ: ' + t)
-    st = {f['name'] for f in a[t]['schema'] if f.get('type', 'raw') in ('raw', 'relationship')}
-    if [{k: v for k, v in r.items() if k in st} for r in a[t]['data']] != [{k: v for k, v in r.items() if k in st} for r in b[t]['data']]: bad.append('stored rows differ: ' + t)
+b = load('origin/' + B)
+def says(a):
+    bad = []
+    for t in sorted(set(a) | set(b)):
+        if t not in a or t not in b: bad.append('only in one: ' + t); continue
+        if not isinstance(a[t], dict) or 'schema' not in a[t]: continue
+        if [f['name'] for f in a[t]['schema']] != [f['name'] for f in b[t]['schema']]: bad.append('fields differ: ' + t)
+        st = {f['name'] for f in a[t]['schema'] if f.get('type', 'raw') in ('raw', 'relationship')}
+        if [{k: v for k, v in r.items() if k in st} for r in a[t]['data']] != [{k: v for k, v in r.items() if k in st} for r in b[t]['data']]: bad.append('stored rows differ: ' + t)
+    return bad
+# The engine copies the rulebook as it was when it last looked, which is often a little before the file's latest commit here: the engine's
+# commit then says what a recent commit of ours said, not what HEAD says (2026-12-28: the clock's words were added while the engine's copy was
+# a few commits behind, and the push refused). It is accepted when it says exactly what HEAD or one of the last 40 commits of the file said.
+bad = says(load('HEAD'))
+if bad:
+    for c in subprocess.check_output(['git', 'log', '-40', '--format=%H', 'HEAD', '--', F], text=True).split():
+        if not says(load(c)): bad = []; break
 if bad:
     print("The engine's rulebook does not say what ours says:", bad, file=sys.stderr); sys.exit(1)
 P

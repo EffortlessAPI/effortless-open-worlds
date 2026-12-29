@@ -17,7 +17,8 @@ function syncActor(q, p) {
         for (const wx of [-5.5, -1.3, 2.9]) mk('rect', { x: wx, y: -3.4, width: 3.2, height: 3.2, rx: 0.6, fill: '#ff6a00' }, b);
         for (const wx of [-4.2, 4.2]) mk('circle', { cx: wx, cy: 4.6, r: 1.9, fill: '#fff', stroke: '#ff6a00', 'stroke-width': 0.8 }, b);
       } else if (!q.bigSchool && badge) badge.remove();
-      { const t = p.g.querySelector('.badge'); if (t) { const sc = plan.schools.find((x) => x.big && x.students.includes(q.id)); why(t, 'The school bus', `${sc ? sc.label : 'Their school'} is big, so the bus takes them there and back.`, { facts: [...(sc ? [`attends ${sc.label}`, `${sc.students.length} students`] : []), ...(sc?.minSize != null ? [`big from ${sc.minSize}`] : [])], rows: [{ id: q.id }] }); } }
+      { const t = p.g.querySelector('.badge'); if (t) { const sc = plan.schools.find((x) => x.big && x.students.includes(q.id)), w = S.words, attends = S.propertyWords(S.term('DailyTrip', 'goesTo'));
+        why(t, w('street-bus-head'), w('street-bus-lead', { school: sc ? sc.label : '' }), { facts: [...(sc ? [`${attends} ${sc.label}`, w(sc.students.length === 1 ? 'street-notes-students-one' : 'street-notes-students', { count: sc.students.length })] : []), ...(sc?.minSize != null ? [w('street-school-big-from', { min: sc.minSize })] : [])], rows: [{ id: q.id }] }); } }
       // A student (stated, or concluded by the world: Domain and range) wears a little graduation cap on a badge: their credentials, as the bus is
       // the big school's. Blue with a white rim, on the other side of the picture from the bus, so both can be worn.
       const cap = p.g.querySelector('.student-badge');
@@ -29,7 +30,8 @@ function syncActor(q, p) {
         mk('path', { d: 'M0 -3 L10.5 -0.5 V5', fill: 'none', stroke: '#ffc400', 'stroke-width': 1.3, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, b);          // the tassel's cord
         mk('circle', { cx: 10.5, cy: 5.6, r: 1.5, fill: '#ffc400' }, b);
       } else if (!q.student && cap) cap.remove();
-      { const t = p.g.querySelector('.student-badge'); if (t) why(t, S.term('Badge', 'student'), 'The world says so: stated, or concluded because they attend a school, have a grade level or have a role.', { facts: [...(plan.attends[q.id] ? [`attends ${plan.schools.find((x) => x.id === plan.attends[q.id])?.label ?? plan.attends[q.id]}`] : []), ...(q.grade != null ? [`grade ${q.grade}`] : []), `is a ${S.term('Badge', 'student')}`], rows: [{ id: q.id }] }); }
+      { const t = p.g.querySelector('.student-badge'); if (t) { const w = S.words, cls = S.classWords(S.term('Badge', 'student')), attends = S.propertyWords(S.term('DailyTrip', 'goesTo')), grade = S.propertyWords(S.term('Badge', 'grade'));
+        why(t, cls, w('street-cap-lead', { class: cls }), { facts: [...(plan.attends[q.id] ? [`${attends} ${plan.schools.find((x) => x.id === plan.attends[q.id])?.label ?? plan.attends[q.id]}`] : []), ...(q.grade != null ? [`${grade} ${q.grade}`] : [])], rows: [{ id: q.id }] }); } }
 }
 
 export default {

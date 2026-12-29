@@ -9,7 +9,7 @@ import path from 'node:path';
 import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
 import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
-import { openPage } from './browser.mjs';
+import { openPage, openListFor } from './browser.mjs';
 
 function townHall() {
   const hubPath = path.join(tempDir('town-hall-moves-'), 'effortless-rulebook.json');
@@ -18,7 +18,8 @@ function townHall() {
   layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
   return hubPath;
 }
-const centre = (page, selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+const centre0 = (page, selector) => page.run(`(() => { const r = document.querySelector(${JSON.stringify(selector)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`);
+const centre = async (page, selector) => { await openListFor(page, selector); return centre0(page, selector); };
 const plan = (page) => page.run('window.townHall.plan()');
 
 test('a shop is dragged onto a ward, a resident onto a ward, and somebody from the list onto a ward', { timeout: 300000 }, async () => {

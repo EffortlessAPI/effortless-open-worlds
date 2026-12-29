@@ -35,6 +35,27 @@ RUN python3 -m venv /opt/southpark-python \
     && /opt/southpark-python/bin/python3 -c 'import rdflib, pyoxigraph, pyshacl, owlrl'
 ENV PATH=/opt/southpark-python/bin:$PATH
 
+# HermiT (Ask HermiT, the validator) runs through ROBOT, a Java program. The runner (app/platform/execution-substrates/owl/take-test.py) would fetch a
+# Java 17 runtime and robot.jar into a folder on first use (about 210 MB: on half a CPU that was the "VERY slow" first check, 2026-12-28), so they are
+# fetched here, while the image is built, into the folder the runner is told to use (ROBOT_LOCAL_HOME), laid out as it looks for them: jre/**/bin/java
+# and robot-<version>.jar beside it. The jar's name and checksum are the runner's own, read from it, so a change of the pin there is the one change.
+# The JVM's heap is capped so HermiT cannot take the memory the app, its Postgres and the OWL engine's Python share (a Java with no cap takes a quarter
+# of what the copy has).
+ENV ROBOT_LOCAL_HOME=/opt/southpark-robot
+ENV ROBOT_JAVA_ARGS=-Xmx384m
+COPY app/platform/execution-substrates/owl/take-test.py /tmp/robot-pins/take-test.py
+RUN set -e; \
+    version="$(sed -n "s/^ROBOT_VERSION = '\(.*\)'/\1/p" /tmp/robot-pins/take-test.py)"; \
+    sha="$(sed -n "s/^ROBOT_JAR_SHA256 = '\(.*\)'/\1/p" /tmp/robot-pins/take-test.py)"; \
+    test -n "$version" && test -n "$sha"; \
+    arch="$(dpkg --print-architecture)"; case "$arch" in amd64) arch=x64;; arm64) arch=aarch64;; esac; \
+    mkdir -p "$ROBOT_LOCAL_HOME/jre"; \
+    curl -fsSL -o "$ROBOT_LOCAL_HOME/robot-$version.jar" "https://github.com/ontodev/robot/releases/download/$version/robot.jar"; \
+    echo "$sha  $ROBOT_LOCAL_HOME/robot-$version.jar" | sha256sum -c -; \
+    curl -fsSL "https://api.adoptium.net/v3/binary/latest/17/ga/linux/$arch/jre/hotspot/normal/eclipse" | tar -xz -C "$ROBOT_LOCAL_HOME/jre"; \
+    chown -R node:node "$ROBOT_LOCAL_HOME"; \
+    rm -rf /tmp/robot-pins
+
 # The project at a path of its own. The app runs its own Python (app/platform/: engines.mjs, concepts.mjs, hub.mjs) and
 # reads nothing outside the repository. A published stage has the same shape.
 ENV SOUTHPARK_PROJECT=/srv/site/rulebook-examples/talismans-southpark-ontology
@@ -89,6 +110,7 @@ RUN set -e; \
       node -e "import(process.argv[1]).then((m) => { if (typeof m.evaluate !== 'function') { console.error('ERROR: ' + process.argv[1] + ' has no evaluate()'); process.exit(1); } })" "$PWD/$d/dist/erb_sdk.js"; \
     done; \
     app/node_modules/.bin/effortless -version | grep -q . || { echo "ERROR: the effortless CLI (app/node_modules/.bin/effortless) does not run in this image: Excel, LinkML and the rulebook editors need it" >&2; exit 1; }; \
+    PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=app/platform python3 -c "import importlib.util as u; s = u.spec_from_file_location('t', 'app/platform/execution-substrates/owl/take-test.py'); m = u.module_from_spec(s); s.loader.exec_module(m); ok, why = m.robot_available(); assert ok, why; print('ROBOT runs here without a fetch')"; \
     rm -rf /home/node/.effortless /home/node/.ssotme
 
 ENV NODE_ENV=production

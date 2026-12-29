@@ -127,7 +127,7 @@ export function cardPopup({ engine, onChanged = () => {}, keepOpenOn = null }) {
       if (e.data?.type === 'erb-card-close') hide();
       if (e.data?.type === 'erb-changed') onChanged();
     });
-    document.addEventListener('pointerdown', (e) => { if (pop && !pop.hidden && !pop.contains(e.target) && !(keepOpenOn && e.target.closest?.(keepOpenOn))) hide(); }, true);
+    document.addEventListener('pointerdown', (e) => { if (pop && !pop.hidden && !pop.contains(e.target) && !(keepOpenOn && e.target.closest?.(keepOpenOn)) && !e.target.closest?.('.dag-modal, .dag-hovercard-shell')) hide(); }, true);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
   }
   function show(id, el, { at: where = null } = {}) {

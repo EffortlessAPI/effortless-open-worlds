@@ -32,9 +32,11 @@ The Graph stop is her page's layout, cards and wording on this project's rows. W
 - **Attribution.** The page says it is a rebuild of her explainer.
 - **Worlds of one's own.** Her page keeps its state in the visitor's browser. Here a world is rows on a server: each
   person who signs in has their own worlds ([Worlds and versions](worlds-and-versions.md)).
-- **A link to a class.** Her page lets a class name (Person) be typed as an ordinary name. Here that fact is stored
-  and shown (and written to the OWL file, where a class used as an individual is a pun), but no rule concludes
-  anything from it; her page and HermiT do.
+- **A link to a class.** Her page lets a class name (Person) be typed as an ordinary name. Here the page refuses
+  it (a link is between two individuals); an OWL file taken in may still state one, and it is kept (written to the
+  OWL file, where a class used as an individual is a pun), but no rule concludes anything from it; her page and HermiT
+  do, and Ask HermiT reports what HermiT concludes of it as a difference
+  ([Where it differs from OWL](ontologists.md#where-it-differs-from-owl)).
 - **Student, not Person, from the Domain and range rule.** Her rule concludes Person; this one concludes Student, a
   kind of Person, and Person is stated (see [What this rebuild added](ontologists.md#what-this-rebuild-added-to-her-ontology)).
 - **Three more rules, more properties, and links to other vocabularies**, each marked as an addition (see
@@ -55,10 +57,14 @@ no data, the Pizza tutorial ontology, and then a first rulebook of a world.
 recorded with it, and which results can be checked from this repo. The transcript itself is
 not in the repository.
 
+<!--results:begin schema-tests-line-->
 The session's scripts were not kept, so [`session-tests/`](../session-tests/README.md) tests the
-same claims again (2026-12-01): 65 of 65 open-world answers, 169 of 169 and 25 of 25
-schema-level questions, and 253 of 253 Pizza classifications agree with HermiT, computed by
-`compile-rulebook` and by the generated TypeScript. `python3 session-tests/run_all.py` runs
+same claims again: 65 of 65 open-world answers, 169 of 169 and 25 of 25
+schema-level questions, and 445 of 445 Pizza classifications agree with HermiT, computed by
+`compile-rulebook` and by the generated TypeScript (every test, with its date and what it leaves out:
+[How it is checked](checks.md#the-schema-level-tests)).
+<!--results:end schema-tests-line-->
+`python3 session-tests/run_all.py` runs
 them. Read them for what they are: the schemas are small (13 and 5 classes), a script writes the
 candidate rows and the formulas decide which hold, and the test with disjunction lists every
 combination of classes a thing could belong to, which doubles with each class. That folder's

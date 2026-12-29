@@ -7,9 +7,18 @@
 // database, once, and again after a statement fails (on this machine a database is rebuilt under a running app).
 import pg from 'pg';
 
+// The name of the database an address points at, for a message: the address itself carries the password, and a message may reach anybody (the site's
+// public /api/health said a published stage's database password until 2026-12-27: testing/app/no-password-in-messages.test.mjs).
+export const databaseName = (url) => decodeURIComponent(new URL(url).pathname.replace(/^\//, ''));
+
 export function openPool(options) {
   const pool = new pg.Pool(options);
   pool.on('error', () => {});          // a dropped idle connection is reported by the next query, not by crashing
+  // And one that is in use. The pool hears a connection's 'error' only while the connection is idle; one that is held (below: every statement here takes
+  // one) and is ended by the database between two statements says so to nobody, and Node ends a process on an 'error' nobody hears. A build's database
+  // step drops the database under the running app, and the app was gone ("fetch failed": app.test.mjs on GitHub's runner, 2026-12-25). Heard for the
+  // connection's whole life: its next statement is refused in words, and the pool lets the connection go when it is released.
+  pool.on('connect', (client) => client.on('error', () => {}));
   let held = null;
   const isHeld = async (client) => {
     if (held === null) held = (await client.query("SELECT to_regprocedure('auth.as_system()') IS NOT NULL AS yes")).rows[0].yes;

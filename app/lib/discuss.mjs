@@ -4,10 +4,12 @@
 // the conversation does is exactly what a person could do with the mouse, recorded as changes that can be undone and saved
 // like any other. Nothing here decides anything about the world.
 //
-// The model is reached with ANTHROPIC_API_KEY from the app's environment, read when a message is sent (the owner's yes,
-// 2026-12-10: "ANTHROPIC_API_KEY from the app's environment"). A missing key is an error that says so; there is no other
-// route and no stand-in. DISCUSS_API_URL names another Messages-API address and exists so a test can stand in for the
-// service without a key being used.
+// The model is reached with ANTHROPIC_API_KEY from the SITE's environment, read when a message is sent (the owner's yes,
+// 2026-12-10: "ANTHROPIC_API_KEY from the app's environment"). A person's own editor (a copy of the site, RUN_AS=world) is
+// never given the key: it asks the model through the site that started it (routes/discuss.mjs, the site's POST
+// /api/copies/model), and the site asks with its own key (owner, 2026-12-27; testing/app/discuss-in-an-editor.test.mjs).
+// A missing key is an error that says so; there is no stand-in. DISCUSS_API_URL names another Messages-API address and
+// exists so a test can stand in for the service without a key being used.
 const API_URL = process.env.DISCUSS_API_URL || 'https://api.anthropic.com/v1/messages';
 const MODEL = 'claude-sonnet-5-5';
 const MAX_TURNS = 24;       // (a change through the tables is read, write, read again: ten steps were too few for one rule)
@@ -15,7 +17,24 @@ const MAX_TURNS = 24;       // (a change through the tables is read, write, read
 const SYSTEM = `You are the conversation beside a small ontology of one world: individuals (people and places), the facts stated about them (Martin isParentOf Donny, Donny attends Bremen Elementary, ...), rules a reader can switch on (inverse, symmetric, property chain, domain and range, disjoint, subproperty, transitive, subclass) and a few settings (a school is big when it has at least some number of students). A world editor is on the right of the reader's screen and shows whatever you change.
 People talk to you about conceptual changes to the world. Make them with your tools, in as few calls as it takes, and then say in one or two short sentences what you changed. Call describe_world first whenever you need to know what is there (names, property ids, rule ids); never guess an id. A fact is stated with a property id from describe_world and, for a link, the name of the other individual (a name that is new is added); a value is the text or number itself. An individual is named as a person writes it, in words with spaces (Bremen Elementary, never BremenElementary): ids are for properties and rules. To add a kind of fact that has no property yet (a favorite color, a mascot), add_property first, then state facts with the id it returns. What somebody or something IS (a Teacher, a Mechanic, a Library) is said with the property describe_world lists as "is a", and its object is a class from describe_world; when the world has no such class yet, add_class first, then state the fact. A class the world already has is changed with change_class (what it is a kind of): never add a second class with another name to get round one that is there. The street beside the conversation draws three things, each once the world can conclude it: a Person (in a house), a School, and any other Building (beside the schools); whatever is none of them waits in a list of unknowns. So say what a new class is a kind of: a class of people (Mechanic, Teacher) is a kind of Person, which is what add_class makes it when nothing is said, and a class of places (Library, Courthouse, Bakery) is a kind of Building, which you must say (kind_of Building). The subclass rule has to be on for a kind to count: switch it on if it is off. Prefer a class to a new text property whenever the reader says somebody "is a" something. Beyond those, you can change ANYTHING about the ontology: it is rows of a few tables, and read_table, add_row, change_row and remove_row read and write them. A rule is a row. What makes a building empty is the row EmptyBuilding of ClassDefinitions: to make "a building is not empty if somebody works there" true, read ClassDefinitions and Properties, add the kind of fact if the world lacks it, and write the definition so that it says so; when one definition cannot say it (a definition has the classes it is the intersection of and one restriction on one property), say it through the ontology: make the kinds of fact that count as use each a subproperty (PropertyAxioms, kind subproperty) of one broader kind of fact, and let the definition count that one, with the subproperty rule on. Never tell the reader something cannot be done before you have read the table it would be a row of. Every change is computed by the world before it is kept, so a change that cannot work is refused with the reason and nothing breaks: read the reason, and try the change another way. The world also COMPUTES values: add_derived_value adds a value worked out by a formula over the individual's own values, the values at the other ends of its links (one, or a SUM, MIN, MAX or COUNT of them), arithmetic, dates and times, IF, and NOW(), which is the world's own clock (set_clock runs, stops, speeds up or winds it). A class defined on such a value (add_row on ClassDefinitions: OnProperty, HasValue) is then concluded for whoever has it, and follows the clock. So "when a ride ends", "the seconds left", "whether it is still going" and "who has finished" are things the world works out: never say it cannot compute values or has no clock. Prefer the specific tools (state_fact, add_class, change_class, add_property, add_derived_value, set_clock, switch_rule) where one fits, and the tables for everything else. If a request is ambiguous in a way that would change the world differently, ask one short question instead of guessing. If a tool reports an error, say so plainly. Never claim a change you did not make.`;
 
-export function createDiscuss({ actionsFor }) {
+// The model asked once, here, with this site's own key: tools are the tools' names, descriptions and input schemas, messages the conversation so far.
+// The site's relay for its editors calls this too, so an editor can ask for the Discuss conversation and nothing else.
+export async function askModel(tools, messages) {
+  const key = process.env.ANTHROPIC_API_KEY;
+  if (!key) throw new Error("ANTHROPIC_API_KEY is not set in the site's environment, so there is no language model to talk to: on a published stage add it to the stage's Secrets, on this machine set it where ./start.sh runs, and start the site again");
+  if (!Array.isArray(tools) || !Array.isArray(messages) || !messages.length) throw new Error('The language model is asked with the tools and the conversation so far');
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
+    body: JSON.stringify({ model: MODEL, max_tokens: 4096, system: SYSTEM, tools: tools.map(({ name, description, input_schema }) => ({ name, description, input_schema })), messages }),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(`The language model answered ${res.status}: ${body?.error?.message || JSON.stringify(body).slice(0, 300)}`);
+  return body;
+}
+
+// ask(tools, messages): where the model is asked. askModel in the site; in an editor, the site that started it.
+export function createDiscuss({ actionsFor, ask = askModel }) {
   const toolsOf = (actions) => [
     { name: 'describe_world', description: 'The world as it is now: its individuals with their classes, the facts stated, the rules and whether each is on, what the rules conclude, contradictions, the properties (id, label, whether a value or a link) and the settings.', input_schema: { type: 'object', properties: {} }, run: () => actions.describe() },
     { name: 'state_fact', description: 'State a fact: a subject (a name), a property (an id from describe_world) and an object (the name of another individual for a link, or the value itself for a property that holds a value). Names that are new are added as individuals. For the property that says what somebody is ("is a"), the object is a class from describe_world, never an individual.', input_schema: { type: 'object', properties: { subject: { type: 'string' }, property: { type: 'string' }, object: { type: 'string' } }, required: ['subject', 'property', 'object'] }, run: (a) => actions.stateFact(a) },
@@ -35,27 +54,14 @@ export function createDiscuss({ actionsFor }) {
     { name: 'set_setting', description: 'Change one of the world\'s settings, by the name describe_world gives it, to a number.', input_schema: { type: 'object', properties: { name: { type: 'string' }, value: { type: 'number' } }, required: ['name', 'value'] }, run: (a) => actions.setSetting(a) },
   ];
 
-  async function ask(key, tools, messages) {
-    const res = await fetch(API_URL, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model: MODEL, max_tokens: 4096, system: SYSTEM, tools: tools.map(({ name, description, input_schema }) => ({ name, description, input_schema })), messages }),
-    });
-    const body = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(`The language model answered ${res.status}: ${body?.error?.message || JSON.stringify(body).slice(0, 300)}`);
-    return body;
-  }
-
   // messages: the conversation so far as plain text turns [{ role: 'user' | 'assistant', content: '...' }]. The model
   // reads the world again with describe_world when it needs it, so only the words are kept between messages.
   async function chat(messages, request) {
-    const key = process.env.ANTHROPIC_API_KEY;
-    if (!key) throw new Error("ANTHROPIC_API_KEY is not set in the app's environment, so there is no language model to talk to: set it where ./start.sh runs and start the app again");
     if (!Array.isArray(messages) || !messages.length || messages.at(-1).role !== 'user') throw new Error('Send the conversation so far, ending with what the reader said');
     const convo = messages.map((m) => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: String(m.content ?? '') }));
     const tools = toolsOf(actionsFor(request)), done = [];
     for (let turn = 0; turn < MAX_TURNS; turn++) {
-      const answer = await ask(key, tools, convo);
+      const answer = await ask(tools.map(({ name, description, input_schema }) => ({ name, description, input_schema })), convo);
       convo.push({ role: 'assistant', content: answer.content });
       const uses = answer.content.filter((b) => b.type === 'tool_use');
       if (answer.stop_reason !== 'tool_use' || !uses.length) {

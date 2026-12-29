@@ -14,6 +14,7 @@
 //  - Up to ALL_ARROWS_UP_TO individuals every arrow is drawn; beyond that only the links of the box pointed at or picked (the page says so).
 import { picking } from '../street/scene/pick.js';
 import { worldBar } from '../street/scene/worldbar.js';
+import { worldChanged, onWorldChanged } from '../world-changes.js';
 
 const ALL_ARROWS_UP_TO = 100;
 const BOX_W = 150, BOX_H = 26, GAP = 8, LANE_W = 260, TOP = 40, PAD = 12;
@@ -62,8 +63,8 @@ async function load() {
 }
 // The world's bar (+ ⚙ ?) in the top right corner, as on every other visualizer: a change made in it is drawn at once.
 const Bar = worldBar({ engine: () => backend || '', onChanged: () => { load(); tellParent(); } });
-function tellParent() { if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed' }, location.origin); }
-window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') load().catch((err) => { document.getElementById('message').textContent = String(err); }); });
+function tellParent() { worldChanged({ type: 'erb-changed' }); }
+onWorldChanged(() => load().catch((err) => { document.getElementById('message').textContent = String(err); }));
 setInterval(() => load().catch((err) => { document.getElementById('message').textContent = String(err); }), 2500);
 // (for a test or a film: the world as the Board last drew it)
 window.board = { world: () => world, picked: () => picked, look: () => load() };

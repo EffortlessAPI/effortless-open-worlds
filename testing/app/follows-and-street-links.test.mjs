@@ -55,8 +55,11 @@ test('lit lines next to each other are one box; a click picks one line, a click 
     await page.run(`window.postMessage({ type: 'erb-lit', key: 'rule:chain' }, location.origin); true`);
     await page.until(`document.querySelectorAll('#inferences li.rule-lit').length >= 2`, 'the chain\'s conclusions lit');
     let lines = await page.run(LINES);
-    const chained = lines.filter((l) => l.hl);
+    // (a fact is lit for every rule its kind can come from: since 2026-12-25 that is also where people live, which a chain from a class concludes for
+    // somebody who states no home, so each lives at and keeps house at is lit too)
+    const chained = lines.filter((l) => l.hl && l.light.includes('isGrandparentOf'));
     assert.equal(chained.length, 2, 'the two grandparent conclusions are lit, as one run');
+    assert.ok(lines.filter((l) => l.hl).every((l) => /isGrandparentOf|livesAt|keepsHouseAt/.test(l.light)), `only what a chain can conclude is lit: ${lines.filter((l) => l.hl).map((l) => l.light)}`);
     assert.ok(chained[0].bottom <= chained[1].top + 0.5 && lines.indexOf(chained[1]) - lines.indexOf(chained[0]) === 1, 'and they are next to each other');
     assertOneBoxPerRun(lines, 'a rule pointed at');
     await page.run(`window.postMessage({ type: 'erb-lit', key: '' }, location.origin); true`);

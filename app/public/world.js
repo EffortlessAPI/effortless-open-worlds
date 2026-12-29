@@ -19,7 +19,7 @@ window.worldDoor = true;        // the world's own pages stop here when they loo
   $('opening').textContent = T('world-open-opening');
 
   // The place in the world, both ways: /?stop=street is /street, /versions.html is /versions; anything else the world's pages are at keeps no address.
-  const PAGES = ['versions', 'file', 'editor'];
+  const PAGES = ['versions', 'file', 'editor', 'compare'];
   const inner = (place, search) => {
     const q = new URLSearchParams(search);
     if (!place) return `/index.html${q.size ? `?${q}` : ''}`;       // (the page of views, by its name: the site's bare address is home)

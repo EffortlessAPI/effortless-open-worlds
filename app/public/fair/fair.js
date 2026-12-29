@@ -28,7 +28,9 @@ import { worldNowOf } from '../street/scene/clock.js';
 import { countdownRing, passed } from '../street/scene/countdown.js';
 import { fairPlan, SEATS } from './plan.js';
 import { makeBoard } from './board.js';
+import { explainMarks, whyIcon } from '../street/scene/dropfact.js';
 import { clockTime } from '../time-words.js';
+import { worldChanged, onWorldChanged } from '../world-changes.js';
 
 const $ = (id) => document.getElementById(id);
 const engine = () => new URLSearchParams(location.search).get('backend') || '';
@@ -261,12 +263,16 @@ function drawRide(r, s) {
 }
 
 // The way out of a ride: from the end of its fence down to the green, a path with its sign.
-const exitPath = (s) => ({ x0: s.x + s.w - 14, y0: FENCE_Y + 8, x1: s.x + s.w + GAP / 2 + 4, y1: GREEN_TOP + 18 });
+// (owner, 2026-12-28: "the exit signs can be more like 10 pt, and closer to the end of the fence than out in the middle of the park. And so that's where the exit
+// ends, and then they walk back to the green": the path is a short step past the end of the fence, and from its end whoever has ridden walks to the green)
+const exitPath = (s) => ({ x0: s.x + s.w - 14, y0: FENCE_Y + 8, x1: s.x + s.w - 2, y1: FENCE_Y + 44 });
 function drawExit(r, s) {
   const e = exitPath(s), g = mk('g', { class: 'exit-path', 'data-exit': r.id }, layers.back);
   mk('path', { d: `M${e.x0} ${e.y0 + 26}L${e.x1} ${e.y1 + 6}`, class: 'exit-track' }, g);
   const sign = plate(layers.front, e.x0 + 6, FENCE_Y - 18, words('fair-exit'), 'exit-sign');
   sign.dataset.exit = r.id;
+  // (the sign's 12 px text is then 10; it stands up on the fence, inside the end of the ride, and not under it where people walk out: owner, 2026-12-28, in a picture)
+  sign.setAttribute('transform', `translate(${e.x0 - 46} ${FENCE_Y - 66}) scale(0.85)`);
 }
 // The height check: a lamp on the board's post, lit while somebody is being measured (amber), and with the world's answer as their check ends
 // (green: the turn fits the ride; red: too short or too tall, the classes the world concludes). The bar comes down to the top of their head.
@@ -379,6 +385,16 @@ const HOME_SECONDS = 2, STEP_OFF_MS = 450, HOLD_SECONDS = 5;
 // (the height check: the bar comes down over its first half, the lamp shows the world's answer over the second)
 const MEASURED = 0.5;
 const homeLeft = (x, period) => { const m = ((x % period) + period) % period; return m > period - 1e-6 || m < 1e-6 ? 0 : m; };
+// Each run round starts with a crawl (owner, 2026-12-28: "the ride needs to really slow down before each loop around so that we can click on the edit
+// page if we want/need to"): while the ride is in the stretch before its next run (the Comet in its station, the wheel and the merry-go-round a short
+// arc), it goes no faster than CRAWL of its own measure a second of the time outside, whatever the world's clock runs at, so a pencil can be pressed.
+// A stopped clock still stops it, and riders whose turn is over are brought home as quickly as ever (travel).
+const CRAWL = { coaster: { px: 12, from: 0, to: 80 }, wheel: { px: 0.035, from: 0, to: 0.28 }, carousel: { px: 0.09, from: 0, to: 0.6 } };
+const lapped = (at, period) => ((at % period) + period) % period;
+function crawl(st, at, period, normal, real) {
+  const c = CRAWL[st.kind], x = lapped(at, period);
+  return x >= c.from && x < c.to ? Math.min(normal, real * c.px) : normal;
+}
 function travel(st, normal, dt, home) {
   if (home == null) { st.homing = null; return normal; }
   const left = st.left(home);
@@ -425,8 +441,8 @@ function drawWheel(st, r) {
   };
   st.angle = () => st.a;
   st.left = (i) => homeLeft(Math.PI / 2 - seatAngle(i), Math.PI * 2);
-  st.frame = (t, dt, home) => {
-    st.a += travel(st, dt * 0.16, dt, home);
+  st.frame = (t, dt, home, real) => {
+    st.a += travel(st, crawl(st, st.a, Math.PI * 2, dt * 0.16, real), dt, home);
     rot.setAttribute('transform', `rotate(${((st.a * 180) / Math.PI).toFixed(2)} ${cx} ${hy})`);
     st.gondolas.forEach((gd, i) => {
       const a = seatAngle(i), x = cx + R * Math.cos(a), y = hy + R * Math.sin(a), sway = Math.sin(t * 1.3 + i) * 3;
@@ -479,9 +495,9 @@ function drawCoaster(st, r) {
     const k = Math.floor(i / 2), c = st.carPose(k), along = i % 2 ? -SEAT_GAP / 2 : SEAT_GAP / 2, up = -27;      // (two to a car, a ring's width and a bit apart)
     return { x: c.x + Math.cos(c.a) * along - Math.sin(c.a) * up, y: c.y + Math.sin(c.a) * along + Math.cos(c.a) * up, r: (c.a * 180) / Math.PI, s: 0.66, pose: 'wheee' };
   };
-  st.frame = (t, dt, home) => {
+  st.frame = (t, dt, home, real) => {
     const c = st.carPose(0), slope = Math.sin(c.a);      // faster going down, slower climbing
-    st.dist += travel(st, dt * Math.max(60, Math.min(330, 150 + slope * 200)), dt, home);
+    st.dist += travel(st, crawl(st, st.dist, total, dt * Math.max(60, Math.min(330, 150 + slope * 200)), real), dt, home);
     st.cars.forEach((car, k) => { const p = st.carPose(k); car.setAttribute('transform', `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${((p.a * 180) / Math.PI).toFixed(1)}) scale(1.35)`); });
   };
 }
@@ -533,8 +549,8 @@ function drawCarousel(st, r) {
     return { x, y: base - 60 + bob, depth, facing: -Math.sin(a) >= 0 ? 1 : -1, scale: 1.05 + 0.25 * (depth + 1) / 2, base };
   };
   st.seat = (i, t) => { const p = at(i, t); return { x: p.x + p.facing * -2, y: p.y - 28 * p.scale, r: 0, s: 0.55 * p.scale, pose: 'hold' }; };
-  st.frame = (t, dt, home) => {
-    st.a += travel(st, dt * 0.9, dt, home);
+  st.frame = (t, dt, home, real) => {
+    st.a += travel(st, crawl(st, st.a, Math.PI * 2, dt * 0.9, real), dt, home);
     const order = [];
     st.horses.forEach((hz, i) => {
       const p = at(i, t);
@@ -703,10 +719,11 @@ function syncPeople() {
 }
 
 // Where a person's head is meant to be now, its size and its turn, and how they stand: in a seat of a ride, in a line, at a fence, or with their group.
-// (each group strolls about a stretch of the green of its own, to a new spot every few seconds: placed from the group's number, never by chance)
-const greenAt = (p, now) => {
+// (each group has one spot on a stretch of the green of its own, placed from the group's number, never by chance: they walk down to it and stay, as the owner said
+// on 2026-12-28, "walk down to the grass when they get off a ride, and then chill ... we don't need to create the illusion of a big crowd")
+const greenAt = (p) => {
   const g = plan.groups[p.group] ?? [p.id], k = g.indexOf(p.id), gi = p.group ?? 0, n = Math.max(1, plan.groups.length);
-  const slotTime = Math.floor(now / 7000 + gi * 0.37), seed = (m) => { const x = Math.sin(m * 12.9898 + gi * 78.233) * 43758.5453; return x - Math.floor(x); };
+  const slotTime = 0, seed = (m) => { const x = Math.sin(m * 12.9898 + gi * 78.233) * 43758.5453; return x - Math.floor(x); };
   const home = 160 + ((gi + 0.5) / n) * (L.W - 320), reach = Math.min(160, (L.W - 320) / n / 2);
   const cx = home - reach + seed(slotTime) * reach * 2 - (g.length - 1) * 20, cy = GREEN_TOP + 6 + seed(slotTime + 0.5) * (GREEN_BOTTOM - GREEN_TOP - 6);
   return { x: cx + k * 40, y: cy + (k % 2) * 6 };
@@ -726,8 +743,47 @@ function turnedLines(r, s) {
   }
   return lines;
 }
+// One ride alone, in a square (owner, 2026-12-28: "click on a ride, and to zoom into that ride as a square - so that we are not always looking at the
+// whole fair. And then the people can all go to the bottom of that screen and stop moving around"). Drawing only: who is on a ride stays on it and
+// whoever is in this ride's line, at its board or on its way out is drawn there as ever; everybody else stands in rows along the bottom, still.
+let zoomed = null;
+const ROW_Y = 582, ROW_STEP = 46;
+// (the square holds the whole ride and the way out of it, to its sign and a little past: whoever steps off is seen walking off, never out of the picture)
+const zoomBox = () => { const s = L.rides.get(zoomed), left = s.x - 10, right = s.x + s.w + GAP / 2 + 4 + 70, side = Math.max(500, right - left); return { x: (left + right) / 2 - side / 2, y: H - side, side }; };
+const inTheRide = (p) => p.where === 'riding' || p.where === 'exiting' || (p.at === zoomed && (p.where === 'queue' || p.where === 'check' || !!L.stand.get(p.id)?.turned));
+// Who stands along the bottom, in the order they came there: somebody who steps off the ride joins the end of the row, in the order they left, and nobody
+// who was standing there is moved to make room (owner, 2026-12-28: "the riders should all line up. Right now when Max gets off the ride it's kind of funky").
+let rowOrder = [];
+function rowNow() {
+  const here = plan.people.filter((q) => !inTheRide(q)).map((q) => q.id);
+  rowOrder = [...rowOrder.filter((id) => here.includes(id)), ...here.filter((id) => !rowOrder.includes(id))];
+  return rowOrder;
+}
+function parkedAt(p, s) {
+  const { x, side } = zoomBox(), parked = rowNow(), per = Math.max(1, Math.floor((side / 2 - 20) / ROW_STEP));      // (the right half only: the left has the line to go in, and the height sign under it)
+  const k = parked.indexOf(p.id), row = Math.floor(k / per);
+  return { x: x + side - 30 - (k % per) * ROW_STEP, y: ROW_Y - row * 84 - headAbove(s), r: 0, s, pose: 'still', seated: false, parked: true };
+}
+function showView() {
+  if (zoomed && !L.rides.has(zoomed)) zoomed = null;
+  if (zoomed) { const b = zoomBox(); svg.setAttribute('viewBox', `${b.x} ${b.y} ${b.side} ${b.side}`); }
+  else svg.setAttribute('viewBox', `0 0 ${L.W} ${H}`);
+  svg.classList.toggle('zoomed', !!zoomed);
+  $('unzoom').hidden = !zoomed;
+  // (as big as the window has room for under the page's head)
+  svg.style.width = zoomed ? `${Math.max(320, Math.min(svg.parentElement.clientWidth, innerHeight - (svg.getBoundingClientRect().top + scrollY) - 24))}px` : '';
+  $('unzoom').style.left = `${svg.getBoundingClientRect().left - svg.parentElement.getBoundingClientRect().left + 10}px`;      // (the square's top left: the world's bar has the right)
+}
+addEventListener('resize', () => { if (L) showView(); });
+// (the room under the page's head is whatever the head takes once its words are in, so it is asked again whenever the page's height changes: owner, 2026-12-28,
+// "this is by default how the fair loads when I zoom in ... we need a little bit less height")
+new ResizeObserver(() => { if (zoomed && L) showView(); }).observe(document.body);
+function zoom(id) { if (zoomed === id || !L) return; zoomed = id; rowOrder = []; showView(); }
+$('unzoom').addEventListener('click', () => zoom(null));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && zoomed && !Card.isOpen()) zoom(null); });
 function targetOf(t, now) {
   const p = t.p, s = sizeOf(p);
+  if (zoomed && !inTheRide(p)) return parkedAt(p, s);
   if (p.where === 'riding' && p.seat !== null) { const st = rides.get(p.at); if (st) return { ...st.seat(p.seat, now / 1000), seated: true }; }
   // On the way out: still in their seat while the ride brings it home (frame: travel), then along the ride's exit path, as far as the world's seconds
   // left in the stage say (drawing; the stage is the world's). Somebody who stepped off at home walks to the path; one the page never saw seated is put on it.
@@ -739,7 +795,7 @@ function targetOf(t, now) {
   }
   const counter = p.where === 'riding' ? null : counterOf(p);
   if (counter) return { x: counter.x, y: counter.y - headAbove(s), r: 0, s, pose: 'walk', seated: false };
-  const at = L.stand.get(p.id) ?? greenAt(p, now);
+  const at = L.stand.get(p.id) ?? greenAt(p);
   return { x: at.x, y: at.y - headAbove(s), r: 0, s, pose: at.watching ? 'wave' : p.where === 'queue' ? 'wait' : 'walk', seated: false, turned: !!at.turned };
 }
 
@@ -758,13 +814,16 @@ const Card = cardPopup({ engine, keepOpenOn: '.pencil, .unknown', onChanged: () 
 const Bar = worldBar({ engine, onChanged: () => { look(); tellParent(); } });
 // What is stated, what follows and what is defined (scene/factsbar.js): while something is picked, the facts that name it; a line pointed at is lit on the picture.
 const Facts = factsBar({ tools: await loadTools(), words, view: () => view, picked: () => Pick.picked(), draw: lightFacts({ Links, pick: () => Pick, view: () => view }), watch: true });
-const tellParent = () => { if (window.parent !== window) window.parent.postMessage({ type: 'erb-changed', reload: true }, location.origin); };
+const tellParent = () => worldChanged();      // (the page around this one, or the browser's other pages: ../world-changes.js)
 const linksOf = (id) => view.links.filter((l) => l.subject === id || l.object === id).map((l) => ({ s: l.subject, o: l.object, words: l.words || l.property, state: l.stated ? 'stated' : 'concluded' }));
 // What the pointer is on has its links drawn; with nothing pointed at, the one picked has (owner, 2026-12-19: "The click in the fair should select that
 // thing - and it should have an edit pencil just like the main world graph"). A click picks a person, a ride or a stand, a click on it again or on the
 // ground lets it go, and the graph beside the stop picks the same one: ../street/scene/pick.js, the same in every visualizer. Its card is its pencil's.
-const Pick = picking({ root: svg, label: (id) => labelOf(id), changed: (at) => {
+let lastChosen = null;
+const Pick = picking({ root: svg, label: (id) => labelOf(id), changed: (at, chosen) => {
   if (face === 'board' && plan) Board.render(view, plan, at);          // (the board shows the same pick)
+  // (a ride picked by any road, not only by a click on its building, is shown alone in its square: once, when it becomes the one picked, never because the pointer is over it)
+  if (chosen !== lastChosen) { lastChosen = chosen; if (chosen && face === 'picture' && L?.rides.has(chosen)) zoom(chosen); }
   if (!at) return Links.show([], null);
   const lines = linksOf(at);
   Links.show(lines, [at, ...lines.flatMap((l) => [l.s, l.o])]);
@@ -784,7 +843,7 @@ svg.addEventListener('pointerout', (e) => { if (drag) return; const el = e.targe
 svg.addEventListener('click', (e) => {
   if (e.target === svg || e.target.closest?.('.pencil, .person')) return;
   const el = e.target.closest?.('.ride, .vendor');
-  if (el) pick(el.dataset.thing); else if (Pick.picked()) pick(null);
+  if (el) { pick(el.dataset.thing); if (el.matches('.ride')) zoom(el.dataset.thing); } else if (Pick.picked()) pick(null);
 });
 
 let drag = null;
@@ -984,19 +1043,22 @@ function carriedList() {
 // (?face=board) so a film and F5 land on it. A pick is one pick on both, and on the graph beside the stop; a rule switched on the board is the gear's op.
 let face = new URLSearchParams(location.search).get('face') === 'board' ? 'board' : 'picture';
 const WorldTools = await loadTools();
-const Board = makeBoard({ root: $('board'), words: (k, v) => words(k, v), heldBy: (v, ruleId) => WorldTools.picks(v).byId.get(`rule:${ruleId}`)?.heldBy ?? [], onPick: (id, rule) => {
+// (the explainer every page of the world opens, on the Dashboard's worked-out values: dropfact.js; its marks are taken after each drawing of the Dashboard)
+const explain = () => explainMarks(async (method, url) => { const res = await fetch(url, { method, headers: headers() }); const json = await res.json(); if (!res.ok) throw new Error(json.error || `${url} answered ${res.status}`); return json; }).catch((e) => console.error(e));
+const Board = makeBoard({ root: $('board'), words: (k, v) => words(k, v), why: (at) => whyIcon(at, words('explain-icon')), heldBy: (v, ruleId) => WorldTools.picks(v).byId.get(`rule:${ruleId}`)?.heldBy ?? [], onPick: (id, rule) => {
   if (rule) edit([{ op: 'rule', rule: rule.rule, on: rule.on }]).catch((err) => { console.error(err); say(err.message); });
-  else { Pick.pick(id); if (face === 'board' && plan) Board.render(view, plan, Pick.picked()); }
+  else { Pick.pick(id); if (face === 'board' && plan) { Board.render(view, plan, Pick.picked()); explain(); } }
 } });
 function setFace(next) {
   face = next === 'board' ? 'board' : 'picture';
   document.querySelector('main .scene').hidden = face === 'board';
   $('board').hidden = face !== 'board';
+  document.documentElement.classList.toggle('face-board', face === 'board');      // (fair.css: on the Dashboard the world's counts scroll away with the page's head)
   for (const b of document.querySelectorAll('#faces [data-face]')) b.setAttribute('aria-selected', String(b.dataset.face === face));
   const u = new URL(location.href);
   if (face === 'board') u.searchParams.set('face', 'board'); else u.searchParams.delete('face');
   history.replaceState(null, '', u);
-  if (face === 'board' && plan) Board.render(view, plan, Pick.picked());
+  if (face === 'board' && plan) { Board.render(view, plan, Pick.picked()); explain(); }
 }
 for (const b of document.querySelectorAll('#faces [data-face]')) b.addEventListener('click', () => setFace(b.dataset.face));
 setInterval(() => { if (face === 'board') Board.tick(); }, 1000);
@@ -1011,7 +1073,7 @@ async function look() {
   Card.lookAgain();
   Facts.render();
   for (const b of document.querySelectorAll('#faces [data-face]')) { b.textContent = words(`fair-face-${b.dataset.face}`); b.title = words('fair-face-title'); }
-  if (face === 'board') Board.render(view, p, Pick.picked());
+  if (face === 'board') { Board.render(view, p, Pick.picked()); explain(); }
   if (key === seen) return;
   Bar.lookAgain();                                   // (the world changed: the bar's counts and who could join with it)
   notesInto(document.querySelector('main'), view, { words, onPick: (id) => Pick.pick(id) });      // (what the world holds, in words, under the picture: widgets/notes.js)
@@ -1031,11 +1093,12 @@ async function look() {
   for (const [id, d] of keep) { const st = rides.get(id); if (!st) continue; if (d.dist !== undefined) st.dist = d.dist; if (d.a !== undefined) st.a = d.a; }
   for (const v of plan.vendors) { const el = svg.querySelector(`[data-vendor="${CSS.escape(v.id)}"] > title`); if (el) el.textContent = describe(v.id); }
   syncPeople(); carriedList(); noteRidden();
+  showView();
   Pick.sync((id) => things.has(id) || L.rides.has(id) || L.vendors.has(id));     // (one gone from the world is let go)
   say('');
 }
 const guard = () => look().catch((e) => { console.error(e); say(e.message); });
-window.addEventListener('message', (e) => { if (e.origin === location.origin && e.data?.type === 'erb-look') guard(); });
+onWorldChanged(() => guard());      // (the page around says look, or another page of the browser changed the world: ../world-changes.js)
 setInterval(guard, 2500);
 
 // ------------------------------------------------------------------------------------------------ the scene's motion
@@ -1057,9 +1120,11 @@ Links.install(scene);
 // no clock has no time of its own, and moves as the time outside it. The clouds drift and the bulbs twinkle whatever the clock says: they are no time.
 // (The clock is the world's answer, view.clock, as the countdowns read it: no second clock here.)
 const pace = () => { const c = view?.clock; if (!c) return 1; return c.running ? Math.max(0, Math.min(10, Number(c.speed) || 0)) : 0; };
-let last = performance.now(), motion = 0;
+// (the first frame moves nothing: the time since the page was loaded is not a frame's time, and counted as one, up to a tenth of a second times the clock's
+// speed, it turned the Big Wheel 9 degrees at once at a clock running ten times, where a frame turns it 1.5; the Garage had the same clock)
+let last = null, motion = 0;
 function frame(now) {
-  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  const dt = last === null ? 0 : Math.min(0.1, (now - last) / 1000); last = now;
   const t = now / 1000, still = pace() === 0;
   motion += dt * pace();
   const mt = motion, mnow = mt * 1000;
@@ -1083,7 +1148,7 @@ function frame(now) {
     const cur = homeSeat.get(a.ride);
     if (cur === undefined || st.left(a.seat) < st.left(cur)) homeSeat.set(a.ride, a.seat);
   }
-  for (const [id, st] of rides) { const home = homeSeat.get(id) ?? null; st.frame(mt, dt * pace(), home); st.resting = home !== null && st.left(home) === 0; }
+  for (const [id, st] of rides) { const home = homeSeat.get(id) ?? null; st.frame(mt, dt * pace(), home, dt); st.resting = home !== null && st.left(home) === 0; }
   for (const [, th] of things) {
     if (!th.p || !L) continue;
     const want = targetOf(th, mnow);
@@ -1098,6 +1163,7 @@ function frame(now) {
       // they are there at once, never floating down through the sky and the ride to get there (owner, 2026-12-23: "When he steps up to the board, there
       // is a glitch"). Somebody stepping off a ride that has come home walks down from it.
       if (!want.seated && !th.aboard && th.hy + headAbove(th.s) < FLOOR + 20) { th.hx = want.x; th.hy = want.y; th.s = want.s; }
+      if (want.parked) { th.hx = want.x; th.hy = want.y; th.s = want.s; th.r = 0; }      // (at the bottom at once: nobody walks the length of the fair)
       // Off the ride and onto its way out: they step off at the exit at once, never walking back through the ride and over its name plate.
       if (want.jump && Math.hypot(want.x - th.hx, want.y - th.hy) > 40) { th.hx = want.x; th.hy = want.y; th.s = want.s; }
       const d = Math.hypot(want.x - th.hx, want.y - th.hy);
@@ -1115,7 +1181,7 @@ function frame(now) {
       th.r = (want.seated && th.settled) || still ? want.r : th.r + turn * Math.min(1, dt * pace() * 8);
     }
     const walking = !want.seated && speed > 8;
-    const bob = walking ? Math.abs(Math.sin(mnow / 120)) * -2 : want.seated ? 0 : Math.sin(mnow / 700 + th.p.id.length) * 0.6;
+    const bob = walking ? Math.abs(Math.sin(mnow / 120)) * -2 : want.seated || want.parked ? 0 : Math.sin(mnow / 700 + th.p.id.length) * 0.6;
     th.g.setAttribute('transform', `translate(${th.hx.toFixed(1)} ${(th.hy + bob).toFixed(1)}) rotate(${th.r.toFixed(1)}) scale(${th.s.toFixed(3)})`);
     const swing = walking ? Math.sin(mnow / 120) * 24 : 0;
     const legs = want.seated && want.pose === 'hold' ? 70 : swing;
@@ -1153,6 +1219,7 @@ window.fair = {
   at: (id) => { const th = things.get(id); if (!th || th.hx === null) return null; const w = targetOf(th, motion * 1000); return { x: th.hx, y: th.hy, tx: w.x, ty: w.y, seated: !!th.seated, settled: !!th.settled, s: th.s }; },
   rideAt: (id) => { const s = L?.rides.get(id) ?? L?.vendors.get(id); return s ? { x: s.x, w: s.w, cx: s.cx } : null; },
   point, pick: (id) => Pick.pick(id), picked: () => Pick.picked(),
+  zoom: (id) => zoom(id), zoomed: () => zoomed,
   // light exactly the chosen facts, [[subject, property, object], ...], and nothing else, until lightLinks([]) lets them go (street/widgets/links.js)
   lightLinks: (chosen, quiet) => Links.light(chosen, view.links, quiet),
   // the three counts' lists (street/scene/factsbar.js): open('stated' | 'follows' | 'defined') opens one, pin(key) keeps a line lit (a fact's key is 'subject|property|object'), facts() is what they hold

@@ -1,0 +1,75 @@
+@import url('../street/scene/card.css');        /* one individual's card, shared with the Street */
+@import url('../street/widgets/unknowns.css');  /* the list of what is not drawn (the Unknowns widget) */
+/* The Orders board. Phones first: at 360 px the lanes stand one under another, each card a row; from 720 px they stand side by side, scrolling sideways
+   when the window is narrower than all four. A card dragged onto a lane is one move; on a phone its Move menu does the same. */
+:root {
+  color-scheme: light;
+  --ink: #2b2118; --quiet: #7a6a58; --line: #e3d5bf; --panel: #fffaf0; --paper: #fbf3e4;
+  --tomato: #c8402a; --basil: #2f7d4f; --basil-soft: #e4f3e8; --clash: #b3261e; --clash-soft: #fde7e4;
+  font: 15px/1.4 Figtree, system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; padding: 10px 10px 28px; color: var(--ink); background: var(--paper); min-height: 100vh; }
+h1 { margin: 0; font-size: 1.3rem; }
+h2 { margin: 0; font-size: .8rem; text-transform: uppercase; letter-spacing: .07em; color: var(--quiet); display: flex; align-items: center; gap: 8px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.top { padding: 0 0 8px; }
+.world-name { margin: 2px 0 0; font-size: 1.1rem; font-weight: 700; }
+.lede { margin: 2px 0 0; color: var(--quiet); font-size: .86rem; max-width: 80ch; }
+.clock-line { margin: 4px 0 0; } .clock { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--quiet); }
+.note { margin: 0 0 8px; padding: 8px 12px; border-radius: 10px; background: #fff3c4; color: #6b4e00; max-width: 80ch; }
+.message { margin: 0 0 4px; color: var(--clash); font-size: .85rem; } .message:empty { display: none; }
+@media (max-width: 720px) { html.has-world-bar body > header.top { padding-top: 50px; } }
+html.in-frame body { padding-top: 6px; background: #fff; }
+html.in-frame h1, html.in-frame .lede { display: none; }
+html.in-frame .world-name { margin: 0; min-height: 40px; display: flex; align-items: center; }
+
+/* ---------------------------------------------------------------- the lanes, one per stage, in the stages' order */
+.lanes { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) { .lanes { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(180px, 1fr); overflow-x: auto; align-items: stretch; padding-bottom: 6px; } }
+.lane { background: var(--panel); border: 1px solid var(--line); border-top: 5px solid var(--lane, #c9b594); border-radius: 14px; padding: 8px; display: grid; gap: 8px; align-content: start; min-width: 0; min-height: 120px; }
+.lane h2 { justify-content: space-between; color: var(--ink); }
+.lane .count { min-width: 24px; padding: 1px 8px; border-radius: 99px; background: var(--lane, #c9b594); color: #fff; text-align: center; font-size: .8rem; letter-spacing: 0; }
+.lane-preparing { --lane: #a08a6c; } .lane-baking { --lane: #e2572b; } .lane-boxed { --lane: #8f6232; } .lane-delivered { --lane: #6d7f91; }
+.lane .cards, .apart .cards { display: grid; gap: 6px; }
+.lane .empty { margin: 0; font-size: .78rem; color: var(--quiet); font-style: italic; }
+.oven-tag { display: inline-flex; align-items: center; gap: 5px; font-size: .75rem; color: #b5441c; font-weight: 600; }
+.oven-tag img, .oven-tag .face { width: 18px; height: 18px; border-radius: 4px; }
+.oven-tag.full { color: #fff; background: #b5441c; padding: 1px 8px 1px 2px; border-radius: 99px; }
+
+/* ---------------------------------------------------------------- a card: the pizza's portrait, its name, how long it has been in its stage */
+.order { display: grid; grid-template-columns: 40px minmax(0, 1fr); grid-template-areas: "p w" "p a"; column-gap: 8px; row-gap: 2px; align-items: center; padding: 6px 8px; border-radius: 12px; background: #fff; border: 1px solid var(--line); box-shadow: 0 4px 10px -8px rgb(60 30 0 / .6); cursor: grab; touch-action: pan-y; min-width: 0; }
+.order .portrait img, .order .portrait .face { width: 40px; height: 40px; border-radius: 50%; display: block; }
+.order .portrait .face { display: grid; place-items: center; background: #f3d9a4; font-weight: 700; }
+.order .portrait { grid-area: p; align-self: start; }
+.order .what { grid-area: w; display: grid; min-width: 0; }
+.order .what b { font-size: .9rem; line-height: 1.2; overflow-wrap: break-word; }
+.order .acts { grid-area: a; display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.order .since, .order .stages { font-size: .75rem; color: var(--quiet); font-variant-numeric: tabular-nums; }
+.order.stage-delivered { opacity: .8; }
+.order .move { flex: none; padding: 3px 9px; border-radius: 99px; border: 1px solid #c9b594; background: #fff; font-size: .75rem; }
+.order.clash { border-color: var(--clash); background: var(--clash-soft); }
+.order .clash-says { font-size: .72rem; color: var(--clash); font-weight: 600; }
+.order .why-icon { flex: none; }
+.apart { margin-top: 12px; background: var(--clash-soft); border: 1px dashed var(--clash); border-radius: 14px; padding: 8px; display: grid; gap: 8px; }
+.orders-carried { position: static; width: auto; max-height: none; margin-top: 14px; }
+.orders-carried #carried-things { display: flex; flex-wrap: wrap; gap: 2px 4px; align-items: center; }
+.orders-carried h3 { width: 100%; text-align: left; }
+.orders-carried .unknown { width: auto; }
+
+/* ---------------------------------------------------------------- dragging, and the Move menu (the looks of dropfact.js's pieces are the page's own) */
+html.dragging, html.dragging * { cursor: grabbing !important; }
+.drag-ghost { position: fixed; left: 0; top: 0; z-index: 80; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border-radius: 99px; background: #fff; border: 1.5px solid var(--tomato); box-shadow: 0 10px 22px -8px rgb(0 0 0 / .5); font-size: .82rem; pointer-events: none; }
+.drag-ghost img, .drag-ghost .face { width: 26px; height: 26px; border-radius: 50%; }
+.drop-ok { outline: 2px dashed rgb(47 125 79 / .55); outline-offset: 2px; }
+.drop-on { outline: 3px solid var(--basil); outline-offset: 2px; background-color: var(--basil-soft); }
+.drop-hint { position: fixed; left: 0; top: 0; z-index: 81; margin: 0; max-width: 250px; padding: 4px 10px; border-radius: 10px; background: var(--ink); color: #fff; font-size: .8rem; pointer-events: none; }
+.drop-hint.nothing { background: #6d6257; }
+.choose { position: fixed; z-index: 90; display: grid; gap: 2px; padding: 8px; border-radius: 14px; background: #fff; border: 1px solid var(--line); box-shadow: 0 14px 34px -10px rgb(0 0 0 / .45); max-height: min(70vh, 420px); overflow: auto; }
+.choose > b { font-size: .78rem; color: var(--quiet); padding: 2px 6px 6px; }
+.choose button { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 0; border-radius: 10px; background: none; text-align: left; font-size: .88rem; }
+.choose button:hover, .choose button:focus-visible { background: #fbeee6; }
+.choose button .face { width: 22px; height: 22px; border-radius: 50%; flex: none; display: grid; place-items: center; background: #f3d9a4; font-size: .7rem; }
+.choose button span { flex: 1 1 auto; }
+.choose button.already { opacity: .45; }

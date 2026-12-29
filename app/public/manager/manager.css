@@ -30,4 +30,11 @@ h2 .gear { margin-left: 10px; font-size: 13px; font-weight: 700; color: #1f4f8a;
 h2 .gear:hover { background: #1f4f8a; color: #fff; }
 
 tr.served td.status { color: #3b4652; font-weight: 700; } tr.served { color: #8a96a3; }
+/* (a dish nothing says is on track: one of its deliveries has no due time) */
+tr.unknown td.status { color: #6b7785; font-style: italic; }
 html.in-frame body { zoom: 1.35; }
+
+.delivery.asked { border-color: #2d6cc0; background: #eef5ff; box-shadow: 0 0 0 3px rgb(45 108 192 / 0.25); }
+.delivery .asked-tag { font-size: 12px; font-weight: 800; color: #fff; background: #2d6cc0; border-radius: 6px; padding: 2px 8px; }
+.delivery.asked [data-call] { background: #2d6cc0; color: #fff; border-color: #2d6cc0; }
+.delivery.calling .called { color: #1f4f8a; }

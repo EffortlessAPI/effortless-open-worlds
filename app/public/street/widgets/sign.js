@@ -98,7 +98,7 @@ function emptyNeon(parent, s, top) {
   mk('rect', { class: 'plate', x: s.cx - 38, y: top, width: 76, height: 28, rx: 4 }, n);
   mk('rect', { class: 'tube', x: s.cx - 35, y: top + 3, width: 70, height: 22, rx: 3 }, n);
   const word = mk('text', { x: s.cx, y: top + 20 }, n); word.textContent = 'EMPTY';
-  why(n, `${s.label}: EMPTY`, s.emptyMeaning ? `${s.emptyMeaning} So the world says it is empty.` : 'Nobody attends it, so the building is empty. Drop somebody here and they will.', { facts: ['0 students', ...(s.workers ? ['nobody works here'] : [])] });
+  why(n, S.words('street-empty-head', { place: s.label }), s.emptyMeaning ? S.words('street-empty-lead', { meaning: s.emptyMeaning }) : S.words('street-empty-lead-plain'), { facts: [S.words('street-notes-students', { count: 0 }), ...(s.workers ? [S.words('street-chip-nobody-works')] : [])] });
 }
 
 export default {

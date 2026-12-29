@@ -1,0 +1,63 @@
+@import url('../street/scene/card.css');        /* one individual's card, shared with the Street */
+@import url('../street/widgets/unknowns.css');  /* the list of whom it does not draw (the Unknowns widget) */
+/* The Class tree. One column at any width: a tree reads down a phone as it reads down a desk. A stated member is drawn solid and a concluded one dashed. */
+:root { color-scheme: light; --ink: #1b2636; --quiet: #627285; --line: #d7e0ea; --panel: #fff; --paper: #f3f6fa; --follows: #0d7d6c; --clash: #b3261e; --clash-soft: #fde7e4; --own: #4b32c3; font: 15px/1.4 Figtree, system-ui, sans-serif; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; padding: 10px 10px 28px; color: var(--ink); background: var(--paper); min-height: 100vh; }
+h1 { margin: 0; font-size: 1.3rem; }
+h2 { margin: 0 0 6px; font-size: .8rem; text-transform: uppercase; letter-spacing: .07em; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.world-name { margin: 2px 0 0; font-size: 1.1rem; font-weight: 700; }
+.lede { margin: 2px 0 0; color: var(--quiet); font-size: .86rem; max-width: 70ch; }
+.note { margin: 0 0 8px; padding: 8px 12px; border-radius: 10px; background: #fff3c4; color: #6b4e00; max-width: 80ch; }
+.message { margin: 0 0 4px; color: var(--clash); font-size: .85rem; } .message:empty { display: none; }
+.hint { margin: 0; font-size: .8rem; color: var(--quiet); }
+@media (max-width: 720px) { html.has-world-bar body > header.top { padding-right: 0; padding-top: 50px; } }
+@media (max-width: 520px) { html body .world-facts.fixed { top: 56px; right: 10px; } html.has-world-bar body > header.top { padding-top: 88px; } }
+html.in-frame body { padding-top: 6px; background: #fff; }
+html.in-frame h1, html.in-frame .lede { display: none; }
+html.in-frame .world-name { margin: 0; min-height: 40px; display: flex; align-items: center; }
+.show { display: inline-flex; margin: 8px 0 4px; border: 1px solid var(--line); border-radius: 99px; overflow: hidden; background: #fff; }
+.show button { border: 0; background: none; padding: 4px 12px; font-size: .82rem; }
+.show button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+.tree ul { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 1.5px solid var(--line); }
+.tree ul.roots { padding-left: 0; border-left: 0; display: grid; gap: 8px; }
+.node { margin: 4px 0; border-radius: 10px; }
+.roots > .node { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 6px 10px 8px; }
+.row { display: flex; align-items: center; gap: 7px; min-height: 30px; flex-wrap: wrap; }
+.fold, .leaf { width: 22px; height: 22px; flex: none; border: 0; background: none; padding: 0; color: var(--quiet); font-size: .8rem; }
+.name { font-weight: 700; }
+.is-defined > .row .name { font-weight: 600; font-style: italic; color: #0a5c50; }
+.defined { font-size: .72rem; padding: 1px 8px; border-radius: 99px; border: 1.5px dashed var(--follows); color: #0a5c50; background: #e8f6f3; cursor: help; white-space: nowrap; }
+.apart { font-size: .72rem; font-weight: 600; color: #8b98a8; cursor: help; white-space: nowrap; }
+.count { font-size: .72rem; font-weight: 700; min-width: 20px; text-align: center; padding: 1px 6px; border-radius: 99px; background: #e9eef5; color: #445468; cursor: help; }
+.never { font-size: .78rem; font-weight: 600; color: var(--clash); cursor: help; }
+.impossible > .row .name { text-decoration: line-through; text-decoration-color: rgb(179 38 30 / .6); color: #7d1020; }
+.new { height: 22px; min-width: 22px; border-radius: 99px; border: 1px dashed #a9b6c5; background: none; line-height: 1; padding: 0 5px; color: var(--quiet); font-size: .78rem; }
+.members { display: flex; flex-wrap: wrap; gap: 5px; padding: 2px 0 4px 29px; }
+.chip { position: relative; display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px 2px 3px; border-radius: 99px; border: 1.5px solid #b9c5d3; background: #fff; font-size: .8rem; max-width: 100%; user-select: none; cursor: grab; touch-action: none; }
+.chip img, .chip .face { width: 24px; height: 24px; border-radius: 50%; flex: none; display: block; }
+.chip .face { display: grid; place-items: center; background: #e3e9f0; font-weight: 700; color: var(--quiet); }
+.chip b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chip.concluded { border-style: dashed; border-color: var(--follows); }
+.chip .by { font-style: normal; font-size: .76rem; color: var(--follows); }
+.chip.picked, .chip.lit { border-color: var(--own); background: #ece8ff; }
+.chip .off { border: 0; background: none; padding: 0 0 0 2px; font-size: 1rem; line-height: 1; color: #94a1b0; } .chip .off:hover { color: var(--clash); }
+.chip.clash, .node.clash > .row .name { border-color: var(--clash); color: #7d1020; }
+.chip.clash { background: var(--clash-soft); }
+.thing .pencil-host { position: absolute; top: -9px; right: -7px; overflow: visible; }
+.clashes { margin: 0 0 12px; padding: 10px 14px; border-radius: 14px; border: 2px solid var(--clash); background: var(--clash-soft); color: #7d1020; }
+.clashes h2 { color: var(--clash); } .clashes ul { margin: 0 0 4px; padding-left: 18px; font-weight: 600; } .clashes li span { cursor: help; }
+html.dragging, html.dragging * { cursor: grabbing !important; }
+.drag-ghost { position: fixed; left: 0; top: 0; z-index: 80; display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border-radius: 99px; background: #fff; border: 1.5px solid var(--own); box-shadow: 0 10px 22px -8px rgb(0 0 0 / .5); font-size: .82rem; pointer-events: none; }
+.drag-ghost img, .drag-ghost .face { width: 26px; height: 26px; border-radius: 50%; }
+.node.drop-ok > .row { outline: 2px dashed rgb(13 125 108 / .5); outline-offset: 1px; border-radius: 8px; }
+.node.drop-on > .row { outline: 3px solid var(--follows); background: #e8f6f3; border-radius: 8px; }
+.drop-hint { position: fixed; left: 0; top: 0; z-index: 81; margin: 0; max-width: 250px; padding: 4px 10px; border-radius: 10px; background: var(--ink); color: #fff; font-size: .8rem; pointer-events: none; }
+.drop-hint.nothing { background: #6d7785; }
+.choose { position: fixed; z-index: 90; display: grid; gap: 2px; padding: 8px; border-radius: 14px; background: #fff; border: 1px solid var(--line); box-shadow: 0 14px 34px -10px rgb(0 0 0 / .45); }
+.choose > b { font-size: .78rem; color: var(--quiet); padding: 2px 6px 6px; }
+.choose input { padding: 6px 10px; border-radius: 10px; border: 1px solid #b9c5d3; font: inherit; width: 100%; }
+.tree-carried { position: static; width: auto; max-width: 320px; max-height: none; margin-top: 12px; }

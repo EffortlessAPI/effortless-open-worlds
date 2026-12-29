@@ -18,7 +18,7 @@ const STRUCTURES = {
     const st = signW().staging.get(s.id), growing = st?.kind === 'up' && performance.now() - st.at < signW().GROW_MS;
     const g = mk('g', { class: `school${s.big ? ' big' : ''}${s.empty ? ' empty' : ''}${growing ? ' grow' : ''}`, 'data-school': s.id }, S.layers.row2), top = s.big ? 122 : 186, roof = top - 14;
     if (growing) g.style.animationDelay = `-${Math.round(performance.now() - st.at)}ms`;
-    if (s.empty) mk('title', {}, g).textContent = `${s.label}: an empty building, nobody attends yet. Drop somebody here and they will.`;
+    if (s.empty) mk('title', {}, g).textContent = S.words('street-place-empty-school', { place: s.label });
     mk('rect', { x: s.x, y: top, width: s.w, height: 252 - top, fill: s.big ? '#a8412f' : '#e3c27a', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
     mk('rect', { x: s.x - 6, y: roof, width: s.w + 12, height: 26, fill: '#1c2a3a', stroke: '#1c2a3a', 'stroke-width': 2 }, g);
     const sign = mk('text', { class: 'sign school-name', x: s.cx, y: roof + 18 }, g); sign.textContent = trim(s.label, Math.floor(s.w / 8));      // on the dark bar
@@ -75,13 +75,13 @@ const STRUCTURES = {
     const sign = mk('text', { class: 'sign', x: b.cx, y: py + 16 }, g); sign.textContent = name;
     // The EMPTY sign is the world's isEmpty (the building is of the class EmptyBuilding), the same neon as a school's, over the door.
     signW().emptyNeon(g, b, top + 46);
-    mk('title', {}, g).textContent = b.empty ? `${b.label}: an empty building. ${b.emptyMeaning || ''}` : `${b.label}: ${b.types?.length ? `a ${b.types.join(' and a ')}, ` : ''}a building.`;
+    mk('title', {}, g).textContent = b.empty ? S.words('street-place-empty-building', { place: b.label, meaning: b.emptyMeaning || '' }) : S.words(b.types?.length ? 'street-place-building-kinds' : 'street-place-building', { place: b.label, kinds: (b.types || []).join(', ') });
     structurePencil(g, b.id, b.label, b.x + b.w + 2, top - 70);
   },
 };
 function playground(parent, x0, k = 1, { equipment = true } = {}) {
   const g = mk('g', { class: `playground${equipment ? '' : ' bare'}`, transform: `translate(${x0} 252) scale(${k}) translate(${-x0} -252)` }, parent), ink = { stroke: '#1c2a3a', 'stroke-width': 2, 'stroke-linecap': 'round' };
-  mk('title', {}, g).textContent = equipment ? 'The playground' : 'The playground of an empty school: its swings, slide and seesaw are gone until somebody attends it';
+  mk('title', {}, g).textContent = S.words(equipment ? 'street-playground' : 'street-playground-bare');
   mk('rect', { x: x0, y: 236, width: 150, height: 16, fill: '#e9d9a8' }, g);                         // the sand
   for (let i = 0; i <= 10; i++) mk('line', { x1: x0 + i * 15, x2: x0 + i * 15, y1: 238, y2: 252, ...ink, 'stroke-width': 1.5 }, g);
   mk('line', { x1: x0, x2: x0 + 150, y1: 242, y2: 242, ...ink, 'stroke-width': 1.5 }, g);           // the fence
@@ -102,7 +102,7 @@ function playground(parent, x0, k = 1, { equipment = true } = {}) {
 }
 function parkingLot(parent, x0) {
   const g = mk('g', { class: 'parking-lot' }, parent);
-  mk('title', {}, g).textContent = 'The school bus parks here when it is not in use';
+  mk('title', {}, g).textContent = S.words('street-bus-lot');
   mk('rect', { x: x0, y: 256, width: 96, height: 30, rx: 3, fill: '#5c6672', stroke: '#1c2a3a', 'stroke-width': 1.5 }, g);
   for (const x of [x0 + 3, x0 + 93]) mk('line', { x1: x, x2: x, y1: 258, y2: 284, stroke: '#f4f8fb', 'stroke-width': 2 }, g);
   mk('line', { x1: x0 + 3, x2: x0 + 93, y1: 258, y2: 258, stroke: '#f4f8fb', 'stroke-width': 1.5, 'stroke-dasharray': '10 6' }, g);

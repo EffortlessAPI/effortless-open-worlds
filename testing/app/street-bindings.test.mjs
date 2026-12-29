@@ -37,8 +37,11 @@ test('the catalog gives each widget its terms and its roles, and refuses a bindi
   assert.equal(b.Gathering.iris.isFriendOf, `${NS}isFriendOf`);
   assert.equal(b.Dwelling.roles.partner, 'isSpouseOf');
   assert.equal(b.Dwelling.roles.parent, 'isParentOf');
-  assert.equal(b.Dwelling.roles.address, 'hasAddress');
-  assert.equal(b.DailyTrip.roles.teachesAt, 'teaches');
+  assert.deepEqual([b.Dwelling.roles.home, b.Dwelling.roles.lives, b.Dwelling.roles.stated, b.Dwelling.roles.number, b.Dwelling.roles.street],
+    ['House', 'livesAt', 'hasHome', 'houseNumber', 'onStreet'], 'where people live is the world\'s homes (2026-12-25)');
+  assert.ok(!('follows' in b.Dwelling.roles), 'nobody is followed home: the rules link a person to a house (lives at their spouse\'s home), and the street reads those links');
+  assert.equal(b.DailyTrip.roles.teacher, 'teachesAt');
+  assert.equal(b.Act.roles.juggler, 'Juggles', 'a juggler is the world\'s class');
   for (const [id, w] of Object.entries(b)) for (const t of w.requires) assert.ok(w.iris[t], `${id} requires ${t}`);
   const street = visualizers(null, null, { file }).find((v) => v.id === 'Street');
   assert.deepEqual(Object.keys(street.widgets).sort(), [...street.implements].sort(), 'each widget the street implements, with its bindings');
@@ -58,7 +61,7 @@ function view({ withClassmate = true } = {}) {
   const person = (id) => ({ id, label: id, image: null });
   const ids = ['Otto', 'Martin', 'Clara'];
   const link = (property, subject, object) => ({ property, subject, object, stated: true });
-  const properties = ['isFriendOf', 'isParentOf', 'isSpouseOf', 'attends', 'teaches', 'hasAddress', 'isSiblingOf', 'isJuggler', 'hasFavoriteColor', 'hasGradeLevel', ...(withClassmate ? ['isClassmateOf'] : [])];
+  const properties = ['isFriendOf', 'isParentOf', 'isSpouseOf', 'attends', 'teachesAt', 'hasHome', 'livesAt', 'houseNumber', 'onStreet', 'isSiblingOf', 'isJuggler', 'hasFavoriteColor', 'hasGradeLevel', ...(withClassmate ? ['isClassmateOf'] : [])];
   return { individuals: ids.map(person), classes: ['Person', 'Student', 'School', 'Building'].map((id) => ({ id })), properties: properties.map((PropertyId) => ({ PropertyId })),
     definitions: [{ ClassDefinitionId: 'BigSchool' }, { ClassDefinitionId: 'BigSchoolStudent' }, { ClassDefinitionId: 'EmptyBuilding' }],
     links: [link('isFriendOf', 'Otto', 'Clara'), link('isFriendOf', 'Clara', 'Otto'), ...(withClassmate ? [link('isClassmateOf', 'Otto', 'Martin'), link('isClassmateOf', 'Martin', 'Otto')] : [])],
