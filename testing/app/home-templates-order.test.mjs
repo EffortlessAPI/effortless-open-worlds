@@ -8,7 +8,7 @@ import path from 'node:path';
 import { startApp, PROJECT } from '../her-app/lib.mjs';
 
 const launcher = { WORLD_COPY_START: path.join(PROJECT, 'testing/app/copy-as-process/start-copy.mjs'), WORLD_COPY_STOP: path.join(PROJECT, 'testing/app/copy-as-process/stop-copy.mjs') };
-const NEWER = ['Hack-q', 'The Linden Family', 'Family Fair', "Rosa's Garage", 'The Valley Line', 'The Corner Kitchen', 'Town Hall', 'A Brake Job'];
+const NEWER = ['Hack-q', 'The Linden Family', 'Family Fair', 'Starter Fair', "Rosa's Garage", 'The Valley Line', 'The Corner Kitchen', 'Town Hall', 'A Brake Job'];
 const OLDER = ['Bremen Musician Town', 'Emoji Town', 'ASCII Town'];
 
 test('the newer worlds head the list of templates at home, the older worlds follow, Bremen is still the default', { timeout: 300000 }, async () => {
@@ -25,7 +25,7 @@ test('the newer worlds head the list of templates at home, the older worlds foll
     await ask('POST', '/api/auth/simulated/sign-in', { email: 'admin@towns.test' });
     const names = (await ask('GET', '/api/home')).templates.filter(t => t.builtIn).map((t) => t.name);
     for (const n of [...NEWER, ...OLDER]) assert.ok(names.includes(n), `${n} is a template`);
-    assert.deepEqual(names.slice(0,4), ['The Corner Kitchen', "Rosa's Garage", 'Family Fair', 'Hack-q']);
+    assert.deepEqual(names.slice(0,5), ['The Corner Kitchen', "Rosa's Garage", 'Family Fair', 'Starter Fair', 'Hack-q']);
     assert.deepEqual(names.slice(-3), ['Bremen Musician Town', 'Emoji Town', 'ASCII Town']);
     const at = (n) => names.indexOf(n);
     for (const n of NEWER) for (const o of OLDER) assert.ok(at(n) < at(o), `${n} (${at(n)}) is listed above ${o} (${at(o)}): ${names.join(', ')}`);

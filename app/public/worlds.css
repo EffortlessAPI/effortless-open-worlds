@@ -346,3 +346,4 @@ body.file-over::after { content: ''; position: fixed; inset: 10px; z-index: 90; 
 /* The line that says what a house changed since the one it was saved from is the way to the comparison of the two. */
 .house-body .since a.since-compare { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
 .house-body .since a.since-compare:hover b { color: var(--fx); }
+.model-card .template-used { margin: 0 14px 6px; font-size: 12px; font-weight: 700; color: #6a5acd; }

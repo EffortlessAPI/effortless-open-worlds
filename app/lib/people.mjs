@@ -43,6 +43,13 @@ export function createPeople({ databaseUrl, run, adminRole }) {
       return (await rows(`SELECT ${t.col.WorldId} AS id, ${t.col.Label} AS label, ${t.col.CreatedAt} AS created_at, ${t.col.StartedFrom} AS started_from FROM ${t.view} WHERE ${t.col.AppUser} = $1 ORDER BY ${t.col.CreatedAt}, ${t.col.WorldId}`, [person]))
         .map((r) => ({ id: r.id, label: r.label, createdAt: iso(r.created_at), startedFrom: r.started_from || null }));
     },
+    // How many worlds, anybody's, were started from each template, and when the last was (owner, 2026-12-29: "a view count ... based on how many worlds were
+    // started from it"): by the template's name, which a world says it was started from. Home sorts its templates by it.
+    async templateUse() {
+      const { t } = await names();
+      return new Map((await rows(`SELECT ${t.col.StartedFrom} AS started_from, count(*)::int AS n, max(${t.col.CreatedAt}) AS last FROM ${t.view} WHERE ${t.col.StartedFrom} IS NOT NULL AND ${t.col.StartedFrom} <> '' GROUP BY ${t.col.StartedFrom}`))
+        .map((r) => [r.started_from, { count: r.n, lastUsed: iso(r.last) }]));
+    },
     async createWorld({ person, label, startedFrom }) {
       const { t } = await names(), id = crypto.randomUUID();
       await run(`INSERT INTO ${t.base} (${WORLDS.map((f) => t.col[f]).join(', ')}) VALUES ($1, $2, $3, now(), $4)`, [id, label, person, startedFrom ?? null]);

@@ -216,6 +216,7 @@
     return `<article class="model-card template-card" data-house="${esc(t.key)}" data-start="${esc(t.key)}"><div class="house-open still world-picture"><img src="${esc(t.picture)}" alt="${esc(t.name || '')}" draggable="false"></div>
       <h3>${esc(t.name || T('worlds-unnamed'))}${t.isDefault ? `<span class="template-mark" title="${esc(T('home-template-default'))}">★</span>` : ''}${t.isRandom ? `<span class="template-mark" title="${esc(T('home-template-random'))}">⚄</span>` : ''}</h3>${t.by ? `<p class="says">${esc(T('home-template-by', { name: t.by }))}</p>` : ''}
       ${t.description ? `<p class="says template-about">${esc(t.description)}</p>` : ''}
+      ${t.startedCount ? `<p class="says template-used" data-started="${t.startedCount}">${esc(t.startedCount === 1 ? T('home-template-started-once') : T('home-template-started', { count: t.startedCount }))}</p>` : ''}
       <div class="template-says">${t.data ? draw.saysLines(t) : `<p class="says">${esc(T('home-template-random'))}</p>`}</div>
       <input type="text" class="new-world-name" data-name-for="${esc(t.key)}" autocomplete="off" value="${esc(t.name || T('home-world-new-name', { name: HOME.who.name, number: HOME.worlds.length + 1 }))}" aria-label="${esc(T('home-new-world'))}">
       <div class="house-actions"><button type="button" class="primary small">${esc(T('worlds-model-go'))}</button></div></article>`;

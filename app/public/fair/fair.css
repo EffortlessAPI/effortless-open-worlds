@@ -10,7 +10,7 @@ h1 { margin: 0; font-size: 1.35rem; }
 .note[hidden] { display: none; }
 #message { min-height: 1.3em; margin: 0; color: #a8201a; }
 .scene { position: relative; }
-#fair { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); background: #bfe6ff; user-select: none; touch-action: none; }
+#fair { width: 100%; height: auto; display: block; margin-inline: auto; border-radius: 14px; border: 1px solid var(--line); background: #bfe6ff; user-select: none; touch-action: none; }
 
 /* One ride alone: a square that fits the window, with its way back to the whole fair. */
 #fair.zoomed { margin: 0 auto; aspect-ratio: 1; }

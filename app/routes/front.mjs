@@ -185,14 +185,14 @@ app.get('/api/home', route(async (req) => {
     const said = (rows.__meta__ ?? []).find((r) => r.MetaKey === 'world-picture')?.JsonValue;
     offered.push({ ...(await say(t)), name: t.worldLabel, picture: await pictureOf(said ? JSON.parse(said) : null, rows.Graphs?.[0]?.WorldType ?? 'Town', t.key) });
   }
-  // The templates this person started a world from most recently come first (owner, 2026-12-20: "move the most recently used templates up to the top of
-  // the list so we don't always have to scroll past templates that never get used"), by their own worlds' started_from (the template's name) and when
-  // each was made; the rest keep their order.
-  const lastUsed = new Map();
-  for (const t of worlds) if (t.startedFrom && t.createdAt && (!lastUsed.has(t.startedFrom) || lastUsed.get(t.startedFrom) < t.createdAt)) lastUsed.set(t.startedFrom, t.createdAt);
+  // The templates most recently started from come first, and each says how many worlds, anybody's, were started from it (owner, 2026-12-20: "move the most recently
+  // used templates up to the top of the list so we don't always have to scroll past templates that never get used"; 2026-12-29: "sort the templates by when they were
+  // last used, and also keep track of how many times they have been used ... a count based on how many worlds were started from it"): by the worlds' started_from
+  // (the template's name) and when each was made; the rest keep their order.
+  const use = await people.templateUse();
   const order = new Map(offered.map((t, i) => [t, i]));
-  offered.sort((a, b) => (lastUsed.get(b.name) ?? '').localeCompare(lastUsed.get(a.name) ?? '') || order.get(a) - order.get(b));
-  for (const t of offered) if (lastUsed.has(t.name)) t.lastUsed = lastUsed.get(t.name);
+  offered.sort((a, b) => (use.get(b.name)?.lastUsed ?? '').localeCompare(use.get(a.name)?.lastUsed ?? '') || order.get(a) - order.get(b));
+  for (const t of offered) { t.startedCount = use.get(t.name)?.count ?? 0; if (use.has(t.name)) t.lastUsed = use.get(t.name).lastUsed; }
   const engine = statusOf(engineFor(who, req));        // the person's world engine starts as soon as they are home (an admin's is the site itself)
   const slugs = worldSlugs(worlds);
   return { who, mode: signIn.mode, engine, worlds: worlds.map((t) => ({ ...t, slug: slugs.get(t.id), houses: houses.filter((h) => h.world === t.id) })), templates: offered, defaultEngine: engines.defaultId(),

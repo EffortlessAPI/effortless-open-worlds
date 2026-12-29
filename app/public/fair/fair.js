@@ -49,6 +49,7 @@ const BINDINGS = await (async () => {
 const H = 600, FLOOR = 432, PLATE_TOP = FLOOR + 22 - 13, QUEUE_Y = 510, TURNED_Y = 540, FENCE_Y = 488, GREEN_TOP = 548, GREEN_BOTTOM = 586, ARCH_W = 180, GAP = 22;
 // Riders of one ride sit a ring's width and a bit apart (their countdown rings, RING_R of a rider's size, never overlap: owner's film, 2026-12-22).
 const SEAT_GAP = 40, RING_PAD = 5;
+const FULL_W = 1500, MIN_W = 700;
 const SLOT_W = { wheel: 300, coaster: 470, carousel: 290, ride: 220, hotdog: 200, candy: 180, vendor: 180 };
 const PERSON = 1.3, CM = (62 * PERSON) / 165;     // a person of 165 cm is drawn at size PERSON, the top of their head 62 * PERSON over their feet; the height boards use the same measure
 const WHEEL_R = 132, HUB_UP = 196;
@@ -95,7 +96,9 @@ function layout() {
   const slot = (thing, kind) => { const w = SLOT_W[kind]; const s = { id: thing.id, kind, x, w, cx: x + w / 2 }; x += w + GAP; return s; };
   const rides = plan.rides.map((r) => slot(r, r.kind));
   const vendors = plan.vendors.map((v) => slot(v, v.kind));
-  const W = Math.max(1500, x + 110);
+  // (a fair of one or two rides and stands is drawn as wide as they need and no wider; owner, 2026-12-29: "make the visualizer get narrower if there are only 1 or 2
+  // features. Right now it is always the same length". Three or more keep the whole width.)
+  const W = rides.length + vendors.length >= 3 ? Math.max(FULL_W, x + 110) : Math.max(MIN_W, x + 110);
   L = { W, rides: new Map(rides.map((s) => [s.id, s])), vendors: new Map(vendors.map((s) => [s.id, s])) };
   // Where each person is meant to stand when they are not in a ride: in a line, at a fence, or with their group on the green.
   const stand = new Map();
@@ -114,11 +117,14 @@ function layout() {
 }
 
 // ------------------------------------------------------------------------------------------------ the static scene
+// The whole fair's width on the page: all of it, or, for a fair that is narrower than a full one, in the same proportion (centred by its CSS).
+const wholeWidth = () => (L.W < FULL_W ? `${((L.W / FULL_W) * 100).toFixed(2)}%` : '');
 function drawStatic() {
   for (const n of ['back', 'lights', 'rides', 'ride-mid', 'ride-front', 'front']) clear(layers[n]);
   vendorArms.clear();
   rides.clear();
   svg.setAttribute('viewBox', `0 0 ${L.W} ${H}`);
+  if (!zoomed) svg.style.width = wholeWidth();
   const back = layers.back;
   mk('rect', { x: 0, y: 0, width: L.W, height: FLOOR, fill: 'url(#sky)' }, back);
   mk('circle', { cx: L.W - 120, cy: 78, r: 30, fill: '#ffe27a' }, back);
@@ -771,7 +777,7 @@ function showView() {
   svg.classList.toggle('zoomed', !!zoomed);
   $('unzoom').hidden = !zoomed;
   // (as big as the window has room for under the page's head)
-  svg.style.width = zoomed ? `${Math.max(320, Math.min(svg.parentElement.clientWidth, innerHeight - (svg.getBoundingClientRect().top + scrollY) - 24))}px` : '';
+  svg.style.width = zoomed ? `${Math.max(320, Math.min(svg.parentElement.clientWidth, innerHeight - (svg.getBoundingClientRect().top + scrollY) - 24))}px` : wholeWidth();
   $('unzoom').style.left = `${svg.getBoundingClientRect().left - svg.parentElement.getBoundingClientRect().left + 10}px`;      // (the square's top left: the world's bar has the right)
 }
 addEventListener('resize', () => { if (L) showView(); });

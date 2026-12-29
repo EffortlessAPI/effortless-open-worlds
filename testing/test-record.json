@@ -553,6 +553,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/fair-narrower-for-few-features.test.mjs": {
+   "green": true,
+   "seconds": 7,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/fair-no-maximum-is-blank.test.mjs": {
    "green": true,
    "seconds": 25,
@@ -638,6 +645,13 @@
    "skipped": 0
   },
   "testing/app/fair-rule-switch-one-switch.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-starter-template.test.mjs": {
    "green": true,
    "seconds": 4,
    "pass": 1,
@@ -990,6 +1004,13 @@
   "testing/app/hermit-anywhere.test.mjs": {
    "green": true,
    "seconds": 17,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/home-templates-by-use.test.mjs": {
+   "green": true,
+   "seconds": 6,
    "pass": 1,
    "fail": 0,
    "skipped": 0
