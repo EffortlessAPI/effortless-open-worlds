@@ -6814,6 +6814,8 @@
       {"PageTextId": "home-template-default", "Text": "The world a new person starts with", "Name": "home-template-default"},
       {"PageTextId": "home-template-random", "Text": "Different every time: who is in the world is drawn by chance when it starts", "Name": "home-template-random"},
       {"PageTextId": "home-template-by", "Text": "by {name}", "Name": "home-template-by"},
+      {"PageTextId": "home-template-started", "Text": "Started {count} times", "Name": "home-template-started"},
+      {"PageTextId": "home-template-started-once", "Text": "Started once", "Name": "home-template-started-once"},
       {"PageTextId": "home-world-new-name", "Text": "{name} world {number}", "Name": "home-world-new-name"},
       {"PageTextId": "home-starter-name", "Text": "My first world", "Name": "home-starter-name"},
       {"PageTextId": "home-starter-version", "Text": "The starter world", "Name": "home-starter-version"},
