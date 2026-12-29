@@ -8,6 +8,7 @@ import { HUB } from '../core/env.mjs';
 import { ws, engines, explainer, tables, tablesEngine, engineOf, engineIdOf, worldTexts, metaList, worldRow, fill } from '../core/rows.mjs';
 import { route, write, takeFiles, worldNow } from '../core/state.mjs';
 import { rowAdd, rowChange } from './admin.mjs';
+import { comesWith, leftBehind } from '../lib/left-behind.mjs';
 import { changeViews, bringPortrait, builtIns } from './views.mjs';
 
 // A change to the world, said as what it is: a fact stated or taken back, a rule or a kind of fact switched, a value of the one
@@ -129,7 +130,9 @@ async function changeWorld(req, ops) {
     if (!literal && object === subject) throw new Error(`${prop.Label} is said of two different individuals`);
     return { prop, subject, object, value };
   };
-  for (const op of ops) {
+  // (a list that grows while it is read: somebody who joins may bring what is said of them, right after they come)
+  const todo = [...ops];
+  for (const [at, op] of todo.entries()) {
     if (op.op === 'state') { const f = factOf(op); explainer.stateFact(next, f.subject, f.prop, f.object, f.value); }
     else if (op.op === 'unstate') {
       // A value is named as a page READ it from an engine, which spells it its own way (a time "2026-12-20T14:59:20+00:00" for one stated as
@@ -179,7 +182,23 @@ async function changeWorld(req, ops) {
       const { thing, created } = explainer.thingNamed(label);
       if (thing.Kind !== 'individual') throw new Error(`${label} is a ${thing.Kind} of the rulebook; an individual cannot take its name`);
       if (created) next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
-      if (op.portrait != null) ws.patch('Things', thing.ThingId, { Portrait: ws.need('Portraits', String(op.portrait)).PortraitId });
+      if (op.portrait != null) {
+        const portrait = ws.need('Portraits', String(op.portrait));
+        ws.patch('Things', thing.ThingId, { Portrait: portrait.PortraitId });
+        // (somebody this world was made without comes back as who they are in the built-in world: lib/left-behind.mjs)
+        const left = created ? leftBehind(portrait.Page) : null, from = left && builtIns().find((t) => t.id === left.world);
+        if (from && thing.ThingId === left.id) {
+          const back = comesWith(from.read(), left.id, (id) => ws.get('Things', id)?.Kind === 'individual'), isNamedLater = todo.slice(at + 1).some((o) => o.subjectNamed === label || o.objectNamed === label);
+          if (back.label && !isNamedLater && !ws.rows('Things').some((t) => t.Label === back.label)) ws.patch('Things', thing.ThingId, { Label: back.label });
+          const says = ([subject, property, object]) => {
+            const kind = ws.get('Properties', property);
+            if (!kind || kind.ValueFormula) return [];
+            if (subject !== left.id && kind.HasOneCurrentValue === true && ws.rows('Statements').some((r) => r.IsStated && r.Subject === subject && r.Property === property)) return [];
+            return [{ op: 'state', subject, property, ...(kind.PropertyKind === 'datatype' ? { value: object } : { object }) }];
+          };
+          todo.splice(at + 1, 0, ...back.facts.flatMap(says), ...back.parts.filter((id) => ws.get('Portraits', id)).map((id) => ({ op: 'join', label: spaced(id), portrait: id })));
+        }
+      }
     } else if (op.op === 'class') {
       // A class the world did not have (explainer.classNamed: a row like the ones a world file brings, optionally a kind of another class);
       // somebody is then stated to be one like any other class.

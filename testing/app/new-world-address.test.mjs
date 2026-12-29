@@ -1,6 +1,6 @@
 // A world as an address asks for it: /new-world/<a built-in world>?<what is said differently> (app/lib/asked-world.mjs). A visitor of ontologies.effortlessapi.com
 // changes a small world on its page and the button there hands over exactly what they made: they sign in, and the world that opens says what they had chosen.
-// Holds: what an address can say; that what it cannot say is refused by name, and nothing is made; that a stranger who follows the address signs in and is
+// Holds: what an address can say (who the world keeps and the rules it brings among them); that what it cannot say is refused by name, and nothing is made; that a stranger who follows the address signs in and is
 // in that world, with their values; that a reload makes no second one.
 // Run: node --test testing/app/new-world-address.test.mjs        (port 44121)
 import test from 'node:test';
@@ -27,9 +27,37 @@ test('an address says all of one individual\'s facts of a kind, somebody new, a 
   assert.deepEqual(askedWorld(file, ''), file, 'an address that says nothing is the world as it is');
 });
 
+test('an address says who and what the world keeps: the others leave with every fact that names them, their pictures wait as spare portraits, and every kind stays', () => {
+  const file = fair(), before = JSON.stringify(file);
+  const made = askedWorld(file, 'only=Comet&only=CometBoard&only=TheFairground&only=Nora&new=Bobby:Bobby&picture.Bobby=Max&Bobby.heightCm=116&Nora.isParentOf=Bobby&described=Bobby and the Comet');
+  assert.deepEqual(made.individuals.map((i) => i.id), ['Comet', 'CometBoard', 'TheFairground', 'Nora', 'Bobby'], 'the ones it keeps, in the order the world has them, then the new one');
+  const here = new Set(made.individuals.map((i) => i.id)), everybody = new Set(file.individuals.map((i) => i.id));
+  assert.deepEqual(made.facts.filter(([s, , o]) => !here.has(s) || (everybody.has(o) && !here.has(o))), [], 'no fact names somebody who left');
+  assert.deepEqual([said(made, 'TheFairground', 'hasAttraction'), said(made, 'Nora', 'isParentOf'), said(made, 'CometBoard', 'minHeight')], [['Comet'], ['Bobby'], [120]], 'what is stated of the ones it keeps stays');
+  assert.deepEqual(made.individuals.at(-1).portrait, file.individuals.find((i) => i.id === 'Max').portrait, "Bobby wears Max's picture");
+  const spare = made.portraits.map((p) => p.id);
+  for (const id of ['Theo', 'BigWheel', 'Pip']) assert.ok(spare.includes(id), `${id} can be added with one click`);
+  for (const id of ['Max', 'Nora', 'Comet']) assert.ok(!spare.includes(id), `${id}'s picture is worn, so it is not offered again`);
+  assert.deepEqual([made.classes, made.properties, made.axioms, made.definitions], [file.classes, file.properties, file.axioms, file.definitions], 'a Ferris wheel is still a kind of thing this world knows');
+  assert.equal(made.description, 'Bobby and the Comet');
+  assert.equal(JSON.stringify(file), before);
+});
+
+test('an address brings a rule: a value the world works out by another formula, and one it did not have', () => {
+  const made = askedWorld(fair(), new URLSearchParams([['value', 'isAllowedToRide:Turn:boolean:is allowed to ride'], ['formula.isAllowedToRide', '={{riderHeightCm}} >= {{rideMinCm}} - 5'], ['formula.fitsTheRide', '=AND({{isAllowedToRide}}, NOT({{isTooTall}}))']]).toString());
+  const property = (id) => made.properties.find((p) => p.id === id);
+  assert.deepEqual(property('isAllowedToRide'), { id: 'isAllowedToRide', label: 'is allowed to ride', kind: 'value', datatype: 'boolean', single: true, domain: 'Turn', formula: '={{riderHeightCm}} >= {{rideMinCm}} - 5' });
+  assert.equal(property('fitsTheRide').formula, '=AND({{isAllowedToRide}}, NOT({{isTooTall}}))');
+  assert.equal(made.uses.isAllowedToRide, true, 'and it is in use');
+});
+
 test('what an address cannot say is refused by name', () => {
   for (const [asked, why] of [['Maxx.heightCm=1', /nobody and nothing called Maxx/], ['Max.hight=1', /no kind of fact hight/], ['Max.heightCm=tall', /heightCm is .*number/], ['MaxTurn.isTooShort=true', /called MaxTurn/],
-    ['new=T:T&T.isTooShort=true', /worked out by the world/], ['heightCm=1', /nothing an address can say/], ['new=Max:Max', /already has Max/], ['new=a b', /not an id/], ['world.Weather=1', /no setting Weather/]]) assert.throws(() => askedWorld(fair(), asked), why, asked);
+    ['new=T:T&T.isTooShort=true', /worked out by the world/], ['heightCm=1', /nothing an address can say/], ['new=Max:Max', /already has Max/], ['new=a b', /not an id/], ['world.Weather=1', /no setting Weather/],
+    ['only=Maxx', /nobody and nothing called Maxx to keep/], ['only=Nora&Max.heightCm=1', /called Max/], ['only=Nora&Nora.isParentOf=Max', /nobody and nothing called Max/], ['picture.Max=Nobody', /no picture of Nobody/], ['picture.Nobody=Max', /called Nobody/],
+    ['formula.heightCm=1', /heightCm is stated/], ['formula.nothing=1', /no value nothing/], ['formula.fitsTheRide={{hight}} > 1', /reads hight/], ['formula.fitsTheRide=', /says no formula/],
+    [new URLSearchParams([['formula.fitsTheRide', '=SHELL("x")']]).toString(), /SHELL/], [new URLSearchParams([['formula.fitsTheRide', "=1; DROP TABLE x"]]).toString(), /";"/], ['value=isTooShort:Turn:boolean:x', /already has isTooShort/],
+    ['value=isNew:Turn:boolean:is new', /isNew .*no formula/], ['value=isNew:Nowhere:boolean:x&formula.isNew=TRUE', /no class Nowhere/], ['value=isNew:Turn:colour:x&formula.isNew=TRUE', /colour/]]) assert.throws(() => askedWorld(fair(), asked), why, asked);
 });
 
 test('a stranger follows the address, signs in, and is in the world they had made; a reload makes no second one', { timeout: 3 * 60 * 1000 }, async () => {

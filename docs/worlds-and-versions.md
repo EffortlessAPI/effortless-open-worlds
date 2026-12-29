@@ -25,7 +25,10 @@ every saved version downloads as a world file again.
 
 **An address can ask for one too.** `/new-world/family-fair?Max.heightCm=104&CometBoard.minHeight=120` starts a new
 world from a built-in one with those facts said differently, after the visitor signs in. The site at
-ontologies.effortlessapi.com hands a visitor's own changes over this way. What an address can say is written at the
+ontologies.effortlessapi.com hands a visitor's own changes over this way: a fair with the Comet, Bobby and Nora in it,
+under the rule the visitor chose. An address can say who and what the world keeps (`only=Comet&only=Nora`) and how it works
+a value out (`formula.fitsTheRide=...`). The people and rides left out wait in the +, and one click brings each back as
+who they are in the built-in world, a ride with its height sign. What an address can say is written at the
 top of [`app/lib/asked-world.mjs`](../app/lib/asked-world.mjs); anything it cannot say is refused by name.
 
 **A world may say more than the platform knows.** Bremen's file says Ms. Carter is a Teacher and `teaches` Donny,
