@@ -19,6 +19,10 @@ import { EDITORS, editorAnswers, editorState } from './editors.mjs';
 
 // Version 1 as the rows have it: what Switch and Reset go back to, with its hash and its name.
 let first = null;
+// The rows here are a house laid in from elsewhere (an admin's world opened in the site itself: layHere without files), not the rulebook file's: a file
+// changed on disk is then version 1 and nothing more, and the house stays open as it is (takeFiles). Until 2026-12-29 the next look put the file's world
+// in place of the open house (open-house-outlives-the-file.test.mjs).
+let laidApart = false;
 function remember() {
   first = { rows: structuredClone(ws.saved), hash: contentHash(ws.hub, ws.saved), name: ws.get('__meta__', NAME_KEY)?.StringValue ?? null, savedAt: writtenAt() };
 }
@@ -126,6 +130,7 @@ async function keepEditorLevel(engine) {
 }
 // The rows as the file says them: version 1, whatever number the file's __meta__ carries. At the start, and after a rebuild.
 function startFromFiles(number = 1) {
+  laidApart = false;
   ws.reload();
   ws.settle(number);
   remember();
@@ -196,6 +201,7 @@ async function layHere({ world: handed, changes, engine: asked, number = 1, afte
     } else {
       result = layWorldInto(ws, handed);
       ws.settle(number);
+      laidApart = true;
     }
     engines.forgetSchema();
     if (asked) runOn(asked);
@@ -444,6 +450,13 @@ async function takeFiles(engine) {
       if (!w.hub && !w.concept && !w.tables) return;
       if (w.hub && w.hubHash === hubRefused) return;
       if ((w.hub && stillBeingWritten(HUB)) || (w.concept && stillBeingWritten(CONCEPT_FILE)) || (w.tables && !w.hub && !w.concept && stillBeingWritten(TABLES_EDITOR_FILE))) return;
+      if (w.hub && laidApart) {                                          // the file is version 1 now; the house laid here stays as it is
+        ws.takeFile({ keepRows: true });
+        rememberFile(ws.hub);
+        engines.forgetSchema();
+        conceptFileVersion = null;
+        return;
+      }
       if (w.hub && w.concept) return wait(w, 'ontology', explainer.text('files-both-changed'));
       if (w.hub && ws.changes().total) return wait(w, 'ontology', explainer.text('admin-hub-changed'));
       if (w.hub) {

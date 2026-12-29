@@ -159,6 +159,9 @@
   waits are the table in the README's "The rulebook editors"; `testing/app/editors.test.mjs`
   holds each row. Do not add a file watcher or a second poller, and never take a file over
   unsaved changes or over a later version: what would be lost is not ours to choose.
+  A house laid in the site itself (an admin's world, `layHere` without files) is not the file's rows: a file changed
+  on disk is then version 1 and the house stays open (2026-12-29, `open-house-outlives-the-file.test.mjs`; it had put
+  the file's world in place of the owner's open Family Fair).
 - **A conflict is the reader's to settle** (2026-11-28). When the rulebook file changed on disk
   and was not taken in by itself, the state every page loads carries `conflict` (`conflict()` in
   `app/core/state.mjs`), and `showConflict` (`admin-shared.js`) puts the two choices in the header's

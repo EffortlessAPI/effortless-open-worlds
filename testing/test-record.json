@@ -1253,6 +1253,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/open-house-outlives-the-file.test.mjs": {
+   "green": true,
+   "seconds": 10,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/open-world.test.mjs": {
    "green": true,
    "seconds": 7,
