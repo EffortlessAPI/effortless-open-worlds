@@ -6,7 +6,7 @@
   "description": "A small pizzeria with two pizzas on the counter, a margherita and the house Firecracker, four toppings, two bases and a sundae in the cold case. Only what is on each pizza is stated. That a pizza is cheesy, meaty, spicy or interesting, that a topping is spicy and when a pizza comes out of the oven are the world's own conclusions. The margherita has no meat on it, and the world still does not call it vegetarian: nobody has said those are all its toppings.",
   "source": "The pizzeria, its menu and its pictures are invented for this project; the names of the pizzas and toppings are ordinary food words. Every picture is a drawing made for this world.",
   "picture": { "emoji": "🍕" },
-  "views": ["Pizzeria", "Graph", "OntologyEditor", "Validator"],
+  "views": ["Pizzeria", "Validator", "Graph", "OntologyEditor"],
   "classes": [
     { "id": "Food", "label": "Food" },
     { "id": "Pizza", "label": "Pizza", "subClassOf": "Food", "disjointWith": ["PizzaBase", "PizzaTopping", "IceCream"] },

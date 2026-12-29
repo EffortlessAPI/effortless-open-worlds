@@ -28,7 +28,7 @@ test('a click picks a person, a ride or a stand; its pencil opens its card', { t
   const page = await openPage('http://127.0.0.1:44044/fair/');
   try {
     await page.size(1500, 820);
-    await page.until('window.fair?.plan() && document.querySelectorAll(".ride").length === 3 && document.querySelectorAll(".person").length === 4', 'the fair');
+    await page.until('window.fair?.plan() && document.querySelectorAll(".ride").length === 3 && document.querySelectorAll(".person").length === 5', 'the fair');
     // Every person, ride and stand has a pencil.
     const pencils = await page.run(`[...document.querySelectorAll('.thing')].map((el) => [el.dataset.thing, !!el.querySelector('.pencil')])`);
     assert.deepEqual(pencils.filter(([, has]) => !has), [], 'each has a pencil');

@@ -1,7 +1,7 @@
 {
- "rulebook": "679b40691c6900112cfecd979f646064358745c5bdc915d24194a0d12da11b48",
+ "rulebook": "3f9253f5cae27b43018c337347f345eba2de5f6b73816fe2f99180e963073a0f",
  "versionOne": {
-  "rows": "4ec82bfc4cd06d645e093f271096a5f9e6a32fb8010c20122e937f59cec14504",
+  "rows": "5627dd6c1954968095ed764beaa5ec0ae75e1b0654f5d53de996f110fd4d18b3",
   "says": {
    "view": {
     "features": [
@@ -354,7 +354,7 @@
  },
  "worlds": {
   "corner-kitchen": {
-   "file": "5bf6d230bc51c09a40de00c24bec9fb1fa7a9862f3fccb26481ac41db59e8561",
+   "file": "cbdc51660b6203527c760df3649c9b3c3f99ae151ab0ac09df7856ac026fa011",
    "says": {
     "view": {
      "features": [
@@ -693,7 +693,7 @@
    }
   },
   "rosas-garage": {
-   "file": "dc2082898081a9d8d8359fd8cc40ab093bb53790a4ee635c54f6abc369f4281d",
+   "file": "853c69077b449555b318eab5bd0f841211853dd855c3997f741f09665d03d777",
    "says": {
     "view": {
      "features": [
@@ -980,7 +980,7 @@
    }
   },
   "family-fair": {
-   "file": "3d95e7c8bdff36a1ae190f50d864b77e7601cff96e0afb30168966391a2212fc",
+   "file": "0a74622b5ea69a8edac5ee8609cf96036cedbdf5fdf2c558215819b22df5bc78",
    "says": {
     "view": {
      "features": [
@@ -1116,6 +1116,8 @@
       "isWith",
       "isWatching",
       "hasAttraction",
+      "hasCustomer",
+      "isCustomerOf",
       "hasBoard",
       "isBoardOf",
       "hasRideBoard",
@@ -1186,7 +1188,7 @@
       "parkAverageTurnSeconds",
       "salesToday"
      ],
-     "propertyCount": 106,
+     "propertyCount": 108,
      "defined": [
       {
        "id": "BigSchool",
@@ -1309,7 +1311,7 @@
        "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Belder%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbun%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%232fb5b0%26quot%3B%2C%26quot%3Bglasses%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23dff0ee%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2210.5%22%20r%3D%226%22%20fill%3D%22%23c9c9cf%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%232fb5b0%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%23c9c9cf%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M21%2024.5%20h8%20M35%2024.5%20h8%22%20stroke%3D%22%23c9c9cf%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M22%2034.5%20q2%201.4%204%200%20M38%2034.5%20q2%201.4%204%200%22%20stroke%3D%22%2300000033%22%20stroke-width%3D%221%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%232b2b33%22%20stroke-width%3D%221.3%22%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Cpath%20d%3D%22M30.1%2030%20h3.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"
       }
      ],
-     "facts": 48,
+     "facts": 53,
      "concluded": 0,
      "kinds": [
       {
@@ -1350,6 +1352,11 @@
       {
        "id": "hasAttraction",
        "label": "has the attraction",
+       "count": 5
+      },
+      {
+       "id": "hasCustomer",
+       "label": "has the customer",
        "count": 5
       },
       {
@@ -1397,7 +1404,7 @@
    }
   },
   "hack-q": {
-   "file": "1e7b47b8f923141b50b5318bda560b7fd2f2b39e3d43db89afb654f9b6f7a881",
+   "file": "36678fca17a50307d999990be601bc6112fe5362f781143079cbaa768e0b64bc",
    "says": {
     "view": {
      "features": [
@@ -1659,7 +1666,7 @@
    }
   },
   "valley-line": {
-   "file": "ebc7cb6cd18033c3c45c1e88f45f9873b28ac12ebd9916187cd3200f63a514be",
+   "file": "9cd45cbd24def892fe38b02a828e617a33733c109cac02447dbb10fa3cc47c38",
    "says": {
     "view": {
      "features": [
@@ -1925,7 +1932,7 @@
    }
   },
   "pizza-bites": {
-   "file": "45bba0d7c76953751a6cf01595ebda2fc0e22970074a725c9a0955014b12aa85",
+   "file": "b74910ce35df1538e5fa19353e5aa25f9c947ab2b57da5787a8cad8b4eca085b",
    "says": {
     "view": {
      "features": [
@@ -2229,7 +2236,7 @@
    }
   },
   "roccos-rope-crust": {
-   "file": "085766160b210a68731d5d3a3c14878a1b1532bf5faa016bfc2cf28f1d2ca14e",
+   "file": "743991b27ad75fa9c84f02849d79255754ecf20b0e007dee4a8d5872d76e76e9",
    "says": {
     "view": {
      "features": [
@@ -2709,7 +2716,7 @@
    }
   },
   "open-crust": {
-   "file": "501d57d06ece85f7271ce60b3b707a74f46b2e3595252fe2f68cf0aaa387d292",
+   "file": "b3730a5a5fe24df53e4627656770d55f8b932a1b88412aaea5f80712f2c905f1",
    "says": {
     "view": {
      "features": [
@@ -3012,7 +3019,7 @@
    }
   },
   "open-crust-menu": {
-   "file": "c065c264755faa76abdcda9e66fa963053f73c468d7388d0a229635463353fe3",
+   "file": "b3202d072fb68d6f6ebd73494ccaf8758d5bcc7b298ea430de59c2a31fe1d42a",
    "says": {
     "view": {
      "features": [
@@ -3452,7 +3459,7 @@
    }
   },
   "four-generations": {
-   "file": "305a2e2ef4b04bb29b555d91fb1a6ba2cfb0b789ccbafb595ed79ff73eca75ec",
+   "file": "f736b44fbc02b30e99041b1bf77f0609e622338782d119b10d2947888678a1ea",
    "says": {
     "view": {
      "features": [
@@ -3980,7 +3987,7 @@
    }
   },
   "valley-line-day-one": {
-   "file": "35b9b90dbf0742f7e54ec4aa967c7ec5d1e8923887f1f3f0d0051748975dabf0",
+   "file": "72281020d0539d4233b0cb355824e2bcff676738a7fed50bd6612ae2908dccd5",
    "says": {
     "view": {
      "features": [
@@ -4205,7 +4212,7 @@
    }
   },
   "town-hall": {
-   "file": "020c1d40bf7860abc28a71e0b8e4576246ede1166a2b1421b85acae3e1cef065",
+   "file": "77ba5b77f02640ab41bd2b63f7fb8ff1707b930f43fe2c17c7259da50f62cfef",
    "says": {
     "view": {
      "features": [
@@ -4526,7 +4533,7 @@
    }
   },
   "brake-job": {
-   "file": "b1f3f099e152ee334287799b42541afb7d65d2a55c56ddf906567c2a296cd83e",
+   "file": "e3afba4207629e0565990d1c360562d9134aee0a31c26e5519b6ccd5024c181e",
    "says": {
     "view": {
      "features": [
@@ -4774,7 +4781,7 @@
    }
   },
   "anns-brakes": {
-   "file": "08bc9c54ec700f958354ed14dc63c33bb877596f15a1264b95c4fc8a48442e28",
+   "file": "e9cffc94bd94cd8dde10eeb9e063dc7de9933fc16bc2480707f47e5a95745723",
    "says": {
     "view": {
      "features": [
@@ -5139,7 +5146,7 @@
    }
   },
   "linden-family": {
-   "file": "bef72abf82d5ee7fecc5f788e387560be9febd50325562690f6c9c88bee957b9",
+   "file": "a86d40c6800c9deea9785a76c988751f1da8c1f5dcb2a3ee189564042a26011a",
    "says": {
     "view": {
      "features": [
@@ -6521,7 +6528,7 @@
    }
   },
   "bremen-musician-town": {
-   "file": "d0fefd01f01cac6de861aac9dfc355344c35336b62b38a0a3fe740f3690824d5",
+   "file": "34b8400ca8671a8cb8ef5371f53c0b2d4a2c7c97a3887b4bd7c981358348896c",
    "says": {
     "view": {
      "features": [
@@ -6873,7 +6880,7 @@
    }
   },
   "emoji-town": {
-   "file": "b2c97db6facaf05a279a49a3fe39b8815e6cf73ec9889619cfd4d122b6767be6",
+   "file": "6f4816ef1b1b762cc3c5d8d31016985a45ffaf5a13c6d8516ac96a234a4ca257",
    "says": {
     "view": {
      "features": [
@@ -7207,7 +7214,7 @@
    }
   },
   "ascii-town": {
-   "file": "7d0d16cfa29e6ba2d516c0ac0c5112eaa876112990ba84718d6c7b090eec59db",
+   "file": "91b845f40a9174d48161c4a8100030b0789a2c55eb051c90d44ac29843213260",
    "says": {
     "view": {
      "features": [

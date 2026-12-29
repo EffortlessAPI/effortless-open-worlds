@@ -31,6 +31,8 @@ export function picking({ root = document, selector = '[data-thing]', idOf = (el
     mark(); draw();
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && picked) { picked = null; mark(); draw(); tell(); } });
+  // (the thing the stop's address names, ?thing=: a view that comes up asks, and the stop answers with erb-select, as when the graph picks it)
+  if (window.parent !== window) window.parent.postMessage({ type: 'erb-select?' }, location.origin);
   // A thing drawn again under a still pointer is a new element, which never hears that the pointer leaves it (the old one is gone and the new one was
   // never entered): so after a drawing (sync) the thing pointed at stays pointed at only while the pointer is on it, and the first move off it lets it go.
   let redrawn = false;

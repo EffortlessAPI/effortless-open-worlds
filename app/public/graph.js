@@ -112,9 +112,11 @@
 
   // An answer of the world that is older than the one drawn (it was asked before a change, and came back after the answer that followed it) is not drawn:
   // rowsAt counts the rows an answer was computed from, within one run of the app (boot).
+  let askedWhichIsPicked = false;
   const takes = (view) => {
     const older = V && view.boot === V.boot && view.rowsAt < V.rowsAt;
     if (!older) V = view;
+    if (!older && !askedWhichIsPicked && window.parent !== window) { askedWhichIsPicked = true; window.parent.postMessage({ type: 'erb-select?' }, location.origin); }      // (the stop answers with the thing its address names)
     return !older;
   };
   async function edit(ops) {

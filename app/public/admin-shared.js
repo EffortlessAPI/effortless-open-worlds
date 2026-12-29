@@ -162,7 +162,7 @@ window.RulebookAdmin = (function () {
         bad.textContent = e.message;
       }
     };
-    const go = (id) => { location.href = `/?stop=${encodeURIComponent(id)}`; };
+    const go = (id) => { const thing = new URLSearchParams(location.search).get('thing'); location.href = `/?stop=${encodeURIComponent(id)}${thing ? `&thing=${encodeURIComponent(thing)}` : ''}`; };
     add.onclick = async () => {
       let body;
       try { const res = await fetch('/api/views'); body = await res.json(); if (!res.ok) throw new Error(body.error || `/api/views answered ${res.status}`); } catch (e) { console.error(e); body = { available: [], error: e.message }; }

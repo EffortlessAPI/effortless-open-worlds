@@ -43,9 +43,9 @@ test('the Street on the Family Fair: classes by their labels, everybody of a hou
       assert.match(text, /An Observation wheel and a Ride, drawn as a building/, 'the card says it with the article that agrees');
       assert.doesNotMatch(text, /EmptyBuilding|FerrisWheel|RollerCoaster/, 'no class id on the page');
       assert.doesNotMatch(text, /\bA Observation/, 'a / an agrees with the word');
-      // Everybody of the house stands in a place of their own: four people, four places (the Family Fair has had no Leo since 2026-12-28).
+      // Everybody of the house stands in a place of their own: five people, five places (Nora, Theo, Ivy, Max and Gran, who is a customer of the fairground and so a person; the Family Fair has had no Leo since 2026-12-28).
       const nests = await street.run('(() => { const h = window.street.layout().houses[0]; return h.members.map((m) => [m, h.nests[m].x, h.nests[m].y]); })()');
-      assert.equal(nests.length, 4, 'four people live in the Quills\' house');
+      assert.equal(nests.length, 5, 'five people live in the Quills\' house');
       const places = new Set(nests.map(([, x, y]) => `${Math.round(x)},${Math.round(y)}`));
       assert.equal(places.size, nests.length, `each in a place of their own, none under another: ${JSON.stringify(nests)}`);
       streetChips = await street.run(CHIPS);

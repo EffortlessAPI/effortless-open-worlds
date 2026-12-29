@@ -133,7 +133,8 @@ export function viewsOf(ws, worldsDir, type, named, { file: given } = {}) {
     if (!rest.some((v) => v.id === o)) throw new Error(`The catalog (${file.name}) says a world of type ${type} ${property} ${o}, which is no other visualizer that shows ${type} (those are ${rest.map((v) => v.id).join(', ') || 'none'})`);
     return o;
   });
-  const ids = named.length ? named : [opens.id, ...said('startsWith')];
+  // (HermiT's validator is the second tab of every world that names no views, as it is of every built-in world: owner, 2026-12-28, "HermiT should be a standard 2nd tab on every starter world")
+  const own = [opens.id, ...said('startsWith')], ids = named.length ? named : rest.some((v) => v.id === 'Validator') ? [own[0], 'Validator', ...own.slice(1).filter((id) => id !== 'Validator')] : own;
   const views = ids.map((id) => byId.get(id) ?? { id, label: id, missing: true, canShow: false, reads: [], writes: [], description: null, stop: null, graphBeside: true, shows: [], implements: [], widgets: {} });
   const next = said('offersNext'), left = all.filter((v) => !ids.includes(v.id));
   return { type, named: named.length > 0, views, available: [...next.map((id) => byId.get(id)).filter((v) => left.includes(v)), ...left.filter((v) => !next.includes(v.id))] };

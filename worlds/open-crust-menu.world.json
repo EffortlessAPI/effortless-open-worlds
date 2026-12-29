@@ -6,7 +6,7 @@
   "description": "The Open Crust on a full evening: eight pizzas, eighteen toppings in their classes, two bases, two countries and the sundae. Only what is on each pizza is stated. Two pizzas have their crust closed and are vegetarian for it, the plain crust among them, with nothing on it at all. The Garden Party has only vegetables on it and an open crust, so the world does not say what it is.",
   "source": "The pizzeria, its menu and its pictures are invented for this project; the names of the pizzas and toppings are ordinary food words. Every picture is a drawing made for this world.",
   "picture": { "emoji": "🍕" },
-  "views": ["Pizzeria", "Graph", "OntologyEditor", "PostgresTables"],
+  "views": ["Pizzeria", "Validator", "Graph", "OntologyEditor", "PostgresTables"],
   "classes": [
     { "id": "Food", "label": "Food" },
     { "id": "Pizza", "label": "Pizza", "subClassOf": "Food", "disjointWith": ["PizzaBase", "PizzaTopping", "IceCream"] },

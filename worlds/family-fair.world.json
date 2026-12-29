@@ -35,6 +35,8 @@
     { "id": "isWith", "label": "is with", "kind": "link", "symmetric": true, "domain": "Person" },
     { "id": "isWatching", "label": "is watching", "kind": "link" },
     { "id": "hasAttraction", "label": "has the attraction", "kind": "link", "domain": "Fairground" },
+    { "id": "hasCustomer", "label": "has the customer", "kind": "link", "domain": "Fairground" },
+    { "id": "isCustomerOf", "label": "is a customer of", "kind": "link", "domain": "Person" },
     { "id": "hasBoard", "label": "has the height board", "kind": "link" },
     { "id": "isBoardOf", "label": "is the height board of", "kind": "link" },
     { "id": "hasRideBoard", "label": "its ride has the height board", "kind": "link", "domain": "Turn", "range": "HeightBoard" },
@@ -118,6 +120,8 @@
     { "id": "inverse:hasBeenRiddenBy", "kind": "inverse", "property": "hasBeenRiddenBy", "first": "hasRidden" },
     { "id": "inverse:boughtFrom", "kind": "inverse", "property": "boughtFrom", "first": "soldTo" },
     { "id": "inverse:soldTo", "kind": "inverse", "property": "soldTo", "first": "boughtFrom" },
+    { "id": "inverse:hasCustomer", "kind": "inverse", "property": "hasCustomer", "first": "isCustomerOf" },
+    { "id": "inverse:isCustomerOf", "kind": "inverse", "property": "isCustomerOf", "first": "hasCustomer" },
     { "id": "inverse:hasBoard", "kind": "inverse", "property": "hasBoard", "first": "isBoardOf" },
     { "id": "inverse:isBoardOf", "kind": "inverse", "property": "isBoardOf", "first": "hasBoard" },
     { "id": "chain:isRiding", "kind": "chain", "property": "isRiding", "first": "hasTurn", "second": "isTurnOn", "through": "RidingTurn" },
@@ -210,11 +214,16 @@
     ["TheFairground", "hasAttraction", "Comet"],
     ["TheFairground", "hasAttraction", "MerryGoRound"],
     ["TheFairground", "hasAttraction", "DotsDogs"],
-    ["TheFairground", "hasAttraction", "CloudNine"]
+    ["TheFairground", "hasAttraction", "CloudNine"],
+    ["TheFairground", "hasCustomer", "Nora"],
+    ["TheFairground", "hasCustomer", "Theo"],
+    ["TheFairground", "hasCustomer", "Ivy"],
+    ["TheFairground", "hasCustomer", "Max"],
+    ["TheFairground", "hasCustomer", "Gran"]
   ],
   "rules": {"inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true},
-  "uses": {"hasTurn": true, "isTurnOf": true, "isTurnOn": true, "givesTurn": true, "isBehind": true, "joinedLineAt": true, "isRiding": true, "isRiddenBy": true, "isQueuingFor": true, "hasInLine": true, "hasRidden": true, "hasBeenRiddenBy": true, "boughtFrom": true, "soldTo": true, "isWith": true, "isWatching": true, "hasAttraction": true, "minHeight": true, "maxHeight": true, "qualifySeconds": true, "rideSeconds": true, "exitSeconds": true, "heightCm": true, "waitedSeconds": true, "turnsAhead": true, "waitedIfFirst": true, "lineBegunSecondsAgo": true, "checkSeconds": true, "turnRideSeconds": true, "turnExitSeconds": true, "queueSeconds": true, "reachesFrontAt": true, "checkDoneAt": true, "rideEndsAt": true, "exitDoneAt": true, "riderHeightCm": true, "rideMinCm": true, "rideMaxCm": true, "isTooShort": true, "isTooTall": true, "fitsTheRide": true, "stage": true, "stageEndsAt": true, "stageSeconds": true, "secondsLeftInStage": true, "wholeTurnSeconds": true, "turnedAwayUnit": true, "rideMaxLimit": true, "doneUnit": true, "turnsGiven": true, "inLineNow": true, "onItNow": true, "isBusy": true, "turnedAwayCount": true, "doneCount": true, "waitSecondsTotal": true, "turnSecondsTotal": true, "averageWaitSeconds": true, "averageTurnSeconds": true, "turnsTaken": true, "ridesRidden": true, "secondsInLines": true, "purchases": true, "sales": true, "turnsToday": true, "inLinesNow": true, "onRidesNow": true, "turnedAwayToday": true, "ridesFinishedToday": true, "parkAverageWaitSeconds": true, "parkAverageTurnSeconds": true, "salesToday": true, "hasBoard": true, "isBoardOf": true, "hasRideBoard": true, "inForceFrom": true, "inForceUntil": true, "minHeightNow": true, "maxHeightNow": true, "heightBoards": true, "rideNumber": true, "isTurnOfAChildOf": true, "parentHasTurn": true, "turnRideNumber": true, "ridesWithAParent": true, "tooShortAlone": true},
+  "uses": {"hasTurn": true, "isTurnOf": true, "isTurnOn": true, "givesTurn": true, "isBehind": true, "joinedLineAt": true, "isRiding": true, "isRiddenBy": true, "isQueuingFor": true, "hasInLine": true, "hasRidden": true, "hasBeenRiddenBy": true, "boughtFrom": true, "soldTo": true, "isWith": true, "isWatching": true, "hasAttraction": true, "hasCustomer": true, "isCustomerOf": true, "minHeight": true, "maxHeight": true, "qualifySeconds": true, "rideSeconds": true, "exitSeconds": true, "heightCm": true, "waitedSeconds": true, "turnsAhead": true, "waitedIfFirst": true, "lineBegunSecondsAgo": true, "checkSeconds": true, "turnRideSeconds": true, "turnExitSeconds": true, "queueSeconds": true, "reachesFrontAt": true, "checkDoneAt": true, "rideEndsAt": true, "exitDoneAt": true, "riderHeightCm": true, "rideMinCm": true, "rideMaxCm": true, "isTooShort": true, "isTooTall": true, "fitsTheRide": true, "stage": true, "stageEndsAt": true, "stageSeconds": true, "secondsLeftInStage": true, "wholeTurnSeconds": true, "turnedAwayUnit": true, "rideMaxLimit": true, "doneUnit": true, "turnsGiven": true, "inLineNow": true, "onItNow": true, "isBusy": true, "turnedAwayCount": true, "doneCount": true, "waitSecondsTotal": true, "turnSecondsTotal": true, "averageWaitSeconds": true, "averageTurnSeconds": true, "turnsTaken": true, "ridesRidden": true, "secondsInLines": true, "purchases": true, "sales": true, "turnsToday": true, "inLinesNow": true, "onRidesNow": true, "turnedAwayToday": true, "ridesFinishedToday": true, "parkAverageWaitSeconds": true, "parkAverageTurnSeconds": true, "salesToday": true, "hasBoard": true, "isBoardOf": true, "hasRideBoard": true, "inForceFrom": true, "inForceUntil": true, "minHeightNow": true, "maxHeightNow": true, "heightBoards": true, "rideNumber": true, "isTurnOfAChildOf": true, "parentHasTurn": true, "turnRideNumber": true, "ridesWithAParent": true, "tooShortAlone": true},
   "settings": {"BigSchoolMinSize": 3, "ClockInstant": "2026-12-20T14:00:00Z", "ClockSetAt": "2026-12-20T14:00:00Z", "ClockIsRunning": true, "ClockSpeed": 1, "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false},
-  "views": ["Fair", "Graph", "OntologyEditor", "PostgresTables", "Board"],
+  "views": ["Fair", "Validator", "Graph", "OntologyEditor", "PostgresTables", "Board"],
   "picture": {"emoji": "🎡"}
 }

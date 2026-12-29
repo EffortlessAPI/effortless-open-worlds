@@ -352,6 +352,7 @@
   },
   "views": [
     "HelpDesk",
+    "Validator",
     "Graph",
     "OntologyEditor",
     "OwlAndShacl",

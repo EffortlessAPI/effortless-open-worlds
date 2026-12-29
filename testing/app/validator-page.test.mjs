@@ -41,6 +41,9 @@ test('the validator as a view: the count, the marks, the walk and its trail, the
   const PORT = 44306;
   const app = await startApp({ port: PORT, engine: 'typescript', env: { RULEBOOK_PATH: linden('validator-page-') } });
   // the + of the row of views offers it, with what it is; a click there is this change
+  // (it is the second tab of every built-in world, since 2026-12-28: taken away here, to see what the + says of it)
+  assert.equal((await app.api('GET', '/api/views')).views[1].id, 'Validator', 'the validator is the second tab of the Linden Family');
+  await app.api('POST', '/api/world/edit', { ops: [{ op: 'view', id: 'Validator', on: false }] });
   const offered = (await app.api('GET', '/api/views')).available.find((v) => v.id === 'Validator');
   assert.ok(offered, 'the + of the row of views offers the validator');
   assert.deepEqual([offered.label, offered.graphBeside, offered.reads, offered.writes], ['HermiT validator', false, ['facts'], ['facts']]);

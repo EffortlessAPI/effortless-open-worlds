@@ -111,5 +111,5 @@
     "hasFavoriteColor": false, "hasRole": false, "isJuggler": false, "livesAt": true, "keepsHouseAt": true, "spouseHome": true, "parentHome": true
   },
   "settings": { "BigSchoolMinSize": 3 },
-  "views": ["Street", "Graph", "OntologyEditor", "LinkML", "Docs"]
+  "views": ["Street", "Validator", "Graph", "OntologyEditor", "LinkML", "Docs"]
 }

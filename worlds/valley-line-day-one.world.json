@@ -68,6 +68,6 @@
     "napsAt": true, "departsAt": true, "timeLeft": true, "hasLeft": true
   },
   "settings": {"BigSchoolMinSize": 3, "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false, "ClockInstant": "2026-12-21T08:42:00Z", "ClockSetAt": "2026-12-21T08:42:00Z", "ClockIsRunning": false, "ClockSpeed": 1},
-  "views": ["Railway", "Graph", "OntologyEditor"],
+  "views": ["Railway", "Validator", "Graph", "OntologyEditor"],
   "picture": {"emoji": "🚂"}
 }

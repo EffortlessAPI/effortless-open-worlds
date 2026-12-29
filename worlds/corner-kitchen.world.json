@@ -143,6 +143,6 @@
     "dueAt": true, "hasArrived": true, "secondsLate": true, "minutesLate": true, "hasPassedDue": true, "dueSoonMinutes": true, "isNearDue": true, "hasLeft": true, "wasCalled": true, "wasAsked": true, "servedBy": true, "takesMinutes": true, "wasServed": true, "secondsPastServe": true, "minutesPastServe": true, "isPastServe": true
   },
   "settings": { "BigSchoolMinSize": 3, "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false, "ClockInstant": "2026-12-21T17:40:00Z", "ClockSetAt": "2026-12-21T17:40:00Z", "ClockIsRunning": false, "ClockSpeed": 1 },
-  "views": ["Kitchen", "Deliveries", "Manager", "Graph", "OntologyEditor", "OwlAndShacl", "Docs"],
+  "views": ["Kitchen", "Validator", "Deliveries", "Manager", "Graph", "OntologyEditor", "OwlAndShacl", "Docs"],
   "picture": {"emoji": "🍳"}
 }

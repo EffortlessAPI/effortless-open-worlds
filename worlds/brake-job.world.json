@@ -280,7 +280,7 @@
     "BigSchoolStudentIsOn": false,
     "EmptyBuildingIsOn": false
   },
-  "views": ["Workflow", "Graph", "OntologyEditor", "Board", "PostgresTables"],
+  "views": ["Workflow", "Validator", "Graph", "OntologyEditor", "Board", "PostgresTables"],
   "picture": {
     "emoji": "🧭"
   }

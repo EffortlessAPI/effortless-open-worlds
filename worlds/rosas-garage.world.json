@@ -91,6 +91,6 @@
     "isServedBy": true, "waitsBy": true, "hasProblem": true, "hasPlate": true, "isBrandNew": true
   },
   "settings": { "BigSchoolMinSize": 3, "BigSchoolIsOn": false, "BigSchoolStudentIsOn": false, "EmptyBuildingIsOn": false },
-  "views": ["Garage", "Graph", "OntologyEditor", "Board", "Excel"],
+  "views": ["Garage", "Validator", "Graph", "OntologyEditor", "Board", "Excel"],
   "picture": {"emoji": "🔧"}
 }

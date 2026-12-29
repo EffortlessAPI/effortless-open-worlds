@@ -50,7 +50,7 @@ test('a world names its views: suggested by its type, installed, moved, removed,
     assert.equal(first.type, 'Town');
     assert.equal(first.named, false, 'Bremen names no views: it is shown in the ones its type suggests');
     const suggested = ids(first);
-    assert.deepEqual(suggested, ['Street', ...STARTS], 'a Town starts with the Street, the Graph and the Ontology');
+    assert.deepEqual(suggested, ['Street', 'Validator', ...STARTS], 'a Town starts with the Street, HermiT (the second tab of every world, owner 2026-12-28), the Graph and the Ontology');
     assert.deepEqual(first.available.slice(0, 2).map((v) => v.id), ['Docs', 'Discuss'], 'the + offers Docs and Discuss first');
     for (const picture of ['Board', 'Garage', 'Fair', 'Railway', 'Kitchen', 'FamilyTree', 'TownHall', 'Workflow']) assert.ok(first.available.some((v) => v.id === picture), `${picture} is one + away`);
     // The + is exactly the catalog's visualizers the world does not show.
@@ -70,7 +70,7 @@ test('a world names its views: suggested by its type, installed, moved, removed,
     await view(app, { id: 'Docs', on: true, at: 0 });
     await view(app, { id: 'OntologyEditor', on: false });
     now = await app.api('GET', '/api/views');
-    const custom = ['Docs', 'Street', 'Graph'];
+    const custom = ['Docs', 'Street', 'Validator', 'Graph'];
     assert.deepEqual(ids(now), custom, 'moved to the front, and the Ontology gone');
     assert.ok(now.available.some((v) => v.id === 'OntologyEditor'), 'the + offers the Ontology again');
 
@@ -118,14 +118,14 @@ const MADE_FOR = { 'hack-q': 'HelpDesk', 'rosas-garage': 'Garage', 'brake-job': 
   'linden-family': 'FamilyTree', 'town-hall': 'TownHall', administration: 'Board', 'anns-brakes': 'Garage', 'valley-line-day-one': 'Railway', 'four-generations': 'FamilyTree', 'open-crust': 'Pizzeria', 'open-crust-menu': 'Pizzeria', 'pizza-bites': 'Pizzeria', 'roccos-rope-crust': 'Pizzeria' };
 const PICTURE = { 'hack-q': '🎧', 'rosas-garage': '🔧', 'brake-job': '🧭', 'family-fair': '🎡', 'valley-line': '🚂', 'corner-kitchen': '🍳', 'linden-family': '🌳', 'town-hall': '🏛️', administration: '🗂️', 'anns-brakes': '🧾', 'valley-line-day-one': '🚂', 'four-generations': '🌳', 'open-crust': '🍕', 'open-crust-menu': '🍕' };
 const DRAWN = new Set(['pizza-bites', 'roccos-rope-crust']);
-test('every built-in world names 3 to 7 views (its picture first, and the Graph), and a world made for one picture says its own picture', () => {
+test('every built-in world names 3 to 8 views (its picture first, and the Graph), and a world made for one picture says its own picture', () => {
   const hubPath = path.join(tempDir('world-views-built-in-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
   const known = new Set(visualizerIds()), lists = new Set();
   for (const name of fs.readdirSync(path.join(PROJECT, 'worlds')).filter((f) => f.endsWith('.world.json'))) {
     const id = name.replace('.world.json', '');
     const file = JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds', name), 'utf8'));
-    assert.ok(file.views.length >= 3 && file.views.length <= 7, `${name} names ${file.views.length} views; a built-in world shows 3 to 7`);
+    assert.ok(file.views.length >= 3 && file.views.length <= 8, `${name} names ${file.views.length} views; a built-in world shows 3 to 8 (the HermiT validator, second, made it eight for two)`);
     assert.equal(file.views[0], MADE_FOR[id] ?? 'Street', `${name} opens in its own picture`);
     assert.ok(file.views.includes('Graph'), `${name} shows the Graph`);
     assert.equal(new Set(file.views).size, file.views.length, `${name} names no view twice`);

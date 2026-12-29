@@ -35,6 +35,23 @@
   const frames = [$('stop-editor'), $('stop-world'), $('stop-panel')];
   const Pages = await import('/world-changes.js');
   let timed = false;                   // the left side has said how long its engine took
+  // The thing picked is in the address (owner, 2026-12-28: "if we select something in the graph, and then switch to the HermiT viewer, that would be the default thing
+  // we are looking at"): whoever picks says it (erb-select), this page keeps it as ?thing=<id> (the door page mirrors the address), and a tab or the next-view link
+  // is followed with it, so the view that opens is on the same thing.
+  let thing = q.get('thing');
+  const keepThing = (id) => {
+    thing = id ? String(id) : null;
+    const u = new URL(location.href);
+    if (thing) u.searchParams.set('thing', thing); else u.searchParams.delete('thing');
+    if (u.search !== location.search) history.replaceState(null, '', u.pathname + u.search);
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest?.('a.step, #next');
+    if (!a || !thing) return;
+    const u = new URL(a.href, location.origin);
+    u.searchParams.set('thing', thing);
+    a.setAttribute('href', u.pathname + u.search);
+  }, true);
   const tell = (message, except) => { for (const f of frames) if (f.contentWindow && f.contentWindow !== except) f.contentWindow.postMessage(message, location.origin); };
   const H = window.RulebookAdmin.header({
     el: $('app-header'), step: 0, form: stop.Form, stops: views, stop: view?.id ?? null,
@@ -114,8 +131,10 @@
       document.querySelector('.stop-page').style.setProperty('--bar-room', `${Math.max(0, Number(e.data.px) || 0)}px`);
       return null;
     }
-    // Whoever the graph picked: the page on the other side finds them.
-    if (e.origin === location.origin && e.data?.type === 'erb-select') return tell(e.data, e.source);
+    // Whoever the graph picked: the page on the other side finds them, and the address says who (?thing=), so another view opens on them (owner, 2026-12-28).
+    if (e.origin === location.origin && e.data?.type === 'erb-select') { keepThing(e.data.id); return tell(e.data, e.source); }
+    // A view that has come up asks which thing is picked (street/scene/pick.js, graph.js): the one the address names.
+    if (e.origin === location.origin && e.data?.type === 'erb-select?') { if (thing) e.source.postMessage({ type: 'erb-select', id: thing, label: null }, location.origin); return null; }
     // Whoever the pointer is on in the picture: shown on the graph as though picked there, until the pointer leaves (pick.js).
     if (e.origin === location.origin && e.data?.type === 'erb-hover') return tell(e.data, e.source);
     // The links the world's graph asks the page beside it to draw (the street does): a name or a predicate pointed at, lines marked.
