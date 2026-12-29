@@ -137,6 +137,8 @@ html.in-frame #message:empty { display: none; }
 .check-lamp:not([data-state="idle"]) .check-bar { display: inline; }
 /* The way out of a ride, down to the green. */
 .exit-track { stroke: #e9d29f; stroke-width: 18; stroke-linecap: round; fill: none; opacity: 0.85; }
+/* (a sign takes no pointer: on the fence it stands over whoever watches there, and a hover or a drag is theirs) */
+.exit-sign { pointer-events: none; }
 .exit-sign rect { fill: #2b7d57; stroke: #11402b; stroke-width: 2; }
 .exit-sign text { font: 900 12px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; letter-spacing: 0.6px; }
 
