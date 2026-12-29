@@ -8,15 +8,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
-import { startApp, PROJECT } from '../her-app/lib.mjs';
+import { startApp, PROJECT, tempDir } from '../her-app/lib.mjs';
 import { stubMagicLink } from '../../server/magic-links/test/harness.mjs';
 
 const PORT = 44163, ORIGIN = `http://localhost:${PORT}`, NEW = 'somebody.new@example.org';
 
 test('on a published site an engine starts only after the emailed code is given back', { timeout: 120000 }, async () => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'worlds-email-first-')), ran = path.join(dir, 'ran'), start = path.join(dir, 'start.mjs');
+  const dir = tempDir('worlds-email-first-'), ran = path.join(dir, 'ran'), start = path.join(dir, 'start.mjs');
   fs.writeFileSync(start, `#!/usr/bin/env node\nimport fs from 'node:fs';\nfs.appendFileSync(${JSON.stringify(ran)}, process.env.COPY_ID + '\\n');\nconsole.error('written down, not started');\nprocess.exit(1);\n`, { mode: 0o755 });
   const started = () => (fs.existsSync(ran) ? fs.readFileSync(ran, 'utf8').trim().split('\n').length : 0);
   const mail = await stubMagicLink();

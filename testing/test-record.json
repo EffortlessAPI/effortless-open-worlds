@@ -1848,6 +1848,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/unknowns-are-a-toolbar-button.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/validator-answer.test.mjs": {
    "green": true,
    "seconds": 78,

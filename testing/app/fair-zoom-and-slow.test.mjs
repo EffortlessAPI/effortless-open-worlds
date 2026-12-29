@@ -6,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { PROJECT, startApp, committedHub, tempDir, shotsDir } from '../her-app/lib.mjs';
 import { worldRows } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
 import { openPage } from './browser.mjs';
@@ -38,7 +38,7 @@ test('a click on a ride shows it alone in a square, the others standing still al
     assert.ok(x <= ride.x && x + side >= ride.x + ride.w, `the whole Comet is in it (${x}..${x + side}, the ride ${ride.x}..${ride.x + ride.w})`);
     const box = await page.run(`(() => { const r = document.getElementById('fair').getBoundingClientRect(); return [r.width, r.height, r.bottom]; })()`);
     assert.ok(Math.abs(box[0] - box[1]) < 3 && box[2] <= 822, `the picture is a square that fits the window (${box})`);
-    await page.shot('/private/tmp/claude-502/s/824210139068/scratchpad/zoom.png', { width: 1500, height: 820 });
+    await page.shot(path.join(shotsDir('fair-zoom-and-slow'), 'zoom.png'), { width: 1500, height: 820 });
     const people = () => page.run(`window.fair.plan().people.map((p) => ({ id: p.id, ...window.fair.at(p.id) }))`);
     await sleep(500);
     const before = await people();
