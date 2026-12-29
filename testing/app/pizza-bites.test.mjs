@@ -5,6 +5,9 @@
 //     for its guest); taken off, it is vegetarian again;
 //   - the promise, on the world's clock with nothing touched: a pizza in the oven turns baked; one on the counter cannot make its time once its last moment
 //     to go in has passed; a thinner base swapped in brings it back; in the oven it is on time or late by when it is ready;
+//   - Leo's pizza is the film's (owner, 2026-12-28: "have leos pizza not started ... we change it to thin crust and THEN BUILD the pizza"): it opens on its
+//     deep pan with no topping, its crust open, a pizza by the domain of its base and not known to be vegetarian or not; at 11:48 it turns too late, the base
+//     is changed before anything is on it, and only then are its toppings stated and its crust closed, and it goes into the oven on time;
 //   - the rope crust is drawn exactly on the pizzas the world says have it, its ends loose while the crust is open and knotted once it is closed, and pressing
 //     the gap closes the crust; at a phone's width the page is one column;
 //   - the world's OWL says vegetarian with "only" over the union, and a closure as the toppings stated.
@@ -35,6 +38,9 @@ test('the file: twelve individuals, every pizza for somebody and promised for no
     assert.ok(bites.facts.some(([s, p]) => s === pizza && p === 'isFor'), `${pizza} is for somebody`);
     assert.ok(bites.facts.some(([s, p, o]) => s === pizza && p === 'crustEdge' && o === 'rope'), `${pizza} has the rope crust`);
   }
+  // Leo's pizza is not started: its base and its rope, no topping yet, and nothing closed.
+  assert.deepEqual(bites.facts.filter(([s]) => s === 'LeosPizza').map(([, p, o]) => `${p} ${o}`), ['hasBase DeepPan', 'crustEdge rope', 'isFor Leo', 'promisedBy 2026-12-26T12:00:00Z']);
+  assert.ok(!bites.closed.some(([s]) => s === 'LeosPizza'));
   // One ontology, two sizes: a term here is the shop's term (the same id, so the same pizza# address), and says the same.
   const same = (a, b, fields) => fields.every((f) => JSON.stringify(a[f] ?? null) === JSON.stringify(b[f] ?? null));
   for (const c of bites.classes) { const t = shop.classes.find((x) => x.id === c.id); assert.ok(t && same(c, t, ['label', 'subClassOf']), `the class ${c.id}`); }
@@ -57,7 +63,11 @@ test('the story on the world\'s answer: vegetarian with the closure, baked, cann
     assert.deepEqual(w.links.filter((l) => l.property === 'isFor').map((l) => [l.subject, l.object]).sort(), [['LeosPizza', 'Leo'], ['PriyasPizza', 'Priya'], ['SalsPizza', 'Sal']]);
     assert.ok(is(w, 'PriyasPizza', 'CheesyPizza') && is(w, 'PriyasPizza', 'InterestingPizza'));
     assert.ok(!is(w, 'PriyasPizza', 'VegetarianPizza') && !is(w, 'PriyasPizza', 'NonVegetarianPizza'), 'no meat on it, its crust open: neither vegetarian nor not');
-    assert.ok(is(w, 'LeosPizza', 'NonVegetarianPizza') && is(w, 'LeosPizza', 'MeatyPizza') && is(w, 'SalsPizza', 'NonVegetarianPizza'));
+    assert.ok(is(w, 'SalsPizza', 'NonVegetarianPizza') && is(w, 'SalsPizza', 'MeatyPizza'));
+    // Leo's pizza has no topping yet: a pizza by the domain of its base, Rocco's by its rope, and nothing said of what is on it.
+    assert.deepEqual(w.links.filter((l) => l.subject === 'LeosPizza' && l.property === 'hasTopping'), []);
+    assert.ok(is(w, 'LeosPizza', 'Pizza') && is(w, 'LeosPizza', 'RoccosPizza') && is(w, 'LeosPizza', 'PreparingPizza'));
+    for (const c of ['VegetarianPizza', 'NonVegetarianPizza', 'MeatyPizza', 'CheesyPizza', 'InterestingPizza']) assert.ok(!is(w, 'LeosPizza', c), `Leo's pizza is not known to be ${c}`);
     assert.ok(!is(w, 'SalsPizza', 'CheesyPizza') && !is(w, 'SalsPizza', 'InterestingPizza'), 'Sal takes his without cheese: two toppings');
     assert.deepEqual(w.closed, [{ individual: 'SalsPizza', property: 'hasTopping' }]);
     assert.ok(is(w, 'SalsPizza', 'PizzaInTheOven') && is(w, 'SalsPizza', 'OnTimePizza'));
@@ -90,17 +100,22 @@ test('the story on the world\'s answer: vegetarian with the closure, baked, cann
     assert.ok(is(w, 'LeosPizza', 'TooLatePizza'), 'nothing was touched: the clock passed the last moment it could go in');
     assert.ok(!is(w, 'PriyasPizza', 'TooLatePizza') && !is(w, 'SalsPizza', 'TooLatePizza'), 'a pizza that is baked is past its start and is not too late');
 
-    // A thinner base in place of the deep pan (a pizza has one base: the later saying is the one that counts), and it can make noon again.
-    w = await at(app, '11:53:00');
+    // A thinner base in place of the deep pan, before anything is on it (a pizza has one base: the later saying is the one that counts), and it can make
+    // noon again.
+    w = await at(app, '11:48:30');
     w = await change(app, { op: 'state', subject: 'LeosPizza', property: 'hasBase', object: 'ThinCrust' });
     assert.deepEqual(w.links.filter((l) => l.subject === 'LeosPizza' && l.property === 'hasBase').map((l) => l.object), ['ThinCrust']);
     assert.equal(instant(valueOf(w, 'LeosPizza', 'mustGoInBy')), '2026-12-26T11:54:00.000Z');
     assert.ok(!is(w, 'LeosPizza', 'TooLatePizza'));
-    // In at 11:53, ready at 11:59: on time, with a minute to spare.
-    w = await change(app, { op: 'state', subject: 'LeosPizza', property: 'wentInAt', value: '2026-12-26T11:53:00Z' });
-    assert.equal(instant(valueOf(w, 'LeosPizza', 'readyAt')), '2026-12-26T11:59:00.000Z');
+    // THEN the pizza is built: tomato sauce, mozzarella, pepperoni, and the knot. One meat topping: not vegetarian; it is Leo's, who is no vegetarian guest.
+    for (const t of ['TomatoSauce', 'Mozzarella', 'Pepperoni']) w = await change(app, { op: 'state', subject: 'LeosPizza', property: 'hasTopping', object: t });
+    w = await change(app, { op: 'close', subject: 'LeosPizza', property: 'hasTopping', on: true });
+    assert.ok(['NonVegetarianPizza', 'MeatyPizza', 'CheesyPizza', 'InterestingPizza', 'RoccosPizza'].every((c) => is(w, 'LeosPizza', c)) && !is(w, 'LeosPizza', 'WrongForItsGuest'));
+    // In at 11:50, ready at 11:56: on time, with four minutes to spare.
+    w = await change(app, { op: 'state', subject: 'LeosPizza', property: 'wentInAt', value: '2026-12-26T11:50:00Z' });
+    assert.equal(instant(valueOf(w, 'LeosPizza', 'readyAt')), '2026-12-26T11:56:00.000Z');
     assert.ok(is(w, 'LeosPizza', 'OnTimePizza') && !is(w, 'LeosPizza', 'LatePizza'));
-    assert.equal(Number(valueOf(w, 'LeosPizza', 'secondsLate')), -60);
+    assert.equal(Number(valueOf(w, 'LeosPizza', 'secondsLate')), -240);
     // A pizza that goes in too late is late by when it is ready: in at 11:55, ready at 12:01.
     w = await change(app, { op: 'state', subject: 'PriyasPizza', property: 'wentInAt', value: '2026-12-26T11:55:00Z' });
     assert.ok(is(w, 'PriyasPizza', 'LatePizza') && !is(w, 'PriyasPizza', 'OnTimePizza') && !is(w, 'PriyasPizza', 'TooLatePizza'));
@@ -151,6 +166,9 @@ test('on the page: the rope is on the pizzas the world says have it, loose at it
     assert.equal(await page.run('document.querySelector("[data-pizza=SalsPizza] .ticket").classList.contains("on-time") && document.querySelector("[data-pizza=LeosPizza] .ticket").classList.contains("waiting")'), true);
     assert.deepEqual(await page.run('[...document.querySelectorAll("#table .guest")].map((g) => [g.dataset.guest, !!g.querySelector(".veg-mark")])'), [['Priya', true], ['Leo', false], ['Sal', false]]);
     assert.deepEqual(await page.run('[...document.querySelectorAll("[data-pizza=PriyasPizza] .badges .badge")].map((b) => b.textContent.replace(/[^A-Za-z\' ]/g, "").trim())'), ["Rocco's", 'Cheesy', 'Interesting']);
+    // Leo's pizza is not started: its deep pan and its rope, nothing on it, the page says so, and whether it is vegetarian is not known.
+    assert.equal(await page.run('document.querySelectorAll("[data-pizza=LeosPizza] .pie [data-piece]").length'), 0, 'no topping drawn on Leo\'s pizza');
+    assert.equal(await page.run('!!document.querySelector("[data-pizza=LeosPizza] .toppings .none-yet") && !!document.querySelector("[data-pizza=LeosPizza] .badge.unknown-veg")'), true);
     assert.equal(await page.run('document.querySelector("#carried").hidden'), true, 'nothing of the world is left undrawn');
     // The words under the picture say no working and no "false" (the card's two rulings, in the shared notes: visualizer-notes.test.mjs).
     const notes = await page.run('document.querySelector(".world-notes").innerText');
@@ -193,6 +211,9 @@ test('on the page: the rope is on the pizzas the world says have it, loose at it
     await change(app, { op: 'state', subject: 'LeosPizza', property: 'hasBase', object: 'ThinCrust' });
     await page.until('document.querySelector("[data-pizza=LeosPizza] .ticket.waiting")', 'Leo\'s ticket waiting again');
     assert.match(await ticket('LeosPizza'), /Must go in by 11:54 AM/);
+    // THEN the pizza is built: each topping stated is drawn on it, and the badge turns to not vegetarian.
+    for (const t of ['TomatoSauce', 'Mozzarella', 'Pepperoni']) await change(app, { op: 'state', subject: 'LeosPizza', property: 'hasTopping', object: t });
+    await page.until('new Set([...document.querySelectorAll("[data-pizza=LeosPizza] .pie [data-piece]")].map((e) => e.dataset.piece)).size === 3 && document.querySelector("[data-pizza=LeosPizza] .badge.nonveg")', 'the three toppings on Leo\'s pizza');
     assert.deepEqual(await page.errors(), []);
     await shot(page, 'pizza-bites-later.png', { width: 1400, height: 1200 });
   } finally { await page.close(); app.stop(); }

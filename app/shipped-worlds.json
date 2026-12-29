@@ -1932,7 +1932,7 @@
    }
   },
   "pizza-bites": {
-   "file": "b74910ce35df1538e5fa19353e5aa25f9c947ab2b57da5787a8cad8b4eca085b",
+   "file": "0dcf158f7197dab8718c31f06f630380f64f35d0f4d4c29fee19d7c158a75c2d",
    "says": {
     "view": {
      "features": [
@@ -2183,7 +2183,7 @@
        "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bsvg%26quot%3B%3A%26quot%3B%26lt%3Bsvg%20viewBox%3D%5C%26quot%3B0%200%2064%2064%5C%26quot%3B%26gt%3B%26lt%3Bcircle%20cx%3D%5C%26quot%3B32%5C%26quot%3B%20cy%3D%5C%26quot%3B32%5C%26quot%3B%20r%3D%5C%26quot%3B27%5C%26quot%3B%20fill%3D%5C%26quot%3B%23b3261e%5C%26quot%3B%2F%26gt%3B%26lt%3Bcircle%20cx%3D%5C%26quot%3B32%5C%26quot%3B%20cy%3D%5C%26quot%3B32%5C%26quot%3B%20r%3D%5C%26quot%3B27%5C%26quot%3B%20fill%3D%5C%26quot%3Bnone%5C%26quot%3B%20stroke%3D%5C%26quot%3B%237f1712%5C%26quot%3B%20stroke-width%3D%5C%26quot%3B4%5C%26quot%3B%2F%26gt%3B%26lt%3Bcircle%20cx%3D%5C%26quot%3B23%5C%26quot%3B%20cy%3D%5C%26quot%3B24%5C%26quot%3B%20r%3D%5C%26quot%3B4%5C%26quot%3B%20fill%3D%5C%26quot%3B%23e2725b%5C%26quot%3B%2F%26gt%3B%26lt%3Bcircle%20cx%3D%5C%26quot%3B40%5C%26quot%3B%20cy%3D%5C%26quot%3B22%5C%26quot%3B%20r%3D%5C%26quot%3B3%5C%26quot%3B%20fill%3D%5C%26quot%3B%23e2725b%5C%26quot%3B%2F%26gt%3B%26lt%3Bcircle%20cx%3D%5C%26quot%3B43%5C%26quot%3B%20cy%3D%5C%26quot%3B39%5C%26quot%3B%20r%3D%5C%26quot%3B4.5%5C%26quot%3B%20fill%3D%5C%26quot%3B%23e2725b%5C%26quot%3B%2F%26gt%3B%26lt%3Bcircle%20cx%3D%5C%26quot%3B26%5C%26quot%3B%20cy%3D%5C%26quot%3B42%5C%26quot%3B%20r%3D%5C%26quot%3B3.5%5C%26quot%3B%20fill%3D%5C%26quot%3B%23e2725b%5C%26quot%3B%2F%26gt%3B%26lt%3Bcircle%20cx%3D%5C%26quot%3B33%5C%26quot%3B%20cy%3D%5C%26quot%3B32%5C%26quot%3B%20r%3D%5C%26quot%3B2.5%5C%26quot%3B%20fill%3D%5C%26quot%3B%23e2725b%5C%26quot%3B%2F%26gt%3B%26lt%3B%2Fsvg%26gt%3B%26quot%3B%7D%3C%2Fmetadata%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2227%22%20fill%3D%22%23b3261e%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2227%22%20fill%3D%22none%22%20stroke%3D%22%237f1712%22%20stroke-width%3D%224%22%2F%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2224%22%20r%3D%224%22%20fill%3D%22%23e2725b%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2222%22%20r%3D%223%22%20fill%3D%22%23e2725b%22%2F%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2239%22%20r%3D%224.5%22%20fill%3D%22%23e2725b%22%2F%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2242%22%20r%3D%223.5%22%20fill%3D%22%23e2725b%22%2F%3E%3Ccircle%20cx%3D%2233%22%20cy%3D%2232%22%20r%3D%222.5%22%20fill%3D%22%23e2725b%22%2F%3E%3C%2Fsvg%3E"
       }
      ],
-     "facts": 32,
+     "facts": 29,
      "concluded": 21,
      "kinds": [
       {
@@ -2194,7 +2194,7 @@
       {
        "id": "hasTopping",
        "label": "has topping",
-       "count": 8
+       "count": 5
       },
       {
        "id": "hasBase",

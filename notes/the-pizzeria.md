@@ -153,7 +153,7 @@ Asked whether the app itself should put a baked pizza straight into a box, so th
   (2.5 s stopped) and at once when another page of the browser changes the world.
 - **Rocco's shop opens with a pizza in every lane** at 10:30: the Lasso, the Garden Knot and the Bare Rope preparing; the Margherita baking (the oven
   counts 1 of 4); the Four Cheese Twist, the Mooring and Sunday Gravy in their boxes; the Tug of War delivered. Pizza Bites keeps its film's story
-  (12 individuals: no room for more pizzas): Sal's pizza bakes from 11:28 and is in its box at 11:34.
+  (12 individuals: no room for more pizzas): Sal's pizza bakes from 11:28 and is in its box at 11:34, and Leo's is not started (its deep pan and its rope, no topping), so in the film its base is changed to the thin crust before anything is on it and only then is it built (owner, 2026-12-28: a crust is chosen before the pizza is built, never swapped under its toppings).
 - **A saved world that states `cameOutAt` or `boxedAt`** (one saved on 2026-12-27) is not upgraded (`app/lib/upgrades.mjs` brings the platform's renames
   level, and these are the world's own terms and facts, which a saved version keeps): it keeps its six classes and is drawn as a world without the stages.
 - **HermiT and a class that is both a class of the world and defined**: the file HermiT reads states every definition OWL 2 DL can (Vegetarian, Cheesy,

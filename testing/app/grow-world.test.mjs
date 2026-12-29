@@ -184,7 +184,10 @@ test('on the page: the gear offers the growth with what it brings, one press gro
     await page.until('document.querySelectorAll(".pizza").length === 11', 'the kitchen\'s three pizzas and the shop\'s eight (the one delivered below the counter)');
     assert.deepEqual(await page.run('[...document.querySelectorAll(".pizza")].slice(0, 3).map((p) => p.dataset.pizza)'), ['PriyasPizza', 'LeosPizza', 'SalsPizza'], 'the pizzas that were here come first');
     assert.equal(await page.run('!document.querySelector("#rack").hidden && !document.querySelector("#countries").hidden && document.querySelectorAll("#rack .level-jar").length === 3'), true, 'the spiciness levels and the countries have their shelves');
-    assert.equal(await page.run('!!document.querySelector("[data-pizza=PriyasPizza] .price") && document.querySelectorAll("[data-pizza=LeosPizza] .badges .badge").length >= 5'), true, 'a price and the new badges on a pizza made at home');
+    // A price, and the badges of the bigger world's definitions, on the pizzas made at home (Leo's has no topping yet: the film's story, 2026-12-28).
+    assert.equal(await page.run('!!document.querySelector("[data-pizza=PriyasPizza] .price")'), true, 'a price on a pizza made at home');
+    const badgesOf = (id) => page.run(`[...document.querySelectorAll("[data-pizza=${id}] .badges .badge")].map((b) => b.textContent.trim())`);
+    assert.ok((await badgesOf('PriyasPizza')).includes('Thin and crispy') && (await badgesOf('LeosPizza')).includes('Deep pan'), 'the new badges on the pizzas made at home');
     assert.equal(await page.run('document.querySelectorAll(".pie .rope").length'), 11, 'every pizza of Rocco\'s has his rope');
     await page.until(`!${bar}.querySelector(".grow-box")`, 'no offer left in the gear');
     // Sal's pizza went into the oven before the world had one, and nothing says the deck oven bakes it. The world is right, and the page says so: the deck
