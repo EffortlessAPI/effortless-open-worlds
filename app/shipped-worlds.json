@@ -1,7 +1,7 @@
 {
- "rulebook": "3f9253f5cae27b43018c337347f345eba2de5f6b73816fe2f99180e963073a0f",
+ "rulebook": "475936e0442da1496a0e4e821fac217b988d9013b2563c38d0a37ca521041d5d",
  "versionOne": {
-  "rows": "5627dd6c1954968095ed764beaa5ec0ae75e1b0654f5d53de996f110fd4d18b3",
+  "rows": "2f5ae3070be00bd2a5885007432830505dec3ecdf0d38005df84fe06f36b4834",
   "says": {
    "view": {
     "features": [
@@ -1398,6 +1398,412 @@
        "id": "rideNumber",
        "label": "number on the fair's map",
        "count": 3
+      }
+     ]
+    }
+   }
+  },
+  "starter-fair": {
+   "file": "76fedc50e46aa17d9f313d8d31d74e642add71334cac1491bbb9e0dbcb5fdb52",
+   "says": {
+    "view": {
+     "features": [
+      {
+       "id": "friendsPlay",
+       "label": "Friends play at the park",
+       "on": true
+      },
+      {
+       "id": "juggler",
+       "label": "A juggler juggles",
+       "on": true
+      },
+      {
+       "id": "siblingFights",
+       "label": "Siblings fight at night",
+       "on": true
+      },
+      {
+       "id": "favoriteColor",
+       "label": "A favorite color rings a picture",
+       "on": true
+      },
+      {
+       "id": "address",
+       "label": "House numbers on the plates",
+       "on": true
+      },
+      {
+       "id": "studentCap",
+       "label": "A student wears a graduation cap",
+       "on": true
+      },
+      {
+       "id": "goToSchool",
+       "label": "Children go to school",
+       "on": true
+      },
+      {
+       "id": "bigSchool",
+       "label": "A big school is drawn big, with the BIG sign",
+       "on": true
+      },
+      {
+       "id": "schoolBus",
+       "label": "The big school's bus",
+       "on": true
+      },
+      {
+       "id": "emptySchool",
+       "label": "The EMPTY sign",
+       "on": true
+      }
+     ],
+     "speed": 2,
+     "noteClosed": true
+    },
+    "rules": {
+     "on": [
+      "inverse",
+      "symmetric",
+      "domain",
+      "chain",
+      "disjoint",
+      "subproperty",
+      "transitive",
+      "subclass"
+     ],
+     "off": [],
+     "count": 8,
+     "all": [
+      {
+       "id": "inverse",
+       "label": "Inverse",
+       "on": true
+      },
+      {
+       "id": "symmetric",
+       "label": "Symmetric",
+       "on": true
+      },
+      {
+       "id": "domain",
+       "label": "Domain and range",
+       "on": true
+      },
+      {
+       "id": "chain",
+       "label": "Property chain",
+       "on": true
+      },
+      {
+       "id": "disjoint",
+       "label": "Disjoint",
+       "on": true
+      },
+      {
+       "id": "subproperty",
+       "label": "Subproperty",
+       "on": true
+      },
+      {
+       "id": "transitive",
+       "label": "Transitive",
+       "on": true
+      },
+      {
+       "id": "subclass",
+       "label": "Subclass",
+       "on": true
+      }
+     ],
+     "properties": [
+      "isParentOf",
+      "isChildOf",
+      "isSpouseOf",
+      "isA",
+      "isSiblingOf",
+      "hasTurn",
+      "isTurnOf",
+      "isTurnOn",
+      "givesTurn",
+      "isBehind",
+      "joinedLineAt",
+      "isRiding",
+      "isRiddenBy",
+      "isQueuingFor",
+      "hasInLine",
+      "hasRidden",
+      "hasBeenRiddenBy",
+      "boughtFrom",
+      "soldTo",
+      "isWith",
+      "isWatching",
+      "hasAttraction",
+      "hasCustomer",
+      "isCustomerOf",
+      "hasBoard",
+      "isBoardOf",
+      "hasRideBoard",
+      "minHeight",
+      "maxHeight",
+      "inForceFrom",
+      "inForceUntil",
+      "qualifySeconds",
+      "rideSeconds",
+      "exitSeconds",
+      "heightCm",
+      "waitedSeconds",
+      "turnsAhead",
+      "waitedIfFirst",
+      "lineBegunSecondsAgo",
+      "checkSeconds",
+      "turnRideSeconds",
+      "turnExitSeconds",
+      "queueSeconds",
+      "reachesFrontAt",
+      "checkDoneAt",
+      "rideEndsAt",
+      "exitDoneAt",
+      "riderHeightCm",
+      "rideMinCm",
+      "rideMaxLimit",
+      "rideMaxCm",
+      "isTooShort",
+      "isTooTall",
+      "rideNumber",
+      "isTurnOfAChildOf",
+      "parentHasTurn",
+      "turnRideNumber",
+      "ridesWithAParent",
+      "tooShortAlone",
+      "fitsTheRide",
+      "stage",
+      "stageEndsAt",
+      "stageSeconds",
+      "secondsLeftInStage",
+      "wholeTurnSeconds",
+      "turnedAwayUnit",
+      "doneUnit",
+      "minHeightNow",
+      "maxHeightNow",
+      "heightBoards",
+      "turnsGiven",
+      "inLineNow",
+      "onItNow",
+      "isBusy",
+      "turnedAwayCount",
+      "doneCount",
+      "waitSecondsTotal",
+      "turnSecondsTotal",
+      "averageWaitSeconds",
+      "averageTurnSeconds",
+      "turnsTaken",
+      "ridesRidden",
+      "secondsInLines",
+      "purchases",
+      "sales",
+      "turnsToday",
+      "inLinesNow",
+      "onRidesNow",
+      "turnedAwayToday",
+      "ridesFinishedToday",
+      "parkAverageWaitSeconds",
+      "parkAverageTurnSeconds",
+      "salesToday"
+     ],
+     "propertyCount": 108,
+     "defined": [
+      {
+       "id": "BigSchool",
+       "field": "BigSchoolIsOn",
+       "on": false
+      },
+      {
+       "id": "BigSchoolStudent",
+       "field": "BigSchoolStudentIsOn",
+       "on": false
+      },
+      {
+       "id": "EmptyBuilding",
+       "field": "EmptyBuildingIsOn",
+       "on": false
+      },
+      {
+       "id": "HasNoHomeStated",
+       "field": "HasNoHomeStatedIsOn",
+       "on": false
+      },
+      {
+       "id": "NotAParent",
+       "field": "NotAParentIsOn",
+       "on": false
+      },
+      {
+       "id": "ChildAtHome",
+       "field": "ChildAtHomeIsOn",
+       "on": false
+      }
+     ],
+     "settings": []
+    },
+    "data": {
+     "type": "Town",
+     "people": [
+      {
+       "id": "BigWheel",
+       "label": "Big Wheel",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8E%A1%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8E%A1%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+       "id": "Comet",
+       "label": "The Comet",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8E%A2%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8E%A2%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+       "id": "DotsDogs",
+       "label": "Dot's Dogs",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8C%AD%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8C%AD%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+       "id": "BigWheelBoard",
+       "label": "Big Wheel's height board",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%93%8F%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%93%8F%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+       "id": "CometBoard",
+       "label": "The Comet's height board",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%93%8F%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%93%8F%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+       "id": "TheFairground",
+       "label": "The fairground",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8E%AA%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8E%AA%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+       "id": "Nora",
+       "label": "Nora",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Blong%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%238a5a2b%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23e9b996%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%23d94f70%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f6e7db%22%2F%3E%3Cpath%20d%3D%22M13.5%2027%20Q11.5%2051%2018.5%2055%20L45.5%2055%20Q52.5%2051%2050.5%2027%20Z%22%20fill%3D%22%238a5a2b%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%23d94f70%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23e9b996%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23e9b996%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23e9b996%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23e9b996%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%238a5a2b%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+      },
+      {
+       "id": "Theo",
+       "label": "Theo",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bshort%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%232b1d14%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23c98e63%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%232f7fd6%26quot%3B%2C%26quot%3Bglasses%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23dff0ee%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%232f7fd6%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23c98e63%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23c98e63%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23c98e63%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23c98e63%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%232b2b33%22%20stroke-width%3D%221.3%22%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Cpath%20d%3D%22M30.1%2030%20h3.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+      },
+      {
+       "id": "Ivy",
+       "label": "Ivy",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Bchild%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbraids%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%23d8552b%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%23f0b429%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23efe2f4%22%2F%3E%3Cpath%20d%3D%22M13%2029%20Q11%2053%2018%2057%20L46%2057%20Q53%2053%2051%2029%20Z%22%20fill%3D%22%23d8552b%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2053%2026%2050%20L38%2050%20Q56%2053%2058%2064%20Z%22%20fill%3D%22%23f0b429%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2243%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2231%22%20r%3D%2217%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15%2028%20Q15%2011%2032%2012%20Q49%2011%2049%2028%20Q45%2020%2032%2020%20Q19%2020%2015%2028%20Z%22%20fill%3D%22%23d8552b%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2245%22%20r%3D%223.4%22%20fill%3D%22%23d8552b%22%2F%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2245%22%20r%3D%223.4%22%20fill%3D%22%23d8552b%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M27%2040%20Q32%2044.5%2037%2040%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+      },
+      {
+       "id": "Max",
+       "label": "Max",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Bchild%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bcurly%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%231b1b1f%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%238d5a3b%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%237a5bd6%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23f6e7db%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2053%2026%2050%20L38%2050%20Q56%2053%2058%2064%20Z%22%20fill%3D%22%237a5bd6%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2243%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%238d5a3b%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%238d5a3b%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%238d5a3b%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2231%22%20r%3D%2217%22%20fill%3D%22%238d5a3b%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2218%22%20r%3D%226.5%22%20fill%3D%22%231b1b1f%22%2F%3E%3Ccircle%20cx%3D%2226%22%20cy%3D%2216%22%20r%3D%226.5%22%20fill%3D%22%231b1b1f%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2218%22%20r%3D%226.5%22%20fill%3D%22%231b1b1f%22%2F%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2216%22%20r%3D%226.5%22%20fill%3D%22%231b1b1f%22%2F%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%2218%22%20r%3D%226.5%22%20fill%3D%22%231b1b1f%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2226%22%20r%3D%225%22%20fill%3D%22%231b1b1f%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2226%22%20r%3D%225%22%20fill%3D%22%231b1b1f%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2232%22%20r%3D%222.4%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2238%22%20r%3D%222.6%22%20fill%3D%22%23f08a8a%22%20opacity%3D%22.45%22%2F%3E%3Cpath%20d%3D%22M27%2040%20Q32%2044.5%2037%2040%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"
+      },
+      {
+       "id": "Gran",
+       "label": "Gran",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Belder%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bbun%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23f2c7a5%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%232fb5b0%26quot%3B%2C%26quot%3Bglasses%26quot%3B%3Atrue%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23dff0ee%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2210.5%22%20r%3D%226%22%20fill%3D%22%23c9c9cf%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%232fb5b0%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23f2c7a5%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%23c9c9cf%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M21%2024.5%20h8%20M35%2024.5%20h8%22%20stroke%3D%22%23c9c9cf%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M22%2034.5%20q2%201.4%204%200%20M38%2034.5%20q2%201.4%204%200%22%20stroke%3D%22%2300000033%22%20stroke-width%3D%221%22%20fill%3D%22none%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%232b2b33%22%20stroke-width%3D%221.3%22%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%224.6%22%2F%3E%3Cpath%20d%3D%22M30.1%2030%20h3.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"
+      }
+     ],
+     "facts": 40,
+     "concluded": 11,
+     "kinds": [
+      {
+       "id": "isParentOf",
+       "label": "is parent of",
+       "count": 2
+      },
+      {
+       "id": "isSpouseOf",
+       "label": "is spouse of",
+       "count": 1
+      },
+      {
+       "id": "isA",
+       "label": "is a",
+       "count": 6
+      },
+      {
+       "id": "isSiblingOf",
+       "label": "is sibling of",
+       "count": 1
+      },
+      {
+       "id": "hasRidden",
+       "label": "has ridden",
+       "count": 1
+      },
+      {
+       "id": "boughtFrom",
+       "label": "bought from",
+       "count": 2
+      },
+      {
+       "id": "isWith",
+       "label": "is with",
+       "count": 1
+      },
+      {
+       "id": "hasAttraction",
+       "label": "has the attraction",
+       "count": 3
+      },
+      {
+       "id": "hasCustomer",
+       "label": "has the customer",
+       "count": 5
+      },
+      {
+       "id": "hasBoard",
+       "label": "has the height board",
+       "count": 2
+      },
+      {
+       "id": "minHeight",
+       "label": "minimum height (cm)",
+       "count": 2
+      },
+      {
+       "id": "inForceFrom",
+       "label": "in force from",
+       "count": 2
+      },
+      {
+       "id": "qualifySeconds",
+       "label": "height check takes (seconds)",
+       "count": 2
+      },
+      {
+       "id": "rideSeconds",
+       "label": "ride lasts (seconds)",
+       "count": 2
+      },
+      {
+       "id": "exitSeconds",
+       "label": "way out takes (seconds)",
+       "count": 2
+      },
+      {
+       "id": "heightCm",
+       "label": "height (cm)",
+       "count": 4
+      },
+      {
+       "id": "rideNumber",
+       "label": "number on the fair's map",
+       "count": 2
       }
      ]
     }
