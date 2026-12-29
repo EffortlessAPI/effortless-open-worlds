@@ -27,7 +27,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"MetaKey": "version-rule-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Rules\", \"Properties\", \"PropertyAxioms\", \"Vocabularies\", \"VocabularyLinks\", \"Graphs\"]", "Name": "version-rule-tables"},
       {"MetaKey": "version-view-fields", "ValueType": "array", "StringValue": null, "JsonValue": "[\"StreetFriendsPlayIsOn\", \"StreetJugglerIsOn\", \"StreetSiblingFightsIsOn\", \"StreetFavoriteColorIsOn\", \"StreetAddressIsOn\", \"StreetStudentCapIsOn\", \"StreetGoToSchoolIsOn\", \"StreetBigSchoolIsOn\", \"StreetSchoolBusIsOn\", \"StreetEmptySchoolIsOn\", \"StreetSpeed\", \"StreetNoteIsClosed\"]", "Name": "version-view-fields"},
       {"MetaKey": "version-view-meta", "ValueType": "array", "StringValue": null, "JsonValue": "[\"world-views\", \"world-picture\", \"world-grows-into\"]", "Name": "version-view-meta"},
-      {"MetaKey": "world-views", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Street\",\"Graph\",\"OntologyEditor\",\"OwlAndShacl\",\"PostgresTables\",\"Docs\",\"Excel\"]", "Name": "world-views"},
+      {"MetaKey": "world-views", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Street\",\"Validator\",\"Graph\",\"OntologyEditor\",\"OwlAndShacl\",\"PostgresTables\",\"Docs\",\"Excel\"]", "Name": "world-views"},
       {"MetaKey": "world-picture", "ValueType": "object", "StringValue": null, "JsonValue": null, "Name": "world-picture"},
       {"MetaKey": "world-grows-into", "ValueType": "array", "StringValue": null, "JsonValue": null, "Name": "world-grows-into"},
       {"MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "1", "JsonValue": null, "Name": "rulebook-version"},
@@ -3264,4 +3264,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ERBFields": "ERB field"
     }
   }
-}, stamp: "4cb35d878cda853c" };
+}, stamp: "b77060de9c99c507" };

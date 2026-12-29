@@ -27,7 +27,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"MetaKey": "version-rule-tables", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Rules\", \"Properties\", \"PropertyAxioms\", \"Vocabularies\", \"VocabularyLinks\", \"Graphs\"]", "Name": "version-rule-tables"},
       {"MetaKey": "version-view-fields", "ValueType": "array", "StringValue": null, "JsonValue": "[\"StreetFriendsPlayIsOn\", \"StreetJugglerIsOn\", \"StreetSiblingFightsIsOn\", \"StreetFavoriteColorIsOn\", \"StreetAddressIsOn\", \"StreetStudentCapIsOn\", \"StreetGoToSchoolIsOn\", \"StreetBigSchoolIsOn\", \"StreetSchoolBusIsOn\", \"StreetEmptySchoolIsOn\", \"StreetSpeed\", \"StreetNoteIsClosed\"]", "Name": "version-view-fields"},
       {"MetaKey": "version-view-meta", "ValueType": "array", "StringValue": null, "JsonValue": "[\"world-views\", \"world-picture\", \"world-grows-into\"]", "Name": "version-view-meta"},
-      {"MetaKey": "world-views", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Street\",\"Graph\",\"OntologyEditor\",\"OwlAndShacl\",\"PostgresTables\",\"Docs\",\"Excel\"]", "Name": "world-views"},
+      {"MetaKey": "world-views", "ValueType": "array", "StringValue": null, "JsonValue": "[\"Street\",\"Validator\",\"Graph\",\"OntologyEditor\",\"OwlAndShacl\",\"PostgresTables\",\"Docs\",\"Excel\"]", "Name": "world-views"},
       {"MetaKey": "world-picture", "ValueType": "object", "StringValue": null, "JsonValue": null, "Name": "world-picture"},
       {"MetaKey": "world-grows-into", "ValueType": "array", "StringValue": null, "JsonValue": null, "Name": "world-grows-into"},
       {"MetaKey": "rulebook-version", "ValueType": "number", "StringValue": "1", "JsonValue": null, "Name": "rulebook-version"},
@@ -7676,9 +7676,13 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       {"WorldTextId": "validator-mark-engines-formula", "Text": "The engines alone vouch for this one: each of them gives the same cell. It is a value a formula works out, and OWL 2 DL has no formulas.", "Name": "validator-mark-engines-formula"},
       {"WorldTextId": "validator-mark-engines-no-answer", "Text": "The engines alone vouch for this one: each of them gives the same cell. HermiT gave no answer about this world as it stands.", "Name": "validator-mark-engines-no-answer"},
       {"WorldTextId": "validator-mark-hermit-only", "Text": "HermiT concludes this, and this world does not. It is not counted.", "Name": "validator-mark-hermit-only"},
-      {"WorldTextId": "validator-mark-difference-hermit", "Text": "A difference: this world holds it, and HermiT does not.", "Name": "validator-mark-difference-hermit"},
-      {"WorldTextId": "validator-mark-difference-engines", "Text": "A difference between the engines: {values}", "Name": "validator-mark-difference-engines"},
-      {"WorldTextId": "validator-mark-difference-reasoner", "Text": "A difference: HermiT concludes it, and this world does not.", "Name": "validator-mark-difference-reasoner"},
+      {"WorldTextId": "validator-detail-none", "Text": "nothing", "Name": "validator-detail-none"},
+      {"WorldTextId": "validator-detail-no-say", "Text": "no answer: HermiT does not work out a value", "Name": "validator-detail-no-say"},
+      {"WorldTextId": "validator-detail-not-asked", "Text": "no answer: HermiT was not heard", "Name": "validator-detail-not-asked"},
+      {"WorldTextId": "validator-mark-engines-beyond-owl", "Text": "Extra: the world works this out from its own formulas, lookups and aggregations, which OWL cannot state, and every engine agrees. HermiT worked out {hermit} for {subject} {property}.", "Name": "validator-mark-engines-beyond-owl"},
+      {"WorldTextId": "validator-mark-difference-hermit", "Text": "A difference: this world holds it, and HermiT does not. {subject} {property}: the world has {world}; HermiT worked out {hermit}.", "Name": "validator-mark-difference-hermit"},
+      {"WorldTextId": "validator-mark-difference-engines", "Text": "A difference between the engines, each with the value it produced: {values}. HermiT worked out {hermit}.", "Name": "validator-mark-difference-engines"},
+      {"WorldTextId": "validator-mark-difference-reasoner", "Text": "A difference: HermiT concludes it, and this world does not. {subject} {property}: HermiT worked out {hermit}; the world has {world}.", "Name": "validator-mark-difference-reasoner"},
       {"WorldTextId": "validator-mark-nobody", "Text": "Nobody else could be asked about this one: it is this engine’s word alone.", "Name": "validator-mark-nobody"},
       {"WorldTextId": "validator-mark-pending", "Text": "Being checked", "Name": "validator-mark-pending"},
       {"WorldTextId": "validator-mark-open", "Text": "Not known: nothing says so, and nothing says otherwise.", "Name": "validator-mark-open"},
@@ -96516,4 +96520,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "d1627872709b8435" };
+}, stamp: "619984eade28bb24" };

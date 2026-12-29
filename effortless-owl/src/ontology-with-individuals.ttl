@@ -67701,20 +67701,40 @@ effortless-open-worlds:validator-mark-hermit-only a owl:NamedIndividual , effort
     effortless-open-worlds:worldTextId "validator-mark-hermit-only" ;
     effortless-open-worlds:text "HermiT concludes this, and this world does not. It is not counted." .
 
+effortless-open-worlds:validator-detail-none a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-detail-none" ;
+    effortless-open-worlds:worldTextId "validator-detail-none" ;
+    effortless-open-worlds:text "nothing" .
+
+effortless-open-worlds:validator-detail-no-say a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-detail-no-say" ;
+    effortless-open-worlds:worldTextId "validator-detail-no-say" ;
+    effortless-open-worlds:text "no answer: HermiT does not work out a value" .
+
+effortless-open-worlds:validator-detail-not-asked a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-detail-not-asked" ;
+    effortless-open-worlds:worldTextId "validator-detail-not-asked" ;
+    effortless-open-worlds:text "no answer: HermiT was not heard" .
+
+effortless-open-worlds:validator-mark-engines-beyond-owl a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "validator-mark-engines-beyond-owl" ;
+    effortless-open-worlds:worldTextId "validator-mark-engines-beyond-owl" ;
+    effortless-open-worlds:text "Extra: the world works this out from its own formulas, lookups and aggregations, which OWL cannot state, and every engine agrees. HermiT worked out {hermit} for {subject} {property}." .
+
 effortless-open-worlds:validator-mark-difference-hermit a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-mark-difference-hermit" ;
     effortless-open-worlds:worldTextId "validator-mark-difference-hermit" ;
-    effortless-open-worlds:text "A difference: this world holds it, and HermiT does not." .
+    effortless-open-worlds:text "A difference: this world holds it, and HermiT does not. {subject} {property}: the world has {world}; HermiT worked out {hermit}." .
 
 effortless-open-worlds:validator-mark-difference-engines a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-mark-difference-engines" ;
     effortless-open-worlds:worldTextId "validator-mark-difference-engines" ;
-    effortless-open-worlds:text "A difference between the engines: {values}" .
+    effortless-open-worlds:text "A difference between the engines, each with the value it produced: {values}. HermiT worked out {hermit}." .
 
 effortless-open-worlds:validator-mark-difference-reasoner a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-mark-difference-reasoner" ;
     effortless-open-worlds:worldTextId "validator-mark-difference-reasoner" ;
-    effortless-open-worlds:text "A difference: HermiT concludes it, and this world does not." .
+    effortless-open-worlds:text "A difference: HermiT concludes it, and this world does not. {subject} {property}: HermiT worked out {hermit}; the world has {world}." .
 
 effortless-open-worlds:validator-mark-nobody a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "validator-mark-nobody" ;

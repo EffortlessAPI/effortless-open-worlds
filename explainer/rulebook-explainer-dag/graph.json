@@ -145,7 +145,7 @@
         "MetaKey": "world-views",
         "ValueType": "array",
         "StringValue": null,
-        "JsonValue": "[\"Street\",\"Graph\",\"OntologyEditor\",\"OwlAndShacl\",\"PostgresTables\",\"Docs\",\"Excel\"]",
+        "JsonValue": "[\"Street\",\"Validator\",\"Graph\",\"OntologyEditor\",\"OwlAndShacl\",\"PostgresTables\",\"Docs\",\"Excel\"]",
         "Name": "world-views"
       },
       {
@@ -303096,18 +303096,38 @@
         "Name": "validator-mark-hermit-only"
       },
       {
+        "WorldTextId": "validator-detail-none",
+        "Text": "nothing",
+        "Name": "validator-detail-none"
+      },
+      {
+        "WorldTextId": "validator-detail-no-say",
+        "Text": "no answer: HermiT does not work out a value",
+        "Name": "validator-detail-no-say"
+      },
+      {
+        "WorldTextId": "validator-detail-not-asked",
+        "Text": "no answer: HermiT was not heard",
+        "Name": "validator-detail-not-asked"
+      },
+      {
+        "WorldTextId": "validator-mark-engines-beyond-owl",
+        "Text": "Extra: the world works this out from its own formulas, lookups and aggregations, which OWL cannot state, and every engine agrees. HermiT worked out {hermit} for {subject} {property}.",
+        "Name": "validator-mark-engines-beyond-owl"
+      },
+      {
         "WorldTextId": "validator-mark-difference-hermit",
-        "Text": "A difference: this world holds it, and HermiT does not.",
+        "Text": "A difference: this world holds it, and HermiT does not. {subject} {property}: the world has {world}; HermiT worked out {hermit}.",
         "Name": "validator-mark-difference-hermit"
       },
       {
         "WorldTextId": "validator-mark-difference-engines",
-        "Text": "A difference between the engines: {values}",
+        "Text": "A difference between the engines, each with the value it produced: {values}. HermiT worked out {hermit}.",
         "Name": "validator-mark-difference-engines"
       },
       {
         "WorldTextId": "validator-mark-difference-reasoner",
-        "Text": "A difference: HermiT concludes it, and this world does not.",
+        "Text": "A difference: HermiT concludes it, and this world does not. {subject} {property}: HermiT worked out {hermit}; the world has {world}.",
         "Name": "validator-mark-difference-reasoner"
       },
       {

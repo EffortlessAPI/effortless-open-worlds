@@ -21289,13 +21289,25 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('validator-mark-hermit-only', 'HermiT concludes this, and this world does not. It is not counted.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('validator-mark-difference-hermit', 'A difference: this world holds it, and HermiT does not.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('validator-detail-none', 'nothing') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('validator-mark-difference-engines', 'A difference between the engines: {values}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('validator-detail-no-say', 'no answer: HermiT does not work out a value') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('validator-mark-difference-reasoner', 'A difference: HermiT concludes it, and this world does not.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('validator-detail-not-asked', 'no answer: HermiT was not heard') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('validator-mark-engines-beyond-owl', 'Extra: the world works this out from its own formulas, lookups and aggregations, which OWL cannot state, and every engine agrees. HermiT worked out {hermit} for {subject} {property}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('validator-mark-difference-hermit', 'A difference: this world holds it, and HermiT does not. {subject} {property}: the world has {world}; HermiT worked out {hermit}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('validator-mark-difference-engines', 'A difference between the engines, each with the value it produced: {values}. HermiT worked out {hermit}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('validator-mark-difference-reasoner', 'A difference: HermiT concludes it, and this world does not. {subject} {property}: HermiT worked out {hermit}; the world has {world}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('validator-mark-nobody', 'Nobody else could be asked about this one: it is this engine’s word alone.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
