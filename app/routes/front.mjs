@@ -143,12 +143,18 @@ async function stopEngine(copy) {
 // `settings` is true, and its view (how the street is shown: version-view-fields) only when `view` is true; `facts: false` takes no facts at all (only
 // the rules or the view asked for). Saved, it is the next house of the world dropped on.
 const listOf = (x) => (Array.isArray(x) ? new Set(x.map(String)) : null);
-function factsTaken(rows, take) {
+// The world a house is dropped on keeps its own classes: the kinds of fact it keeps name them (a property's domain and range), and without them every page of the
+// world failed (KeyError: 'Turn', the Linden family dropped on a Fair, owner, 2026-12-30). The classes the dropped facts stand in that it lacks come with them.
+function classesKept(taken, base) {
+  const mine = base.Things.filter((t) => t.Kind === 'class'), have = new Set(mine.map((t) => t.ThingId));
+  return [...mine, ...taken.filter((t) => t.Kind === 'class' && !have.has(t.ThingId)), ...taken.filter((t) => t.Kind !== 'class')];
+}
+function factsTaken(rows, take, base) {
   const people = listOf(take?.people), kinds = listOf(take?.kinds);
   const gone = new Set(people ? rows.Things.filter((t) => t.Kind === 'individual' && !people.has(t.ThingId)).map((t) => t.ThingId) : []);
   const out = {};
   for (const [name, data] of Object.entries(partTables('data', rows))) out[name] = { data };
-  out.Things = { data: rows.Things.filter((t) => !gone.has(t.ThingId)) };
+  out.Things = { data: classesKept(rows.Things.filter((t) => !gone.has(t.ThingId)), base) };
   out.Statements = { data: rows.Statements.filter((r) => !gone.has(r.Subject) && !gone.has(r.ObjectThing)).map((r) => (kinds && r.IsStated && !kinds.has(r.Property) ? { ...r, IsStated: false } : r)) };
   return out;
 }
@@ -362,7 +368,7 @@ app.post('/api/houses/open', route(async (req) => {
       if (from) {
         const theirs = fullRows(await people.rowsOf(from.key));
         const base = fullRows(await people.rowsOf(facts.key)), take = req.body.take;
-        const taken = take?.facts === false ? null : factsTaken(theirs, take);
+        const taken = take?.facts === false ? null : factsTaken(theirs, take, base);
         changes = { ...(taken ?? {}), ...(taken ? kindsBrought(taken, theirs, base) : {}), ...(take?.settings === true ? partChanges('rules', theirs, base) : {}), ...(take?.view === true ? partChanges('view', theirs, base) : {}) };
       } else if (rules) {
         changes = partChanges('rules', fullRows(await people.rowsOf(rules.key)), fullRows(await people.rowsOf(facts.key)));

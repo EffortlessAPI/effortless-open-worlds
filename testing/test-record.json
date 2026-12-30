@@ -1057,6 +1057,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/house-drop-keeps-the-classes.test.mjs": {
+   "green": true,
+   "seconds": 31,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/house-numbers.test.mjs": {
    "green": true,
    "seconds": 3,
