@@ -83,7 +83,7 @@ test('The Linden Family: four generations, couples side by side, each child unde
     const [finnX, gusX] = [await xOf('Finn'), await xOf('Gus')];
     for (const d of litBars) { const m = /M([\d.]+) [\d.]+H([\d.]+)/.exec(d); assert.ok(m, d); assert.ok(Math.max(+m[1], +m[2]) < Math.min(finnX, gusX) - 10, `a lit bar (${d}) stops short of Finn (${finnX}) and Gus (${gusX})`); }
     assert.equal(await page.run('document.querySelectorAll(".kin-line.drop.lit").length'), 3, 'a lit drop for each of Hugo, Ella and Carla, and none for Finn or Gus');
-    assert.match(await page.run('document.getElementById("lineage").textContent'), /Hugo.*Ada.*Bruno.*Carla.*Desmond.*Ella/);
+    assert.match(await page.run('document.getElementById("lineage").textContent'), /Hugo.*Aida.*Bruno.*Carla.*Desmond.*Ella/);
     // Hover draws the links among those drawn (the shared LinksOnHover widget): Hugo's mother, stated; an ancestor, concluded.
     await page.run('window.familyTree.point("Hugo")');
     const related = await page.run('window.familyTree.related()');

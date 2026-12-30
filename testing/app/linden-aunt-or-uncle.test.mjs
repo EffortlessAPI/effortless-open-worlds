@@ -40,3 +40,12 @@ test('Finn is Hugo\'s aunt or uncle through Ella; Gus is once the family states 
     }
   } finally { app.stop(); }
 });
+
+// Hugo's great grandmother is spelled Aida on every page and in every line the world says (owner, 2026-12-30: "It's AIDa - not ada"); her id stays Ada,
+// which the world's facts, the tests and the films pinned before this date name her by.
+test('the Linden grandmother is Aida in the world\'s words, and Ada only as her id', () => {
+  const world = JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds', 'linden-family.world.json'), 'utf8'));
+  const her = world.individuals.find((i) => i.id === 'Ada');
+  assert.equal(her.label, 'Aida');
+  assert.equal(her.name, 'Aida Linden');
+});

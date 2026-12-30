@@ -29,7 +29,7 @@
     { "id": "chain:isAuntOrUncleOf", "kind": "chain", "property": "isAuntOrUncleOf", "first": "isSiblingOf", "second": "isParentOf" }
   ],
   "individuals": [
-    { "id": "Ada", "label": "Ada", "name": "Ada Linden", "portrait": { "face": { "age": "elder", "hair": "bun", "hairColor": "#d9d9d9", "skin": "#f2c7a5", "shirt": "#8a4f9e", "glasses": true } } },
+    { "id": "Ada", "label": "Aida", "name": "Aida Linden", "portrait": { "face": { "age": "elder", "hair": "bun", "hairColor": "#d9d9d9", "skin": "#f2c7a5", "shirt": "#8a4f9e", "glasses": true } } },
     { "id": "Bruno", "label": "Bruno", "name": "Bruno Linden", "portrait": { "face": { "age": "elder", "hair": "bald", "skin": "#e8b48f", "shirt": "#3f6e9e", "beard": true } } },
     { "id": "Carla", "label": "Carla", "name": "Carla Kerr", "portrait": { "face": { "age": "adult", "hair": "curly", "hairColor": "#5a3a22", "skin": "#f2c7a5", "shirt": "#d9534f" } } },
     { "id": "Desmond", "label": "Desmond", "name": "Desmond Kerr", "portrait": { "face": { "age": "adult", "hair": "short", "hairColor": "#1c1c1c", "skin": "#8d5a3b", "shirt": "#4f8a5a", "glasses": true } } },

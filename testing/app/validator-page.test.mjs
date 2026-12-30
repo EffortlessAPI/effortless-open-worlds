@@ -220,7 +220,7 @@ test('going to somebody by a part of the name, a name nobody has, a class picked
     await page.size(1920, 1080);
     // it opens on the thing the server opens on, and says why (it was an almost empty page with one line of error)
     await page.until(`window.validator?.thing() === 'Ada' && window.validator.checked()`, 'the walk begins at Ada');
-    assert.equal(await page.run(`document.getElementById('message').textContent`), 'Person is a class of this world, and the validator shows the world from one of its things. Here is Ada; anybody else is along the foot.');
+    assert.equal(await page.run(`document.getElementById('message').textContent`), 'Person is a class of this world, and the validator shows the world from one of its things. Here is Aida; anybody else is along the foot.');
     assert.ok(!(await page.run(`document.getElementById('message').classList.contains('bad')`)), 'said as a note, not as a failure');
     assert.equal(new URLSearchParams(await page.run(`location.search`)).get('thing'), 'Ada', 'the address names the thing shown');
     // a name nobody has is said (nothing happened, and nothing was said)
