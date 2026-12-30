@@ -29,9 +29,17 @@ const whoIs = (req) => {
 const FILE_TEMPLATE = 'file';            // the rulebook file's version 1 (the default world, by construction: tools/lay-world.mjs)
 const housePictures = new Map();          // a version's picture, by what the version says (GET /api/home)
 // A world of a person's own, begun from a template's rows as its version 1.
+// The worlds made and not opened yet. A world whose clock runs begins at the time it says when it is first OPENED: a person's engine may take a minute to
+// start after the world is made, and what they came to see (a ride of thirty seconds) would be over (owner, 2026-12-29).
+const unopened = new Set();
+function startClock(rulebook) {
+  for (const g of rulebook.Graphs?.data ?? []) if (g.ClockIsRunning === true && g.ClockInstant) g.ClockSetAt = new Date(Math.floor(Date.now() / 1000) * 1000).toISOString();
+  return rulebook;
+}
 async function newWorld(who, { rows, label, from, name, engine }) {
   const world = await people.createWorld({ person: who.id, label, startedFrom: from });
   await people.record({ world, name, hash: contentHash(ws.hub, fullRows(rows)), baseNumber: null, engine: engine ?? engines.defaultId(), rows: fullRows(rows) });
+  unopened.add(world);
   return world;
 }
 // Somebody who has no world yet is given one (owner, 2026-12-14: "they start with one starter world, and a 1st version of it"). One at a time for a person.
@@ -350,7 +358,8 @@ app.post('/api/houses/open', route(async (req) => {
       const after = Math.max(facts.number, ...(await people.housesOf(who.id)).filter((h) => h.world === facts.world).map((h) => h.number));
       // (a copy is handed the platform's catalog as it is now; one that cannot be read is handed as the error it is, which its visualizers then say)
       const catalog = copy === SITE ? undefined : await savedCatalog().catch((e) => ({ error: e.message }));
-      await ops.lay({ world, changes, engine, number: facts.number, after, catalog, of: { world: facts.world, at: facts.number, numbers: { [facts.number]: facts.number }, engine } });
+      await ops.lay({ world: unopened.has(facts.world) ? startClock(world) : world, changes, engine, number: facts.number, after, catalog, of: { world: facts.world, at: facts.number, numbers: { [facts.number]: facts.number }, engine } });
+      unopened.delete(facts.world);
       if (!rules && !from) copy.parked.delete(parkKey(facts.world, facts.number));
     });
   } catch (e) { throw new Error(fill(explainer.text('home-open-failed'), { reason: e.message })); }

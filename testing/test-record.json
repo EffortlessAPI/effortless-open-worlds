@@ -835,7 +835,7 @@
   },
   "testing/app/front.test.mjs": {
    "green": true,
-   "seconds": 99,
+   "seconds": 135,
    "pass": 10,
    "fail": 0,
    "skipped": 0
@@ -1208,6 +1208,13 @@
    "green": true,
    "seconds": 7,
    "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/new-world-clock-starts-when-opened.test.mjs": {
+   "green": true,
+   "seconds": 14,
+   "pass": 1,
    "fail": 0,
    "skipped": 0
   },
