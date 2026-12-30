@@ -246,7 +246,7 @@ function drawRide(r, s) {
   for (let x = s.x + 46; x <= s.x + s.w - 6; x += 24) mk('rect', { x: x - 2, y: FLOOR + 8, width: 4, height: 28, rx: 1.5, fill: '#fff', stroke: '#b7c0c8', 'stroke-width': 0.8 }, fence);
   plate(g, s.x + s.w / 2, FLOOR + 22, r.label);
   pencil(g, { x: s.x + s.w - 16, y: FLOOR - 4, label: r.label, open: (el) => Card.show(r.id, el) });
-  if (r.minHeight || r.maxHeight || r.boards.length) boardSteps(r, heightBoard(g, s.x + 24, r.minHeight, r.maxHeight));
+  if (r.minHeight || r.maxHeight || r.boards.length) boardSteps(r, heightBoard(layers.front, s.x + 24, r.minHeight, r.maxHeight));      // (in front of the ride's cars as they run through its station, like its lamp and its signs: owner, 2026-12-29, "the cars appear to be on the wrong z-index")
   // the lamp and the measuring bar of the height check, beside the board (paintChecks lights them)
   const lamp = mk('g', { class: 'check-lamp', 'data-check': r.id, 'data-state': 'idle' }, layers.front);
   mk('rect', { class: 'check-bar', x: s.x + 34, y: QUEUE_Y - 120, width: 34, height: 4, rx: 2 }, lamp);
@@ -843,12 +843,14 @@ function wire(id, t) {
   t.g.addEventListener('pointerdown', (e) => startDrag(id, t, e));
 }
 // The rides and the stands are pointed at and opened too.
-svg.addEventListener('pointerover', (e) => { if (drag) return; const el = e.target.closest?.('.ride, .vendor'); if (el && Pick.hovered() !== el.dataset.thing) point(el.dataset.thing); });
-svg.addEventListener('pointerout', (e) => { if (drag) return; const el = e.target.closest?.('.ride, .vendor'); if (el && !el.contains(e.relatedTarget)) point(null); });
+// (a ride is also its height board, which stands in front of the ride's cars and so is not inside it)
+const rideOrStand = (target) => target.closest?.('.ride, .vendor') ?? (target.closest?.('.height-board[data-board]') ? svg.querySelector(`.ride[data-ride="${CSS.escape(target.closest('.height-board').dataset.board)}"]`) : null);
+svg.addEventListener('pointerover', (e) => { if (drag) return; const el = rideOrStand(e.target); if (el && Pick.hovered() !== el.dataset.thing) point(el.dataset.thing); });
+svg.addEventListener('pointerout', (e) => { if (drag) return; const el = rideOrStand(e.target); if (el && !el.contains(e.relatedTarget) && !e.relatedTarget?.closest?.('.height-board')) point(null); });
 // (a press on a person is held by the scene until it ends, so the click after it is the scene's own: that press picked, or was a drag)
 svg.addEventListener('click', (e) => {
   if (e.target === svg || e.target.closest?.('.pencil, .person')) return;
-  const el = e.target.closest?.('.ride, .vendor');
+  const el = rideOrStand(e.target);
   if (el) { pick(el.dataset.thing); if (el.matches('.ride')) zoom(el.dataset.thing); } else if (Pick.picked()) pick(null);
 });
 

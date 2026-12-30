@@ -497,6 +497,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/fair-cars-pass-behind-the-board.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/fair-clock-starts-at-the-world-s-time.test.mjs": {
    "green": true,
    "seconds": 1,
