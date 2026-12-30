@@ -153,7 +153,7 @@
     { "id": "DotsDogs", "label": "Dot's Dogs", "name": "Dot's Dogs", "portrait": { "emoji": "🌭" }},
     { "id": "BigWheelBoard", "label": "Big Wheel's height board", "name": "The Big Wheel's height board", "portrait": {"emoji": "📏"} },
     { "id": "CometBoard", "label": "The Comet's height board", "name": "The Comet's height board", "portrait": {"emoji": "📏"} },
-    { "id": "TheFairground", "label": "The fairground", "name": "The fairground", "portrait": { "emoji": "🎪" }},
+    { "id": "TheFairground", "label": "Starter Fair", "name": "Starter Fair", "portrait": { "emoji": "🎪" }},
     { "id": "Nora", "label": "Nora", "name": "Nora Quill", "portrait": { "face": { "age": "adult", "hair": "long", "hairColor": "#8a5a2b", "skin": "#e9b996", "shirt": "#d94f70" }}},
     { "id": "Theo", "label": "Theo", "name": "Theo Quill", "portrait": { "face": { "age": "adult", "hair": "short", "hairColor": "#2b1d14", "skin": "#c98e63", "shirt": "#2f7fd6", "glasses": true }}},
     { "id": "Ivy", "label": "Ivy", "name": "Ivy Quill", "portrait": { "face": { "age": "child", "hair": "braids", "hairColor": "#d8552b", "skin": "#f2c7a5", "shirt": "#f0b429" }}},

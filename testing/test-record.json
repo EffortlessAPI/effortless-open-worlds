@@ -532,6 +532,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/fair-gate-names-the-fair.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/fair-grass-people-chill.test.mjs": {
    "green": true,
    "seconds": 20,

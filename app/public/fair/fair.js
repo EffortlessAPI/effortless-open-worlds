@@ -210,7 +210,9 @@ function drawArch() {
   const g = mk('g', { class: 'arch' }, layers.front), x0 = 26, x1 = 20 + ARCH_W, cx = (x0 + x1) / 2;
   for (const x of [x0, x1 - 18]) { mk('rect', { x, y: FLOOR - 190, width: 18, height: 220, fill: 'url(#stripe-post)', stroke: '#9b1f3a', 'stroke-width': 1.5 }, g); mk('circle', { cx: x + 9, cy: FLOOR - 196, r: 9, fill: '#ffd23f', stroke: '#9b1f3a', 'stroke-width': 1.5 }, g); }
   mk('path', { d: `M${x0 - 6} ${FLOOR - 150}Q${cx} ${FLOOR - 250} ${x1 + 6} ${FLOOR - 150}L${x1 + 6} ${FLOOR - 112}Q${cx} ${FLOOR - 212} ${x0 - 6} ${FLOOR - 112}Z`, fill: '#3b7fd9', stroke: '#1c2a5a', 'stroke-width': 2.5 }, g);
-  const label = String(view.world?.Label ?? '').toUpperCase();
+  // (the name on the gate is the fair's own, the fairground the world holds, which is the first thing a fair needs: owner, 2026-12-29, of a gate that said the world's
+  // name, "Bobby's Fair", over a fair with nothing in it. A world with no fairground has a gate with no name.)
+  const label = String(plan?.gate ?? '').toUpperCase();
   defs.querySelector('#arch-curve')?.remove();
   mk('path', { id: 'arch-curve', d: `M${x0 + 4} ${FLOOR - 128}Q${cx} ${FLOOR - 224} ${x1 - 4} ${FLOOR - 128}`, fill: 'none' }, defs);
   const t = mk('text', { class: 'arch-words', style: `font-size:${Math.max(12, Math.min(24, 300 / Math.max(1, label.length))).toFixed(1)}px` }, g);
@@ -1086,8 +1088,9 @@ async function look() {
   Bar.lookAgain();                                   // (the world changed: the bar's counts and who could join with it)
   notesInto(document.querySelector('main'), view, { words, onPick: (id) => Pick.pick(id) });      // (what the world holds, in words, under the picture: widgets/notes.js)
   const drawn = (q) => [q.rides.map((r) => [r.id, r.kind, r.label, r.minHeight, r.maxHeight, r.boards.length, r.rideSeconds, r.busy, r.tooShort, r.tooTall, r.noTime]), q.vendors.map((v) => [v.id, v.kind, v.label])];
-  const relayout = !plan || JSON.stringify([...drawn(p), view.world?.Label]) !== JSON.stringify([...drawn(plan), plan.world]);
-  seen = key; plan = p; plan.world = view.world?.Label;
+  const gateOf = (q) => (q.park ? labelOf(q.park) : '');
+  const relayout = !plan || JSON.stringify([...drawn(p), gateOf(p)]) !== JSON.stringify([...drawn(plan), plan.gate]);
+  seen = key; plan = p; plan.world = view.world?.Label; plan.gate = gateOf(p);
   $('title').textContent = words('fair-title');
   $('lede').textContent = words('fair-lede');
   document.title = `${words('fair-title')}: ${view.world?.Label ?? ''}`;
