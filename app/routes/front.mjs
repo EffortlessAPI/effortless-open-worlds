@@ -152,6 +152,18 @@ function factsTaken(rows, take) {
   out.Statements = { data: rows.Statements.filter((r) => !gone.has(r.Subject) && !gone.has(r.ObjectThing)).map((r) => (kinds && r.IsStated && !kinds.has(r.Property) ? { ...r, IsStated: false } : r)) };
   return out;
 }
+// A house dropped on another fills in the gaps (owner, 2026-12-30, ASCII Town dropped on a Fair: "I should be able to drop any world onto any other world, and it
+// should just fill in the gaps"): a kind of fact the dropped house states and the house dropped on has no row for (borrows from, works at) comes with the facts,
+// as a kind of fact of the world it lands in, after that world's own; the rules of the house dropped on stand as they are. Without it the facts had no property to
+// stand on and the whole drop was refused (testing/app/house-drop-fills-gaps.test.mjs).
+function kindsBrought(taken, theirs, base) {
+  const have = new Set(base.Properties.map((p) => p.PropertyId));
+  const wanted = new Set(taken.Statements.data.filter((r) => r.IsStated && r.Property && !have.has(r.Property)).map((r) => r.Property));
+  const brought = theirs.Properties.filter((p) => wanted.has(p.PropertyId));
+  if (!brought.length) return {};
+  let last = Math.max(0, ...base.Properties.map((p) => Number(p.SortOrder) || 0));
+  return { Properties: { data: [...base.Properties, ...brought.map((p) => ({ ...p, IsOutOfOntology: false, SortOrder: ++last }))] } };
+}
 // A part of another house's world as changes ({ table: { data } }), laid over the rows of the house it goes into.
 const partChanges = (part, theirs, base) => Object.fromEntries(Object.entries(partTables(part, theirs, base)).map(([name, data]) => [name, { data }]));
 
@@ -350,7 +362,8 @@ app.post('/api/houses/open', route(async (req) => {
       if (from) {
         const theirs = fullRows(await people.rowsOf(from.key));
         const base = fullRows(await people.rowsOf(facts.key)), take = req.body.take;
-        changes = { ...(take?.facts === false ? {} : factsTaken(theirs, take)), ...(take?.settings === true ? partChanges('rules', theirs, base) : {}), ...(take?.view === true ? partChanges('view', theirs, base) : {}) };
+        const taken = take?.facts === false ? null : factsTaken(theirs, take);
+        changes = { ...(taken ?? {}), ...(taken ? kindsBrought(taken, theirs, base) : {}), ...(take?.settings === true ? partChanges('rules', theirs, base) : {}), ...(take?.view === true ? partChanges('view', theirs, base) : {}) };
       } else if (rules) {
         changes = partChanges('rules', fullRows(await people.rowsOf(rules.key)), fullRows(await people.rowsOf(facts.key)));
       } else changes = copy.parked.get(parkKey(facts.world, facts.number)) ?? null;

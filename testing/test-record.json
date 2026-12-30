@@ -1050,6 +1050,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/house-drop-fills-gaps.test.mjs": {
+   "green": true,
+   "seconds": 17,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/house-numbers.test.mjs": {
    "green": true,
    "seconds": 3,
