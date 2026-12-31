@@ -1675,13 +1675,17 @@
   // date and time chooser at the box's time (the world's, UTC); what is chosen is written in the box at once, in the shape the box held (time-words.js
   // fromPicker), and stated as the box's value is, once, when the chooser is left or Enter is pressed in it. While it is open the card is not drawn again
   // (fillPop waits, as for a list), so the chooser stays open while the world's clock runs. card-moment-picker.test.mjs
-  const momentBox = (picker) => picker.closest('.person')?.querySelector(`input[data-value="${CSS.escape(picker.dataset.momentFor)}"]`);
+  const momentBox = (picker) => picker.closest('.moment-line')?.previousElementSibling;
+  // A pointer's press lands on the chooser itself, lying over the button (sdlaf.css), and the browser opens it: here it is only put at the box's time. The
+  // button is what the keyboard reaches, and asks for the chooser. card-moment-picker.test.mjs
+  const atBoxTime = (picker) => { const box = momentBox(picker); picker.value = TW.pickerValue(Number.isFinite(TW.instantMs(box?.value)) ? box.value : V.clock?.now); };
+  document.addEventListener('pointerdown', (e) => { if (e.target.matches?.('input[data-moment-for]')) atBoxTime(e.target); }, true);
   document.addEventListener('click', (e) => {
     const b = e.target.closest?.('button.moment-pick');
     if (!b) return;
     e.preventDefault(); e.stopPropagation();
-    const picker = b.parentElement.querySelector('input[data-moment-for]'), box = momentBox(picker);
-    picker.value = TW.pickerValue(Number.isFinite(TW.instantMs(box?.value)) ? box.value : V.clock?.now);
+    const picker = b.parentElement.querySelector('input[data-moment-for]');
+    atBoxTime(picker);
     picker.focus();
     try { picker.showPicker(); } catch { /* a browser that will not open it from here: the chooser has the caret, and its keys choose */ }
   }, true);
@@ -2075,20 +2079,31 @@
       if (!popWaiting) { popWaiting = true; using.addEventListener('blur', () => { popWaiting = false; setTimeout(fillPop, 0); }, { once: true }); }
       return;
     }
-    const controls = () => [...pop.querySelectorAll('select, input:not([type=checkbox]):not([type=hidden]), textarea')];
+    // (a moment's chooser is not one of them: it is filled from its box each time it is opened)
+    const controls = () => [...pop.querySelectorAll('select, input:not([type=checkbox]):not([type=hidden]):not([type=datetime-local]), textarea')];
+    // Which field a control is, whatever comes and goes around it. A card drawn again may hold its fields in another order (a line with something now said
+    // of it moves up), and until 2026-12-31 what was kept went back by place: a date set in one box appeared in others, the kind of fact picked landed in a
+    // number's box, and leaving it stated that. card-redraw-keeps-fields.test.mjs
+    const fieldOf = (el) => JSON.stringify([el.tagName, el.type, el.dataset.value, el.dataset.name, el.dataset.gives, el.dataset.formula, el.type === 'radio' ? el.value : null,
+      el.closest('form') ? Object.keys(el.closest('form').dataset) : null, el.dataset.value === undefined ? el.getAttribute('aria-label') : null]);
     // (only what the reader changed or is in is put back: a box left as it was drawn takes the world's value of now, not the one it showed before)
-    const kept = controls().map((el) => ({ value: el.value, checked: el.checked, focused: el === using, at: el === using && 'selectionStart' in el ? [el.selectionStart, el.selectionEnd] : null,
-      theirs: el === using || el.type === 'radio' || el.matches('select') || el.value !== el.defaultValue }));
+    const kept = controls().map((el) => ({ field: fieldOf(el), was: el.dataset.was, value: el.value, checked: el.checked, focused: el === using, at: el === using && 'selectionStart' in el ? [el.selectionStart, el.selectionEnd] : null,
+      // (a value's box is the reader's while it holds something not yet said; once said, it takes the world's spelling of it, or leaving it would say it again)
+      theirs: el.type === 'radio' || el.matches('select') || (el.dataset.value !== undefined ? el.value.trim() !== el.dataset.was : el === using || el.value !== el.defaultValue) }));
     const sameCard = pop.firstElementChild?.nextElementSibling?.dataset?.id === String(popped);
     drawingPop = true;      // (the field in use is taken out here, and the browser sends its change as it goes: nothing is stated by that, see stateValue)
     try { pop.innerHTML = html; } finally { drawingPop = false; }
     popDrawn = html;
     paintSaid(pop.querySelector('.card-said'));
-    if (sameCard) controls().forEach((el, i) => {
-      const k = kept[i];
-      if (!k || !k.theirs) return;
-      if (el.type === 'radio') el.checked = k.checked;       // (which kind of property is being added: a formula's box shows while it is the choice)
-      else if (el.matches('select') ? [...el.options].some((o) => o.value === k.value) : true) el.value = k.value;
+    if (sameCard) controls().forEach((el) => {
+      // (the same field; of several values of one kind of fact, the one whose stored value it was, or the only one there is)
+      const same = kept.filter((x) => x.field === fieldOf(el));
+      const k = same.find((x) => x.was === el.dataset.was) ?? (same.length === 1 && controls().filter((o) => fieldOf(o) === fieldOf(el)).length === 1 ? same[0] : undefined);
+      if (!k) return;
+      if (k.theirs) {
+        if (el.type === 'radio') el.checked = k.checked;       // (which kind of property is being added: a formula's box shows while it is the choice)
+        else if (el.matches('select') ? [...el.options].some((o) => o.value === k.value) : true) el.value = k.value;
+      }
       if (k.focused) { el.focus(); if (k.at) try { el.setSelectionRange(k.at[0], k.at[1]); } catch { /* a field with no caret */ } }
     });
     if (explainerReady) window.RulebookAdmin.wireMarks(pop, () => window.EffortlessExplainer.enhanceCells(pop));      // a card opened between two looks at the world has its marks at once

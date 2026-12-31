@@ -189,6 +189,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/card-redraw-keeps-fields.test.mjs": {
+   "green": true,
+   "seconds": 8,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/card-states-on-entry.test.mjs": {
    "green": true,
    "seconds": 3,
@@ -2209,6 +2216,13 @@
    "green": true,
    "seconds": 9,
    "pass": 11,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/world-frame-allows-clipboard.test.mjs": {
+   "green": true,
+   "seconds": 0,
+   "pass": 1,
    "fail": 0,
    "skipped": 0
   },

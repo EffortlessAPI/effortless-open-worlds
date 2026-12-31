@@ -97,6 +97,8 @@ test('the time is copied as an ISO instant, and a pasted time sets the clock (IS
     // the browser's own date and time chooser is still there, beside the field: what it chooses is put in the field, set by Set
     const PICKER = `document.querySelector('.world-clock .clock-set input[type="datetime-local"]')`;
     assert.ok(await page.run(`!!${PICKER} && !!document.querySelector('.world-clock .clock-set .clock-pick')`), 'a calendar button and its date and time chooser');
+    // (a press on the calendar lands on the chooser itself: a button asking for it is refused in a frame of another site, where a published world is)
+    assert.ok(await page.run(`(() => { const r = document.querySelector('.world-clock .clock-set .clock-pick').getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === ${PICKER}; })()`), 'the press on the calendar lands on the chooser');
     await page.run(`(() => { const p = ${PICKER}; p.value = '2026-12-26T09:15:30'; p.dispatchEvent(new Event('input', { bubbles: true })); p.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
     assert.equal(await page.run(`${PASTE}.value`), '2026-12-26T09:15:30Z', 'the chosen time is written in the field as an instant');
     assert.equal(await page.run(`document.querySelector('.world-clock .clock-error').hidden`), true, 'the message went when a time was chosen');

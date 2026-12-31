@@ -197,7 +197,10 @@ body[data-alone] #stop-right, body[data-alone] .splitter, body[data-alone] #stop
 .world-clock .clock-set input[name="paste"]:focus { outline: 2px solid var(--band, #2b55c9); outline-offset: -1px; border-color: transparent; }
 .world-clock .clock-pick-wrap { position: relative; flex: none; display: inline-flex; }
 .app-header .world-clock button.clock-pick { display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border-radius: 7px; border: 1px solid #c9cfdb; background: #fff; }
-.world-clock .clock-pick-wrap input[type="datetime-local"] { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }   /* the browser's chooser, opened by the calendar */
+/* the browser's chooser lies over the calendar, unseen, so the press is its own (sdlaf.css .moment-picker says why) */
+.world-clock .clock-pick-wrap input[type="datetime-local"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer; }
+.world-clock .clock-pick-wrap input[type="datetime-local"]::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer; }
+.app-header .world-clock .clock-pick-wrap:hover button.clock-pick { border-color: var(--band, #2b55c9); }
 .app-header .world-clock button.clock-go { flex: none; height: 28px; padding: 0 12px; border-radius: 7px; border: 1px solid transparent; background: var(--band, #2b55c9); color: #fff; font-weight: 600; }
 .world-clock .clock-error { color: #b3261e; font-size: 12px; margin: 6px 2px 0; }
 @media (max-width: 1599px) { .world-clock .clock-open > svg { display: none; } .world-clock .clock-open { padding: 4px 9px; gap: 5px; } .world-clock.running .clock-state { display: none; } }   /* (narrower: the time and its state stay, the face goes, and a speed is its hover and its window) */

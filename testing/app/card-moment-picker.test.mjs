@@ -44,13 +44,15 @@ test('a date and time on a card has a calendar under its box: what it chooses is
     const was = await page.run(`${FIELD}.value`);
     assert.match(was, /^2026-12-21[T ]17:30:00/, 'the box holds the due time as the world spells it');
     assert.match(await page.run(`${CARD_OF}.querySelector('[data-as-time="dueAt"]').textContent`), /^5:30 PM/, 'said under it as a person reads it');
-    // the calendar button, pressed as a person presses it: the chooser opens at the box's time and has the caret. (The browser's own chooser is a window a
-    // test cannot drive, and one left open answers the test's choices with its own when it closes: here its opening is recorded and it is chosen in directly.)
-    await page.run(`(() => { window.__shown = []; HTMLInputElement.prototype.showPicker = function () { window.__shown.push(this.dataset.momentFor); }; return true; })()`);
+    // the calendar, pressed as a person presses it. The press must land on the browser's chooser itself, so the browser opens it: a button that asks for
+    // it (showPicker) is refused in a frame of another site, which is where a published world is shown (owner, 2026-12-31: the calendar "only works
+    // about 10% of the time"). The chooser's window is one a test cannot drive, and one left open answers the test's choices with its own when it
+    // closes: here the press is seen to arrive and is stopped from opening it, and it is chosen in directly.
     const at = await page.run(`(() => { const r = ${PICK}.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; })()`);
+    assert.ok(await page.run(`document.elementFromPoint(${at[0]}, ${at[1]}) === ${PICKER}`), 'the press on the calendar lands on the chooser');
+    await page.run(`(() => { document.addEventListener('click', (e) => { if (e.target.matches('input[data-moment-for]')) e.preventDefault(); }); return true; })()`);
     await page.click(at[0], at[1]);
     await page.until(`document.activeElement === ${PICKER}`, 'the chooser has the caret');
-    assert.deepEqual(await page.run(`window.__shown`), ['dueAt'], 'the calendar opened the browser\'s chooser of the due time');
     assert.match(await page.run(`${PICKER}.value`), /^2026-12-21T17:30(:00)?$/, 'the chooser opens at the box\'s time (the world\'s, UTC; the browser leaves out seconds that are 0)');
     await page.run(`(() => { ${PICKER}.dataset.mark = 'open'; return true; })()`);
     // a time chosen (a day, then the minutes, as a person picks them in the chooser): written in the box at once, stated not yet
@@ -64,7 +66,9 @@ test('a date and time on a card has a calendar under its box: what it chooses is
     assert.equal(await due(app), '2026-12-21T17:30:00.000Z', 'nothing is stated while the chooser is open');
     assert.deepEqual(await page.run(`window.__sent`), [], 'nothing sent');
     // left: stated once, the chosen time in the box's shape
-    await page.run(`(() => { ${PICKER}.blur(); return true; })()`);
+    // (left as a person leaves it, with a press elsewhere on the card: blur() does nothing while the chooser's own indicator has the caret)
+    const off = await page.run(`(() => { const r = ${CARD_OF}.querySelector('.wording').getBoundingClientRect(); return [r.left + 2, r.top + r.height / 2]; })()`);
+    await page.click(off[0], off[1]);
     for (let i = 0; i < 40 && await due(app) !== '2026-12-22T17:50:00.000Z'; i++) await sleep(250);
     assert.equal(await due(app), '2026-12-22T17:50:00.000Z', `leaving the chooser states the chosen time (sent ${await page.run(`JSON.stringify(window.__sent)`)}, the box ${await page.run(`${FIELD}?.value`)}, the card says ${await page.run(`document.querySelector('#person-pop .card-said')?.textContent`)})`);
     await sleep(1500);

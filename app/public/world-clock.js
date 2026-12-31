@@ -150,10 +150,12 @@ const speedWords = (n) => String(Math.round(Number(n) * 10) / 10);
       } catch (e) { say(e.message); }
     });
     // The calendar opens the browser's chooser at the time in the field (or the time shown); what it chooses is written in the field, set by Set or Enter.
+    // (a pointer's press lands on the chooser, lying over the calendar (stops.css); the button is what the keyboard reaches)
+    const atTypedTime = () => { if (!TW) return; const typed = TW.readInstant(paste.value); picker.value = TW.pickerValue(Number.isFinite(typed) ? typed : shown() ?? ''); };
+    picker.addEventListener('pointerdown', atTypedTime);
     wrap.querySelector('.clock-pick').addEventListener('click', () => {
       if (!TW) return;
-      const typed = TW.readInstant(paste.value);
-      picker.value = TW.pickerValue(Number.isFinite(typed) ? typed : shown() ?? '');
+      atTypedTime();
       try { picker.showPicker(); } catch { picker.focus(); }
     });
     picker.addEventListener('input', () => { if (TW && picker.value) { paste.value = `${TW.fromPicker(picker.value)}Z`; say(''); } });
