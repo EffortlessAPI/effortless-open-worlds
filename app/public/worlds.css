@@ -83,6 +83,8 @@ svg.house .scaffold line { stroke: #b07a2a; stroke-width: 3; stroke-linecap: rou
 .house-body .says[title] { cursor: help; }
 .house-body .since { margin: 2px 0 0; padding: 5px 8px; border-radius: 8px; background: var(--snow); font-size: 0.8rem; color: var(--ink); }
 .house-body .since b { font-weight: 600; color: var(--quiet); }
+/* What changed since the version before can be very long: it scrolls inside its card, four and a half lines showing (owner, 2026-12-31). */
+.house-body .since { line-height: 1.35; max-height: calc(6.1em + 5px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; overflow-wrap: anywhere; }
 .house-body input[type="text"] { width: 100%; margin-top: 4px; }
 .house-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: auto; padding-top: 8px; }
 .house-body .mixed { margin: 0; display: flex; align-items: center; gap: 4px; padding: 5px 8px; border-radius: 8px; background: var(--flare-soft); font-size: 0.8rem; font-weight: 600; color: var(--ink); }
@@ -163,6 +165,10 @@ header.front-band a.front-brand, header.front-band a.front-brand b, header.front
 .join span { color: var(--quiet); font-size: 0.9rem; }
 .join input { flex: 1 1 200px; }
 .worlds-of-person { display: flex; flex-direction: column; gap: 22px; }
+/* A person's worlds: three to a row (owner, 2026-12-31), two on a narrow window. */
+.worlds-of-person .street-of-houses { display: grid; grid-template-columns: repeat(3, minmax(0, 420px)); }
+.worlds-of-person .street-of-houses .house-card { min-width: 0; }
+@media (max-width: 800px) { .worlds-of-person .street-of-houses { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .world-name { font-family: var(--display); font-size: 1.25rem; margin: 0 0 10px; display: flex; align-items: baseline; gap: 12px; }
 .world-name .worlds-count { margin: 0; font: 600 0.85rem var(--body); }
 .worlds-of-person > .add-world { flex: none; min-height: 110px; width: min(100%, 420px); flex-direction: row; }
