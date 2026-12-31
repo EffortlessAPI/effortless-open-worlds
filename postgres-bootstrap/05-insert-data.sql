@@ -20368,6 +20368,51 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('manager-served', 'Served') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
+VALUES ('kitchen-left-needs', '{minutes} left, needs {least}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-col-needs', 'Needs at least') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-needs-minutes', '{minutes} min') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-no-table', 'No table') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-tables', 'Tables') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-promise-before', 'Food is promised within') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-promise-after', 'minutes of a table being seated.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-col-seated', 'Seated') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-col-due', 'Food due') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-col-tickets', 'Tickets') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-not-seated', 'Not seated') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-seat-now', 'Seat now') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-remove-table', 'Remove') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-new-table', 'A new table''s name') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-add-table', 'Add table') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
 VALUES ('kitchen-ask-manager', 'Ask the manager') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)

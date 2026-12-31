@@ -15,8 +15,8 @@
     dcterms:title "Effortless Open Worlds, with a rulebook underneath" ;
     dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
     dcterms:source <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/administration/version/b0b2570def7b188a> ;
-    owl:versionInfo "b0b2570def7b188a" .
+    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/administration/version/b242206086afcd99> ;
+    owl:versionInfo "b242206086afcd99" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -254,7 +254,7 @@ admin:Kitchen a owl:NamedIndividual, admin:Visualizer ;
     admin:hasPage "/kitchen/"^^xsd:string ;
     admin:hosting "in-page"^^xsd:string ;
     admin:shows admin:Town, admin:Garages ;
-    admin:implements admin:Stove, admin:Pass, admin:Pantry, admin:DeliveryDoor, admin:Unknowns, admin:LinksOnHover, admin:DeliveryClock ;
+    admin:implements admin:Stove, admin:Pass, admin:Tables, admin:Pantry, admin:DeliveryDoor, admin:Unknowns, admin:LinksOnHover, admin:DeliveryClock ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
     admin:hasDescription "A kitchen: the stove, the pass, the pantry and the delivery door."^^xsd:string .
@@ -276,10 +276,10 @@ admin:Manager a owl:NamedIndividual, admin:Visualizer ;
     admin:hasPage "/manager/"^^xsd:string ;
     admin:hosting "in-page"^^xsd:string ;
     admin:shows admin:Town, admin:Garages ;
-    admin:implements admin:DeliveryDoor, admin:DeliveryClock, admin:Pass, admin:Stove ;
+    admin:implements admin:DeliveryDoor, admin:DeliveryClock, admin:Pass, admin:Stove, admin:Tables ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
-    admin:hasDescription "A restaurant manager's desk: the same tickets and deliveries as a list, with a button to call a late supplier."^^xsd:string .
+    admin:hasDescription "A restaurant manager's desk: the same tickets and deliveries as a list, with a button to call a late supplier, and the restaurant's tables: add one, name it, seat it, take it away, and say which table a ticket is for."^^xsd:string .
 
 admin:HostedApp a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Hosted app" ;
@@ -545,8 +545,14 @@ admin:Pass a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Pass" ;
     rdfs:seeAlso <world:administration> ;
     admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Dish"^^xsd:string ;
-    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Soup"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Main"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Dessert"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isForTable"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isCookedBy"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#needs"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#dependsOn"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#servedBy"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#takesMinutes"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#secondsPastServe"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isPastServe"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#wasServed"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minutesPastServe"^^xsd:string ;
-    admin:binds "dish=Dish"^^xsd:string, "soup=Soup"^^xsd:string, "main=Main"^^xsd:string, "dessert=Dessert"^^xsd:string, "table=isForTable"^^xsd:string, "cookedBy=isCookedBy"^^xsd:string, "needs=needs"^^xsd:string, "dependsOn=dependsOn"^^xsd:string, "served=servedBy"^^xsd:string, "takes=takesMinutes"^^xsd:string, "secondsPast=secondsPastServe"^^xsd:string, "pastServe=isPastServe"^^xsd:string, "done=wasServed"^^xsd:string, "minutesPast=minutesPastServe"^^xsd:string .
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Soup"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Main"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Dessert"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isForTable"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isCookedBy"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#needs"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#dependsOn"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#servedBy"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#takesMinutes"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#secondsPastServe"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isPastServe"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#wasServed"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#minutesPastServe"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#leastMinutes"^^xsd:string ;
+    admin:binds "dish=Dish"^^xsd:string, "soup=Soup"^^xsd:string, "main=Main"^^xsd:string, "dessert=Dessert"^^xsd:string, "table=isForTable"^^xsd:string, "cookedBy=isCookedBy"^^xsd:string, "needs=needs"^^xsd:string, "dependsOn=dependsOn"^^xsd:string, "served=servedBy"^^xsd:string, "takes=takesMinutes"^^xsd:string, "secondsPast=secondsPastServe"^^xsd:string, "pastServe=isPastServe"^^xsd:string, "done=wasServed"^^xsd:string, "minutesPast=minutesPastServe"^^xsd:string, "least=leastMinutes"^^xsd:string .
+
+admin:Tables a owl:NamedIndividual, admin:Widget ;
+    rdfs:label "Tables" ;
+    rdfs:seeAlso <world:administration> ;
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Table"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Restaurant"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasTable"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#seatedAt"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#serveWithinMinutes"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#foodDueAt"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isServedAt"^^xsd:string ;
+    admin:binds "table=Table"^^xsd:string, "restaurant=Restaurant"^^xsd:string, "hasTable=hasTable"^^xsd:string, "seatedAt=seatedAt"^^xsd:string, "serveWithin=serveWithinMinutes"^^xsd:string, "foodDueAt=foodDueAt"^^xsd:string, "servedAt=isServedAt"^^xsd:string .
 
 admin:Pantry a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Pantry" ;
@@ -566,7 +572,7 @@ admin:DinnerService a owl:NamedIndividual, admin:Story ;
     rdfs:label "Dinner service" ;
     rdfs:seeAlso <world:administration> ;
     admin:isStoryOf admin:Town ;
-    admin:uses admin:Stove, admin:Pass, admin:Pantry, admin:DeliveryDoor, admin:DeliveryClock .
+    admin:uses admin:Stove, admin:Pass, admin:Tables, admin:Pantry, admin:DeliveryDoor, admin:DeliveryClock .
 
 admin:Midway a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Midway" ;

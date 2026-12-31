@@ -1,7 +1,7 @@
 {
- "rulebook": "ce972694558824b3b868b856874a382f416011821352aad88be41b3679e69a09",
+ "rulebook": "94dbaa4e64b5da1330e649c902a5078178f9cb2801c82fe8336dfd79ed641d23",
  "versionOne": {
-  "rows": "58d233745451c30b60b7f0d35d760e2a83b24a3011c6a150b9c2e1dc70b44534",
+  "rows": "9527658d4a51989bd1514f1e3aefe0bf8ca23a61063712abfdfe729d1fa4e089",
   "says": {
    "view": {
     "features": [
@@ -484,7 +484,7 @@
    }
   },
   "corner-kitchen": {
-   "file": "cbdc51660b6203527c760df3649c9b3c3f99ae151ab0ac09df7856ac026fa011",
+   "file": "77ed1d9110e473774316ea52fbea0856e94b7f4ea2dc189fe47aeb28f63d17ea",
    "says": {
     "view": {
      "features": [
@@ -609,7 +609,15 @@
       "dependsOn",
       "reliesOn",
       "worksStation",
-      "isForTable",
+      "isServedAt",
+      "hasTable",
+      "isTableOf",
+      "seatedAt",
+      "serveWithinMinutes",
+      "promisedMinutes",
+      "secondsSinceSeated",
+      "secondsPastFoodDue",
+      "foodDueAt",
       "dueAt",
       "hasArrived",
       "secondsLate",
@@ -625,9 +633,13 @@
       "secondsPastServe",
       "minutesPastServe",
       "wasServed",
-      "isPastServe"
+      "isPastServe",
+      "minutesUntilHere",
+      "deliveryWaitMinutes",
+      "leastMinutes",
+      "isShortOnTime"
      ],
-     "propertyCount": 47,
+     "propertyCount": 59,
      "defined": [
       {
        "id": "BigSchool",
@@ -748,15 +760,39 @@
        "label": "Crumb Bakery",
        "kind": "person",
        "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%A5%96%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%A5%96%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+       "id": "TheCornerKitchen",
+       "label": "The Corner Kitchen",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8D%BD%EF%B8%8F%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8D%BD%EF%B8%8F%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+       "id": "Table1",
+       "label": "Table 1",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%AA%91%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%AA%91%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+       "id": "Table2",
+       "label": "Table 2",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%AA%91%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%AA%91%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+       "id": "Table4",
+       "label": "Table 4",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%AA%91%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%AA%91%3C%2Ftext%3E%3C%2Fsvg%3E"
       }
      ],
-     "facts": 47,
+     "facts": 57,
      "concluded": 0,
      "kinds": [
       {
        "id": "isA",
        "label": "is a",
-       "count": 16
+       "count": 20
       },
       {
        "id": "cooks",
@@ -789,9 +825,24 @@
        "count": 2
       },
       {
-       "id": "isForTable",
-       "label": "is for table",
+       "id": "isServedAt",
+       "label": "is for the table",
        "count": 3
+      },
+      {
+       "id": "hasTable",
+       "label": "has the table",
+       "count": 3
+      },
+      {
+       "id": "seatedAt",
+       "label": "was seated at",
+       "count": 3
+      },
+      {
+       "id": "serveWithinMinutes",
+       "label": "promises the food within this many minutes of a table being seated",
+       "count": 1
       },
       {
        "id": "dueAt",
@@ -801,16 +852,11 @@
       {
        "id": "hasArrived",
        "label": "has arrived",
-       "count": 1
+       "count": 3
       },
       {
        "id": "dueSoonMinutes",
        "label": "is due soon this many minutes before its due time",
-       "count": 3
-      },
-      {
-       "id": "servedBy",
-       "label": "is to be served by",
        "count": 3
       },
       {
@@ -5776,7 +5822,7 @@
    }
   },
   "administration": {
-   "file": "feb09161946abfba84db081f2c52983ae4ff1dcc41a593fb5d2fff49270cde06",
+   "file": "47034a50c8b25684ed5fb82c0d1b47a8f537343e251bbf58c577d4532226b47f",
    "says": {
     "view": {
      "features": [
@@ -6257,6 +6303,12 @@
        "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%9B%8E%EF%B8%8F%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%9B%8E%EF%B8%8F%3C%2Ftext%3E%3C%2Fsvg%3E"
       },
       {
+       "id": "Tables",
+       "label": "Tables",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%AA%91%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%AA%91%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
        "id": "Pantry",
        "label": "Pantry",
        "kind": "person",
@@ -6719,18 +6771,18 @@
        "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8E%AB%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8E%AB%3C%2Ftext%3E%3C%2Fsvg%3E"
       }
      ],
-     "facts": 1365,
+     "facts": 1385,
      "concluded": 0,
      "kinds": [
       {
        "id": "isA",
        "label": "is a",
-       "count": 133
+       "count": 134
       },
       {
        "id": "implements",
        "label": "implements",
-       "count": 113
+       "count": 115
       },
       {
        "id": "shows",
@@ -6740,7 +6792,7 @@
       {
        "id": "uses",
        "label": "uses",
-       "count": 83
+       "count": 84
       },
       {
        "id": "isStoryOf",
@@ -6770,12 +6822,12 @@
       {
        "id": "supportsTerm",
        "label": "supports term",
-       "count": 271
+       "count": 279
       },
       {
        "id": "binds",
        "label": "binds",
-       "count": 354
+       "count": 362
       },
       {
        "id": "opensIn",

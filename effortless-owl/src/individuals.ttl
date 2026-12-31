@@ -62982,6 +62982,81 @@ effortless-open-worlds:manager-served a effortless-open-worlds:WorldTexts ;
     effortless-open-worlds:worldTextId "manager-served" ;
     effortless-open-worlds:text "Served" .
 
+effortless-open-worlds:kitchen-left-needs a effortless-open-worlds:WorldTexts ;
+    erb:key "kitchen-left-needs" ;
+    effortless-open-worlds:worldTextId "kitchen-left-needs" ;
+    effortless-open-worlds:text "{minutes} left, needs {least}" .
+
+effortless-open-worlds:manager-col-needs a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-col-needs" ;
+    effortless-open-worlds:worldTextId "manager-col-needs" ;
+    effortless-open-worlds:text "Needs at least" .
+
+effortless-open-worlds:manager-needs-minutes a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-needs-minutes" ;
+    effortless-open-worlds:worldTextId "manager-needs-minutes" ;
+    effortless-open-worlds:text "{minutes} min" .
+
+effortless-open-worlds:manager-no-table a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-no-table" ;
+    effortless-open-worlds:worldTextId "manager-no-table" ;
+    effortless-open-worlds:text "No table" .
+
+effortless-open-worlds:manager-tables a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-tables" ;
+    effortless-open-worlds:worldTextId "manager-tables" ;
+    effortless-open-worlds:text "Tables" .
+
+effortless-open-worlds:manager-promise-before a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-promise-before" ;
+    effortless-open-worlds:worldTextId "manager-promise-before" ;
+    effortless-open-worlds:text "Food is promised within" .
+
+effortless-open-worlds:manager-promise-after a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-promise-after" ;
+    effortless-open-worlds:worldTextId "manager-promise-after" ;
+    effortless-open-worlds:text "minutes of a table being seated." .
+
+effortless-open-worlds:manager-col-seated a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-col-seated" ;
+    effortless-open-worlds:worldTextId "manager-col-seated" ;
+    effortless-open-worlds:text "Seated" .
+
+effortless-open-worlds:manager-col-due a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-col-due" ;
+    effortless-open-worlds:worldTextId "manager-col-due" ;
+    effortless-open-worlds:text "Food due" .
+
+effortless-open-worlds:manager-col-tickets a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-col-tickets" ;
+    effortless-open-worlds:worldTextId "manager-col-tickets" ;
+    effortless-open-worlds:text "Tickets" .
+
+effortless-open-worlds:manager-not-seated a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-not-seated" ;
+    effortless-open-worlds:worldTextId "manager-not-seated" ;
+    effortless-open-worlds:text "Not seated" .
+
+effortless-open-worlds:manager-seat-now a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-seat-now" ;
+    effortless-open-worlds:worldTextId "manager-seat-now" ;
+    effortless-open-worlds:text "Seat now" .
+
+effortless-open-worlds:manager-remove-table a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-remove-table" ;
+    effortless-open-worlds:worldTextId "manager-remove-table" ;
+    effortless-open-worlds:text "Remove" .
+
+effortless-open-worlds:manager-new-table a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-new-table" ;
+    effortless-open-worlds:worldTextId "manager-new-table" ;
+    effortless-open-worlds:text "A new table's name" .
+
+effortless-open-worlds:manager-add-table a effortless-open-worlds:WorldTexts ;
+    erb:key "manager-add-table" ;
+    effortless-open-worlds:worldTextId "manager-add-table" ;
+    effortless-open-worlds:text "Add table" .
+
 effortless-open-worlds:kitchen-ask-manager a effortless-open-worlds:WorldTexts ;
     erb:key "kitchen-ask-manager" ;
     effortless-open-worlds:worldTextId "kitchen-ask-manager" ;

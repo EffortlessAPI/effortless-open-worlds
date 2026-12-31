@@ -584,6 +584,8 @@ function applyLate() {
   const warnIds = Object.keys(plan.warns ?? {}).filter((id) => !lateIds.includes(id));
   const litWarn = new Set(warnIds.flatMap((id) => [id, ...plan.warns[id].dishes, ...plan.warns[id].cooks, ...plan.warns[id].ingredients]));
   for (const [id, t] of things) t.g.classList.toggle('warned', litWarn.has(id) && !warnIds.includes(id) && !t.g.classList.contains('at-risk'));
+  // (a dish the world says is at risk with no delivery near its time, because the least it can still take is more than the minutes left, is yellow too)
+  for (const d of plan.dishes) if (d.warned && !things.get(d.id)?.g.classList.contains('at-risk')) things.get(d.id)?.g.classList.add('warned');
   for (const id of warnIds) things.get(id)?.g.classList.add('is-warned');
   for (const id of lateIds) things.get(id)?.g.classList.remove('is-warned');
   for (const id of [...things.keys()].filter((k) => !warnIds.includes(k))) things.get(id)?.g.classList.remove('is-warned');
@@ -596,7 +598,9 @@ function applyLate() {
     const left = t.g.querySelector('.ticket-left');
     if (left) {
       const mins = d.minutesPast == null ? null : -d.minutesPast;
-      left.textContent = d.served ? words('kitchen-served') : mins == null ? '' : mins >= 0 ? words('kitchen-left', { minutes: mins }) : words('kitchen-over', { minutes: -mins });
+      // (beside the minutes left, the least it can still take: its cooking and the wait for a delivery, the world's own number, where the world works one out)
+      left.textContent = d.served ? words('kitchen-served') : mins == null ? '' : mins < 0 ? words('kitchen-over', { minutes: -mins })
+        : d.least == null ? words('kitchen-left', { minutes: mins }) : words('kitchen-left-needs', { minutes: mins, least: d.least });
       left.classList.toggle('over', !!d.pastServe && !d.served);
       t.g.classList.toggle('served', !!d.served);
     }

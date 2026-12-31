@@ -688,6 +688,14 @@
       }
     },
     {
+      "id": "Tables",
+      "label": "Tables",
+      "name": "Tables",
+      "portrait": {
+        "emoji": "🪑"
+      }
+    },
+    {
       "id": "Pantry",
       "label": "Pantry",
       "name": "Pantry",
@@ -3306,6 +3314,91 @@
       "minutesPast=minutesPastServe"
     ],
     [
+      "Pass",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#leastMinutes"
+    ],
+    [
+      "Pass",
+      "binds",
+      "least=leastMinutes"
+    ],
+    [
+      "Tables",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Tables",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Table"
+    ],
+    [
+      "Tables",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Restaurant"
+    ],
+    [
+      "Tables",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasTable"
+    ],
+    [
+      "Tables",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#seatedAt"
+    ],
+    [
+      "Tables",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#serveWithinMinutes"
+    ],
+    [
+      "Tables",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#foodDueAt"
+    ],
+    [
+      "Tables",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isServedAt"
+    ],
+    [
+      "Tables",
+      "binds",
+      "table=Table"
+    ],
+    [
+      "Tables",
+      "binds",
+      "restaurant=Restaurant"
+    ],
+    [
+      "Tables",
+      "binds",
+      "hasTable=hasTable"
+    ],
+    [
+      "Tables",
+      "binds",
+      "seatedAt=seatedAt"
+    ],
+    [
+      "Tables",
+      "binds",
+      "serveWithin=serveWithinMinutes"
+    ],
+    [
+      "Tables",
+      "binds",
+      "foodDueAt=foodDueAt"
+    ],
+    [
+      "Tables",
+      "binds",
+      "servedAt=isServedAt"
+    ],
+    [
       "Pantry",
       "isA",
       "Widget"
@@ -3408,6 +3501,11 @@
     [
       "Kitchen",
       "implements",
+      "Tables"
+    ],
+    [
+      "Kitchen",
+      "implements",
       "Pantry"
     ],
     [
@@ -3444,6 +3542,11 @@
       "DinnerService",
       "uses",
       "Pass"
+    ],
+    [
+      "DinnerService",
+      "uses",
+      "Tables"
     ],
     [
       "DinnerService",
@@ -5292,6 +5395,11 @@
     ],
     [
       "Manager",
+      "implements",
+      "Tables"
+    ],
+    [
+      "Manager",
       "reads",
       "facts"
     ],
@@ -5303,7 +5411,7 @@
     [
       "Manager",
       "hasDescription",
-      "A restaurant manager's desk: the same tickets and deliveries as a list, with a button to call a late supplier."
+      "A restaurant manager's desk: the same tickets and deliveries as a list, with a button to call a late supplier, and the restaurant's tables: add one, name it, seat it, take it away, and say which table a ticket is for."
     ],
     [
       "FamilyTree",

@@ -32,7 +32,9 @@ export async function desk(visualizer, draw) {
     const r = await fetch('/api/world', { headers }), next = await r.json();
     if (!r.ok) throw new Error(next.error || `/api/world answered ${r.status}`);
     view = next; plan = kitchenPlan(view, bindings);
-    const key = JSON.stringify([plan.suppliers, plan.dishes, plan.cooks, view.texts]);
+    const key = JSON.stringify([plan.suppliers, plan.dishes, plan.cooks, plan.tables, plan.restaurants, view.texts]);
+    // (never drawn again under somebody typing: a table's name or the restaurant's minutes half written is theirs until it is said)
+    if (!force && document.activeElement?.matches?.('input, select')) return view.clock?.running;
     if (force || key !== seen) { seen = key; draw({ view, plan, words, labelOf, edit, timeOf, $ }); }
     return view.clock?.running;
   }
