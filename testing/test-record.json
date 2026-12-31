@@ -1316,6 +1316,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/owl-import-without-a-platform-kind.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/owl-reasoner.test.mjs": {
    "green": true,
    "seconds": 142,

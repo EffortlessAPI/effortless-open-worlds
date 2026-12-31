@@ -26,6 +26,22 @@ const SETTLE_MARK = '@@owl-settle ';     // owl_reasoner.SETTLE_MARK: the start 
 // not held). Until 2026-12-28 the file carried no definition, and the memberships were left out here.
 const definedClasses = (w) => { const hidden = hiddenInRows(w).definitions; return new Set(w.rows('ClassDefinitions').map((d) => d.ClassDefinitionId).filter((c) => !hidden.has(c))); };
 
+// A kind of fact or a class of the platform's that a file taken in leaves out is taken out of the world's ontology, never deleted (owner, 2026-12-30: an OWL file
+// without `attends` failed the whole world with "the definition of EmptyBuilding names the property attends, which the ontology does not have"): the definitions the
+// platform keeps over it (an empty building, a big school) stay valid, and the world is as one that does not hold it, with the row there and switched out.
+function keepPlatformKinds(back, whole, ws) {
+  const mine = (table, isPlatform) => new Set((ws.hub.doc[table]?.data || []).filter(isPlatform).map((r) => r[table === 'Things' ? 'ThingId' : 'PropertyId']));
+  const kinds = [['Properties', 'PropertyId', mine('Properties', (p) => p.IsCarried === false)], ['Things', 'ThingId', mine('Things', (t) => t.Kind === 'class' && t.IsCarried !== true)]];
+  const out = { ...back };
+  for (const [table, key, platform] of kinds) {
+    if (!Array.isArray(back[table]?.data) || !Array.isArray(whole[table]?.data)) continue;
+    const there = new Set(back[table].data.map((r) => r[key]));
+    const gone = whole[table].data.filter((r) => platform.has(r[key]) && !there.has(r[key]) && (table !== 'Things' || r.Kind === 'class'));
+    if (gone.length) out[table] = { ...back[table], data: [...back[table].data, ...gone.map((r) => ({ ...r, IsOutOfOntology: true }))] };
+  }
+  return out;
+}
+
 export function createOwl({ ws, concepts, worldFacts }) {
   // Whether what this app concludes of a world is what its tables hold: a world past the step-by-step size, or one that brings a kind of fact of its own.
   // (a kind of link a world brought that the platform does not model has no candidate rows, so the stored rulebook's own engine concludes nothing of it
@@ -152,7 +168,7 @@ export function createOwl({ ws, concepts, worldFacts }) {
       const file = path.join(dir, 'upload.ttl'), back = path.join(dir, 'back.json');
       fs.writeFileSync(file, turtle, 'utf8');
       const changes = JSON.parse(await concepts.platform('ontology_owl.py', ['import', file, concepts.put(dir, 'ontology.json', doc), back], { packages: true }));
-      return { ...concepts.load(withHidden(JSON.parse(fs.readFileSync(back, 'utf8')), left), nextCandidate), imported: changes };
+      return { ...concepts.load(keepPlatformKinds(withHidden(JSON.parse(fs.readFileSync(back, 'utf8')), left), whole, ws), nextCandidate), imported: changes };
     }),
 
     // The rulebook's competency questions (CompetencyQuestions rows), asked of the ontology as it is now: by this
