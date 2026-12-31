@@ -10,5 +10,6 @@
   "facts": [
     ["Bob", "isA", "Person"]
   ],
+  "rules": {"inverse": true, "symmetric": true, "chain": true, "domain": true, "disjoint": true, "subproperty": true, "transitive": true, "subclass": true},
   "views": ["Street", "Validator", "Graph", "OntologyEditor"]
 }
