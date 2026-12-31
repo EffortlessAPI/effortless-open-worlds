@@ -1,0 +1,12 @@
+{
+  "format": "effortless-taxonomy/1",
+  "type": "Process",
+  "description": "A process stands on its own terms: only the kind of fact that states a class is here.",
+  "Things": [],
+  "Properties": [
+    {"PropertyId":"isA","Label":"is a","PropertyKind":"type","Datatype":"","IsUserAddable":false,"HasOneCurrentValue":false,"IsSymmetric":false,"IsTransitive":false,"IsOutOfOntology":false,"IsCarried":false,"PickGroup":"school","SortOrder":10}
+  ],
+  "PropertyAxioms": [],
+  "ClassDefinitions": [],
+  "VocabularyLinks": []
+}

@@ -69,7 +69,7 @@ test('the door: nobody is answered before they sign in; anybody with an email jo
     assert.deepEqual([home.who.email, home.who.admin], ['wendy@example.org', false]);
     assert.deepEqual(home.worlds.map((t) => [t.label, t.houses.map((h) => [h.number, h.name])]), [['My first world', [[1, 'The starter world']]]], 'a starter world with a first house');
     assert.ok(home.worlds[0].houses[0].data.people.some((p) => p.label === 'Donny'), 'the house says who is in the world');
-    assert.deepEqual(home.templates.map((t) => [t.key, t.name]), [['world:empty-town', 'An empty town'], ['world:corner-kitchen', 'The Corner Kitchen'], ['world:rosas-garage', "Rosa's Garage"], ['world:family-fair', 'Family Fair'], ['world:starter-fair', 'Starter Fair'], ['world:hack-q', 'Hack-q'], ['world:valley-line', 'The Valley Line'], ['world:pizza-bites', 'Pizza Bites'], ['world:roccos-rope-crust', "Rocco's Rope Crust"], ['world:open-crust', 'The Open Crust'], ['world:open-crust-menu', 'The Open Crust, the whole menu'], ['world:four-generations', 'Four Generations'], ['world:valley-line-day-one', 'The Valley Line, day one'], ['world:town-hall', 'Town Hall'], ['world:brake-job', 'A Brake Job'], ['world:anns-brakes', "Ann's Brakes"], ['world:linden-family', 'The Linden Family'], ['world:administration', 'The Platform'], ['world:bremen-musician-town', 'Bremen Musician Town'], ['world:emoji-town', 'Emoji Town'], ['world:ascii-town', 'ASCII Town']], 'the worlds the platform ships with (the rulebook\'s WorldTemplates rows)');
+    assert.deepEqual(home.templates.map((t) => [t.key, t.name]), [['world:from-scratch', 'From scratch'], ['world:corner-kitchen', 'The Corner Kitchen'], ['world:rosas-garage', "Rosa's Garage"], ['world:family-fair', 'Family Fair'], ['world:starter-fair', 'Starter Fair'], ['world:hack-q', 'Hack-q'], ['world:valley-line', 'The Valley Line'], ['world:pizza-bites', 'Pizza Bites'], ['world:roccos-rope-crust', "Rocco's Rope Crust"], ['world:open-crust', 'The Open Crust'], ['world:open-crust-menu', 'The Open Crust, the whole menu'], ['world:four-generations', 'Four Generations'], ['world:valley-line-day-one', 'The Valley Line, day one'], ['world:town-hall', 'Town Hall'], ['world:brake-job', 'A Brake Job'], ['world:anns-brakes', "Ann's Brakes"], ['world:linden-family', 'The Linden Family'], ['world:administration', 'The Platform'], ['world:bremen-musician-town', 'Bremen Musician Town'], ['world:emoji-town', 'Emoji Town'], ['world:ascii-town', 'ASCII Town']], 'the worlds the platform ships with (the rulebook\'s WorldTemplates rows)');
     assert.deepEqual(home.templates.filter(t => t.isDefault).map(t => t.key), ['world:bremen-musician-town']);
     assert.ok(home.templates.every(t => !t.isRandom && t.data), 'all starters include a preview');
     // each card shows the world's own picture (owner, 2026-12-20): the one its file states, else its type's, from the catalog
@@ -218,28 +218,27 @@ test('an admin\'s worlds run in the site itself; each at its newest is a templat
     wendy = await signedIn(PORT + 2, 'wendy@example.org');
     assert.equal((await wendy.ask('POST', '/api/facts', { subject: 'Milo', property: 'isFriendOf', object: 'Donny' })).status, 403);
     assert.equal((await wendy.ask('POST', '/api/copies/site/pull')).body.error.includes('not open any more'), true);
-    // she sees the admin's world at its newest among the templates, by its world's name and whose it is, and starts a world from it
+    // an admin's worlds are NOT templates (owner, 2026-12-31: "don't add my templates to the list of templates ... it should not just use every one"; they were,
+    // from 2026-12-15): she is offered the built-in worlds only, and his house is not hers to start a world from, or to open
     const before = await wendy.ok('GET', '/api/home');
-    assert.deepEqual(before.templates.filter((t) => !t.builtIn).map((t) => [t.name, t.by ?? null, t.number ?? null]), [['My first world', 'Town Admin', 2]], 'after the built-in worlds');
-    const offered = before.templates.find((t) => !t.builtIn);
-    assert.equal(offered.hash, newest.hash);
-    assert.equal((await wendy.ask('POST', '/api/worlds', { from: offered.key, label: '' })).status, 400, 'a world needs a name');
-    await wendy.ok('POST', '/api/worlds', { from: offered.key, label: 'Milo\'s world' });
+    assert.deepEqual(before.templates.filter((t) => !t.builtIn).map((t) => t.name), [], 'the templates are the worlds the build ships with');
+    assert.match((await wendy.ask('POST', '/api/worlds', { from: newest.key, label: 'Milo\'s world' })).body.error, /not one of your houses/);
+    assert.match((await wendy.ask('POST', '/api/houses/open', { facts: newest.key })).body.error, /not one of your houses/);
+    assert.equal((await wendy.ask('POST', '/api/worlds', { from: 'world:linden-family', label: '' })).status, 400, 'a world needs a name');
+    await wendy.ok('POST', '/api/worlds', { from: 'world:linden-family', label: 'The Lindens' });
     const after = await wendy.ok('GET', '/api/home');
-    assert.deepEqual(after.worlds.map((t) => t.label), ['My first world', 'Milo\'s world']);
-    const kennys = housesOf(after, 'Milo\'s world');
-    assert.deepEqual(kennys.map((h) => [h.number, h.hash === offered.hash]), [[1, true]], 'its first house says what the template says');
-    assert.ok(kennys[0].data.people.some((p) => p.label === 'Milo'));
-    // a template is everybody's to read, and only its owner's to open
-    assert.match((await wendy.ask('POST', '/api/houses/open', { facts: offered.key })).body.error, /not one of your houses/);
-    // a mix: the facts of her starter house under the rules of the admin's template (no chain), in her own engine, not saved yet
+    assert.deepEqual(after.worlds.map((t) => t.label), ['My first world', 'The Lindens']);
+    const lindens = housesOf(after, 'The Lindens');
+    assert.deepEqual(lindens.map((h) => h.number), [1], 'its first house');
+    const offered = lindens[0];
+    // a mix: the facts of her starter house under the rules of her other world's house, in her own engine, not saved yet
     const starter = housesOf(after, 'My first world')[0];
     const mix = await wendy.ok('POST', '/api/houses/open', { facts: starter.key, rules: offered.key });
     open.push(mix.copy);
     const mixed = await inCopy(mix.url);
     const state = await mixed.ok('GET', '/api/versions');
     assert.ok(state.unsaved > 0 && state.pending, 'the mix is not saved yet');
-    assert.deepEqual(state.pending.rules.on, offered.rules.on, 'its rules are the template\'s');
+    assert.deepEqual(state.pending.rules.on, offered.rules.on, 'its rules are the other house\'s');
     assert.deepEqual(state.pending.data.people.map((p) => p.id), starter.data.people.map((p) => p.id), 'its people are her starter house\'s');
     await mixed.ok('POST', '/api/world-admin/save', { name: 'My world, no chain' });
     assert.deepEqual((await wendy.ok('POST', `/api/copies/${mix.copy}/pull`)).kept, [2], 'saved, it is house 2 of the world the facts came from');

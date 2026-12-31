@@ -146,7 +146,8 @@ term is in this namespace (<code>{e(onto.prefix)}:</code>) and linked, where one
 # knows which facts hold in a world past the step-by-step size), made here the way testing/app/namespaces.test.mjs makes it. Its page is drawn from the
 # same rows the Turtle is written from: the world's, less the platform's kinds it does not hold (app/lib/world-kinds.mjs withoutHidden; until 2026-12-27
 # the pizza page listed the Town's School, isSpouseOf and the rest under pizza:, as the export did).
-WORLDS = {"Administration": "worlds/administration.world.json", "Process": "worlds/brake-job.world.json", "Garages": "worlds/anns-brakes.world.json", "Pizza": "worlds/roccos-rope-crust.world.json"}
+WORLDS = {"Administration": "worlds/administration.world.json", "Process": "worlds/brake-job.world.json", "Garages": "worlds/anns-brakes.world.json", "Pizza": "worlds/roccos-rope-crust.world.json",
+          "World": "worlds/from-scratch.world.json"}
 EXPORT = """
 import fs from 'node:fs';
 import { startApp } from './testing/her-app/lib.mjs';

@@ -1,0 +1,12 @@
+{
+  "format": "effortless-taxonomy/1",
+  "type": "World",
+  "description": "A world started from scratch stands on nothing but the kind of fact that states a class: every other term is its own.",
+  "Things": [],
+  "Properties": [
+    {"PropertyId":"isA","Label":"is a","PropertyKind":"type","Datatype":"","IsUserAddable":false,"HasOneCurrentValue":false,"IsSymmetric":false,"IsTransitive":false,"IsOutOfOntology":false,"IsCarried":false,"PickGroup":"school","SortOrder":10}
+  ],
+  "PropertyAxioms": [],
+  "ClassDefinitions": [],
+  "VocabularyLinks": []
+}

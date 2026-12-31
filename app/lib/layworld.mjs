@@ -13,6 +13,7 @@
 // from a world of their own (testing/fixtures/) and never from whatever version 1 was last made.
 import { Workspace } from './workspace.mjs';
 import { syncCandidates } from './candidates.mjs';
+import { taxonomyOf, TYPE_OF_BEFORE } from './taxonomy.mjs';
 
 const LISTS = ['version-fact-tables', 'version-rule-tables'];
 // The world's clock: fields of the one world row (Graphs), set together (routes/discuss.mjs setClock).
@@ -70,7 +71,7 @@ export function dropOrphans(ws, tables) {
 export function layNamespace(ws) {
   const row = ws.get('__meta__', 'type-namespaces');
   if (!row) throw new Error(`${ws.hubPath}: its __meta__ has no row type-namespaces, which says the namespace of each type of world`);
-  const type = ws.rows('Graphs')[0]?.WorldType || 'Town', namespaces = JSON.parse(row.JsonValue), ns = namespaces[type];
+  const type = ws.rows('Graphs')[0]?.WorldType || TYPE_OF_BEFORE, namespaces = JSON.parse(row.JsonValue), ns = namespaces[type];
   if (!ns?.iri || !ns?.prefix) throw new Error(`__meta__ type-namespaces has no namespace for the world type ${type} (it has ${Object.keys(namespaces).join(', ')})`);
   const wanted = { model_namespace: ns.iri, model_iri: ns.iri.replace(/#$/, ''), model_prefix: ns.prefix };
   for (const [key, value] of Object.entries(wanted)) if (ws.get('__meta__', key)?.StringValue !== value) ws.patch('__meta__', key, { StringValue: value });
@@ -111,7 +112,9 @@ export function layWorldInto(ws, world) {
   // The platform's own classes (Person, Building, School, Student: rows of Things no world brought) are this BUILD's, whatever the world's rows say of
   // them and whether or not the world has them: a world saved before the platform had Building, and School as a kind of it (2026-12-19), is laid with
   // both, as a world file is (worldfile.mjs takes them from the build too). Without it such a world had a class definition that names a class it lacks.
-  const platformClasses = ws.rows('Things').filter((thing) => thing.Kind === 'class' && thing.IsCarried !== true).map((thing) => ({ ...thing }));
+  // (The platform's own, here and below, is the taxonomy of the world's TYPE, lib/taxonomy.mjs: a town's rows are laid under a town and under no other type.)
+  const taxonomy = taxonomyOf(world.Graphs?.data?.[0]?.WorldType || TYPE_OF_BEFORE);
+  const platformClasses = taxonomy.Things.map((thing) => ({ ...thing }));
   for (const name of tables) {
     const t = ws.table(name);
     rows[name] = world[name].data.map((theirs) => {
@@ -140,7 +143,7 @@ export function layWorldInto(ws, world) {
   // that column, as ticking that kind of fact on the street does (WorldTools.pickOps). A rule the world switched off beside a class its own row named stands.
   {
     const t = ws.table('Properties'), none = (v) => v === null || v === undefined || v === '';
-    const mine = new Map((ws.hub.doc.Properties?.data || []).filter((p) => p.IsCarried !== true).map((p) => [p[t.key], p]));
+    const mine = new Map(taxonomy.Properties.map((p) => [p[t.key], p]));
     const laidColumns = new Set();
     rows.Properties = rows.Properties.map((p) => {
       const ours = mine.get(p[t.key]);
@@ -162,8 +165,8 @@ export function layWorldInto(ws, world) {
     for (const [id, ours] of mine) if (!have.has(id)) rows.Properties.push(Object.fromEntries(t.stored.map((f) => [f, f === 'SortOrder' ? ++last : ours[f] ?? null])));
     if (rows.PropertyAxioms) {
       const ta = ws.table('PropertyAxioms'), known = new Set(rows.Properties.map((p) => p[t.key])), axiomIds = new Set(rows.PropertyAxioms.map((a) => a[ta.key]));
-      for (const a of ws.hub.doc.PropertyAxioms?.data || []) {
-        if (a.IsCarried === true || axiomIds.has(a[ta.key]) || ![a.Property, a.First, a.Second].every((p) => p == null || known.has(p))) continue;
+      for (const a of taxonomy.PropertyAxioms) {
+        if (axiomIds.has(a[ta.key]) || ![a.Property, a.First, a.Second].every((p) => p == null || known.has(p))) continue;
         rows.PropertyAxioms.push(Object.fromEntries(ta.stored.map((f) => [f, a[f] ?? null])));
       }
     }
@@ -185,7 +188,7 @@ export function layWorldInto(ws, world) {
     const stored = (row) => Object.fromEntries(t.stored.map((f) => [f, row[f] ?? null]));
     const theirs = Array.isArray(world.ClassDefinitions?.data) ? world.ClassDefinitions.data : [], laid = new Map();
     for (const row of theirs) if (row.IsCarried !== true) laid.set(row[t.key], stored(row));
-    for (const row of ws.hub.doc.ClassDefinitions?.data || []) if (row.IsCarried !== true) laid.set(row[t.key], stored(row));
+    for (const row of taxonomy.ClassDefinitions) laid.set(row[t.key], stored(row));
     for (const row of theirs) if (row.IsCarried === true) laid.set(row[t.key], stored(row));
     rows.ClassDefinitions = [...laid.values()].sort((a, b) => (a.SortOrder ?? 0) - (b.SortOrder ?? 0));
   }

@@ -89,7 +89,7 @@
         "MetaKey": "type-namespaces",
         "ValueType": "object",
         "StringValue": null,
-        "JsonValue": "{\"Town\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/towns#\", \"prefix\": \"towns\"}, \"Administration\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/administration#\", \"prefix\": \"admin\"}, \"Process\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/process#\", \"prefix\": \"process\"}, \"Garages\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/garages#\", \"prefix\": \"garages\"}, \"Pizza\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#\", \"prefix\": \"pizza\"}}",
+        "JsonValue": "{\"Town\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/towns#\", \"prefix\": \"towns\"}, \"Administration\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/administration#\", \"prefix\": \"admin\"}, \"Process\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/process#\", \"prefix\": \"process\"}, \"Garages\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/garages#\", \"prefix\": \"garages\"}, \"Pizza\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#\", \"prefix\": \"pizza\"}, \"World\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/world#\", \"prefix\": \"world\"}}",
         "Name": "type-namespaces"
       },
       {
@@ -298037,6 +298037,11 @@
         "Name": "world-in-Pizza"
       },
       {
+        "PageTextId": "world-in-World",
+        "Text": "in the world",
+        "Name": "world-in-World"
+      },
+      {
         "PageTextId": "worlds-facts",
         "Text": "{stated} facts stated",
         "Name": "worlds-facts"
@@ -298810,6 +298815,16 @@
         "PageTextId": "home-template-by",
         "Text": "by {name}",
         "Name": "home-template-by"
+      },
+      {
+        "PageTextId": "home-template-started",
+        "Text": "Started {count} times",
+        "Name": "home-template-started"
+      },
+      {
+        "PageTextId": "home-template-started-once",
+        "Text": "Started once",
+        "Name": "home-template-started-once"
       },
       {
         "PageTextId": "home-world-new-name",
@@ -305664,13 +305679,24 @@
     ],
     "data": [
       {
+        "WorldTemplateId": "from-scratch",
+        "Label": "From scratch",
+        "Description": "An empty world: nobody in it, no classes and no kinds of fact. Add your own and see what follows.",
+        "File": "from-scratch.world.json",
+        "IsDefault": false,
+        "IsRandom": false,
+        "SortOrder": 1,
+        "WorldType": "World",
+        "Name": "From scratch"
+      },
+      {
         "WorldTemplateId": "hack-q",
         "Label": "Hack-q",
         "Description": "Run a hackathon help desk. A request reaches mentors through their skills. Pick a call, pass it back or mark it resolved.",
         "File": "hack-q.world.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 4,
+        "SortOrder": 6,
         "WorldType": "Town",
         "Name": "Hack-q"
       },
@@ -305681,7 +305707,7 @@
         "File": "bremen-musician-town.world.json",
         "IsDefault": true,
         "IsRandom": false,
-        "SortOrder": 17,
+        "SortOrder": 19,
         "WorldType": "Town",
         "Name": "Bremen Musician Town"
       },
@@ -305692,7 +305718,7 @@
         "File": "ascii-town.world.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 19,
+        "SortOrder": 21,
         "WorldType": "Town",
         "Name": "ASCII Town"
       },
@@ -305703,7 +305729,7 @@
         "File": "emoji-town.world.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 18,
+        "SortOrder": 20,
         "WorldType": "Town",
         "Name": "Emoji Town"
       },
@@ -305714,7 +305740,7 @@
         "File": "administration.world.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 16,
+        "SortOrder": 18,
         "WorldType": "Administration",
         "Name": "The Platform"
       },
@@ -305725,7 +305751,7 @@
         "File": "rosas-garage.world.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 2,
+        "SortOrder": 3,
         "WorldType": "Garages",
         "Name": "Rosa's Garage"
       },
@@ -305736,7 +305762,7 @@
         "File": "brake-job.world.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 13,
+        "SortOrder": 15,
         "WorldType": "Process",
         "Name": "A Brake Job"
       },
@@ -305747,9 +305773,20 @@
         "File": "family-fair.world.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 3,
+        "SortOrder": 4,
         "WorldType": "Town",
         "Name": "Family Fair"
+      },
+      {
+        "WorldTemplateId": "starter-fair",
+        "Label": "Starter Fair",
+        "Description": "The smallest fair to start from: a Ferris wheel, a roller coaster and a hot dog stand, and a family going from ride to ride. Shown on the Fair, and on every other visualizer with what it cannot draw carried.",
+        "File": "starter-fair.world.json",
+        "IsDefault": false,
+        "IsRandom": false,
+        "SortOrder": 5,
+        "WorldType": "Town",
+        "Name": "Starter Fair"
       },
       {
         "WorldTemplateId": "valley-line",
@@ -305758,7 +305795,7 @@
         "File": "valley-line.world.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 5,
+        "SortOrder": 7,
         "WorldType": "Town",
         "Name": "The Valley Line"
       },
@@ -305769,7 +305806,7 @@
         "File": "corner-kitchen.world.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 1,
+        "SortOrder": 2,
         "WorldType": "Town",
         "Name": "The Corner Kitchen"
       },
@@ -305780,7 +305817,7 @@
         "File": "linden-family.world.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 15,
+        "SortOrder": 17,
         "WorldType": "Town",
         "Name": "The Linden Family"
       },
@@ -305791,7 +305828,7 @@
         "File": "town-hall.world.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 12,
+        "SortOrder": 14,
         "WorldType": "Town",
         "Name": "Town Hall"
       },
@@ -305802,7 +305839,7 @@
         "File": "valley-line-day-one.world.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 11,
+        "SortOrder": 13,
         "WorldType": "Town",
         "Name": "The Valley Line, day one"
       },
@@ -305813,7 +305850,7 @@
         "File": "anns-brakes.world.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 14,
+        "SortOrder": 16,
         "WorldType": "Garages",
         "Name": "Ann's Brakes"
       },
@@ -305824,7 +305861,7 @@
         "File": "four-generations.world.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 10,
+        "SortOrder": 12,
         "WorldType": "Town",
         "Name": "Four Generations"
       },
@@ -305835,7 +305872,7 @@
         "File": "open-crust.world.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 8,
+        "SortOrder": 10,
         "WorldType": "Pizza",
         "Name": "The Open Crust"
       },
@@ -305846,7 +305883,7 @@
         "File": "open-crust-menu.world.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 9,
+        "SortOrder": 11,
         "WorldType": "Pizza",
         "Name": "The Open Crust, the whole menu"
       },
@@ -305857,7 +305894,7 @@
         "File": "pizza-bites.world.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 6,
+        "SortOrder": 8,
         "WorldType": "Pizza",
         "Name": "Pizza Bites"
       },
@@ -305868,7 +305905,7 @@
         "File": "roccos-rope-crust.world.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 7,
+        "SortOrder": 9,
         "WorldType": "Pizza",
         "Name": "Rocco's Rope Crust"
       }

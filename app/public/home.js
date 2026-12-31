@@ -433,7 +433,7 @@
       }
       const opened = t.closest('[data-open]');
       if (opened) { const h = find(opened.dataset.open); return await open({ facts: h.key, engine: picked.get(h.key) }, T('worlds-opening', { number: h.number })); }
-      if (t.closest('#add-world')) { adding = !adding; render(); if (adding) $('models').scrollIntoView({ behavior: 'smooth', block: 'center' }); return undefined; }
+      if (t.closest('#add-world')) { adding = !adding; render(); if (adding) $('models').scrollIntoView({ behavior: 'smooth', block: 'start' }); return undefined; }      // (the top of the list, its first template: 'center' landed in the middle of a long list, owner 2026-12-31)
       // A click anywhere on a template's card starts the world (the name box is for typing in), and goes right into it, not to home (owner, 2026-12-19).
       const start = t.closest('[data-start]');
       if (start && !t.closest('input')) {

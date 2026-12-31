@@ -15,8 +15,8 @@
     dcterms:title "Effortless Open Worlds, with a rulebook underneath" ;
     dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
     dcterms:source <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/administration/version/ce4433d780a8553d> ;
-    owl:versionInfo "ce4433d780a8553d" .
+    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/administration/version/b0b2570def7b188a> ;
+    owl:versionInfo "b0b2570def7b188a" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -198,7 +198,7 @@ admin:Board a owl:NamedIndividual, admin:Visualizer ;
     rdfs:seeAlso <world:administration> ;
     admin:hasPage "/board/"^^xsd:string ;
     admin:hosting "in-page"^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza ;
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World ;
     admin:implements admin:Unknowns, admin:BoxesAndArrows ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "nothing"^^xsd:string ;
@@ -430,17 +430,17 @@ admin:Catalog a owl:NamedIndividual, admin:Story ;
 admin:TypeScript a owl:NamedIndividual, admin:Engine ;
     rdfs:label "TypeScript" ;
     rdfs:seeAlso <world:administration> ;
-    admin:computes admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza .
+    admin:computes admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World .
 
 admin:Postgres a owl:NamedIndividual, admin:Engine ;
     rdfs:label "Postgres" ;
     rdfs:seeAlso <world:administration> ;
-    admin:computes admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza .
+    admin:computes admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World .
 
 admin:OWL a owl:NamedIndividual, admin:Engine ;
     rdfs:label "OWL" ;
     rdfs:seeAlso <world:administration> ;
-    admin:computes admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza .
+    admin:computes admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World .
 
 admin:Workshop a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Workshop" ;
@@ -708,7 +708,7 @@ admin:Graph a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
     admin:hasDescription "The world's graph, the one beside every view, on its own: everybody, the links between them and what follows from them."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World .
 
 admin:OwlAndShacl a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "OWL and SHACL" ;
@@ -719,7 +719,7 @@ admin:OwlAndShacl a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "OWL file"^^xsd:string ;
     admin:writes "an import of the ontology form"^^xsd:string ;
     admin:hasDescription "The world as the Turtle an ontologist opens, with the SHACL checks beside it."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World .
 
 admin:LinkML a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "LinkML" ;
@@ -730,7 +730,7 @@ admin:LinkML a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "LinkML file"^^xsd:string ;
     admin:writes "an import of the concept form"^^xsd:string ;
     admin:hasDescription "The same model as a LinkML schema and its data; the data is edited on the page."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World .
 
 admin:OntologyEditor a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Ontology editor" ;
@@ -741,7 +741,7 @@ admin:OntologyEditor a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "ontology form"^^xsd:string ;
     admin:writes "the ontology form"^^xsd:string ;
     admin:hasDescription "The ontology as tables: things, properties, statements, axioms and rules."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World .
 
 admin:ConceptEditor a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Concept editor" ;
@@ -752,7 +752,7 @@ admin:ConceptEditor a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "concept form"^^xsd:string ;
     admin:writes "the concept form"^^xsd:string ;
     admin:hasDescription "A table per class and per property, as a domain expert would lay it out."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World .
 
 admin:PostgresTables a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Postgres database" ;
@@ -763,7 +763,7 @@ admin:PostgresTables a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "tables"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
     admin:hasDescription "The world as the tables the platform writes from its rulebook: a fact is a row, a rule a column."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World .
 
 admin:RulebookEditor a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Rulebook editor" ;
@@ -774,7 +774,7 @@ admin:RulebookEditor a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "tables"^^xsd:string ;
     admin:writes "an import of the tables"^^xsd:string ;
     admin:hasDescription "The general-purpose editor every rulebook gets, on the world's tables."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World .
 
 admin:Excel a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Excel" ;
@@ -785,7 +785,7 @@ admin:Excel a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "Excel file"^^xsd:string ;
     admin:writes "an import of the tables"^^xsd:string ;
     admin:hasDescription "The world's tables as a workbook: every rule a live formula."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World .
 
 admin:Docs a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Docs" ;
@@ -796,7 +796,7 @@ admin:Docs a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "tables"^^xsd:string ;
     admin:writes "nothing"^^xsd:string ;
     admin:hasDescription "The rules of the world's tables in plain language, in 16 languages."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World .
 
 admin:Discuss a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Discuss" ;
@@ -806,7 +806,7 @@ admin:Discuss a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
     admin:hasDescription "A conversation that changes the world: say in your own words what should change, and a language model makes the change."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World .
 
 admin:TownHall a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Town Hall" ;
@@ -886,7 +886,7 @@ admin:Validator a owl:NamedIndividual, admin:Visualizer ;
     admin:hasPage "/validator/"^^xsd:string ;
     admin:hosting "in-page"^^xsd:string ;
     admin:showsGraphBeside "false"^^xsd:boolean ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza ;
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World ;
     admin:implements admin:PointOfView, admin:Doors, admin:Vouchers, admin:Blanks, admin:Questions, admin:Cast ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
@@ -919,13 +919,20 @@ admin:Cast a owl:NamedIndividual, admin:Widget ;
 admin:PointsOfView a owl:NamedIndividual, admin:Story ;
     rdfs:label "Points of view" ;
     rdfs:seeAlso <world:administration> ;
-    admin:isStoryOf admin:Town, admin:Garages, admin:Administration, admin:Process ;
+    admin:isStoryOf admin:Town, admin:Garages, admin:Administration, admin:Process, admin:World ;
     admin:uses admin:PointOfView, admin:Doors, admin:Vouchers, admin:Blanks, admin:Questions, admin:Cast .
 
 admin:Pizza a owl:NamedIndividual, admin:WorldType ;
     rdfs:label "Pizza" ;
     rdfs:seeAlso <world:administration> ;
     admin:opensIn admin:Pizzeria ;
+    admin:startsWith admin:Graph, admin:OntologyEditor ;
+    admin:offersNext admin:Docs, admin:Discuss .
+
+admin:World a owl:NamedIndividual, admin:WorldType ;
+    rdfs:label "World" ;
+    rdfs:seeAlso <world:administration> ;
+    admin:opensIn admin:Graph ;
     admin:startsWith admin:Graph, admin:OntologyEditor ;
     admin:offersNext admin:Docs, admin:Discuss .
 
@@ -1062,7 +1069,7 @@ admin:ClassTree a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
     admin:hasDescription "Every class as the tree it is: who is stated to be in it, who the rules put there, and which classes share no member."^^xsd:string ;
-    admin:shows admin:Pizza, admin:Town, admin:Administration, admin:Process, admin:Garages ;
+    admin:shows admin:Pizza, admin:Town, admin:Administration, admin:Process, admin:Garages, admin:World ;
     admin:implements admin:ClassBranches, admin:ClassMembers, admin:Clashes .
 
 admin:Orders a owl:NamedIndividual, admin:Visualizer ;

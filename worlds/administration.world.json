@@ -1096,6 +1096,14 @@
       }
     },
     {
+      "id": "World",
+      "label": "World",
+      "name": "World",
+      "portrait": {
+        "emoji": "🌱"
+      }
+    },
+    {
       "id": "Pizzeria",
       "label": "Pizzeria",
       "name": "Pizzeria",
@@ -8006,6 +8014,121 @@
       "PizzaLessons",
       "uses",
       "OrderStages"
+    ],
+    [
+      "World",
+      "isA",
+      "WorldType"
+    ],
+    [
+      "World",
+      "opensIn",
+      "Graph"
+    ],
+    [
+      "World",
+      "startsWith",
+      "Graph"
+    ],
+    [
+      "World",
+      "startsWith",
+      "OntologyEditor"
+    ],
+    [
+      "World",
+      "offersNext",
+      "Docs"
+    ],
+    [
+      "World",
+      "offersNext",
+      "Discuss"
+    ],
+    [
+      "Graph",
+      "shows",
+      "World"
+    ],
+    [
+      "OntologyEditor",
+      "shows",
+      "World"
+    ],
+    [
+      "Board",
+      "shows",
+      "World"
+    ],
+    [
+      "ClassTree",
+      "shows",
+      "World"
+    ],
+    [
+      "Validator",
+      "shows",
+      "World"
+    ],
+    [
+      "OwlAndShacl",
+      "shows",
+      "World"
+    ],
+    [
+      "LinkML",
+      "shows",
+      "World"
+    ],
+    [
+      "ConceptEditor",
+      "shows",
+      "World"
+    ],
+    [
+      "PostgresTables",
+      "shows",
+      "World"
+    ],
+    [
+      "RulebookEditor",
+      "shows",
+      "World"
+    ],
+    [
+      "Excel",
+      "shows",
+      "World"
+    ],
+    [
+      "Docs",
+      "shows",
+      "World"
+    ],
+    [
+      "Discuss",
+      "shows",
+      "World"
+    ],
+    [
+      "TypeScript",
+      "computes",
+      "World"
+    ],
+    [
+      "Postgres",
+      "computes",
+      "World"
+    ],
+    [
+      "OWL",
+      "computes",
+      "World"
+    ],
+    [
+      "PointsOfView",
+      "isStoryOf",
+      "World"
     ]
   ],
   "rules": {

@@ -9,6 +9,8 @@
 // This is about a SAVED world's rows only. A page, a route or a file of before gets no alias here or anywhere: it is gone.
 //
 // rows: { <Table>: [row, ...] }, as a version keeps them. An upgrade returns the rows (it may change them in place).
+import { taxonomyOf, TYPE_OF_BEFORE } from './taxonomy.mjs';
+
 const statementId = (s) => [s.Subject, s.Property, s.ObjectThing ?? s.ObjectValue].join('|');
 
 export const UPGRADES = [
@@ -144,6 +146,53 @@ UPGRADES.push({
   },
   file(file) {
     return GARAGE_WORLDS.includes(file.id) && (!file.type || file.type === 'Town') ? { ...file, type: 'Garages' } : file;
+  },
+});
+
+// A world stands on the taxonomy of its type only (2026-12-31, lib/taxonomy.mjs). Until then the town's kinds (is parent of, attends ...; Person, School ...; Big school)
+// were laid under every world and switched out where the world did not use them: a pizzeria's saved rows hold a school, and 132 unstated candidate facts of each kind of
+// family link between its pizzas. They are not the world's and go, with every row that names them. One the world did use (it is in its ontology, or a fact of it is stated)
+// is the world's own from here on: kept, and marked as its own so that it goes out with the world's file.
+UPGRADES.push({
+  since: '2026-12-31',
+  what: "a world that is no Town has no row of the town's taxonomy it never used (they were laid under every world, switched out)",
+  apply(rows) {
+    const type = rows.Graphs?.[0]?.WorldType || TYPE_OF_BEFORE;
+    if (type === TYPE_OF_BEFORE || !Array.isArray(rows.Things) || !Array.isArray(rows.Properties)) return rows;
+    const town = taxonomyOf(TYPE_OF_BEFORE), mine = taxonomyOf(type);
+    const not = (name, key) => { const have = new Set(mine[name].map((r) => r[key])); return new Set(town[name].map((r) => r[key]).filter((id) => !have.has(id))); };
+    const theirs = { classes: not('Things', 'ThingId'), kinds: not('Properties', 'PropertyId'), axioms: not('PropertyAxioms', 'PropertyAxiomId'), definitions: not('ClassDefinitions', 'ClassDefinitionId'), links: not('VocabularyLinks', 'VocabularyLinkId') };
+    const statements = rows.Statements ?? [], typeKind = rows.Properties.find((p) => p.PropertyKind === 'type')?.PropertyId;
+    const statedKinds = new Set(statements.filter((s) => s.IsStated === true).map((s) => s.Property));
+    const statedClasses = new Set(statements.filter((s) => s.IsStated === true && s.Property === typeKind).map((s) => s.ObjectThing));
+    const gone = { classes: new Set(), kinds: new Set() };
+    rows.Properties = rows.Properties.filter((p) => {
+      if (!theirs.kinds.has(p.PropertyId) || p.IsCarried === true) return true;
+      if (p.IsOutOfOntology !== true || statedKinds.has(p.PropertyId)) { p.IsCarried = true; return true; }
+      gone.kinds.add(p.PropertyId);
+      return false;
+    });
+    // (a class a kind of fact that stays is said of, or one that stays is a kind of, stays with it)
+    const needed = new Set(rows.Properties.flatMap((p) => [p.DomainClass, p.RangeClass]).filter(Boolean));
+    for (let grew = true; grew;) { grew = false; for (const t of rows.Things) if (t.Kind === 'class' && t.SubClassOf && (needed.has(t.ThingId) || !theirs.classes.has(t.ThingId)) && !needed.has(t.SubClassOf)) { needed.add(t.SubClassOf); grew = true; } }
+    rows.Things = rows.Things.filter((t) => {
+      if (t.Kind !== 'class' || !theirs.classes.has(t.ThingId) || t.IsCarried === true) return true;
+      if (t.IsOutOfOntology !== true || statedClasses.has(t.ThingId) || needed.has(t.ThingId)) { t.IsCarried = true; return true; }
+      gone.classes.add(t.ThingId);
+      return false;
+    });
+    if (!gone.kinds.size && !gone.classes.size) return rows;
+    if (Array.isArray(rows.ClassDefinitions)) rows.ClassDefinitions = rows.ClassDefinitions.filter((d) => d.IsCarried === true || !theirs.definitions.has(d.ClassDefinitionId));
+    const definitionsGone = new Set([...theirs.definitions].filter((id) => !(rows.ClassDefinitions ?? []).some((d) => d.ClassDefinitionId === id)));
+    if (Array.isArray(rows.PropertyAxioms)) rows.PropertyAxioms = rows.PropertyAxioms.filter((a) => {
+      if (a.IsCarried === true || !theirs.axioms.has(a.PropertyAxiomId)) return true;
+      if ([a.Property, a.First, a.Second].some((id) => id != null && gone.kinds.has(id)) || [a.Through, a.From].some((id) => id != null && (gone.classes.has(id) || definitionsGone.has(id)))) return false;
+      a.IsCarried = true;
+      return true;
+    });
+    if (Array.isArray(rows.VocabularyLinks)) rows.VocabularyLinks = rows.VocabularyLinks.filter((l) => !theirs.links.has(l.VocabularyLinkId) || !((l.Thing != null && gone.classes.has(l.Thing)) || (l.Property != null && gone.kinds.has(l.Property))));
+    if (Array.isArray(rows.Statements)) rows.Statements = rows.Statements.filter((s) => !gone.kinds.has(s.Property) && !(s.Property === typeKind && (gone.classes.has(s.ObjectThing) || definitionsGone.has(s.ObjectThing))));
+    return rows;
   },
 });
 

@@ -89,7 +89,7 @@
         "MetaKey": "type-namespaces",
         "ValueType": "object",
         "StringValue": null,
-        "JsonValue": "{\"Town\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/towns#\", \"prefix\": \"towns\"}, \"Administration\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/administration#\", \"prefix\": \"admin\"}, \"Process\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/process#\", \"prefix\": \"process\"}, \"Garages\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/garages#\", \"prefix\": \"garages\"}, \"Pizza\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#\", \"prefix\": \"pizza\"}}",
+        "JsonValue": "{\"Town\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/towns#\", \"prefix\": \"towns\"}, \"Administration\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/administration#\", \"prefix\": \"admin\"}, \"Process\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/process#\", \"prefix\": \"process\"}, \"Garages\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/garages#\", \"prefix\": \"garages\"}, \"Pizza\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#\", \"prefix\": \"pizza\"}, \"World\": {\"iri\": \"https://effortlessapi.github.io/effortless-open-worlds/ns/world#\", \"prefix\": \"world\"}}",
         "Name": "type-namespaces"
       },
       {

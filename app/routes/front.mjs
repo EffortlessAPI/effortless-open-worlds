@@ -75,9 +75,10 @@ async function houseAt(who, slug, number) {
   if (!h) throw new Error(`There is no house of yours at /worlds/${slug}/v${number}`);
   return h;
 }
-async function houseFor(who, key, { own = false } = {}) {
+// (a house is its owner's: until 2026-12-31 every world of an admin was a template, and its newest house anybody's to start a world from)
+async function houseFor(who, key) {
   const h = await people.house(String(key));
-  if (!h || (h.owner !== who.id && (own || !(await people.templates()).some((t) => t.key === h.key)))) throw new Error('That is not one of your houses');
+  if (!h || h.owner !== who.id) throw new Error('That is not one of your houses');
   return h;
 }
 // Keeps what was saved in a copy as the next versions of the world it was opened from, and notes which house the copy's rows now are (copy.of.at).
@@ -177,7 +178,7 @@ export function mount(app) {
 app.get('/api/home', route(async (req) => {
   const who = whoIs(req);
   await ensureStarter(who);
-  const worlds = await people.worldsOf(who.id), templates = await people.templates();
+  const worlds = await people.worldsOf(who.id);
   const rowsOfHouse = (h) => () => people.rowsOf(h.key).then(fullRows);
   const say = async (h) => ({ ...h, ...(await saysOf(rowsOfHouse(h), h.hash)) });
   // Each card shows the world's own picture (owner, 2026-12-20): the one its file states (its __meta__ row world-picture), else its type's, from the catalog.
@@ -205,19 +206,16 @@ app.get('/api/home', route(async (req) => {
     offered.push({ key: WORLD_KEY + t.id, name: t.label, description: t.description, builtIn: true, isDefault: t.isDefault, isRandom: t.isRandom, engine: engines.defaultId(),
       picture: await pictureOf(t.read().picture, t.worldType, t.id), ...(says ?? {}) });
   }
-  // ... and every world of an admin at its newest version (owner, 2026-12-15), after the built-in ones.
-  for (const t of templates) {
-    const rows = await people.rowsOf(t.key);
-    const said = (rows.__meta__ ?? []).find((r) => r.MetaKey === 'world-picture')?.JsonValue;
-    offered.push({ ...(await say(t)), name: t.worldLabel, picture: await pictureOf(said ? JSON.parse(said) : null, rows.Graphs?.[0]?.WorldType ?? 'Town', t.key) });
-  }
-  // The templates most recently started from come first, and each says how many worlds, anybody's, were started from it (owner, 2026-12-20: "move the most recently
-  // used templates up to the top of the list so we don't always have to scroll past templates that never get used"; 2026-12-29: "sort the templates by when they were
-  // last used, and also keep track of how many times they have been used ... a count based on how many worlds were started from it"): by the worlds' started_from
-  // (the template's name) and when each was made; the rest keep their order.
+  // The templates are the worlds the build ships with, and only those (owner, 2026-12-31: "don't add my templates to the list of templates. Those are all (at this
+  // point) being set/designed ... in vscode ... it should not just use every one"; from 2026-12-15 every world of an admin was offered after them). Marking one
+  // world as a template while the site runs is for later.
+  // The templates started from most often come first, and each says how many worlds, anybody's, were started from it (owner, 2026-12-20: "move the most recently
+  // used templates up to the top of the list so we don't always have to scroll past templates that never get used"; 2026-12-29: "keep track of how many times they
+  // have been used ... a count based on how many worlds were started from it"; 2026-12-31: "sorted by how often they are used"): by the worlds' started_from (the
+  // template's name), the most worlds first, then the one started from last; the rest keep their order.
   const use = await people.templateUse();
   const order = new Map(offered.map((t, i) => [t, i]));
-  offered.sort((a, b) => (use.get(b.name)?.lastUsed ?? '').localeCompare(use.get(a.name)?.lastUsed ?? '') || order.get(a) - order.get(b));
+  offered.sort((a, b) => (use.get(b.name)?.count ?? 0) - (use.get(a.name)?.count ?? 0) || (use.get(b.name)?.lastUsed ?? '').localeCompare(use.get(a.name)?.lastUsed ?? '') || order.get(a) - order.get(b));
   for (const t of offered) { t.startedCount = use.get(t.name)?.count ?? 0; if (use.has(t.name)) t.lastUsed = use.get(t.name).lastUsed; }
   const engine = statusOf(engineFor(who, req));        // the person's world engine starts as soon as they are home (an admin's is the site itself)
   const slugs = worldSlugs(worlds);
@@ -285,7 +283,7 @@ app.post('/api/worlds/import', route(async (req) => {
 // A house of one's own as a world file, to keep or to hand to somebody: what it says, and nothing of this build.
 app.get('/api/houses/:key/world-file', async (req, res) => {
   try {
-    const who = whoIs(req), h = await houseFor(who, req.params.key, { own: true });
+    const who = whoIs(req), h = await houseFor(who, req.params.key);
     const file = worldFileOf(await people.rowsOf(h.key));
     res.setHeader('content-disposition', `attachment; filename="${file.id}.world.json"`);
     res.type('application/json').send(`${JSON.stringify(file, null, 2)}\n`);
@@ -351,7 +349,7 @@ app.post('/api/copies/mine/restart', route(async (req) => {
 app.post('/api/houses/open', route(async (req) => {
   if (!FRONT) throw new Error('A world opens houses at the front, never in a copy');
   const who = whoIs(req), dropped = req.body?.into != null;
-  const facts = !dropped && req.body?.at ? await houseAt(who, req.body.at.world, req.body.at.number) : await houseFor(who, dropped ? req.body.into : req.body?.facts, { own: true });
+  const facts = !dropped && req.body?.at ? await houseAt(who, req.body.at.world, req.body.at.number) : await houseFor(who, dropped ? req.body.into : req.body?.facts);
   const from = dropped ? await houseFor(who, req.body.from) : null;
   if (dropped && from.key === facts.key) throw new Error(explainer.text('home-drop-self'));
   const rules = dropped || req.body?.rules == null || req.body.rules === facts.key ? null : await houseFor(who, req.body.rules);

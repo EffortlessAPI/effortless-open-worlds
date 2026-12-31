@@ -64,7 +64,7 @@ async function versionAsked(given) {
 // A house of the person's own: its key, or its address <world>/v<number>.
 async function houseAsked(who, given) {
   const ref = String(given ?? '').trim(), at = /^([^/]+)\/v(\d+)$/.exec(ref);
-  const h = at ? await houseAt(who, decodeURIComponent(at[1]), Number(at[2])) : await houseFor(who, ref, { own: true });
+  const h = at ? await houseAt(who, decodeURIComponent(at[1]), Number(at[2])) : await houseFor(who, ref);
   return { rows: fullRows(await people.rowsOf(h.key)), hash: h.hash, says: { ref: h.key, key: h.key, number: h.number, name: h.name ?? null, savedAt: h.savedAt ?? null, slug: await slugOfWorld(who, h.world) } };
 }
 

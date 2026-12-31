@@ -16,6 +16,7 @@ import { isStepByStep, syncCandidates } from './candidates.mjs';
 import { Workspace } from './workspace.mjs';
 import { createConcepts } from './concepts.mjs';
 import { hiddenInRows, hiddenFromOwl, withoutHidden, withHidden } from './world-kinds.mjs';
+import { taxonomyIds, typeOfRows } from './taxonomy.mjs';
 
 const CHECK_LIMIT_MS = 6 * 60 * 1000;   // the reasoner's own limit is 5 minutes (owl_reasoner.TIMEOUT)
 const SETTLE_MARK = '@@owl-settle ';     // owl_reasoner.SETTLE_MARK: the start of each line settle writes for its caller
@@ -30,8 +31,8 @@ const definedClasses = (w) => { const hidden = hiddenInRows(w).definitions; retu
 // without `attends` failed the whole world with "the definition of EmptyBuilding names the property attends, which the ontology does not have"): the definitions the
 // platform keeps over it (an empty building, a big school) stay valid, and the world is as one that does not hold it, with the row there and switched out.
 function keepPlatformKinds(back, whole, ws) {
-  const mine = (table, isPlatform) => new Set((ws.hub.doc[table]?.data || []).filter(isPlatform).map((r) => r[table === 'Things' ? 'ThingId' : 'PropertyId']));
-  const kinds = [['Properties', 'PropertyId', mine('Properties', (p) => p.IsCarried === false)], ['Things', 'ThingId', mine('Things', (t) => t.Kind === 'class' && t.IsCarried !== true)]];
+  const ids = taxonomyIds(typeOfRows(ws));          // (the platform's own: the taxonomy of the world's type)
+  const kinds = [['Properties', 'PropertyId', ids.properties], ['Things', 'ThingId', ids.classes]];
   const out = { ...back };
   for (const [table, key, platform] of kinds) {
     if (!Array.isArray(back[table]?.data) || !Array.isArray(whole[table]?.data)) continue;

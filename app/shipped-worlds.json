@@ -1,7 +1,7 @@
 {
- "rulebook": "61a82abb14335efaeaae8af8e7cd59406cab841ce9125cdc1a6c7077e18c4ec1",
+ "rulebook": "64867c9442ffc555e7675688a53c0e50f5f4b04b44d204743faf20761e2f0c0f",
  "versionOne": {
-  "rows": "2b6955415f7d9cae423ca75b318a51e7d760ef983bb89f9a81e7ee8f32b6d0e6",
+  "rows": "57482c9b54a12bcc326629087157261995f282e1c387df07866c5ce9d3b4f33a",
   "says": {
    "view": {
     "features": [
@@ -353,8 +353,8 @@
   }
  },
  "worlds": {
-  "empty-town": {
-   "file": "0db200dba9c07abe0b15e1a904f433e66f8d785cb1efea35fee361fefc7740f6",
+  "from-scratch": {
+   "file": "3f6e8a6fac6373f915a49f71228a0af33a08d60fb379df3d197a2defdbbda1c2",
    "says": {
     "view": {
      "features": [
@@ -468,88 +468,18 @@
       }
      ],
      "properties": [
-      "isParentOf",
-      "isChildOf",
-      "isSpouseOf",
-      "isFriendOf",
-      "attends",
-      "hasGradeLevel",
-      "hasRole",
-      "isGrandparentOf",
-      "isA",
-      "isAncestorOf",
-      "hasFavoriteColor",
-      "isJuggler",
-      "isSiblingOf",
-      "hasHome",
-      "livesAt",
-      "keepsHouseAt",
-      "parentHome",
-      "houseNumber",
-      "onStreet",
-      "spouseHome"
+      "isA"
      ],
-     "propertyCount": 20,
-     "defined": [
-      {
-       "id": "BigSchool",
-       "field": "BigSchoolIsOn",
-       "on": true
-      },
-      {
-       "id": "BigSchoolStudent",
-       "field": "BigSchoolStudentIsOn",
-       "on": true
-      },
-      {
-       "id": "EmptyBuilding",
-       "field": "EmptyBuildingIsOn",
-       "on": true
-      },
-      {
-       "id": "HasNoHomeStated",
-       "field": "HasNoHomeStatedIsOn",
-       "on": false
-      },
-      {
-       "id": "NotAParent",
-       "field": "NotAParentIsOn",
-       "on": false
-      },
-      {
-       "id": "ChildAtHome",
-       "field": "ChildAtHomeIsOn",
-       "on": false
-      }
-     ],
-     "settings": [
-      {
-       "id": "BigSchool",
-       "label": "Big school",
-       "field": "BigSchoolMinSize",
-       "value": 3
-      }
-     ]
+     "propertyCount": 1,
+     "defined": [],
+     "settings": []
     },
     "data": {
-     "type": "Town",
-     "people": [
-      {
-       "id": "Bob",
-       "label": "Bob",
-       "kind": "person",
-       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bface%26quot%3B%3A%7B%26quot%3Bage%26quot%3B%3A%26quot%3Badult%26quot%3B%2C%26quot%3Bhair%26quot%3B%3A%26quot%3Bshort%26quot%3B%2C%26quot%3BhairColor%26quot%3B%3A%26quot%3B%232b1d14%26quot%3B%2C%26quot%3Bskin%26quot%3B%3A%26quot%3B%23c98e63%26quot%3B%2C%26quot%3Bshirt%26quot%3B%3A%26quot%3B%232f7fd6%26quot%3B%7D%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23e2f1df%22%2F%3E%3Cpath%20d%3D%22M6%2064%20Q8%2050.5%2026%2047.5%20L38%2047.5%20Q56%2050.5%2058%2064%20Z%22%20fill%3D%22%232f7fd6%22%2F%3E%3Crect%20x%3D%2227.5%22%20y%3D%2240.5%22%20width%3D%229%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23c98e63%22%2F%3E%3Ccircle%20cx%3D%2215.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23c98e63%22%2F%3E%3Ccircle%20cx%3D%2248.5%22%20cy%3D%2230%22%20r%3D%223%22%20fill%3D%22%23c98e63%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2229%22%20r%3D%2216.5%22%20fill%3D%22%23c98e63%22%2F%3E%3Cpath%20d%3D%22M15.5%2026%20Q15.5%209.5%2032%2010.5%20Q48.5%209.5%2048.5%2026%20Q44.5%2018.5%2032%2018.5%20Q19.5%2018.5%2015.5%2026%20Z%22%20fill%3D%22%232b1d14%22%2F%3E%3Ccircle%20cx%3D%2225.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Ccircle%20cx%3D%2238.5%22%20cy%3D%2230%22%20r%3D%222%22%20fill%3D%22%2322201f%22%2F%3E%3Cpath%20d%3D%22M27%2038%20Q32%2042.5%2037%2038%22%20stroke%3D%22%237a2e2e%22%20stroke-width%3D%221.7%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E"
-      }
-     ],
-     "facts": 1,
+     "type": "World",
+     "people": [],
+     "facts": 0,
      "concluded": 0,
-     "kinds": [
-      {
-       "id": "isA",
-       "label": "is a",
-       "count": 1
-      }
-     ]
+     "kinds": []
     }
    }
   },
@@ -1023,39 +953,8 @@
       "hasPlate",
       "isBrandNew"
      ],
-     "propertyCount": 33,
-     "defined": [
-      {
-       "id": "BigSchool",
-       "field": "BigSchoolIsOn",
-       "on": false
-      },
-      {
-       "id": "BigSchoolStudent",
-       "field": "BigSchoolStudentIsOn",
-       "on": false
-      },
-      {
-       "id": "EmptyBuilding",
-       "field": "EmptyBuildingIsOn",
-       "on": false
-      },
-      {
-       "id": "HasNoHomeStated",
-       "field": "HasNoHomeStatedIsOn",
-       "on": false
-      },
-      {
-       "id": "NotAParent",
-       "field": "NotAParentIsOn",
-       "on": false
-      },
-      {
-       "id": "ChildAtHome",
-       "field": "ChildAtHomeIsOn",
-       "on": false
-      }
-     ],
+     "propertyCount": 15,
+     "defined": [],
      "settings": []
     },
     "data": {
@@ -2678,39 +2577,8 @@
       "secondsSinceDelivered",
       "bakedNowIfInAt"
      ],
-     "propertyCount": 44,
-     "defined": [
-      {
-       "id": "BigSchool",
-       "field": "BigSchoolIsOn",
-       "on": false
-      },
-      {
-       "id": "BigSchoolStudent",
-       "field": "BigSchoolStudentIsOn",
-       "on": false
-      },
-      {
-       "id": "EmptyBuilding",
-       "field": "EmptyBuildingIsOn",
-       "on": false
-      },
-      {
-       "id": "HasNoHomeStated",
-       "field": "HasNoHomeStatedIsOn",
-       "on": false
-      },
-      {
-       "id": "NotAParent",
-       "field": "NotAParentIsOn",
-       "on": false
-      },
-      {
-       "id": "ChildAtHome",
-       "field": "ChildAtHomeIsOn",
-       "on": false
-      }
-     ],
+     "propertyCount": 25,
+     "defined": [],
      "settings": []
     },
     "data": {
@@ -2995,39 +2863,8 @@
       "secondsSinceDelivered",
       "bakedNowIfInAt"
      ],
-     "propertyCount": 57,
-     "defined": [
-      {
-       "id": "BigSchool",
-       "field": "BigSchoolIsOn",
-       "on": false
-      },
-      {
-       "id": "BigSchoolStudent",
-       "field": "BigSchoolStudentIsOn",
-       "on": false
-      },
-      {
-       "id": "EmptyBuilding",
-       "field": "EmptyBuildingIsOn",
-       "on": false
-      },
-      {
-       "id": "HasNoHomeStated",
-       "field": "HasNoHomeStatedIsOn",
-       "on": false
-      },
-      {
-       "id": "NotAParent",
-       "field": "NotAParentIsOn",
-       "on": false
-      },
-      {
-       "id": "ChildAtHome",
-       "field": "ChildAtHomeIsOn",
-       "on": false
-      }
-     ],
+     "propertyCount": 38,
+     "defined": [],
      "settings": []
     },
     "data": {
@@ -3461,39 +3298,8 @@
       "secondsSinceDelivered",
       "bakedNowIfInAt"
      ],
-     "propertyCount": 43,
-     "defined": [
-      {
-       "id": "BigSchool",
-       "field": "BigSchoolIsOn",
-       "on": false
-      },
-      {
-       "id": "BigSchoolStudent",
-       "field": "BigSchoolStudentIsOn",
-       "on": false
-      },
-      {
-       "id": "EmptyBuilding",
-       "field": "EmptyBuildingIsOn",
-       "on": false
-      },
-      {
-       "id": "HasNoHomeStated",
-       "field": "HasNoHomeStatedIsOn",
-       "on": false
-      },
-      {
-       "id": "NotAParent",
-       "field": "NotAParentIsOn",
-       "on": false
-      },
-      {
-       "id": "ChildAtHome",
-       "field": "ChildAtHomeIsOn",
-       "on": false
-      }
-     ],
+     "propertyCount": 24,
+     "defined": [],
      "settings": []
     },
     "data": {
@@ -3764,39 +3570,8 @@
       "secondsSinceDelivered",
       "bakedNowIfInAt"
      ],
-     "propertyCount": 43,
-     "defined": [
-      {
-       "id": "BigSchool",
-       "field": "BigSchoolIsOn",
-       "on": false
-      },
-      {
-       "id": "BigSchoolStudent",
-       "field": "BigSchoolStudentIsOn",
-       "on": false
-      },
-      {
-       "id": "EmptyBuilding",
-       "field": "EmptyBuildingIsOn",
-       "on": false
-      },
-      {
-       "id": "HasNoHomeStated",
-       "field": "HasNoHomeStatedIsOn",
-       "on": false
-      },
-      {
-       "id": "NotAParent",
-       "field": "NotAParentIsOn",
-       "on": false
-      },
-      {
-       "id": "ChildAtHome",
-       "field": "ChildAtHomeIsOn",
-       "on": false
-      }
-     ],
+     "propertyCount": 24,
+     "defined": [],
      "settings": []
     },
     "data": {
@@ -5260,39 +5035,8 @@
       "isDone",
       "takesMinutes"
      ],
-     "propertyCount": 25,
-     "defined": [
-      {
-       "id": "BigSchool",
-       "field": "BigSchoolIsOn",
-       "on": false
-      },
-      {
-       "id": "BigSchoolStudent",
-       "field": "BigSchoolStudentIsOn",
-       "on": false
-      },
-      {
-       "id": "EmptyBuilding",
-       "field": "EmptyBuildingIsOn",
-       "on": false
-      },
-      {
-       "id": "HasNoHomeStated",
-       "field": "HasNoHomeStatedIsOn",
-       "on": false
-      },
-      {
-       "id": "NotAParent",
-       "field": "NotAParentIsOn",
-       "on": false
-      },
-      {
-       "id": "ChildAtHome",
-       "field": "ChildAtHomeIsOn",
-       "on": false
-      }
-     ],
+     "propertyCount": 6,
+     "defined": [],
      "settings": []
     },
     "data": {
@@ -5543,39 +5287,8 @@
       "minutesBehindQuote",
       "expectedReadyAt"
      ],
-     "propertyCount": 60,
-     "defined": [
-      {
-       "id": "BigSchool",
-       "field": "BigSchoolIsOn",
-       "on": false
-      },
-      {
-       "id": "BigSchoolStudent",
-       "field": "BigSchoolStudentIsOn",
-       "on": false
-      },
-      {
-       "id": "EmptyBuilding",
-       "field": "EmptyBuildingIsOn",
-       "on": false
-      },
-      {
-       "id": "HasNoHomeStated",
-       "field": "HasNoHomeStatedIsOn",
-       "on": false
-      },
-      {
-       "id": "NotAParent",
-       "field": "NotAParentIsOn",
-       "on": false
-      },
-      {
-       "id": "ChildAtHome",
-       "field": "ChildAtHomeIsOn",
-       "on": false
-      }
-     ],
+     "propertyCount": 42,
+     "defined": [],
      "settings": []
     },
     "data": {
@@ -6063,7 +5776,7 @@
    }
   },
   "administration": {
-   "file": "d8bf2541539ed2b742191badd5e5fe4e50ca79db3e4ffe172e247b31c4439b13",
+   "file": "feb09161946abfba84db081f2c52983ae4ff1dcc41a593fb5d2fff49270cde06",
    "says": {
     "view": {
      "features": [
@@ -6200,39 +5913,8 @@
       "wearsStop",
       "showsGraphBeside"
      ],
-     "propertyCount": 41,
-     "defined": [
-      {
-       "id": "BigSchool",
-       "field": "BigSchoolIsOn",
-       "on": false
-      },
-      {
-       "id": "BigSchoolStudent",
-       "field": "BigSchoolStudentIsOn",
-       "on": false
-      },
-      {
-       "id": "EmptyBuilding",
-       "field": "EmptyBuildingIsOn",
-       "on": false
-      },
-      {
-       "id": "HasNoHomeStated",
-       "field": "HasNoHomeStatedIsOn",
-       "on": false
-      },
-      {
-       "id": "NotAParent",
-       "field": "NotAParentIsOn",
-       "on": false
-      },
-      {
-       "id": "ChildAtHome",
-       "field": "ChildAtHomeIsOn",
-       "on": false
-      }
-     ],
+     "propertyCount": 22,
+     "defined": [],
      "settings": []
     },
     "data": {
@@ -6881,6 +6563,12 @@
        "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8D%95%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8D%95%3C%2Ftext%3E%3C%2Fsvg%3E"
       },
       {
+       "id": "World",
+       "label": "World",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8C%B1%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8C%B1%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
        "id": "Pizzeria",
        "label": "Pizzeria",
        "kind": "person",
@@ -7031,13 +6719,13 @@
        "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8E%AB%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8E%AB%3C%2Ftext%3E%3C%2Fsvg%3E"
       }
      ],
-     "facts": 1342,
+     "facts": 1365,
      "concluded": 0,
      "kinds": [
       {
        "id": "isA",
        "label": "is a",
-       "count": 132
+       "count": 133
       },
       {
        "id": "implements",
@@ -7047,7 +6735,7 @@
       {
        "id": "shows",
        "label": "shows",
-       "count": 92
+       "count": 105
       },
       {
        "id": "uses",
@@ -7057,12 +6745,12 @@
       {
        "id": "isStoryOf",
        "label": "is a story of",
-       "count": 19
+       "count": 20
       },
       {
        "id": "computes",
        "label": "computes",
-       "count": 15
+       "count": 18
       },
       {
        "id": "hasPage",
@@ -7092,17 +6780,17 @@
       {
        "id": "opensIn",
        "label": "opens in",
-       "count": 5
+       "count": 6
       },
       {
        "id": "startsWith",
        "label": "starts with",
-       "count": 10
+       "count": 12
       },
       {
        "id": "offersNext",
        "label": "offers next",
-       "count": 10
+       "count": 12
       },
       {
        "id": "reads",

@@ -1,0 +1,29 @@
+# Effortless Open Worlds, with a rulebook underneath
+# Generated from the rulebook by rulebook-to-ontology.
+# Change the rulebook, not this file.
+
+@prefix world: <https://effortlessapi.github.io/effortless-open-worlds/ns/world#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://effortlessapi.github.io/effortless-open-worlds/ns/world> a owl:Ontology ;
+    rdfs:label "Effortless Open Worlds, with a rulebook underneath" ;
+    rdfs:comment "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
+    dcterms:title "Effortless Open Worlds, with a rulebook underneath" ;
+    dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
+    dcterms:source <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
+    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/world/version/582c5ae41932d6ce> ;
+    owl:versionInfo "582c5ae41932d6ce" .
+
+dcterms:title a owl:AnnotationProperty .
+dcterms:description a owl:AnnotationProperty .
+dcterms:source a owl:AnnotationProperty .
+
+# Classes
+
+
+# Properties
+

@@ -14,6 +14,8 @@
 // A world that brings no kinds of fact of its own (a blank one, a family's) has only the platform's to work with: it hides nothing, and a kind is in unless its
 // file says no (as it was before this module). What is none of the above, in a world with kinds of its own, and is switched out, is hidden. The rows stay in the rulebook (the engines' tables are written from them, and
 // `{ op: 'property' | 'uses', on: true }` brings one back); only the view and the file leave them out.
+import { taxonomyIds, typeOfRows } from './taxonomy.mjs';
+
 const blank = (v) => v === null || v === undefined || v === '';
 // The classes a column of a definition lists (IntersectionOf, UnionOf, NotIn: separated by commas).
 const parts = (v) => String(v ?? '').split(/,\s*/).filter(Boolean);
@@ -91,8 +93,11 @@ export function hiddenOf(model, held, stated) {
 
 // The model of a workspace's rows (the world as it is now).
 export function modelOfRows(ws) {
-  const platformProperties = new Set((ws.hub.doc.Properties?.data || []).filter((p) => p.IsCarried === false).map((p) => p.PropertyId));
-  const platformClasses = new Set((ws.hub.doc.Things?.data || []).filter((t) => t.Kind === 'class' && t.IsCarried !== true).map((t) => t.ThingId));
+  // (the platform's own are the taxonomy of the world's type: a row a world brought under one of its ids, IsCarried, is the world's)
+  const ids = taxonomyIds(typeOfRows(ws));
+  const carried = (table, key) => new Set(ws.rows(table).filter((r) => r.IsCarried === true).map((r) => r[key]));
+  const ownProperties = carried('Properties', 'PropertyId'), ownClasses = carried('Things', 'ThingId');
+  const platformProperties = new Set([...ids.properties].filter((id) => !ownProperties.has(id))), platformClasses = new Set([...ids.classes].filter((id) => !ownClasses.has(id)));
   const properties = ws.rows('Properties'), type = properties.find((p) => p.PropertyKind === 'type')?.PropertyId;
   const model = {
     properties: properties.map((p) => ({ id: p.PropertyId, kind: p.PropertyKind, group: p.PickGroup ?? null, domain: p.DomainClass ?? null, range: p.RangeClass ?? null, formula: p.ValueFormula ?? null, platform: platformProperties.has(p.PropertyId) })),
@@ -141,9 +146,10 @@ export function withoutHidden(doc, hidden) {
     Statements: (s) => properties.has(s.Property) || (type.has(s.Property) && classes.has(s.ObjectThing)) || classes.has(s.Subject),
     VocabularyLinks: (l) => (l.Thing != null && classes.has(l.Thing)) || (l.Property != null && properties.has(l.Property)),
   };
-  // (a vocabulary only links left out name is no part of the file either: its prefix would be the one thing of it the file said)
-  const linksOut = (doc.VocabularyLinks?.data || []).filter(out.VocabularyLinks), linksIn = (doc.VocabularyLinks?.data || []).filter((l) => !out.VocabularyLinks(l));
-  out.Vocabularies = (v) => linksOut.some((l) => l.Vocabulary === v.VocabularyId) && !linksIn.some((l) => l.Vocabulary === v.VocabularyId);
+  // (a vocabulary no link that stays names is no part of the file either: its prefix would be the one thing of it the file said. The vocabularies are the
+  // build's, there for a world to link a term to, and a world of a type whose taxonomy links to none, a pizzeria, has no link to name one until somebody makes it.)
+  const linksIn = (doc.VocabularyLinks?.data || []).filter((l) => !out.VocabularyLinks(l));
+  out.Vocabularies = (v) => !linksIn.some((l) => l.Vocabulary === v.VocabularyId);
   const kept = { ...doc }, left = {};
   for (const [name, isOut] of Object.entries(out)) {
     if (!Array.isArray(doc[name]?.data)) continue;
