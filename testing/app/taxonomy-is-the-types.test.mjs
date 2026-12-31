@@ -129,3 +129,17 @@ test('a garage and a town saved before are as they were', () => {
   const town = worldRows(fileOf('bremen-musician-town'), hub());
   assert.deepEqual(upgraded(structuredClone(town)), town);
 });
+
+// (2026-12-31: the kinds of axiom were read off the rows the running world happened to have, so a world with inverses alone refused the file of a bigger one:
+// a home kitchen could not grow into the shop, whose file has a subproperty)
+test('the kinds of axiom are the form\'s four, whatever axioms the running world has', () => {
+  const dir = tempDir('axiom-kinds-'), hubPath = path.join(dir, 'effortless-rulebook.json');
+  fs.copyFileSync(committedHub(), hubPath);
+  const lay = (file) => { const rows = worldRows(JSON.stringify(file), hubPath); layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) }); return rows; };
+  const scratch = JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds/from-scratch.world.json'), 'utf8'));
+  lay(scratch);
+  assert.deepEqual(new Workspace(hubPath).rows('PropertyAxioms'), [], 'a world from scratch has no axiom');
+  const rows = worldRows(JSON.stringify({ ...scratch, properties: [{ id: 'likes', label: 'likes', kind: 'link' }, { id: 'adores', label: 'adores', kind: 'link' }], axioms: [{ kind: 'subproperty', property: 'likes', first: 'adores' }] }), hubPath);
+  assert.deepEqual(rows.PropertyAxioms.map((a) => a.Kind), ['subproperty']);
+  assert.throws(() => worldRows(JSON.stringify({ ...scratch, properties: [{ id: 'likes', label: 'likes', kind: 'link' }], axioms: [{ kind: 'sideways', property: 'likes', first: 'likes' }] }), hubPath), /an axiom is inverse, subproperty, chain, disjoint/);
+});

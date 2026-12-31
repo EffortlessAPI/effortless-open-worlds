@@ -53,8 +53,8 @@ test('The Platform\'s gear: its own groups, the rules where they work, no family
   } finally { app.stop(); }
 });
 
-test('a world with no family names no Family heading (Rosa\'s Garage keeps Friends and siblings: Ann is a friend of Ben); a world with one keeps it', { timeout: 300000 }, async () => {
-  for (const [file, has, hasNot] of [['rosas-garage.world.json', ['Friends and siblings'], ['Family', 'School', 'About a person']], ['linden-family.world.json', ['Family'], ['School']]]) {
+test('a world with no family names no Family heading (Rosa\'s Garage has Friends, the heading of its own type: Ann is a friend of Ben); a world with one keeps it', { timeout: 300000 }, async () => {
+  for (const [file, has, hasNot] of [['rosas-garage.world.json', ['Friends'], ['Family', 'Friends and siblings', 'School', 'About a person']], ['linden-family.world.json', ['Family'], ['School']]]) {
     const port = 43455, app = await startApp({ port, env: { RULEBOOK_PATH: world(file) } });
     try {
       const shown = headings(await app.api('GET', '/api/world'));

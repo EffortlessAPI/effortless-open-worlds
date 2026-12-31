@@ -21,6 +21,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/app-modules-parse.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/app.test.mjs": {
    "green": true,
    "seconds": 118,
@@ -403,13 +410,6 @@
    "green": true,
    "seconds": 18,
    "pass": 4,
-   "fail": 0,
-   "skipped": 0
-  },
-  "testing/app/empty-town-is-a-template.test.mjs": {
-   "green": true,
-   "seconds": 4,
-   "pass": 1,
    "fail": 0,
    "skipped": 0
   },
@@ -837,6 +837,13 @@
    "green": true,
    "seconds": 7,
    "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/from-scratch-is-a-template.test.mjs": {
+   "green": true,
+   "seconds": 8,
+   "pass": 2,
    "fail": 0,
    "skipped": 0
   },
@@ -1789,6 +1796,13 @@
    "green": true,
    "seconds": 5,
    "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/taxonomy-is-the-types.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 12,
    "fail": 0,
    "skipped": 0
   },

@@ -138,6 +138,7 @@ export function drawWorld(file, random = Math.random) {
 }
 
 // The file, laid over this build's rulebook file (hubPath): a whole version's rows { Table: rows }.
+export const AXIOM_KINDS = ['inverse', 'subproperty', 'chain', 'disjoint'];
 export function worldRows(given, hubPath, { random = Math.random } = {}) {
   const file = drawWorld(readWorldFile(given), random);
   const ws = new Workspace(hubPath);
@@ -238,7 +239,9 @@ export function worldRows(given, hubPath, { random = Math.random } = {}) {
   // The axioms: the platform's own (this build's rows no world wrote) between kinds of fact the world has, and the world's own, each a row marked so. An
   // axiom the file gives no id has the id the ontology form gives it (inverse:P, chain:P, subproperty:P~Q, disjoint:P~Q): any other is refused when the
   // world's tables are written ("would come back as chain:P").
-  const axiomKinds = new Set(ws.rows('PropertyAxioms').map((x) => x.Kind));
+  // (the kinds are the form's own four, PropertyAxioms.Kind's description: never the kinds the running world's rows happen to have, which for a world with
+  // inverses alone refused the file of a bigger world it grows into, 2026-12-31)
+  const axiomKinds = new Set(AXIOM_KINDS);
   const axiomRow = Object.fromEntries(ws.table('PropertyAxioms').stored.map((f) => [f, null]));
   // (the class a chain goes through: a class of the platform's or of the world's, or one a definition of either works out)
   const definedIds = new Set([...platformDefinitions.map((d) => d.ClassDefinitionId), ...list(file.definitions).map((d) => d.ClassDefinitionId)]);
