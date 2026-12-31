@@ -77,7 +77,8 @@ seconds of a change on each of the three engines, and they agree cell for cell.
   `session-tests/run_all.py`, with Docker's ROBOT image, Java and the global CLI; about an hour). A red there is a file to fix, never to skip.
 - **On this machine you may always stop, build, test and start the app** (`./start.sh`, in the foreground, port 43210). An app a
   session starts has no chat (no `ANTHROPIC_API_KEY`: never read or set it): say so, and let the owner restart his own.
-- A published stage is production: nothing there without the owner's yes.
+- A published stage's database is production: nothing in it (schema, rows, restart) without the owner's yes. Publishing the site itself is approved
+  (owner, 2026-12-31).
 - **The films are made from this checkout's commits, and borrow its installed packages.** The videos repository serves each film from a
   pinned commit of this one (so a rename here never changes a finished film), and starts that pinned app with the `node_modules`
   folders of this working tree: do not delete or reinstall them while films are being made.
@@ -86,8 +87,8 @@ seconds of a change on each of the three engines, and they agree cell for cell.
 
 - The checkout is on the Loops line, `effortless-loops-talismans-towns`. Commit only your own files, by name; several sessions
   and Loops write here. Push with `tools/push-with-loops.sh`; main takes the branch only by "Squash and merge" of its pull request.
-- After a change to the app or a build that a published house must see, the copy's image is published and its tag named in
-  `effortless-app.json` (the owner's yes).
+- After a change to the app or a build that a published house must see, the copy's image is published (`world-copy/publish-image.sh <tag>`, no need to ask; it
+  tags the commit `image/<tag>`, which is how an earlier one is published again) and its tag named in `effortless-app.json`.
 
 ## Say "not known isn't no" sparingly (owner, 2026-12-31)
 

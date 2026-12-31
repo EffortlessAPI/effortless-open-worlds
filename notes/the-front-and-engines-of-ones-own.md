@@ -61,7 +61,7 @@ ONLY for the tests (`startApp` sets it unless a test asks for the front). `towns
   `town-copy/cpln/start-copy.mjs` and `stop-copy.mjs` (REST, like the platform's own client; a `.mjs` command is run by the app's own node), the org, the
   GVC `talismans-southpark-ontology` and the copy's image. The one Secret is `TOWN_COPY_CPLN_TOKEN` (a key of the service account
   `southpark-town-copies`; `town-copy/cpln/access.yaml` is what it may do). **After a change to the app or a build, publish the copy's image**
-  (`town-copy/publish-image.sh <tag>`: a push to the org's registry, so the owner's yes) **and name the new tag in `effortless-app.json`**: a house runs
+  (`world-copy/publish-image.sh <tag>`; approved without asking, owner 2026-12-31) **and name the new tag in `effortless-app.json`**: a house runs
   the image, the site runs the release, and nothing checks that the two are level. A stage's first people are migration `0004-people-who-sign-in`.
   The sign-in tenant is the project's own (`tenantId` in `server/magic-links/magic-links.config.json`): with `STAGE` a published stage's name the door
   emails a code; unset, it is "pick who you are". `./start.sh` on this machine is still the site's own one town; `./start.sh --front` is the front with
@@ -91,8 +91,10 @@ ONLY for the tests (`startApp` sets it unless a test asks for the front). `towns
   `/usr/local/bin` first on the PATH: it has `psycopg2`, `rdflib` and `owlrl`; `/usr/bin`'s has no `psycopg2` (Compare the engines fails with
   "No module named 'psycopg2'") and Homebrew's has no `rdflib`.
   `node --test testing/app/build-says-when-it-did-not-run.test.mjs`.
-- **The image is the working tree at the time it was built**: rebuild it (`docker build -f town-copy/Dockerfile -t southpark-town-copy:dev .`) after a
-  project build or a change to the app, or a copy runs yesterday's pages.
+- **A published image is the commit it is tagged with** (`git tag image/<tag>`, pushed by the script): the script builds that commit, with this
+  machine's git-ignored build outputs beside it, so uncommitted work stays out. To publish an earlier one again, check out its tag, build the project
+  and run the script under a new tag. A local image (`docker build -f world-copy/Dockerfile -t southpark-town-copy:dev .`) is the working tree:
+  rebuild it after a build or a change to the app, or a copy runs yesterday's pages.
 - Tests: `town-copy.test.mjs`, `front.test.mjs`, `held-to-rls.test.mjs`. They use ports 438xx.
 - **Anybody with an email may join, and no engine starts before the email is confirmed** (owner, 2026-12-28: "before starting up an engine for any
   user, we need to confirm their email address. At least for now"). An address that asks for a code is made a person first, and is a name in the table
