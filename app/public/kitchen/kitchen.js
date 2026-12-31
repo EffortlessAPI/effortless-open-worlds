@@ -882,8 +882,8 @@ async function look() {
   const p = kitchenPlan(view, BINDINGS);
   clockRead = { clock: view.clock ?? null, at: Date.now() };
   // (what the world says about time moves with the clock: it is painted on every look and is no reason to draw the kitchen again)
-  const timeless = { ...p, clock: null, suppliers: p.suppliers.map((x) => ({ ...x, secondsLate: null, minutesLate: null })), dishes: p.dishes.map((d) => ({ ...d, secondsPast: null, minutesPast: null })) };
-  const key = JSON.stringify([timeless, view.links, view.isA, view.values.filter((v) => !(p.suppliers.length && [p.terms.secondsLate, p.terms.minutesLate, p.terms.secondsPast, p.terms.minutesPast].includes(v.property))), view.texts?.['kitchen-title']]);
+  const timeless = { ...p, clock: null, suppliers: p.suppliers.map((x) => ({ ...x, secondsLate: null, minutesLate: null })), dishes: p.dishes.map((d) => ({ ...d, secondsPast: null, minutesPast: null, least: null, servedBy: null })) };
+  const key = JSON.stringify([timeless, view.links, view.isA, view.values.filter((v) => !v.derived && !(p.suppliers.length && [p.terms.secondsLate, p.terms.minutesLate, p.terms.secondsPast, p.terms.minutesPast].includes(v.property))), view.texts?.['kitchen-title']]);
   Card.lookAgain();
   Facts.render();
   if (key === seen) { plan = p; paintSigns(); paintClock(); applyLate(); return pencils(svg, { label: (id) => labelOf(id), open: openCard }); }

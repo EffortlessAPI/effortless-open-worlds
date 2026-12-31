@@ -63,7 +63,7 @@ test('the plan reads the tables through the catalog, and the tables are changed 
   const app = await startApp({ engine: 'typescript', port: 44901, env: { RULEBOOK_PATH: world() } });
   try {
     const manager = await app.api('GET', '/api/visualizers/Manager'), kitchen = await app.api('GET', '/api/visualizers/Kitchen');
-    for (const v of [manager, kitchen]) assert.deepEqual(Object.keys(v.widgets.Tables.roles).sort(), ['foodDueAt', 'hasTable', 'restaurant', 'seatedAt', 'servedAt', 'serveWithin', 'table'], 'the catalog says what of a world the Tables read');
+    for (const v of [manager, kitchen]) assert.deepEqual(Object.keys(v.widgets.Tables.roles).sort(), ['foodDueAt', 'hasTable', 'restaurant', 'seatedAt', 'serveWithin', 'servedAt', 'table'], 'the catalog says what of a world the Tables read');
     assert.equal(kitchen.widgets.Pass.roles.least, 'leastMinutes');
     const plan = () => app.api('GET', '/api/world').then((w) => kitchenPlan(w, manager.widgets));
     let p = await plan();
@@ -117,10 +117,12 @@ test('on the Manager\'s desk: the tables are listed and changed, a ticket\'s tab
     // seated, and the restaurant's promise changed: the ticket's time left follows
     await page.run(`document.querySelector('[data-seat="${nine}"]').click()`);
     await page.until(`/90 min left/.test(document.querySelector('tr[data-dish="PlumTart"] .left').textContent)`, 'ninety minutes from now');
-    await page.run('(() => { const i = document.getElementById("serve-within"); i.focus(); i.value = "30"; i.dispatchEvent(new Event("change")); i.blur(); })()');
-    await page.until(`/30 min left/.test(document.querySelector('tr[data-dish="PlumTart"] .left').textContent)`, 'thirty minutes promised');
-    await page.until(`document.querySelector('tr[data-dish="PlumTart"]').classList.contains('warned')`, 'forty needed, thirty left: at risk');
-    assert.equal(await page.run(`document.querySelector('tr[data-dish="PlumTart"] .status').textContent`), 'At risk');
+    await page.run('(() => { const i = document.getElementById("serve-within"); i.focus(); i.value = "25"; i.dispatchEvent(new Event("change")); i.blur(); })()');
+    await page.until(`/25 min left/.test(document.querySelector('tr[data-dish="PlumTart"] .left').textContent)`, 'twenty-five minutes promised');
+    // the chicken's table was seated ten minutes ago: fifteen minutes left, twenty needed. Nothing it waits for is late or near: it is at risk for time alone.
+    await page.until(`document.querySelector('tr[data-dish="RoastChicken"]').classList.contains('warned')`, 'twenty needed, fifteen left: at risk');
+    assert.equal(await page.run(`document.querySelector('tr[data-dish="RoastChicken"] .status').textContent`), 'At risk');
+    assert.match(await page.run(`document.querySelector('tr[data-dish="RoastChicken"] .left').textContent`), /15 min left/);
     // taken away
     await page.run(`document.querySelector('[data-remove-table="${nine}"]').click()`);
     await page.until('document.querySelectorAll("#tables tbody tr").length === 3', 'three tables again');

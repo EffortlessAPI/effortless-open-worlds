@@ -221,7 +221,7 @@ test('the plan reads only the terms the catalog binds: other terms, other drawin
   };
   const roles = (r) => ({ roles: r });
   const bindings = { Stove: roles({ cook: 'Baker', chef: 'Boss', lineCook: 'Hand', cooks: 'makes', station: 'at', needsIngredient: 'wants', reliesOn: 'trusts' }),
-    Pass: roles({ dish: 'Plate', soup: 'Broth', main: 'Big', dessert: 'Sweet', table: 'for', cookedBy: 'madeBy', needs: 'uses', dependsOn: 'relies', served: 'by', done: 'ate', minutesPast: 'mpast', takes: 'takes', secondsPast: 'spast', pastServe: 'past' }),
+    Pass: roles({ dish: 'Plate', soup: 'Broth', main: 'Big', dessert: 'Sweet', table: 'for', cookedBy: 'madeBy', needs: 'uses', dependsOn: 'relies', served: 'by', done: 'ate', minutesPast: 'mpast', takes: 'takes', secondsPast: 'spast', pastServe: 'past', least: 'atLeast' }),
     Pantry: roles({ ingredient: 'Spice', comesFrom: 'from', stock: 'Held', standsInFor: 'swaps' }), DeliveryDoor: roles({ supplier: 'Source', farm: 'Field', bakery: 'Oven', supplies: 'gives' }),
     DeliveryClock: roles({ due: 'due', arrived: 'here', secondsLate: 'secs', minutesLate: 'mins', pastDue: 'past', window: 'span', soon: 'Near', departed: 'Gone', nearDue: 'closing', hasLeft: 'gone', called: 'phoned', late: 'Tardy', atRisk: 'Shaky', worried: 'Anxious', warned: 'Heads', nervous: 'Edgy', asked: 'Quizzed' }) };
   view.isA.push({ individual: 'Mine', class: 'Tardy' }, { individual: 'Stew', class: 'Shaky' });
