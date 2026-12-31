@@ -89,6 +89,13 @@ seconds of a change on each of the three engines, and they agree cell for cell.
 - After a change to the app or a build that a published house must see, the copy's image is published and its tag named in
   `effortless-app.json` (the owner's yes).
 
+## Say "not known isn't no" sparingly (owner, 2026-12-31)
+
+In narration, pages, docs and replies, do not present the open-world assumption ("that isn't a no", "it's not known until somebody
+says") as a revelation. To people who work in open worlds it is as trivial as the sun coming up; to anybody else it is an abstract
+sentence. Say it only where something on screen turns on it, in that example's own terms (Tomas hasn't voted yet), and never as a
+film's payoff or closing line.
+
 ## Nothing borrowed
 
 No file names somebody else's characters, show or picture site (`no-borrowed-names.test.mjs` reads every tracked file; never add
