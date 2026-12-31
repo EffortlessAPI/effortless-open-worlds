@@ -325,14 +325,14 @@ async function setSeconds(ride, n) { await edit([{ op: 'state', subject: ride, p
 function heightBoard(parent, x, cm, most) {
   const g = mk('g', { class: 'height-board', transform: `translate(${x} ${QUEUE_Y})` }, parent);
   g.dataset.cm = String(cm ?? '');
-  const hand = cm ? -cm * CM : null, cap = most ? -most * CM : null, top = Math.min(hand ?? 0, cap ?? 0);     // the board's sign is over the highest mark
+  const hand = cm != null ? -cm * CM : null, cap = most ? -most * CM : null, top = Math.min(hand ?? 0, cap ?? 0);     // the board's sign is over the highest mark
   mk('rect', { x: -3.5, y: top - 70, width: 7, height: -top + 70, fill: '#a0703f', stroke: '#6b4a2b', 'stroke-width': 1 }, g);
-  for (let c = 20; c < (cm || most); c += 20) mk('line', { x1: -3.5, x2: 1, y1: -c * CM, y2: -c * CM, stroke: '#3e2a17', 'stroke-width': 1 }, g);
+  for (let c = 20; c < (cm ?? most); c += 20) mk('line', { x1: -3.5, x2: 1, y1: -c * CM, y2: -c * CM, stroke: '#3e2a17', 'stroke-width': 1 }, g);
   mk('rect', { x: -32, y: top - 68, width: 64, height: 56, rx: 9, fill: '#ffd23f', stroke: '#1c2a3a', 'stroke-width': 1.8 }, g);
   const lines = String(words('fair-tall')).split(' ');
   const half = Math.ceil(lines.length / 2);
   [lines.slice(0, half).join(' '), lines.slice(half).join(' ')].forEach((l, i) => { const t = mk('text', { y: top - 52 + i * 11 }, g); t.textContent = l; });
-  const cmText = mk('text', { class: 'cm', y: top - 19 }, g); cmText.textContent = cm ? words('fair-cm', { n: cm }) : words('fair-max', { n: most });
+  const cmText = mk('text', { class: 'cm', y: top - 19 }, g); cmText.textContent = cm != null ? words('fair-cm', { n: cm }) : words('fair-max', { n: most });
   if (hand !== null) {
     // the hand at the least height, pointing at whoever stands in the line
     mk('path', { d: `M3 ${hand - 3}h16a3 3 0 0 1 0 6h-16z`, fill: '#e23b4b', stroke: '#1c2a3a', 'stroke-width': 1.2 }, g);
