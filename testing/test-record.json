@@ -385,6 +385,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/discuss-works-out-once.test.mjs": {
+   "green": true,
+   "seconds": 7,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/discuss.test.mjs": {
    "green": true,
    "seconds": 24,
@@ -1029,6 +1036,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/height-board-of-zero.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/held-to-rls.test.mjs": {
    "green": true,
    "seconds": 3,
@@ -1159,6 +1173,13 @@
    "green": true,
    "seconds": 0,
    "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/kitchen-tables.test.mjs": {
+   "green": true,
+   "seconds": 18,
+   "pass": 3,
    "fail": 0,
    "skipped": 0
   },

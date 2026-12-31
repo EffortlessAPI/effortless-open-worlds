@@ -85,7 +85,8 @@ test('every built-in world lays over this build: small enough to reason about, e
     // stored rulebook reasons step by step, so the Fair is reasoned from its tables from the opening (owner: yes). Then 15 (2026-12-23), for Gran,
     // already in the world with her name and her face and nothing else (the Max film's cut 9: she is in the list of what is not drawn until she buys).
     // And Ann's Brakes (2026-12-22): 11, for the parts supplier Rosa walks to for the brake pads (the film "Rosa's Garage"); its form is the small one.
-    const cap = { 'linden-family': 14, 'town-hall': 11, 'corner-kitchen': 14, 'four-generations': 54, 'family-fair': 15, 'starter-fair': 12, 'anns-brakes': 12 }[t.id] ?? 10;
+    // The Corner Kitchen: 18 (2026-12-31), for the restaurant and its three tables, things of the world now (it was past the 12 already, reasoned from its tables).
+    const cap = { 'linden-family': 14, 'town-hall': 11, 'corner-kitchen': 18, 'four-generations': 54, 'family-fair': 15, 'starter-fair': 12, 'anns-brakes': 12 }[t.id] ?? 10;
     // (2026-12-25: what is counted is what the step-by-step form grows with, the most individuals one kind of link a rule reads can join: a world's homes,
     // which no person-to-person link can join, are not counted; candidates.mjs stepByStepOf, the one reading of it)
     const sized = new Workspace(HUB); sized.replaceAll(rows);
