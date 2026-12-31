@@ -6,7 +6,7 @@ formulas. Three engines generated from that rulebook compute it (TypeScript, Pos
 are held to the same answer. The HermiT reasoner checks the conclusions, and any number of views show the world.
 Every view that can change the world changes the same rows.
 
-It is one of more than 25 rulebooks of a larger, tested corpus, and the engines it is built with are graded
+It is one of dozens of examples in a larger, tested corpus, and the engines it is built with are graded
 there value by value: [the receipts](#the-receipts) are further down.
 
 > [MIT licensed](LICENSE). Clone it, and the app runs, the build runs and the tests run. The build's generators are
@@ -133,7 +133,7 @@ HermiT, engine and scale figures: written by tests into [`testing/results/`](tes
 
 ### In the larger corpus
 
-This repository is one of more than 25 rulebooks of [effortless-rulebooks](https://github.com/effortlessapi/effortless-rulebooks),
+This repository is one of dozens of examples in [effortless-rulebooks](https://github.com/effortlessapi/effortless-rulebooks),
 where business rules are defined once as data and injected mechanically into 15+ execution substrates (Postgres, Python,
 Go, TypeScript, OWL, Excel, COBOL...), each graded value by value against the same answer key. This repository's
 generators are among those graded.
@@ -198,7 +198,7 @@ The idea of teaching an ontology through a town, and the five rules the model st
 
 **Which output is the real implementation?** The rulebook. Postgres, TypeScript, OWL, Excel, COBOL and English are each built from it, and each is graded against the same answers.
 
-**Who checks that the answers are right?** Twice. Inside, engines built by different tools have to reproduce each value. Outside, HermiT, a reasoner we did not write, reads the generated OWL: it agreed on 726 of 726 conclusions across 23 projects, and differed on 0 of 127 random worlds in Open Worlds.
+**Who checks that the answers are right?** Twice. Inside, engines built by different tools have to reproduce each value. Outside, HermiT, a reasoner we did not write, is asked what Postgres concluded: it agreed on 931 of the 931 conclusions it judged, and differed on 0 of 127 random worlds in Open Worlds.
 
 **I already have an OWL ontology. Can I bring it?** Yes. Open Worlds imports Turtle as changes you review before they apply. If the file holds something the model has no place for, it lists those lines.
 
@@ -208,7 +208,7 @@ The idea of teaching an ontology through a town, and the five rules the model st
 
 **Can five primitives express recursion, a search or a circular definition?** Yes. Transitive closure is a declared field type. A search is a table of candidates and a formula that marks the valid ones. A circular definition is reasoned in rounds. Six worked sentences are on the conjecture page.
 
-**How large a model has it run?** A 264-table ontology with 33,964 rows, on seven engines. In Open Worlds, a world of 1,025 individuals is answered inside ten seconds of a change on each of three engines.
+**How large a model has it run?** A 264-table ontology with 33,964 rows. In Open Worlds, a world of 1,025 individuals is answered inside ten seconds of a change. The six large examples go deep, and ACME is there for breadth: a toy on purpose, built to each engine.
 
 The whole list, with the full answers: [https://www.effortlessapi.com/faq](https://www.effortlessapi.com/faq). As Markdown, for a prompt: [https://www.effortlessapi.com/faq.md](https://www.effortlessapi.com/faq.md).
 
