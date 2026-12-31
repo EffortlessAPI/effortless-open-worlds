@@ -20,6 +20,7 @@ const ADMIN = 'https://effortlessapi.github.io/effortless-open-worlds/ns/adminis
 const PROCESS = 'https://effortlessapi.github.io/effortless-open-worlds/ns/process#';
 const GARAGES = 'https://effortlessapi.github.io/effortless-open-worlds/ns/garages#';
 const PIZZA = 'https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#';
+const WORLD = 'https://effortlessapi.github.io/effortless-open-worlds/ns/world#';
 
 const turtleOf = async (port) => {
   const res = await fetch(`http://127.0.0.1:${port}/api/owl/ontology.ttl`, { headers: { 'X-ERB-Backend': 'typescript' } });
@@ -39,7 +40,7 @@ test('the rulebook says the namespace of each type of world, as data', () => {
   const doc = JSON.parse(fs.readFileSync(committedHub(), 'utf8'));
   const row = doc.__meta__.data.find((r) => r.MetaKey === 'type-namespaces');
   assert.ok(row, '__meta__ has the row type-namespaces');
-  assert.deepEqual(JSON.parse(row.JsonValue), { Town: { iri: TOWNS, prefix: 'towns' }, Administration: { iri: ADMIN, prefix: 'admin' }, Process: { iri: PROCESS, prefix: 'process' }, Garages: { iri: GARAGES, prefix: 'garages' }, Pizza: { iri: PIZZA, prefix: 'pizza' } });
+  assert.deepEqual(JSON.parse(row.JsonValue), { Town: { iri: TOWNS, prefix: 'towns' }, Administration: { iri: ADMIN, prefix: 'admin' }, Process: { iri: PROCESS, prefix: 'process' }, Garages: { iri: GARAGES, prefix: 'garages' }, Pizza: { iri: PIZZA, prefix: 'pizza' }, World: { iri: WORLD, prefix: 'world' } });
   for (const t of doc.WorldTemplates.data) assert.ok(JSON.parse(row.JsonValue)[t.WorldType], `${t.WorldTemplateId} is of type ${t.WorldType}, which has a namespace`);
 });
 

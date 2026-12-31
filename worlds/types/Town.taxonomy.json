@@ -63,5 +63,29 @@
     {"VocabularyLinkId":"isSpouseOf~rel:spouseOf","Property":"isSpouseOf","Relation":"rdfs:subPropertyOf","Vocabulary":"rel","LocalName":"spouseOf","SortOrder":14},
     {"VocabularyLinkId":"isFriendOf~foaf:knows","Property":"isFriendOf","Relation":"rdfs:subPropertyOf","Vocabulary":"foaf","LocalName":"knows","SortOrder":15},
     {"VocabularyLinkId":"isFriendOf~rel:friendOf","Property":"isFriendOf","Relation":"rdfs:subPropertyOf","Vocabulary":"rel","LocalName":"friendOf","SortOrder":16}
-  ]
+  ],
+  "PickGroups": [
+    {"PickGroupId":"family","Label":"Family","Description":"Who is whose: parents, children, spouses, and what follows down the generations.","SortOrder":1},
+    {"PickGroupId":"friends","Label":"Friends and siblings","Description":"Links that hold both ways: who plays with whom, who fights whom.","SortOrder":2},
+    {"PickGroupId":"school","Label":"School","Description":"Who attends where, what that makes somebody (a Student) and somewhere (a School), and what a school is that the world works out.","SortOrder":3},
+    {"PickGroupId":"person","Label":"About a person","Description":"What a person says about themselves: an age, a color, an address, whether they juggle.","SortOrder":4},
+    {"PickGroupId":"home","Label":"Home","Description":"Where people live: their homes, the number and street of each, and where somebody lives when nobody says.","SortOrder":5}
+  ],
+  "PickLinks": [
+    {"PickLinkId":"rule:domain|produces|Student","FromPick":"rule:domain","Relation":"produces","ToPick":"Student","IsRequired":false},
+    {"PickLinkId":"rule:domain|produces|School","FromPick":"rule:domain","Relation":"produces","ToPick":"School","IsRequired":false},
+    {"PickLinkId":"class:EmptyBuilding|counts|attends","FromPick":"class:EmptyBuilding","Relation":"counts","ToPick":"attends","IsRequired":true},
+    {"PickLinkId":"class:EmptyBuilding|needs|rule:domain","FromPick":"class:EmptyBuilding","Relation":"needs","ToPick":"rule:domain","IsRequired":true},
+    {"PickLinkId":"class:EmptyBuilding|needs|rule:subclass","FromPick":"class:EmptyBuilding","Relation":"needs","ToPick":"rule:subclass","IsRequired":true},
+    {"PickLinkId":"class:BigSchool|counts|attends","FromPick":"class:BigSchool","Relation":"counts","ToPick":"attends","IsRequired":true},
+    {"PickLinkId":"class:BigSchool|needs|rule:domain","FromPick":"class:BigSchool","Relation":"needs","ToPick":"rule:domain","IsRequired":true},
+    {"PickLinkId":"class:BigSchool|reads|setting:BigSchoolMinSize","FromPick":"class:BigSchool","Relation":"reads","ToPick":"setting:BigSchoolMinSize","IsRequired":false},
+    {"PickLinkId":"class:BigSchoolStudent|reads|class:BigSchool","FromPick":"class:BigSchoolStudent","Relation":"reads","ToPick":"class:BigSchool","IsRequired":true},
+    {"PickLinkId":"class:BigSchoolStudent|needs|class:BigSchool","FromPick":"class:BigSchoolStudent","Relation":"needs","ToPick":"class:BigSchool","IsRequired":true},
+    {"PickLinkId":"isGrandparentOf|needs|rule:chain","FromPick":"isGrandparentOf","Relation":"needs","ToPick":"rule:chain","IsRequired":true},
+    {"PickLinkId":"isGrandparentOf|reads|isParentOf","FromPick":"isGrandparentOf","Relation":"reads","ToPick":"isParentOf","IsRequired":true},
+    {"PickLinkId":"isAncestorOf|needs|rule:subproperty","FromPick":"isAncestorOf","Relation":"needs","ToPick":"rule:subproperty","IsRequired":true},
+    {"PickLinkId":"isAncestorOf|needs|rule:transitive","FromPick":"isAncestorOf","Relation":"needs","ToPick":"rule:transitive","IsRequired":true}
+  ],
+  "Rules": []
 }

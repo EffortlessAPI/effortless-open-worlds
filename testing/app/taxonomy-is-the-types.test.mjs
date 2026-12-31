@@ -34,7 +34,7 @@ test('every type of world has a taxonomy, and a town\'s is what the build\'s own
   // (the build's rulebook still holds a town as its version 1; while it does, the town's taxonomy and those rows say the same)
   const ws = new Workspace(committedHub());
   const stored = (name, row) => Object.fromEntries(ws.table(name).stored.filter((f) => row[f] !== null && row[f] !== undefined).map((f) => [f, row[f]]));
-  for (const [name, mine] of [['Things', (t) => t.Kind === 'class' && t.IsCarried !== true], ['Properties', (p) => p.IsCarried !== true], ['PropertyAxioms', (a) => a.IsCarried !== true], ['ClassDefinitions', (d) => d.IsCarried !== true]]) {
+  for (const [name, mine] of [['Things', (t) => t.Kind === 'class' && t.IsCarried !== true], ['Properties', (p) => p.IsCarried !== true], ['PropertyAxioms', (a) => a.IsCarried !== true], ['ClassDefinitions', (d) => d.IsCarried !== true], ['PickGroups', () => true], ['PickLinks', () => true]]) {
     assert.deepEqual(TOWN[name], ws.rows(name).filter(mine).map((r) => stored(name, r)), `the town's ${name} are the build's own rows`);
   }
 });

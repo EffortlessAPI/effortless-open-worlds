@@ -8,6 +8,7 @@ import crypto from 'node:crypto';
 import { syncCandidates, isDerivedEntry, withoutCandidates } from '../lib/candidates.mjs';
 import { readerWithout } from '../lib/engines.mjs';
 import { hiddenInRows } from '../lib/world-kinds.mjs';
+import { taxonomyOf, typeOfRows } from '../lib/taxonomy.mjs';
 import { contentHash, NAME_KEY, VERSION_KEY } from '../lib/versions.mjs';
 import { layWorld, layWorldInto } from '../lib/layworld.mjs';
 import { closedProperties } from '../lib/worldfile.mjs';
@@ -577,7 +578,8 @@ async function worldNow(req) {
     axioms: ws.rows('PropertyAxioms').filter((a) => ![a.Property, a.First, a.Second].some((p) => p != null && hidden.properties.has(p)))
       .map((a) => ({ id: a.PropertyAxiomId, kind: a.Kind, property: a.Property, first: a.First, second: a.Second ?? null, through: a.Through ?? null, from: a.From ?? null, carried: a.IsCarried === true })),
     street: { features: inOrder(ws.rows('StreetFeatures')), groups: inOrder(ws.rows('StreetFeatureGroups')), settings: metaList('street-settings') },
-    picks: { groups: inOrder(ws.rows('PickGroups')), links: ws.rows('PickLinks') },
+    // (the headings of the gear and what a pick brings with it are the world's type's, lib/taxonomy.mjs: a pizzeria's gear has no Family and no School)
+    picks: (() => { const t = taxonomyOf(typeOfRows(ws)); return { groups: inOrder(t.PickGroups), links: t.PickLinks }; })(),
     texts: worldTexts(),
     // (the world's own clock, as the engine computed it: its now (WorldNow) at the instant `at` outside it, and its fields)
     clock: facts.clock,

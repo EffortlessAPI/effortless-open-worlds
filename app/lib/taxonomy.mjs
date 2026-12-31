@@ -16,6 +16,10 @@ import fs from 'node:fs';
 export const TAXONOMY_FORMAT = 'effortless-taxonomy/1';
 // The tables a taxonomy has rows of, each with its key.
 export const TAXONOMY_TABLES = { Things: 'ThingId', Properties: 'PropertyId', PropertyAxioms: 'PropertyAxiomId', ClassDefinitions: 'ClassDefinitionId', VocabularyLinks: 'VocabularyLinkId' };
+// ... and how the type's gear reads (a file may leave them out): the headings its picks stand under (PickGroups) and what ticking one brings with it (PickLinks),
+// which a world's page is given in place of the build's rows; and the rules in the type's own words (Rules: each a RuleId with the fields laid over the
+// build's row, its Explanation and its PickGroup), so that outside a town "Inverse" is not explained with a parent and a child, under the heading Family.
+export const GEAR_TABLES = { PickGroups: 'PickGroupId', PickLinks: 'PickLinkId', Rules: 'RuleId' };
 const DIR = new URL('../../worlds/types/', import.meta.url);
 
 // The type a world is when its file, or its saved world row, names none: a file written before a world had a type is a town.
@@ -38,6 +42,10 @@ export function taxonomyOf(type) {
       if (row.IsCarried === true) throw new Error(`${where} marks ${name} ${row[key]} as carried: a taxonomy's row is the type's, never one world's`);
     }
     if (new Set(file[name].map((row) => row[key])).size !== file[name].length) throw new Error(`${where} has one ${key} twice in ${name}`);
+  }
+  for (const [name, key] of Object.entries(GEAR_TABLES)) {
+    if (file[name] === undefined) file[name] = [];
+    if (!Array.isArray(file[name]) || file[name].some((row) => row?.[key] == null || row[key] === '')) throw new Error(`${where} has a ${name} that is not a list of rows, each with its ${key}`);
   }
   if (file.Things.some((t) => t.Kind !== 'class')) throw new Error(`${where} has a row of Things that is no class: a taxonomy has no individuals`);
   if (file.Properties.filter((p) => p.PropertyKind === 'type').length !== 1) throw new Error(`${where} needs exactly one kind of fact of PropertyKind type (the one that states a class)`);

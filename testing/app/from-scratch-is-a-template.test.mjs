@@ -62,6 +62,11 @@ test('nothing of a town is anywhere in a world started from scratch, on each eng
       const said = JSON.stringify([t.classes, t.properties, t.definitions, t.kinds, t.picks]);
       for (const term of townTerms) assert.ok(!new RegExp(`"${term}"`).test(said), `${engine}: the world names the town's ${term}`);
       assert.deepEqual(t.individuals, [], `${engine}: nobody`);
+      assert.deepEqual([t.picks.groups, t.picks.links], [[], []], `${engine}: the gear has no heading of a town's (Family, School ...) and no pick that brings a school`);
+      for (const r of t.rules) {
+        assert.doesNotMatch(r.Explanation, /parent|child|spouse|friend|school|student|ancestor|attends|grade/i, `${engine}: the rule ${r.RuleId} is explained with a town: ${r.Explanation}`);
+        assert.equal(r.PickGroup ?? null, null, `${engine}: the rule ${r.RuleId} stands under a town's heading`);
+      }
     }
     // somebody builds: a class, two people of it, a kind of link between them that holds both ways
     await change(app, { op: 'class', label: 'Sailor' });
@@ -77,6 +82,6 @@ test('nothing of a town is anywhere in a world started from scratch, on each eng
     }
     const t = await worldOf(app);
     assert.deepEqual(t.classes.map((c) => [c.id, c.carried]), [['Sailor', true]], 'the class is the world\'s own');
-    assert.deepEqual(t.properties.filter((p) => p.PropertyId !== 'isA').map((p) => [p.PropertyId, p.IsCarried]), [['sailsWith', true]], 'and so is the kind of fact');
+    assert.deepEqual(t.properties.map((p) => p.PropertyId), ['isA', 'sailsWith'], 'and the kind of fact is its one own');
   } finally { app.stop(); }
 });

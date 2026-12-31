@@ -271,7 +271,10 @@ export function worldRows(given, hubPath, { random = Math.random } = {}) {
 
   const rules = map(file.rules, 'rules');
   for (const id of Object.keys(rules)) if (!ws.get('Rules', id)) fail(`switches the rule ${id}, which the platform does not have (it has ${ws.rows('Rules').map((r) => r.RuleId).join(', ')})`);
-  world.Rules = ws.rows('Rules').map((r) => ({ ...r, IsEnabled: rules[r.RuleId] === true }));
+  // (each rule in the words of the world's type: the taxonomy's Rules row laid over the build's, lib/taxonomy.mjs)
+  const ruleWords = new Map(taxonomy.Rules.map((r) => [r.RuleId, r]));
+  for (const id of ruleWords.keys()) if (!ws.get('Rules', id)) fail(`is of type ${taxonomy.type}, whose taxonomy words the rule ${id}, which the platform does not have`);
+  world.Rules = ws.rows('Rules').map((r) => ({ ...r, ...(ruleWords.get(r.RuleId) ?? {}), IsEnabled: rules[r.RuleId] === true }));
   // groups: the world's own headings for its gear (owner, 2026-12-21: a world's gear is grouped in its own words, never another world's Family and
   // School). Each is { label, picks }: its kinds of fact (a property's id) and rules ("rule:<RuleId>"), in order; laid as their PickGroup, the label
   // itself (a label of the platform's PickGroups rows is the platform's group, not the world's).

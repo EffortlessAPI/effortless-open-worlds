@@ -4,9 +4,21 @@
   "description": "The platform's catalog stands on its own terms: only the kind of fact that states a class is here.",
   "Things": [],
   "Properties": [
-    {"PropertyId":"isA","Label":"is a","PropertyKind":"type","Datatype":"","IsUserAddable":false,"HasOneCurrentValue":false,"IsSymmetric":false,"IsTransitive":false,"IsOutOfOntology":false,"IsCarried":false,"PickGroup":"school","SortOrder":10}
+    {"PropertyId":"isA","Label":"is a","PropertyKind":"type","Datatype":"","IsUserAddable":false,"HasOneCurrentValue":false,"IsSymmetric":false,"IsTransitive":false,"IsOutOfOntology":false,"IsCarried":false,"SortOrder":10}
   ],
   "PropertyAxioms": [],
   "ClassDefinitions": [],
-  "VocabularyLinks": []
+  "VocabularyLinks": [],
+  "PickGroups": [],
+  "PickLinks": [],
+  "Rules": [
+    {"RuleId":"inverse","Explanation":"A link stated one way also holds the other way round, under the name of its inverse.","PickGroup":null},
+    {"RuleId":"symmetric","Explanation":"A link of a kind that holds both ways is true for both of the two it joins.","PickGroup":null},
+    {"RuleId":"domain","Explanation":"A kind of fact says what its subject is, and what its object is: whoever a fact of it is stated of is a member of those classes.","PickGroup":null},
+    {"RuleId":"chain","Explanation":"Two links in a row give a third: the one the chain of the two concludes.","PickGroup":null},
+    {"RuleId":"disjoint","Explanation":"Two kinds of link that are disjoint never hold between the same two, and two classes that are disjoint share no member: where both are said, the world says so.","PickGroup":null},
+    {"RuleId":"subproperty","Explanation":"A link of a narrower kind is also a link of the broader kind.","PickGroup":null},
+    {"RuleId":"transitive","Explanation":"A link that reaches something which has the same link onward reaches that too.","PickGroup":null},
+    {"RuleId":"subclass","Explanation":"A member of a class is a member of the class it is a kind of.","PickGroup":null}
+  ]
 }

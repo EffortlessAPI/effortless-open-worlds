@@ -251,7 +251,9 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
     if (classSaid(name) || classSaid(id)) throw new Error(`${(classSaid(name) || classSaid(id)).Label} is already a class of this world`);
     const taken = ws.rows('Things').find((thing) => thing.Label === name || thing.ThingId === id);
     if (taken) throw new Error(`${taken.Label} is somebody or something in the world; a class cannot take the name`);
-    const said = subClassOf != null && String(subClassOf).trim() !== '' ? subClassOf : ws.get('__meta__', 'new-class-kind-of')?.StringValue ?? null;
+    // (where the world HAS that class: a world of a type with no Person, a pizzeria or one started from scratch, gets a class that is a kind of nothing)
+    const usual = ws.get('__meta__', 'new-class-kind-of')?.StringValue ?? null;
+    const said = subClassOf != null && String(subClassOf).trim() !== '' ? subClassOf : usual != null && classSaid(usual) ? usual : null;
     let broader = null;
     if (said != null) {
       broader = classSaid(said);

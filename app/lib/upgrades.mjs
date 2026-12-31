@@ -181,6 +181,10 @@ UPGRADES.push({
       gone.classes.add(t.ThingId);
       return false;
     });
+    // (each rule in the type's own words, where the row still says the town's: under one of the town's headings, lib/taxonomy.mjs Rules)
+    const townGroups = new Set(town.PickGroups.map((g) => g.PickGroupId)), words = new Map(mine.Rules.map((r) => [r.RuleId, r]));
+    if (Array.isArray(rows.Rules)) rows.Rules = rows.Rules.map((r) => (words.has(r.RuleId) && townGroups.has(r.PickGroup) ? { ...r, ...words.get(r.RuleId) } : r));
+    for (const p of rows.Properties) if (p.PropertyKind === 'type' && townGroups.has(p.PickGroup)) p.PickGroup = null;
     if (!gone.kinds.size && !gone.classes.size) return rows;
     if (Array.isArray(rows.ClassDefinitions)) rows.ClassDefinitions = rows.ClassDefinitions.filter((d) => d.IsCarried === true || !theirs.definitions.has(d.ClassDefinitionId));
     const definitionsGone = new Set([...theirs.definitions].filter((id) => !(rows.ClassDefinitions ?? []).some((d) => d.ClassDefinitionId === id)));
