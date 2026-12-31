@@ -116,7 +116,7 @@ HermiT, engine and scale figures: written by tests into [`testing/results/`](tes
 <!--results:end hermit-->
 <!--results:begin engines-->
 - **Across the engines.** The harness last graded Postgres, TypeScript, Python, Excel and OWL on 140,304 computed values each (2026-12-18); every
-  value passed. Postgres wrote the key. The other four reproduced it value for value
+  value passed. Postgres wrote the key. The other 4 reproduced it value for value
   ([the run](docs/checks.md#conformance)).
 <!--results:end engines-->
 - **Round trips.** For OWL, LinkML and Excel, a file exported and imported unedited comes back as no change; one edited, as exactly that edit. One test runs the whole tour, sending every file out and back
