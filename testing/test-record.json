@@ -385,6 +385,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/divide-by-zero.test.mjs": {
+   "green": true,
+   "seconds": 8,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/drop-says-the-worlds-words.test.mjs": {
    "green": true,
    "seconds": 6,
