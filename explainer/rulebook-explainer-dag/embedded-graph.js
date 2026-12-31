@@ -6601,6 +6601,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       { "PageTextId": "stop-discuss-placeholder", "Text": "What should change?", "Name": "stop-discuss-placeholder" },
       { "PageTextId": "stop-discuss-send", "Text": "Send", "Name": "stop-discuss-send" },
       { "PageTextId": "stop-discuss-working", "Text": "Changing the world…", "Name": "stop-discuss-working" },
+      { "PageTextId": "stop-discuss-checking", "Text": "Working out the world with these changes…", "Name": "stop-discuss-checking" },
+      { "PageTextId": "stop-discuss-looking", "Text": "Reading the world", "Name": "stop-discuss-looking" },
+      { "PageTextId": "stop-discuss-lost", "Text": "The site was started again while this was being answered, so the answer is lost. What was changed before that is kept: look at the world, then say what is still to do.", "Name": "stop-discuss-lost" },
       { "PageTextId": "stop-discuss-changed", "Text": "Changed", "Name": "stop-discuss-changed" },
       { "PageTextId": "stop-discuss-clear", "Text": "New conversation", "Name": "stop-discuss-clear" },
       { "PageTextId": "stop-discuss-you", "Text": "You", "Name": "stop-discuss-you" },
@@ -96525,4 +96528,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "245a9918932e2fb5" };
+}, stamp: "8bbfbd70a073ebb6" };

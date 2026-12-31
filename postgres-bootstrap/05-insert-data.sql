@@ -18091,6 +18091,15 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('stop-discuss-working', 'Changing the world…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-discuss-checking', 'Working out the world with these changes…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-discuss-looking', 'Reading the world') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-discuss-lost', 'The site was started again while this was being answered, so the answer is lost. What was changed before that is kept: look at the world, then say what is still to do.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
 VALUES ('stop-discuss-changed', 'Changed') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)

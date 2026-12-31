@@ -56,27 +56,54 @@ export function createDiscuss({ actionsFor, ask = askModel }) {
 
   // messages: the conversation so far as plain text turns [{ role: 'user' | 'assistant', content: '...' }]. The model
   // reads the world again with describe_world when it needs it, so only the words are kept between messages.
-  async function chat(messages, request) {
+  // What the world is computed with is checked ONCE, when the model is done or reads the world again, never after each change (owner, 2026-12-31: a
+  // dozen changes each waited for the whole world to be computed, minutes with nothing on the page). actions.settle() computes the world with every
+  // change made since the last time; when it cannot be, it takes them back, makes them again one at a time, and answers the ones that were refused
+  // ({ index, message }, index counting the changes since the last settle). Those are marked as errors here, and the model is told.
+  // onStep(step) hears each thing as it happens ({ tool, input, result, error } for a change, { tool } for a look, { checking: true } while the world
+  // is computed), so a page can show the conversation working.
+  async function chat(messages, request, { onStep = () => {} } = {}) {
     if (!Array.isArray(messages) || !messages.length || messages.at(-1).role !== 'user') throw new Error('Send the conversation so far, ending with what the reader said');
     const convo = messages.map((m) => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: String(m.content ?? '') }));
-    const tools = toolsOf(actionsFor(request)), done = [];
+    const actions = actionsFor(request), tools = toolsOf(actions), done = [];
+    let unsettled = [];
+    const settle = async () => {
+      if (!unsettled.length || !actions.settle) return [];
+      onStep({ checking: true });
+      const waiting = unsettled; unsettled = [];
+      const refused = await actions.settle();
+      for (const r of refused) { const entry = waiting[r.index]; entry.error = true; entry.result = r.message; }
+      onStep({ checked: true, refused: refused.length });
+      return refused.map((r) => `${waiting[r.index].tool} ${JSON.stringify(waiting[r.index].input)}: ${r.message}`);
+    };
+    const told = (refused) => ({ type: 'text', text: `The world could not be computed with ${refused.length === 1 ? 'this change' : 'these changes'}, made earlier in this conversation, so ${refused.length === 1 ? 'it was' : 'they were'} taken back (everything else was kept):\n${refused.join('\n')}` });
+    const READS = ['describe_world', 'read_table'];
     for (let turn = 0; turn < MAX_TURNS; turn++) {
       const answer = await ask(tools.map(({ name, description, input_schema }) => ({ name, description, input_schema })), convo);
       convo.push({ role: 'assistant', content: answer.content });
       const uses = answer.content.filter((b) => b.type === 'tool_use');
       if (answer.stop_reason !== 'tool_use' || !uses.length) {
+        const refused = await settle();
+        if (refused.length) { convo.push({ role: 'user', content: [told(refused)] }); continue; }      // the model says what became of it
         return { reply: answer.content.filter((b) => b.type === 'text').map((b) => b.text).join('\n').trim(), actions: done };
       }
-      const results = [];
+      const results = [], notes = [];
       for (const use of uses) {
-        const tool = tools.find((t) => t.name === use.name);
+        const tool = tools.find((t) => t.name === use.name), reads = READS.includes(use.name);
+        if (reads) { const refused = await settle(); if (refused.length) notes.push(told(refused)); }   // a look is at the world as computed
         let result, error = false;
         try { if (!tool) throw new Error(`There is no tool ${use.name}`); result = await tool.run(use.input || {}); } catch (e) { result = e.message; error = true; }
-        if (!['describe_world', 'read_table'].includes(use.name)) done.push({ tool: use.name, input: use.input, result: String(result), error });
+        if (reads) onStep({ tool: use.name, input: use.input, look: true });
+        else {
+          const entry = { tool: use.name, input: use.input, result: String(result), error };
+          done.push(entry); onStep(entry);
+          if (!error) unsettled.push(entry);
+        }
         results.push({ type: 'tool_result', tool_use_id: use.id, content: String(result), ...(error ? { is_error: true } : {}) });
       }
-      convo.push({ role: 'user', content: results });
+      convo.push({ role: 'user', content: [...results, ...notes] });
     }
+    await settle();
     throw new Error(`The conversation went on for ${MAX_TURNS} steps without an answer`);
   }
   return { chat };

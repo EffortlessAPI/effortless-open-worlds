@@ -1,9 +1,10 @@
 // The conversation (the Discuss stop): a language model that changes the world with the operations the pages use.
 import { createDiscuss, askModel } from '../lib/discuss.mjs';
 import { AS_WORLD, WORLD } from '../core/env.mjs';
-import { ws, explainer, engineOf } from '../core/rows.mjs';
+import { ws, edits, explainer, engineOf } from '../core/rows.mjs';
 import { route, write, worldNow } from '../core/state.mjs';
 import { changeWorld, railOf } from './world.mjs';
+import { editStep } from './admin.mjs';
 
 // ------------------------------------------------------------------ the conversation
 // The world's settings: each number a class the world works out reads (ClassDefinitions.MinCountFrom names the field of the world row), with what
@@ -12,6 +13,8 @@ const worldSettings = () => ws.rows('ClassDefinitions').filter((d) => d.MinCount
 // The conversation (the Discuss stop): a language model that changes the world with the operations below, which are the ones the
 // pages use. Each is one write, so each is one change that can be undone and saved.
 const kept = write;
+// Whether the world can be computed with what was changed: its tables (what every page asks) and the stored rulebook's own engine.
+const computes = async (req) => { await worldNow(req); await explainer.page(engineOf(req)); };
 // An editor (a copy of the site) has no key of its own: it asks the model through the site that started it, which knows it by its token
 // (routes/front.mjs, POST /api/copies/model) and asks with the site's own key.
 async function throughTheSite(tools, messages) {
@@ -27,10 +30,28 @@ const discuss = createDiscuss({
     const sentence = (f) => `${f.subject_label} ${f.property_label} ${f.object_text}`;
     // Every change the conversation makes is computed before it is kept: the world's tables (what every page asks) and the stored rulebook's own
     // engine. One the world cannot be computed with is refused, with the platform's own words for why, and undone (write restores the rows).
-    const write = (fn) => kept(async () => { const said = await fn(); await worldNow(req); await explainer.page(engine); return said; });
+    // It is computed ONCE for all the changes made since the last look (settle, below; owner, 2026-12-31: every change waited for the whole world, and a
+    // dozen of them was minutes), and only when that fails is each change made again by itself, to find the one the world cannot be computed with.
+    const pending = [];
+    // (a change that changed no row, a rule switched on that was on, is no edit: there is nothing of it to take back)
+    const lastEdit = async () => (await edits.state(ws.baseline)).undo?.number ?? null;
+    const write = async (fn) => { const was = await lastEdit(), said = await kept(fn); pending.push({ fn, recorded: (await lastEdit()) !== was }); return said; };
     const rowsOf = (table) => { const t = ws.table(table); return (table === 'Statements' ? ws.rows(table).filter((r) => r.IsStated) : ws.rows(table)).map((r) => Object.fromEntries(t.stored.filter((f) => r[f] !== null && r[f] !== undefined && r[f] !== '').map((f) => [f, r[f]]))); };
     const rail = (op, words) => write(async () => { await changeWorld(req, [op]); return words(); });
     return {
+      // The world computed with every change since the last time. When it cannot be: the changes are taken back (Undo's own step, newest first) and made
+      // again one at a time, each computed before it is kept as a page's change is, and the ones refused are answered with the platform's words.
+      async settle() {
+        const made = pending.splice(0);
+        if (!made.length) return [];
+        try { await computes(req); return []; } catch { /* which change it was is found below */ }
+        for (const change of made) if (change.recorded) await editStep('undo');
+        const refused = [];
+        for (const [index, { fn }] of made.entries()) {
+          try { await kept(async () => { const said = await fn(); await computes(req); return said; }); } catch (e) { refused.push({ index, message: e.message }); }
+        }
+        return refused;
+      },
       // One of the ontology's own tables: what it is, its fields with what each means (the rulebook's own descriptions), and its rows.
       readTable: ({ table }) => { const name = railOf(table), t = ws.table(name); return JSON.stringify({ table: name, says: t.description, key: t.key,
         fields: t.fields.filter((f) => f.stored).map((f) => ({ name: f.name, holds: f.relatedTo ? `the ${ws.table(f.relatedTo).key} of a row of ${f.relatedTo}` : f.datatype, says: f.description })), rows: rowsOf(name) }); },
@@ -127,6 +148,30 @@ const discuss = createDiscuss({
   },
 });
 
+const talks = new Map(), KEPT_TALKS = 20;
+
 export function mount(app) {
-app.post('/api/discuss', route((req) => discuss.chat(req.body.messages, req)));
+// A message is a job: POST /api/discuss starts it and answers at once with its id, and GET /api/discuss/<id> says how it is going: each change as it is
+// made, whether the world is being computed, and at the end the reply (or the error). The page asks every second, so a person sees the conversation
+// working, and a request that takes minutes is never one the hosting cuts off (owner, 2026-12-31: the page showed three dots for minutes).
+app.post('/api/discuss', route((req) => {
+  const id = `c${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+  const talk = { id, running: true, checking: false, checks: 0, steps: [], reply: null, actions: null, error: null };
+  talks.set(id, talk);
+  for (const old of [...talks.keys()].slice(0, -KEPT_TALKS)) if (!talks.get(old).running) talks.delete(old);
+  const onStep = (step) => {
+    if (step.checking) { talk.checking = true; talk.checks += 1; }      // (checks: how many times the world was worked out for this message)
+    else if (step.checked) talk.checking = false;
+    else talk.steps.push(step);            // (a change's entry is the one the conversation marks refused later: the page sees that too)
+  };
+  discuss.chat(req.body.messages, req, { onStep }).then(
+    (said) => Object.assign(talk, said, { running: false, checking: false }),
+    (e) => { console.error(e.message); Object.assign(talk, { error: e.message, actions: talk.steps.filter((x) => !x.look), running: false, checking: false }); });
+  return { id };
+}));
+app.get('/api/discuss/:id', route((req) => {
+  const talk = talks.get(req.params.id);
+  if (!talk) throw Object.assign(new Error('There is no such conversation under way here: it ended a while ago, or the site was started again since'), { status: 404 });
+  return { ...talk, steps: talk.steps.map(({ tool, result, error, look }) => (look ? { tool, look: true } : { tool, result, error })) };
+}));
 }

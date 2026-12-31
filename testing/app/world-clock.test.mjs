@@ -17,7 +17,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
-import { PROJECT, startApp, committedHub, tempDir } from '../her-app/lib.mjs';
+import { PROJECT, startApp, committedHub, tempDir, discussed } from '../her-app/lib.mjs';
 import { worldRows, worldFile } from '../../app/lib/worldfile.mjs';
 import { layWorld } from '../../app/lib/layworld.mjs';
 import { Workspace } from '../../app/lib/workspace.mjs';
@@ -150,7 +150,7 @@ test('the conversation adds a derived value and sets the world\'s clock with the
   await new Promise((r) => server.listen(FAKE, '127.0.0.1', r));
   const port = 44073, app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: familyFair(), ANTHROPIC_API_KEY: 'test-key-not-real', DISCUSS_API_URL: `http://127.0.0.1:${FAKE}/v1/messages` } });
   try {
-    const r = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'Show the minutes left on each ride, and stop the clock at 4pm.' }] });
+    const r = await discussed(app.api, { messages: [{ role: 'user', content: 'Show the minutes left on each ride, and stop the clock at 4pm.' }] });
     assert.deepEqual(r.actions.map((a) => [a.tool, a.error]), [['add_derived_value', false], ['set_clock', false]], JSON.stringify(r.actions));
     await app.api('POST', '/api/world/edit', { ops: [{ op: 'state', subject: 'Leo', property: 'startedRidingAt', value: '2026-12-20T15:59:30Z' }] });
     const world = await app.api('GET', '/api/world');

@@ -7,7 +7,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { startApp } from '../her-app/lib.mjs';
+import { startApp, discussed } from '../her-app/lib.mjs';
 
 const PORT = 43291, FAKE = 43292;
 const use = (id, name, input) => ({ type: 'tool_use', id, name, input });
@@ -39,7 +39,7 @@ test('describe_world answers for an empty world, and after each person added to 
   try {
     const world = await app.api('GET', '/api/world');
     await app.api('POST', '/api/world/edit', { ops: world.individuals.map((r) => ({ op: 'leave', id: r.id })) });
-    const r = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'Martin is the parent of Donny.' }] });
+    const r = await discussed(app.api, { messages: [{ role: 'user', content: 'Martin is the parent of Donny.' }] });
     const look = (id) => told.find((t) => t.id === id);
     for (const id of ['look-empty', 'look-one', 'look-two']) assert.ok(look(id) && !look(id).error, `describe_world (${id}) was answered with an error: ${look(id)?.content.slice(0, 300)}`);
     assert.deepEqual(JSON.parse(look('look-empty').content).individuals, [], 'an empty world has no individuals');

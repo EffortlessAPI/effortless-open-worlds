@@ -79,6 +79,17 @@ const describe = (change) => {
 };
 const editsView = async () => { const s = await edits.state(ws.baseline); return { undo: describe(s.undo), redo: describe(s.redo), undoCount: s.undoCount, redoCount: s.redoCount }; };
 
+// One step of Undo ('undo') or Redo ('redo'): the one place a change is taken back or done again (the routes below, and the conversation, which takes
+// back the changes the world could not be computed with: routes/discuss.mjs).
+const step = (way) => write(async () => {
+  const undo = way === 'undo', state = await edits.state(ws.baseline), change = undo ? state.undo : state.redo;
+  if (!change) throw new Error(explainer.text(`${way}-nothing`));
+  ws.applyEntries(change.entries, undo);
+  await edits.mark(ws.baseline, change.number, undo);
+  engines.forgetSchema();
+  return change;
+}, { log: false });
+
 export function mount(app) {
 
 app.get('/api/world-admin/tables', route(async (req) => { await takeFiles(engineOf(req)); return { tables: Object.values(ws.tables).map(tableInfo), ...fileState() }; }));
@@ -120,14 +131,7 @@ app.get('/api/frame', route(async (req) => {
 app.post('/api/world-admin/save', route((req) => write(() => saveAll(req))));
 app.get('/api/edits', route(async () => editsView()));
 for (const [way, undo] of [['undo', true], ['redo', false]]) {
-  app.post(`/api/edits/${way}`, route(() => write(async () => {
-    const state = await edits.state(ws.baseline), change = undo ? state.undo : state.redo;
-    if (!change) throw new Error(explainer.text(`${way}-nothing`));
-    ws.applyEntries(change.entries, undo);
-    await edits.mark(ws.baseline, change.number, undo);
-    engines.forgetSchema();
-    return { ...(await editsView()), what: describe(change), changes: ws.changes() };
-  }, { log: false })));
+  app.post(`/api/edits/${way}`, route(async () => { const change = await step(way); return { ...(await editsView()), what: describe(change), changes: ws.changes() }; }));
 }
 app.post('/api/world-admin/discard', route(() => write(async () => {
   ws.discard();
@@ -137,4 +141,4 @@ app.post('/api/world-admin/discard', route(() => write(async () => {
 
 }
 
-export { rowChange, rowAdd };
+export { rowChange, rowAdd, step as editStep };

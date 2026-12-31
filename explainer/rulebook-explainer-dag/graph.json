@@ -297742,6 +297742,21 @@
         "Name": "stop-discuss-working"
       },
       {
+        "PageTextId": "stop-discuss-checking",
+        "Text": "Working out the world with these changes…",
+        "Name": "stop-discuss-checking"
+      },
+      {
+        "PageTextId": "stop-discuss-looking",
+        "Text": "Reading the world",
+        "Name": "stop-discuss-looking"
+      },
+      {
+        "PageTextId": "stop-discuss-lost",
+        "Text": "The site was started again while this was being answered, so the answer is lost. What was changed before that is kept: look at the world, then say what is still to do.",
+        "Name": "stop-discuss-lost"
+      },
+      {
         "PageTextId": "stop-discuss-changed",
         "Text": "Changed",
         "Name": "stop-discuss-changed"

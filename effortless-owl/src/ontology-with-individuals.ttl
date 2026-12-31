@@ -41016,6 +41016,21 @@ effortless-open-worlds:stop-discuss-working a owl:NamedIndividual , effortless-o
     effortless-open-worlds:pageTextId "stop-discuss-working" ;
     effortless-open-worlds:text "Changing the world…" .
 
+effortless-open-worlds:stop-discuss-checking a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
+    erb:key "stop-discuss-checking" ;
+    effortless-open-worlds:pageTextId "stop-discuss-checking" ;
+    effortless-open-worlds:text "Working out the world with these changes…" .
+
+effortless-open-worlds:stop-discuss-looking a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
+    erb:key "stop-discuss-looking" ;
+    effortless-open-worlds:pageTextId "stop-discuss-looking" ;
+    effortless-open-worlds:text "Reading the world" .
+
+effortless-open-worlds:stop-discuss-lost a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
+    erb:key "stop-discuss-lost" ;
+    effortless-open-worlds:pageTextId "stop-discuss-lost" ;
+    effortless-open-worlds:text "The site was started again while this was being answered, so the answer is lost. What was changed before that is kept: look at the world, then say what is still to do." .
+
 effortless-open-worlds:stop-discuss-changed a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "stop-discuss-changed" ;
     effortless-open-worlds:pageTextId "stop-discuss-changed" ;

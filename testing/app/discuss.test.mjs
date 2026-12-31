@@ -8,7 +8,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { startApp } from '../her-app/lib.mjs';
+import { startApp, discussed } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
 const PORT = 43269, FAKE = 43270;
@@ -55,7 +55,7 @@ test('the conversation changes the world with the pages\' own operations, says w
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   try {
     const before = await app.api('GET', '/api/world-admin/changes');
-    const r = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'Dax has a little brother, Maya. Turn on the inverse rule, make big schools bigger and give schools a mascot.' }] });
+    const r = await discussed(app.api, { messages: [{ role: 'user', content: 'Dax has a little brother, Maya. Turn on the inverse rule, make big schools bigger and give schools a mascot.' }] });
     assert.match(r.reply, /Maya is Dax's child/);
     assert.deepEqual(r.actions.map((a) => [a.tool, a.error]), [['add_person', false], ['state_fact', false], ['switch_rule', false], ['set_setting', false], ['add_property', false], ['state_fact', false], ['state_fact', true]],
       'what was done is listed, the one that failed as a failure, and the reading of the world is not');
@@ -93,7 +93,7 @@ test('a link the conversation adds can be symmetric: the symmetric rule conclude
   });
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   try {
-    const r = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'Donny and Tessa are cousins, and cousins are symmetric.' }] });
+    const r = await discussed(app.api, { messages: [{ role: 'user', content: 'Donny and Tessa are cousins, and cousins are symmetric.' }] });
     assert.deepEqual(r.actions.map((a) => [a.tool, a.error]), [['add_property', false], ['state_fact', false], ['switch_rule', false]], JSON.stringify(r.actions));
     const page = await app.api('GET', '/api/page');
     const prop = (await app.api('GET', '/api/world-admin/tables/Properties')).rows.find((x) => x.PropertyId === 'isCousinOf');
@@ -132,7 +132,7 @@ test('what somebody is, is a class: a name that is no class is refused in words 
   try {
     const before = await app.api('GET', '/api/world');
     // The name is no class: nothing is stated, nobody is made, and the world still answers.
-    const no = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'Mr. Carter is a mechanic' }] });
+    const no = await discussed(app.api, { messages: [{ role: 'user', content: 'Mr. Carter is a mechanic' }] });
     assert.deepEqual(no.actions.map((a) => [a.tool, a.error]), [['state_fact', true]], JSON.stringify(no.actions));
     assert.match(no.actions[0].result, /Mechanic/, 'the refusal names what was typed');
     assert.match(no.actions[0].result, /not a class/, 'says it is no class');
@@ -142,7 +142,7 @@ test('what somebody is, is a class: a name that is no class is refused in words 
     assert.deepEqual(still.individuals.map((i) => i.id), before.individuals.map((i) => i.id), 'nobody was made: not Mr. Carter, and no individual named Mechanic');
     assert.deepEqual(still.classes.map((c) => c.id), before.classes.map((c) => c.id), 'and no class');
     // The class is added, as a kind of Person, and then somebody is one.
-    const yes = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'Add a class Mechanic, a kind of Person, and say Mr. Carter is one.' }] });
+    const yes = await discussed(app.api, { messages: [{ role: 'user', content: 'Add a class Mechanic, a kind of Person, and say Mr. Carter is one.' }] });
     assert.deepEqual(yes.actions.map((a) => [a.tool, a.error]), [['add_class', false], ['state_fact', false], ['switch_rule', false]], JSON.stringify(yes.actions));
     assert.match(yes.actions[0].result, /Mechanic/, 'what was added is said');
     assert.ok(described.classes.some((c) => c.id === 'Mechanic' && c.kind_of === 'Person'), 'the model is told the classes there are: ' + JSON.stringify(described.classes));
@@ -172,7 +172,7 @@ test('what somebody is, is a class: a name that is no class is refused in words 
     await assert.rejects(() => edit({ op: 'class', class: 'School', subClassOf: 'Person' }), /platform's own/);
     await assert.rejects(() => edit({ op: 'class', class: 'Gardener', subClassOf: 'Person' }), /Gardener.*not a class/s);
     await edit({ op: 'class', class: 'Plumber', subClassOf: 'Person' });
-    const again = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'CHANGE: make Plumber a kind of Building, then of nothing' }] });
+    const again = await discussed(app.api, { messages: [{ role: 'user', content: 'CHANGE: make Plumber a kind of Building, then of nothing' }] });
     assert.deepEqual(again.actions.map((a) => [a.tool, a.error]), [['add_class', false], ['change_class', false]], JSON.stringify(again.actions));
     assert.match(again.actions[0].result, /Plumber is a kind of Building now/);
     assert.match(again.actions[1].result, /Plumber is a kind of nothing now/);
@@ -191,10 +191,13 @@ test('what somebody is, is a class: a name that is no class is refused in words 
 // count as use (attends, works at) are each a subproperty of one kind of fact, and Empty building counts that one. A change the world cannot be
 // computed with is refused in words and nothing changes.
 test('the rails: the conversation reads and writes the ontology\'s own tables, a rule is a row it can rewrite, and a change that cannot work is refused and undone', { timeout: 15 * 60 * 1000 }, async () => {
-  let definitions = null, refused = null;
+  let definitions = null, refused = null, toldLater = '';
   const model = await fakeModel((req) => {
     const results = lastResults(req), ids = results.map((r) => r.tool_use_id), said = req.messages[0].content;
     if (/^BREAK/.test(said)) {
+      // (the world is computed once the model is done, 2026-12-31: a change refused only then is taken back, and the model is told in words)
+      const last = req.messages.at(-1), note = Array.isArray(last.content) ? last.content.find((b) => b.type === 'text') : null;
+      if (note) { toldLater = note.text; return says('None of those could be done.'); }
       if (!results.length) return calls(use('b1', 'change_row', { table: 'ClassDefinitions', key: 'EmptyBuilding', values: { IntersectionOf: 'Nonsense' } }), use('b2', 'change_row', { table: 'Things', key: 'School', values: { SubClassOf: 'Person' } }),
         use('b3', 'add_row', { table: 'PageTexts', values: { PageTextId: 'x', Text: 'y' } }), use('b4', 'remove_row', { table: 'Properties', key: 'attends' }));
       refused = results;
@@ -219,7 +222,7 @@ test('the rails: the conversation reads and writes the ontology\'s own tables, a
     await app.api('POST', '/api/world/edit', { ops: [{ op: 'rule', rule: 'subclass', on: true }, { op: 'rule', rule: 'domain', on: true }] });
     const before = await app.api('GET', '/api/world');
     assert.deepEqual(empty(before), ['BremenHigh'], 'to begin with, the school nobody attends is the empty building');
-    const r = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'A building is not empty if it has any employees. Dax works at Bremen High.' }] });
+    const r = await discussed(app.api, { messages: [{ role: 'user', content: 'A building is not empty if it has any employees. Dax works at Bremen High.' }] });
     assert.deepEqual(r.actions.filter((a) => a.error), [], 'every change was kept: ' + JSON.stringify(r.actions.filter((a) => a.error)));
     assert.deepEqual(r.actions.map((a) => a.tool), ['add_property', 'add_property', 'add_row', 'add_row', 'change_row', 'switch_rule', 'switch_rule', 'state_fact'], 'reading a table is no change');
     // What the conversation was told of the table: what it is, each field with what it means, and the rows.
@@ -238,13 +241,14 @@ test('the rails: the conversation reads and writes the ontology\'s own tables, a
     // What cannot work is refused in words, and nothing changes: a definition that names no class, one of the platform's own classes, a
     // table that is no part of the ontology, a kind of fact that stated facts stand on.
     const was = JSON.stringify((await app.api('GET', '/api/world-admin/tables/ClassDefinitions')).rows);
-    const no = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'BREAK things' }] });
+    const no = await discussed(app.api, { messages: [{ role: 'user', content: 'BREAK things' }] });
     assert.deepEqual(no.actions.map((a) => [a.tool, a.error]), [['change_row', true], ['change_row', true], ['add_row', true], ['remove_row', true]], JSON.stringify(no.actions));
     assert.match(no.actions[0].result, /Nonsense/, 'the platform says what is wrong with the definition');
     assert.match(no.actions[1].result, /platform's own/);
     assert.match(no.actions[2].result, /not one of the ontology's tables/);
     assert.match(no.actions[3].result, /attends/);
-    assert.ok(refused.every((x) => x.is_error), 'and the model is told each failed');
+    const kinds = ['change_row {"table":"ClassDefinitions"', 'change_row {"table":"Things"', 'add_row', 'remove_row'];
+    refused.forEach((x, i) => assert.ok(x.is_error || toldLater.includes(kinds[i]), `the model is told change ${i + 1} failed, as it was made or when the world was computed: ${toldLater}`));
     assert.equal(JSON.stringify((await app.api('GET', '/api/world-admin/tables/ClassDefinitions')).rows), was, 'the definitions are as they were');
     assert.deepEqual(empty(await app.api('GET', '/api/world')), ['BremenHigh'], 'and the world still answers');
     // A page says the same change as a row (POST /api/world/edit), and it is computed before it is kept there too.
@@ -266,7 +270,7 @@ test('a property is said of any class, or of none: the limit to person and schoo
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   try {
     await app.api('POST', '/api/world/edit', { ops: [{ op: 'rule', rule: 'domain', on: true }, { op: 'rule', rule: 'subclass', on: true }] });
-    const r = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'x' }] });
+    const r = await discussed(app.api, { messages: [{ role: 'user', content: 'x' }] });
     assert.deepEqual(r.actions.map((a) => [a.tool, a.error]), [['add_class', false], ['add_property', false], ['add_property', false], ['add_property', false], ['add_property', true], ['state_fact', false], ['state_fact', false]], JSON.stringify(r.actions));
     assert.match(r.actions[4].result, /Nowhere.*not a class/s);
     const t = await app.api('GET', '/api/world');
@@ -284,13 +288,13 @@ test('without ANTHROPIC_API_KEY there is no conversation, and the error says why
   const model = await fakeModel(() => ({ status: 401, body: { error: { message: 'invalid x-api-key' } } }));
   let app = await startApp({ engine: 'typescript', port: PORT, env: env({ ANTHROPIC_API_KEY: '' }) });
   try {
-    await assert.rejects(() => app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'hello' }] }), /ANTHROPIC_API_KEY is not set/);
+    await assert.rejects(() => discussed(app.api, { messages: [{ role: 'user', content: 'hello' }] }), /ANTHROPIC_API_KEY is not set/);
     assert.equal(model.seen.length, 0, 'nothing was sent anywhere');
   } finally { app.stop(); }
   app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   try {
-    await assert.rejects(() => app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'hello' }] }), /answered 401: invalid x-api-key/);
-    await assert.rejects(() => app.api('POST', '/api/discuss', { messages: [] }), /conversation so far/);
+    await assert.rejects(() => discussed(app.api, { messages: [{ role: 'user', content: 'hello' }] }), /answered 401: invalid x-api-key/);
+    await assert.rejects(() => discussed(app.api, { messages: [] }), /conversation so far/);
   } finally { app.stop(); model.stop(); }
 });
 
