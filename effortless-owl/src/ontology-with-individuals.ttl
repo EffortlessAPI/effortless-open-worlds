@@ -42591,6 +42591,16 @@ effortless-open-worlds:clock-set-go a owl:NamedIndividual , effortless-open-worl
     effortless-open-worlds:pageTextId "clock-set-go" ;
     effortless-open-worlds:text "Set" .
 
+effortless-open-worlds:clock-now a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
+    erb:key "clock-now" ;
+    effortless-open-worlds:pageTextId "clock-now" ;
+    effortless-open-worlds:text "Now" .
+
+effortless-open-worlds:clock-now-title a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
+    erb:key "clock-now-title" ;
+    effortless-open-worlds:pageTextId "clock-now-title" ;
+    effortless-open-worlds:text "Set the world's clock to the time it is now" .
+
 effortless-open-worlds:clock-run a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "clock-run" ;
     effortless-open-worlds:pageTextId "clock-run" ;

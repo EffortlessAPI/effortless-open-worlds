@@ -6916,6 +6916,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       { "PageTextId": "clock-step-min", "Text": "{sign}{n} min", "Name": "clock-step-min" },
       { "PageTextId": "clock-set", "Text": "Set to", "Name": "clock-set" },
       { "PageTextId": "clock-set-go", "Text": "Set", "Name": "clock-set-go" },
+      { "PageTextId": "clock-now", "Text": "Now", "Name": "clock-now" },
+      { "PageTextId": "clock-now-title", "Text": "Set the world's clock to the time it is now", "Name": "clock-now-title" },
       { "PageTextId": "clock-run", "Text": "Run", "Name": "clock-run" },
       { "PageTextId": "clock-stop", "Text": "Stop", "Name": "clock-stop" },
       { "PageTextId": "clock-runs", "Text": "Running, {n}× as fast as outside the world.", "Name": "clock-runs" },
@@ -96543,4 +96545,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "4ebb7e1aedd6a757" };
+}, stamp: "e40f29fe80c3e188" };

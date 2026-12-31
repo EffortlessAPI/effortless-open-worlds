@@ -143,3 +143,34 @@ test('nothing in the clock\'s box wraps, at the band\'s usual width and 360 px w
     }
   } finally { await page.close(); app.stop(); }
 });
+
+// Owner, 2026-12-31: "Clicking outside of the timewindow should close it like all of the other ones. And there needs to be a today/now link that will
+// set the current time to now." The pictures of a world are frames inside the page, whose presses the page hears only as their 'erb-pointer'.
+test('a press outside the box closes it, on the page or in a picture beside it, and Now sets the clock to the time it is', { timeout: 120000 }, async () => {
+  const app = await startApp({ port: PORT });
+  const page = await openPage(`http://127.0.0.1:${PORT}/?stop=street`);
+  try {
+    await page.size(1500, 800);
+    await app.api('POST', '/api/world/edit', { ops: [{ op: 'clock', at: '2026-12-25T18:05:18Z', running: false }] });
+    await openBox(page);
+    // a real press, low on the left, where a picture's frame is
+    await page.until(`document.elementFromPoint(200, 700)?.tagName === 'IFRAME' && !!document.elementFromPoint(200, 700).contentDocument?.querySelector('script')`, 'a picture under the press');
+    await sleep(1500);
+    await page.click(200, 700);
+    await page.until(`${POP}.hidden`, 'the box closed by a press in the picture');
+    await openBox(page);
+    await page.run(`(() => { document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); return true; })()`);
+    assert.equal(await page.run(`${POP}.hidden`), true, 'the box closed by a press elsewhere on the page');
+    await openBox(page);
+    await page.until(`!document.querySelector('.world-clock .clock-today').disabled`, 'Now ready');
+    assert.equal(await page.run(`document.querySelector('.world-clock .clock-today').textContent`), 'Now');
+    const before = Date.now();
+    await page.run(`document.querySelector('.world-clock .clock-today').click()`);
+    const off = async () => Math.abs(Date.parse((await clockOf(app)).now) - before);
+    for (let i = 0; i < 40 && await off() > 15000; i++) await sleep(150);
+    assert.ok(await off() <= 15000, `the clock is at the time it is (${(await clockOf(app)).now})`);
+    assert.equal((await clockOf(app)).running, false, 'a stopped clock stays stopped');
+    assert.equal(await page.run(`${POP}.hidden`), false, 'the box stays open');
+    assert.deepEqual((await page.errors()).filter((e) => !/favicon/.test(e)), []);
+  } finally { await page.close(); app.stop(); }
+});

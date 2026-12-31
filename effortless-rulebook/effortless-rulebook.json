@@ -6915,6 +6915,8 @@
       { "PageTextId": "clock-step-min", "Text": "{sign}{n} min", "Name": "clock-step-min" },
       { "PageTextId": "clock-set", "Text": "Set to", "Name": "clock-set" },
       { "PageTextId": "clock-set-go", "Text": "Set", "Name": "clock-set-go" },
+      { "PageTextId": "clock-now", "Text": "Now", "Name": "clock-now" },
+      { "PageTextId": "clock-now-title", "Text": "Set the world's clock to the time it is now", "Name": "clock-now-title" },
       { "PageTextId": "clock-run", "Text": "Run", "Name": "clock-run" },
       { "PageTextId": "clock-stop", "Text": "Stop", "Name": "clock-stop" },
       { "PageTextId": "clock-runs", "Text": "Running, {n}× as fast as outside the world.", "Name": "clock-runs" },

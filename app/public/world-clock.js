@@ -44,7 +44,8 @@ const speedWords = (n) => String(Math.round(Number(n) * 10) / 10);
       `<div class="clock-sec"><span class="clock-label">${esc(S('clock-wind'))}</span><div class="clock-steps" role="group" aria-label="${esc(S('clock-wind'))}">` +
       STEPS.map((by) => `<button type="button" data-by="${by}"${by > 0 && by === Math.min(...STEPS.filter((x) => x > 0)) ? ' class="on-side"' : ''}>${esc(step(S, by))}</button>`).join('') + '</div></div>' +
       // set it: a time pasted or typed (ISO, or as the box shows it), or chosen with the browser's own date and time chooser behind the calendar
-      `<div class="clock-sec"><span class="clock-label">${esc(S('clock-set'))}</span><form class="clock-set" novalidate>` +
+      `<div class="clock-sec"><div class="clock-set-head"><span class="clock-label">${esc(S('clock-set'))}</span>` +
+      `<button type="button" class="clock-today" title="${esc(S('clock-now-title'))}">${esc(S('clock-now'))}</button></div><form class="clock-set" novalidate>` +
       `<input type="text" name="paste" autocomplete="off" spellcheck="false" placeholder="${esc(S('clock-paste'))}" title="${esc(S('clock-paste-title'))}" aria-label="${esc(S('clock-set'))}">` +
       `<span class="clock-pick-wrap"><button type="button" class="clock-pick" title="${esc(S('clock-pick'))}" aria-label="${esc(S('clock-pick'))}">${CALENDAR}</button>` +
       '<input type="datetime-local" step="1" name="at" tabindex="-1" aria-hidden="true"></span>' +
@@ -97,7 +98,7 @@ const speedWords = (n) => String(Math.round(Number(n) * 10) / 10);
       if (!sliding) { slider.value = String(stopOf(clock?.speed)); speedNow.textContent = clock ? speedLabel(clock.speed) : ''; }
       slider.setAttribute('aria-valuetext', speedNow.textContent);
       slider.disabled = !clock || busy;
-      for (const b of wrap.querySelectorAll('[data-by], .clock-go')) b.disabled = !clock || busy;
+      for (const b of wrap.querySelectorAll('[data-by], .clock-go, .clock-today')) b.disabled = !clock || busy;
     }
     async function read() {
       try {
@@ -133,7 +134,11 @@ const speedWords = (n) => String(Math.round(Number(n) * 10) / 10);
     addEventListener('resize', () => { if (!pop.hidden) place(); });
     wrap.querySelector('.clock-x').addEventListener('click', () => { open(false); button.focus(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) open(false); });
-    document.addEventListener('pointerdown', (e) => { if (!pop.hidden && !wrap.contains(e.target)) open(false); });
+    // A press outside closes it, as the other boxes of the band do: on this page (heard on the way down, whatever a picture does with it), or in a frame
+    // beside it, which tells the page around it (erb-pointer).
+    document.addEventListener('pointerdown', (e) => { if (!pop.hidden && !wrap.contains(e.target)) open(false); }, true);
+    window.addEventListener('message', (e) => { if (!pop.hidden && e.origin === location.origin && e.data?.type === 'erb-pointer') open(false); });
+    wrap.querySelector('.clock-today').addEventListener('click', () => { if (TW) change({ at: TW.isoInstant(Date.now()) }); });
     wrap.querySelector('.clock-run').addEventListener('click', () => change({ running: !clock?.running }));
     slider.addEventListener('input', () => { sliding = true; speedNow.textContent = speedLabel(SPEEDS[Number(slider.value)]); draw(); });
     slider.addEventListener('change', () => { sliding = true; change({ speed: SPEEDS[Number(slider.value)], running: true }); });

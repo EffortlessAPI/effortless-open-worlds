@@ -299317,6 +299317,16 @@
         "Name": "clock-set-go"
       },
       {
+        "PageTextId": "clock-now",
+        "Text": "Now",
+        "Name": "clock-now"
+      },
+      {
+        "PageTextId": "clock-now-title",
+        "Text": "Set the world's clock to the time it is now",
+        "Name": "clock-now-title"
+      },
+      {
         "PageTextId": "clock-run",
         "Text": "Run",
         "Name": "clock-run"

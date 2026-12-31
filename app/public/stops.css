@@ -192,6 +192,9 @@ body[data-alone] #stop-right, body[data-alone] .splitter, body[data-alone] #stop
 .app-header .world-clock .clock-steps button { min-width: 0; padding: 4px 0; border-radius: 6px; border: 1px solid #c9cfdb; background: #f5f7fb; white-space: nowrap; font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .app-header .world-clock .clock-steps button:hover:not(:disabled) { border-color: var(--band, #2b55c9); }
 .app-header .world-clock .clock-steps button.on-side { grid-column: 5; }      /* back on the left, on on the right, a little apart */
+.world-clock .clock-set-head { display: flex; align-items: baseline; justify-content: space-between; }
+.app-header .world-clock button.clock-today { border: 0; background: none; padding: 0 2px; margin: 0 0 4px; font: inherit; font-size: 12px; font-weight: 600; color: var(--band, #2b55c9); text-decoration: underline; cursor: pointer; }
+.app-header .world-clock button.clock-today:disabled { opacity: 0.5; cursor: default; }
 .world-clock .clock-set { display: flex; align-items: center; gap: 6px; margin: 0; }
 .world-clock .clock-set input[name="paste"] { flex: 1; min-width: 0; box-sizing: border-box; height: 28px; padding: 0 8px; border-radius: 7px; border: 1px solid #c9cfdb; font: inherit; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .world-clock .clock-set input[name="paste"]:focus { outline: 2px solid var(--band, #2b55c9); outline-offset: -1px; border-color: transparent; }
