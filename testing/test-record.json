@@ -1008,6 +1008,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/graph-pick-stays-beside-a-view.test.mjs": {
+   "green": true,
+   "seconds": 37,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/graph-portrait.test.mjs": {
    "green": true,
    "seconds": 2,
