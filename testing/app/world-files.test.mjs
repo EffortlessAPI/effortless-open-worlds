@@ -30,7 +30,7 @@ const stated = (rows) => rows.Statements.filter((r) => r.IsStated).sort((a, b) =
 const seeded = (seed) => { let x = seed >>> 0 || 1; return () => { x ^= x << 13; x >>>= 0; x ^= x >> 17; x ^= x << 5; x >>>= 0; return x / 2 ** 32; }; };
 
 test('the platform ships its built-in worlds: each WorldTemplates row has its file, exactly one is the default, and none links to a picture somewhere else', () => {
-  assert.deepEqual(WORLDS.map((t) => t.id), ['corner-kitchen', 'rosas-garage', 'family-fair', 'starter-fair', 'hack-q', 'valley-line', 'pizza-bites', 'roccos-rope-crust', 'open-crust', 'open-crust-menu', 'four-generations', 'valley-line-day-one', 'town-hall', 'brake-job', 'anns-brakes', 'linden-family', 'administration', 'bremen-musician-town', 'emoji-town', 'ascii-town'], 'featured starters first and Street worlds last');
+  assert.deepEqual(WORLDS.map((t) => t.id), ['empty-town', 'corner-kitchen', 'rosas-garage', 'family-fair', 'starter-fair', 'hack-q', 'valley-line', 'pizza-bites', 'roccos-rope-crust', 'open-crust', 'open-crust-menu', 'four-generations', 'valley-line-day-one', 'town-hall', 'brake-job', 'anns-brakes', 'linden-family', 'administration', 'bremen-musician-town', 'emoji-town', 'ascii-town'], 'featured starters first and Street worlds last');
   assert.deepEqual(WORLDS.filter((t) => t.isDefault).map((t) => t.id), ['bremen-musician-town'], 'one default world');
   const onDisk = fs.readdirSync(path.join(PROJECT, 'worlds')).filter((f) => f.endsWith('.world.json')).map((f) => f.replace('.world.json', '')).sort();
   assert.deepEqual(onDisk, WORLDS.map((t) => t.id).sort(), 'every world file of worlds/ is a row of WorldTemplates, and the other way round');
@@ -96,7 +96,8 @@ test('every built-in world lays over this build: small enough to reason about, e
     assert.equal(stated(rows).length, new Set(file.facts.map(([s, p, o]) => `${s}|${p}|${o}`)).size, `${t.id}: every fact the file says is stated`);
     assert.equal(rows.Graphs[0].Label, file.name);
     assert.equal(rows.Graphs[0].WorldId, t.id);
-    if (!t.isRandom) assert.ok(rows.Properties.some((p) => p.IsCarried === true) && rows.Things.some((x) => x.IsCarried === true), `${t.id}: a world written by hand brings a class and a kind of link the platform does not model`);
+    // (an empty town brings nothing: it is Bob, a person, and the world is built from there: owner, 2026-12-30)
+    if (!t.isRandom && t.id !== 'empty-town') assert.ok(rows.Properties.some((p) => p.IsCarried === true) && rows.Things.some((x) => x.IsCarried === true), `${t.id}: a world written by hand brings a class and a kind of link the platform does not model`);
   }
 });
 

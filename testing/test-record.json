@@ -406,6 +406,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/empty-town-is-a-template.test.mjs": {
+   "green": true,
+   "seconds": 4,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/explainer-badge-waits.test.mjs": {
    "green": true,
    "seconds": 5,

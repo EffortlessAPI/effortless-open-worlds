@@ -354,7 +354,7 @@
  },
  "worlds": {
   "empty-town": {
-   "file": "c4aa904f212ceeec220e99bd0d41b57c9e60d278111ce88cf09b4356239dadde",
+   "file": "0db200dba9c07abe0b15e1a904f433e66f8d785cb1efea35fee361fefc7740f6",
    "says": {
     "view": {
      "features": [
@@ -413,8 +413,7 @@
      "noteClosed": true
     },
     "rules": {
-     "on": [],
-     "off": [
+     "on": [
       "inverse",
       "symmetric",
       "domain",
@@ -424,47 +423,48 @@
       "transitive",
       "subclass"
      ],
+     "off": [],
      "count": 8,
      "all": [
       {
        "id": "inverse",
        "label": "Inverse",
-       "on": false
+       "on": true
       },
       {
        "id": "symmetric",
        "label": "Symmetric",
-       "on": false
+       "on": true
       },
       {
        "id": "domain",
        "label": "Domain and range",
-       "on": false
+       "on": true
       },
       {
        "id": "chain",
        "label": "Property chain",
-       "on": false
+       "on": true
       },
       {
        "id": "disjoint",
        "label": "Disjoint",
-       "on": false
+       "on": true
       },
       {
        "id": "subproperty",
        "label": "Subproperty",
-       "on": false
+       "on": true
       },
       {
        "id": "transitive",
        "label": "Transitive",
-       "on": false
+       "on": true
       },
       {
        "id": "subclass",
        "label": "Subclass",
-       "on": false
+       "on": true
       }
      ],
      "properties": [

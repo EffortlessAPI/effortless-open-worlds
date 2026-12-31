@@ -25,7 +25,7 @@ test('the newer worlds head the list of templates at home, the older worlds foll
     await ask('POST', '/api/auth/simulated/sign-in', { email: 'admin@towns.test' });
     const names = (await ask('GET', '/api/home')).templates.filter(t => t.builtIn).map((t) => t.name);
     for (const n of [...NEWER, ...OLDER]) assert.ok(names.includes(n), `${n} is a template`);
-    assert.deepEqual(names.slice(0,5), ['The Corner Kitchen', "Rosa's Garage", 'Family Fair', 'Starter Fair', 'Hack-q']);
+    assert.deepEqual(names.slice(0,6), ['An empty town', 'The Corner Kitchen', "Rosa's Garage", 'Family Fair', 'Starter Fair', 'Hack-q']);
     assert.deepEqual(names.slice(-3), ['Bremen Musician Town', 'Emoji Town', 'ASCII Town']);
     const at = (n) => names.indexOf(n);
     for (const n of NEWER) for (const o of OLDER) assert.ok(at(n) < at(o), `${n} (${at(n)}) is listed above ${o} (${at(o)}): ${names.join(', ')}`);
