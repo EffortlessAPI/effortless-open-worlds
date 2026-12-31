@@ -1491,13 +1491,6 @@
    "fail": 0,
    "skipped": 0
   },
-  "testing/app/publish-image-tags.test.mjs": {
-   "green": true,
-   "seconds": 1,
-   "pass": 1,
-   "fail": 0,
-   "skipped": 0
-  },
   "testing/app/published-site.test.mjs": {
    "green": true,
    "seconds": 0,

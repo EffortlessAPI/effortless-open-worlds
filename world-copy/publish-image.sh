@@ -4,7 +4,7 @@
 # Then name that tag as WORLD_COPY_IMAGE in effortless-app.json (//image/southpark-town-copy:<tag>) and publish: a house opened on the published site runs the
 # image, and the site itself runs the release, so the two are level only when both were made from the same build.
 # What is built is the checkout's HEAD commit (and the git-ignored build outputs beside it), never uncommitted work, and that commit is tagged
-# image/<tag> and the tag pushed: the way back to an earlier image (owner, 2026-12-31). testing/app/publish-image-tags.test.mjs
+# image/<tag> and the tag pushed: the way back to an earlier image (owner, 2026-12-31). testing/app/copy-image-frees-disk.test.mjs
 # It needs Docker and this machine's Control Plane login (cpln image docker-login). It pushes to the org's registry.
 set -euo pipefail
 TAG="${1:-}"
