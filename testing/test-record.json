@@ -212,7 +212,7 @@
   },
   "testing/app/catalog-is-what-was-saved-last.test.mjs": {
    "green": true,
-   "seconds": 5,
+   "seconds": 8,
    "pass": 1,
    "fail": 0,
    "skipped": 0
@@ -359,7 +359,7 @@
   },
   "testing/app/discuss-in-an-editor.test.mjs": {
    "green": true,
-   "seconds": 12,
+   "seconds": 11,
    "pass": 1,
    "fail": 0,
    "skipped": 0
@@ -849,7 +849,7 @@
   },
   "testing/app/front.test.mjs": {
    "green": true,
-   "seconds": 135,
+   "seconds": 140,
    "pass": 10,
    "fail": 0,
    "skipped": 0
@@ -1234,21 +1234,21 @@
   },
   "testing/app/new-world-address.test.mjs": {
    "green": true,
-   "seconds": 7,
-   "pass": 3,
+   "seconds": 6,
+   "pass": 5,
    "fail": 0,
    "skipped": 0
   },
   "testing/app/new-world-clock-starts-when-opened.test.mjs": {
    "green": true,
-   "seconds": 14,
+   "seconds": 15,
    "pass": 1,
    "fail": 0,
    "skipped": 0
   },
   "testing/app/new-world-few-people.test.mjs": {
    "green": true,
-   "seconds": 14,
+   "seconds": 11,
    "pass": 1,
    "fail": 0,
    "skipped": 0
