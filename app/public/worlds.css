@@ -12,7 +12,8 @@ body.worlds { --fx: var(--fx-base); --fx-soft: var(--fx-base-soft); --roof: #8a4
 .street-of-houses .house-card { flex: 0 1 264px; min-width: 216px; }
 .with-sign { display: flex; gap: 16px; align-items: stretch; flex: 0 1 auto; }
 .with-sign .house-card { flex: 0 0 264px; }
-.model-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(216px, 248px)); gap: 16px; align-items: start; }
+.model-list { display: grid; grid-template-columns: repeat(3, minmax(0, 420px)); gap: 16px; align-items: start; }
+@media (max-width: 800px) { .model-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .day-sign { flex: 0 0 auto; margin: 0; display: flex; flex-direction: column; align-items: center; width: 92px; padding-top: 22px; }
 .day-sign .plate { font-family: var(--display); font-size: 0.82rem; line-height: 1.15; text-align: center; color: #fff; background: #1f6b4f; border: 2px solid #fff; outline: 2px solid #1f6b4f; border-radius: 6px; padding: 5px 8px; max-width: 92px; overflow-wrap: anywhere; }
 .day-sign .pole { flex: 1; width: 5px; min-height: 60px; margin-top: 2px; border-radius: 3px; background: linear-gradient(90deg, #8d99a6, #c4ccd4 45%, #8d99a6); }
@@ -117,7 +118,7 @@ body.mix-wants-facts .take[data-take="facts"]:not(.on):not(:disabled), body.mix-
 .mix-plus { font-weight: 700; color: var(--quiet); }
 .mix-actions { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; }
 .mix-hint { flex-basis: 100%; margin: 0; font-size: 0.8rem; color: var(--quiet); }
-@media (max-width: 560px) { .street-of-houses { gap: 10px; } .street-of-houses .house-card { flex: 1 1 160px; min-width: 150px; } .day-sign { width: 100%; flex-direction: row; padding-top: 6px; } .day-sign .plate { max-width: none; } .day-sign .pole { display: none; } .with-sign { flex-direction: column; gap: 6px; flex: 1 1 100%; } .with-sign .house-card { flex: 0 1 auto; max-width: 62%; } .house-body { padding: 6px 10px 10px; } .mix-actions { margin-left: 0; } .mix-hint, .mix-slot .when { display: none; } .mix-bar { padding: 10px 12px; gap: 6px; } .model-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .street-of-houses { gap: 10px; } .street-of-houses .house-card { flex: 1 1 160px; min-width: 150px; } .day-sign { width: 100%; flex-direction: row; padding-top: 6px; } .day-sign .plate { max-width: none; } .day-sign .pole { display: none; } .with-sign { flex-direction: column; gap: 6px; flex: 1 1 100%; } .with-sign .house-card { flex: 0 1 auto; max-width: 62%; } .house-body { padding: 6px 10px 10px; } .mix-actions { margin-left: 0; } .mix-hint, .mix-slot .when { display: none; } .mix-bar { padding: 10px 12px; gap: 6px; } }
 
 /* The last card on the street: a new world from a template. An empty lot, with a plus. */
 .add-world { flex: 0 1 264px; min-width: 216px; min-height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 18px; border: 2px dashed var(--line); border-radius: 16px; background: none; color: var(--quiet); font: 600 0.95rem var(--body); text-align: center; cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease; }
@@ -308,6 +309,8 @@ body.front.signed-in ml-gate::part(badge) { display: none; }
 
 /* A world as a file (2026-12-17): the built-in worlds say what they are, a house goes out as a world file, and a world file dropped on the page is a new world. */
 .model-card .template-about { margin: 2px 14px 6px; line-height: 1.35; }
+/* A long description scrolls inside its card, four and a half lines showing (the half line says there is more, where scrollbars are hidden), so no card grows very tall (owner, 2026-12-31). */
+.template-card .template-about { max-height: 6.1em; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .template-mark { margin-left: 6px; font-size: 0.85em; color: var(--quiet); cursor: help; }
 .house-file { position: absolute; right: 28px; top: 0; width: 26px; height: 26px; padding: 4px; border: 1px solid transparent; border-radius: 8px; color: var(--quiet); }
 .house-file:hover { border-color: var(--line); color: var(--ink, inherit); }
