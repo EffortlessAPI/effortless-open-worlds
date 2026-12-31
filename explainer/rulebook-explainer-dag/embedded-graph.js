@@ -7369,6 +7369,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       { "WorldTextId": "kitchen-over", "Text": "{minutes} min over", "Name": "kitchen-over" },
       { "WorldTextId": "kitchen-served", "Text": "served", "Name": "kitchen-served" },
       { "WorldTextId": "manager-served", "Text": "Served", "Name": "manager-served" },
+      { "WorldTextId": "kitchen-left-needs", "Text": "{minutes} left, needs {least}", "Name": "kitchen-left-needs" },
+      { "WorldTextId": "manager-col-needs", "Text": "Needs at least", "Name": "manager-col-needs" },
+      { "WorldTextId": "manager-needs-minutes", "Text": "{minutes} min", "Name": "manager-needs-minutes" },
+      { "WorldTextId": "manager-no-table", "Text": "No table", "Name": "manager-no-table" },
+      { "WorldTextId": "manager-tables", "Text": "Tables", "Name": "manager-tables" },
+      { "WorldTextId": "manager-promise-before", "Text": "Food is promised within", "Name": "manager-promise-before" },
+      { "WorldTextId": "manager-promise-after", "Text": "minutes of a table being seated.", "Name": "manager-promise-after" },
+      { "WorldTextId": "manager-col-seated", "Text": "Seated", "Name": "manager-col-seated" },
+      { "WorldTextId": "manager-col-due", "Text": "Food due", "Name": "manager-col-due" },
+      { "WorldTextId": "manager-col-tickets", "Text": "Tickets", "Name": "manager-col-tickets" },
+      { "WorldTextId": "manager-not-seated", "Text": "Not seated", "Name": "manager-not-seated" },
+      { "WorldTextId": "manager-seat-now", "Text": "Seat now", "Name": "manager-seat-now" },
+      { "WorldTextId": "manager-remove-table", "Text": "Remove", "Name": "manager-remove-table" },
+      { "WorldTextId": "manager-new-table", "Text": "A new table's name", "Name": "manager-new-table" },
+      { "WorldTextId": "manager-add-table", "Text": "Add table", "Name": "manager-add-table" },
       { "WorldTextId": "kitchen-ask-manager", "Text": "Ask the manager", "Name": "kitchen-ask-manager" },
       { "WorldTextId": "kitchen-in-stock", "Text": "already in the pantry", "Name": "kitchen-in-stock" },
       { "WorldTextId": "kitchen-swap-ask", "Text": "Replace {replaced} on the {dish} ticket with {ingredient}?", "Name": "kitchen-swap-ask" },
@@ -96528,4 +96543,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "8bbfbd70a073ebb6" };
+}, stamp: "4ebb7e1aedd6a757" };
