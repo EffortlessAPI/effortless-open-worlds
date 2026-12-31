@@ -32,9 +32,9 @@ const housePictures = new Map();          // a version's picture, by what the ve
 // The worlds made and not opened yet. A world whose clock runs begins at the time it says when it is first OPENED: a person's engine may take a minute to
 // start after the world is made, and what they came to see (a ride of thirty seconds) would be over (owner, 2026-12-29).
 const unopened = new Set();
-function startClock(rulebook) {
-  for (const g of rulebook.Graphs?.data ?? []) if (g.ClockIsRunning === true && g.ClockInstant) g.ClockSetAt = new Date(Math.floor(Date.now() / 1000) * 1000).toISOString();
-  return rulebook;
+function startClock(rows) {
+  for (const g of rows.Graphs ?? []) if (g.ClockIsRunning === true && g.ClockInstant) g.ClockSetAt = new Date(Math.floor(Date.now() / 1000) * 1000).toISOString();
+  return rows;
 }
 async function newWorld(who, { rows, label, from, name, engine }) {
   const world = await people.createWorld({ person: who.id, label, startedFrom: from });
@@ -363,7 +363,8 @@ app.post('/api/houses/open', route(async (req) => {
     await inTurn(copy, async () => {
       if (!rules && !from && copy.of && copy.of.world === facts.world && copy.of.at === facts.number && copy.of.engine === engine) return;      // it is there already
       await leave(copy);
-      const world = rulebookWithRows(ws.hub, fullRows(await people.rowsOf(facts.key)));
+      const kept = fullRows(await people.rowsOf(facts.key)), isFirst = unopened.has(facts.world);
+      const world = rulebookWithRows(ws.hub, isFirst ? startClock(kept) : kept);
       let changes = null;
       if (from) {
         const theirs = fullRows(await people.rowsOf(from.key));
@@ -377,8 +378,9 @@ app.post('/api/houses/open', route(async (req) => {
       const after = Math.max(facts.number, ...(await people.housesOf(who.id)).filter((h) => h.world === facts.world).map((h) => h.number));
       // (a copy is handed the platform's catalog as it is now; one that cannot be read is handed as the error it is, which its visualizers then say)
       const catalog = copy === SITE ? undefined : await savedCatalog().catch((e) => ({ error: e.message }));
-      await ops.lay({ world: unopened.has(facts.world) ? startClock(world) : world, changes, engine, number: facts.number, after, catalog, of: { world: facts.world, at: facts.number, numbers: { [facts.number]: facts.number }, engine } });
-      unopened.delete(facts.world);
+      await ops.lay({ world, changes, engine, number: facts.number, after, catalog, of: { world: facts.world, at: facts.number, numbers: { [facts.number]: facts.number }, engine } });
+      // (the version says when its clock started, as the house does: opened again it is the same world, and a Save of the same rows is still this version)
+      if (isFirst) { await people.restate({ key: facts.key, hash: contentHash(ws.hub, kept), rows: kept }); unopened.delete(facts.world); }
       if (!rules && !from) copy.parked.delete(parkKey(facts.world, facts.number));
     });
   } catch (e) { throw new Error(fill(explainer.text('home-open-failed'), { reason: e.message })); }

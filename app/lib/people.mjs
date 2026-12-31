@@ -151,5 +151,10 @@ export function createPeople({ databaseUrl, run, adminRole }) {
       [id, world, name || null, hash, baseNumber ?? null, engine ?? null, JSON.stringify(kept)]);
       return { key: id, world, number: Number(made[0].number), name: name || null, hash, baseNumber: baseNumber ?? null, engine: engine ?? null, isTemplate: false, kept: true };
     },
+    /** A version said over again under its own number: only a new world's version 1, whose clock starts when it is first opened (routes/front.mjs). */
+    async restate({ key, hash, rows: kept }) {
+      const { v } = await names();
+      await rows(`UPDATE ${v.base} SET ${v.col.Hash} = $2, ${v.col.RowsJson} = $3 WHERE ${v.col.RulebookVersionId} = $1 RETURNING ${v.col.Number} AS number`, [key, hash, JSON.stringify(kept)]);
+    },
   };
 }

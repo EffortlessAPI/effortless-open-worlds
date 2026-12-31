@@ -11,6 +11,7 @@
 //                                      were (lib/left-behind.mjs).
 //   new=<Id>:<label>                   somebody or something the world does not have yet; its facts, its class (`<Id>.isA=Turn`) among them, are said as above
 //   picture.<Id>=<Id>                  the picture that one wears: that of somebody in the built-in world, or one of its spare portraits
+//   name.<Id>=<name>                   what that one is called here (the fairground's is the name on the gate)
 //   value=<id>:<Class>:<datatype>:<label>   a value the world works out for the members of that class, which it did not work out before
 //   formula.<id>=<formula>             how the world works a value out (one of its own, or one the address brings): a rule somebody chose elsewhere
 //   world.<Setting>=<value>            a setting of the world file (its clock)
@@ -75,6 +76,12 @@ export function askedWorld(file, asked) {
     wearer.portrait = structuredClone(pictures.get(whose).portrait);
     if (out.portraits) out.portraits = out.portraits.filter((p) => p.id !== whose);       // (worn now, so it is not offered to the next one who joins)
   }
+  for (const [id, name] of about('name')) {
+    const bearer = out.individuals.find((i) => i.id === id);
+    if (!bearer) throw new Error(`${file.name} has nobody and nothing called ${id}`);
+    if (!name.trim()) throw new Error(`The address says no name for ${id}`);
+    bearer.label = bearer.name = name.trim();
+  }
 
   const brought = new Set();
   for (const value of named('value')) {
@@ -96,7 +103,7 @@ export function askedWorld(file, asked) {
   for (const id of brought) if (!property(id).formula) throw new Error(`${id} is a value to work out, and the address says no formula for it`);
 
   for (const [key, value] of pairs) {
-    if (['only', 'new', 'value'].includes(key) || /^(picture|formula)\./.test(key)) continue;
+    if (['only', 'new', 'value'].includes(key) || /^(picture|name|formula)\./.test(key)) continue;
     if (key === 'called') { if (value.trim()) out.name = value.trim(); continue; }
     if (key === 'described') { if (value.trim()) out.description = value.trim(); continue; }
     const [subject, of, ...more] = key.split('.');
