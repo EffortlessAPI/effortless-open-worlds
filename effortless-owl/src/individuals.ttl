@@ -70832,6 +70832,131 @@ effortless-open-worlds:picture-worlds a effortless-open-worlds:WorldTexts ;
     effortless-open-worlds:worldTextId "picture-worlds" ;
     effortless-open-worlds:text "Other worlds" .
 
+effortless-open-worlds:class-edit-pencil a effortless-open-worlds:WorldTexts ;
+    erb:key "class-edit-pencil" ;
+    effortless-open-worlds:worldTextId "class-edit-pencil" ;
+    effortless-open-worlds:text "Edit the class {name}" .
+
+effortless-open-worlds:class-edit-picture a effortless-open-worlds:WorldTexts ;
+    erb:key "class-edit-picture" ;
+    effortless-open-worlds:worldTextId "class-edit-picture" ;
+    effortless-open-worlds:text "Change the picture of {name}" .
+
+effortless-open-worlds:class-edit-under a effortless-open-worlds:WorldTexts ;
+    erb:key "class-edit-under" ;
+    effortless-open-worlds:worldTextId "class-edit-under" ;
+    effortless-open-worlds:text "A kind of" .
+
+effortless-open-worlds:class-edit-nothing a effortless-open-worlds:WorldTexts ;
+    erb:key "class-edit-nothing" ;
+    effortless-open-worlds:worldTextId "class-edit-nothing" ;
+    effortless-open-worlds:text "nothing said" .
+
+effortless-open-worlds:class-edit-never a effortless-open-worlds:WorldTexts ;
+    erb:key "class-edit-never" ;
+    effortless-open-worlds:worldTextId "class-edit-never" ;
+    effortless-open-worlds:text "Never also" .
+
+effortless-open-worlds:class-edit-never-add a effortless-open-worlds:WorldTexts ;
+    erb:key "class-edit-never-add" ;
+    effortless-open-worlds:worldTextId "class-edit-never-add" ;
+    effortless-open-worlds:text "add a class" .
+
+effortless-open-worlds:class-edit-never-said a effortless-open-worlds:WorldTexts ;
+    erb:key "class-edit-never-said" ;
+    effortless-open-worlds:worldTextId "class-edit-never-said" ;
+    effortless-open-worlds:text "{name} says this, and {name} is the same in every world of this type" .
+
+effortless-open-worlds:class-edit-members a effortless-open-worlds:WorldTexts ;
+    erb:key "class-edit-members" ;
+    effortless-open-worlds:worldTextId "class-edit-members" ;
+    effortless-open-worlds:text "Members" .
+
+effortless-open-worlds:class-edit-member-add a effortless-open-worlds:WorldTexts ;
+    erb:key "class-edit-member-add" ;
+    effortless-open-worlds:worldTextId "class-edit-member-add" ;
+    effortless-open-worlds:text "add one by name" .
+
+effortless-open-worlds:class-edit-worked a effortless-open-worlds:WorldTexts ;
+    erb:key "class-edit-worked" ;
+    effortless-open-worlds:worldTextId "class-edit-worked" ;
+    effortless-open-worlds:text "Worked out by" .
+
+effortless-open-worlds:class-edit-worked-on a effortless-open-worlds:WorldTexts ;
+    erb:key "class-edit-worked-on" ;
+    effortless-open-worlds:worldTextId "class-edit-worked-on" ;
+    effortless-open-worlds:text "Work out who is one from the facts" .
+
+effortless-open-worlds:class-edit-has a effortless-open-worlds:WorldTexts ;
+    erb:key "class-edit-has" ;
+    effortless-open-worlds:worldTextId "class-edit-has" ;
+    effortless-open-worlds:text "Each one" .
+
+effortless-open-worlds:class-edit-to a effortless-open-worlds:WorldTexts ;
+    erb:key "class-edit-to" ;
+    effortless-open-worlds:worldTextId "class-edit-to" ;
+    effortless-open-worlds:text "To" .
+
+effortless-open-worlds:class-edit-least a effortless-open-worlds:WorldTexts ;
+    erb:key "class-edit-least" ;
+    effortless-open-worlds:worldTextId "class-edit-least" ;
+    effortless-open-worlds:text "At least" .
+
+effortless-open-worlds:class-edit-least-bad a effortless-open-worlds:WorldTexts ;
+    erb:key "class-edit-least-bad" ;
+    effortless-open-worlds:worldTextId "class-edit-least-bad" ;
+    effortless-open-worlds:text "At least how many? A whole number from 1" .
+
+effortless-open-worlds:class-edit-takes-back a effortless-open-worlds:WorldTexts ;
+    erb:key "class-edit-takes-back" ;
+    effortless-open-worlds:worldTextId "class-edit-takes-back" ;
+    effortless-open-worlds:text "Stated members taken back by a Save: {count}" .
+
+effortless-open-worlds:class-edit-worked-read a effortless-open-worlds:WorldTexts ;
+    erb:key "class-edit-worked-read" ;
+    effortless-open-worlds:worldTextId "class-edit-worked-read" ;
+    effortless-open-worlds:text "This definition says more than the panel can change." .
+
+effortless-open-worlds:class-edit-remove a effortless-open-worlds:WorldTexts ;
+    erb:key "class-edit-remove" ;
+    effortless-open-worlds:worldTextId "class-edit-remove" ;
+    effortless-open-worlds:text "Remove this class" .
+
+effortless-open-worlds:class-edit-remove-sure a effortless-open-worlds:WorldTexts ;
+    erb:key "class-edit-remove-sure" ;
+    effortless-open-worlds:worldTextId "class-edit-remove-sure" ;
+    effortless-open-worlds:text "Remove “{name}”? Members that stop being one: {count}" .
+
+effortless-open-worlds:card-details a effortless-open-worlds:WorldTexts ;
+    erb:key "card-details" ;
+    effortless-open-worlds:worldTextId "card-details" ;
+    effortless-open-worlds:text "Details" .
+
+effortless-open-worlds:card-details-turtle a effortless-open-worlds:WorldTexts ;
+    erb:key "card-details-turtle" ;
+    effortless-open-worlds:worldTextId "card-details-turtle" ;
+    effortless-open-worlds:text "In the OWL file" .
+
+effortless-open-worlds:card-details-copy a effortless-open-worlds:WorldTexts ;
+    erb:key "card-details-copy" ;
+    effortless-open-worlds:worldTextId "card-details-copy" ;
+    effortless-open-worlds:text "Copy" .
+
+effortless-open-worlds:card-details-copy-title a effortless-open-worlds:WorldTexts ;
+    erb:key "card-details-copy-title" ;
+    effortless-open-worlds:worldTextId "card-details-copy-title" ;
+    effortless-open-worlds:text "Copy these lines with the prefixes they use" .
+
+effortless-open-worlds:card-details-copied a effortless-open-worlds:WorldTexts ;
+    erb:key "card-details-copied" ;
+    effortless-open-worlds:worldTextId "card-details-copied" ;
+    effortless-open-worlds:text "Copied" .
+
+effortless-open-worlds:card-details-edit-owl a effortless-open-worlds:WorldTexts ;
+    erb:key "card-details-edit-owl" ;
+    effortless-open-worlds:worldTextId "card-details-edit-owl" ;
+    effortless-open-worlds:text "Edit in the OWL view" .
+
 effortless-open-worlds:add-thing-title a effortless-open-worlds:WorldTexts ;
     erb:key "add-thing-title" ;
     effortless-open-worlds:worldTextId "add-thing-title" ;
@@ -70916,6 +71041,361 @@ effortless-open-worlds:add-thing-words-taken a effortless-open-worlds:WorldTexts
     erb:key "add-thing-words-taken" ;
     effortless-open-worlds:worldTextId "add-thing-words-taken" ;
     effortless-open-worlds:text "“{name}” does not join two things in this world: use other words" .
+
+effortless-open-worlds:kind-edit-new a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-new" ;
+    effortless-open-worlds:worldTextId "kind-edit-new" ;
+    effortless-open-worlds:text "A new kind of fact" .
+
+effortless-open-worlds:kind-edit-make a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-make" ;
+    effortless-open-worlds:worldTextId "kind-edit-make" ;
+    effortless-open-worlds:text "What kind it is" .
+
+effortless-open-worlds:kind-edit-make-link a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-make-link" ;
+    effortless-open-worlds:worldTextId "kind-edit-make-link" ;
+    effortless-open-worlds:text "A link" .
+
+effortless-open-worlds:kind-edit-make-value a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-make-value" ;
+    effortless-open-worlds:worldTextId "kind-edit-make-value" ;
+    effortless-open-worlds:text "A value" .
+
+effortless-open-worlds:kind-edit-make-formula a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-make-formula" ;
+    effortless-open-worlds:worldTextId "kind-edit-make-formula" ;
+    effortless-open-worlds:text "Worked out" .
+
+effortless-open-worlds:kind-edit-words a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-words" ;
+    effortless-open-worlds:worldTextId "kind-edit-words" ;
+    effortless-open-worlds:text "Words" .
+
+effortless-open-worlds:kind-edit-value-like a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-value-like" ;
+    effortless-open-worlds:worldTextId "kind-edit-value-like" ;
+    effortless-open-worlds:text "like salary" .
+
+effortless-open-worlds:kind-edit-worked-like a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-worked-like" ;
+    effortless-open-worlds:worldTextId "kind-edit-worked-like" ;
+    effortless-open-worlds:text "like amount owed" .
+
+effortless-open-worlds:kind-edit-back a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-back" ;
+    effortless-open-worlds:worldTextId "kind-edit-back" ;
+    effortless-open-worlds:text "Read back" .
+
+effortless-open-worlds:kind-edit-back-like a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-back-like" ;
+    effortless-open-worlds:worldTextId "kind-edit-back-like" ;
+    effortless-open-worlds:text "the same line from its other end, like employs" .
+
+effortless-open-worlds:kind-edit-from a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-from" ;
+    effortless-open-worlds:worldTextId "kind-edit-from" ;
+    effortless-open-worlds:text "From" .
+
+effortless-open-worlds:kind-edit-to a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-to" ;
+    effortless-open-worlds:worldTextId "kind-edit-to" ;
+    effortless-open-worlds:text "To" .
+
+effortless-open-worlds:kind-edit-of a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-of" ;
+    effortless-open-worlds:worldTextId "kind-edit-of" ;
+    effortless-open-worlds:text "Said of" .
+
+effortless-open-worlds:kind-edit-anything a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-anything" ;
+    effortless-open-worlds:worldTextId "kind-edit-anything" ;
+    effortless-open-worlds:text "anything" .
+
+effortless-open-worlds:kind-edit-class-new a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-class-new" ;
+    effortless-open-worlds:worldTextId "kind-edit-class-new" ;
+    effortless-open-worlds:text "a new class..." .
+
+effortless-open-worlds:kind-edit-class-like a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-class-like" ;
+    effortless-open-worlds:worldTextId "kind-edit-class-like" ;
+    effortless-open-worlds:text "like Customer" .
+
+effortless-open-worlds:kind-edit-each a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-each" ;
+    effortless-open-worlds:worldTextId "kind-edit-each" ;
+    effortless-open-worlds:text "Each has" .
+
+effortless-open-worlds:kind-edit-many a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-many" ;
+    effortless-open-worlds:worldTextId "kind-edit-many" ;
+    effortless-open-worlds:text "Many" .
+
+effortless-open-worlds:kind-edit-one a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-one" ;
+    effortless-open-worlds:worldTextId "kind-edit-one" ;
+    effortless-open-worlds:text "One at a time" .
+
+effortless-open-worlds:kind-edit-symmetric a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-symmetric" ;
+    effortless-open-worlds:worldTextId "kind-edit-symmetric" ;
+    effortless-open-worlds:text "Both ways" .
+
+effortless-open-worlds:kind-edit-transitive a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-transitive" ;
+    effortless-open-worlds:worldTextId "kind-edit-transitive" ;
+    effortless-open-worlds:text "Carries on" .
+
+effortless-open-worlds:kind-edit-inverse a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-inverse" ;
+    effortless-open-worlds:worldTextId "kind-edit-inverse" ;
+    effortless-open-worlds:text "The other way round is" .
+
+effortless-open-worlds:kind-edit-subproperty a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-subproperty" ;
+    effortless-open-worlds:worldTextId "kind-edit-subproperty" ;
+    effortless-open-worlds:text "Is a kind of" .
+
+effortless-open-worlds:kind-edit-disjoint a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-disjoint" ;
+    effortless-open-worlds:worldTextId "kind-edit-disjoint" ;
+    effortless-open-worlds:text "Never together with" .
+
+effortless-open-worlds:kind-edit-chain a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-chain" ;
+    effortless-open-worlds:worldTextId "kind-edit-chain" ;
+    effortless-open-worlds:text "Follows from" .
+
+effortless-open-worlds:kind-edit-then a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-then" ;
+    effortless-open-worlds:worldTextId "kind-edit-then" ;
+    effortless-open-worlds:text "then" .
+
+effortless-open-worlds:kind-edit-pick a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-pick" ;
+    effortless-open-worlds:worldTextId "kind-edit-pick" ;
+    effortless-open-worlds:text "pick a kind of fact" .
+
+effortless-open-worlds:kind-edit-if a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-if" ;
+    effortless-open-worlds:worldTextId "kind-edit-if" ;
+    effortless-open-worlds:text "If {one}, then {two}." .
+
+effortless-open-worlds:kind-edit-if-and a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-if-and" ;
+    effortless-open-worlds:worldTextId "kind-edit-if-and" ;
+    effortless-open-worlds:text "If {one}, and {two}, then {three}." .
+
+effortless-open-worlds:kind-edit-clash a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-clash" ;
+    effortless-open-worlds:worldTextId "kind-edit-clash" ;
+    effortless-open-worlds:text "“{one}” and “{two}” contradict each other." .
+
+effortless-open-worlds:kind-edit-says a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-says" ;
+    effortless-open-worlds:worldTextId "kind-edit-says" ;
+    effortless-open-worlds:text "Saving it states: {sentence}" .
+
+effortless-open-worlds:kind-edit-a a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-a" ;
+    effortless-open-worlds:worldTextId "kind-edit-a" ;
+    effortless-open-worlds:text "A" .
+
+effortless-open-worlds:kind-edit-b a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-b" ;
+    effortless-open-worlds:worldTextId "kind-edit-b" ;
+    effortless-open-worlds:text "B" .
+
+effortless-open-worlds:kind-edit-c a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-c" ;
+    effortless-open-worlds:worldTextId "kind-edit-c" ;
+    effortless-open-worlds:text "C" .
+
+effortless-open-worlds:kind-edit-holds a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-holds" ;
+    effortless-open-worlds:worldTextId "kind-edit-holds" ;
+    effortless-open-worlds:text "Holds" .
+
+effortless-open-worlds:kind-edit-holds-text a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-holds-text" ;
+    effortless-open-worlds:worldTextId "kind-edit-holds-text" ;
+    effortless-open-worlds:text "Text" .
+
+effortless-open-worlds:kind-edit-holds-number a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-holds-number" ;
+    effortless-open-worlds:worldTextId "kind-edit-holds-number" ;
+    effortless-open-worlds:text "A number" .
+
+effortless-open-worlds:kind-edit-holds-integer a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-holds-integer" ;
+    effortless-open-worlds:worldTextId "kind-edit-holds-integer" ;
+    effortless-open-worlds:text "A whole number" .
+
+effortless-open-worlds:kind-edit-holds-yesno a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-holds-yesno" ;
+    effortless-open-worlds:worldTextId "kind-edit-holds-yesno" ;
+    effortless-open-worlds:text "Yes or no" .
+
+effortless-open-worlds:kind-edit-holds-moment a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-holds-moment" ;
+    effortless-open-worlds:worldTextId "kind-edit-holds-moment" ;
+    effortless-open-worlds:text "A moment in time" .
+
+effortless-open-worlds:kind-edit-gives a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-gives" ;
+    effortless-open-worlds:worldTextId "kind-edit-gives" ;
+    effortless-open-worlds:text "Gives" .
+
+effortless-open-worlds:kind-edit-formula a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-formula" ;
+    effortless-open-worlds:worldTextId "kind-edit-formula" ;
+    effortless-open-worlds:text "Formula" .
+
+effortless-open-worlds:kind-edit-formula-like a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-formula-like" ;
+    effortless-open-worlds:worldTextId "kind-edit-formula-like" ;
+    effortless-open-worlds:text "{open}amount{close} - SUM({open}isPaidBy.amount{close})" .
+
+effortless-open-worlds:kind-edit-formula-about a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-formula-about" ;
+    effortless-open-worlds:worldTextId "kind-edit-formula-about" ;
+    effortless-open-worlds:text "Type {open} for the values and links of this world. A dot after a link reads a value at its other end." .
+
+effortless-open-worlds:kind-edit-names a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-names" ;
+    effortless-open-worlds:worldTextId "kind-edit-names" ;
+    effortless-open-worlds:text "Names the formula can use" .
+
+effortless-open-worlds:kind-edit-fn-sum a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-fn-sum" ;
+    effortless-open-worlds:worldTextId "kind-edit-fn-sum" ;
+    effortless-open-worlds:text "Adds up a value over every link of a kind" .
+
+effortless-open-worlds:kind-edit-fn-count a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-fn-count" ;
+    effortless-open-worlds:worldTextId "kind-edit-fn-count" ;
+    effortless-open-worlds:text "Counts the links of a kind" .
+
+effortless-open-worlds:kind-edit-fn-min a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-fn-min" ;
+    effortless-open-worlds:worldTextId "kind-edit-fn-min" ;
+    effortless-open-worlds:text "The smallest value over every link of a kind" .
+
+effortless-open-worlds:kind-edit-fn-max a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-fn-max" ;
+    effortless-open-worlds:worldTextId "kind-edit-fn-max" ;
+    effortless-open-worlds:text "The largest value over every link of a kind" .
+
+effortless-open-worlds:kind-edit-fn-if a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-fn-if" ;
+    effortless-open-worlds:worldTextId "kind-edit-fn-if" ;
+    effortless-open-worlds:text "IF(a test, the value when it is true, the value when it is not)" .
+
+effortless-open-worlds:kind-edit-fn-round a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-fn-round" ;
+    effortless-open-worlds:worldTextId "kind-edit-fn-round" ;
+    effortless-open-worlds:text "ROUND(a number, how many decimals)" .
+
+effortless-open-worlds:kind-edit-fn-concat a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-fn-concat" ;
+    effortless-open-worlds:worldTextId "kind-edit-fn-concat" ;
+    effortless-open-worlds:text "Joins texts into one" .
+
+effortless-open-worlds:kind-edit-fn-now a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-fn-now" ;
+    effortless-open-worlds:worldTextId "kind-edit-fn-now" ;
+    effortless-open-worlds:text "The time on the world's own clock" .
+
+effortless-open-worlds:kind-edit-fn-dateadd a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-fn-dateadd" ;
+    effortless-open-worlds:worldTextId "kind-edit-fn-dateadd" ;
+    effortless-open-worlds:text "DATEADD(a moment, how many, \"seconds\")" .
+
+effortless-open-worlds:kind-edit-fn-datetime-diff a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-fn-datetime-diff" ;
+    effortless-open-worlds:worldTextId "kind-edit-fn-datetime-diff" ;
+    effortless-open-worlds:text "DATETIME_DIFF(the later moment, the earlier one, \"seconds\")" .
+
+effortless-open-worlds:kind-edit-stated a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-stated" ;
+    effortless-open-worlds:worldTextId "kind-edit-stated" ;
+    effortless-open-worlds:text "Facts stated with it: {count}" .
+
+effortless-open-worlds:kind-edit-remove a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-remove" ;
+    effortless-open-worlds:worldTextId "kind-edit-remove" ;
+    effortless-open-worlds:text "Remove this kind of fact" .
+
+effortless-open-worlds:kind-edit-remove-sure a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-remove-sure" ;
+    effortless-open-worlds:worldTextId "kind-edit-remove-sure" ;
+    effortless-open-worlds:text "Remove “{name}”? Stated facts that go with it: {count}." .
+
+effortless-open-worlds:kind-edit-remove-yes a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-remove-yes" ;
+    effortless-open-worlds:worldTextId "kind-edit-remove-yes" ;
+    effortless-open-worlds:text "Remove it" .
+
+effortless-open-worlds:kind-edit-remove-no a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-remove-no" ;
+    effortless-open-worlds:worldTextId "kind-edit-remove-no" ;
+    effortless-open-worlds:text "Keep it" .
+
+effortless-open-worlds:kind-edit-save a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-save" ;
+    effortless-open-worlds:worldTextId "kind-edit-save" ;
+    effortless-open-worlds:text "Save" .
+
+effortless-open-worlds:kind-edit-platform a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-platform" ;
+    effortless-open-worlds:worldTextId "kind-edit-platform" ;
+    effortless-open-worlds:text "“{name}” is the same in every world of this type. It can be read here, not changed." .
+
+effortless-open-worlds:kind-edit-unsaved a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-unsaved" ;
+    effortless-open-worlds:worldTextId "kind-edit-unsaved" ;
+    effortless-open-worlds:text "Save or cancel this one first" .
+
+effortless-open-worlds:kind-edit-no-words a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-no-words" ;
+    effortless-open-worlds:worldTextId "kind-edit-no-words" ;
+    effortless-open-worlds:text "It needs words" .
+
+effortless-open-worlds:kind-edit-no-pick a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-no-pick" ;
+    effortless-open-worlds:worldTextId "kind-edit-no-pick" ;
+    effortless-open-worlds:text "Pick a kind of fact for “{what}”, or untick it" .
+
+effortless-open-worlds:kind-edit-no-class a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-no-class" ;
+    effortless-open-worlds:worldTextId "kind-edit-no-class" ;
+    effortless-open-worlds:text "Name the new class" .
+
+effortless-open-worlds:kind-edit-no-formula a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-no-formula" ;
+    effortless-open-worlds:worldTextId "kind-edit-no-formula" ;
+    effortless-open-worlds:text "It needs a formula" .
+
+effortless-open-worlds:kind-edit-pencil a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-pencil" ;
+    effortless-open-worlds:worldTextId "kind-edit-pencil" ;
+    effortless-open-worlds:text "Edit the kind of fact “{name}”" .
+
+effortless-open-worlds:kind-edit-menu a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-menu" ;
+    effortless-open-worlds:worldTextId "kind-edit-menu" ;
+    effortless-open-worlds:text "Edit this kind of fact" .
+
+effortless-open-worlds:kind-edit-menu-new a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-menu-new" ;
+    effortless-open-worlds:worldTextId "kind-edit-menu-new" ;
+    effortless-open-worlds:text "A new kind of fact..." .
+
+effortless-open-worlds:kind-edit-bar a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-bar" ;
+    effortless-open-worlds:worldTextId "kind-edit-bar" ;
+    effortless-open-worlds:text "+ kind of fact" .
 
 effortless-open-worlds:portrait-button a effortless-open-worlds:WorldTexts ;
     erb:key "portrait-button" ;

@@ -300021,6 +300021,131 @@
         "Name": "picture-worlds"
       },
       {
+        "WorldTextId": "class-edit-pencil",
+        "Text": "Edit the class {name}",
+        "Name": "class-edit-pencil"
+      },
+      {
+        "WorldTextId": "class-edit-picture",
+        "Text": "Change the picture of {name}",
+        "Name": "class-edit-picture"
+      },
+      {
+        "WorldTextId": "class-edit-under",
+        "Text": "A kind of",
+        "Name": "class-edit-under"
+      },
+      {
+        "WorldTextId": "class-edit-nothing",
+        "Text": "nothing said",
+        "Name": "class-edit-nothing"
+      },
+      {
+        "WorldTextId": "class-edit-never",
+        "Text": "Never also",
+        "Name": "class-edit-never"
+      },
+      {
+        "WorldTextId": "class-edit-never-add",
+        "Text": "add a class",
+        "Name": "class-edit-never-add"
+      },
+      {
+        "WorldTextId": "class-edit-never-said",
+        "Text": "{name} says this, and {name} is the same in every world of this type",
+        "Name": "class-edit-never-said"
+      },
+      {
+        "WorldTextId": "class-edit-members",
+        "Text": "Members",
+        "Name": "class-edit-members"
+      },
+      {
+        "WorldTextId": "class-edit-member-add",
+        "Text": "add one by name",
+        "Name": "class-edit-member-add"
+      },
+      {
+        "WorldTextId": "class-edit-worked",
+        "Text": "Worked out by",
+        "Name": "class-edit-worked"
+      },
+      {
+        "WorldTextId": "class-edit-worked-on",
+        "Text": "Work out who is one from the facts",
+        "Name": "class-edit-worked-on"
+      },
+      {
+        "WorldTextId": "class-edit-has",
+        "Text": "Each one",
+        "Name": "class-edit-has"
+      },
+      {
+        "WorldTextId": "class-edit-to",
+        "Text": "To",
+        "Name": "class-edit-to"
+      },
+      {
+        "WorldTextId": "class-edit-least",
+        "Text": "At least",
+        "Name": "class-edit-least"
+      },
+      {
+        "WorldTextId": "class-edit-least-bad",
+        "Text": "At least how many? A whole number from 1",
+        "Name": "class-edit-least-bad"
+      },
+      {
+        "WorldTextId": "class-edit-takes-back",
+        "Text": "Stated members taken back by a Save: {count}",
+        "Name": "class-edit-takes-back"
+      },
+      {
+        "WorldTextId": "class-edit-worked-read",
+        "Text": "This definition says more than the panel can change.",
+        "Name": "class-edit-worked-read"
+      },
+      {
+        "WorldTextId": "class-edit-remove",
+        "Text": "Remove this class",
+        "Name": "class-edit-remove"
+      },
+      {
+        "WorldTextId": "class-edit-remove-sure",
+        "Text": "Remove “{name}”? Members that stop being one: {count}",
+        "Name": "class-edit-remove-sure"
+      },
+      {
+        "WorldTextId": "card-details",
+        "Text": "Details",
+        "Name": "card-details"
+      },
+      {
+        "WorldTextId": "card-details-turtle",
+        "Text": "In the OWL file",
+        "Name": "card-details-turtle"
+      },
+      {
+        "WorldTextId": "card-details-copy",
+        "Text": "Copy",
+        "Name": "card-details-copy"
+      },
+      {
+        "WorldTextId": "card-details-copy-title",
+        "Text": "Copy these lines with the prefixes they use",
+        "Name": "card-details-copy-title"
+      },
+      {
+        "WorldTextId": "card-details-copied",
+        "Text": "Copied",
+        "Name": "card-details-copied"
+      },
+      {
+        "WorldTextId": "card-details-edit-owl",
+        "Text": "Edit in the OWL view",
+        "Name": "card-details-edit-owl"
+      },
+      {
         "WorldTextId": "add-thing-title",
         "Text": "Add a thing",
         "Name": "add-thing-title"
@@ -300104,6 +300229,361 @@
         "WorldTextId": "add-thing-words-taken",
         "Text": "“{name}” does not join two things in this world: use other words",
         "Name": "add-thing-words-taken"
+      },
+      {
+        "WorldTextId": "kind-edit-new",
+        "Text": "A new kind of fact",
+        "Name": "kind-edit-new"
+      },
+      {
+        "WorldTextId": "kind-edit-make",
+        "Text": "What kind it is",
+        "Name": "kind-edit-make"
+      },
+      {
+        "WorldTextId": "kind-edit-make-link",
+        "Text": "A link",
+        "Name": "kind-edit-make-link"
+      },
+      {
+        "WorldTextId": "kind-edit-make-value",
+        "Text": "A value",
+        "Name": "kind-edit-make-value"
+      },
+      {
+        "WorldTextId": "kind-edit-make-formula",
+        "Text": "Worked out",
+        "Name": "kind-edit-make-formula"
+      },
+      {
+        "WorldTextId": "kind-edit-words",
+        "Text": "Words",
+        "Name": "kind-edit-words"
+      },
+      {
+        "WorldTextId": "kind-edit-value-like",
+        "Text": "like salary",
+        "Name": "kind-edit-value-like"
+      },
+      {
+        "WorldTextId": "kind-edit-worked-like",
+        "Text": "like amount owed",
+        "Name": "kind-edit-worked-like"
+      },
+      {
+        "WorldTextId": "kind-edit-back",
+        "Text": "Read back",
+        "Name": "kind-edit-back"
+      },
+      {
+        "WorldTextId": "kind-edit-back-like",
+        "Text": "the same line from its other end, like employs",
+        "Name": "kind-edit-back-like"
+      },
+      {
+        "WorldTextId": "kind-edit-from",
+        "Text": "From",
+        "Name": "kind-edit-from"
+      },
+      {
+        "WorldTextId": "kind-edit-to",
+        "Text": "To",
+        "Name": "kind-edit-to"
+      },
+      {
+        "WorldTextId": "kind-edit-of",
+        "Text": "Said of",
+        "Name": "kind-edit-of"
+      },
+      {
+        "WorldTextId": "kind-edit-anything",
+        "Text": "anything",
+        "Name": "kind-edit-anything"
+      },
+      {
+        "WorldTextId": "kind-edit-class-new",
+        "Text": "a new class...",
+        "Name": "kind-edit-class-new"
+      },
+      {
+        "WorldTextId": "kind-edit-class-like",
+        "Text": "like Customer",
+        "Name": "kind-edit-class-like"
+      },
+      {
+        "WorldTextId": "kind-edit-each",
+        "Text": "Each has",
+        "Name": "kind-edit-each"
+      },
+      {
+        "WorldTextId": "kind-edit-many",
+        "Text": "Many",
+        "Name": "kind-edit-many"
+      },
+      {
+        "WorldTextId": "kind-edit-one",
+        "Text": "One at a time",
+        "Name": "kind-edit-one"
+      },
+      {
+        "WorldTextId": "kind-edit-symmetric",
+        "Text": "Both ways",
+        "Name": "kind-edit-symmetric"
+      },
+      {
+        "WorldTextId": "kind-edit-transitive",
+        "Text": "Carries on",
+        "Name": "kind-edit-transitive"
+      },
+      {
+        "WorldTextId": "kind-edit-inverse",
+        "Text": "The other way round is",
+        "Name": "kind-edit-inverse"
+      },
+      {
+        "WorldTextId": "kind-edit-subproperty",
+        "Text": "Is a kind of",
+        "Name": "kind-edit-subproperty"
+      },
+      {
+        "WorldTextId": "kind-edit-disjoint",
+        "Text": "Never together with",
+        "Name": "kind-edit-disjoint"
+      },
+      {
+        "WorldTextId": "kind-edit-chain",
+        "Text": "Follows from",
+        "Name": "kind-edit-chain"
+      },
+      {
+        "WorldTextId": "kind-edit-then",
+        "Text": "then",
+        "Name": "kind-edit-then"
+      },
+      {
+        "WorldTextId": "kind-edit-pick",
+        "Text": "pick a kind of fact",
+        "Name": "kind-edit-pick"
+      },
+      {
+        "WorldTextId": "kind-edit-if",
+        "Text": "If {one}, then {two}.",
+        "Name": "kind-edit-if"
+      },
+      {
+        "WorldTextId": "kind-edit-if-and",
+        "Text": "If {one}, and {two}, then {three}.",
+        "Name": "kind-edit-if-and"
+      },
+      {
+        "WorldTextId": "kind-edit-clash",
+        "Text": "“{one}” and “{two}” contradict each other.",
+        "Name": "kind-edit-clash"
+      },
+      {
+        "WorldTextId": "kind-edit-says",
+        "Text": "Saving it states: {sentence}",
+        "Name": "kind-edit-says"
+      },
+      {
+        "WorldTextId": "kind-edit-a",
+        "Text": "A",
+        "Name": "kind-edit-a"
+      },
+      {
+        "WorldTextId": "kind-edit-b",
+        "Text": "B",
+        "Name": "kind-edit-b"
+      },
+      {
+        "WorldTextId": "kind-edit-c",
+        "Text": "C",
+        "Name": "kind-edit-c"
+      },
+      {
+        "WorldTextId": "kind-edit-holds",
+        "Text": "Holds",
+        "Name": "kind-edit-holds"
+      },
+      {
+        "WorldTextId": "kind-edit-holds-text",
+        "Text": "Text",
+        "Name": "kind-edit-holds-text"
+      },
+      {
+        "WorldTextId": "kind-edit-holds-number",
+        "Text": "A number",
+        "Name": "kind-edit-holds-number"
+      },
+      {
+        "WorldTextId": "kind-edit-holds-integer",
+        "Text": "A whole number",
+        "Name": "kind-edit-holds-integer"
+      },
+      {
+        "WorldTextId": "kind-edit-holds-yesno",
+        "Text": "Yes or no",
+        "Name": "kind-edit-holds-yesno"
+      },
+      {
+        "WorldTextId": "kind-edit-holds-moment",
+        "Text": "A moment in time",
+        "Name": "kind-edit-holds-moment"
+      },
+      {
+        "WorldTextId": "kind-edit-gives",
+        "Text": "Gives",
+        "Name": "kind-edit-gives"
+      },
+      {
+        "WorldTextId": "kind-edit-formula",
+        "Text": "Formula",
+        "Name": "kind-edit-formula"
+      },
+      {
+        "WorldTextId": "kind-edit-formula-like",
+        "Text": "{open}amount{close} - SUM({open}isPaidBy.amount{close})",
+        "Name": "kind-edit-formula-like"
+      },
+      {
+        "WorldTextId": "kind-edit-formula-about",
+        "Text": "Type {open} for the values and links of this world. A dot after a link reads a value at its other end.",
+        "Name": "kind-edit-formula-about"
+      },
+      {
+        "WorldTextId": "kind-edit-names",
+        "Text": "Names the formula can use",
+        "Name": "kind-edit-names"
+      },
+      {
+        "WorldTextId": "kind-edit-fn-sum",
+        "Text": "Adds up a value over every link of a kind",
+        "Name": "kind-edit-fn-sum"
+      },
+      {
+        "WorldTextId": "kind-edit-fn-count",
+        "Text": "Counts the links of a kind",
+        "Name": "kind-edit-fn-count"
+      },
+      {
+        "WorldTextId": "kind-edit-fn-min",
+        "Text": "The smallest value over every link of a kind",
+        "Name": "kind-edit-fn-min"
+      },
+      {
+        "WorldTextId": "kind-edit-fn-max",
+        "Text": "The largest value over every link of a kind",
+        "Name": "kind-edit-fn-max"
+      },
+      {
+        "WorldTextId": "kind-edit-fn-if",
+        "Text": "IF(a test, the value when it is true, the value when it is not)",
+        "Name": "kind-edit-fn-if"
+      },
+      {
+        "WorldTextId": "kind-edit-fn-round",
+        "Text": "ROUND(a number, how many decimals)",
+        "Name": "kind-edit-fn-round"
+      },
+      {
+        "WorldTextId": "kind-edit-fn-concat",
+        "Text": "Joins texts into one",
+        "Name": "kind-edit-fn-concat"
+      },
+      {
+        "WorldTextId": "kind-edit-fn-now",
+        "Text": "The time on the world's own clock",
+        "Name": "kind-edit-fn-now"
+      },
+      {
+        "WorldTextId": "kind-edit-fn-dateadd",
+        "Text": "DATEADD(a moment, how many, \"seconds\")",
+        "Name": "kind-edit-fn-dateadd"
+      },
+      {
+        "WorldTextId": "kind-edit-fn-datetime-diff",
+        "Text": "DATETIME_DIFF(the later moment, the earlier one, \"seconds\")",
+        "Name": "kind-edit-fn-datetime-diff"
+      },
+      {
+        "WorldTextId": "kind-edit-stated",
+        "Text": "Facts stated with it: {count}",
+        "Name": "kind-edit-stated"
+      },
+      {
+        "WorldTextId": "kind-edit-remove",
+        "Text": "Remove this kind of fact",
+        "Name": "kind-edit-remove"
+      },
+      {
+        "WorldTextId": "kind-edit-remove-sure",
+        "Text": "Remove “{name}”? Stated facts that go with it: {count}.",
+        "Name": "kind-edit-remove-sure"
+      },
+      {
+        "WorldTextId": "kind-edit-remove-yes",
+        "Text": "Remove it",
+        "Name": "kind-edit-remove-yes"
+      },
+      {
+        "WorldTextId": "kind-edit-remove-no",
+        "Text": "Keep it",
+        "Name": "kind-edit-remove-no"
+      },
+      {
+        "WorldTextId": "kind-edit-save",
+        "Text": "Save",
+        "Name": "kind-edit-save"
+      },
+      {
+        "WorldTextId": "kind-edit-platform",
+        "Text": "“{name}” is the same in every world of this type. It can be read here, not changed.",
+        "Name": "kind-edit-platform"
+      },
+      {
+        "WorldTextId": "kind-edit-unsaved",
+        "Text": "Save or cancel this one first",
+        "Name": "kind-edit-unsaved"
+      },
+      {
+        "WorldTextId": "kind-edit-no-words",
+        "Text": "It needs words",
+        "Name": "kind-edit-no-words"
+      },
+      {
+        "WorldTextId": "kind-edit-no-pick",
+        "Text": "Pick a kind of fact for “{what}”, or untick it",
+        "Name": "kind-edit-no-pick"
+      },
+      {
+        "WorldTextId": "kind-edit-no-class",
+        "Text": "Name the new class",
+        "Name": "kind-edit-no-class"
+      },
+      {
+        "WorldTextId": "kind-edit-no-formula",
+        "Text": "It needs a formula",
+        "Name": "kind-edit-no-formula"
+      },
+      {
+        "WorldTextId": "kind-edit-pencil",
+        "Text": "Edit the kind of fact “{name}”",
+        "Name": "kind-edit-pencil"
+      },
+      {
+        "WorldTextId": "kind-edit-menu",
+        "Text": "Edit this kind of fact",
+        "Name": "kind-edit-menu"
+      },
+      {
+        "WorldTextId": "kind-edit-menu-new",
+        "Text": "A new kind of fact...",
+        "Name": "kind-edit-menu-new"
+      },
+      {
+        "WorldTextId": "kind-edit-bar",
+        "Text": "+ kind of fact",
+        "Name": "kind-edit-bar"
       },
       {
         "WorldTextId": "portrait-button",
