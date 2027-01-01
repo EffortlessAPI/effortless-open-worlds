@@ -14,8 +14,8 @@
     rdfs:comment "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
     dcterms:title "The Platform" ;
     dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/administration/version/e525f2e7aa4fa827> ;
-    owl:versionInfo "e525f2e7aa4fa827" .
+    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/administration/version/e94c219489a60e71> ;
+    owl:versionInfo "e94c219489a60e71" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -722,6 +722,15 @@ admin:Docs a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "tables"^^xsd:string ;
     admin:writes "nothing"^^xsd:string ;
     admin:hasDescription "The rules of the world's tables in plain language, in 16 languages."^^xsd:string ;
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:Railways, admin:World .
+
+admin:Handbook a owl:NamedIndividual, admin:Visualizer ;
+    rdfs:label "Handbook" ;
+    admin:hasPage "/handbook/"^^xsd:string ;
+    admin:hosting "in-page"^^xsd:string ;
+    admin:reads "tables"^^xsd:string ;
+    admin:writes "nothing"^^xsd:string ;
+    admin:hasDescription "The world's rules in sentences, as they stand, with what each word means here and whom each rule holds of now."^^xsd:string ;
     admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:Railways, admin:World .
 
 admin:Discuss a owl:NamedIndividual, admin:Visualizer ;

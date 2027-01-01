@@ -302576,6 +302576,76 @@
         "Name": "control-left"
       },
       {
+        "WorldTextId": "handbook-title",
+        "Text": "Handbook",
+        "Name": "handbook-title"
+      },
+      {
+        "WorldTextId": "handbook-lede",
+        "Text": "The rules of this world, as they stand at this moment. This page is for reading: a rule is changed where it is kept, and its sentence changes here.",
+        "Name": "handbook-lede"
+      },
+      {
+        "WorldTextId": "handbook-none",
+        "Text": "This world works nothing out yet.",
+        "Name": "handbook-none"
+      },
+      {
+        "WorldTextId": "handbook-now",
+        "Text": "Right now:",
+        "Name": "handbook-now"
+      },
+      {
+        "WorldTextId": "handbook-now-none",
+        "Text": "Right now: none",
+        "Name": "handbook-now-none"
+      },
+      {
+        "WorldTextId": "handbook-or",
+        "Text": "or",
+        "Name": "handbook-or"
+      },
+      {
+        "WorldTextId": "handbook-more",
+        "Text": "{a} is more than {b}",
+        "Name": "handbook-more"
+      },
+      {
+        "WorldTextId": "handbook-less",
+        "Text": "{a} is less than {b}",
+        "Name": "handbook-less"
+      },
+      {
+        "WorldTextId": "handbook-max",
+        "Text": "the most that anything it {link} {value}",
+        "Name": "handbook-max"
+      },
+      {
+        "WorldTextId": "handbook-min",
+        "Text": "the least that anything it {link} {value}",
+        "Name": "handbook-min"
+      },
+      {
+        "WorldTextId": "handbook-sum",
+        "Text": "the total of what everything it {link} {value}",
+        "Name": "handbook-sum"
+      },
+      {
+        "WorldTextId": "handbook-chain",
+        "Text": "{first} something that {second} it",
+        "Name": "handbook-chain"
+      },
+      {
+        "WorldTextId": "handbook-fact",
+        "Text": "{who} {what}",
+        "Name": "handbook-fact"
+      },
+      {
+        "WorldTextId": "handbook-pair",
+        "Text": "{who} and {what}",
+        "Name": "handbook-pair"
+      },
+      {
         "WorldTextId": "railway-put-engine",
         "Text": "Let go on another train to swap its engine for {engine}",
         "Name": "railway-put-engine"
@@ -316185,7 +316255,7 @@
         "File": "bremen-musician-town.world.json",
         "IsDefault": true,
         "IsRandom": false,
-        "SortOrder": 19,
+        "SortOrder": 21,
         "WorldType": "Town",
         "Name": "Bremen Musician Town"
       },
@@ -316196,7 +316266,7 @@
         "File": "ascii-town.world.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 21,
+        "SortOrder": 23,
         "WorldType": "Town",
         "Name": "ASCII Town"
       },
@@ -316207,7 +316277,7 @@
         "File": "emoji-town.world.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 20,
+        "SortOrder": 22,
         "WorldType": "Town",
         "Name": "Emoji Town"
       },
@@ -316394,9 +316464,20 @@
         "File": "railroad-open-world.world.json",
         "IsDefault": false,
         "IsRandom": false,
-        "SortOrder": 22,
+        "SortOrder": 19,
         "WorldType": "Railways",
         "Name": "The Railroad Open World"
+      },
+      {
+        "WorldTemplateId": "the-ledger",
+        "Label": "The Ledger",
+        "Description": "A firm of accountants in the middle of January: one accountant, four customers, seven invoices, eight payments and two tax returns. What each invoice still has owed on it, which are overdue, what each customer owes and who is in arrears are worked out from the payments and the world's own clock.",
+        "File": "the-ledger.world.json",
+        "IsDefault": false,
+        "IsRandom": false,
+        "SortOrder": 20,
+        "WorldType": "World",
+        "Name": "The Ledger"
       }
     ]
   },

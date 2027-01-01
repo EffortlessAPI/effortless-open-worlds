@@ -639,6 +639,9 @@ function drawStationClock() {
 
 // The signal at a platform where a train waits that the world says may go or must not: red for a train that must not go and for one somebody is holding, green for
 // one that is clear. What it shows is the world's conclusion. A press on it is the one thing the signal itself says: hold this train, or let it go.
+// The arm above the lamps is a person's: it stands up while nobody is holding the train, and drops when somebody does (owner's film, 2027-01-01: a train that must not go is at red
+// already, so putting it on hold as well showed nothing).
+const armWas = new Map();
 function drawSignals() {
   const at = new Map();
   for (const t of plan.trains) {
@@ -651,7 +654,12 @@ function drawSignals() {
     mk('rect', { x: -10.5, y: -82, width: 21, height: 40, rx: 8, fill: '#1f2933', stroke: '#0f161d', 'stroke-width': 1 }, g);
     mk('circle', { class: 'light red', cy: -71, r: 6.6 }, g); mk('circle', { class: 'light green', cy: -53.5, r: 6.6 }, g);
     mk('path', { d: 'M-8 -76Q0 -82.5 8 -76M-8 -58.5Q0 -65 8 -58.5', fill: 'none', stroke: '#0a0f14', 'stroke-width': 2.4, 'stroke-linecap': 'round' }, g);
-    mk('rect', { x: -14, y: -86, width: 28, height: 88, fill: 'transparent' }, g);
+    const arm = mk('g', { class: 'arm', transform: `translate(0 -93) rotate(${t.held ? 0 : -58})` }, mk('g', {}, g)), was = armWas.get(t.id);
+    mk('rect', { x: -1.8, y: -99, width: 3.6, height: 18, fill: '#3a434d' }, arm.parentNode).after(arm);
+    mk('path', { d: 'M-5 -4H27L23 0L27 4H-5Z', fill: '#e2452f', stroke: '#0f161d', 'stroke-width': 1 }, arm); mk('path', { d: 'M17 -4H21.5L18 0L21.5 4H17L13.5 0Z', fill: '#fff' }, arm); mk('circle', { r: 2.6, fill: '#f2c24b', stroke: '#0f161d', 'stroke-width': .8 }, arm);
+    if (was !== undefined && was !== t.held && !matchMedia('(prefers-reduced-motion: reduce)').matches) arm.animate([{ transform: `translate(0px, -93px) rotate(${was ? 0 : -58}deg)` }, { transform: `translate(0px, -93px) rotate(${t.held ? 9 : -64}deg)`, offset: .6 }, { transform: `translate(0px, -93px) rotate(${t.held ? 0 : -58}deg)` }], { duration: 620, easing: 'ease-in' });
+    armWas.set(t.id, t.held);
+    mk('rect', { x: -14, y: -120, width: 34, height: 122, fill: 'transparent' }, g);
     mk('title', {}, g).textContent = plan.terms.hold ? words(t.held ? 'railway-signal-release' : 'railway-signal-hold', { train: t.label }) : t.label;
   }
 }

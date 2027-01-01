@@ -209,6 +209,22 @@ test('on a phone\'s width the validator is one column, and nothing is off the si
   } finally { await page.close(); await app.stop(); }
 });
 
+// (2027-01-01: at 1280 wide what was said stood in a column of a word or two beside the count, 626 pixels tall, and the thing itself was under the fold.)
+test('on a laptop\'s width the count and what was said leave the thing itself on the first screen', { skip, timeout: 5 * 60 * 1000 }, async () => {
+  const PORT = 44308;
+  const app = await startApp({ port: PORT, engine: 'typescript', env: { RULEBOOK_PATH: linden('validator-laptop-') } });
+  const page = await openPage(`http://127.0.0.1:${PORT}/validator/?thing=Ella`, { timeoutMs: 60000 });
+  try {
+    for (const width of [1200, 1280, 1440, 1680]) {
+      await page.size(width, 800);
+      await page.until(`window.validator?.thing() === 'Ella' && window.validator.checked()`, 'Ella, checked');
+      await sleep(300);
+      const seen = await page.run(`(() => { const v = document.getElementById('verdict').getBoundingClientRect(), me = document.getElementById('me').getBoundingClientRect(); return { verdict: v.height, me: me.top, wide: document.documentElement.scrollWidth }; })()`);
+      assert.ok(seen.verdict < 320 && seen.me < 420 && seen.wide <= width + 1, `${width} wide: ${JSON.stringify(seen)}`);
+    }
+  } finally { await page.close(); await app.stop(); }
+});
+
 // What a person meets on the way: found by using it (2026-12-24), each a fault before.
 test('going to somebody by a part of the name, a name nobody has, a class picked on the page around, and what is worked out as no', { skip, timeout: 5 * 60 * 1000 }, async () => {
   const PORT = 44306;

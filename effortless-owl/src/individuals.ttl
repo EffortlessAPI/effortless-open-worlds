@@ -70028,7 +70028,7 @@ effortless-open-worlds:bremen-musician-town a effortless-open-worlds:WorldTempla
     effortless-open-worlds:file "bremen-musician-town.world.json" ;
     effortless-open-worlds:isDefault true ;
     effortless-open-worlds:isRandom false ;
-    effortless-open-worlds:sortOrder 19 ;
+    effortless-open-worlds:sortOrder 21 ;
     effortless-open-worlds:worldType "Town" .
 
 effortless-open-worlds:ascii-town a effortless-open-worlds:WorldTemplates ;
@@ -70039,7 +70039,7 @@ effortless-open-worlds:ascii-town a effortless-open-worlds:WorldTemplates ;
     effortless-open-worlds:file "ascii-town.world.json" ;
     effortless-open-worlds:isDefault false ;
     effortless-open-worlds:isRandom false ;
-    effortless-open-worlds:sortOrder 21 ;
+    effortless-open-worlds:sortOrder 23 ;
     effortless-open-worlds:worldType "Town" .
 
 effortless-open-worlds:emoji-town a effortless-open-worlds:WorldTemplates ;
@@ -70050,7 +70050,7 @@ effortless-open-worlds:emoji-town a effortless-open-worlds:WorldTemplates ;
     effortless-open-worlds:file "emoji-town.world.json" ;
     effortless-open-worlds:isDefault false ;
     effortless-open-worlds:isRandom false ;
-    effortless-open-worlds:sortOrder 20 ;
+    effortless-open-worlds:sortOrder 22 ;
     effortless-open-worlds:worldType "Town" .
 
 effortless-open-worlds:administration a effortless-open-worlds:WorldTemplates ;
@@ -70237,8 +70237,19 @@ effortless-open-worlds:railroad-open-world a effortless-open-worlds:WorldTemplat
     effortless-open-worlds:file "railroad-open-world.world.json" ;
     effortless-open-worlds:isDefault false ;
     effortless-open-worlds:isRandom false ;
-    effortless-open-worlds:sortOrder 22 ;
+    effortless-open-worlds:sortOrder 19 ;
     effortless-open-worlds:worldType "Railways" .
+
+effortless-open-worlds:the-ledger a effortless-open-worlds:WorldTemplates ;
+    erb:key "the-ledger" ;
+    effortless-open-worlds:worldTemplateId "the-ledger" ;
+    effortless-open-worlds:label "The Ledger" ;
+    effortless-open-worlds:description "A firm of accountants in the middle of January: one accountant, four customers, seven invoices, eight payments and two tax returns. What each invoice still has owed on it, which are overdue, what each customer owes and who is in arrears are worked out from the payments and the world's own clock." ;
+    effortless-open-worlds:file "the-ledger.world.json" ;
+    effortless-open-worlds:isDefault false ;
+    effortless-open-worlds:isRandom false ;
+    effortless-open-worlds:sortOrder 20 ;
+    effortless-open-worlds:worldType "World" .
 
 # === Individuals: WorldTexts ===
 
@@ -73386,6 +73397,76 @@ effortless-open-worlds:control-left a effortless-open-worlds:WorldTexts ;
     erb:key "control-left" ;
     effortless-open-worlds:worldTextId "control-left" ;
     effortless-open-worlds:text "until it goes" .
+
+effortless-open-worlds:handbook-title a effortless-open-worlds:WorldTexts ;
+    erb:key "handbook-title" ;
+    effortless-open-worlds:worldTextId "handbook-title" ;
+    effortless-open-worlds:text "Handbook" .
+
+effortless-open-worlds:handbook-lede a effortless-open-worlds:WorldTexts ;
+    erb:key "handbook-lede" ;
+    effortless-open-worlds:worldTextId "handbook-lede" ;
+    effortless-open-worlds:text "The rules of this world, as they stand at this moment. This page is for reading: a rule is changed where it is kept, and its sentence changes here." .
+
+effortless-open-worlds:handbook-none a effortless-open-worlds:WorldTexts ;
+    erb:key "handbook-none" ;
+    effortless-open-worlds:worldTextId "handbook-none" ;
+    effortless-open-worlds:text "This world works nothing out yet." .
+
+effortless-open-worlds:handbook-now a effortless-open-worlds:WorldTexts ;
+    erb:key "handbook-now" ;
+    effortless-open-worlds:worldTextId "handbook-now" ;
+    effortless-open-worlds:text "Right now:" .
+
+effortless-open-worlds:handbook-now-none a effortless-open-worlds:WorldTexts ;
+    erb:key "handbook-now-none" ;
+    effortless-open-worlds:worldTextId "handbook-now-none" ;
+    effortless-open-worlds:text "Right now: none" .
+
+effortless-open-worlds:handbook-or a effortless-open-worlds:WorldTexts ;
+    erb:key "handbook-or" ;
+    effortless-open-worlds:worldTextId "handbook-or" ;
+    effortless-open-worlds:text "or" .
+
+effortless-open-worlds:handbook-more a effortless-open-worlds:WorldTexts ;
+    erb:key "handbook-more" ;
+    effortless-open-worlds:worldTextId "handbook-more" ;
+    effortless-open-worlds:text "{a} is more than {b}" .
+
+effortless-open-worlds:handbook-less a effortless-open-worlds:WorldTexts ;
+    erb:key "handbook-less" ;
+    effortless-open-worlds:worldTextId "handbook-less" ;
+    effortless-open-worlds:text "{a} is less than {b}" .
+
+effortless-open-worlds:handbook-max a effortless-open-worlds:WorldTexts ;
+    erb:key "handbook-max" ;
+    effortless-open-worlds:worldTextId "handbook-max" ;
+    effortless-open-worlds:text "the most that anything it {link} {value}" .
+
+effortless-open-worlds:handbook-min a effortless-open-worlds:WorldTexts ;
+    erb:key "handbook-min" ;
+    effortless-open-worlds:worldTextId "handbook-min" ;
+    effortless-open-worlds:text "the least that anything it {link} {value}" .
+
+effortless-open-worlds:handbook-sum a effortless-open-worlds:WorldTexts ;
+    erb:key "handbook-sum" ;
+    effortless-open-worlds:worldTextId "handbook-sum" ;
+    effortless-open-worlds:text "the total of what everything it {link} {value}" .
+
+effortless-open-worlds:handbook-chain a effortless-open-worlds:WorldTexts ;
+    erb:key "handbook-chain" ;
+    effortless-open-worlds:worldTextId "handbook-chain" ;
+    effortless-open-worlds:text "{first} something that {second} it" .
+
+effortless-open-worlds:handbook-fact a effortless-open-worlds:WorldTexts ;
+    erb:key "handbook-fact" ;
+    effortless-open-worlds:worldTextId "handbook-fact" ;
+    effortless-open-worlds:text "{who} {what}" .
+
+effortless-open-worlds:handbook-pair a effortless-open-worlds:WorldTexts ;
+    erb:key "handbook-pair" ;
+    effortless-open-worlds:worldTextId "handbook-pair" ;
+    effortless-open-worlds:text "{who} and {what}" .
 
 effortless-open-worlds:railway-put-engine a effortless-open-worlds:WorldTexts ;
     erb:key "railway-put-engine" ;

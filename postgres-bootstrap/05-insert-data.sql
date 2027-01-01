@@ -20977,6 +20977,48 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('control-left', 'until it goes') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
+VALUES ('handbook-title', 'Handbook') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('handbook-lede', 'The rules of this world, as they stand at this moment. This page is for reading: a rule is changed where it is kept, and its sentence changes here.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('handbook-none', 'This world works nothing out yet.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('handbook-now', 'Right now:') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('handbook-now-none', 'Right now: none') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('handbook-or', 'or') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('handbook-more', '{a} is more than {b}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('handbook-less', '{a} is less than {b}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('handbook-max', 'the most that anything it {link} {value}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('handbook-min', 'the least that anything it {link} {value}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('handbook-sum', 'the total of what everything it {link} {value}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('handbook-chain', '{first} something that {second} it') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('handbook-fact', '{who} {what}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('handbook-pair', '{who} and {what}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
 VALUES ('railway-put-engine', 'Let go on another train to swap its engine for {engine}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
@@ -26527,13 +26569,13 @@ INSERT INTO world_templates (world_template_id, label, description, file, is_def
 VALUES ('hack-q', 'Hack-q', 'Run a hackathon help desk. A request reaches mentors through their skills. Pick a call, pass it back or mark it resolved.', 'hack-q.world.json', FALSE, FALSE, 6, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('bremen-musician-town', 'Bremen Musician Town', 'Four classmates play at the bandstand. Find out where Ms Carter teaches by following her pupils to school.', 'bremen-musician-town.world.json', TRUE, FALSE, 19, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('bremen-musician-town', 'Bremen Musician Town', 'Four classmates play at the bandstand. Find out where Ms Carter teaches by following her pupils to school.', 'bremen-musician-town.world.json', TRUE, FALSE, 21, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('ascii-town', 'ASCII Town', 'Who helps Caret find a book? Follow the borrowers at Bracket Library to their librarian. Everyone on this street is drawn with keyboard characters.', 'ascii-town.world.json', FALSE, FALSE, 21, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('ascii-town', 'ASCII Town', 'Who helps Caret find a book? Follow the borrowers at Bracket Library to their librarian. Everyone on this street is drawn with keyboard characters.', 'ascii-town.world.json', FALSE, FALSE, 23, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('emoji-town', 'Emoji Town', 'Rosa and Theo work at Bell Bakery. Follow the bakery’s staff and the families behind the emoji faces.', 'emoji-town.world.json', FALSE, FALSE, 20, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('emoji-town', 'Emoji Town', 'Rosa and Theo work at Bell Bakery. Follow the bakery’s staff and the families behind the emoji faces.', 'emoji-town.world.json', FALSE, FALSE, 22, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
 VALUES ('administration', 'The Platform', 'The platform described as a world of its own type: which visualizers show which kinds of world, which widgets each implements, which stories plug words into which widgets, and which engines compute them.', 'administration.world.json', FALSE, FALSE, 18, 'Administration') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
@@ -26584,7 +26626,10 @@ INSERT INTO world_templates (world_template_id, label, description, file, is_def
 VALUES ('roccos-rope-crust', 'Rocco''s Rope Crust', 'Rocco''s own shop on the morning it opens: eight pizzas, each with his rope crust, eighteen toppings in their classes, two bases, a deck oven that holds four, and the whole ontology with spiciness, countries, prices, ingredients and orders. 35 individuals, so the world is reasoned from its tables. Pizza Bites grows into it. Shown on the Pizzeria, and on every other visualizer with what it cannot draw carried.', 'roccos-rope-crust.world.json', FALSE, FALSE, 9, 'Pizza') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('railroad-open-world', 'The Railroad Open World', 'A railroad on the morning a bridge inspector finds a crack: four trains and the engines that pull and push them, what each engine weighs, two bridges built from the same plans, who drives, who looks after what, and the nine o''clock with twenty-seven children on board. Which trains may cross, and which are clear to go, is worked out from what people say about the line, on its own clock.', 'railroad-open-world.world.json', FALSE, FALSE, 22, 'Railways') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('railroad-open-world', 'The Railroad Open World', 'A railroad on the morning a bridge inspector finds a crack: four trains and the engines that pull and push them, what each engine weighs, two bridges built from the same plans, who drives, who looks after what, and the nine o''clock with twenty-seven children on board. Which trains may cross, and which are clear to go, is worked out from what people say about the line, on its own clock.', 'railroad-open-world.world.json', FALSE, FALSE, 19, 'Railways') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+
+INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
+VALUES ('the-ledger', 'The Ledger', 'A firm of accountants in the middle of January: one accountant, four customers, seven invoices, eight payments and two tax returns. What each invoice still has owed on it, which are overdue, what each customer owes and who is in arrears are worked out from the payments and the world''s own clock.', 'the-ledger.world.json', FALSE, FALSE, 20, 'World') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 -- ----------------------------------------------------------------------------
 -- ERBRoles: A named role that users hold. Its default CRUD and default row filter apply to every table unless an ERBRoleTablePermissions row overrides them. Each role becomes a database role and gets its own schema of permitted views.

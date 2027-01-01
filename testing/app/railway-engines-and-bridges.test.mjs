@@ -62,11 +62,15 @@ test('8:41: an engine at each end of the beach train, the bridge cracked and no 
   const dir = shotsDir('railway'); fs.mkdirSync(dir, { recursive: true }); await page.shot(path.join(dir, 'railroad.png'), { width: 1500, height: 1100 });
 });
 
+// The arm above the lamps is the person's: up while nobody holds the train, level once somebody does, whatever the lamps say of it.
+const arm = (id) => page.run(`document.querySelector('.signal[data-signal="${id}"] .arm').getAttribute('transform').match(/rotate\\((-?\\d+)/)[1]`);
 test('a press on a signal holds the train, and another lets it go', async () => {
+  assert.equal(await arm('OldBess'), '-58');
   const at = await box('.signal[data-signal="OldBess"]');
   await page.click(at.x, at.y);
   await page.until('window.railway.plan().trains.find((t) => t.id === "OldBess").held', 'Old Bess on hold');
   assert.equal(await signal('OldBess'), 'stop');
+  assert.equal(await arm('OldBess'), '0', 'its arm has dropped');
   assert.ok((await app.api('GET', '/api/world')).values.some((v) => v.individual === 'OldBess' && v.property === 'isOnHold'), 'the world says so');
   const again = await box('.signal[data-signal="OldBess"]');
   await page.click(again.x, again.y);

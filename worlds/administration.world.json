@@ -952,6 +952,14 @@
       }
     },
     {
+      "id": "Handbook",
+      "label": "Handbook",
+      "name": "Handbook",
+      "portrait": {
+        "emoji": "📘"
+      }
+    },
+    {
       "id": "Discuss",
       "label": "Discuss",
       "name": "Discuss",
@@ -8703,6 +8711,71 @@
     ],
     [
       "Docs",
+      "shows",
+      "World"
+    ],
+    [
+      "Handbook",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "Handbook",
+      "hasPage",
+      "/handbook/"
+    ],
+    [
+      "Handbook",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "Handbook",
+      "reads",
+      "tables"
+    ],
+    [
+      "Handbook",
+      "writes",
+      "nothing"
+    ],
+    [
+      "Handbook",
+      "hasDescription",
+      "The world's rules in sentences, as they stand, with what each word means here and whom each rule holds of now."
+    ],
+    [
+      "Handbook",
+      "shows",
+      "Town"
+    ],
+    [
+      "Handbook",
+      "shows",
+      "Garages"
+    ],
+    [
+      "Handbook",
+      "shows",
+      "Administration"
+    ],
+    [
+      "Handbook",
+      "shows",
+      "Process"
+    ],
+    [
+      "Handbook",
+      "shows",
+      "Pizza"
+    ],
+    [
+      "Handbook",
+      "shows",
+      "Railways"
+    ],
+    [
+      "Handbook",
       "shows",
       "World"
     ],
