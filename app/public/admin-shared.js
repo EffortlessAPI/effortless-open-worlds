@@ -104,7 +104,7 @@ window.RulebookAdmin = (function () {
   // type), each at its address (/?stop=<view id>; in a world, /worlds/<world>/v<n>/<view id>). here: the view this page shows. After the last a + lists
   // every visualizer of the catalog this world does not show yet, with what it is and what it reads; a click installs it ({ op: 'view', id, on: true } of
   // POST /api/world/edit: an unsaved change, saved with a version, undone by Undo) and goes to it. The tab shown has a small menu: move it left or right,
-  // or take it away. Each tab's hover is its whole name and what it is: when the band narrows a tab is only its number. The chat button ends the row.
+  // or take it away. Each tab's hover is its whole name and what it is; a row wider than its place scrolls sideways. The chat button ends the row.
   // A tab is data-view (the visualizer's id) and data-stop (the Stops row it wears, for the platform's own pages, else its id).
   function line(el, texts, views, here) {
     const S = (key) => { if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}": the app was started before this page was made, so stop it and start it again (./start.sh)`); return texts[key]; };
@@ -130,6 +130,10 @@ window.RulebookAdmin = (function () {
     add.type = 'button'; add.className = 'line-add'; add.setAttribute('aria-haspopup', 'dialog');
     add.innerHTML = '<span aria-hidden="true">+</span>';
     list.append(add);
+    // (the row of tabs scrolls sideways when it is wider than its place: the tab shown is brought into sight, clear of the + that stays at the row's end)
+    const bring = () => { const shown = list.querySelector('.step.here'); if (!shown || !add.isConnected) return; const r = list.getBoundingClientRect(), t = shown.getBoundingClientRect(), room = add.offsetWidth + 16; if (t.right > r.right - room) list.scrollLeft += t.right - (r.right - room); else if (t.left < r.left) list.scrollLeft -= r.left - t.left; };
+    // (now, and once the line's looks and its letters are in: until then the tabs are not yet as wide as they will be)
+    bring(); requestAnimationFrame(bring); for (const ms of [150, 600]) setTimeout(bring, ms); document.fonts?.ready.then(bring);
     add.title = S('line-add-hint'); add.setAttribute('aria-label', S('line-add'));
     // What a click on + or on the tab's menu does: a small box under it, closed by a click elsewhere or Escape.
     const pop = (anchor, html, wire) => {

@@ -56,6 +56,7 @@ html.framed-graph .follows h2 { position: sticky; top: 0; margin: 0 0 4px; paddi
 html.framed-graph .follows .hint { display: none; }
 html.framed-graph .follows .inferred { display: block; }
 html.framed-graph .inferred li { display: block; margin-left: -5px; padding: 2px 5px; border: 0; border-radius: 0; background: none; font-size: 10pt; white-space: normal; overflow-wrap: anywhere; overflow: visible; line-height: 1.3; color: var(--fx); cursor: default; }
+html.framed-graph .inferred li.none { margin-left: 0; padding-left: 2px; }   /* (a line that says there is none is no fact to light: it starts inside its list, where its slanted first letter is whole) */
 html.framed-graph .inferred.stated li { color: var(--ink); }
 html.framed-graph .follows #follows-title { margin-top: 8px; }
 html.framed-graph .inferred li.clash { color: var(--alarm); background: none; }
@@ -150,13 +151,21 @@ html.framed-graph #graph .node { cursor: grab; }
 dialog.person-pop { position: fixed; margin: 0; z-index: 45; border: 1px solid var(--line); border-radius: 14px; padding: 0; width: min(360px, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow: auto;
   background: var(--panel); color: var(--ink); box-shadow: 0 12px 36px rgba(0,0,0,.28); }
 dialog.person-pop .person.card { border: 0; margin: 0; }
+/* The card in the graph is sized by its corner and moved by its head (graph.js wholePop); it is never wider or taller than the window has room for. */
+dialog.person-pop { resize: both; min-width: min(300px, calc(100vw - 16px)); min-height: 120px; max-width: calc(100vw - 16px); box-sizing: border-box; }
+dialog.person-pop .pop-grip { position: sticky; top: 0; z-index: 2; height: 12px; cursor: grab; background: color-mix(in srgb, var(--fx, var(--ink)) 12%, var(--panel)); }
+dialog.person-pop .pop-grip::after { content: ""; position: absolute; left: 50%; top: 4px; width: 34px; height: 4px; margin-left: -17px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 30%, transparent); }
+dialog.person-pop .pop-close { top: 16px; }
+dialog.person-pop .person-top { cursor: grab; }
+dialog.person-pop.carried, dialog.person-pop.carried .person-top { cursor: grabbing; user-select: none; }
+dialog.person-pop .person-top :is(input, button, a, .chip) { cursor: revert; }
 dialog.person-pop .pop-close { position: absolute; top: 6px; right: 6px; margin: 0; z-index: 1; }
 /* ?frame=card: the card is the whole frame (the street's pencil on an avatar puts this frame beside them). */
 /* (the explainer's own layers stay: the card it opens over a marked value, and its full view. They are the explainer's, added to the body, and a
    card whose chips say why would otherwise open them unseen: the owner pointed at "Big school" on camera, 2026-12-18, and nothing came.) */
 html.framed-card body > *:not(dialog.person-pop):not(.dag-hovercard-shell):not(.dag-modal):not(#class-editor):not(#kind-editor) { display: none !important; }
 html.framed-card, html.framed-card body { height: 100%; margin: 0; overflow: hidden; }
-html.framed-card dialog.person-pop { position: fixed; inset: 0; width: 100%; height: 100%; max-height: none; border: 0; border-radius: 0; box-shadow: none; left: 0 !important; top: 0 !important; }
+html.framed-card dialog.person-pop { position: fixed; inset: 0; width: 100%; height: 100%; max-height: none; max-width: none; min-width: 0; resize: none; border: 0; border-radius: 0; box-shadow: none; left: 0 !important; top: 0 !important; }
 /* A card in a frame is compact (owner, 2026-12-23, of a turn's card in the Max film at 3:00: "way too big" and "glitching". It stood a hair taller than the
    frame had room for, so a look that changed one number by a digit tipped it from full size to scaled down, every row wrapping anew). A row is one line where
    it can be: the kind of fact in a column of its own as wide as a 400 px card allows (card.js), a value the world works out or a link it concludes without

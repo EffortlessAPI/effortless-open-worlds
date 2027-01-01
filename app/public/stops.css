@@ -1,7 +1,12 @@
 /* The line of stops (the second row of the header's band, on every page of /): ten numbered stops joined by a
    line, the one shown filled; the chat button ends the row. */
-.band .steps.line { gap: 6px 12px; align-items: center; flex-wrap: nowrap; }   /* the clock and the chat stay at the end of the one row; the tabs wrap inside .line-stops if they must */
-.band .steps.line .line-stops { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 0; min-width: 0; flex: 0 1 auto; }
+.band .steps.line { gap: 6px 12px; align-items: center; flex-wrap: nowrap; }   /* the clock and the chat stay at the end of the one row; the tabs are one row of their own that scrolls */
+/* Every tab keeps its name, however narrow the band (owner, 2027-01-01: "they should probably always be expanded and then scroll ... we don't want anyone to
+   have to click through 5 tabs to find what they want"): the tabs are one row that scrolls sideways, the + staying at the end of what is in sight. */
+.band .steps.line .line-stops { display: flex; flex-wrap: nowrap; align-items: center; gap: 0; min-width: 0; flex: 0 1 auto; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.45) transparent; padding: 2px 0; }
+.band .steps.line .line-stops > .step { flex: none; white-space: nowrap; }
+.band .steps.line .line-stops > .step .long { display: inline; }   /* (the shared sheet folds a step's name away in a narrow band: never on the line) */
+.band .steps.line .line-stops > .line-add { flex: none; position: sticky; right: 0; z-index: 1; background: var(--band); box-shadow: -10px 0 8px -4px var(--band); }
 .band .steps.line .step { position: relative; margin-right: 12px; padding: 3px 12px 3px 4px; min-height: 30px; background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.3); }
 .band .steps.line .step:not(:last-child)::after { content: ""; position: absolute; left: 100%; top: 50%; width: 13px; border-top: 1px solid rgb(255 255 255 / 0.45); }
 .band .steps.line .step b { display: inline-flex; align-items: center; gap: 7px; font-size: 0.88rem; }
@@ -9,12 +14,6 @@
 .band .steps.line a.step:hover { background: var(--glass); border-color: #fff; color: #fff; }
 .band .steps.line .step.here { background: #fff; border-color: #fff; color: var(--band); box-shadow: none; }
 .band .steps.line .step.here .n { background: var(--band); color: #fff; }
-/* The first stop, the street, is always its name, however narrow the band: never just its number. */
-.band .steps.line .line-stops > .step:first-child .long { display: inline !important; }
-@media (max-width: 1180px) { .band .steps.line .step:not(.here) .long { display: none; } .band .steps.line .step:not(.here) { padding-right: 4px; } .band .steps.line .step.here .long { display: inline; } }
-/* a crowded line (more than eight views) shows the names of the other tabs on hover only, below 1600 wide, so the one row keeps the clock and the chat */
-@media (max-width: 1600px) { .band .steps.line .line-stops:has(> .step:nth-child(9)) > .step:not(.here) .long { display: none; } .band .steps.line .line-stops:has(> .step:nth-child(9)) > .step:not(.here) { padding-right: 4px; } }
-
 body.stops { margin: 0; }
 /* The header is the top of the page and scrolls off it with the rest (owner, 2026-12-12); what is left is the two sides, each as tall as the
    screen less the foot, so scrolled down by the header's height the stop fills the screen exactly. */

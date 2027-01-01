@@ -362,14 +362,30 @@ test('the chat button ends the line of stops: its window floats over the page, c
   } finally { await page.close(); app.stop(); model.stop(); }
 });
 
-test('when the line narrows its stops are numbers, and each says its whole name on hover', async () => {
+// Owner, 2027-01-01, of a header whose tabs read 1 Graph, 2, 3, 4, 5: "they should probably always be expanded and then scroll ... we don't want anyone to
+// have to click through 5 tabs to find what they want." Until then a narrow band showed a tab as its number alone (all but the first and the one shown).
+test('when the line narrows every tab keeps its name: the row of tabs is one row that scrolls, with the tab shown in sight and the + at its end', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   const page = await openPage(`http://127.0.0.1:${PORT}/?stop=graph`);
   try {
     await page.size(1000, 800);
     await page.until(`document.querySelectorAll('#steps.line .step').length === 10`, 'the line');
-    assert.equal(await page.run(`getComputedStyle(document.querySelectorAll('#steps .step .long')[2]).display`), 'none', 'a stop is only its number now (the one shown keeps its name)');
-    assert.equal(await page.run(`getComputedStyle(document.querySelectorAll('#steps .step .long')[0]).display`), 'block', 'except the street, which is always its name');
+    const TABS = `[...document.querySelectorAll('#steps .step')]`, ROW = `document.querySelector('#steps .line-stops')`;
+    assert.deepEqual(await page.run(`${TABS}.map((s) => getComputedStyle(s.querySelector('.long')).display !== 'none' && s.querySelector('.long').getBoundingClientRect().width > 10)`), Array(10).fill(true), 'every tab shows its name');
+    assert.equal(await page.run(`new Set(${TABS}.map((s) => Math.round(s.getBoundingClientRect().top))).size`), 1, 'in one row');
+    assert.ok(await page.run(`${ROW}.scrollWidth > ${ROW}.clientWidth + 50`), 'which is wider than its place, so it scrolls');
+    const inSight = (sel) => page.run(`(() => { const r = ${ROW}.getBoundingClientRect(), t = document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect(); return t.left >= r.left - 1 && t.right <= r.right + 1; })()`);
+    assert.equal(await inSight('#steps .step.here'), true, 'the tab shown is in sight');
+    assert.equal(await inSight('#steps .line-add'), true, 'and so is the +, at the end of what is in sight');
+    await page.run(`(() => { ${ROW}.scrollLeft = ${ROW}.scrollWidth; return 1; })()`);
+    assert.equal(await inSight('#steps .step[data-view="Docs"]'), true, 'scrolled to its end, the last tab is in sight');
+    assert.equal(await inSight('#steps .line-add'), true, 'with the + still there');
+    // a tab far along the row is in sight when its page opens
+    await page.run(`location.href = '/?stop=docs'`);
+    await page.until(`document.body.dataset.stop === 'docs' && document.querySelector('#steps .step.here[data-view="Docs"]')`, 'the Docs stop');
+    assert.equal(await inSight('#steps .step.here'), true, 'Docs, the tab shown, is in sight');
+    await page.run(`location.href = '/?stop=graph'`);
+    await page.until(`document.body.dataset.stop === 'graph' && document.querySelectorAll('#steps.line .step').length === 10`, 'the Graph again');
     assert.equal(await page.run(`getComputedStyle(document.querySelector('.chat-open .long')).display`), 'none', 'and the chat button an icon');
     const names = await page.run(`[...document.querySelectorAll('#steps .step')].map((s) => [s.title.split(':')[0], s.getAttribute('aria-label') || s.textContent.trim()])`);
     assert.deepEqual(names.map((n) => n[0]), ['Street', 'Graph', 'OWL and SHACL', 'LinkML', 'Ontology editor', 'Concept editor', 'Postgres database', 'Rulebook editor', 'Excel', 'Docs'], 'the hover is the stop\'s whole name');

@@ -1050,6 +1050,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/graph-card-stays-whole.test.mjs": {
+   "green": true,
+   "seconds": 7,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/graph-follows-the-clock.test.mjs": {
    "green": true,
    "seconds": 6,
@@ -1081,6 +1088,13 @@
   "testing/app/graph-layout.test.mjs": {
    "green": true,
    "seconds": 2,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/graph-narrow-page.test.mjs": {
+   "green": true,
+   "seconds": 4,
    "pass": 1,
    "fail": 0,
    "skipped": 0

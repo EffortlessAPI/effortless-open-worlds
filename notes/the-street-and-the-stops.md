@@ -264,3 +264,18 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
   carried kind: a home somebody follows is the tables' conclusion alone, and a world stays step by step when a child with no home stated is added (her page's
   rounds, `rounds.test.mjs`).
   `node --test testing/app/street-homes-are-the-worlds.test.mjs`.
+
+## The row of tabs scrolls, the graph's card stays whole, and the graph at phone width (2027-01-01)
+
+- **Every tab keeps its name.** Owner, of a header that read 1 Graph, 2, 3, 4, 5: "they should probably always be expanded and then scroll ... we don't want
+  anyone to have to click through 5 tabs to find what they want." The tabs are one row that scrolls sideways (`stops.css` `.line-stops`), the tab shown is
+  brought into sight when the line is drawn (`line` in `admin-shared.js`), and the + stays at the end of what is in sight. Until then a band under 1180 px
+  showed a tab as its number. Test: `discuss.test.mjs`, "when the line narrows every tab keeps its name".
+- **The graph's card is whole in the window.** Owner: "The Graph editor popup cards often scroll off the bottom of the page. Let's make those movable and
+  resizable. It should remember the size with a max width/height. Ultimately - it can never get clipped." It was placed once, when it opened, and a fold
+  opened in it grew it past the window's foot (270 px past, in the test). `wholePop` in `graph.js` puts it back inside whenever its size or the window's
+  changes; a grip along its top moves it; its corner sizes it (the browser's own resize grip) and that size is kept in the browser (`worlds.graph.card.size`)
+  for the next card, never more than the window has room for. The card in a frame of its own (`?frame=card`, beside a picture) is moved by the page around it
+  as before. Test: `graph-card-stays-whole.test.mjs`.
+- **At phone width** (found while a film was made of the graph 560 to 600 px wide) the hint over the unlinked is laid in as many lines as the picture's width
+  needs, with the unlinked under its last line, and "Nothing is concluded yet" starts inside its list. Test: `graph-narrow-page.test.mjs`.

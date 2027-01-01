@@ -543,10 +543,15 @@
     let H = laid.H;
     const radius = Object.fromEntries(rows.map((r) => [r.id, waiting.includes(r.id) ? 20 : r.image ? 31 : 25]));
     const benchTop = H;
+    // The hint over the unlinked is laid in as many lines as the picture's width needs (one line ran off the right edge of a picture 560 px wide: "...to so"),
+    // and the unlinked stand under its last line.
+    const benchLines = [];
     if (waiting.length) {
-      const per = Math.max(1, Math.floor((W - 40) / 84));
-      waiting.forEach((id, i) => { pos[id] = [42 + (i % per) * 84 + (W - 40 - Math.min(per, waiting.length) * 84) / 2, benchTop + 52 + Math.floor(i / per) * 84]; });
-      H = benchTop + 30 + Math.ceil(waiting.length / per) * 84;
+      const fits = Math.max(12, Math.floor((W - 32) / 6.2));            // (letters of the hint's 11 px type to a line)
+      for (const word of T('bench-title').split(/\s+/)) { const last = benchLines[benchLines.length - 1]; if (last !== undefined && `${last} ${word}`.length <= fits) benchLines[benchLines.length - 1] = `${last} ${word}`; else benchLines.push(word); }
+      const per = Math.max(1, Math.floor((W - 40) / 84)), more = (benchLines.length - 1) * 14;
+      waiting.forEach((id, i) => { pos[id] = [42 + (i % per) * 84 + (W - 40 - Math.min(per, waiting.length) * 84) / 2, benchTop + 52 + more + Math.floor(i / per) * 84]; });
+      H = benchTop + 30 + more + Math.ceil(waiting.length / per) * 84;
     }
     // The picture grows downward to hold whoever is dragged below it (and shrinks back when they are brought up again).
     for (const id of ids) if (moved[id]) H = Math.max(H, Math.min(2400, moved[id][1] + radius[id] + 36));
@@ -565,7 +570,7 @@
     const inClash = new Set(F.clashes.flatMap((c) => [c.s, c.o]));
 
     const marker = (id, size, colour) => `<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="${size}" markerHeight="${size}" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${colour}"/></marker>`;
-    const bench = waiting.length ? `<g class="bench"><line x1="16" y1="${benchTop + 4}" x2="${W - 16}" y2="${benchTop + 4}"/><text x="16" y="${benchTop + 22}">${esc(T('bench-title'))}</text></g>` : '';
+    const bench = waiting.length ? `<g class="bench"><line x1="16" y1="${benchTop + 4}" x2="${W - 16}" y2="${benchTop + 4}"/><text x="16" y="${benchTop + 22}">${benchLines.map((l, i) => `<tspan x="16" dy="${i ? 14 : 0}">${esc(l)}${i < benchLines.length - 1 ? ' ' : ''}</tspan>`).join('')}</text></g>` : '';
     let out = `<defs>${marker('arrow-stated', 7, 'var(--ink)')}${marker('arrow-concluded', 6, 'var(--fx)')}${marker('arrow-bad', 5, 'var(--alarm)')}${marker('arrow-rubber', 6, 'var(--fx)')}` +
       ids.map((id, i) => `<clipPath id="face-${i}" clipPathUnits="userSpaceOnUse"><circle cx="${pos[id][0]}" cy="${pos[id][1]}" r="${radius[id] - 1}"/></clipPath>`).join('') + '</defs>';
 
@@ -2199,7 +2204,9 @@
       pop.className = 'person-pop';
       document.body.appendChild(pop);
       pop.addEventListener('close', () => { popped = null; if (CARD) parent.postMessage({ type: 'erb-card-close' }, location.origin); });
+      if (!CARD) wholePop(pop);
     }
+    if (!CARD) sizePop(pop);
     popped = id;
     openMore.add(id);                              // its State a fact form is open: that is what it was opened for
     fillPop();
@@ -2208,6 +2215,48 @@
     const w = pop.offsetWidth, h = pop.offsetHeight, a = at || { left: innerWidth / 2, right: innerWidth / 2, top: 40 };
     pop.style.left = `${Math.max(8, a.right + 10 + w <= innerWidth ? a.right + 10 : Math.min(innerWidth - w - 8, a.left - 10 - w))}px`;
     pop.style.top = `${Math.max(8, Math.min(innerHeight - h - 8, a.top - 20))}px`;
+  }
+  // The card in the graph is whole in the window whatever happens to it (owner, 2027-01-01: "The Graph editor popup cards often scroll off the bottom of the
+  // page. Let's make those movable and resizable. It should remember the size with a max width/height. Ultimately - it can never get clipped"). It was placed
+  // once, when it opened, and a fold opened in it grew it past the window's foot. Now: whenever its size or the window's changes it is put back inside (and is
+  // never taller or wider than the window has room for: framed.css, where it scrolls inside itself); its head moves it; its corner sizes it (the browser's own
+  // resize grip), and the size it was given is kept in this browser for the next card. (In a frame of its own, ?frame=card, the page around it moves the frame.)
+  const POP_SIZE = 'worlds.graph.card.size', EDGE = 8;
+  const keepPop = (pop) => {
+    if (!pop.open) return;
+    const w = pop.offsetWidth, h = pop.offsetHeight, left = parseFloat(pop.style.left) || EDGE, top = parseFloat(pop.style.top) || EDGE;
+    const x = Math.max(EDGE, Math.min(innerWidth - w - EDGE, left)), y = Math.max(EDGE, Math.min(innerHeight - h - EDGE, top));
+    if (x !== left) pop.style.left = `${x}px`;
+    if (y !== top) pop.style.top = `${y}px`;
+  };
+  function sizePop(pop) {
+    let kept = null;
+    try { kept = JSON.parse(localStorage.getItem(POP_SIZE) || 'null'); } catch { kept = null; }       // (a browser that keeps nothing: the card has its own size)
+    if (!kept || !(kept.w > 0) || !(kept.h > 0)) return;
+    pop.style.width = `${kept.w}px`; pop.style.height = `${kept.h}px`;
+  }
+  function wholePop(pop) {
+    new ResizeObserver(() => keepPop(pop)).observe(pop);
+    window.addEventListener('resize', () => keepPop(pop));
+    // Sized by its corner: the browser writes the size on the card as it is dragged; when the pointer is let go that size is kept.
+    let before = null;
+    pop.addEventListener('pointerdown', () => { before = `${pop.style.width}|${pop.style.height}`; }, true);
+    window.addEventListener('pointerup', () => {
+      if (before === null || !pop.open) { before = null; return; }
+      const now = `${pop.style.width}|${pop.style.height}`;
+      if (now !== before && pop.style.width && pop.style.height) { try { localStorage.setItem(POP_SIZE, JSON.stringify({ w: pop.offsetWidth, h: pop.offsetHeight })); } catch { /* a browser that keeps nothing */ } }
+      before = null;
+    }, true);
+    // Moved by its head: a press on the head that is on nothing of its own (a name's box, a chip, a button) carries the card with the pointer.
+    let carry = null;
+    pop.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || !e.target.closest('.pop-grip, .person-top') || e.target.closest('input, button, a, select, textarea, summary, .chip, [data-er-dag]')) return;
+      carry = { x: e.clientX - pop.offsetLeft, y: e.clientY - pop.offsetTop, id: e.pointerId };
+      pop.classList.add('carried');
+      e.preventDefault();
+    });
+    window.addEventListener('pointermove', (e) => { if (!carry) return; pop.style.left = `${e.clientX - carry.x}px`; pop.style.top = `${e.clientY - carry.y}px`; keepPop(pop); });
+    for (const type of ['pointerup', 'pointercancel']) window.addEventListener(type, () => { if (carry) { carry = null; pop.classList.remove('carried'); } });
   }
   // ?frame=card: this page is only one individual's card, in a frame the page that shows it (the street) puts beside the avatar. It is
   // asked which individual by a message, so the frame stays loaded and the next card is at once.
@@ -2233,7 +2282,7 @@
     if (!pop || popped === null) return;
     const row = person(popped);
     if (!row) { pop.close(); return; }
-    const html = `<form method="dialog" class="pop-close"><button class="x" title="${esc(T('close'))}" aria-label="${esc(T('close'))}">×</button></form>${card(row)}<p class="card-said" role="status" hidden></p>`;
+    const html = `${CARD ? '' : '<div class="pop-grip" aria-hidden="true"></div>'}<form method="dialog" class="pop-close"><button class="x" title="${esc(T('close'))}" aria-label="${esc(T('close'))}">×</button></form>${card(row)}<p class="card-said" role="status" hidden></p>`;
     if (html === popDrawn && pop.firstChild) return;
     // The popup a + opened is inside what is drawn again (owner, 2026-12-28: "it pops up my options, and then that window dissapears about 5s later"):
     // the card waits for it to be shut, and is drawn then. card-popup-stays.test.mjs
@@ -2254,7 +2303,7 @@
     const kept = controls().map((el) => ({ field: fieldOf(el), was: el.dataset.was, value: el.value, checked: el.checked, focused: el === using, at: el === using && 'selectionStart' in el ? [el.selectionStart, el.selectionEnd] : null,
       // (a value's box is the reader's while it holds something not yet said; once said, it takes the world's spelling of it, or leaving it would say it again)
       theirs: el.type === 'radio' || el.matches('select') || (el.dataset.value !== undefined ? el.value.trim() !== el.dataset.was : el === using || el.value !== el.defaultValue) }));
-    const sameCard = pop.firstElementChild?.nextElementSibling?.dataset?.id === String(popped);
+    const sameCard = pop.querySelector(':scope > .person')?.dataset?.id === String(popped);
     drawingPop = true;      // (the field in use is taken out here, and the browser sends its change as it goes: nothing is stated by that, see stateValue)
     try { pop.innerHTML = html; } finally { drawingPop = false; }
     popDrawn = html;
