@@ -234,7 +234,7 @@ test('the header\'s version opens the World panel from the top right (the street
     const box = (sel) => page.run(`(() => { const r = document.querySelector('${sel}').getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom]; })()`);
     assert.equal(await page.run(`getComputedStyle(document.getElementById('stop-panel')).visibility`), 'hidden', 'the panel is closed until asked for');
     await page.until(`document.getElementById('stop-world').contentDocument.querySelector('#graph-bar button')`, 'the graph bar');
-    assert.deepEqual(await page.run(`[...document.getElementById('stop-world').contentDocument.querySelectorAll('#graph-bar > .join-wrap > button, #graph-bar > button')].map((x) => x.id || x.dataset.pop)`), ['join-open', 'props-open', 'help'], 'the graph bar has a plus (the portraits to add), the gear beside it (owner, 2026-12-15) and the ?');
+    assert.deepEqual(await page.run(`[...document.getElementById('stop-world').contentDocument.querySelectorAll('#graph-bar > .join-wrap > button, #graph-bar > button')].map((x) => x.id || x.dataset.pop)`), ['join-open', 'kind-new', 'props-open', 'help'], 'the graph bar has a plus (a thing to add), + kind of fact (since 2027-01-01), the gear (owner, 2026-12-15) and the ?');
     await page.run(`document.getElementById('version').click()`);
     await page.until(`getComputedStyle(document.getElementById('stop-panel')).visibility === 'visible'`, 'open');
     const [p, hdr] = [await box('#stop-panel'), await box('#app-header')];
@@ -331,7 +331,9 @@ test('the gear on the graph bar is a thumbnail of the usable relationships; pare
       return { gear: box('props-open'), plus: box('join-open'), pop: box('props-pop'), inBar: !!document.getElementById('props-open').closest('#graph-bar'), w: innerWidth, h: innerHeight }; })()`);
     assert.ok(place.inBar, 'the gear is one of the bar\'s controls');
     assert.ok(place.gear.r > place.w - 90 && place.gear.t < 90, `the gear is in the top right corner (${JSON.stringify(place.gear)})`);
-    assert.ok(Math.abs(place.gear.t - place.plus.t) < 3 && place.gear.l >= place.plus.r && place.gear.l - place.plus.r < 14, `right beside the plus, on its line (${JSON.stringify([place.plus, place.gear])})`);
+    // (between them since 2027-01-01: "+ kind of fact", the way to a new kind of fact; the three are one run of controls on one line)
+    const kind = await page.run(`(() => { const r = document.getElementById('kind-new').getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; })()`);
+    assert.ok(Math.abs(place.gear.t - place.plus.t) < 3 && kind.l >= place.plus.r && kind.l - place.plus.r < 14 && place.gear.l >= kind.r && place.gear.l - kind.r < 14, `beside the plus and + kind of fact, on their line (${JSON.stringify([place.plus, kind, place.gear])})`);
     assert.ok(place.pop.t >= place.gear.b && place.pop.b <= place.h && place.pop.r <= place.w, `its pop-up opens under it, inside the frame (${JSON.stringify(place.pop)})`);
     assert.ok(props.includes('isGrandparentOf') && props.includes('isA'), 'what a rule only concludes (is grandparent of) is in the list too: it can be switched off (owner, 2026-12-15)');
     const rules = async () => world(app);
