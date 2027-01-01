@@ -23,15 +23,23 @@ Built in the videos repository (Effortless Ontologies, series 31, number 12: it 
 - **The voices** are macOS voices for now (owner: "use the robotic voices for right now ... I want to change the voice later, not the script"). A tag in the script
   names the character and a setting of the film names the voice, so a voice is changed without touching a line.
 - **The drawn people and places**, `server/railroad/` there: a scene is a function of the time, cued to the words of its take, and each mouth moves with its own voice. The engines are
-  drawn by this repository's `app/public/railway/engine.js` at a pinned commit. Scenes 1 to 5 are filmed.
+  drawn by this repository's `app/public/railway/engine.js` at a pinned commit.
+- **The app's pages in the film are the real ones.** They are filmed a frame at a time from that pinned commit, with the morning's changes made on the world as the
+  script makes them, and stand in the drawn rooms as screens (`morning.mjs`, `plates.mjs` there). The chat of scenes 7 and 19 is drawn, so no key is needed.
+- **All 21 scenes are drawn and filmed** (12 and a half minutes). The one big table of scenes 15 and 16 is the Postgres page with its table of individuals open, where trains, engines and bridges are rows together.
+  The page nobody had opened all morning, in scene 21, is the comparison of two versions.
+
+Settled here for the last scenes:
+
+- From four o'clock what a bridge takes (`takesEnginesUpTo`) is worked out from its last check and the clock, so the sign on the map follows it: 100 tons within the hour
+  of a check, 55 after it, and no sign once the new girders are in.
+- Comparing two versions says what an axiom says, in words, and shows each line of a change up to eleven: `compare-says-what-changed.test.mjs`.
 
 Open:
 
-- the drawn parts of scenes 6 to 21, and the filming of the app's pages in them
-- the chat in scenes 7 and 19: an app a session starts has no key, so it is filmed on an app the owner started
-- "What each picture needs" below, all but the map and the list
-- the whole railroad in one table on the Postgres page (it shows one table at a time), for scenes 15 and 16. The world names eight views, the most a built-in world has, so
-  the film adds the Postgres tables with the +
+- sound effects (the whistle, the train over the bridge, the kids), the thumbnail and the final render
+- real voices, by changing the film's settings and recording again. The scenes are cued to the words, so they are filmed again after it
+- "What each picture needs" below is where the page changes came from; what of it is not in the app is a wish, and the film does not wait for it
 
 ## What was decided
 

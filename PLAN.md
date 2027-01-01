@@ -15,7 +15,7 @@ A line leaves this file when it is committed, pushed and green in `testing/test-
 
 ## Open, no yes needed
 
-- **The Railroad Open World, the film**: scenes 1 to 5 are filmed; the rest, and the page changes they need, are listed in `notes/railroad-open-world.md`.
+- **The Railroad Open World, the film**: all 21 scenes are filmed with the Mac's voices. Sound effects, real voices, the thumbnail and the final render are open (`notes/railroad-open-world.md`).
 - **The Valley Line's worlds still say `towns#`**: their terms move to `railways`, where the Railroad Open World's are.
 - **A film of Four Generations** (54 individuals): ancestor and grandparent brought in on camera, 477 conclusions from 123 facts.
 - **The rulebook editors for an admin's world in the site itself** do not run: the front answers `/editor/...` before it knows who asks.
