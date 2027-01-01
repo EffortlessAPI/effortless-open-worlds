@@ -5,7 +5,7 @@ import path from 'node:path';
 import { Workspace } from '../lib/workspace.mjs';
 import { builtInWorlds, worldRows as rowsOfWorldFile, worldFile, portraitsOf } from '../lib/worldfile.mjs';
 import { visualizers as catalogVisualizers, visualizersFor, viewsOf } from '../lib/catalog.mjs';
-import { CATALOG_TYPE, catalogOverBuiltIn } from '../lib/catalog.mjs';
+import { CATALOG_TYPE, catalogOverBuiltIn, readingOf } from '../lib/catalog.mjs';
 import { PROJECT, HUB, AS_WORLD } from '../core/env.mjs';
 import { ws, explainer, worldRow } from '../core/rows.mjs';
 import { first, route } from '../core/state.mjs';
@@ -22,8 +22,8 @@ const builtIns = () => builtInWorlds(ws, WORLDS_DIR);
 // The platform's catalog as it is now (owner, 2026-12-20: "Who an administrator's change to the catalog reaches: Everyone"): the newest version an admin
 // SAVED of a world of type Administration (POST /api/administration opens an admin's own), read as the world file it is; while no admin has saved one, the
 // built-in world of that type (catalog.mjs). In a copy of the site it is the one the front handed it with its world (POST /api/world: catalog). A saved
-// catalog that cannot be read is an error that names it, never the built-in one in its place. A version's rows never change once saved, so a version's file
-// is made once for its key.
+// catalog that cannot be read is an error that names it, never the built-in one in its place. A version's rows never change once saved, so its file is
+// made once for its key and the built-in catalog's file as it is (catalog.mjs readingOf): a changed file is read again.
 const catalogFiles = new Map();          // a saved version's key -> its rows as a world file
 async function savedCatalog() {
   if (AS_WORLD) { if (catalogHanded?.error) throw new Error(catalogHanded.error); return catalogHanded; }
@@ -31,18 +31,19 @@ async function savedCatalog() {
   const [newest] = await people.newestOfType(CATALOG_TYPE);
   if (!newest) return null;
   const from = `the world "${newest.worldLabel}" v${newest.number} saved by ${newest.by}`;
-  if (!catalogFiles.has(newest.key)) {
+  const [builtIn] = builtIns().filter((t) => t.worldType === CATALOG_TYPE);
+  const reading = builtIn ? readingOf(newest.key, builtIn.path) : newest.key;
+  if (!catalogFiles.has(reading)) {
     let file;
     try {
       file = worldFileOf(await people.rowsOf(newest.key));
       // A world begun from the built-in catalog says what the admin changed in it: that, laid over the built-in catalog as it is today (catalog.mjs
       // catalogOverBuiltIn). A world of type Administration begun from anything else (a file somebody brought) is the catalog as it was saved.
-      const [builtIn] = builtIns().filter((t) => t.worldType === CATALOG_TYPE);
       if (builtIn && newest.startedFrom === builtIn.label) file = catalogOverBuiltIn(worldFileOf(builtInRows(builtIn)), worldFileOf(await people.firstOf(newest.world)), file);
     } catch (e) { throw new Error(`The platform's catalog is ${from}, and it could not be read: ${e.message}`); }
-    catalogFiles.clear(); catalogFiles.set(newest.key, file);
+    catalogFiles.clear(); catalogFiles.set(reading, file);
   }
-  return { file: catalogFiles.get(newest.key), from };
+  return { file: catalogFiles.get(reading), from };
 }
 // A reading of the catalog as it is now: fn(file) is handed the saved catalog's file (undefined: the built-in one); what it throws names the saved one.
 async function fromCatalog(fn) {

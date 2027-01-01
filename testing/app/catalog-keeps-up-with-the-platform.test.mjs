@@ -7,7 +7,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { startApp } from '../her-app/lib.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { startApp, tempDir } from '../her-app/lib.mjs';
+import { readingOf } from '../../app/lib/catalog.mjs';
 
 const PORT = 43471;
 function visitor(origin) {
@@ -30,7 +33,12 @@ const LATER = ['Pizza', 'Garages'];
 
 test('a catalog an admin saved before a type of world was shipped: a world of that type opens, and what the admin changed is still the catalog', { timeout: 10 * 60 * 1000 }, async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: { RUN_AS: '' } });
-  const sql = (q, input) => execFileSync('psql', ['-At', '-v', 'ON_ERROR_STOP=1', app.databaseUrl, ...(input === undefined ? ['-c', q] : ['-f', '-'])], { encoding: 'utf8', input }).trim();
+  // (a statement of megabytes goes to psql as a file: piped in, its end never reached psql on 2027-01-01 and the test waited for ever)
+  const sql = (q, input) => {
+    const file = input === undefined ? null : path.join(tempDir('catalog-sql-'), 'statement.sql');
+    if (file) fs.writeFileSync(file, input);
+    return execFileSync('psql', ['-At', '-v', 'ON_ERROR_STOP=1', app.databaseUrl, ...(file ? ['-f', file] : ['-c', q])], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).trim();
+  };
   const site = async (email) => { const v = visitor(`http://localhost:${PORT}`); await v.ok('POST', '/api/auth/simulated/sign-in', { email }); return v; };
   try {
     const admin = await site('admin@towns.test'), donny = await site('donny@towns.test');
@@ -69,4 +77,17 @@ test('a catalog an admin saved before a type of world was shipped: a world of th
     assert.equal(broken.status, 400);
     assert.match(broken.body.error, /The platform's catalog is the world "The Platform" v3 saved by Town Admin: .*0 values of hosting for the visualizer HostedApp/);
   } finally { app.stop(); }
+});
+
+// Owner, 2027-01-01, of a garage whose list still had no "owns" after the catalog said it: "not seeing ownership". An admin's saved catalog is read once and kept,
+// and it was kept under the saved version's key alone, though it is that version laid over the built-in catalog's FILE: a running app went on with the file as it
+// was when it first read it. The reading is kept under both, so a changed file is read again.
+test('a saved catalog is read again once the built-in catalog it is laid over has changed', () => {
+  const file = path.join(tempDir('catalog-reading-'), 'administration.world.json');
+  fs.writeFileSync(file, '{"facts":[]}');
+  const before = readingOf('The Platform/2', file);
+  assert.equal(readingOf('The Platform/2', file), before, 'the same version over the same file is one reading');
+  fs.writeFileSync(file, '{"facts":[["WaitingRoom","supportsTerm","owns"]]}');
+  assert.notEqual(readingOf('The Platform/2', file), before, 'the file changed: another reading');
+  assert.notEqual(readingOf('The Platform/3', file), readingOf('The Platform/2', file), 'and another version is another');
 });

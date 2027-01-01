@@ -2,6 +2,7 @@
 // where a visualizer is an individual stated to be of the class Visualizer, with a value hasPage (its address) and hosting (in-page or external),
 // links shows (the types of world it can show) and implements (widgets). Only STATED facts are read: no reasoning is needed. The world is found by
 // its type through the one reader of world files (worldfile.mjs), never by a file name.
+import fs from 'node:fs';
 import { builtInWorlds } from './worldfile.mjs';
 
 export const CATALOG_TYPE = 'Administration';
@@ -68,6 +69,12 @@ export function catalogOverBuiltIn(builtIn, began, saved) {
     out[part] = [...kept, ...[...changed].filter(([k]) => !there.has(k)).map(([, x]) => x)];
   }
   return out;
+}
+
+// What a reading of a saved catalog is kept under: the saved version, and the built-in catalog's file it is laid over as that file is now.
+export function readingOf(versionKey, builtInPath) {
+  const { mtimeMs, size } = fs.statSync(builtInPath);
+  return `${versionKey}@${mtimeMs}@${size}`;
 }
 
 // The visualizers a world of one type is shown in (each states `shows <type>`), the one the type opens in first: the catalog states
