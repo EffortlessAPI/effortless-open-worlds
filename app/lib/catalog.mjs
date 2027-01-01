@@ -129,7 +129,9 @@ export function viewsOf(ws, worldsDir, type, named, { file: given } = {}) {
   const all = visualizers(ws, worldsDir, { file });
   const byId = new Map(all.map((v) => [v.id, v]));
   const [opens, ...rest] = visualizersFor(ws, worldsDir, type, { file });
-  const said = (property) => (file.facts ?? []).filter(([s, p]) => s === type && p === property).map(([, , o]) => {
+  // (the opener said again among what the type starts with is the first view either way, and no second one: 2026-12-31, a catalog somebody had saved said
+  // World opens in the Graph and starts with it, and a world of that type did not open)
+  const said = (property) => (file.facts ?? []).filter(([s, p, o]) => s === type && p === property && o !== opens.id).map(([, , o]) => {
     if (!rest.some((v) => v.id === o)) throw new Error(`The catalog (${file.name}) says a world of type ${type} ${property} ${o}, which is no other visualizer that shows ${type} (those are ${rest.map((v) => v.id).join(', ') || 'none'})`);
     return o;
   });

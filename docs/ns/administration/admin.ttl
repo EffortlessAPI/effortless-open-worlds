@@ -15,8 +15,8 @@
     dcterms:title "Effortless Open Worlds, with a rulebook underneath" ;
     dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
     dcterms:source <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/administration/version/b242206086afcd99> ;
-    owl:versionInfo "b242206086afcd99" .
+    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/administration/version/19c9508da4d27a24> ;
+    owl:versionInfo "19c9508da4d27a24" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -939,7 +939,7 @@ admin:World a owl:NamedIndividual, admin:WorldType ;
     rdfs:label "World" ;
     rdfs:seeAlso <world:administration> ;
     admin:opensIn admin:Graph ;
-    admin:startsWith admin:Graph, admin:OntologyEditor ;
+    admin:startsWith admin:OntologyEditor ;
     admin:offersNext admin:Docs, admin:Discuss .
 
 admin:Pizzeria a owl:NamedIndividual, admin:Visualizer ;

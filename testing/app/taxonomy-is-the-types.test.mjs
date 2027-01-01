@@ -143,3 +143,23 @@ test('the kinds of axiom are the form\'s four, whatever axioms the running world
   assert.deepEqual(rows.PropertyAxioms.map((a) => a.Kind), ['subproperty']);
   assert.throws(() => worldRows(JSON.stringify({ ...scratch, properties: [{ id: 'likes', label: 'likes', kind: 'link' }], axioms: [{ kind: 'sideways', property: 'likes', first: 'likes' }] }), hubPath), /an axiom is inverse, subproperty, chain, disjoint/);
 });
+
+// Owner, 2026-12-31, opening a world started from Hello World on his own machine: "The catalog (The Platform) says a world of type World startsWith Graph,
+// which is no other visualizer that shows World". The catalog said World opens in the Graph AND starts with it. Saying the opener again is nothing wrong:
+// it is the first view either way. His catalog was a Platform world he had saved, so the file alone could not mend it: the reading does.
+test('every type of world has its views, and a type that names its opener again among what it starts with is read, not refused', async () => {
+  const { viewsOf } = await import('../../app/lib/catalog.mjs');
+  const ws = new Workspace(committedHub()), worlds = path.join(PROJECT, 'worlds');
+  const catalog = JSON.parse(fs.readFileSync(path.join(worlds, 'administration.world.json'), 'utf8'));
+  for (const type of WORLD_TYPES) {
+    const v = viewsOf(ws, worlds, type, [], { file: catalog });
+    assert.ok(v.views.length >= 2, `${type}: ${JSON.stringify(v.views.map((x) => x.id))}`);
+    assert.equal(new Set(v.views.map((x) => x.id)).size, v.views.length, `${type} names no view twice`);
+  }
+  const opener = (t) => catalog.facts.find(([s, p]) => s === t && p === 'opensIn')[2];
+  const again = { ...catalog, facts: [...catalog.facts, ['World', 'startsWith', opener('World')]] };
+  const v = viewsOf(ws, worlds, 'World', [], { file: again });
+  assert.equal(v.views[0].id, opener('World'));
+  assert.equal(v.views.filter((x) => x.id === opener('World')).length, 1, 'the opener is one view');
+  assert.throws(() => viewsOf(ws, worlds, 'World', [], { file: { ...catalog, facts: [...catalog.facts, ['World', 'startsWith', 'Kitchen']] } }), /no other visualizer that shows World/, 'a view that does not show the type is still refused');
+});
