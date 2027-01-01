@@ -18070,6 +18070,18 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('bar-administration-hint', 'The Platform: the platform''s own catalog (which visualizers show which kinds of world, their widgets, the stories and the engines) as a world of its own. What you save there is the catalog every page reads, for everyone.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
+VALUES ('bar-page-title', '{world} · {page}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('bar-world-name', 'The name of this world') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('bar-world-rename', 'Rename this world') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('bar-world-name-blank', 'A world needs a name. This one is still called {name}.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
 VALUES ('administration-admins-only', 'Administration is for administrators.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
@@ -23014,7 +23026,7 @@ VALUES ('tables-rulebook', 'The rulebook', 'The world''s tables as one rulebook,
 -- Stops: The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the world's graph on the right.
 -- ----------------------------------------------------------------------------
 INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind, opens_alone)
-VALUES ('street', 1, 'Street', 'Street', 'The world as a picture, one tab for each visualizer of its type: the Street draws a world (who lives where, who goes to school), the Workflow a process (its steps in order).', 'A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself.', '/street/', 'tables', NULL, NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
+VALUES ('street', 1, 'School', 'School', 'The world as a picture, one tab for each visualizer of its type: the School draws a world (who lives where, who goes to school), the Workflow a process (its steps in order).', 'A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself.', '/street/', 'tables', NULL, NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
 
 INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind, opens_alone)
 VALUES ('graph', 2, 'Graph', 'Graph', 'Talisman''s explainer: the cast, the links between them and what follows.', 'A fact, by the form or by dragging one person onto another; a rule, by its switch.', '/graph.html?frame=graph', 'ontology', NULL, 'left') ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;

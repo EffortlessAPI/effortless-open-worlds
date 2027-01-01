@@ -297707,6 +297707,26 @@
         "Name": "bar-administration-hint"
       },
       {
+        "PageTextId": "bar-page-title",
+        "Text": "{world} · {page}",
+        "Name": "bar-page-title"
+      },
+      {
+        "PageTextId": "bar-world-name",
+        "Text": "The name of this world",
+        "Name": "bar-world-name"
+      },
+      {
+        "PageTextId": "bar-world-rename",
+        "Text": "Rename this world",
+        "Name": "bar-world-rename"
+      },
+      {
+        "PageTextId": "bar-world-name-blank",
+        "Text": "A world needs a name. This one is still called {name}.",
+        "Name": "bar-world-name-blank"
+      },
+      {
         "PageTextId": "administration-admins-only",
         "Text": "Administration is for administrators.",
         "Name": "administration-admins-only"

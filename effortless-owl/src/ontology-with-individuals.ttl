@@ -41055,6 +41055,26 @@ effortless-open-worlds:bar-administration-hint a owl:NamedIndividual , effortles
     effortless-open-worlds:pageTextId "bar-administration-hint" ;
     effortless-open-worlds:text "The Platform: the platform's own catalog (which visualizers show which kinds of world, their widgets, the stories and the engines) as a world of its own. What you save there is the catalog every page reads, for everyone." .
 
+effortless-open-worlds:bar-page-title a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
+    erb:key "bar-page-title" ;
+    effortless-open-worlds:pageTextId "bar-page-title" ;
+    effortless-open-worlds:text "{world} · {page}" .
+
+effortless-open-worlds:bar-world-name a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
+    erb:key "bar-world-name" ;
+    effortless-open-worlds:pageTextId "bar-world-name" ;
+    effortless-open-worlds:text "The name of this world" .
+
+effortless-open-worlds:bar-world-rename a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
+    erb:key "bar-world-rename" ;
+    effortless-open-worlds:pageTextId "bar-world-rename" ;
+    effortless-open-worlds:text "Rename this world" .
+
+effortless-open-worlds:bar-world-name-blank a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
+    erb:key "bar-world-name-blank" ;
+    effortless-open-worlds:pageTextId "bar-world-name-blank" ;
+    effortless-open-worlds:text "A world needs a name. This one is still called {name}." .
+
 effortless-open-worlds:administration-admins-only a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "administration-admins-only" ;
     effortless-open-worlds:pageTextId "administration-admins-only" ;
@@ -70651,9 +70671,9 @@ effortless-open-worlds:street a owl:NamedIndividual , effortless-open-worlds:Sto
     erb:key "street" ;
     effortless-open-worlds:stopId "street" ;
     effortless-open-worlds:number 1 ;
-    effortless-open-worlds:label "Street" ;
-    effortless-open-worlds:chipLabel "Street" ;
-    effortless-open-worlds:shows "The world as a picture, one tab for each visualizer of its type: the Street draws a world (who lives where, who goes to school), the Workflow a process (its steps in order)." ;
+    effortless-open-worlds:label "School" ;
+    effortless-open-worlds:chipLabel "School" ;
+    effortless-open-worlds:shows "The world as a picture, one tab for each visualizer of its type: the School draws a world (who lives where, who goes to school), the Workflow a process (its steps in order)." ;
     effortless-open-worlds:adds "A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself." ;
     effortless-open-worlds:editorPath "/street/" ;
     effortless-open-worlds:form "tables" .

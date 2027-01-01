@@ -6594,6 +6594,10 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       { "PageTextId": "view-not-shown", "Text": "This world is not shown in the view {id}: pick one of its views in the line, or add one with its +.", "Name": "view-not-shown" },
       { "PageTextId": "bar-administration", "Text": "Administration", "Name": "bar-administration" },
       { "PageTextId": "bar-administration-hint", "Text": "The Platform: the platform's own catalog (which visualizers show which kinds of world, their widgets, the stories and the engines) as a world of its own. What you save there is the catalog every page reads, for everyone.", "Name": "bar-administration-hint" },
+      { "PageTextId": "bar-page-title", "Text": "{world} · {page}", "Name": "bar-page-title" },
+      { "PageTextId": "bar-world-name", "Text": "The name of this world", "Name": "bar-world-name" },
+      { "PageTextId": "bar-world-rename", "Text": "Rename this world", "Name": "bar-world-rename" },
+      { "PageTextId": "bar-world-name-blank", "Text": "A world needs a name. This one is still called {name}.", "Name": "bar-world-name-blank" },
       { "PageTextId": "administration-admins-only", "Text": "Administration is for administrators.", "Name": "administration-admins-only" },
       { "PageTextId": "stop-maximize", "Text": "Give this side the whole page", "Name": "stop-maximize" },
       { "PageTextId": "stop-restore", "Text": "Show both sides again", "Name": "stop-restore" },
@@ -98891,4 +98895,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "4b024fbc9bf39be1" };
+}, stamp: "f55a81e8c1d6ae90" };

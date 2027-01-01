@@ -1,7 +1,7 @@
 {
- "rulebook": "f4663bf4cd170071ea78e9c6d91f123e6f45db9ef6779a9ad6bca33ec1e8f592",
+ "rulebook": "0a081d7ff50d33962f686a8c846a6d9b45af860a5074a3e4ce3b316b69690b87",
  "versionOne": {
-  "rows": "1dee18c2831fc5c318f17c2e8a8e5c345be220b30b1965cf048e600daf5bfe83",
+  "rows": "718c7b2c974a3a6345fdb565d1f7ac046962bced696b136c6d85d224815234b9",
   "says": {
    "view": {
     "features": [
@@ -5822,7 +5822,7 @@
    }
   },
   "administration": {
-   "file": "b7a041b603ee7652dbfdb15ec8f99d157d6ad0eb03256c35e024b76092ed4d9b",
+   "file": "34bbc1d7b6507db33a23f47fbedeb41349d418d3107666c7384d54c47d78c6eb",
    "says": {
     "view": {
      "features": [
@@ -5992,7 +5992,7 @@
       },
       {
        "id": "Street",
-       "label": "Street",
+       "label": "School",
        "kind": "person",
        "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%9B%A4%EF%B8%8F%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%9B%A4%EF%B8%8F%3C%2Ftext%3E%3C%2Fsvg%3E"
       },
