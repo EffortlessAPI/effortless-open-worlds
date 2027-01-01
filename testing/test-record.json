@@ -1,5 +1,12 @@
 {
  "files": {
+  "testing/app/a-build-adds-a-table-while-open.test.mjs": {
+   "green": true,
+   "seconds": 6,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/a-view-lists-what-it-draws.test.mjs": {
    "green": true,
    "seconds": 18,
