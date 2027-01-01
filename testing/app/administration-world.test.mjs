@@ -62,6 +62,6 @@ test('laid into an app, the catalog says what it states and the rules conclude t
     assert.deepEqual(value('Dwelling', 'supportsTerm'), [NS + 'Student', NS + 'House', NS + 'livesAt', NS + 'hasHome', NS + 'houseNumber', NS + 'onStreet', NS + 'keepsHouseAt', NS + 'spouseHome', NS + 'parentHome', NS + 'isParentOf', NS + 'isSpouseOf'].sort());
     // A defined class, closed world: the one widget no story uses (the street's hover on links is drawn by every story's lines, and by none of them as a part)
     assert.deepEqual(world.isA.filter((m) => m.class === 'UnusedWidget').map((m) => m.individual), ['LinksOnHover']);
-    assert.equal(world.individuals.length, 134);
+    assert.equal(world.individuals.length, 139);
   } finally { app.stop(); }
 });
