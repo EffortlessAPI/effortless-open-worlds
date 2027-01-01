@@ -61627,11 +61627,6 @@ effortless-open-worlds:WorldTexts-world-open-title a effortless-open-worlds:Worl
     effortless-open-worlds:worldTextId "world-open-title" ;
     effortless-open-worlds:text "Version {number}{name}. Who is in the world, which rules, relationships and classes it runs, and the versions it can be: all in one place." .
 
-effortless-open-worlds:world-resets-title a effortless-open-worlds:WorldTexts ;
-    erb:key "world-resets-title" ;
-    effortless-open-worlds:worldTextId "world-resets-title" ;
-    effortless-open-worlds:text "Start again from" .
-
 effortless-open-worlds:world-properties-title a effortless-open-worlds:WorldTexts ;
     erb:key "world-properties-title" ;
     effortless-open-worlds:worldTextId "world-properties-title" ;
@@ -61681,11 +61676,6 @@ effortless-open-worlds:world-go-version a effortless-open-worlds:WorldTexts ;
     erb:key "world-go-version" ;
     effortless-open-worlds:worldTextId "world-go-version" ;
     effortless-open-worlds:text "Switch to version {number}: exactly that world, with all of its settings." .
-
-effortless-open-worlds:world-go-template a effortless-open-worlds:WorldTexts ;
-    erb:key "world-go-template" ;
-    effortless-open-worlds:worldTextId "world-go-template" ;
-    effortless-open-worlds:text "Start again from version 1 as {label}. The result is unsaved: save it as the next version, or undo." .
 
 effortless-open-worlds:world-current a effortless-open-worlds:WorldTexts ;
     erb:key "world-current" ;
@@ -61961,16 +61951,6 @@ effortless-open-worlds:world-also-off a effortless-open-worlds:WorldTexts ;
     erb:key "world-also-off" ;
     effortless-open-worlds:worldTextId "world-also-off" ;
     effortless-open-worlds:text "{rules} went off with {what}: nothing switched on needs it any more." .
-
-effortless-open-worlds:world-in-templates a effortless-open-worlds:WorldTexts ;
-    erb:key "world-in-templates" ;
-    effortless-open-worlds:worldTextId "world-in-templates" ;
-    effortless-open-worlds:text "In the templates: {names}" .
-
-effortless-open-worlds:world-in-no-template a effortless-open-worlds:WorldTexts ;
-    erb:key "world-in-no-template" ;
-    effortless-open-worlds:worldTextId "world-in-no-template" ;
-    effortless-open-worlds:text "In no template but the full world" .
 
 effortless-open-worlds:world-needs-hover a effortless-open-worlds:WorldTexts ;
     erb:key "world-needs-hover" ;

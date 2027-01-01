@@ -19555,9 +19555,6 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('world-open-title', 'Version {number}{name}. Who is in the world, which rules, relationships and classes it runs, and the versions it can be: all in one place.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('world-resets-title', 'Start again from') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
 VALUES ('world-properties-title', 'Properties (a fact can be stated with)') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
@@ -19586,9 +19583,6 @@ VALUES ('world-save-hint', 'Name this world and keep it as version {number}: who
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('world-go-version', 'Switch to version {number}: exactly that world, with all of its settings.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('world-go-template', 'Start again from version 1 as {label}. The result is unsaved: save it as the next version, or undo.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('world-current', 'current') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -19754,12 +19748,6 @@ VALUES ('world-also-on', 'Also switched on: {rules} (it is what {what} needs).')
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('world-also-off', '{rules} went off with {what}: nothing switched on needs it any more.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('world-in-templates', 'In the templates: {names}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('world-in-no-template', 'In no template but the full world') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('world-needs-hover', 'This relationship is incomplete without {rules}: ticking it switches {rules} on too.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;

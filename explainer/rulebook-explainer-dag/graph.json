@@ -300206,11 +300206,6 @@
         "Name": "world-open-title"
       },
       {
-        "WorldTextId": "world-resets-title",
-        "Text": "Start again from",
-        "Name": "world-resets-title"
-      },
-      {
         "WorldTextId": "world-properties-title",
         "Text": "Properties (a fact can be stated with)",
         "Name": "world-properties-title"
@@ -300259,11 +300254,6 @@
         "WorldTextId": "world-go-version",
         "Text": "Switch to version {number}: exactly that world, with all of its settings.",
         "Name": "world-go-version"
-      },
-      {
-        "WorldTextId": "world-go-template",
-        "Text": "Start again from version 1 as {label}. The result is unsaved: save it as the next version, or undo.",
-        "Name": "world-go-template"
       },
       {
         "WorldTextId": "world-current",
@@ -300539,16 +300529,6 @@
         "WorldTextId": "world-also-off",
         "Text": "{rules} went off with {what}: nothing switched on needs it any more.",
         "Name": "world-also-off"
-      },
-      {
-        "WorldTextId": "world-in-templates",
-        "Text": "In the templates: {names}",
-        "Name": "world-in-templates"
-      },
-      {
-        "WorldTextId": "world-in-no-template",
-        "Text": "In no template but the full world",
-        "Name": "world-in-no-template"
       },
       {
         "WorldTextId": "world-needs-hover",
