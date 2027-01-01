@@ -200,6 +200,27 @@ In OWL (the world's Turtle file) a union is `owl:unionOf`, "only" `owl:allValues
 about that file, concludes what the world's tables conclude (`testing/tables/class-expressions.test.mjs`, on
 `testing/fixtures/pizza-lesson.world.json`).
 
+### Terms a view can draw, and taking one into a world
+
+A visualizer says which terms it draws in the platform's catalog (`worlds/administration.world.json`): each widget it implements states the terms it
+cannot draw without (`requiresTerm`) and the ones it can use (`supportsTerm`). The Street's are the person, the house, the school, the student, who
+attends, the big school, the empty building, the juggler and the rest.
+
+What a term is, is said where the platform ships it: in the taxonomy of a type (`worlds/types/`) or in a built-in world's own file. `app/lib/terms.mjs`
+finds it there, looking first in the built-in worlds shown in that visualizer, then in the taxonomies, then in the other built-in worlds, and cuts it out
+with what it needs: a kind of fact's domain and range, the other end of its inverse, a chain's parts, what a formula reads, a class's broader classes,
+what a definition reads.
+
+- `GET /api/world/terms` lists, for each view of the world, its terms and how each stands: `in`, `off` (the world has it, switched out), `absent` (the
+  world has no such term and a definition is shipped) or `undefined` (nothing shipped defines it). `brings` is what comes with it.
+- `{ "op": "bring", "terms": ["Juggles"] }` takes terms in, a change of its own. What the world has already is switched on. What it lacks is added as
+  the world's own terms, the way a world grows (below): a term the world says differently refuses the whole change, by name. The rules the terms read
+  are switched on. Undo takes it back.
+
+So a world of any type can have a juggler on its street: one started from scratch, which stands on no taxonomy, gets the class Juggler, the kind of fact
+"is juggler" and the class Person, and they go out in its file as its own. The gear lists what the world's views can draw and the world lacks, under each
+view's name; a card lists what the view it stands beside can draw.
+
 ### Growing a world (`growsInto`)
 
 A small world can be a part of a bigger one: the same terms, fewer of them. Pizza Bites has four classes of topping, two bases and no spiciness; Rocco's

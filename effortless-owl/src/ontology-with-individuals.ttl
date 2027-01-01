@@ -69458,6 +69458,51 @@ effortless-open-worlds:grow-nothing-left a owl:NamedIndividual , effortless-open
     effortless-open-worlds:worldTextId "grow-nothing-left" ;
     effortless-open-worlds:text "{world} has nothing this world lacks." .
 
+effortless-open-worlds:terms-more-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "terms-more-title" ;
+    effortless-open-worlds:worldTextId "terms-more-title" ;
+    effortless-open-worlds:text "More this world's views can draw" .
+
+effortless-open-worlds:terms-more-about a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "terms-more-about" ;
+    effortless-open-worlds:worldTextId "terms-more-about" ;
+    effortless-open-worlds:text "Kinds of thing and kinds of fact that a view of this world knows how to draw and the world does not have. A press adds one to the world's ontology, with what it needs." .
+
+effortless-open-worlds:terms-more-view a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "terms-more-view" ;
+    effortless-open-worlds:worldTextId "terms-more-view" ;
+    effortless-open-worlds:text "{view} ({count})" .
+
+effortless-open-worlds:terms-bring-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "terms-bring-title" ;
+    effortless-open-worlds:worldTextId "terms-bring-title" ;
+    effortless-open-worlds:text "Add {label} to this world: it is defined by {from}." .
+
+effortless-open-worlds:terms-switch-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "terms-switch-title" ;
+    effortless-open-worlds:worldTextId "terms-switch-title" ;
+    effortless-open-worlds:text "Switch {label} on in this world." .
+
+effortless-open-worlds:terms-bring-with a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "terms-bring-with" ;
+    effortless-open-worlds:worldTextId "terms-bring-with" ;
+    effortless-open-worlds:text "It comes with {what}." .
+
+effortless-open-worlds:terms-card-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "terms-card-title" ;
+    effortless-open-worlds:worldTextId "terms-card-title" ;
+    effortless-open-worlds:text "what {view} can draw" .
+
+effortless-open-worlds:terms-card-all a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "terms-card-all" ;
+    effortless-open-worlds:worldTextId "terms-card-all" ;
+    effortless-open-worlds:text "what this world's views can draw" .
+
+effortless-open-worlds:terms-in-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "terms-in-title" ;
+    effortless-open-worlds:worldTextId "terms-in-title" ;
+    effortless-open-worlds:text "{label} is in this world." .
+
 effortless-open-worlds:grow-refused a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "grow-refused" ;
     effortless-open-worlds:worldTextId "grow-refused" ;

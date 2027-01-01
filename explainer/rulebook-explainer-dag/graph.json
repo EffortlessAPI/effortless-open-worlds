@@ -304831,6 +304831,51 @@
         "Name": "grow-nothing-left"
       },
       {
+        "WorldTextId": "terms-more-title",
+        "Text": "More this world's views can draw",
+        "Name": "terms-more-title"
+      },
+      {
+        "WorldTextId": "terms-more-about",
+        "Text": "Kinds of thing and kinds of fact that a view of this world knows how to draw and the world does not have. A press adds one to the world's ontology, with what it needs.",
+        "Name": "terms-more-about"
+      },
+      {
+        "WorldTextId": "terms-more-view",
+        "Text": "{view} ({count})",
+        "Name": "terms-more-view"
+      },
+      {
+        "WorldTextId": "terms-bring-title",
+        "Text": "Add {label} to this world: it is defined by {from}.",
+        "Name": "terms-bring-title"
+      },
+      {
+        "WorldTextId": "terms-switch-title",
+        "Text": "Switch {label} on in this world.",
+        "Name": "terms-switch-title"
+      },
+      {
+        "WorldTextId": "terms-bring-with",
+        "Text": "It comes with {what}.",
+        "Name": "terms-bring-with"
+      },
+      {
+        "WorldTextId": "terms-card-title",
+        "Text": "what {view} can draw",
+        "Name": "terms-card-title"
+      },
+      {
+        "WorldTextId": "terms-card-all",
+        "Text": "what this world's views can draw",
+        "Name": "terms-card-all"
+      },
+      {
+        "WorldTextId": "terms-in-title",
+        "Text": "{label} is in this world.",
+        "Name": "terms-in-title"
+      },
+      {
         "WorldTextId": "grow-refused",
         "Text": "It cannot grow into {world} as it is.",
         "Name": "grow-refused"

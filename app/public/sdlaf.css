@@ -349,6 +349,17 @@ body.owl pre.turtle { max-height: 60vh; overflow: auto; font-size: 0.8rem; backg
 
 /* A line of links on a card ends with a small + (graph.js linkPlus; its looks and its popup are fact-pop.js). */
 .person .facts .fact-plus { margin-left: 4px; }
+/* What the view a card stands beside can draw: a fold like the one of other kinds of fact; a term the world has is a quiet chip, one it can take in a dashed one with a plus. */
+.view-terms > summary { cursor: pointer; list-style: none; font-size: 0.8rem; color: var(--quiet); }
+.view-terms > summary::-webkit-details-marker { display: none; }
+.view-terms > summary::before { content: "+ "; }
+.view-terms[open] > summary::before { content: "\2212  "; }
+.view-terms .vt-list { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 8px; }
+.view-terms h4 { margin: 8px 0 0; font-size: 0.78rem; }
+.view-terms .chip.vt { font-size: 0.74rem; padding: 1px 8px; }
+.view-terms .chip.vt.in { opacity: 0.75; }
+.view-terms button.chip.vt { border-style: dashed; background: #fff; cursor: pointer; font-family: inherit; }
+.view-terms button.chip.vt:hover { border-color: #17635a; background: #e3f3ef; }
 .kinds-more > summary { cursor: pointer; list-style: none; font-size: 0.8rem; color: var(--quiet); }
 .kinds-more > summary::-webkit-details-marker { display: none; }
 .kinds-more > summary::before { content: "+ "; }

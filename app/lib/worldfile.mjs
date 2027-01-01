@@ -350,6 +350,15 @@ export function worldRows(given, hubPath, { random = Math.random } = {}) {
 export const closedProperties = (thing) => String(thing?.ClosedProperties ?? '').split(',').map((x) => x.trim()).filter(Boolean);
 
 // The world a workspace holds, as its file. `as`: a type (a world of type Town says none), an id, name, description or source to say in place of the world's own.
+// A row of the rulebook as a world file says it: a class, a kind of fact, an axiom, a class the world works out. The ONE mapping of a term from rows to a
+// file: worldFile below (a world's own terms) and terms.mjs (a term of a type's taxonomy, brought into a world of another type) both say a term with these.
+export const classOfRow = (t) => ({ id: t.ThingId, label: t.Label, ...(t.SubClassOf ? { subClassOf: t.SubClassOf } : {}), ...(t.DisjointWith ? { disjointWith: String(t.DisjointWith).split(',').map((x) => x.trim()).filter(Boolean) } : {}) });
+export const propertyOfRow = (p) => ({ ...(p.PropertyKind === 'object'
+  ? { id: p.PropertyId, label: p.Label, kind: 'link', ...(p.HasOneCurrentValue ? { single: true } : {}), ...(p.IsSymmetric ? { symmetric: true } : {}), ...(p.IsTransitive ? { transitive: true } : {}) }      // (single: a link with one current value, a pizza's base: said of a link as of a value)
+  : { id: p.PropertyId, label: p.Label, kind: 'value', datatype: fromXsd[p.Datatype] ?? 'string', ...(p.HasOneCurrentValue ? { single: true } : {}), ...(p.ValueFormula ? { formula: p.ValueFormula } : {}), ...(p.IsAWorking ? { working: true } : {}) }),
+  ...(p.DomainClass ? { domain: p.DomainClass } : {}), ...(p.RangeClass ? { range: p.RangeClass } : {}) });
+export const axiomOfRow = (x) => ({ id: x.PropertyAxiomId, kind: x.Kind, property: x.Property, first: x.First, ...(x.Second != null ? { second: x.Second } : {}), ...(x.Through ? { through: x.Through } : {}), ...(x.From ? { from: x.From } : {}) });
+export const definitionOfRow = (d, fields) => Object.fromEntries(fields.filter((f) => f !== 'IsCarried' && d[f] !== null && d[f] !== undefined).map((f) => [f, d[f]]));
 export function worldFile(ws, as = {}) {
   const world = ws.rows('Graphs')[0], things = ws.rows('Things'), properties = ws.rows('Properties');
   const bySort = (a, b) => (a.SortOrder ?? 0) - (b.SortOrder ?? 0);
@@ -380,14 +389,10 @@ export function worldFile(ws, as = {}) {
     name,
     description: as.description ?? world.WorldDescription ?? undefined,
     source: as.source ?? world.WorldSource ?? undefined,
-    classes: things.filter((t) => t.Kind === 'class' && ownClass(t)).sort(bySort).map((t) => ({ id: t.ThingId, label: t.Label, ...(t.SubClassOf ? { subClassOf: t.SubClassOf } : {}), ...(t.DisjointWith ? { disjointWith: String(t.DisjointWith).split(',').map((x) => x.trim()).filter(Boolean) } : {}) })),
-    properties: properties.filter(own).sort(bySort).map((p) => ({ ...(p.PropertyKind === 'object'
-      ? { id: p.PropertyId, label: p.Label, kind: 'link', ...(p.HasOneCurrentValue ? { single: true } : {}), ...(p.IsSymmetric ? { symmetric: true } : {}), ...(p.IsTransitive ? { transitive: true } : {}) }      // (single: a link with one current value, a pizza's base: said of a link as of a value)
-      : { id: p.PropertyId, label: p.Label, kind: 'value', datatype: fromXsd[p.Datatype] ?? 'string', ...(p.HasOneCurrentValue ? { single: true } : {}), ...(p.ValueFormula ? { formula: p.ValueFormula } : {}), ...(p.IsAWorking ? { working: true } : {}) }),
-      ...(p.DomainClass ? { domain: p.DomainClass } : {}), ...(p.RangeClass ? { range: p.RangeClass } : {}) })),
-    axioms: ws.rows('PropertyAxioms').filter((x) => x.IsCarried === true).map((x) => ({ id: x.PropertyAxiomId, kind: x.Kind, property: x.Property, first: x.First, ...(x.Second != null ? { second: x.Second } : {}), ...(x.Through ? { through: x.Through } : {}), ...(x.From ? { from: x.From } : {}) })),
-    definitions: (ws.tables.ClassDefinitions ? ws.rows('ClassDefinitions') : []).filter((d) => d.IsCarried === true).sort(bySort)
-      .map((d) => Object.fromEntries(ws.table('ClassDefinitions').stored.filter((f) => f !== 'IsCarried' && d[f] !== null && d[f] !== undefined).map((f) => [f, d[f]]))),
+    classes: things.filter((t) => t.Kind === 'class' && ownClass(t)).sort(bySort).map(classOfRow),
+    properties: properties.filter(own).sort(bySort).map(propertyOfRow),
+    axioms: ws.rows('PropertyAxioms').filter((x) => x.IsCarried === true).map(axiomOfRow),
+    definitions: (ws.tables.ClassDefinitions ? ws.rows('ClassDefinitions') : []).filter((d) => d.IsCarried === true).sort(bySort).map((d) => definitionOfRow(d, ws.table('ClassDefinitions').stored)),
     individuals: individuals.map((t) => {
       const p = t.Portrait ? portraits.get(t.Portrait) : null;
       return { id: t.ThingId, label: t.Label, ...(p && p.DisplayName !== t.Label ? { name: p.DisplayName } : {}), ...(p ? { portrait: pictureOf(p) } : {}) };

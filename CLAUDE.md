@@ -33,6 +33,8 @@ it linked from the README. `notes/` is working notes for whoever changes the cod
   which is behaviour; what the areas share (the rows, the engines, the write queue, the files) is `app/core/` (`server-is-wiring.test.mjs`).
 - **Every view is a visualizer of the catalog** (`worlds/administration.world.json`, read by `app/lib/catalog.mjs`); a world names
   its views (`__meta__` `world-views`). A visualizer is an editor: a gesture on the picture is one change of the world.
+- **A view's terms can be taken into a world of any type** (`GET /api/world/terms`, `{ op: 'bring', terms }`, `app/lib/terms.mjs`): which terms a view draws is
+  the catalog's say, what a term is, is said by a type's taxonomy or a built-in world's file, and it is laid through `grow.mjs`. Never define a term a second time.
 - **A saved world is read in today's words**: when the platform renames something a saved version's rows say (a page's address,
   a table), an entry of `app/lib/upgrades.mjs` brings those rows level as they are read; nothing is written back. A page, a route
   or a file of before gets no alias anywhere (`one-app.test.mjs`).

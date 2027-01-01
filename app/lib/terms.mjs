@@ -1,0 +1,109 @@
+// The terms a visualizer can draw, and where each is defined (owner, 2026-12-31: "A world template has specific predicates ... we need to keep track of
+// which ones are supported for each visualizer ... on the street, the jugglers, and schools, and empty buildings and big schools - these are all things
+// that the visualizer supports. There should be a formal way to add those ... have it show those extra items to 'turn them on' and basically define
+// them in the ontology").
+//
+// WHICH terms a visualizer draws is the catalog's say: each widget it implements states the terms it requires and supports (catalog.mjs widgetBindings).
+// WHAT a term is (a class, a kind of fact, a class the world works out, with its domain, its range, its formula, its axioms) is said where the platform
+// ships it: in the taxonomy of a type of world (worlds/types/) or in a built-in world's own file (worlds/). This module finds a term's definition there
+// and cuts out of it the term with everything it cannot do without, as the part of a world file it is, so that a world of any type can take it in
+// (routes/world.mjs: { op: 'bring', terms }, laid by the one way a world takes in terms, grow.mjs).
+//
+// Nothing here is a second definition of any term, and nothing is kept between two askings: the files are read each time.
+import { taxonomyOf, typesWithATaxonomy } from './taxonomy.mjs';
+import { classOfRow, propertyOfRow, axiomOfRow, definitionOfRow } from './worldfile.mjs';
+import { close } from './world-kinds.mjs';
+import { CATALOG_TYPE } from './catalog.mjs';
+
+// The terms a visualizer of the catalog draws (one of catalog.mjs `visualizers`): each once, { id, iri, required, widgets }, in the order its widgets state them.
+// `required` is true when one widget at least cannot draw without it.
+export function termsOf(visualizer) {
+  const terms = new Map();
+  for (const [widget, b] of Object.entries(visualizer.widgets ?? {})) {
+    for (const [ids, required] of [[b.requires, true], [b.supports, false]]) for (const id of ids) {
+      if (!terms.has(id)) terms.set(id, { id, iri: b.iris[id], required: false, widgets: [] });
+      const t = terms.get(id);
+      if (t.iri !== b.iris[id]) throw new Error(`The catalog names two terms ${id} for the visualizer ${visualizer.id}: ${t.iri} and ${b.iris[id]}`);
+      t.required = t.required || required;
+      if (!t.widgets.includes(widget)) t.widgets.push(widget);
+    }
+  }
+  return [...terms.values()];
+}
+
+// A type's taxonomy as the part of a world file it is.
+function taxonomyParts(type) {
+  const t = taxonomyOf(type), from = `the ${type} taxonomy`;
+  return { from,
+    classes: t.Things.map(classOfRow), properties: t.Properties.filter((p) => p.PropertyKind !== 'type').map(propertyOfRow), axioms: t.PropertyAxioms.map(axiomOfRow),
+    definitions: t.ClassDefinitions.map((d) => definitionOfRow(d, Object.keys(d).filter((k) => k !== 'Name'))) };
+}
+
+// Where terms are defined: every built-in world that is written down (with the taxonomy of its type under it, since its own terms are said over those),
+// then every type's taxonomy by itself. Each is { label, views, classes, properties, definitions (Map id -> { row, from }), axioms ([{ row, from }]) }.
+export function termSources(builtIns) {
+  const source = (label, views, parts) => {
+    const s = { label, views, classes: new Map(), properties: new Map(), definitions: new Map(), axioms: [] };
+    for (const p of parts) {
+      for (const c of p.classes ?? []) s.classes.set(c.id, { row: c, from: p.from });
+      for (const x of p.properties ?? []) s.properties.set(x.id, { row: x, from: p.from });
+      for (const d of p.definitions ?? []) s.definitions.set(d.ClassDefinitionId, { row: d, from: p.from });       // (a world's own wording of one of its type's wins: it is said last)
+      for (const a of p.axioms ?? []) s.axioms.push({ row: a, from: p.from });
+    }
+    return s;
+  };
+  const worlds = builtIns.filter((t) => !t.isRandom && t.worldType !== CATALOG_TYPE).map((t) => {
+    const file = t.read();
+    return source(t.label, file.views ?? [], [taxonomyParts(file.type ?? 'Town'), { from: t.label, classes: file.classes, properties: file.properties, axioms: file.axioms, definitions: file.definitions }]);
+  });
+  return [...worlds, ...typesWithATaxonomy().map((type) => { const parts = taxonomyParts(type); return source(parts.from, [], [parts]); })];
+}
+
+const KINDS = [['definitions', 'defined'], ['classes', 'class'], ['properties', null]];
+const kindIn = (source, id) => {
+  for (const [part, kind] of KINDS) if (source[part].has(id)) return kind ?? (source.properties.get(id).row.kind === 'link' ? 'link' : 'value');
+  return null;
+};
+
+// The definition of a term for a visualizer: the first source that says it, looked for in the built-in worlds that are shown in that visualizer (the worlds
+// it was made with), then in the taxonomies, then in every other built-in world. null: nothing the platform ships defines it.
+// Returns { id, kind: class | link | value | defined, label, about, from, parts: { classes, properties, axioms, definitions }, rules: [RuleId] }: `parts` is
+// the term and all it cannot do without (world-kinds.mjs `close`: a kind of fact's domain and range, the other end of its inverse, a chain's parts, what a
+// formula reads, a class's broader classes, what a definition reads), each as a world file says it, in the order the source has them.
+export function definitionOf(id, sources, visualizerId = null) {
+  const shown = sources.filter((s) => visualizerId && s.views.includes(visualizerId)), bare = sources.filter((s) => !s.views.length && !shown.includes(s));
+  const source = [...shown, ...bare, ...sources.filter((s) => !shown.includes(s) && !bare.includes(s))].find((s) => kindIn(s, id));
+  if (!source) return null;
+  const kind = kindIn(source, id);
+  const model = {
+    properties: [...source.properties.values()].map(({ row: p }) => ({ id: p.id, kind: p.kind === 'link' ? 'object' : 'datatype', domain: p.domain ?? null, range: p.range ?? null, formula: p.formula ?? null, platform: false })),
+    // (a class the source works out is a class to whatever names it: a chain goes through one, a definition is all of one)
+    classes: [...[...source.classes.values()].map(({ row: c }) => ({ id: c.id, subClassOf: c.subClassOf ?? null, platform: false })), ...[...source.definitions.keys()].filter((d) => !source.classes.has(d)).map((d) => ({ id: d, subClassOf: null, platform: false }))],
+    axioms: source.axioms.map(({ row: a }) => ({ kind: a.kind, property: a.property, first: a.first, second: a.second ?? null, through: a.through ?? null, from: a.from ?? null })),
+    definitions: [],
+  };
+  const within = { properties: new Set(kind === 'link' || kind === 'value' ? [id] : []), classes: new Set(kind === 'class' || kind === 'defined' ? [id] : []) };
+  const defined = new Set();
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const c of within.classes) if (source.definitions.has(c) && !defined.has(c)) { defined.add(c); grew = true; }
+    model.definitions = [...defined].map((d) => { const r = source.definitions.get(d).row; return { id: d, onProperty: r.OnProperty, intersectionOf: r.IntersectionOf, unionOf: r.UnionOf, notIn: r.NotIn, onClass: r.OnClass, someValuesFrom: r.SomeValuesFrom, allValuesFrom: r.AllValuesFrom, own: true }; });
+    const before = within.properties.size + within.classes.size;
+    close(model, within);
+    grew = grew || within.properties.size + within.classes.size !== before;
+  }
+  const held = (x) => x == null || within.properties.has(x), heldClass = (x) => x == null || within.classes.has(x);
+  const pick = (part, ids) => [...source[part]].filter(([k]) => ids.has(k)).map(([, v]) => v);
+  const classes = pick('classes', within.classes), properties = pick('properties', within.properties), definitions = pick('definitions', defined);
+  const axioms = source.axioms.filter(({ row: a }) => [a.property, a.first, a.second].every(held) && [a.through, a.from].every(heldClass));
+  const rows = (items) => items.map((x) => x.row);
+  const rules = new Set(axioms.map(({ row: a }) => a.kind));
+  if (properties.some(({ row: p }) => p.symmetric)) rules.add('symmetric');
+  if (properties.some(({ row: p }) => p.transitive)) rules.add('transitive');
+  if (properties.some(({ row: p }) => p.domain || p.range)) rules.add('domain');
+  if (classes.some(({ row: c }) => c.subClassOf)) rules.add('subclass');
+  if (classes.some(({ row: c }) => c.disjointWith?.length)) rules.add('disjoint');
+  const own = source[kind === 'defined' ? 'definitions' : kind === 'class' ? 'classes' : 'properties'].get(id);
+  return { id, kind, label: (kind === 'defined' ? own.row.Label : own.row.label) ?? id, about: kind === 'defined' ? own.row.Meaning ?? null : null, from: own.from,
+    parts: { classes: rows(classes), properties: rows(properties), axioms: rows(axioms), definitions: rows(definitions) }, rules: [...rules] };
+}

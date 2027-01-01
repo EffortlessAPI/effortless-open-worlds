@@ -221,3 +221,28 @@ The Manager's desk said "On track" of every dish the world did not call late or 
 has arrived or has a due time (`timed` in the Kitchen's `plan.js`), and "Not known" (`manager-not-known`) otherwise, a dish that depends on no
 delivery among them: nothing says it is on track. The wording was not the owner's choice: "Not known" is what the app says elsewhere (the validator, the
 Street's lot, the Pizzeria). Test: `kitchen-call-says-facts`.
+
+## The terms a view can draw, in the gear and on a card (2026-12-31)
+
+Owner, 2026-12-31: "A world template has specific predicates (objects, subject, predicates) we need to keep track of which ones are supported for each
+visualizer. And then the UI (when adding or changing data on a card) needs to be able to click + and then see a list of all of the different kinds of facts
+that specific visualizer can handle. Like, on the street, the jugglers, and schools, and empty buildings and big schools ... There should be a formal way to
+add those. It could be in the ontology page maybe. Like an add more - and have it show those extra items to 'turn them on' and basically define them in the
+ontology. We can already turn them on and off from there - we just also (per visualizer) need to be able to pick/choose which ones we got."
+
+Which terms a visualizer draws was in the catalog already (`requiresTerm`, `supportsTerm`: 335 terms over the visualizers on this date). What was missing
+was a term's definition anywhere a world of another type could reach: the Town's terms were laid under towns only, and a kitchen's were in the Corner
+Kitchen's file. `app/lib/terms.mjs` reads both as the parts of a world file they are (the row-to-file mapping is `worldfile.mjs`'s own: `classOfRow`,
+`propertyOfRow`, `axiomOfRow`, `definitionOfRow`), and `{ op: 'bring', terms }` lays them into the world through `grow.mjs`, so "a term is one term" holds
+here too. Ten terms are said differently by two built-in worlds (`worksAt` with and without a domain, `secondsLate` by two formulas); the definition a
+visualizer gets is the one of a world shown in it. One term nothing defines: `isForTable`, the table as a text, which a Corner Kitchen saved before this
+date holds.
+
+- The gear (`picks-box.js`, every gear): under the picks, "More this world's views can draw", a line for each view, a dashed pill with a plus for each
+  term the world lacks or keeps out. The box asks `GET /api/world/terms` itself, once for each state of the world, and the page passes `redraw`.
+- A card (`graph.js` `viewTerms`): a fold "what the Street can draw", asked with the address of the page around the card. A term in the world is a quiet
+  chip; one that is not is a press away, and the fold of other kinds of fact opens on its new line.
+- Not done: a term keeps the IRI of the namespace that defines it only in the catalog. Taken into a world of another type it is minted in that world's
+  namespace, with no `VocabularyLinks` row back to the term it came from.
+
+Test: `testing/app/terms-a-view-can-draw.test.mjs` (44904-44906).

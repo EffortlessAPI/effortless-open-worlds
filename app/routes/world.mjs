@@ -9,7 +9,9 @@ import { ws, engines, explainer, tables, tablesEngine, engineOf, engineIdOf, wor
 import { route, write, takeFiles, worldNow } from '../core/state.mjs';
 import { rowAdd, rowChange } from './admin.mjs';
 import { comesWith, leftBehind } from '../lib/left-behind.mjs';
-import { changeViews, bringPortrait, builtIns } from './views.mjs';
+import { changeViews, bringPortrait, builtIns, worldViews } from './views.mjs';
+import { termsOf, termSources, definitionOf } from '../lib/terms.mjs';
+import { hiddenInRows } from '../lib/world-kinds.mjs';
 
 // A change to the world, said as what it is: a fact stated or taken back, a rule or a kind of fact switched, a value of the one
 // world row set. Each is the stored rulebook's own operation (the ones her page's Add fact form and rule switches use), all of
@@ -23,6 +25,7 @@ import { changeViews, bringPortrait, builtIns } from './views.mjs';
 //   { op: 'clock', running?, speed?, at?, by? }    the world's clock run or stopped, sped up or slowed, set to the instant `at`, or wound on (or back) by `by` seconds
 //   { op: 'derive', label, formula, datatype?, of? }    a value worked out by a formula in the ontology's own names (worlds/README.md)
 //   { op: 'grow', into }        the world grown into a bigger built-in world of the same terms (lib/grow.mjs; a change of its own)
+//   { op: 'bring', terms }      terms one of the world's views can draw, taken into the world with what they need (lib/terms.mjs; a change of its own)
 // What a page may set on the world row is what rows say it may: a street feature's switch, a defined class's switch and the
 // setting it reads, and the street's own settings (__meta__ street-settings).
 const settable = () => new Set([...ws.rows('StreetFeatures').map((r) => r.SwitchField), ...ws.rows('ClassDefinitions').flatMap((r) => [r.SwitchField, r.MinCountFrom ? String(r.MinCountFrom).split('.').pop() : null]),
@@ -68,10 +71,8 @@ function growsNow() {
     }
   });
 }
-function growWorld(into) {
-  const target = growTarget(into);
-  const { file, brought } = growthInto(target);
-  if (bringsNothing(brought)) throw new Error(fill(explainer.text('grow-nothing'), { world: target.label }));
+// The world laid again from a file it was grown to (`what`: what it took in, for the error that says a stated fact would be lost).
+function layGrown(file, what) {
   // (who said each fact, and how it is listed, is no part of a world file: every fact this world held keeps its own)
   const KEPT = ['IsListed', 'IsBuiltIn', 'IsDetail'];
   const was = new Map(ws.rows('Statements').filter((r) => r.IsStated).map((r) => [r.StatementId, Object.fromEntries(KEPT.map((f) => [f, r[f]]))]));
@@ -79,11 +80,96 @@ function growWorld(into) {
   layWorldInto(ws, Object.fromEntries([...worldTables(ws), 'ClassDefinitions', '__meta__'].map((name) => [name, { data: rows[name] }])));
   for (const [id, kept] of was) {
     const now = ws.get('Statements', id);
-    if (!now || !now.IsStated) throw new Error(`Growing into ${target.label} would lose the stated fact ${id}`);
+    if (!now || !now.IsStated) throw new Error(`${what} would lose the stated fact ${id}`);
     if (KEPT.some((f) => now[f] !== kept[f])) ws.patch('Statements', id, kept);
   }
   engines.forgetSchema();
+}
+function growWorld(into) {
+  const target = growTarget(into);
+  const { file, brought } = growthInto(target);
+  if (bringsNothing(brought)) throw new Error(fill(explainer.text('grow-nothing'), { world: target.label }));
+  layGrown(file, `Growing into ${target.label}`);
   return { into: brought.into, ...growthCounts(brought), switchedOn: brought.rules };
+}
+
+// The terms the world's views can draw (owner, 2026-12-31: "we need to keep track of which ones are supported for each visualizer ... an add more - and have
+// it show those extra items to 'turn them on' and basically define them in the ontology"). Which terms a view draws is the catalog's say (its widgets'
+// requiresTerm and supportsTerm); what a term is, is said where the platform ships it (lib/terms.mjs). Each term says how it stands in THIS world:
+//   in          the world has it, switched on
+//   off         the world has it (its type's taxonomy does, or a file brought it) and it is switched out
+//   absent      the world has no such term, and the platform ships a definition of it: { op: 'bring', terms: [id] } takes it in
+//   undefined   nothing the platform ships defines it (a term of before, which a saved world may still hold)
+// `brings` is what comes with it that the world lacks or has switched out (a kind of fact's classes, what a definition reads).
+async function termsNow(page = null) {
+  const { views } = await worldViews(), sources = termSources(builtIns());
+  const world = worldRow(), hidden = hiddenInRows(ws);
+  const definition = (id) => ws.tables.ClassDefinitions ? ws.get('ClassDefinitions', id) : null;
+  const standing = (id) => {
+    const d = definition(id), p = ws.get('Properties', id), c = ws.get('Things', id);
+    // (a class the world works out from a kind of fact it keeps out is not worked out)
+    if (d) return { label: d.Label, kind: 'defined', on: !hidden.definitions.has(id) && (!d.SwitchField || world[d.SwitchField] !== false) && (!d.OnProperty || ws.get('Properties', d.OnProperty)?.IsOutOfOntology !== true) };
+    if (p) return { label: p.Label, kind: p.PropertyKind === 'object' ? 'link' : 'value', on: p.IsOutOfOntology !== true && !hidden.properties.has(id) };
+    if (c && c.Kind === 'class') return { label: c.Label, kind: 'class', on: c.IsOutOfOntology !== true && !hidden.classes.has(id) };
+    return null;
+  };
+  const shown = views.filter((v) => !v.missing).map((v) => ({ id: v.id, label: v.label, page: v.page ?? null, terms: termsOf(v).map((t) => {
+    const here = standing(t.id), said = definitionOf(t.id, sources, v.id);
+    const parts = said ? [...said.parts.definitions.map((d) => [d.ClassDefinitionId, d.Label]), ...said.parts.classes.map((c) => [c.id, c.label]), ...said.parts.properties.map((x) => [x.id, x.label])] : [];
+    return { ...t, label: here?.label ?? said?.label ?? t.id, kind: here?.kind ?? said?.kind ?? null, about: said?.about ?? null, from: said?.from ?? null,
+      state: here ? (here.on ? 'in' : 'off') : said ? 'absent' : 'undefined',
+      brings: parts.filter(([id]) => id !== t.id && standing(id)?.on !== true).map(([id, label]) => ({ id, label: label ?? id })) };
+  }) }));
+  // (the view a page is the page of: a card beside the Street lists the Street's terms)
+  const path = page ? String(page).split('?')[0] : null;
+  return { views: shown, here: shown.find((v) => path && v.page && String(v.page).split('?')[0] === path && v.terms.length)?.id ?? null };
+}
+// Terms taken into the world: each with everything it cannot do without. What the world has already (its type's taxonomy does, or its file brought it) is
+// switched on where it is out; what it lacks is added to the world as its own, through the one way a world takes in terms (grow.mjs: a term the world says
+// differently refuses the whole change, by name). The rules its terms read are switched on. One write: Undo takes all of it back.
+async function bringTerms(ids) {
+  if (!Array.isArray(ids) || !ids.length) throw new Error('Say which terms to bring: { op: \'bring\', terms: [<a term\'s id>] }');
+  const { views } = await termsNow(), sources = termSources(builtIns());
+  const parts = { classes: new Map(), properties: new Map(), axioms: new Map(), definitions: new Map() }, rules = new Set(), labels = [], from = new Set();
+  for (const id of ids.map(String)) {
+    const view = views.find((v) => v.terms.some((t) => t.id === id));
+    if (!view) throw new Error(`None of this world's views draws a term ${id} (they draw ${[...new Set(views.flatMap((v) => v.terms.map((t) => t.id)))].join(', ') || 'none'})`);
+    const said = definitionOf(id, sources, view.id);
+    if (!said) throw new Error(`Nothing the platform ships defines the term ${id}: it cannot be brought into a world`);
+    labels.push(said.label); from.add(said.from);
+    for (const c of said.parts.classes) if (!parts.classes.has(c.id)) parts.classes.set(c.id, c);
+    for (const p of said.parts.properties) if (!parts.properties.has(p.id)) parts.properties.set(p.id, p);
+    for (const a of said.parts.axioms) if (!parts.axioms.has(a.id)) parts.axioms.set(a.id, a);
+    for (const d of said.parts.definitions) if (!parts.definitions.has(d.ClassDefinitionId)) parts.definitions.set(d.ClassDefinitionId, d);
+    for (const r of said.rules) rules.add(r);
+  }
+  const hasDefinition = (id) => !!(ws.tables.ClassDefinitions && ws.get('ClassDefinitions', id));
+  const lacking = {
+    classes: [...parts.classes.values()].filter((c) => !ws.get('Things', c.id)),
+    properties: [...parts.properties.values()].filter((p) => !ws.get('Properties', p.id)),
+    axioms: [...parts.axioms.values()].filter((a) => !ws.get('PropertyAxioms', a.id)),
+    definitions: [...parts.definitions.values()].filter((d) => !hasDefinition(d.ClassDefinitionId)),
+  };
+  const added = lacking.classes.length + lacking.properties.length + lacking.definitions.length;
+  if (added + lacking.axioms.length) {
+    const small = worldFile(ws);
+    const switches = Object.fromEntries(lacking.definitions.map((d) => d.SwitchField).filter(Boolean).map((f) => [f, true]));
+    const big = { format: small.format, ...(small.type ? { type: small.type } : {}), id: 'terms', name: [...from].join(', '), ...lacking,
+      uses: Object.fromEntries(lacking.properties.map((p) => [p.id, true])), rules: Object.fromEntries([...rules].map((r) => [r, true])), settings: switches };
+    const { file } = grown(small, big, { single: oneValue });
+    // (what the world can grow into is its own say still: it took in terms, not a bigger world)
+    if (small.growsInto) file.growsInto = small.growsInto; else delete file.growsInto;
+    file.settings = { ...file.settings, ...switches };
+    layGrown(file, `Bringing ${labels.join(', ')}`);
+  }
+  // What the world had already and kept out is switched on.
+  let switchedOn = 0;
+  for (const c of parts.classes.values()) { const t = ws.get('Things', c.id); if (t?.IsOutOfOntology === true) { ws.patch('Things', t.ThingId, { IsOutOfOntology: false }); switchedOn++; } }
+  for (const p of parts.properties.values()) { const r = ws.get('Properties', p.id); if (r?.IsOutOfOntology === true) { ws.patch('Properties', r.PropertyId, { IsOutOfOntology: false }); switchedOn++; } }
+  const world = worldRow(), key = ws.table('Graphs').key;
+  for (const d of parts.definitions.values()) { const r = ws.get('ClassDefinitions', d.ClassDefinitionId); if (r?.SwitchField && world[r.SwitchField] !== true) { ws.patch('Graphs', world[key], { [r.SwitchField]: true }); switchedOn++; } }
+  for (const r of rules) { const row = ws.get('Rules', r); if (row && row.IsEnabled !== true) explainer.switchRule(row.RuleId, true); }
+  return { terms: labels, from: [...from], added, switchedOn };
 }
 
 async function changeWorld(req, ops) {
@@ -93,6 +179,13 @@ async function changeWorld(req, ops) {
   if (ops.some((op) => op?.op === 'grow')) {
     if (ops.length !== 1) throw new Error('A world grows in a change of its own: send { op: \'grow\', into } alone');
     return { grown: growWorld(ops[0].into) };
+  }
+  // Terms are taken in by a change of their own too: the world may be laid again to hold them.
+  if (ops.some((op) => op?.op === 'bring')) {
+    if (ops.length !== 1) throw new Error('Terms are brought in a change of their own: send { op: \'bring\', terms } alone');
+    const brought = await bringTerms(ops[0].terms);
+    syncCandidates(ws, (await explainer.nextNumbers(engine)).candidate);
+    return { brought };
   }
   const next = await explainer.nextNumbers(engine);
   const spaced = (id) => String(id).replace(/([a-z0-9])([A-Z])/g, '$1 $2');       // a portrait's id as a name (BremenHigh: Bremen High)
@@ -318,7 +411,7 @@ async function changeWorld(req, ops) {
       // Whoever leaves takes the rows that name them (explainer.removeThings), and the candidate rows follow the cast.
       explainer.removeThings([individual(op.id)]);
       next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
-    } else throw new Error(`Unknown change ${JSON.stringify(op.op)}: it is state, unstate, close, rule, property, set, clock, derive, grow, join, class, rename, portrait, picture, home, leave, or add, change, remove (a row of one of the ontology's tables)`);
+    } else throw new Error(`Unknown change ${JSON.stringify(op.op)}: it is state, unstate, close, rule, property, set, clock, derive, grow, bring, join, class, rename, portrait, picture, home, leave, or add, change, remove (a row of one of the ontology's tables)`);
   }
   // The candidate rows follow what is stated now (candidates.mjs: none for a fact a stated fact rules out, a house as somebody's parent; they come back when
   // that fact is taken back).
@@ -349,6 +442,9 @@ app.get('/api/world/clock', route(async (req) => ({ clock: (await tablesEngine.f
 app.post('/api/world/edit', route((req) => write(async () => { const said = await changeWorld(req, req.body?.ops); return { ...said, view: await worldNow(req) }; })));
 // The worlds this one can grow into, with what each would bring (the gear's foot).
 app.get('/api/world/grows', route(async () => ({ worlds: growsNow() })));
+// The terms each of the world's views can draw, and how each stands in this world (the gear's "more this world's views can draw", a card's +). `page`: the
+// address of the page that asks, so the answer says which view it is the page of.
+app.get('/api/world/terms', route(async (req) => termsNow(req.query.page ?? null)));
 }
 
 export { changeWorld, railOf };

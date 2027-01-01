@@ -710,7 +710,7 @@ const termOf = (widget, role) => {
   const wordsOr = (key, fallback) => lastView?.texts?.[key] ?? fallback;
   // The picks (the kinds of fact the world keeps, the rules that are on, the classes it works out, with Simple and Advanced) are the shared box's, the same
   // box the world bar's gear draws on every other visualizer (../picks-box.js): never a second one here.
-  const Picks = window.PicksBox.make({ tools: Tools, words, wordsOr });
+  const Picks = window.PicksBox.make({ tools: Tools, words, wordsOr, redraw: () => renderSettings() });
   const picksHtml = () => Picks.html(lastView);
   const togglePicks = (ids, on) => {
     const { ops } = Tools.pickOps(lastView, ids, on);
@@ -742,7 +742,7 @@ const termOf = (widget, role) => {
     if (t.closest('[data-gleave-all]')) { gearLeaveArmed = true; return renderSettings(); }
     if (t.closest('[data-gleave-no]')) { gearLeaveArmed = false; return renderSettings(); }
     if (t.closest('[data-gleave-yes]')) { gearLeaveArmed = false; settingsOpen = false; renderSettings(); return everyoneLeaves(); }
-    const asked = Picks.click(lastView, t); if (asked) return asked.redraw ? renderSettings() : togglePicks(asked.ids, asked.on);
+    const asked = Picks.click(lastView, t); if (asked) return asked.redraw ? renderSettings() : asked.bring ? postEdits(asked.ops).catch((e2) => { console.error(e2); say(e2.message); renderSettings(); }) : togglePicks(asked.ids, asked.on);
     if (t.closest('[data-saved]')) { fromAddress = false; off = worldOff(); seen = ''; const u = new URL(location.href); u.searchParams.delete('features'); history.replaceState(null, '', u); apply(lastView); renderSettings(); return; }
     if (fromAddress) return;
     if (t.closest('[data-all]')) return setOff([]);
