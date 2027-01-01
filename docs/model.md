@@ -23,6 +23,7 @@ The tables of the ontology rulebook, [`effortless-rulebook/effortless-rulebook.j
 | `WorldTexts` | about 1100 | The words of the pages that show the world (the street, the graph beside a stop, the world's panel, the cards) |
 | `PickGroups`, `PickLinks` | 5, 14 | The groups of the world's panel, and how its picks are connected where no axiom says it (a defined class counts a relationship, reads a setting, needs a rule) |
 | `StreetFeatures`, `StreetFeatureGroups` | 10, 3 | What the street can draw, a row each; its switch is a field of the one `Graphs` row, so which drawings are on is the world's |
+| `ViewTerms` | 336 | What the views can draw, a row for each kind of thing and kind of fact: its name and what it is in plain words, as the list under every view shows it |
 | `Engines`, `RulebookTools` | 3, 28 | The engine switcher and each form's tools |
 | `RulebookEdits` | 0 | The record of the edits since the rows were last a saved version, kept in the app's database so Undo and Redo go change by change (like `RulebookVersions`, no part of the world) |
 | `Stops` | 10 | What the frame does with each view that is a page of the platform: the form it acts on and the file it has (the page itself is the catalog's) |
