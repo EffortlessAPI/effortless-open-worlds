@@ -19444,6 +19444,81 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('picture-worlds', 'Other worlds') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-pencil', 'Edit the class {name}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-picture', 'Change the picture of {name}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-under', 'A kind of') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-nothing', 'nothing said') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-never', 'Never also') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-never-add', 'add a class') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-never-said', '{name} says this, and {name} is the same in every world of this type') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-members', 'Members') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-member-add', 'add one by name') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-worked', 'Worked out by') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-worked-on', 'Work out who is one from the facts') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-has', 'Each one') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-to', 'To') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-least', 'At least') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-least-bad', 'At least how many? A whole number from 1') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-takes-back', 'Stated members taken back by a Save: {count}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-worked-read', 'This definition says more than the panel can change.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-remove', 'Remove this class') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-remove-sure', 'Remove “{name}”? Members that stop being one: {count}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('card-details', 'Details') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('card-details-turtle', 'In the OWL file') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('card-details-copy', 'Copy') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('card-details-copy-title', 'Copy these lines with the prefixes they use') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('card-details-copied', 'Copied') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('card-details-edit-owl', 'Edit in the OWL view') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
 VALUES ('add-thing-title', 'Add a thing') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
@@ -19522,7 +19597,10 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('kind-edit-back', 'Read back') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('kind-edit-back-like', 'the same line from its other end, like employs') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('kind-edit-back-like', 'like employs') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-back-about', 'The words for the same line read from its other end') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('kind-edit-from', 'From') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -20837,6 +20915,66 @@ VALUES ('railway-signal-hold', 'Click to hold {train}') ON CONFLICT (world_text_
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('railway-signal-release', 'Click to let {train} go') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-title', 'Control room') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-lede', 'The same trains as the map, with the next one out at the top. Pull a lever to hold a train, or press its bridge to send it over the other one.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-none', '{world} has no trains yet.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-to', 'to {station}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-children', '{count} children') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-driver', 'driven by {name}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-tons', '{tons} tons') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-pulls', '{name} is at the front, pulling') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-pushes', '{name} is at the back, pushing') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-over', 'over {bridge}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-send-over', 'Send {train} over {bridge} instead') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-clear', 'Clear') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-barred', 'Must not go') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-held', 'On hold') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-gone', 'Gone') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-open', 'Waiting') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-hold', 'Hold') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-let-go', 'Let it go') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-held-too', 'on hold as well') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-left', 'until it goes') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('railway-put-engine', 'Let go on another train to swap its engine for {engine}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;

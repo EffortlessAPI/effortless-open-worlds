@@ -14,8 +14,8 @@
     rdfs:comment "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
     dcterms:title "The Platform" ;
     dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/administration/version/9b84223751ee742a> ;
-    owl:versionInfo "9b84223751ee742a" .
+    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/administration/version/e525f2e7aa4fa827> ;
+    owl:versionInfo "e525f2e7aa4fa827" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -265,6 +265,16 @@ admin:Manager a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
     admin:hasDescription "A restaurant manager's desk: the same tickets and deliveries as a list, with a button to call a late supplier, and the restaurant's tables: add one, name it, seat it, take it away, and say which table a ticket is for."^^xsd:string .
+
+admin:ControlRoom a owl:NamedIndividual, admin:Visualizer ;
+    rdfs:label "Control room" ;
+    admin:hasPage "/control-room/"^^xsd:string ;
+    admin:hosting "in-page"^^xsd:string ;
+    admin:shows admin:Railways ;
+    admin:implements admin:RailStation, admin:RailTrack, admin:Reach, admin:RailTrain, admin:Signalling, admin:RailEngine, admin:RailBridge, admin:RailSignal, admin:OnBoard ;
+    admin:reads "facts"^^xsd:string ;
+    admin:writes "facts"^^xsd:string ;
+    admin:hasDescription "A railway's trains as a departure board: the next one out at the top, how long it has, whether it may go and what is in its way, with a lever that holds it and its bridge to change."^^xsd:string .
 
 admin:HostedApp a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Hosted app" ;

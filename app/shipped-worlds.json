@@ -1,7 +1,7 @@
 {
- "rulebook": "e681f3e340aa49b6c7807b91b9e1a7fcb2841353e6e54011c02d52ac7ac75665",
+ "rulebook": "b57c982c133d5ff76ac25c2f6fc06dbd5f4f0baf47dc966fb1264c1d9cb51ea9",
  "versionOne": {
-  "rows": "9722d02ff27e1597ff2e85bb2098269ae178ba6793fb47ae4cf47dd1f2a171d7",
+  "rows": "40babd0c6bf67df453dc639cd0e7cd5160eedf6ce4ddea49f86d3345de5fcdf2",
   "says": {
    "view": {
     "features": [
@@ -5822,7 +5822,7 @@
    }
   },
   "administration": {
-   "file": "5711de513170b27fd9c0c2f589562877e265556b60b600b9c66a9c28c6002d48",
+   "file": "27d94d499c24b8c8e09f5de849ac870ca0650e9c2e31a1552b02547d5c6f9319",
    "says": {
     "view": {
      "features": [
@@ -6043,6 +6043,12 @@
        "label": "Manager",
        "kind": "person",
        "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%93%8B%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%93%8B%3C%2Ftext%3E%3C%2Fsvg%3E"
+      },
+      {
+       "id": "ControlRoom",
+       "label": "Control room",
+       "kind": "person",
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8E%9B%EF%B8%8F%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8E%9B%EF%B8%8F%3C%2Ftext%3E%3C%2Fsvg%3E"
       },
       {
        "id": "HostedApp",
@@ -6801,23 +6807,23 @@
        "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8E%AB%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8E%AB%3C%2Ftext%3E%3C%2Fsvg%3E"
       }
      ],
-     "facts": 1458,
+     "facts": 1474,
      "concluded": 0,
      "kinds": [
       {
        "id": "isA",
        "label": "is a",
-       "count": 139
+       "count": 140
       },
       {
        "id": "implements",
        "label": "implements",
-       "count": 119
+       "count": 128
       },
       {
        "id": "shows",
        "label": "shows",
-       "count": 119
+       "count": 120
       },
       {
        "id": "uses",
@@ -6837,12 +6843,12 @@
       {
        "id": "hasPage",
        "label": "has page",
-       "count": 27
+       "count": 28
       },
       {
        "id": "hosting",
        "label": "is hosted",
-       "count": 28
+       "count": 29
       },
       {
        "id": "requiresTerm",
@@ -6877,17 +6883,17 @@
       {
        "id": "reads",
        "label": "reads",
-       "count": 28
+       "count": 29
       },
       {
        "id": "writes",
        "label": "writes",
-       "count": 28
+       "count": 29
       },
       {
        "id": "hasDescription",
        "label": "has description",
-       "count": 28
+       "count": 29
       },
       {
        "id": "wearsStop",
@@ -7942,7 +7948,7 @@
    }
   },
   "railroad-open-world": {
-   "file": "6437c2f8a43019ffea5b81779f4195e020f7d1f4ecbf30ae7947a9fdd27b20dd",
+   "file": "939cf2502eef04862558481f9b58c3a0e1ce6953f0131ede68f9f2d6727b66e4",
    "says": {
     "view": {
      "features": [

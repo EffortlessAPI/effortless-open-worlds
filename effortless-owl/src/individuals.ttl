@@ -71090,7 +71090,12 @@ effortless-open-worlds:kind-edit-back a effortless-open-worlds:WorldTexts ;
 effortless-open-worlds:kind-edit-back-like a effortless-open-worlds:WorldTexts ;
     erb:key "kind-edit-back-like" ;
     effortless-open-worlds:worldTextId "kind-edit-back-like" ;
-    effortless-open-worlds:text "the same line from its other end, like employs" .
+    effortless-open-worlds:text "like employs" .
+
+effortless-open-worlds:kind-edit-back-about a effortless-open-worlds:WorldTexts ;
+    erb:key "kind-edit-back-about" ;
+    effortless-open-worlds:worldTextId "kind-edit-back-about" ;
+    effortless-open-worlds:text "The words for the same line read from its other end" .
 
 effortless-open-worlds:kind-edit-from a effortless-open-worlds:WorldTexts ;
     erb:key "kind-edit-from" ;
@@ -73281,6 +73286,106 @@ effortless-open-worlds:railway-signal-release a effortless-open-worlds:WorldText
     erb:key "railway-signal-release" ;
     effortless-open-worlds:worldTextId "railway-signal-release" ;
     effortless-open-worlds:text "Click to let {train} go" .
+
+effortless-open-worlds:control-title a effortless-open-worlds:WorldTexts ;
+    erb:key "control-title" ;
+    effortless-open-worlds:worldTextId "control-title" ;
+    effortless-open-worlds:text "Control room" .
+
+effortless-open-worlds:control-lede a effortless-open-worlds:WorldTexts ;
+    erb:key "control-lede" ;
+    effortless-open-worlds:worldTextId "control-lede" ;
+    effortless-open-worlds:text "The same trains as the map, with the next one out at the top. Pull a lever to hold a train, or press its bridge to send it over the other one." .
+
+effortless-open-worlds:control-none a effortless-open-worlds:WorldTexts ;
+    erb:key "control-none" ;
+    effortless-open-worlds:worldTextId "control-none" ;
+    effortless-open-worlds:text "{world} has no trains yet." .
+
+effortless-open-worlds:control-to a effortless-open-worlds:WorldTexts ;
+    erb:key "control-to" ;
+    effortless-open-worlds:worldTextId "control-to" ;
+    effortless-open-worlds:text "to {station}" .
+
+effortless-open-worlds:control-children a effortless-open-worlds:WorldTexts ;
+    erb:key "control-children" ;
+    effortless-open-worlds:worldTextId "control-children" ;
+    effortless-open-worlds:text "{count} children" .
+
+effortless-open-worlds:control-driver a effortless-open-worlds:WorldTexts ;
+    erb:key "control-driver" ;
+    effortless-open-worlds:worldTextId "control-driver" ;
+    effortless-open-worlds:text "driven by {name}" .
+
+effortless-open-worlds:control-tons a effortless-open-worlds:WorldTexts ;
+    erb:key "control-tons" ;
+    effortless-open-worlds:worldTextId "control-tons" ;
+    effortless-open-worlds:text "{tons} tons" .
+
+effortless-open-worlds:control-pulls a effortless-open-worlds:WorldTexts ;
+    erb:key "control-pulls" ;
+    effortless-open-worlds:worldTextId "control-pulls" ;
+    effortless-open-worlds:text "{name} is at the front, pulling" .
+
+effortless-open-worlds:control-pushes a effortless-open-worlds:WorldTexts ;
+    erb:key "control-pushes" ;
+    effortless-open-worlds:worldTextId "control-pushes" ;
+    effortless-open-worlds:text "{name} is at the back, pushing" .
+
+effortless-open-worlds:control-over a effortless-open-worlds:WorldTexts ;
+    erb:key "control-over" ;
+    effortless-open-worlds:worldTextId "control-over" ;
+    effortless-open-worlds:text "over {bridge}" .
+
+effortless-open-worlds:control-send-over a effortless-open-worlds:WorldTexts ;
+    erb:key "control-send-over" ;
+    effortless-open-worlds:worldTextId "control-send-over" ;
+    effortless-open-worlds:text "Send {train} over {bridge} instead" .
+
+effortless-open-worlds:control-clear a effortless-open-worlds:WorldTexts ;
+    erb:key "control-clear" ;
+    effortless-open-worlds:worldTextId "control-clear" ;
+    effortless-open-worlds:text "Clear" .
+
+effortless-open-worlds:control-barred a effortless-open-worlds:WorldTexts ;
+    erb:key "control-barred" ;
+    effortless-open-worlds:worldTextId "control-barred" ;
+    effortless-open-worlds:text "Must not go" .
+
+effortless-open-worlds:control-held a effortless-open-worlds:WorldTexts ;
+    erb:key "control-held" ;
+    effortless-open-worlds:worldTextId "control-held" ;
+    effortless-open-worlds:text "On hold" .
+
+effortless-open-worlds:control-gone a effortless-open-worlds:WorldTexts ;
+    erb:key "control-gone" ;
+    effortless-open-worlds:worldTextId "control-gone" ;
+    effortless-open-worlds:text "Gone" .
+
+effortless-open-worlds:control-open a effortless-open-worlds:WorldTexts ;
+    erb:key "control-open" ;
+    effortless-open-worlds:worldTextId "control-open" ;
+    effortless-open-worlds:text "Waiting" .
+
+effortless-open-worlds:control-hold a effortless-open-worlds:WorldTexts ;
+    erb:key "control-hold" ;
+    effortless-open-worlds:worldTextId "control-hold" ;
+    effortless-open-worlds:text "Hold" .
+
+effortless-open-worlds:control-let-go a effortless-open-worlds:WorldTexts ;
+    erb:key "control-let-go" ;
+    effortless-open-worlds:worldTextId "control-let-go" ;
+    effortless-open-worlds:text "Let it go" .
+
+effortless-open-worlds:control-held-too a effortless-open-worlds:WorldTexts ;
+    erb:key "control-held-too" ;
+    effortless-open-worlds:worldTextId "control-held-too" ;
+    effortless-open-worlds:text "on hold as well" .
+
+effortless-open-worlds:control-left a effortless-open-worlds:WorldTexts ;
+    erb:key "control-left" ;
+    effortless-open-worlds:worldTextId "control-left" ;
+    effortless-open-worlds:text "until it goes" .
 
 effortless-open-worlds:railway-put-engine a effortless-open-worlds:WorldTexts ;
     erb:key "railway-put-engine" ;

@@ -7112,7 +7112,8 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       { "WorldTextId": "kind-edit-value-like", "Text": "like salary", "Name": "kind-edit-value-like" },
       { "WorldTextId": "kind-edit-worked-like", "Text": "like amount owed", "Name": "kind-edit-worked-like" },
       { "WorldTextId": "kind-edit-back", "Text": "Read back", "Name": "kind-edit-back" },
-      { "WorldTextId": "kind-edit-back-like", "Text": "the same line from its other end, like employs", "Name": "kind-edit-back-like" },
+      { "WorldTextId": "kind-edit-back-like", "Text": "like employs", "Name": "kind-edit-back-like" },
+      { "WorldTextId": "kind-edit-back-about", "Text": "The words for the same line read from its other end", "Name": "kind-edit-back-about" },
       { "WorldTextId": "kind-edit-from", "Text": "From", "Name": "kind-edit-from" },
       { "WorldTextId": "kind-edit-to", "Text": "To", "Name": "kind-edit-to" },
       { "WorldTextId": "kind-edit-of", "Text": "Said of", "Name": "kind-edit-of" },
@@ -7551,6 +7552,26 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       { "WorldTextId": "railway-takes", "Text": "{tons} t", "Name": "railway-takes" },
       { "WorldTextId": "railway-signal-hold", "Text": "Click to hold {train}", "Name": "railway-signal-hold" },
       { "WorldTextId": "railway-signal-release", "Text": "Click to let {train} go", "Name": "railway-signal-release" },
+      { "WorldTextId": "control-title", "Text": "Control room", "Name": "control-title" },
+      { "WorldTextId": "control-lede", "Text": "The same trains as the map, with the next one out at the top. Pull a lever to hold a train, or press its bridge to send it over the other one.", "Name": "control-lede" },
+      { "WorldTextId": "control-none", "Text": "{world} has no trains yet.", "Name": "control-none" },
+      { "WorldTextId": "control-to", "Text": "to {station}", "Name": "control-to" },
+      { "WorldTextId": "control-children", "Text": "{count} children", "Name": "control-children" },
+      { "WorldTextId": "control-driver", "Text": "driven by {name}", "Name": "control-driver" },
+      { "WorldTextId": "control-tons", "Text": "{tons} tons", "Name": "control-tons" },
+      { "WorldTextId": "control-pulls", "Text": "{name} is at the front, pulling", "Name": "control-pulls" },
+      { "WorldTextId": "control-pushes", "Text": "{name} is at the back, pushing", "Name": "control-pushes" },
+      { "WorldTextId": "control-over", "Text": "over {bridge}", "Name": "control-over" },
+      { "WorldTextId": "control-send-over", "Text": "Send {train} over {bridge} instead", "Name": "control-send-over" },
+      { "WorldTextId": "control-clear", "Text": "Clear", "Name": "control-clear" },
+      { "WorldTextId": "control-barred", "Text": "Must not go", "Name": "control-barred" },
+      { "WorldTextId": "control-held", "Text": "On hold", "Name": "control-held" },
+      { "WorldTextId": "control-gone", "Text": "Gone", "Name": "control-gone" },
+      { "WorldTextId": "control-open", "Text": "Waiting", "Name": "control-open" },
+      { "WorldTextId": "control-hold", "Text": "Hold", "Name": "control-hold" },
+      { "WorldTextId": "control-let-go", "Text": "Let it go", "Name": "control-let-go" },
+      { "WorldTextId": "control-held-too", "Text": "on hold as well", "Name": "control-held-too" },
+      { "WorldTextId": "control-left", "Text": "until it goes", "Name": "control-left" },
       { "WorldTextId": "railway-put-engine", "Text": "Let go on another train to swap its engine for {engine}", "Name": "railway-put-engine" },
       { "WorldTextId": "board-drop-link", "Text": "{s} {link} {o}", "Name": "board-drop-link" },
       { "WorldTextId": "board-drop-choose", "Text": "Let go to choose how {s} and {o} are linked", "Name": "board-drop-choose" },
@@ -98851,4 +98872,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "020d25a811ec28f1" };
+}, stamp: "525e88185afdf8ae" };

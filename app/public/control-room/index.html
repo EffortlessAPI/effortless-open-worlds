@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/ticket.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Control room</title>
+<link rel="stylesheet" href="control-room.css">
+<script>if (self !== top) { document.documentElement.classList.add('in-frame'); }</script>
+</head>
+<!-- The control room, a visualizer of a world with a railway in it: the same trains as the Railway's map, kept as a departure board with the next one out at the top. It
+     reads GET /api/world through the Railway's plan.js (the terms are the catalog's: GET /api/visualizers/ControlRoom) and writes through POST /api/world/edit: a train
+     is put on hold and let go (its lever), and sent over another bridge (its bridge's flap). Every word is a WorldTexts row (control-*). -->
+<body>
+<header>
+  <div class="name"><h1 id="title"></h1><p id="lede" class="lede"></p></div>
+  <div class="clock" id="clock" aria-live="off"></div>
+</header>
+<p id="message" role="status"></p>
+<main id="board" aria-live="polite"></main>
+<script type="module" src="control-room.js"></script>
+<script type="module" src="/view-terms.js"></script>
+</body>
+</html>

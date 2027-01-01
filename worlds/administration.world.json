@@ -344,6 +344,14 @@
       }
     },
     {
+      "id": "ControlRoom",
+      "label": "Control room",
+      "name": "Control room",
+      "portrait": {
+        "emoji": "🎛️"
+      }
+    },
+    {
       "id": "HostedApp",
       "label": "Hosted app",
       "name": "Hosted app",
@@ -8482,6 +8490,86 @@
       "RailJourneys",
       "uses",
       "OnBoard"
+    ],
+    [
+      "ControlRoom",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "ControlRoom",
+      "hasPage",
+      "/control-room/"
+    ],
+    [
+      "ControlRoom",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "ControlRoom",
+      "shows",
+      "Railways"
+    ],
+    [
+      "ControlRoom",
+      "implements",
+      "RailStation"
+    ],
+    [
+      "ControlRoom",
+      "implements",
+      "RailTrack"
+    ],
+    [
+      "ControlRoom",
+      "implements",
+      "Reach"
+    ],
+    [
+      "ControlRoom",
+      "implements",
+      "RailTrain"
+    ],
+    [
+      "ControlRoom",
+      "implements",
+      "Signalling"
+    ],
+    [
+      "ControlRoom",
+      "implements",
+      "RailEngine"
+    ],
+    [
+      "ControlRoom",
+      "implements",
+      "RailBridge"
+    ],
+    [
+      "ControlRoom",
+      "implements",
+      "RailSignal"
+    ],
+    [
+      "ControlRoom",
+      "implements",
+      "OnBoard"
+    ],
+    [
+      "ControlRoom",
+      "reads",
+      "facts"
+    ],
+    [
+      "ControlRoom",
+      "writes",
+      "facts"
+    ],
+    [
+      "ControlRoom",
+      "hasDescription",
+      "A railway's trains as a departure board: the next one out at the top, how long it has, whether it may go and what is in its way, with a lever that holds it and its bridge to change."
     ],
     [
       "Orders",
