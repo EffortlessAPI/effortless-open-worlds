@@ -36,7 +36,7 @@ test('a world started from Rosa\'s Garage wears its picture, and the templates l
     assert.equal(houseOf('My fair').picture, fair, 'and the fair the fair\'s');
     assert.deepEqual(home.templates.slice(0, 3).map((t) => t.name), ['Hello World', 'Family Fair', "Rosa's Garage"], 'after the empty world, the templates started from come first: each once, so the one started last leads');
     assert.ok(home.templates.every((t) => t.builtIn), 'an admin\'s own worlds are no templates: the two just made are not offered');
-    const rest = home.templates.slice(2).map((t) => t.name), before = first.templates.map((t) => t.name).filter((n) => !['Family Fair', "Rosa's Garage"].includes(n));
+    const rest = home.templates.slice(3).map((t) => t.name), before = first.templates.map((t) => t.name).filter((n) => !['Hello World', 'Family Fair', "Rosa's Garage"].includes(n));
     assert.deepEqual(rest, before, 'and the rest keep their order');
   } finally { app.stop(); }
 });
