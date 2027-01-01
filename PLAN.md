@@ -136,3 +136,20 @@ From `series/29-open-world-shorts/REVIEW-second-cuts.md` in the videos repositor
 ## Not decided
 
 - Billing: nobody has asked for it, nothing is built for it.
+
+## Left open by the session that took Town out of the other worlds (2027-01-01)
+
+- **Worlds that are not towns and still have the type Town** move to a type of their own, one at a time: the Corner Kitchen first (`Kitchens`), then the
+  railways, fairs (the landing page names them: change both together), town halls and help desks. Each move takes the domain's terms out of `towns`
+  (`CLAUDE.md`, "A domain's terms live in a namespace of the domain"). A Corner Kitchen somebody saved before keeps its old table shape.
+- **A picture of its own for each template**, so that no two cards in the list look alike.
+- **Ownership in the Garage's picture** shows when a car or its owner is pointed at. Showing it without pointing was offered to the owner, not decided.
+- **The tests on GitHub.** They run when a pull request into main is opened and once a night; the night's run is read from main, so it starts once pull
+  request 25 is merged. The slow parts 2 and 3 failed on 2027-01-01 because each asked the hosted tool for the same pages; the `pages` job of
+  `nightly.yml` is the fix and has not run yet (`gh workflow run nightly.yml --ref effortless-loops-talismans-towns`). The same day `witness-clock` and
+  `witness-survives-a-look` failed there ("The page never showed: the explainer, set up by the page") and pass on the owner's machine: cause not found.
+- **`readme.test.mjs` is red**: the README is over its 12,000 characters. What to cut is the owner's to say.
+- **Publishes since 2026-12-29 have not merged the pull request into main**, though `effortless-app.json` says `publishToMain`. Not looked into.
+- **Asked of the owner, not answered**: is the Ferry meant to be a Ferris wheel (it is drawn as a roller coaster); should opening a saved world leave old
+  turns waiting in its future; on the graph, which popup covers the node (the small box of values, or the card the pencil opens); is "add more" still
+  wanted on the Ontology tab.
