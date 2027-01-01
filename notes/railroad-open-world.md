@@ -26,6 +26,8 @@ Built in the videos repository (Effortless Ontologies, series 31, number 12: it 
   drawn by this repository's `app/public/railway/engine.js` at a pinned commit.
 - **The app's pages in the film are the real ones.** They are filmed a frame at a time from that pinned commit, with the morning's changes made on the world as the
   script makes them, and stand in the drawn rooms as screens (`morning.mjs`, `plates.mjs` there). The chat of scenes 7 and 19 is drawn, so no key is needed.
+- **The sounds** are made, not recorded: `score.mjs` there says what is heard in each scene and on which words, `instruments.mjs` makes it, and `sound.mjs` lays it under the voice. A train
+  that turns red or green makes one and the same thunk wherever it is seen. After a new take, run `sound.mjs` and film the scene again: both follow the words.
 - **All 21 scenes are drawn and filmed** (12 and a half minutes). The one big table of scenes 15 and 16 is the Postgres page with its table of individuals open, where trains, engines and bridges are rows together.
   The page nobody had opened all morning, in scene 21, is the comparison of two versions.
 
@@ -37,8 +39,8 @@ Settled here for the last scenes:
 
 Open:
 
-- sound effects (the whistle, the train over the bridge, the kids), the thumbnail and the final render
-- real voices, by changing the film's settings and recording again. The scenes are cued to the words, so they are filmed again after it
+- real voices, by changing the film's settings and recording again. The scenes and the sounds are cued to the words, so both are made again after it
+- music, if the owner wants any: there is none
 - "What each picture needs" below is where the page changes came from; what of it is not in the app is a wish, and the film does not wait for it
 
 ## What was decided
