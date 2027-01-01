@@ -1,5 +1,12 @@
 {
  "files": {
+  "testing/app/a-view-lists-what-it-draws.test.mjs": {
+   "green": true,
+   "seconds": 18,
+   "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/administration-entry.test.mjs": {
    "green": true,
    "seconds": 29,
@@ -374,6 +381,13 @@
   "testing/app/discuss-in-an-editor.test.mjs": {
    "green": true,
    "seconds": 11,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/discuss-knows-what-a-view-draws.test.mjs": {
+   "green": true,
+   "seconds": 2,
    "pass": 1,
    "fail": 0,
    "skipped": 0
