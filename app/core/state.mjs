@@ -226,7 +226,7 @@ async function layHere({ world: handed, changes, engine: asked, number = 1, afte
 // What was saved here since version `after`, and how the rows stand (a copy's GET /api/world/saved; the front reads its own for an admin's world).
 async function savedAfter(after) {
   const list = (await versions.list()).filter((v) => v.number > after);
-  return { current: ws.rulebookVersion(), unsaved: ws.changes().total, engine: runningEngine(),
+  return { current: ws.rulebookVersion(), unsaved: ws.changes().total, engine: runningEngine(), name: worldRow().Label,
     saved: await Promise.all(list.map(async (v) => ({ ...v, rulebook: rulebookWithRows(ws.hub, await versions.read(v.number)) }))) };
 }
 function rowsNow() {

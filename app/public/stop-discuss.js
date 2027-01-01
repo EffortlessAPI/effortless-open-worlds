@@ -26,6 +26,8 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') tellPanel({ type: 'erb-chat-close' }); });
   window.addEventListener('message', (e) => {
     if (e.origin === location.origin && e.data?.type === 'erb-focus') { window.focus(); $('said').focus(); }
+    // (the world was renamed: its conversation is kept by the new name from here on)
+    if (e.origin === location.origin && e.data?.type === 'world-which' && e.data.was && KEPT === `worlds.discuss.${e.data.was}`) KEPT = `worlds.discuss.${e.data.world}`;
     // (words a view hands over, ready to send: put in the box when it is empty, never sent)
     if (e.origin === location.origin && e.data?.type === 'erb-draft') { if (!$('said').value.trim()) $('said').value = e.data.text; $('said').focus(); tellPanel({ type: 'erb-chat-drafted' }); }
   });

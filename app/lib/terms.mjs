@@ -31,6 +31,14 @@ export function termsOf(visualizer) {
   return [...terms.values()];
 }
 
+// What is drawn beside a term: the other terms of the widgets that draw it (`terms`: the visualizer's, termsOf). A value the world works out from a fact somebody
+// states is how its widget shows that fact: the Fair's sign at a ride says the limit worked out from the ride's height boards, so a board with no limit worked out
+// was a sign with no number ("max null cm": owner, 2027-01-01, "Why is the height board not showing 110?"). definitionOf brings such a value with the fact.
+export const besideOf = (id, terms) => {
+  const mine = terms.find((t) => t.id === id)?.widgets ?? [];
+  return terms.filter((t) => t.id !== id && t.widgets.some((w) => mine.includes(w))).map((t) => t.id);
+};
+
 // A type's taxonomy as the part of a world file it is.
 function taxonomyParts(type) {
   const t = taxonomyOf(type), from = `the ${type} taxonomy`;
@@ -69,8 +77,9 @@ const kindIn = (source, id) => {
 // it was made with), then in the taxonomies, then in every other built-in world. null: nothing the platform ships defines it.
 // Returns { id, kind: class | link | value | defined, label, about, from, parts: { classes, properties, axioms, definitions }, rules: [RuleId] }: `parts` is
 // the term and all it cannot do without (world-kinds.mjs `close`: a kind of fact's domain and range, the other end of its inverse, a chain's parts, what a
-// formula reads, a class's broader classes, what a definition reads), each as a world file says it, in the order the source has them.
-export function definitionOf(id, sources, visualizerId = null) {
+// formula reads, a class's broader classes, what a definition reads), each as a world file says it, in the order the source has them. `beside`: the terms drawn
+// beside it (besideOf): of a fact somebody states, the values among them whose formula reads it come with it, and all they need.
+export function definitionOf(id, sources, visualizerId = null, beside = []) {
   const shown = sources.filter((s) => visualizerId && s.views.includes(visualizerId)), bare = sources.filter((s) => !s.views.length && !shown.includes(s));
   const source = [...shown, ...bare, ...sources.filter((s) => !shown.includes(s) && !bare.includes(s))].find((s) => kindIn(s, id));
   if (!source) return null;
@@ -82,7 +91,9 @@ export function definitionOf(id, sources, visualizerId = null) {
     axioms: source.axioms.map(({ row: a }) => ({ kind: a.kind, property: a.property, first: a.first, second: a.second ?? null, through: a.through ?? null, from: a.from ?? null })),
     definitions: [],
   };
-  const within = { properties: new Set(kind === 'link' || kind === 'value' ? [id] : []), classes: new Set(kind === 'class' || kind === 'defined' ? [id] : []) };
+  const reads = (formula) => (String(formula ?? '').match(/[A-Za-z][A-Za-z0-9]*/g) ?? []).includes(id);
+  const shownBy = (kind === 'link' || kind === 'value') && !source.properties.get(id).row.formula ? beside.filter((b) => reads(source.properties.get(b)?.row.formula)) : [];
+  const within = { properties: new Set(kind === 'link' || kind === 'value' ? [id, ...shownBy] : []), classes: new Set(kind === 'class' || kind === 'defined' ? [id] : []) };
   const defined = new Set();
   for (let grew = true; grew;) {
     grew = false;

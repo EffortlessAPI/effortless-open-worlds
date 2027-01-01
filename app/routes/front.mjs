@@ -6,16 +6,16 @@ import { askModel } from '../lib/discuss.mjs';
 import { rulebookWithRows, parseHub, storedRows } from '../lib/hub.mjs';
 import { worldRows as rowsOfWorldFile, readWorldFile } from '../lib/worldfile.mjs';
 import { askedWorld } from '../lib/asked-world.mjs';
-import { typePicture, CATALOG_TYPE } from '../lib/catalog.mjs';
-import { portraitImage } from '../lib/portraits.mjs';
+import { CATALOG_TYPE } from '../lib/catalog.mjs';
 import { HUB, LAUNCH, FRONT } from '../core/env.mjs';
 import { onShutdown } from '../core/shutdown.mjs';
 import { engineOf, ws, engines, explainer, runningEngine, fill, pictureUses } from '../core/rows.mjs';
-import { first, route, layHere, savedAfter, rowsNow, takeFiles } from '../core/state.mjs';
+import { first, route, write, layHere, savedAfter, rowsNow, takeFiles } from '../core/state.mjs';
 import { signIn, people } from './door.mjs';
 import { BOOT_STEPS } from './explainer.mjs';
 import { saysOf, sinceOf, partTables, shipped } from './versions.mjs';
-import { fullRows, WORLDS_DIR, WORLD_KEY, builtIns, builtInRows, worldFileOf, savedCatalog, fromCatalog, viewsSaid, worldViews } from './views.mjs';
+import { changeWorld } from './world.mjs';
+import { fullRows, WORLDS_DIR, WORLD_KEY, builtIns, builtInRows, worldFileOf, savedCatalog, worldPicture, viewsSaid, worldViews } from './views.mjs';
 
 // ------------------------------------------------------------------ the front: people, their worlds, and a house opened in a copy of its own (notes/service-plan.md)
 // A person's worlds are streets of houses at home (/worlds.html): each house a version of that world, a whole rulebook's rows. A house is opened in a copy
@@ -83,8 +83,9 @@ async function houseFor(who, key) {
 }
 // Keeps what was saved in a copy as the next versions of the world it was opened from, and notes which house the copy's rows now are (copy.of.at).
 // pulled: what copies.pull answered. Returns the numbers kept.
-async function keepSaved(copy, { saved, current, pictureUses: picked }) {
+async function keepSaved(copy, { saved, current, name, pictureUses: picked }) {
   if (picked) await keepPicked(copy, picked);
+  await keepName(copy, name);
   const kept = [];
   for (const v of [...saved].sort((a, b) => a.number - b.number)) {
     const rows = storedRows(parseHub(JSON.stringify(v.rulebook), `copy ${copy.id}`));
@@ -95,6 +96,17 @@ async function keepSaved(copy, { saved, current, pictureUses: picked }) {
   }
   if (copy.of.numbers[current] != null) copy.of.at = copy.of.numbers[current];
   return kept;
+}
+// A world has one name, in two places: the person's list of worlds here (Worlds.Label: Home, the address) and the open world's own row (Graphs.Label: its
+// header, its pages). The list's is the world's, so a house is opened by it, whatever name the version was saved with (called); and a name given in the
+// open world, or taken back there by Undo, is the list's as soon as the front asks the engine (keepName; copy.of.name is the name the two last agreed on).
+// (a copy that runs an image from before 2027-01-01 says no name: its world keeps the list's)
+const called = (rows, label) => ({ ...rows, Graphs: rows.Graphs.map((g) => ({ ...g, Label: label })) });
+const nameOf = async (who, world) => (await people.worldsOf(who.id)).find((t) => t.id === world).label;
+async function keepName(copy, name) {
+  if (name == null || name === copy.of.name) return;
+  await people.renameWorld({ person: copy.of.person, world: copy.of.world, label: name });
+  copy.of.name = name;
 }
 // The pictures picked in a copy, as the app's own (lib/picture-uses.mjs). The copy says how many times each was picked in it since it started, so what is
 // added is what it has picked since it was last asked.
@@ -133,8 +145,9 @@ const siteOrCopy = (copy) => (copy === SITE ? {
   ready: Promise.resolve(SITE),
   async pull() { const a = await savedAfter(SITE.pulled); if (a.saved.length) SITE.pulled = Math.max(...a.saved.map((v) => v.number)); return a; },
   now: async () => rowsNow(),
+  edit: (ops, req) => write(() => changeWorld(req, ops)),
   async lay({ world: handed, changes, engine, of, number, after }) { await layHere({ world: handed, changes, engine, number, after }, { files: false, engine: engines.get(engine ?? runningEngine()) }); SITE.of = of; SITE.pulled = 1; },
-} : { ready: copy.ready, pull: () => copies.pull(copy.id), now: () => copies.now(copy), lay: (o) => copies.lay(copy, o) });
+} : { ready: copy.ready, pull: () => copies.pull(copy.id), now: () => copies.now(copy), edit: (ops) => copies.edit(copy, ops), lay: (o) => copies.lay(copy, o) });
 const statusOf = (copy) => (copy === SITE ? { id: SITE.id, state: 'ready', site: true, steps: [], error: null, of: SITE.of ? { world: SITE.of.world, number: SITE.of.at ?? null } : null, parked: [...SITE.parked.keys()] } : copies.status(copy));
 const myCopy = (req) => { const who = whoIs(req); if (req.params.id === SITE.id) return inSite(who) ? SITE : null; const copy = copies?.get(req.params.id); return copy && copy.person === who.id ? copy : null; };
 // The person's engine, by hand (owner, 2026-12-15: "I need to be able to also do (stop/restart) in case it goes haywire"): Stop keeps what was saved in it
@@ -192,7 +205,6 @@ app.get('/api/home', route(async (req) => {
   const rowsOfHouse = (h) => () => people.rowsOf(h.key).then(fullRows);
   const say = async (h) => ({ ...h, ...(await saysOf(rowsOfHouse(h), h.hash)) });
   // Each card shows the world's own picture (owner, 2026-12-20): the one its file states (its __meta__ row world-picture), else its type's, from the catalog.
-  const pictureOf = (spec, type, id) => fromCatalog((file) => portraitImage(spec ?? typePicture(ws, WORLDS_DIR, type, { file }), id));
   // ... and so does each house of the person's own worlds (owner, 2026-12-20: "We also need to use that world logo in the world instance"): the picture
   // its own version says, kept by what the version says (its hash), as what a version says of its schools is.
   const pictureOfHouse = async (h) => {
@@ -200,7 +212,7 @@ app.get('/api/home', route(async (req) => {
     if (!housePictures.has(key)) {
       const rows = await people.rowsOf(h.key);
       const spec = (rows.__meta__ ?? []).find((r) => r.MetaKey === 'world-picture')?.JsonValue;
-      housePictures.set(key, await pictureOf(spec ? JSON.parse(spec) : null, rows.Graphs?.[0]?.WorldType ?? 'Town', h.key));
+      housePictures.set(key, await worldPicture(spec ? JSON.parse(spec) : null, rows.Graphs?.[0]?.WorldType ?? 'Town', h.key));
       if (housePictures.size > 300) housePictures.delete(housePictures.keys().next().value);
     }
     return housePictures.get(key);
@@ -215,7 +227,7 @@ app.get('/api/home', route(async (req) => {
     const file = t.read();
     const says = t.isRandom ? null : shipped.ofWorld(ws.hub, t) ?? await (async (rows) => saysOf(rows, contentHash(ws.hub, rows)))(builtInRows(t));      // (written down by the build: lib/shipped.mjs)
     offered.push({ key: WORLD_KEY + t.id, name: t.label, description: t.description, builtIn: true, isDefault: t.isDefault, isRandom: t.isRandom, fromScratch: t.worldType === 'World' && !file.individuals?.length, startsAs: file.name ?? t.label, engine: engines.defaultId(),
-      picture: await pictureOf(file.picture, t.worldType, t.id), ...(says ?? {}) });
+      picture: await worldPicture(file.picture, t.worldType, t.id), ...(says ?? {}) });
   }
   // The templates are the worlds the build ships with, and only those (owner, 2026-12-31: "don't add my templates to the list of templates. Those are all (at this
   // point) being set/designed ... in vscode ... it should not just use every one"; from 2026-12-15 every world of an admin was offered after them). Marking one
@@ -297,7 +309,7 @@ app.post('/api/worlds/import', route(async (req) => {
 app.get('/api/houses/:key/world-file', async (req, res) => {
   try {
     const who = whoIs(req), h = await houseFor(who, req.params.key);
-    const file = worldFileOf(await people.rowsOf(h.key));
+    const file = worldFileOf(called(await people.rowsOf(h.key), await nameOf(who, h.world)));
     res.setHeader('content-disposition', `attachment; filename="${file.id}.world.json"`);
     res.type('application/json').send(`${JSON.stringify(file, null, 2)}\n`);
   } catch (e) { console.error(e.message); res.status(400).json({ error: e.message }); }
@@ -334,7 +346,11 @@ app.delete('/api/houses/:key', route(async (req) => {
 app.post('/api/worlds/:id/rename', route(async (req) => {
   const label = String(req.body?.label ?? '').trim();
   if (!label) throw new Error('A world needs a name');
-  await people.renameWorld({ person: whoIs(req).id, world: req.params.id, label });
+  const who = whoIs(req);
+  await people.renameWorld({ person: who.id, world: req.params.id, label });
+  // (open in the person's engine, it is renamed there too: the same edit its own header makes)
+  const copy = engineFor(who, req, { start: false });
+  if (copy?.of?.world === req.params.id) await inTurn(copy, async () => { await siteOrCopy(copy).edit([{ op: 'rename', world: true, label }], req); copy.of.name = label; });
   return { ok: true };
 }));
 // The engine of whoever asks, as it is (null when it is off), with how long it has left (offInMs). Asking does not hold it (owner, 2026-12-16: "It should
@@ -375,7 +391,7 @@ app.post('/api/houses/open', route(async (req) => {
       if (!rules && !from && copy.of && copy.of.world === facts.world && copy.of.at === facts.number && copy.of.engine === engine) return;      // it is there already
       await leave(copy);
       const kept = fullRows(await people.rowsOf(facts.key)), isFirst = unopened.has(facts.world);
-      const world = rulebookWithRows(ws.hub, isFirst ? startClock(kept) : kept);
+      const name = await nameOf(who, facts.world), world = rulebookWithRows(ws.hub, called(isFirst ? startClock(kept) : kept, name));
       let changes = null;
       if (from) {
         const theirs = fullRows(await people.rowsOf(from.key));
@@ -385,11 +401,12 @@ app.post('/api/houses/open', route(async (req) => {
       } else if (rules) {
         changes = partChanges('rules', fullRows(await people.rowsOf(rules.key)), fullRows(await people.rowsOf(facts.key)));
       } else changes = copy.parked.get(parkKey(facts.world, facts.number)) ?? null;
+      if (changes?.Graphs) changes = { ...changes, Graphs: { data: called({ Graphs: changes.Graphs.data }, name).Graphs } };
       // the world's numbers are the engine's own while this house is open: the header says this house's, the next Save the world's next
       const after = Math.max(facts.number, ...(await people.housesOf(who.id)).filter((h) => h.world === facts.world).map((h) => h.number));
       // (a copy is handed the platform's catalog as it is now; one that cannot be read is handed as the error it is, which its visualizers then say)
       const catalog = copy === SITE ? undefined : await savedCatalog().catch((e) => ({ error: e.message }));
-      await ops.lay({ world, changes, engine, number: facts.number, after, catalog, pictureUses: copy === SITE ? undefined : (await pictureUses.own()).slice(0, 100), of: { world: facts.world, at: facts.number, numbers: { [facts.number]: facts.number }, engine } });
+      await ops.lay({ world, changes, engine, number: facts.number, after, catalog, pictureUses: copy === SITE ? undefined : (await pictureUses.own()).slice(0, 100), of: { world: facts.world, person: who.id, name, at: facts.number, numbers: { [facts.number]: facts.number }, engine } });
       // (the version says when its clock started, as the house does: opened again it is the same world, and a Save of the same rows is still this version)
       if (isFirst) { await people.restate({ key: facts.key, hash: contentHash(ws.hub, kept), rows: kept }); unopened.delete(facts.world); }
       if (!rules && !from) copy.parked.delete(parkKey(facts.world, facts.number));

@@ -135,7 +135,7 @@ body[data-alone] #stop-right, body[data-alone] .splitter, body[data-alone] #stop
 .app-header #version[data-popup][aria-expanded="true"]::after { content: "\00a0\00d7"; }
 
 /* The engine the graph is computed by and how long it took, beside the graph's title. */
-.stop-label .graph-engine { font-size: 0.8rem; color: var(--quiet); white-space: nowrap; }
+.stop-label .graph-engine { font-size: 0.8rem; color: var(--quiet); white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
 /* The visualizers of a stop's first side: one tab each, over the frame (the catalog's, GET /api/visualizers). */
 .visualizer-tabs { display: flex; gap: 4px; padding: 4px 16px 0; background: var(--panel); border-bottom: 1px solid var(--line); }

@@ -7,6 +7,7 @@ import { route, write, takeFiles, fileState, saveAll, pendingVersion, keepEditor
 import { editorOf, editorState } from '../core/editors.mjs';
 import { siteAsks, signIn } from './door.mjs';
 import { frontOf } from './front.mjs';
+import { worldSaid } from './views.mjs';
 
 // ------------------------------------------------------------------ admin: every table, every row
 const tableInfo = (t) => ({ name: t.name, description: t.description, key: t.key, keyFrom: KEY_PARTS[t.name] || null, newRow: NEW_ROW[t.name] || {}, rowCount: ws.rows(t.name).length,
@@ -122,7 +123,9 @@ app.get('/api/frame', route(async (req) => {
   await takeFiles(engineOf(req));
   return { texts: textsOf(ws, HUB),
     engines: await engines.list(), defaultId: engines.defaultId(),
-    tools: explainer.tools(form), editor: editor ? await editorState(editor) : null, ...fileState(), pending: await pendingVersion(),
+    tools: explainer.tools(form), editor: editor ? await editorState(editor) : null, ...fileState(), pending: await pendingVersion(), 
+    // The open world, by its name and its picture. (At the front, somebody whose worlds run in copies has none open here: what is, is an admin's.)
+    world: !FRONT || siteAsks(req) ? await worldSaid() : null,
     // A copy says so, and where the page that shows it lives: its header has no versions of its own to go to, and tells that page of a Save.
     copy: AS_WORLD ? { front: WORLD.front } : siteAsks(req) ? { front: frontOf(req), site: true } : null,
     // Who is signed in, as far as the header needs to know: an admin is offered Administration (POST /api/administration). A copy has nobody signed in.

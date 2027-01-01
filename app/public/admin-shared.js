@@ -569,7 +569,7 @@ window.RulebookAdmin = (function () {
   const MARK = '<svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="currentColor"/><path d="M9 8h11M9 14h8M9 20h11" stroke="var(--band)" stroke-width="3" stroke-linecap="round"/></svg>';
   function header({ el, form = 'ontology', engine: asked = null, onEngine = async () => {}, reload = async () => {}, quiet = () => false, drawn = null, stops = null, stop = null }) {
     const $ = (id) => document.getElementById(id);
-    let texts = {}, engines = [], defaultId = null, engineId = asked, copy = null, savedVersion = null, state = null, shown = '', told = 0, saving = false;
+    let texts = {}, engines = [], defaultId = null, engineId = asked, copy = null, savedVersion = null, world = null, state = null, shown = '', told = 0, saving = false;
     const T = (key, values) => {
       if (texts[key] == null) throw new Error(`The rulebook has no page text "${key}": the app was started before this page was made, so stop it and start it again (./start.sh)`);
       return fillIn(texts[key], values);
@@ -594,8 +594,10 @@ window.RulebookAdmin = (function () {
     el.setAttribute('role', 'banner');
     el.innerHTML = `<div class="band"><div class="hdr-in">
         <a class="brand" id="brand" href="/worlds.html">${MARK}<span class="brand-name" data-h="brand"></span><span class="brand-app" id="brand-app"></span></a>
+        <span class="world-here" id="world-here" hidden><img id="world-picture" alt="" draggable="false">
+          <button type="button" id="world-rename"><span id="world-label"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13l.7-3L10.5 3.2a1.4 1.4 0 0 1 2 0l.3.3a1.4 1.4 0 0 1 0 2L6 12.3zM9.3 4.4l2.3 2.3"/></svg></button>
+          <input type="text" id="world-label-edit" autocomplete="off" spellcheck="false" hidden></span>
         <div class="hdr-actions">
-          <a class="admin-entry" id="administration" href="/worlds" data-kind="page" data-h="bar-administration" hidden></a>
           <button type="button" id="ask-hermit" class="small hermit" data-h="bar-reasoner"></button>
           <span class="undoredo" id="undoredo">
             <button type="button" id="undo" class="small icon" disabled><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M6 3L2.5 6.5 6 10M3 6.5h6.5a3.5 3.5 0 0 1 0 7H7"/></svg></button>
@@ -630,6 +632,7 @@ window.RulebookAdmin = (function () {
                 </div>
                 <p class="hint" data-h="settings-engine-hint"></p>
               </section>
+              <p class="more-blank" id="more-administration" hidden><a class="admin-entry" id="administration" href="/worlds" data-kind="page" data-h="bar-administration" hidden></a><span data-h="bar-administration-hint"></span></p>
               <p class="more-blank"><button type="button" id="blank" data-h="bar-blank"></button><span data-h="bar-blank-hint"></span></p>
               <h3 id="more-heading"></h3>
               <section class="more-quick" id="excel-menu">
@@ -732,7 +735,7 @@ window.RulebookAdmin = (function () {
       // (rows that moved on may be another list of views: an Undo of an installed one, a version switched to)
       const now = rowsMark(s);
       line($('steps'), texts, stops, stop);
-      if (before && before !== now) views().then((v) => { stops = v; line($('steps'), texts, stops, stop); }).catch((e) => console.error(e));
+      if (before && before !== now) api('GET', '/api/views').then((v) => { stops = v.views; line($('steps'), texts, stops, stop); showWorld(v.world); }).catch((e) => console.error(e));
       if (!before || before !== now) loadEdits();
       // Inside a stop, the stop's page hears that the rows moved on, and has the pages beside this one look at once.
       if (before && before !== now && FRAME) parent.postMessage({ type: 'erb-changed' }, location.origin);
@@ -745,8 +748,66 @@ window.RulebookAdmin = (function () {
       show(s);
       if (drawn && drawn() < s.revision) { shown = ''; look(); }
     }
-    // The views of the world (the line of views), as GET /api/views says them.
-    async function views() { return (await api('GET', '/api/views')).views; }
+    // The open world: its picture and its name (owner, 2027-01-01: "You can't tell me which world we are editing here, can you? The editable name of the world
+    // needs to be visible from that header - prominantly - with the logo of the world in fact"), as GET /api/frame says them and GET /api/views again whenever
+    // the rows have moved on (an Undo, a switch of version, a rename made elsewhere). The page around a world, and the front's list of worlds, hear of another name.
+    let page = '';
+    function showTitle() {
+      if (!page || !world) return;
+      document.title = T('bar-page-title', { world: world.label, page });
+      if (DOOR && window === ROOT && copy) ROOT.parent.postMessage({ type: 'world-title', title: document.title }, copy.front);
+    }
+    function showWorld(now) {
+      const was = world?.label;
+      world = now;
+      $('world-here').hidden = false;
+      $('world-label').textContent = world.label;
+      if ($('world-picture').getAttribute('src') !== world.picture) $('world-picture').src = world.picture;
+      showTitle();
+      if (was === undefined || was === world.label || !copy || window !== ROOT) return;
+      if (DOOR) ROOT.parent.postMessage({ type: 'world-renamed' }, copy.front);
+      else if (copy.site) fetch('/api/copies/site/pull', { method: 'POST' }).catch((e) => console.error(e));
+    }
+    // The conversation about a world is kept in this browser by the world's name in the address (stop-discuss.js): it goes with the world to its new one.
+    if (DOOR && window === ROOT) window.addEventListener('message', (e) => {
+      if (e.source !== ROOT.parent || e.data?.type !== 'world-which' || !e.data.was) return;
+      try {
+        for (const end of ['', '.asking']) {
+          const kept = localStorage.getItem(`worlds.discuss.${e.data.was}${end}`);
+          if (kept !== null) { localStorage.setItem(`worlds.discuss.${e.data.world}${end}`, kept); localStorage.removeItem(`worlds.discuss.${e.data.was}${end}`); }
+        }
+      } catch { /* a private window: nothing kept */ }
+      document.querySelector('.chat-pop iframe')?.contentWindow.postMessage(e.data, location.origin);
+    });
+    // The name is changed in place: a press on it gives a box, Enter or leaving the box renames the world (an edit of the world, undone and saved like any
+    // other), Escape leaves it as it was. A name the server refuses (a blank one) is said in the tray, and the box stays for another.
+    const nameBox = $('world-label-edit');
+    const nameOpen = (open) => { nameBox.hidden = !open; $('world-rename').hidden = open; };
+    let renaming = false;
+    $('world-rename').addEventListener('click', () => { nameBox.value = world.label; nameOpen(true); nameBox.focus(); nameBox.select(); });
+    async function rename() {
+      if (nameBox.hidden || renaming) return;
+      const label = nameBox.value.trim();
+      if (label === world.label) return nameOpen(false);
+      renaming = true;
+      try {
+        await api('POST', '/api/world/edit', { ops: [{ op: 'rename', world: true, label }] });
+        say('');
+        $('world-label').textContent = label;
+        nameOpen(false);
+        await again();
+      } catch (e) { say(e.message, true); if (document.activeElement !== nameBox) nameOpen(false); } finally { renaming = false; }
+    }
+    nameBox.addEventListener('blur', rename);
+    nameBox.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== 'Escape') return;
+      e.preventDefault(); e.stopPropagation();
+      if (e.key === 'Enter') return rename();
+      say('');
+      nameBox.value = world.label;          // (hiding the box takes the focus from it, which is leaving it: with the name it had, that changes nothing)
+      nameOpen(false);
+      $('world-rename').focus();
+    });
     // The page and the bar, loaded again.
     async function again() { await reload(); await refresh(); }
     const act = async (fn) => {
@@ -995,7 +1056,7 @@ window.RulebookAdmin = (function () {
         if (!res.ok) throw new Error(json.error || `/api/frame answered ${res.status}`);
         return json;
       });
-      if (!stops) stops = await views();
+      if (!stops) stops = (await api('GET', '/api/views')).views;
       texts = f.texts;
       engines = f.engines;
       defaultId = f.defaultId;
@@ -1034,10 +1095,10 @@ window.RulebookAdmin = (function () {
       // from the built-in world). The whole tab goes there: the page a world is shown in (world.js) is asked to, when this page is inside one.
       if (f.who?.admin) {
         const entry = $('administration');
-        entry.hidden = false;
-        entry.title = T('bar-administration-hint');
+        entry.hidden = $('more-administration').hidden = false;
         entry.addEventListener('click', (e) => act(async () => {
           e.preventDefault();
+          $('more-menu').open = false;
           const { path } = await api('POST', '/api/administration');
           if (DOOR) ROOT.parent.postMessage({ type: 'world-go', path }, copy?.front ?? location.origin);
           else ROOT.location.href = path;
@@ -1079,6 +1140,9 @@ window.RulebookAdmin = (function () {
         $('back').textContent = T('back-to', { tab: from.label });
       }
       nameKinds(T, texts, el);
+      $('world-rename').title = T('bar-world-rename');
+      nameBox.setAttribute('aria-label', T('bar-world-name'));
+      showWorld(f.world);
       if ($('back')) nameKinds(T, texts, $('back').parentElement);
       renderEngines();
       show(f);
@@ -1133,6 +1197,7 @@ window.RulebookAdmin = (function () {
       engine: () => engineId,
       defaultId: () => defaultId,
       T, say, refresh, look, copy: () => copy,
+      title: (words) => { page = words; showTitle(); },          // (the page's own words for the browser's tab, after the world's name)
       timing: (ms) => {
         took = ms; renderEngines();
         const e = engines.find((x) => x.id === engineId);

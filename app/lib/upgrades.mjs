@@ -200,6 +200,27 @@ UPGRADES.push({
   },
 });
 
+// A ride's limits are read from the boards in force (2027-01-01: a fair filled by hand said 0 cm with no board in force, and counted a board that ended before it
+// began below nothing). The four formulas took every board that had ended off the total, begun or not. A world that holds one of them as it was worded before (the
+// Fair's terms, taken in or started with) has it as it is now; one a person worded otherwise is theirs.
+const FROM = '{{hasBoard.inForceFrom}} <= NOW()', UNTIL = '{{hasBoard.inForceUntil}} <= NOW()', CHECK_FROM = '{{hasRideBoard.inForceFrom}} <= {{checkDoneAt}}', CHECK_UNTIL = '{{hasRideBoard.inForceUntil}} <= {{checkDoneAt}}';
+const less = (sum, from, ended) => `${sum}, ${from}) - ${sum}, ${ended})`;
+const orNone = (sum) => `=IF(${sum} > 0, ${sum}, BLANK())`;
+const MIN_FROM = `{{hasBoard.minHeight}} >= 0, ${FROM}`, MIN = 'SUM({{hasBoard.minHeight}}', MAX = 'SUM({{hasBoard.maxHeight}}', RIDE_MIN = 'SUM({{hasRideBoard.minHeight}}', RIDE_MAX = 'SUM({{hasRideBoard.maxHeight}}';
+export const BOARD_FORMULAS = {          // [as it was, as it is]
+  minHeightNow: [`=${less(MIN, FROM, UNTIL)}`, `=IF(${less('COUNT({{hasBoard}}', MIN_FROM, `${MIN_FROM}, ${UNTIL}`)} > 0, ${less(MIN, MIN_FROM, `${MIN_FROM}, ${UNTIL}`)}, BLANK())`],
+  maxHeightNow: [orNone(less(MAX, FROM, UNTIL)), orNone(less(MAX, FROM, `${FROM}, ${UNTIL}`))],
+  rideMinCm: [`=${less(RIDE_MIN, CHECK_FROM, CHECK_UNTIL)}`, `=${less(RIDE_MIN, CHECK_FROM, `${CHECK_FROM}, ${CHECK_UNTIL}`)}`],
+  rideMaxLimit: [`=${less(RIDE_MAX, CHECK_FROM, CHECK_UNTIL)}`, `=${less(RIDE_MAX, CHECK_FROM, `${CHECK_FROM}, ${CHECK_UNTIL}`)}`],
+};
+const boardFormula = (id, formula) => (formula && BOARD_FORMULAS[id]?.[0] === formula ? BOARD_FORMULAS[id][1] : formula);
+UPGRADES.push({
+  since: '2027-01-01',
+  what: "a ride's limits are worked out from the boards that have begun and not ended: one that ended before it began counts for nothing, and with no minimum in force there is none (it was 0)",
+  apply(rows) { for (const p of rows.Properties ?? []) if (p.ValueFormula) p.ValueFormula = boardFormula(p.PropertyId, p.ValueFormula); return rows; },
+  file(file) { return (file.properties ?? []).some((p) => boardFormula(p.id, p.formula) !== p.formula) ? { ...file, properties: file.properties.map((p) => (p.formula ? { ...p, formula: boardFormula(p.id, p.formula) } : p)) } : file; },
+});
+
 export function upgraded(rows) {
   return UPGRADES.reduce((r, u) => u.apply(r), rows);
 }

@@ -5,7 +5,7 @@ import { gzipSync } from 'node:zlib';
 import path from 'node:path';
 import { Workspace } from '../lib/workspace.mjs';
 import { builtInWorlds, worldRows as rowsOfWorldFile, worldFile, portraitsOf } from '../lib/worldfile.mjs';
-import { visualizers as catalogVisualizers, visualizersFor, viewsOf } from '../lib/catalog.mjs';
+import { visualizers as catalogVisualizers, visualizersFor, viewsOf, typePicture } from '../lib/catalog.mjs';
 import { CATALOG_TYPE, catalogOverBuiltIn, readingOf } from '../lib/catalog.mjs';
 import { portraitImage } from '../lib/portraits.mjs';
 import { PROJECT, HUB, AS_WORLD } from '../core/env.mjs';
@@ -51,6 +51,13 @@ async function savedCatalog() {
 async function fromCatalog(fn) {
   const saved = await savedCatalog();
   try { return fn(saved?.file); } catch (e) { throw saved ? new Error(`The platform's catalog is ${saved.from}: ${e.message}`) : e; }
+}
+// The picture a world is shown with, on Home's cards and in the header: the one it states (`spec`), else its type's, from the catalog.
+const worldPicture = (spec, type, id) => (spec ? portraitImage(spec, id) : fromCatalog((file) => portraitImage(typePicture(ws, WORLDS_DIR, type, { file }), id)));
+// The open world as the header of every page says it: its name and its picture.
+async function worldSaid() {
+  const world = worldRow(), spec = ws.get('__meta__', 'world-picture')?.JsonValue;
+  return { label: world.Label, picture: await worldPicture(spec ? JSON.parse(spec) : null, world.WorldType ?? 'Town', world.GraphId) };
 }
 // The visualizers the platform's catalog says can show the type of world these rows are: a stop's left side has one tab for each, the one the type opens in
 // first (catalog.mjs visualizersFor). A visualizer hosted outside the platform is shown once the catalog states its page (canShow), framed by the stop's page and
@@ -200,7 +207,7 @@ app.get('/api/visualizers', route(async () => {
   return fromCatalog((file) => ({ type, visualizers: visualizersFor(ws, WORLDS_DIR, type, { file }),
     pages: catalogVisualizers(ws, WORLDS_DIR, { file }).filter((v) => v.hosting === 'in-page').map((v) => v.page) }));
 }));
-app.get('/api/views', route(async () => worldViews()));
+app.get('/api/views', route(async () => ({ ...await worldViews(), world: await worldSaid() })));
 // One visualizer of the catalog, whatever type of world is open, with its widgets and the terms each reads (catalog.mjs: widgetBindings): a visualizer's page
 // asks which words it draws from here, never from its own code.
 app.get('/api/visualizers/:id', route(async (req) => {
@@ -210,4 +217,4 @@ app.get('/api/visualizers/:id', route(async (req) => {
 }));
 }
 
-export { fullRows, WORLDS_DIR, WORLD_KEY, builtIns, builtInRows, worldFileOf, savedCatalog, fromCatalog, viewsSaid, worldViews, changeViews, bringPortrait, wearPicture, picturesUsed };
+export { fullRows, WORLDS_DIR, WORLD_KEY, builtIns, builtInRows, worldFileOf, savedCatalog, worldPicture, worldSaid, viewsSaid, worldViews, changeViews, bringPortrait, wearPicture, picturesUsed };

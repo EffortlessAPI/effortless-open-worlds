@@ -12,7 +12,7 @@ import { route, write, takeFiles, worldNow } from '../core/state.mjs';
 import { rowAdd, rowChange } from './admin.mjs';
 import { comesWith, leftBehind } from '../lib/left-behind.mjs';
 import { changeViews, bringPortrait, wearPicture, picturesUsed, builtIns, worldViews } from './views.mjs';
-import { termsOf, termSources, definitionOf } from '../lib/terms.mjs';
+import { termsOf, termSources, definitionOf, besideOf } from '../lib/terms.mjs';
 import { hiddenInRows } from '../lib/world-kinds.mjs';
 import { createKinds } from '../lib/kinds.mjs';
 
@@ -30,6 +30,7 @@ const ofFact = createKinds({ ws, explainer });
 //   { op: 'close', subject, property, on }      a closure: the links of that kind stated of the subject are all it has (on: false takes it back)
 //   { op: 'rule', rule, on }    { op: 'property', property, on }    { op: 'set', values: { <a field of the world row>: value } }
 //   { op: 'join', label, portrait? }    { op: 'leave', id }    { op: 'rename', id, label }    { op: 'portrait', id, portrait }
+//   { op: 'rename', world: true, label }      the world itself, by another name (the header's; the front's list of worlds follows: routes/front.mjs keepSaved)
 //   { op: 'clock', running?, speed?, at?, by? }    the world's clock run or stopped, sped up or slowed, set to the instant `at`, or wound on (or back) by `by` seconds
 //   { op: 'derive', label, formula, datatype?, of? }    a value worked out by a formula in the ontology's own names (worlds/README.md)
 //   { op: 'derive', property, formula?, label? }        one the world works out already, its formula or its words changed
@@ -128,8 +129,8 @@ async function termsNow({ page = null, view = null } = {}) {
     if (c && c.Kind === 'class') return { label: c.Label, kind: 'class', on: c.IsOutOfOntology !== true && !hidden.classes.has(id) };
     return null;
   };
-  const shown = views.filter((v) => !v.missing).map((v) => ({ id: v.id, label: v.label, page: v.page ?? null, terms: termsOf(v).map((t) => {
-    const here = standing(t.id), said = definitionOf(t.id, sources, v.id);
+  const shown = views.filter((v) => !v.missing).map((v) => ({ id: v.id, label: v.label, page: v.page ?? null, terms: termsOf(v).map((t, _, all) => {
+    const here = standing(t.id), said = definitionOf(t.id, sources, v.id, besideOf(t.id, all));
     const parts = said ? [...said.parts.definitions.map((d) => [d.ClassDefinitionId, d.Label]), ...said.parts.classes.map((c) => [c.id, c.label]), ...said.parts.properties.map((x) => [x.id, x.label])] : [];
     // (what a kind of fact is said of and what its other end is, in words, and the formula that works it out: the world's own where it has the term)
     const row = here ? ws.get('Properties', t.id) : null, parts1 = said?.parts.properties.find((x) => x.id === t.id);
@@ -154,7 +155,7 @@ async function bringTerms(ids) {
   for (const id of ids.map(String)) {
     const view = views.find((v) => v.terms.some((t) => t.id === id));
     if (!view) throw new Error(`None of this world's views draws a term ${id} (they draw ${[...new Set(views.flatMap((v) => v.terms.map((t) => t.id)))].join(', ') || 'none'})`);
-    const said = definitionOf(id, sources, view.id);
+    const said = definitionOf(id, sources, view.id, besideOf(id, view.terms));
     if (!said) throw new Error(`Nothing the platform ships defines the term ${id}: it cannot be brought into a world`);
     labels.push(said.label); from.add(said.from);
     for (const c of said.parts.classes) if (!parts.classes.has(c.id)) parts.classes.set(c.id, c);
@@ -374,8 +375,14 @@ async function changeWorld(req, ops) {
       if (synced.lostStated?.length) throw new Error(`That would leave ${synced.lostStated.length} stated fact(s) with nothing to stand on (${synced.lostStated.slice(0, 4).join(', ')}): take them back first`);
     } else if (op.op === 'rename') {
       const label = String(op.label ?? '').trim();
-      if (!label) throw new Error('A name cannot be blank');
-      ws.patch('Things', individual(op.id), { Label: label });
+      if (op.world === true) {
+        const world = worldRow();
+        if (!label) throw new Error(fill(explainer.text('bar-world-name-blank'), { name: world.Label }));
+        ws.patch('Graphs', world[ws.table('Graphs').key], { Label: label });
+      } else {
+        if (!label) throw new Error('A name cannot be blank');
+        ws.patch('Things', individual(op.id), { Label: label });
+      }
     } else if (op.op === 'portrait') {
       // The picture somebody wears: one of the rulebook's portraits, one of the platform's library (picture: '<PictureId>'), or none.
       const worn = op.picture != null ? wearPicture(String(op.picture)) : op.portrait;

@@ -207,7 +207,7 @@
   const T = H.T;
   panel.title = T('stop-panel-label');
   for (const el of document.querySelectorAll('[data-text]')) el.textContent = T(el.dataset.text);
-  document.title = T('stop-page-title', { stop: view?.label ?? asked });
+  H.title(T('stop-page-title', { stop: view?.label ?? asked }));
   document.body.dataset.stop = stop.StopId;
   $('stop-name').textContent = view ? `${views.indexOf(view) + 1} ${view.label}` : asked;
   $('stop-shows').textContent = view?.description ?? '';

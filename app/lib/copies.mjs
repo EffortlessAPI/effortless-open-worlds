@@ -234,6 +234,8 @@ export function createCopies({ start, stop, sweep = null, ports = [43700, 43799]
     },
     // The copy's rows as they are, when they are not all saved: { current, unsaved, rulebook } (rulebook only when unsaved > 0).
     now: (copy) => call(copy, 'GET', '/api/world/now'),
+    // A change to the copy's world, as a page of it makes one (POST /api/world/edit).
+    edit: (copy, ops) => call(copy, 'POST', '/api/world/edit', { ops }),
     inTurn,
     touch(id) { const copy = copies.get(id); if (copy) copy.seen = Date.now(); return !!copy; },
     pull,

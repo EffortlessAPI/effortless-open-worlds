@@ -440,10 +440,26 @@ body.admin.concepts { --fx: var(--concept); --fx-soft: var(--concept-soft); }
 .more-engine .bar-settings { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 4px 0; }
 .more-engine .hint { margin: 4px 0 0; }
 .brand:hover .brand-app { color: #fff; text-decoration: underline; }
-/* Administration, for an admin: The Platform, the catalog as a world (the header's entry, and home's) */
-.app-header .admin-entry, .front-band .admin-entry { padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.12); color: #fff; font-weight: 700; font-size: 0.82rem; white-space: nowrap; text-decoration: none; }
-.app-header .admin-entry:hover, .front-band .admin-entry:hover { background: rgba(255,255,255,0.26); }
-.app-header .admin-entry[hidden], .front-band .admin-entry[hidden] { display: none; }
+/* The open world: its picture and its name, the largest words of the band; a press on the name changes it in place. The product's name is smaller beside it. */
+.app-header .brand .brand-name { font-size: 0.86rem; }
+.app-header .brand .brand-app { font-size: 0.7rem; }
+.world-here { display: flex; align-items: center; gap: 8px; flex: 0 1 auto; min-width: 0; padding-left: 14px; border-left: 1px solid rgb(255 255 255 / 0.3); }
+.world-here[hidden] { display: none; }
+.world-here img { flex: none; width: 34px; height: 34px; border-radius: 9px; background: #fff; box-shadow: 0 0 0 2px rgb(255 255 255 / 0.85); object-fit: cover; }
+.app-header .world-here #world-rename { display: flex; align-items: center; gap: 7px; min-width: 0; padding: 2px 8px; border: 1px solid transparent; border-radius: 9px; background: transparent; color: #fff; cursor: text; }
+.app-header .world-here #world-rename[hidden], .world-here #world-label-edit[hidden] { display: none; }
+.app-header .world-here #world-rename:hover, .app-header .world-here #world-rename:focus-visible { border-color: var(--edge); background: var(--glass); }
+#world-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--display); font-weight: 700; font-size: 1.35rem; line-height: 1.25; }
+#world-rename svg { flex: none; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; opacity: 0.7; }
+#world-rename:hover svg { opacity: 1; }
+.world-here #world-label-edit { box-sizing: border-box; flex: 1 1 auto; min-width: 0; width: 22ch; max-width: 100%; padding: 2px 8px; border: 1px solid #fff; border-radius: 9px; background: #fff; color: var(--band); font-family: var(--display); font-weight: 700; font-size: 1.35rem; line-height: 1.25; }
+/* Administration, for an admin: The Platform, the catalog as a world (home's entry on its band, and the one in the header's More) */
+#more-menu .admin-entry { flex: none; padding: 4px 12px; border: 1px solid var(--fx); border-radius: 9px; color: var(--fx); font-weight: 600; font-size: 0.88rem; text-decoration: none; }
+#more-menu .admin-entry:hover { background: var(--fx-soft); }
+#more-administration[hidden] { display: none; }
+.front-band .admin-entry { padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.12); color: #fff; font-weight: 700; font-size: 0.82rem; white-space: nowrap; text-decoration: none; }
+.front-band .admin-entry:hover { background: rgba(255,255,255,0.26); }
+#more-menu .admin-entry[hidden], .front-band .admin-entry[hidden] { display: none; }
 /* Home, in the line of stops: the world's saved versions as houses (worlds.html). */
 .app-header .home-link { display: inline-flex; align-items: center; gap: 5px; padding: 3px 11px 3px 9px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.45); color: #fff; font-weight: 600; font-size: 0.85rem; text-decoration: none; white-space: nowrap; }
 .app-header .home-link svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -578,8 +594,15 @@ details.pop > summary::-webkit-details-marker { display: none; }
   .steps { gap: 3px; }
   .steps .step { flex: 1 1 auto; justify-content: center; padding: 6px 7px; min-width: 0; }
   .steps b { font-size: 0.76rem; overflow: hidden; text-overflow: ellipsis; }
-  .hdr-actions { margin-left: 0; flex: 1 1 100%; justify-content: flex-end; }
-  .brand-app { font-size: 0.8rem; }
+  .hdr-actions { margin-left: 0; flex: 1 1 100%; justify-content: flex-end; flex-wrap: wrap; gap: 5px; }
+  .app-header .hdr-actions > button, .app-header .save-wrap #save, .app-header .savegroup > .version, #more-menu > summary { padding-left: 7px; padding-right: 7px; font-size: 0.8rem; white-space: nowrap; }
+  .app-header .hdr-actions .undoredo button { padding: 5px; }
+  .app-header .save-wrap #save-caret { width: 22px; }
+  /* (the product is its mark here: the line is the world's) */
+  .app-header .brand .brand-name, .app-header .brand .brand-app { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .app-header .brand { flex: none; grid-template-columns: auto; }
+  .world-here { flex: 1 1 0; padding-left: 8px; }
+  #world-label, .world-here #world-label-edit { font-size: 1.15rem; }
   .bar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .bar .switch { flex-wrap: nowrap; flex: none; }
   .bar .switch > button, .bar > button { white-space: nowrap; flex: none; }

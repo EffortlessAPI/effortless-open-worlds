@@ -55,7 +55,7 @@
     for (const el of document.querySelectorAll('[data-text]')) el.textContent = T(el.dataset.text);
     if (!PAGE[form]) throw new Error(`There is no rulebook editor for the form ${JSON.stringify(form)}`);
     document.body.classList.toggle('concepts', form === 'concept');
-    document.title = $('heading').textContent = T(`editor-heading-${form}`);
+    H.title($('heading').textContent = T(`editor-heading-${form}`));
     window.RulebookAdmin.nameKinds(T, texts);
     await start();
   })().catch((e) => { console.error(e); $('status').textContent = e.message; $('status').classList.add('bad'); });

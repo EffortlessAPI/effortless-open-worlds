@@ -27,7 +27,7 @@
   if (mode === 'versions') { H = window.RulebookAdmin.header({ el: $('app-header'), form: 'ontology', reload: () => load() }); await H.ready; }
   texts = (await api('GET', '/api/frame?form=ontology')).texts;
   if (mode === 'houses') { $('app-header').hidden = true; $('band').hidden = false; $('front-name').textContent = T('brand'); $('front-sub').textContent = T('brand-tagline'); document.body.classList.add('front', 'signed-in'); }
-  document.title = T('compare-title');
+  if (H) H.title(T('compare-title')); else document.title = T('compare-title');
   $('title').textContent = T('compare-title'); $('lede').textContent = T('compare-lede');
   $('back').textContent = T(mode === 'houses' ? 'compare-home' : 'compare-back'); $('back').href = mode === 'houses' ? '/worlds' : '/versions.html';
   $('swap').title = T('compare-swap'); $('swap').setAttribute('aria-label', T('compare-swap'));

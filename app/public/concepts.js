@@ -297,7 +297,7 @@
     texts = Object.fromEntries(live.PageTexts.map((x) => [x.PageTextId, x.Text]));
     for (const el of document.querySelectorAll('[data-text]')) el.textContent = T(el.dataset.text);
     nameKinds(T, texts);
-    document.title = T('concepts-title');
+    H.title(T('concepts-title'));
     $('filter').placeholder = T('admin-filter');
     await load();
   })().catch((e) => { console.error(e); say(e.message, true); });

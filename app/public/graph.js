@@ -1737,7 +1737,7 @@
     F = readFacts();
     for (const el of document.querySelectorAll('[data-text]')) el.textContent = T(el.dataset.text);
     for (const el of document.querySelectorAll('[data-label]')) el.setAttribute('aria-label', T(el.dataset.label));
-    document.title = T('title');
+    H.title(T('title'));
     H.timing(V.ms);
     renderWorld();
     drawGraph();

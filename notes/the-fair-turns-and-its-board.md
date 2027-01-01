@@ -438,7 +438,7 @@ board in force at its check is the boards begun by then less the boards over by 
 
 | Value | Formula |
 |---|---|
-| `rideMinCm` (Turn) | `=SUM({{hasRideBoard.minHeight}}, {{hasRideBoard.inForceFrom}} <= {{checkDoneAt}}) - SUM({{hasRideBoard.minHeight}}, {{hasRideBoard.inForceUntil}} <= {{checkDoneAt}})` |
+| `rideMinCm` (Turn; since 2027-01-01 the boards over are of those begun: the last section) | `=SUM({{hasRideBoard.minHeight}}, {{hasRideBoard.inForceFrom}} <= {{checkDoneAt}}) - SUM({{hasRideBoard.minHeight}}, {{hasRideBoard.inForceUntil}} <= {{checkDoneAt}})` |
 | `rideMaxCm` (Turn) | the same over `maxHeight` |
 | `minHeightNow`, `maxHeightNow` (Ride) | the same over `hasBoard`, against `NOW()`: what the height post draws |
 | `heightBoards` (Ride) | `=COUNT({{hasBoard}})` |
@@ -559,3 +559,28 @@ either?" The world said Ben was riding Ferry with six seconds left, and the pict
 made after the save, one that joined at 12:00:09, since a world that is opened starts its clock again at the world's own time. The Fair draws one turn of a
 person and took the last by its joining time, which was three minutes ahead of the clock. It now takes the last that has joined by the world's now
 (`plan.js`). The older turn still begins when the clock reaches it. Test: `fair-draws-the-turn-under-way`.
+
+## A fair filled by hand: the sign says 110, or that there is no limit (2027-01-01)
+
+Owner, of a picture of a world started from scratch with the Fair's terms taken in by hand: "this shows a NUMBER of problems. Why is the height board not showing
+110?" The sign read "max null cm", and later "0 cm". What was wrong, and how it is now:
+
+- **A fact somebody states brings the value its widget works out from it** (`besideOf` and the fourth argument of `definitionOf`, `app/lib/terms.mjs`). The + of "has
+  the height board" brought that kind alone, and the sign reads `minHeightNow`, which was not in the world. Bringing any of `hasBoard`, `minHeight`, `maxHeight`,
+  `inForceFrom`, `inForceUntil` now brings the limit they are read by. The rule is for every view: a value with a formula that reads the term, drawn by a widget
+  that draws the term. A + of the list under a view does it too for a kind the world has without what it needs (`view-terms.js` `have`).
+- **The limits count the boards that have begun and not ended.** `minHeightNow`, `maxHeightNow`, `rideMinCm`, `rideMaxLimit` took off every board that had ended,
+  begun or not: a board from January 1, 2027 ended on December 20, 2026 (the day an empty world's clock starts on) counted -110. With no minimum in force
+  `minHeightNow` is blank (it was 0); a minimum below 0 is none. `rideMinCm` is still 0 when no board is in force at the check. A saved fair's formulas are brought
+  level as its rows are read (`BOARD_FORMULAS`, `app/lib/upgrades.mjs`).
+- **The sign** says `fair-board-none-now` with no limit in force and, on hover, each board with its moments; `fair-board-unread` where the world has no kind of fact
+  that reads the limit.
+- **The sign's − and +** (`stepBoard`, `newBoard`) start from the minimum in force, else from the newest board's own; never below 0; with nothing to start from they say
+  so. They end the board in force at the world's now and no other, and the new board is in force until the next one begins, so a clock set back or running
+  backwards makes no board that ends before it begins. A term the change states that the world lacks or keeps out is taken in first (`takeIn`): with `inForceUntil`
+  kept out, each press ended every board again and the world showed none of it. One press waits for the one before it.
+- **The ride's time** with nothing stated reads "no timer" whole (the + covered its last letter), and its hover says what that means: the ride ends as it begins.
+- The page compares a board's moments with the world's now to know which to end, as `fairPlan` does for the turn under way. A value of `HeightBoard` that says it is in
+  force would be the rulebook's own way to say it; there is none yet.
+
+Test: `testing/app/fair-board-by-hand.test.mjs` (45010-45014).
