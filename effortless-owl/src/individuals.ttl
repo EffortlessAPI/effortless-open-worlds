@@ -61400,7 +61400,7 @@ effortless-open-worlds:hasLeft a effortless-open-worlds:ViewTerms ;
     erb:key "hasLeft" ;
     effortless-open-worlds:viewTermId "hasLeft" ;
     effortless-open-worlds:label "has left" ;
-    effortless-open-worlds:description "Whether a train's departure time has gone by." .
+    effortless-open-worlds:description "Whether it has gone: a train from its station, or a van from the kitchen." .
 
 effortless-open-worlds:timeLeft a effortless-open-worlds:ViewTerms ;
     erb:key "timeLeft" ;

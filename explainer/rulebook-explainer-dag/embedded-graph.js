@@ -8335,7 +8335,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       { "ViewTermId": "headsTo", "Label": "heads to", "Description": "The station a train is going to.", "Name": "heads to" },
       { "ViewTermId": "canGetTo", "Label": "can get to", "Description": "Every station a train can reach from where it is.", "Name": "can get to" },
       { "ViewTermId": "departsAt", "Label": "departs at", "Description": "When a train leaves.", "Name": "departs at" },
-      { "ViewTermId": "hasLeft", "Label": "has left", "Description": "Whether a train's departure time has gone by.", "Name": "has left" },
+      { "ViewTermId": "hasLeft", "Label": "has left", "Description": "Whether it has gone: a train from its station, or a van from the kitchen.", "Name": "has left" },
       { "ViewTermId": "timeLeft", "Label": "time left", "Description": "How long until a train leaves. It counts down on the train's tag.", "Name": "time left" },
       { "ViewTermId": "SignalBox", "Label": "Signal box", "Description": "A hut by the track that looks after a station's signals.", "Name": "Signal box" },
       { "ViewTermId": "controls", "Label": "controls", "Description": "The station a signal box looks after.", "Name": "controls" },
@@ -97237,4 +97237,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "37b674864c145344" };
+}, stamp: "0bc7d7c54caea822" };

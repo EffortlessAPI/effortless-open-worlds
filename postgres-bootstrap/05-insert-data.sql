@@ -23029,7 +23029,7 @@ INSERT INTO view_terms (view_term_id, label, description)
 VALUES ('departsAt', 'departs at', 'When a train leaves.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
 
 INSERT INTO view_terms (view_term_id, label, description)
-VALUES ('hasLeft', 'has left', 'Whether a train''s departure time has gone by.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+VALUES ('hasLeft', 'has left', 'Whether it has gone: a train from its station, or a van from the kitchen.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
 
 INSERT INTO view_terms (view_term_id, label, description)
 VALUES ('timeLeft', 'time left', 'How long until a train leaves. It counts down on the train''s tag.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;

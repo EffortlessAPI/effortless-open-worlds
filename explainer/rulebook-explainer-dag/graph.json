@@ -306752,7 +306752,7 @@
       {
         "ViewTermId": "hasLeft",
         "Label": "has left",
-        "Description": "Whether a train's departure time has gone by.",
+        "Description": "Whether it has gone: a train from its station, or a van from the kitchen.",
         "Name": "has left"
       },
       {
