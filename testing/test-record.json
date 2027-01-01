@@ -539,6 +539,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/fair-draws-the-turn-under-way.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/fair-exit-sign-above-the-fence.test.mjs": {
    "green": true,
    "seconds": 2,
@@ -2272,6 +2279,13 @@
    "green": true,
    "seconds": 3,
    "pass": 6,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/world-panel-one-part.test.mjs": {
+   "green": true,
+   "seconds": 2,
+   "pass": 1,
    "fail": 0,
    "skipped": 0
   },
