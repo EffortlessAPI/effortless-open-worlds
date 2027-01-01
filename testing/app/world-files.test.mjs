@@ -30,7 +30,7 @@ const stated = (rows) => rows.Statements.filter((r) => r.IsStated).sort((a, b) =
 const seeded = (seed) => { let x = seed >>> 0 || 1; return () => { x ^= x << 13; x >>>= 0; x ^= x >> 17; x ^= x << 5; x >>>= 0; return x / 2 ** 32; }; };
 
 test('the platform ships its built-in worlds: each WorldTemplates row has its file, exactly one is the default, and none links to a picture somewhere else', () => {
-  assert.deepEqual(WORLDS.map((t) => t.id), ['from-scratch', 'corner-kitchen', 'rosas-garage', 'family-fair', 'starter-fair', 'hack-q', 'valley-line', 'pizza-bites', 'roccos-rope-crust', 'open-crust', 'open-crust-menu', 'four-generations', 'valley-line-day-one', 'town-hall', 'brake-job', 'anns-brakes', 'linden-family', 'administration', 'bremen-musician-town', 'emoji-town', 'ascii-town', 'railroad-open-world'], 'featured starters first and Street worlds last');
+  assert.deepEqual(WORLDS.map((t) => t.id), ['from-scratch', 'corner-kitchen', 'rosas-garage', 'family-fair', 'starter-fair', 'hack-q', 'valley-line', 'pizza-bites', 'roccos-rope-crust', 'open-crust', 'open-crust-menu', 'four-generations', 'valley-line-day-one', 'town-hall', 'brake-job', 'anns-brakes', 'linden-family', 'administration', 'railroad-open-world', 'the-ledger', 'bremen-musician-town', 'emoji-town', 'ascii-town'], 'featured starters first and Street worlds last');
   assert.deepEqual(WORLDS.filter((t) => t.isDefault).map((t) => t.id), ['bremen-musician-town'], 'one default world');
   const onDisk = fs.readdirSync(path.join(PROJECT, 'worlds')).filter((f) => f.endsWith('.world.json')).map((f) => f.replace('.world.json', '')).sort();
   assert.deepEqual(onDisk, WORLDS.map((t) => t.id).sort(), 'every world file of worlds/ is a row of WorldTemplates, and the other way round');
@@ -139,7 +139,7 @@ test('a world goes out as a file and comes back the same world, row for row, wit
     const rows = worldRows(file, HUB);
     const out = worldFile(holding(rows));
     assert.deepEqual(out.facts, [...new Map(file.facts.map((f) => [f.join('|'), f])).values()], `${t.id}: the facts, in the order they were said`);
-    assert.deepEqual(out.classes ?? [], (file.classes ?? []).map((c) => ({ id: c.id, label: c.label ?? c.id, ...(c.subClassOf ? { subClassOf: c.subClassOf } : {}), ...(c.disjointWith?.length ? { disjointWith: c.disjointWith } : {}) })), `${t.id}: its carried classes`);
+    assert.deepEqual(out.classes ?? [], (file.classes ?? []).map((c) => ({ id: c.id, label: c.label ?? c.id, ...(c.subClassOf ? { subClassOf: c.subClassOf } : {}), ...(c.disjointWith?.length ? { disjointWith: c.disjointWith } : {}), ...(c.portrait ? { portrait: c.portrait } : {}) })), `${t.id}: its carried classes, each with its picture`);
     assert.deepEqual((out.properties ?? []).map((p) => p.id), (file.properties ?? []).map((p) => p.id), `${t.id}: its carried kinds of fact`);
     assert.deepEqual(out.individuals.map((i) => [i.id, i.label, i.portrait]), file.individuals.map((i) => [i.id, i.label, i.portrait]), `${t.id}: who is in it, with the portraits as the file described them`);
     assert.deepEqual([out.id, out.name, out.description, out.source], [file.id, file.name, file.description, file.source]);

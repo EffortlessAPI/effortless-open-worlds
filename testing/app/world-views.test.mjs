@@ -115,9 +115,9 @@ test('a world file says its views, and they come back from it', () => {
 // to be exactly the same 3 or 5 ... the initial template should demonstrate a small collection"). A world made for one picture opens in it, and says its
 // own picture; a town with no picture of its own opens on the Street, and a world started from scratch, which has no street, on the Graph. Every id is a visualizer of the catalog, and the lists are not all one list.
 const MADE_FOR = { 'hack-q': 'HelpDesk', 'rosas-garage': 'Garage', 'brake-job': 'Workflow', 'family-fair': 'Fair', 'starter-fair': 'Fair', 'valley-line': 'Railway', 'railroad-open-world': 'Railway', 'corner-kitchen': 'Kitchen',
-  'linden-family': 'FamilyTree', 'town-hall': 'TownHall', administration: 'Board', 'anns-brakes': 'Garage', 'valley-line-day-one': 'Railway', 'four-generations': 'FamilyTree', 'open-crust': 'Pizzeria', 'open-crust-menu': 'Pizzeria', 'pizza-bites': 'Pizzeria', 'roccos-rope-crust': 'Pizzeria', 'from-scratch': 'Graph' };
+  'linden-family': 'FamilyTree', 'town-hall': 'TownHall', administration: 'Board', 'anns-brakes': 'Garage', 'valley-line-day-one': 'Railway', 'four-generations': 'FamilyTree', 'open-crust': 'Pizzeria', 'open-crust-menu': 'Pizzeria', 'pizza-bites': 'Pizzeria', 'roccos-rope-crust': 'Pizzeria', 'from-scratch': 'Graph', 'the-ledger': 'Graph' };
 const PICTURE = { 'hack-q': '🎧', 'rosas-garage': '🔧', 'brake-job': '🧭', 'family-fair': '🎡', 'starter-fair': '🎡', 'valley-line': '🚂', 'railroad-open-world': '🛤️', 'corner-kitchen': '🍳', 'linden-family': '🌳', 'town-hall': '🏛️', administration: '🗂️', 'anns-brakes': '🧾', 'valley-line-day-one': '🚂', 'four-generations': '🌳', 'open-crust': '🍕', 'open-crust-menu': '🍕', 'from-scratch': '🌍' };
-const DRAWN = new Set(['pizza-bites', 'roccos-rope-crust']);
+const DRAWN = new Set(['pizza-bites', 'roccos-rope-crust', 'the-ledger']);
 test('every built-in world names 3 to 8 views (its picture first, and the Graph), and a world made for one picture says its own picture', () => {
   const hubPath = path.join(tempDir('world-views-built-in-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);

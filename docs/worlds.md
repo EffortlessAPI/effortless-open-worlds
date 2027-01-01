@@ -46,6 +46,7 @@ idea; Four Generations is the one made to be large ([Worlds and versions](worlds
 | Pizza Bites | Pizza | Rocco's kitchen half an hour before lunch: three pizzas, each for somebody and promised for noon, four toppings, two bases. Vegetarian waits for a crust tied shut, and whether a pizza makes noon is worked out on the world's clock. 12 individuals. It grows into Rocco's Rope Crust. |
 | Rocco's Rope Crust | Pizza | Rocco's shop: eight pizzas with his rope crust, eighteen toppings, a deck oven that holds four, and the whole Pizza ontology. 35 individuals. |
 | A Brake Job | Process | Six steps of one repair and the skills each needs: "comes before" is concluded from "leads to". |
+| The Ledger | World | A firm of accountants in January: four customers, seven invoices, eight payments, two tax returns. What an invoice still has owed on it, whether it is overdue by the world's clock, what each customer owes and who is in arrears are worked out by formulas and two defined classes. 23 individuals. |
 | The Platform | Administration | The catalog of visualizers, widgets, stories and engines. |
 
 A world of somebody else's (a film's, a show's) is a file outside this repository. It can be dropped on the home
