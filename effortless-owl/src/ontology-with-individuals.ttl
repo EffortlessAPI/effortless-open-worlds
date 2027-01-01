@@ -301,6 +301,11 @@ effortless-open-worlds:ViewTerms a owl:Class ;
     rdfs:label "ViewTerms" ;
     rdfs:comment "The kinds of thing and kinds of fact the platform's views can draw, each with its name and what it is in plain words. Which view draws which is the catalog's (the widgets' requiresTerm and supportsTerm); what a term needs is read from its own definition." .
 
+# === Class: ViewUses ===
+effortless-open-worlds:ViewUses a owl:Class ;
+    rdfs:label "ViewUses" ;
+    rdfs:comment "The views that have been used from the view picker (the + after the tabs), across the whole app: how many times each, and when last, so the picker offers the ones used last first. The app's own state, in its own database, and about no world, as PictureUses is of the pictures: the rulebook file holds no rows, and a build's reset of the database keeps them (effortless.json, keepAcrossDatabaseReset)." .
+
 # === Class: Vocabularies ===
 effortless-open-worlds:Vocabularies a owl:Class ;
     rdfs:label "Vocabularies" ;
@@ -1666,10 +1671,8 @@ effortless-open-worlds:label a owl:DatatypeProperty ;
     rdfs:label "Label" .
 
 effortless-open-worlds:lastUsedAt a owl:DatatypeProperty ;
-    rdfs:domain effortless-open-worlds:PictureUses ;
     rdfs:range xsd:dateTime ;
-    rdfs:label "LastUsedAt" ;
-    rdfs:comment "When it was picked last." .
+    rdfs:label "LastUsedAt" .
 
 effortless-open-worlds:latestSiblingActivationSeq a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds:Statements ;
@@ -2817,10 +2820,8 @@ effortless-open-worlds:userSourceText a owl:DatatypeProperty ;
     rdfs:label "UserSourceText" .
 
 effortless-open-worlds:uses a owl:DatatypeProperty ;
-    rdfs:domain effortless-open-worlds:PictureUses ;
     rdfs:range xsd:integer ;
-    rdfs:label "Uses" ;
-    rdfs:comment "How many times it has been picked." .
+    rdfs:label "Uses" .
 
 effortless-open-worlds:valueFormula a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds:Properties ;
@@ -2845,6 +2846,12 @@ effortless-open-worlds:viewTermId a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "ViewTermId" ;
     rdfs:comment "The term, by its local name: what follows the # of its IRI in the catalog (owns, FerrisWheel)." .
+
+effortless-open-worlds:viewUseId a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds:ViewUses ;
+    rdfs:range xsd:string ;
+    rdfs:label "ViewUseId" ;
+    rdfs:comment "The view that was used: a visualizer of the platform's catalog, by its id." .
 
 effortless-open-worlds:violationUnit a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds:DisjointChecks ;
@@ -3260,6 +3267,9 @@ effortless-open-worlds:ViewTerms
     owl:hasKey ( erb:key ) .
 
 [] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds:ViewTerms-Person effortless-open-worlds:ViewTerms-isSpouseOf effortless-open-worlds:ViewTerms-isParentOf effortless-open-worlds:ViewTerms-House effortless-open-worlds:ViewTerms-livesAt effortless-open-worlds:ViewTerms-hasHome effortless-open-worlds:ViewTerms-houseNumber effortless-open-worlds:ViewTerms-onStreet effortless-open-worlds:ViewTerms-keepsHouseAt effortless-open-worlds:ViewTerms-spouseHome effortless-open-worlds:ViewTerms-parentHome effortless-open-worlds:ViewTerms-Student effortless-open-worlds:ViewTerms-Building effortless-open-worlds:ViewTerms-School effortless-open-worlds:ViewTerms-attends effortless-open-worlds:ViewTerms-teachesAt effortless-open-worlds:ViewTerms-BigSchoolStudent effortless-open-worlds:ViewTerms-isFriendOf effortless-open-worlds:ViewTerms-isSiblingOf effortless-open-worlds:ViewTerms-BigSchool effortless-open-worlds:ViewTerms-EmptyBuilding effortless-open-worlds:ViewTerms-hasGradeLevel effortless-open-worlds:ViewTerms-hasFavoriteColor effortless-open-worlds:ViewTerms-Juggles effortless-open-worlds:ViewTerms-Garage effortless-open-worlds:Bay effortless-open-worlds:hasBay effortless-open-worlds:worksAt effortless-open-worlds:ClosedGarage effortless-open-worlds:Vehicle effortless-open-worlds:isParkedIn effortless-open-worlds:ViewTerms-Car effortless-open-worlds:Truck effortless-open-worlds:hasPlate effortless-open-worlds:hasProblem effortless-open-worlds:isBrandNew effortless-open-worlds:ViewTerms-Mechanic effortless-open-worlds:isRepairing effortless-open-worlds:usesTool effortless-open-worlds:Tool effortless-open-worlds:CarLift effortless-open-worlds:isOnLift effortless-open-worlds:hasLift effortless-open-worlds:ViewTerms-Customer effortless-open-worlds:waitsBy effortless-open-worlds:owns effortless-open-worlds:Stressed effortless-open-worlds:Fuming effortless-open-worlds:minutesPastPromise effortless-open-worlds:quotedMinutes effortless-open-worlds:droppedOffAt effortless-open-worlds:promisedBy effortless-open-worlds:isLate effortless-open-worlds:minutesOfWork effortless-open-worlds:NotSafeToDrive effortless-open-worlds:ReadyToGo effortless-open-worlds:PlateHold effortless-open-worlds:expectedReadyAt effortless-open-worlds:Vendor effortless-open-worlds:isFetchingFrom effortless-open-worlds:Step effortless-open-worlds:isDone effortless-open-worlds:takesMinutes effortless-open-worlds:ReadyStep effortless-open-worlds:WaitingStep effortless-open-worlds:OpenStep effortless-open-worlds:leadsTo effortless-open-worlds:comesBefore effortless-open-worlds:needsSkill effortless-open-worlds:Skill effortless-open-worlds:expectedStartAt effortless-open-worlds:actualMinutes effortless-open-worlds:overMinutes effortless-open-worlds:startedAt effortless-open-worlds:finishedAt effortless-open-worlds:minutesBehindQuote effortless-open-worlds:runningSince effortless-open-worlds:runningOverMinutes effortless-open-worlds:delayMinutes effortless-open-worlds:Ride effortless-open-worlds:ViewTerms-FerrisWheel effortless-open-worlds:RollerCoaster effortless-open-worlds:ViewTerms-Carousel effortless-open-worlds:isRiddenBy effortless-open-worlds:minHeightNow effortless-open-worlds:BusyRide effortless-open-worlds:maxHeightNow effortless-open-worlds:rideSeconds effortless-open-worlds:HeightBoard effortless-open-worlds:hasBoard effortless-open-worlds:minHeight effortless-open-worlds:maxHeight effortless-open-worlds:inForceFrom effortless-open-worlds:inForceUntil effortless-open-worlds:qualifySeconds effortless-open-worlds:exitSeconds effortless-open-worlds:Fairground effortless-open-worlds:hasAttraction effortless-open-worlds:hasCustomer effortless-open-worlds:HotDogStand effortless-open-worlds:CottonCandyCart effortless-open-worlds:boughtFrom effortless-open-worlds:isQueuingFor effortless-open-worlds:isWatching effortless-open-worlds:isWith effortless-open-worlds:heightCm effortless-open-worlds:isRiding effortless-open-worlds:ThrillSeeker effortless-open-worlds:hasRidden effortless-open-worlds:Turn effortless-open-worlds:isTurnOf effortless-open-worlds:isTurnOn effortless-open-worlds:isBehind effortless-open-worlds:joinedLineAt effortless-open-worlds:turnsAhead effortless-open-worlds:stage effortless-open-worlds:secondsLeftInStage effortless-open-worlds:stageSeconds effortless-open-worlds:reachesFrontAt effortless-open-worlds:checkDoneAt effortless-open-worlds:rideEndsAt effortless-open-worlds:exitDoneAt effortless-open-worlds:QueuingTurn effortless-open-worlds:QualifyingTurn effortless-open-worlds:RidingTurn effortless-open-worlds:ExitingTurn effortless-open-worlds:DoneTurn effortless-open-worlds:TurnedAway effortless-open-worlds:TooShortToRideAlone effortless-open-worlds:TooTallForTheRide effortless-open-worlds:TurnWithNoTime effortless-open-worlds:rideMinCm effortless-open-worlds:rideMaxCm effortless-open-worlds:ViewTerms-Station effortless-open-worlds:ViewTerms-Bridge effortless-open-worlds:carriesTrackTo effortless-open-worlds:goesOver effortless-open-worlds:crackInches effortless-open-worlds:takesEnginesUpTo effortless-open-worlds:ViewTerms-Engine effortless-open-worlds:isPulledBy effortless-open-worlds:isPushedBy effortless-open-worlds:weighsTons effortless-open-worlds:isPainted effortless-open-worlds:Barred effortless-open-worlds:ClearToGo effortless-open-worlds:OnHold effortless-open-worlds:isOnHold effortless-open-worlds:isDrivenBy effortless-open-worlds:carriesChildren effortless-open-worlds:Junction effortless-open-worlds:Terminus effortless-open-worlds:isTrackTo effortless-open-worlds:isOutOfServiceTo effortless-open-worlds:canReach effortless-open-worlds:ViewTerms-Train effortless-open-worlds:isAt effortless-open-worlds:Express effortless-open-worlds:Freight effortless-open-worlds:headsTo effortless-open-worlds:canGetTo effortless-open-worlds:departsAt effortless-open-worlds:hasLeft effortless-open-worlds:timeLeft effortless-open-worlds:SignalBox effortless-open-worlds:controls effortless-open-worlds:ViewTerms-Cook effortless-open-worlds:cooks effortless-open-worlds:ViewTerms-Chef effortless-open-worlds:LineCook effortless-open-worlds:worksStation effortless-open-worlds:needsIngredient effortless-open-worlds:reliesOn effortless-open-worlds:Dish effortless-open-worlds:ViewTerms-Soup effortless-open-worlds:Main effortless-open-worlds:Dessert effortless-open-worlds:isForTable effortless-open-worlds:isCookedBy effortless-open-worlds:needs effortless-open-worlds:dependsOn effortless-open-worlds:servedBy effortless-open-worlds:secondsPastServe effortless-open-worlds:isPastServe effortless-open-worlds:wasServed effortless-open-worlds:minutesPastServe effortless-open-worlds:leastMinutes effortless-open-worlds:Table effortless-open-worlds:ViewTerms-Restaurant effortless-open-worlds:hasTable effortless-open-worlds:seatedAt effortless-open-worlds:serveWithinMinutes effortless-open-worlds:foodDueAt effortless-open-worlds:isServedAt effortless-open-worlds:Ingredient effortless-open-worlds:comesFrom effortless-open-worlds:InStock effortless-open-worlds:standsInFor effortless-open-worlds:Supplier effortless-open-worlds:Farm effortless-open-worlds:ViewTerms-Bakery effortless-open-worlds:supplies effortless-open-worlds:LateSupplier effortless-open-worlds:dueAt effortless-open-worlds:hasArrived effortless-open-worlds:secondsLate effortless-open-worlds:minutesLate effortless-open-worlds:hasPassedDue effortless-open-worlds:dueSoonMinutes effortless-open-worlds:isNearDue effortless-open-worlds:wasCalled effortless-open-worlds:DueSoon effortless-open-worlds:Departed effortless-open-worlds:AtRiskDish effortless-open-worlds:WorriedCook effortless-open-worlds:WarnedDish effortless-open-worlds:WarnedCook effortless-open-worlds:wasAsked effortless-open-worlds:bornIn effortless-open-worlds:ViewTerms-isAncestorOf effortless-open-worlds:ViewTerms-isGrandparentOf effortless-open-worlds:livesIn effortless-open-worlds:Flat effortless-open-worlds:RetirementHome effortless-open-worlds:isVisiting effortless-open-worlds:visitingFrom effortless-open-worlds:visitingUntil effortless-open-worlds:isOpenNow effortless-open-worlds:oldestAncestorBornIn effortless-open-worlds:Capitol effortless-open-worlds:pollsCloseAt effortless-open-worlds:pollsAreClosed effortless-open-worlds:secondsToClose effortless-open-worlds:CouncilMember effortless-open-worlds:ViewTerms-Mayor effortless-open-worlds:sitsFor effortless-open-worlds:hasCouncillor effortless-open-worlds:Ward effortless-open-worlds:Candidate effortless-open-worlds:votesFor effortless-open-worlds:isVotedForBy effortless-open-worlds:voteCount effortless-open-worlds:runsAt effortless-open-worlds:hasRunner effortless-open-worlds:mostVotes effortless-open-worlds:hasTheMost effortless-open-worlds:leaderMark effortless-open-worlds:leaderCount effortless-open-worlds:isLeading effortless-open-worlds:isTied effortless-open-worlds:isWinner effortless-open-worlds:LeadingCandidate effortless-open-worlds:TiedCandidate effortless-open-worlds:ElectedCandidate effortless-open-worlds:hasLost effortless-open-worlds:isInRunoff effortless-open-worlds:LostCandidate effortless-open-worlds:Resident effortless-open-worlds:livesInWard effortless-open-worlds:isRepresentedBy effortless-open-worlds:Regulation effortless-open-worlds:Business effortless-open-worlds:isInWard effortless-open-worlds:appliesIn effortless-open-worlds:isSubjectTo effortless-open-worlds:takesEffectAt effortless-open-worlds:RegulationInForce effortless-open-worlds:hasRuleText effortless-open-worlds:isChampionedBy effortless-open-worlds:PassedRegulation effortless-open-worlds:FailedRegulation effortless-open-worlds:champions effortless-open-worlds:hasRegulation effortless-open-worlds:secondsToForce effortless-open-worlds:isDue effortless-open-worlds:ViewTerms-Pizza effortless-open-worlds:hasTopping effortless-open-worlds:PizzaTopping effortless-open-worlds:SauceTopping effortless-open-worlds:spreadsAs effortless-open-worlds:menuPrice effortless-open-worlds:hasBase effortless-open-worlds:PizzaBase effortless-open-worlds:ThinAndCrispyBase effortless-open-worlds:DeepPanBase effortless-open-worlds:isBaseOf effortless-open-worlds:VegetarianPizza effortless-open-worlds:NonVegetarianPizza effortless-open-worlds:VegetarianTopping effortless-open-worlds:price effortless-open-worlds:isToppingOf effortless-open-worlds:CheesyPizza effortless-open-worlds:MeatyPizza effortless-open-worlds:SpicyPizza effortless-open-worlds:InterestingPizza effortless-open-worlds:RealItalianPizza effortless-open-worlds:hasSpiciness effortless-open-worlds:Spiciness effortless-open-worlds:heat effortless-open-worlds:SpicyTopping effortless-open-worlds:hasCountryOfOrigin effortless-open-worlds:Country effortless-open-worlds:wentInAt effortless-open-worlds:bakeMinutes effortless-open-worlds:readyAt effortless-open-worlds:secondsToReady effortless-open-worlds:PizzaInTheOven effortless-open-worlds:BakedPizza effortless-open-worlds:isBaking effortless-open-worlds:isBaked effortless-open-worlds:hasIngredient effortless-open-worlds:isIngredientOf effortless-open-worlds:ViewTerms-IceCream effortless-open-worlds:RoccosPizza effortless-open-worlds:crustEdge effortless-open-worlds:isFor effortless-open-worlds:Guest effortless-open-worlds:VegetarianGuest effortless-open-worlds:WrongForItsGuest effortless-open-worlds:OnTimePizza effortless-open-worlds:LatePizza effortless-open-worlds:mustGoInBy effortless-open-worlds:secondsPastStart effortless-open-worlds:PastItsStart effortless-open-worlds:TooLatePizza effortless-open-worlds:isReadyOnTime effortless-open-worlds:isReadyLate effortless-open-worlds:hasMissedItsStart effortless-open-worlds:Oven effortless-open-worlds:bakes effortless-open-worlds:holds effortless-open-worlds:piesBaking effortless-open-worlds:FullOven effortless-open-worlds:PreparingPizza effortless-open-worlds:DeliveredPizza effortless-open-worlds:BakingOrBaked effortless-open-worlds:NotDeliveredYet effortless-open-worlds:deliveredAt effortless-open-worlds:secondsSinceIn effortless-open-worlds:secondsSinceReady effortless-open-worlds:secondsSinceDelivered effortless-open-worlds:bakedNowIfInAt effortless-open-worlds:Mentor effortless-open-worlds:HelpCall effortless-open-worlds:hasExpertise effortless-open-worlds:hasExpert effortless-open-worlds:matchesMentor effortless-open-worlds:pickedBy effortless-open-worlds:forfeitedBy effortless-open-worlds:resolvedBy effortless-open-worlds:atDesk effortless-open-worlds:requestedAt ) .
+
+effortless-open-worlds:ViewUses
+    owl:hasKey ( erb:key ) .
 
 effortless-open-worlds:Vocabularies
     owl:hasKey ( erb:key ) .
@@ -40993,7 +41003,7 @@ effortless-open-worlds:line-add-hint a owl:NamedIndividual , effortless-open-wor
 effortless-open-worlds:line-add-title a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "line-add-title" ;
     effortless-open-worlds:pageTextId "line-add-title" ;
-    effortless-open-worlds:text "Views this world does not show yet" .
+    effortless-open-worlds:text "Add a view to this world" .
 
 effortless-open-worlds:line-add-none a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "line-add-none" ;
@@ -42789,6 +42799,61 @@ effortless-open-worlds:grow-nothing a owl:NamedIndividual , effortless-open-worl
     erb:key "grow-nothing" ;
     effortless-open-worlds:pageTextId "grow-nothing" ;
     effortless-open-worlds:text "{world} has nothing this world lacks." .
+
+effortless-open-worlds:view-pick-search a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
+    erb:key "view-pick-search" ;
+    effortless-open-worlds:pageTextId "view-pick-search" ;
+    effortless-open-worlds:text "Search the views: rail, table, family" .
+
+effortless-open-worlds:view-pick-all a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
+    erb:key "view-pick-all" ;
+    effortless-open-worlds:pageTextId "view-pick-all" ;
+    effortless-open-worlds:text "All" .
+
+effortless-open-worlds:view-pick-recent a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
+    erb:key "view-pick-recent" ;
+    effortless-open-worlds:pageTextId "view-pick-recent" ;
+    effortless-open-worlds:text "Recently used" .
+
+effortless-open-worlds:view-pick-groups a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
+    erb:key "view-pick-groups" ;
+    effortless-open-worlds:pageTextId "view-pick-groups" ;
+    effortless-open-worlds:text "Kinds of view" .
+
+effortless-open-worlds:view-pick-here a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
+    erb:key "view-pick-here" ;
+    effortless-open-worlds:pageTextId "view-pick-here" ;
+    effortless-open-worlds:text "Already in this world" .
+
+effortless-open-worlds:view-pick-shown a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
+    erb:key "view-pick-shown" ;
+    effortless-open-worlds:pageTextId "view-pick-shown" ;
+    effortless-open-worlds:text "In this world" .
+
+effortless-open-worlds:view-pick-other a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
+    erb:key "view-pick-other" ;
+    effortless-open-worlds:pageTextId "view-pick-other" ;
+    effortless-open-worlds:text "Other views" .
+
+effortless-open-worlds:view-pick-add a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
+    erb:key "view-pick-add" ;
+    effortless-open-worlds:pageTextId "view-pick-add" ;
+    effortless-open-worlds:text "Add {view} to this world" .
+
+effortless-open-worlds:view-pick-go a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
+    erb:key "view-pick-go" ;
+    effortless-open-worlds:pageTextId "view-pick-go" ;
+    effortless-open-worlds:text "Go to {view}" .
+
+effortless-open-worlds:view-pick-nothing a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
+    erb:key "view-pick-nothing" ;
+    effortless-open-worlds:pageTextId "view-pick-nothing" ;
+    effortless-open-worlds:text "No view by that word" .
+
+effortless-open-worlds:view-pick-cancel a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
+    erb:key "view-pick-cancel" ;
+    effortless-open-worlds:pageTextId "view-pick-cancel" ;
+    effortless-open-worlds:text "Cancel" .
 
 # === Individuals: PickGroups ===
 
@@ -76993,6 +77058,46 @@ effortless-open-worlds:fair-board-post-title a owl:NamedIndividual , effortless-
     effortless-open-worlds:worldTextId "fair-board-post-title" ;
     effortless-open-worlds:text "{ride}: the height board in force now. − and + put up a new one from now; the turns already checked keep theirs." .
 
+effortless-open-worlds:fair-board-none-now a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-none-now" ;
+    effortless-open-worlds:worldTextId "fair-board-none-now" ;
+    effortless-open-worlds:text "No limit now" .
+
+effortless-open-worlds:fair-board-none-now-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-none-now-title" ;
+    effortless-open-worlds:worldTextId "fair-board-none-now-title" ;
+    effortless-open-worlds:text "{ride}: none of its height boards is in force now, so it has no height limit. {boards}. − and + put up a new board from now." .
+
+effortless-open-worlds:fair-board-no-from a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-no-from" ;
+    effortless-open-worlds:worldTextId "fair-board-no-from" ;
+    effortless-open-worlds:text "nobody has said from when" .
+
+effortless-open-worlds:fair-board-unread a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-unread" ;
+    effortless-open-worlds:worldTextId "fair-board-unread" ;
+    effortless-open-worlds:text "Limit not read yet" .
+
+effortless-open-worlds:fair-board-unread-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-unread-title" ;
+    effortless-open-worlds:worldTextId "fair-board-unread-title" ;
+    effortless-open-worlds:text "{ride} has a height board, and this world has no kind of fact that reads the limit from it. − and + take it in, then put up a new board from now." .
+
+effortless-open-worlds:fair-board-nothing-to-step a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-nothing-to-step" ;
+    effortless-open-worlds:worldTextId "fair-board-nothing-to-step" ;
+    effortless-open-worlds:text "{ride}: no height board says a minimum to start from. State one on a board's card, and − and + change it." .
+
+effortless-open-worlds:fair-board-lowest a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-lowest" ;
+    effortless-open-worlds:worldTextId "fair-board-lowest" ;
+    effortless-open-worlds:text "{ride}: the minimum is 0 cm, and it goes no lower." .
+
+effortless-open-worlds:fair-ride-seconds-none-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "fair-ride-seconds-none-title" ;
+    effortless-open-worlds:worldTextId "fair-ride-seconds-none-title" ;
+    effortless-open-worlds:text "{ride}: nobody has said how long a ride lasts, so a ride ends the moment it begins. + makes it {n} seconds." .
+
 effortless-open-worlds:fair-countdown-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "fair-countdown-title" ;
     effortless-open-worlds:worldTextId "fair-countdown-title" ;
@@ -79862,6 +79967,31 @@ effortless-open-worlds:terms-under-about a owl:NamedIndividual , effortless-open
     erb:key "terms-under-about" ;
     effortless-open-worlds:worldTextId "terms-under-about" ;
     effortless-open-worlds:text "Press + to put one into this world. Discuss can do it for you too." .
+
+effortless-open-worlds:under-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "under-title" ;
+    effortless-open-worlds:worldTextId "under-title" ;
+    effortless-open-worlds:text "What is in this world, and what {view} can draw" .
+
+effortless-open-worlds:under-title-world a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "under-title-world" ;
+    effortless-open-worlds:worldTextId "under-title-world" ;
+    effortless-open-worlds:text "What is in this world" .
+
+effortless-open-worlds:under-about a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "under-about" ;
+    effortless-open-worlds:worldTextId "under-about" ;
+    effortless-open-worlds:text "Drag this bar up or down to size the list. Press it to fold the list away or bring it back." .
+
+effortless-open-worlds:under-fold a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "under-fold" ;
+    effortless-open-worlds:worldTextId "under-fold" ;
+    effortless-open-worlds:text "Fold the list away" .
+
+effortless-open-worlds:under-unfold a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "under-unfold" ;
+    effortless-open-worlds:worldTextId "under-unfold" ;
+    effortless-open-worlds:text "Bring the list back" .
 
 effortless-open-worlds:terms-several a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "terms-several" ;

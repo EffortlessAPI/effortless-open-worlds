@@ -3059,6 +3059,50 @@ export function loadPictureUsesRows(file: string): PictureUsesRow[] {
 }
 
 // =============================================================================
+// VIEWUSES TABLE
+// The views that have been used from the view picker (the + after the tabs), across the whole app: how many times each, and when last, so the picker offers the ones used last first. The app's own state, in its own database, and about no world, as PictureUses is of the pictures: the rulebook file holds no rows, and a build's reset of the database keeps them (effortless.json, keepAcrossDatabaseReset).
+// =============================================================================
+
+/** A row in the ViewUses table. */
+export interface ViewUsesRow {
+  /** The view that was used: a visualizer of the platform's catalog, by its id. */
+  view_use_id: string;
+  /** How many times it has been added to a world, or gone to, from the picker. */
+  uses: number;
+  /** When it was used last. */
+  last_used_at: string;
+  /** Order 1. The view, by its id. */
+  name: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const viewUsesFieldTypes: Record<string, FieldType> = {
+  view_use_id: "string",
+  uses: "int",
+  last_used_at: "string",
+  name: "*string",
+};
+
+/** Computes the Name calculated field.
+ *  Order 1. The view, by its id.
+ *  Formula: ={{ViewUseId}} */
+export function calcViewUsesName(tc: ViewUsesRow): string | null {
+  return toStringPtr(vStrPlain(tc.view_use_id));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeViewUses(tc: ViewUsesRow): ViewUsesRow {
+  // Level 1
+  calcGuard(tc, viewUsesFieldTypes, "name", () => { tc.name = calcViewUsesName(tc); });
+  return tc;
+}
+
+/** Reads ViewUses rows from a JSON array file. */
+export function loadViewUsesRows(file: string): ViewUsesRow[] {
+  return loadRows(file, { fields: viewUsesFieldTypes }) as unknown as ViewUsesRow[];
+}
+
+// =============================================================================
 // WORLDTEMPLATES TABLE
 // The worlds this platform ships with: each is a world file of the worlds folder (worlds/README.md says what a world file is), offered at home when a world is added. A world is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other world file can be dropped onto the home page.
 // =============================================================================
@@ -4361,7 +4405,7 @@ export function loadWorldsRows(file: string): WorldsRow[] {
 }
 
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 100;
+export const calculatedFieldCount = 101;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
@@ -4710,7 +4754,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["layout_slot_id"], run: (tc: any) => calcGuard(tc, layoutSlotsFieldTypes, "name", () => { tc.name = calcLayoutSlotsName(tc as LayoutSlotsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "PageTexts", file: "page_texts", rulebookRows: 757, fields: pageTextsFieldTypes,
+  { name: "PageTexts", file: "page_texts", rulebookRows: 768, fields: pageTextsFieldTypes,
     columns: { page_text_id: "PageTextId", text: "Text", name: "Name" },
     stored: ["page_text_id", "text"],
     compute: (row: any) => computePageTexts(row as PageTextsRow),
@@ -4718,7 +4762,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["page_text_id"], run: (tc: any) => calcGuard(tc, pageTextsFieldTypes, "name", () => { tc.name = calcPageTextsName(tc as PageTextsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "WorldTexts", file: "world_texts", rulebookRows: 1270, fields: worldTextsFieldTypes,
+  { name: "WorldTexts", file: "world_texts", rulebookRows: 1283, fields: worldTextsFieldTypes,
     columns: { world_text_id: "WorldTextId", text: "Text", name: "Name" },
     stored: ["world_text_id", "text"],
     compute: (row: any) => computeWorldTexts(row as WorldTextsRow),
@@ -4788,6 +4832,14 @@ export const erbTables: TableSpec[] = [
     compute: (row: any) => computePictureUses(row as PictureUsesRow),
     calcs: [
       { field: "name", deps: ["picture_use_id"], run: (tc: any) => calcGuard(tc, pictureUsesFieldTypes, "name", () => { tc.name = calcPictureUsesName(tc as PictureUsesRow); }) },],
+    lookups: [],
+    aggregations: [] },
+  { name: "ViewUses", file: "view_uses", rulebookRows: 0, fields: viewUsesFieldTypes,
+    columns: { view_use_id: "ViewUseId", uses: "Uses", last_used_at: "LastUsedAt", name: "Name" },
+    stored: ["view_use_id", "uses", "last_used_at"],
+    compute: (row: any) => computeViewUses(row as ViewUsesRow),
+    calcs: [
+      { field: "name", deps: ["view_use_id"], run: (tc: any) => calcGuard(tc, viewUsesFieldTypes, "name", () => { tc.name = calcViewUsesName(tc as ViewUsesRow); }) },],
     lookups: [],
     aggregations: [] },
   { name: "WorldTemplates", file: "world_templates", rulebookRows: 23, fields: worldTemplatesFieldTypes,

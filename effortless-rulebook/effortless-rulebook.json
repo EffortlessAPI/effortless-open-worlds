@@ -6580,7 +6580,7 @@
       { "PageTextId": "line-views-label", "Text": "The views of this world:", "Name": "line-views-label" },
       { "PageTextId": "line-add", "Text": "Add a view", "Name": "line-add" },
       { "PageTextId": "line-add-hint", "Text": "Add a view to this world: every visualizer of the platform's catalog this world does not show yet", "Name": "line-add-hint" },
-      { "PageTextId": "line-add-title", "Text": "Views this world does not show yet", "Name": "line-add-title" },
+      { "PageTextId": "line-add-title", "Text": "Add a view to this world", "Name": "line-add-title" },
       { "PageTextId": "line-add-none", "Text": "This world shows every visualizer of the catalog.", "Name": "line-add-none" },
       { "PageTextId": "line-add-reads", "Text": "reads {reads}; writes {writes}", "Name": "line-add-reads" },
       { "PageTextId": "line-add-unsaid", "Text": "says nothing of what it reads", "Name": "line-add-unsaid" },
@@ -6939,7 +6939,18 @@
       { "PageTextId": "validator-window-open", "Text": "Open it as a view of this world", "Name": "validator-window-open" },
       { "PageTextId": "owl-check-followed", "Text": "Once those links are stated, the {count} facts HermiT drew from them hold here too ({facts}).", "Name": "owl-check-followed" },
       { "PageTextId": "grow-missing", "Text": "This build has no world {world} to grow into.", "Name": "grow-missing" },
-      { "PageTextId": "grow-nothing", "Text": "{world} has nothing this world lacks.", "Name": "grow-nothing" }
+      { "PageTextId": "grow-nothing", "Text": "{world} has nothing this world lacks.", "Name": "grow-nothing" },
+      { "PageTextId": "view-pick-search", "Text": "Search the views: rail, table, family", "Name": "view-pick-search" },
+      { "PageTextId": "view-pick-all", "Text": "All", "Name": "view-pick-all" },
+      { "PageTextId": "view-pick-recent", "Text": "Recently used", "Name": "view-pick-recent" },
+      { "PageTextId": "view-pick-groups", "Text": "Kinds of view", "Name": "view-pick-groups" },
+      { "PageTextId": "view-pick-here", "Text": "Already in this world", "Name": "view-pick-here" },
+      { "PageTextId": "view-pick-shown", "Text": "In this world", "Name": "view-pick-shown" },
+      { "PageTextId": "view-pick-other", "Text": "Other views", "Name": "view-pick-other" },
+      { "PageTextId": "view-pick-add", "Text": "Add {view} to this world", "Name": "view-pick-add" },
+      { "PageTextId": "view-pick-go", "Text": "Go to {view}", "Name": "view-pick-go" },
+      { "PageTextId": "view-pick-nothing", "Text": "No view by that word", "Name": "view-pick-nothing" },
+      { "PageTextId": "view-pick-cancel", "Text": "Cancel", "Name": "view-pick-cancel" }
     ]
   },
   "WorldTexts": {
@@ -9554,6 +9565,16 @@
       { "name": "Uses", "datatype": "integer", "type": "raw", "nullable": false, "Description": "How many times it has been picked." },
       { "name": "LastUsedAt", "datatype": "datetime", "type": "raw", "nullable": false, "Description": "When it was picked last." },
       { "name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The picture, by its id.", "formula": "={{PictureUseId}}" }
+    ],
+    "data": []
+  },
+  "ViewUses": {
+    "Description": "The views that have been used from the view picker (the + after the tabs), across the whole app: how many times each, and when last, so the picker offers the ones used last first. The app's own state, in its own database, and about no world, as PictureUses is of the pictures: the rulebook file holds no rows, and a build's reset of the database keeps them (effortless.json, keepAcrossDatabaseReset).",
+    "schema": [
+      { "name": "ViewUseId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The view that was used: a visualizer of the platform's catalog, by its id." },
+      { "name": "Uses", "datatype": "integer", "type": "raw", "nullable": false, "Description": "How many times it has been added to a world, or gone to, from the picker." },
+      { "name": "LastUsedAt", "datatype": "datetime", "type": "raw", "nullable": false, "Description": "When it was used last." },
+      { "name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The view, by its id.", "formula": "={{ViewUseId}}" }
     ],
     "data": []
   },

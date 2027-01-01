@@ -37705,7 +37705,7 @@ effortless-open-worlds:line-add-hint a effortless-open-worlds:PageTexts ;
 effortless-open-worlds:line-add-title a effortless-open-worlds:PageTexts ;
     erb:key "line-add-title" ;
     effortless-open-worlds:pageTextId "line-add-title" ;
-    effortless-open-worlds:text "Views this world does not show yet" .
+    effortless-open-worlds:text "Add a view to this world" .
 
 effortless-open-worlds:line-add-none a effortless-open-worlds:PageTexts ;
     erb:key "line-add-none" ;
@@ -39501,6 +39501,61 @@ effortless-open-worlds:grow-nothing a effortless-open-worlds:PageTexts ;
     erb:key "grow-nothing" ;
     effortless-open-worlds:pageTextId "grow-nothing" ;
     effortless-open-worlds:text "{world} has nothing this world lacks." .
+
+effortless-open-worlds:view-pick-search a effortless-open-worlds:PageTexts ;
+    erb:key "view-pick-search" ;
+    effortless-open-worlds:pageTextId "view-pick-search" ;
+    effortless-open-worlds:text "Search the views: rail, table, family" .
+
+effortless-open-worlds:view-pick-all a effortless-open-worlds:PageTexts ;
+    erb:key "view-pick-all" ;
+    effortless-open-worlds:pageTextId "view-pick-all" ;
+    effortless-open-worlds:text "All" .
+
+effortless-open-worlds:view-pick-recent a effortless-open-worlds:PageTexts ;
+    erb:key "view-pick-recent" ;
+    effortless-open-worlds:pageTextId "view-pick-recent" ;
+    effortless-open-worlds:text "Recently used" .
+
+effortless-open-worlds:view-pick-groups a effortless-open-worlds:PageTexts ;
+    erb:key "view-pick-groups" ;
+    effortless-open-worlds:pageTextId "view-pick-groups" ;
+    effortless-open-worlds:text "Kinds of view" .
+
+effortless-open-worlds:view-pick-here a effortless-open-worlds:PageTexts ;
+    erb:key "view-pick-here" ;
+    effortless-open-worlds:pageTextId "view-pick-here" ;
+    effortless-open-worlds:text "Already in this world" .
+
+effortless-open-worlds:view-pick-shown a effortless-open-worlds:PageTexts ;
+    erb:key "view-pick-shown" ;
+    effortless-open-worlds:pageTextId "view-pick-shown" ;
+    effortless-open-worlds:text "In this world" .
+
+effortless-open-worlds:view-pick-other a effortless-open-worlds:PageTexts ;
+    erb:key "view-pick-other" ;
+    effortless-open-worlds:pageTextId "view-pick-other" ;
+    effortless-open-worlds:text "Other views" .
+
+effortless-open-worlds:view-pick-add a effortless-open-worlds:PageTexts ;
+    erb:key "view-pick-add" ;
+    effortless-open-worlds:pageTextId "view-pick-add" ;
+    effortless-open-worlds:text "Add {view} to this world" .
+
+effortless-open-worlds:view-pick-go a effortless-open-worlds:PageTexts ;
+    erb:key "view-pick-go" ;
+    effortless-open-worlds:pageTextId "view-pick-go" ;
+    effortless-open-worlds:text "Go to {view}" .
+
+effortless-open-worlds:view-pick-nothing a effortless-open-worlds:PageTexts ;
+    erb:key "view-pick-nothing" ;
+    effortless-open-worlds:pageTextId "view-pick-nothing" ;
+    effortless-open-worlds:text "No view by that word" .
+
+effortless-open-worlds:view-pick-cancel a effortless-open-worlds:PageTexts ;
+    erb:key "view-pick-cancel" ;
+    effortless-open-worlds:pageTextId "view-pick-cancel" ;
+    effortless-open-worlds:text "Cancel" .
 
 # === Individuals: PickGroups ===
 
@@ -73713,6 +73768,46 @@ effortless-open-worlds:fair-board-post-title a effortless-open-worlds:WorldTexts
     effortless-open-worlds:worldTextId "fair-board-post-title" ;
     effortless-open-worlds:text "{ride}: the height board in force now. − and + put up a new one from now; the turns already checked keep theirs." .
 
+effortless-open-worlds:fair-board-none-now a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-none-now" ;
+    effortless-open-worlds:worldTextId "fair-board-none-now" ;
+    effortless-open-worlds:text "No limit now" .
+
+effortless-open-worlds:fair-board-none-now-title a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-none-now-title" ;
+    effortless-open-worlds:worldTextId "fair-board-none-now-title" ;
+    effortless-open-worlds:text "{ride}: none of its height boards is in force now, so it has no height limit. {boards}. − and + put up a new board from now." .
+
+effortless-open-worlds:fair-board-no-from a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-no-from" ;
+    effortless-open-worlds:worldTextId "fair-board-no-from" ;
+    effortless-open-worlds:text "nobody has said from when" .
+
+effortless-open-worlds:fair-board-unread a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-unread" ;
+    effortless-open-worlds:worldTextId "fair-board-unread" ;
+    effortless-open-worlds:text "Limit not read yet" .
+
+effortless-open-worlds:fair-board-unread-title a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-unread-title" ;
+    effortless-open-worlds:worldTextId "fair-board-unread-title" ;
+    effortless-open-worlds:text "{ride} has a height board, and this world has no kind of fact that reads the limit from it. − and + take it in, then put up a new board from now." .
+
+effortless-open-worlds:fair-board-nothing-to-step a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-nothing-to-step" ;
+    effortless-open-worlds:worldTextId "fair-board-nothing-to-step" ;
+    effortless-open-worlds:text "{ride}: no height board says a minimum to start from. State one on a board's card, and − and + change it." .
+
+effortless-open-worlds:fair-board-lowest a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-board-lowest" ;
+    effortless-open-worlds:worldTextId "fair-board-lowest" ;
+    effortless-open-worlds:text "{ride}: the minimum is 0 cm, and it goes no lower." .
+
+effortless-open-worlds:fair-ride-seconds-none-title a effortless-open-worlds:WorldTexts ;
+    erb:key "fair-ride-seconds-none-title" ;
+    effortless-open-worlds:worldTextId "fair-ride-seconds-none-title" ;
+    effortless-open-worlds:text "{ride}: nobody has said how long a ride lasts, so a ride ends the moment it begins. + makes it {n} seconds." .
+
 effortless-open-worlds:fair-countdown-title a effortless-open-worlds:WorldTexts ;
     erb:key "fair-countdown-title" ;
     effortless-open-worlds:worldTextId "fair-countdown-title" ;
@@ -76582,6 +76677,31 @@ effortless-open-worlds:terms-under-about a effortless-open-worlds:WorldTexts ;
     erb:key "terms-under-about" ;
     effortless-open-worlds:worldTextId "terms-under-about" ;
     effortless-open-worlds:text "Press + to put one into this world. Discuss can do it for you too." .
+
+effortless-open-worlds:under-title a effortless-open-worlds:WorldTexts ;
+    erb:key "under-title" ;
+    effortless-open-worlds:worldTextId "under-title" ;
+    effortless-open-worlds:text "What is in this world, and what {view} can draw" .
+
+effortless-open-worlds:under-title-world a effortless-open-worlds:WorldTexts ;
+    erb:key "under-title-world" ;
+    effortless-open-worlds:worldTextId "under-title-world" ;
+    effortless-open-worlds:text "What is in this world" .
+
+effortless-open-worlds:under-about a effortless-open-worlds:WorldTexts ;
+    erb:key "under-about" ;
+    effortless-open-worlds:worldTextId "under-about" ;
+    effortless-open-worlds:text "Drag this bar up or down to size the list. Press it to fold the list away or bring it back." .
+
+effortless-open-worlds:under-fold a effortless-open-worlds:WorldTexts ;
+    erb:key "under-fold" ;
+    effortless-open-worlds:worldTextId "under-fold" ;
+    effortless-open-worlds:text "Fold the list away" .
+
+effortless-open-worlds:under-unfold a effortless-open-worlds:WorldTexts ;
+    erb:key "under-unfold" ;
+    effortless-open-worlds:worldTextId "under-unfold" ;
+    effortless-open-worlds:text "Bring the list back" .
 
 effortless-open-worlds:terms-several a effortless-open-worlds:WorldTexts ;
     erb:key "terms-several" ;

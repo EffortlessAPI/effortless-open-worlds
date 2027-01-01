@@ -29,7 +29,7 @@
     },
     {
       "Name": "keepAcrossDatabaseReset",
-      "Value": "app_users,worlds,rulebook_versions,picture_uses,auth.ml_key=replace"
+      "Value": "app_users,worlds,rulebook_versions,picture_uses,view_uses,auth.ml_key=replace"
     }
   ],
   "ProjectTranspilers": [

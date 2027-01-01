@@ -672,6 +672,16 @@
         "Name": "https://example.org/effortless-open-worlds#name"
       }
     },
+    "ViewUses": {
+      "class": "https://example.org/effortless-open-worlds#ViewUses",
+      "keyField": "ViewUseId",
+      "fields": {
+        "ViewUseId": "https://example.org/effortless-open-worlds#viewUseId",
+        "Uses": "https://example.org/effortless-open-worlds#uses",
+        "LastUsedAt": "https://example.org/effortless-open-worlds#lastUsedAt",
+        "Name": "https://example.org/effortless-open-worlds#name"
+      }
+    },
     "WorldTemplates": {
       "class": "https://example.org/effortless-open-worlds#WorldTemplates",
       "keyField": "WorldTemplateId",
@@ -1046,9 +1056,9 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 185,
+    "derivedFields": 186,
     "fromAbsence": 102,
-    "neverFromAbsence": 83,
+    "neverFromAbsence": 84,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "DisjointChecks",
       "Firings",

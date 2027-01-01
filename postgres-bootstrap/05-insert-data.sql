@@ -18031,7 +18031,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('line-add-hint', 'Add a view to this world: every visualizer of the platform''s catalog this world does not show yet') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('line-add-title', 'Views this world does not show yet') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('line-add-title', 'Add a view to this world') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('line-add-none', 'This world shows every visualizer of the catalog.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -19109,6 +19109,39 @@ VALUES ('grow-missing', 'This build has no world {world} to grow into.') ON CONF
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('grow-nothing', '{world} has nothing this world lacks.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('view-pick-search', 'Search the views: rail, table, family') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('view-pick-all', 'All') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('view-pick-recent', 'Recently used') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('view-pick-groups', 'Kinds of view') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('view-pick-here', 'Already in this world') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('view-pick-shown', 'In this world') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('view-pick-other', 'Other views') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('view-pick-add', 'Add {view} to this world') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('view-pick-go', 'Go to {view}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('view-pick-nothing', 'No view by that word') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('view-pick-cancel', 'Cancel') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 -- ----------------------------------------------------------------------------
 -- WorldTexts: The words of the pages that show the world (the street, the graph beside a stop, the world's panel, the cards): a key and its string. They are apart from PageTexts, the words of her page and of the header, because the two name different things with the same keys.
@@ -21166,6 +21199,30 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('fair-board-post-title', '{ride}: the height board in force now. − and + put up a new one from now; the turns already checked keep theirs.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-none-now', 'No limit now') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-none-now-title', '{ride}: none of its height boards is in force now, so it has no height limit. {boards}. − and + put up a new board from now.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-no-from', 'nobody has said from when') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-unread', 'Limit not read yet') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-unread-title', '{ride} has a height board, and this world has no kind of fact that reads the limit from it. − and + take it in, then put up a new board from now.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-nothing-to-step', '{ride}: no height board says a minimum to start from. State one on a board''s card, and − and + change it.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-lowest', '{ride}: the minimum is 0 cm, and it goes no lower.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-ride-seconds-none-title', '{ride}: nobody has said how long a ride lasts, so a ride ends the moment it begins. + makes it {n} seconds.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
 VALUES ('fair-countdown-title', '{person} is riding {ride}: {n} s to go') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
@@ -22886,6 +22943,21 @@ VALUES ('terms-under-title', 'What {view} can draw') ON CONFLICT (world_text_id)
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('terms-under-about', 'Press + to put one into this world. Discuss can do it for you too.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('under-title', 'What is in this world, and what {view} can draw') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('under-title-world', 'What is in this world') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('under-about', 'Drag this bar up or down to size the list. Press it to fold the list away or bring it back.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('under-fold', 'Fold the list away') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('under-unfold', 'Bring the list back') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('terms-several', 'Add several at once') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;

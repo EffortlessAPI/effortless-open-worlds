@@ -9,7 +9,7 @@ description: 'Jessica Talisman''s ontology explainer, as a rulebook: the page''s
 annotations:
   erb:schema: https://example.com/cmcc-schema/v1
   erb:json: '{"_meta": {"erb": {"modules": {"schema": {"enabled": true}, "security": {"identity": "jwt", "enabled": true}, "delivery": {"enabled": true}}}}}'
-  erb:keys: $schema Name Description __meta__ Graphs Rules FiringKinds Things Portraits PortraitAliases Properties PropertyAxioms ClassDefinitions PickGroups PickLinks Statements Firings DisjointChecks Vocabularies VocabularyLinks CompetencyQuestions Scenarios ScenarioFactChanges ScenarioRuleSettings ScenarioPicks ScenarioDepartures NodeLayouts LayoutSlots PageTexts WorldTexts Engines RulebookTools Stops StreetFeatureGroups StreetFeatures ViewTerms Pictures PictureUses WorldTemplates RulebookVersions RulebookEdits ERBTables ERBFields ERBRoles ERBUsers ERBRoleTablePermissions ERBRoleFieldPermissions ERBContextVariables ERBPackages ERBEpics ERBFeatures ERBEffortClasses ERBDeliveryDisciplines ERBBuildPhases ERBUserStories ERBAcceptanceCriteria ERBProposalSections ERBStatusSnapshots ERBStoryDependencies ERBProposalLines ERBDiscountTiers _meta AppUsers AppRoles ERBCustomizations Worlds
+  erb:keys: $schema Name Description __meta__ Graphs Rules FiringKinds Things Portraits PortraitAliases Properties PropertyAxioms ClassDefinitions PickGroups PickLinks Statements Firings DisjointChecks Vocabularies VocabularyLinks CompetencyQuestions Scenarios ScenarioFactChanges ScenarioRuleSettings ScenarioPicks ScenarioDepartures NodeLayouts LayoutSlots PageTexts WorldTexts Engines RulebookTools Stops StreetFeatureGroups StreetFeatures ViewTerms Pictures PictureUses ViewUses WorldTemplates RulebookVersions RulebookEdits ERBTables ERBFields ERBRoles ERBUsers ERBRoleTablePermissions ERBRoleFieldPermissions ERBContextVariables ERBPackages ERBEpics ERBFeatures ERBEffortClasses ERBDeliveryDisciplines ERBBuildPhases ERBUserStories ERBAcceptanceCriteria ERBProposalSections ERBStatusSnapshots ERBStoryDependencies ERBProposalLines ERBDiscountTiers _meta AppUsers AppRoles ERBCustomizations Worlds
 prefixes:
   linkml: https://w3id.org/linkml/
   towns: https://effortlessapi.github.io/effortless-open-worlds/ns/towns#
@@ -163,6 +163,10 @@ classes:
         inlined_as_list: true
       PictureUses:
         range: PictureUses
+        multivalued: true
+        inlined_as_list: true
+      ViewUses:
+        range: ViewUses
         multivalued: true
         inlined_as_list: true
       WorldTemplates:
@@ -2574,6 +2578,28 @@ classes:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: ={{PictureUseId}}
+  ViewUses:
+    description: 'The views that have been used from the view picker (the + after the tabs), across the whole app: how many times each, and when last, so the picker offers the ones used last first. The app''s own state, in its own database, and about no world, as PictureUses is of the pictures: the rulebook file holds no rows, and a build''s reset of the database keeps them (effortless.json, keepAcrossDatabaseReset).'
+    attributes:
+      ViewUseId:
+        description: 'The view that was used: a visualizer of the platform''s catalog, by its id.'
+        range: string
+        identifier: true
+      Uses:
+        description: How many times it has been added to a world, or gone to, from the picker.
+        range: integer
+        required: true
+      LastUsedAt:
+        description: When it was used last.
+        range: datetime
+        required: true
+      Name:
+        description: Order 1. The view, by its id.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{ViewUseId}}
   WorldTemplates:
     description: 'The worlds this platform ships with: each is a world file of the worlds folder (worlds/README.md says what a world file is), offered at home when a world is added. A world is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other world file can be dropped onto the home page.'
     attributes:

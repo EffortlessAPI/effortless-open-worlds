@@ -6581,7 +6581,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       { "PageTextId": "line-views-label", "Text": "The views of this world:", "Name": "line-views-label" },
       { "PageTextId": "line-add", "Text": "Add a view", "Name": "line-add" },
       { "PageTextId": "line-add-hint", "Text": "Add a view to this world: every visualizer of the platform's catalog this world does not show yet", "Name": "line-add-hint" },
-      { "PageTextId": "line-add-title", "Text": "Views this world does not show yet", "Name": "line-add-title" },
+      { "PageTextId": "line-add-title", "Text": "Add a view to this world", "Name": "line-add-title" },
       { "PageTextId": "line-add-none", "Text": "This world shows every visualizer of the catalog.", "Name": "line-add-none" },
       { "PageTextId": "line-add-reads", "Text": "reads {reads}; writes {writes}", "Name": "line-add-reads" },
       { "PageTextId": "line-add-unsaid", "Text": "says nothing of what it reads", "Name": "line-add-unsaid" },
@@ -6940,7 +6940,18 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       { "PageTextId": "validator-window-open", "Text": "Open it as a view of this world", "Name": "validator-window-open" },
       { "PageTextId": "owl-check-followed", "Text": "Once those links are stated, the {count} facts HermiT drew from them hold here too ({facts}).", "Name": "owl-check-followed" },
       { "PageTextId": "grow-missing", "Text": "This build has no world {world} to grow into.", "Name": "grow-missing" },
-      { "PageTextId": "grow-nothing", "Text": "{world} has nothing this world lacks.", "Name": "grow-nothing" }
+      { "PageTextId": "grow-nothing", "Text": "{world} has nothing this world lacks.", "Name": "grow-nothing" },
+      { "PageTextId": "view-pick-search", "Text": "Search the views: rail, table, family", "Name": "view-pick-search" },
+      { "PageTextId": "view-pick-all", "Text": "All", "Name": "view-pick-all" },
+      { "PageTextId": "view-pick-recent", "Text": "Recently used", "Name": "view-pick-recent" },
+      { "PageTextId": "view-pick-groups", "Text": "Kinds of view", "Name": "view-pick-groups" },
+      { "PageTextId": "view-pick-here", "Text": "Already in this world", "Name": "view-pick-here" },
+      { "PageTextId": "view-pick-shown", "Text": "In this world", "Name": "view-pick-shown" },
+      { "PageTextId": "view-pick-other", "Text": "Other views", "Name": "view-pick-other" },
+      { "PageTextId": "view-pick-add", "Text": "Add {view} to this world", "Name": "view-pick-add" },
+      { "PageTextId": "view-pick-go", "Text": "Go to {view}", "Name": "view-pick-go" },
+      { "PageTextId": "view-pick-nothing", "Text": "No view by that word", "Name": "view-pick-nothing" },
+      { "PageTextId": "view-pick-cancel", "Text": "Cancel", "Name": "view-pick-cancel" }
     ]
   },
   "WorldTexts": {
@@ -7635,6 +7646,14 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       { "WorldTextId": "fair-board-lower", "Text": "Lower the minimum by {n} cm, from now: a new height board; every turn already checked keeps the board it was checked against", "Name": "fair-board-lower" },
       { "WorldTextId": "fair-board-raise", "Text": "Raise the minimum by {n} cm, from now: a new height board; every turn already checked keeps the board it was checked against", "Name": "fair-board-raise" },
       { "WorldTextId": "fair-board-post-title", "Text": "{ride}: the height board in force now. − and + put up a new one from now; the turns already checked keep theirs.", "Name": "fair-board-post-title" },
+      { "WorldTextId": "fair-board-none-now", "Text": "No limit now", "Name": "fair-board-none-now" },
+      { "WorldTextId": "fair-board-none-now-title", "Text": "{ride}: none of its height boards is in force now, so it has no height limit. {boards}. − and + put up a new board from now.", "Name": "fair-board-none-now-title" },
+      { "WorldTextId": "fair-board-no-from", "Text": "nobody has said from when", "Name": "fair-board-no-from" },
+      { "WorldTextId": "fair-board-unread", "Text": "Limit not read yet", "Name": "fair-board-unread" },
+      { "WorldTextId": "fair-board-unread-title", "Text": "{ride} has a height board, and this world has no kind of fact that reads the limit from it. − and + take it in, then put up a new board from now.", "Name": "fair-board-unread-title" },
+      { "WorldTextId": "fair-board-nothing-to-step", "Text": "{ride}: no height board says a minimum to start from. State one on a board's card, and − and + change it.", "Name": "fair-board-nothing-to-step" },
+      { "WorldTextId": "fair-board-lowest", "Text": "{ride}: the minimum is 0 cm, and it goes no lower.", "Name": "fair-board-lowest" },
+      { "WorldTextId": "fair-ride-seconds-none-title", "Text": "{ride}: nobody has said how long a ride lasts, so a ride ends the moment it begins. + makes it {n} seconds.", "Name": "fair-ride-seconds-none-title" },
       { "WorldTextId": "fair-countdown-title", "Text": "{person} is riding {ride}: {n} s to go", "Name": "fair-countdown-title" },
       { "WorldTextId": "fair-rode", "Text": "Rode {ride} ✓", "Name": "fair-rode" },
       { "WorldTextId": "fair-ridden", "Text": "Has ridden", "Name": "fair-ridden" },
@@ -8209,6 +8228,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       { "WorldTextId": "terms-kind-defined", "Text": "Classes the world works out", "Name": "terms-kind-defined" },
       { "WorldTextId": "terms-under-title", "Text": "What {view} can draw", "Name": "terms-under-title" },
       { "WorldTextId": "terms-under-about", "Text": "Press + to put one into this world. Discuss can do it for you too.", "Name": "terms-under-about" },
+      { "WorldTextId": "under-title", "Text": "What is in this world, and what {view} can draw", "Name": "under-title" },
+      { "WorldTextId": "under-title-world", "Text": "What is in this world", "Name": "under-title-world" },
+      { "WorldTextId": "under-about", "Text": "Drag this bar up or down to size the list. Press it to fold the list away or bring it back.", "Name": "under-about" },
+      { "WorldTextId": "under-fold", "Text": "Fold the list away", "Name": "under-fold" },
+      { "WorldTextId": "under-unfold", "Text": "Bring the list back", "Name": "under-unfold" },
       { "WorldTextId": "terms-several", "Text": "Add several at once", "Name": "terms-several" },
       { "WorldTextId": "terms-ask", "Text": "Ask Discuss", "Name": "terms-ask" },
       { "WorldTextId": "terms-ask-draft", "Text": "Set up a small example for {view}, using what it can draw.", "Name": "terms-ask-draft" },
@@ -9542,6 +9566,16 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       { "name": "Uses", "datatype": "integer", "type": "raw", "nullable": false, "Description": "How many times it has been picked." },
       { "name": "LastUsedAt", "datatype": "datetime", "type": "raw", "nullable": false, "Description": "When it was picked last." },
       { "name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The picture, by its id.", "formula": "={{PictureUseId}}" }
+    ],
+    "data": []
+  },
+  "ViewUses": {
+    "Description": "The views that have been used from the view picker (the + after the tabs), across the whole app: how many times each, and when last, so the picker offers the ones used last first. The app's own state, in its own database, and about no world, as PictureUses is of the pictures: the rulebook file holds no rows, and a build's reset of the database keeps them (effortless.json, keepAcrossDatabaseReset).",
+    "schema": [
+      { "name": "ViewUseId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The view that was used: a visualizer of the platform's catalog, by its id." },
+      { "name": "Uses", "datatype": "integer", "type": "raw", "nullable": false, "Description": "How many times it has been added to a world, or gone to, from the picker." },
+      { "name": "LastUsedAt", "datatype": "datetime", "type": "raw", "nullable": false, "Description": "When it was used last." },
+      { "name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The view, by its id.", "formula": "={{ViewUseId}}" }
     ],
     "data": []
   },
@@ -15201,6 +15235,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "ViewUses.Name": {
+        "table": "ViewUses",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "A view use's name is the same as its view use ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewUses",
+            "field": "ViewUseId",
+            "label": "view use ID"
+          }
+        ],
+        "structure": null
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -15425,6 +15474,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PictureUses": [
         "A picture use **must** have an uses and a last used at."
       ],
+      "ViewUses": [
+        "A view use **must** have an uses and a last used at."
+      ],
       "WorldTemplates": [
         "A world template **must** have a label; a description; a file; a sort order; and a world type, and record whether it is a default and whether it is a random."
       ],
@@ -15481,6 +15533,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": "view term",
       "Pictures": "picture",
       "PictureUses": "picture use",
+      "ViewUses": "view use",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -20754,6 +20807,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Picture use ID"
       },
+      "ViewUses.Name": {
+        "table": "ViewUses",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "حقل «name» في سجل «view use» يطابق حقل «view use ID» في السجل نفسه.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewUses",
+            "field": "ViewUseId",
+            "label": "view use ID"
+          }
+        ],
+        "structure": null,
+        "plain": "View use ID"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -20984,6 +21053,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PictureUses": [
         "في كل سجل «picture use»، **يجب أن** تُحدّد قيمة حقل «uses» وحقل «last used at»."
       ],
+      "ViewUses": [
+        "في كل سجل «view use»، **يجب أن** تُحدّد قيمة حقل «uses» وحقل «last used at»."
+      ],
       "WorldTemplates": [
         "في كل سجل «world template»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «description»، وحقل «file»، وحقل «sort order»، وحقل «world type»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «default» وما إذا كان مصنّفًا على أنه «random»."
       ],
@@ -21040,6 +21112,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": "view term",
       "Pictures": "picture",
       "PictureUses": "picture use",
+      "ViewUses": "view use",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -26313,6 +26386,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Picture Use ID"
       },
+      "ViewUses.Name": {
+        "table": "ViewUses",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Eine View Use: Name entspricht View Use ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewUses",
+            "field": "ViewUseId",
+            "label": "view use ID"
+          }
+        ],
+        "structure": null,
+        "plain": "View Use ID"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -26543,6 +26632,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PictureUses": [
         "Eine Picture Use **muss** ein Uses und ein Last Used At haben."
       ],
+      "ViewUses": [
+        "Eine View Use **muss** ein Uses und ein Last Used At haben."
+      ],
       "WorldTemplates": [
         "Eine World Template **muss** ein Label; eine Description; eine File; ein Sort Order; und eine World Type haben und erfassen, ob es ist ein Default und ob es ist ein Random."
       ],
@@ -26599,6 +26691,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": "View Term",
       "Pictures": "Picture",
       "PictureUses": "Picture Use",
+      "ViewUses": "View Use",
       "WorldTemplates": "World Template",
       "RulebookVersions": "Rulebook Version",
       "RulebookEdits": "Rulebook Edit",
@@ -31872,6 +31965,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Picture use ID"
       },
+      "ViewUses.Name": {
+        "table": "ViewUses",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un view use: name es igual a view use ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewUses",
+            "field": "ViewUseId",
+            "label": "view use ID"
+          }
+        ],
+        "structure": null,
+        "plain": "View use ID"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -32102,6 +32211,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PictureUses": [
         "Un picture use **debe** tener un uses y un last used at."
       ],
+      "ViewUses": [
+        "Un view use **debe** tener un uses y un last used at."
+      ],
       "WorldTemplates": [
         "Un world template **debe** tener un label; un description; un file; un sort order; y un world type, y registrar si es un default y si es un random."
       ],
@@ -32158,6 +32270,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": "view term",
       "Pictures": "picture",
       "PictureUses": "picture use",
+      "ViewUses": "view use",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -37431,6 +37544,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Picture use ID"
       },
+      "ViewUses.Name": {
+        "table": "ViewUses",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un view use : name est identique à view use ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewUses",
+            "field": "ViewUseId",
+            "label": "view use ID"
+          }
+        ],
+        "structure": null,
+        "plain": "View use ID"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -37661,6 +37790,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PictureUses": [
         "Un picture use **doit** avoir un uses et un last used at."
       ],
+      "ViewUses": [
+        "Un view use **doit** avoir un uses et un last used at."
+      ],
       "WorldTemplates": [
         "Un world template **doit** avoir un label; une description; un file; un sort order; et un world type, et consigner si il est un default et si il est un random."
       ],
@@ -37717,6 +37849,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": "view term",
       "Pictures": "picture",
       "PictureUses": "picture use",
+      "ViewUses": "view use",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -42990,6 +43123,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Picture use ID"
       },
+      "ViewUses.Name": {
+        "table": "ViewUses",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "view use का “name” उसके “view use ID” के समान है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewUses",
+            "field": "ViewUseId",
+            "label": "view use ID"
+          }
+        ],
+        "structure": null,
+        "plain": "View use ID"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -43220,6 +43369,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PictureUses": [
         "picture use को uses और last used at रखना **अनिवार्य** है।"
       ],
+      "ViewUses": [
+        "view use को uses और last used at रखना **अनिवार्य** है।"
+      ],
       "WorldTemplates": [
         "world template को label, description, file, sort order और world type रखना, तथा यह कि वह “default” है या नहीं और यह कि वह “random” है या नहीं दर्ज करना **अनिवार्य** है।"
       ],
@@ -43276,6 +43428,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": "view term",
       "Pictures": "picture",
       "PictureUses": "picture use",
+      "ViewUses": "view use",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -48549,6 +48702,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Picture use ID"
       },
+      "ViewUses.Name": {
+        "table": "ViewUses",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Untuk setiap view use, name sama dengan view use ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewUses",
+            "field": "ViewUseId",
+            "label": "view use ID"
+          }
+        ],
+        "structure": null,
+        "plain": "View use ID"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -48779,6 +48948,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PictureUses": [
         "Setiap picture use **harus** memiliki uses dan last used at."
       ],
+      "ViewUses": [
+        "Setiap view use **harus** memiliki uses dan last used at."
+      ],
       "WorldTemplates": [
         "Setiap world template **harus** memiliki label, description, file, sort order, dan world type, serta menyatakan apakah tergolong “default” dan apakah tergolong “random”."
       ],
@@ -48835,6 +49007,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": "view term",
       "Pictures": "picture",
       "PictureUses": "picture use",
+      "ViewUses": "view use",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -54108,6 +54281,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Picture use ID"
       },
+      "ViewUses.Name": {
+        "table": "ViewUses",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un view use: name è uguale a view use ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewUses",
+            "field": "ViewUseId",
+            "label": "view use ID"
+          }
+        ],
+        "structure": null,
+        "plain": "View use ID"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -54338,6 +54527,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PictureUses": [
         "Un picture use **deve** avere un uses e un last used at."
       ],
+      "ViewUses": [
+        "Un view use **deve** avere un uses e un last used at."
+      ],
       "WorldTemplates": [
         "Un world template **deve** avere un label; un description; un file; un sort order; e un world type, e registrare se è un default e se è un random."
       ],
@@ -54394,6 +54586,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": "view term",
       "Pictures": "picture",
       "PictureUses": "picture use",
+      "ViewUses": "view use",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -59667,6 +59860,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Picture use ID"
       },
+      "ViewUses.Name": {
+        "table": "ViewUses",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "view useの「name」は view use ID と同じです。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewUses",
+            "field": "ViewUseId",
+            "label": "view use ID"
+          }
+        ],
+        "structure": null,
+        "plain": "View use ID"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -59897,6 +60106,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PictureUses": [
         "picture useは usesおよびlast used at を持た**なければなりません**。"
       ],
+      "ViewUses": [
+        "view useは usesおよびlast used at を持た**なければなりません**。"
+      ],
       "WorldTemplates": [
         "world templateは label、description、file、sort order、およびworld type を持た、かつ 「Default」であるかどうかおよび「Random」であるかどうかを記録し**なければなりません**。"
       ],
@@ -59953,6 +60165,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": "view term",
       "Pictures": "picture",
       "PictureUses": "picture use",
+      "ViewUses": "view use",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -65226,6 +65439,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Picture use ID"
       },
+      "ViewUses.Name": {
+        "table": "ViewUses",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "‘view use’ 레코드의 ‘name’ 값은 같은 레코드의 ‘view use ID’ 값과 같습니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewUses",
+            "field": "ViewUseId",
+            "label": "view use ID"
+          }
+        ],
+        "structure": null,
+        "plain": "View use ID"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -65456,6 +65685,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PictureUses": [
         "‘picture use’ 레코드는 ‘uses’ 및 ‘last used at’ 값을 포함**해야 합니다**."
       ],
+      "ViewUses": [
+        "‘view use’ 레코드는 ‘uses’ 및 ‘last used at’ 값을 포함**해야 합니다**."
+      ],
       "WorldTemplates": [
         "‘world template’ 레코드는 ‘label’, ‘description’, ‘file’, ‘sort order’ 및 ‘world type’ 값을 포함하고, 해당 레코드가 ‘default’에 해당하는지 여부 및 해당 레코드가 ‘random’에 해당하는지 여부를 기록**해야 합니다**."
       ],
@@ -65512,6 +65744,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": "view term",
       "Pictures": "picture",
       "PictureUses": "picture use",
+      "ViewUses": "view use",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -70785,6 +71018,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Picture use ID"
       },
+      "ViewUses.Name": {
+        "table": "ViewUses",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Een view use: name is gelijk aan view use ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewUses",
+            "field": "ViewUseId",
+            "label": "view use ID"
+          }
+        ],
+        "structure": null,
+        "plain": "View use ID"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -71015,6 +71264,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PictureUses": [
         "Een picture use **moet** een uses en een last used at hebben."
       ],
+      "ViewUses": [
+        "Een view use **moet** een uses en een last used at hebben."
+      ],
       "WorldTemplates": [
         "Een world template **moet** een label; een description; een file; een sort order; en een world type hebben, en vastleggen of het is een default en of het is een random."
       ],
@@ -71071,6 +71323,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": "view term",
       "Pictures": "picture",
       "PictureUses": "picture use",
+      "ViewUses": "view use",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -76344,6 +76597,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Picture use ID"
       },
+      "ViewUses.Name": {
+        "table": "ViewUses",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Um view use: name é igual a view use ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewUses",
+            "field": "ViewUseId",
+            "label": "view use ID"
+          }
+        ],
+        "structure": null,
+        "plain": "View use ID"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -76574,6 +76843,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PictureUses": [
         "Um picture use **deve** ter um uses e um last used at."
       ],
+      "ViewUses": [
+        "Um view use **deve** ter um uses e um last used at."
+      ],
       "WorldTemplates": [
         "Um world template **deve** ter um label; um description; um file; um sort order; e um world type, e registrar se é um default e se é um random."
       ],
@@ -76630,6 +76902,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": "view term",
       "Pictures": "picture",
       "PictureUses": "picture use",
+      "ViewUses": "view use",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -81903,6 +82176,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Picture use ID"
       },
+      "ViewUses.Name": {
+        "table": "ViewUses",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "View use: «name» совпадает с view use ID.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewUses",
+            "field": "ViewUseId",
+            "label": "view use ID"
+          }
+        ],
+        "structure": null,
+        "plain": "View use ID"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -82133,6 +82422,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PictureUses": [
         "Picture use **обязан** иметь uses и last used at."
       ],
+      "ViewUses": [
+        "View use **обязан** иметь uses и last used at."
+      ],
       "WorldTemplates": [
         "World template **обязан** иметь label; description; file; sort order; и world type, а также фиксировать то, он является «default» ли и то, он является «random» ли."
       ],
@@ -82189,6 +82481,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": "view term",
       "Pictures": "picture",
       "PictureUses": "picture use",
+      "ViewUses": "view use",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -87462,6 +87755,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Picture use ID"
       },
+      "ViewUses.Name": {
+        "table": "ViewUses",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "“view use” kaydının “name” alanı, “view use ID” alanı ile aynı değeri taşır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewUses",
+            "field": "ViewUseId",
+            "label": "view use ID"
+          }
+        ],
+        "structure": null,
+        "plain": "View use ID"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -87692,6 +88001,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PictureUses": [
         "“picture use” kaydı, “uses” alanı ve “last used at” alanı dolu olmak **zorundadır**."
       ],
+      "ViewUses": [
+        "“view use” kaydı, “uses” alanı ve “last used at” alanı dolu olmak **zorundadır**."
+      ],
       "WorldTemplates": [
         "“world template” kaydı, “label” alanı, “description” alanı, “file” alanı, “sort order” alanı ve “world type” alanı dolu olmak, ayrıca “default” olup olmadığı bilgisini ve “random” olup olmadığı bilgisini kaydetmek **zorundadır**."
       ],
@@ -87748,6 +88060,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": "view term",
       "Pictures": "picture",
       "PictureUses": "picture use",
+      "ViewUses": "view use",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -93021,6 +93334,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Picture use ID"
       },
+      "ViewUses.Name": {
+        "table": "ViewUses",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Trường “name” của mỗi view use có cùng giá trị với trường “view use ID” của chính view use đó.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewUses",
+            "field": "ViewUseId",
+            "label": "view use ID"
+          }
+        ],
+        "structure": null,
+        "plain": "View use ID"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -93251,6 +93580,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PictureUses": [
         "Mỗi picture use **phải** có uses và last used at."
       ],
+      "ViewUses": [
+        "Mỗi view use **phải** có uses và last used at."
+      ],
       "WorldTemplates": [
         "Mỗi world template **phải** có label, description, file, sort order và world type, đồng thời được ghi nhận rõ là “default” hay không và là “random” hay không."
       ],
@@ -93307,6 +93639,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": "view term",
       "Pictures": "picture",
       "PictureUses": "picture use",
+      "ViewUses": "view use",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -98580,6 +98913,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Picture use ID"
       },
+      "ViewUses.Name": {
+        "table": "ViewUses",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "view use的“name”与 view use ID 相同。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewUses",
+            "field": "ViewUseId",
+            "label": "view use ID"
+          }
+        ],
+        "structure": null,
+        "plain": "View use ID"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -98810,6 +99159,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "PictureUses": [
         "picture use**必须**具有uses且last used at。"
       ],
+      "ViewUses": [
+        "view use**必须**具有uses且last used at。"
+      ],
       "WorldTemplates": [
         "world template**必须**具有label、description、file、sort order,且world type,并记录其是“Default”与否且其是“Random”与否。"
       ],
@@ -98866,6 +99218,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": "view term",
       "Pictures": "picture",
       "PictureUses": "picture use",
+      "ViewUses": "view use",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -98895,4 +99248,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "f55a81e8c1d6ae90" };
+}, stamp: "a68c52cb0ee8e18a" };

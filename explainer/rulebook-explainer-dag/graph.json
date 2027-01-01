@@ -297643,7 +297643,7 @@
       },
       {
         "PageTextId": "line-add-title",
-        "Text": "Views this world does not show yet",
+        "Text": "Add a view to this world",
         "Name": "line-add-title"
       },
       {
@@ -299440,6 +299440,61 @@
         "PageTextId": "grow-nothing",
         "Text": "{world} has nothing this world lacks.",
         "Name": "grow-nothing"
+      },
+      {
+        "PageTextId": "view-pick-search",
+        "Text": "Search the views: rail, table, family",
+        "Name": "view-pick-search"
+      },
+      {
+        "PageTextId": "view-pick-all",
+        "Text": "All",
+        "Name": "view-pick-all"
+      },
+      {
+        "PageTextId": "view-pick-recent",
+        "Text": "Recently used",
+        "Name": "view-pick-recent"
+      },
+      {
+        "PageTextId": "view-pick-groups",
+        "Text": "Kinds of view",
+        "Name": "view-pick-groups"
+      },
+      {
+        "PageTextId": "view-pick-here",
+        "Text": "Already in this world",
+        "Name": "view-pick-here"
+      },
+      {
+        "PageTextId": "view-pick-shown",
+        "Text": "In this world",
+        "Name": "view-pick-shown"
+      },
+      {
+        "PageTextId": "view-pick-other",
+        "Text": "Other views",
+        "Name": "view-pick-other"
+      },
+      {
+        "PageTextId": "view-pick-add",
+        "Text": "Add {view} to this world",
+        "Name": "view-pick-add"
+      },
+      {
+        "PageTextId": "view-pick-go",
+        "Text": "Go to {view}",
+        "Name": "view-pick-go"
+      },
+      {
+        "PageTextId": "view-pick-nothing",
+        "Text": "No view by that word",
+        "Name": "view-pick-nothing"
+      },
+      {
+        "PageTextId": "view-pick-cancel",
+        "Text": "Cancel",
+        "Name": "view-pick-cancel"
       }
     ]
   },
@@ -302891,6 +302946,46 @@
         "Name": "fair-board-post-title"
       },
       {
+        "WorldTextId": "fair-board-none-now",
+        "Text": "No limit now",
+        "Name": "fair-board-none-now"
+      },
+      {
+        "WorldTextId": "fair-board-none-now-title",
+        "Text": "{ride}: none of its height boards is in force now, so it has no height limit. {boards}. − and + put up a new board from now.",
+        "Name": "fair-board-none-now-title"
+      },
+      {
+        "WorldTextId": "fair-board-no-from",
+        "Text": "nobody has said from when",
+        "Name": "fair-board-no-from"
+      },
+      {
+        "WorldTextId": "fair-board-unread",
+        "Text": "Limit not read yet",
+        "Name": "fair-board-unread"
+      },
+      {
+        "WorldTextId": "fair-board-unread-title",
+        "Text": "{ride} has a height board, and this world has no kind of fact that reads the limit from it. − and + take it in, then put up a new board from now.",
+        "Name": "fair-board-unread-title"
+      },
+      {
+        "WorldTextId": "fair-board-nothing-to-step",
+        "Text": "{ride}: no height board says a minimum to start from. State one on a board's card, and − and + change it.",
+        "Name": "fair-board-nothing-to-step"
+      },
+      {
+        "WorldTextId": "fair-board-lowest",
+        "Text": "{ride}: the minimum is 0 cm, and it goes no lower.",
+        "Name": "fair-board-lowest"
+      },
+      {
+        "WorldTextId": "fair-ride-seconds-none-title",
+        "Text": "{ride}: nobody has said how long a ride lasts, so a ride ends the moment it begins. + makes it {n} seconds.",
+        "Name": "fair-ride-seconds-none-title"
+      },
+      {
         "WorldTextId": "fair-countdown-title",
         "Text": "{person} is riding {ride}: {n} s to go",
         "Name": "fair-countdown-title"
@@ -305759,6 +305854,31 @@
         "WorldTextId": "terms-under-about",
         "Text": "Press + to put one into this world. Discuss can do it for you too.",
         "Name": "terms-under-about"
+      },
+      {
+        "WorldTextId": "under-title",
+        "Text": "What is in this world, and what {view} can draw",
+        "Name": "under-title"
+      },
+      {
+        "WorldTextId": "under-title-world",
+        "Text": "What is in this world",
+        "Name": "under-title-world"
+      },
+      {
+        "WorldTextId": "under-about",
+        "Text": "Drag this bar up or down to size the list. Press it to fold the list away or bring it back.",
+        "Name": "under-about"
+      },
+      {
+        "WorldTextId": "under-fold",
+        "Text": "Fold the list away",
+        "Name": "under-fold"
+      },
+      {
+        "WorldTextId": "under-unfold",
+        "Text": "Bring the list back",
+        "Name": "under-unfold"
       },
       {
         "WorldTextId": "terms-several",
@@ -316193,6 +316313,41 @@
         "nullable": false,
         "Description": "Order 1. The picture, by its id.",
         "formula": "={{PictureUseId}}"
+      }
+    ],
+    "data": []
+  },
+  "ViewUses": {
+    "Description": "The views that have been used from the view picker (the + after the tabs), across the whole app: how many times each, and when last, so the picker offers the ones used last first. The app's own state, in its own database, and about no world, as PictureUses is of the pictures: the rulebook file holds no rows, and a build's reset of the database keeps them (effortless.json, keepAcrossDatabaseReset).",
+    "schema": [
+      {
+        "name": "ViewUseId",
+        "datatype": "string",
+        "type": "raw",
+        "nullable": false,
+        "Description": "The view that was used: a visualizer of the platform's catalog, by its id."
+      },
+      {
+        "name": "Uses",
+        "datatype": "integer",
+        "type": "raw",
+        "nullable": false,
+        "Description": "How many times it has been added to a world, or gone to, from the picker."
+      },
+      {
+        "name": "LastUsedAt",
+        "datatype": "datetime",
+        "type": "raw",
+        "nullable": false,
+        "Description": "When it was used last."
+      },
+      {
+        "name": "Name",
+        "datatype": "string",
+        "type": "calculated",
+        "nullable": false,
+        "Description": "Order 1. The view, by its id.",
+        "formula": "={{ViewUseId}}"
       }
     ],
     "data": []

@@ -561,6 +561,13 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
+| **View Use** | The views that have been used from the view picker (the + after the tabs), across the whole app: how many times each, and when last, so the picker offers the ones used last first. The app's own state, in its own database, and about no world, as PictureUses is of the pictures: the rulebook file holds no rows, and a build's reset of the database keeps them (effortless.json, keepAcrossDatabaseReset). | — |
+| Uses | A defined attribute. | _How many times it has been added to a world, or gone to, from the picker._ |
+| Last Used At | A defined attribute. | _When it was used last._ |
+| Name | The same as its view use ID. | _Order 1. The view, by its id._ |
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
 | **World Template** | The worlds this platform ships with: each is a world file of the worlds folder (worlds/README.md says what a world file is), offered at home when a world is added. A world is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other world file can be dropped onto the home page. | — |
 | Label | A defined attribute. | _The world's name, as home offers it._ |
 | Description | A defined attribute. | _What the world is, in a sentence a person reads before picking it._ |
@@ -973,6 +980,7 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 - A view term **must** have a label and a description.
 - A picture **must** have a label; a kind; a keywords; a portrait; and a sort order.
 - A picture use **must** have an uses and a last used at.
+- A view use **must** have an uses and a last used at.
 - A world template **must** have a label; a description; a file; a sort order; and a world type, and record whether it is a default and whether it is a random.
 - An app user **must** have an email address, and record whether it is active.
 - An ERB customization **must** have a name.
@@ -1168,12 +1176,13 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-177 Name** | A view term's name is the same as its label. |
 | **DR-178 Name** | A picture's name is the same as its label. |
 | **DR-179 Name** | A picture use's name is the same as its picture use ID. |
-| **DR-180 Name** | A world template's name is the same as its label. |
-| **DR-181 Name** | A rulebook version's name is computed as “v”, followed by the number. |
-| **DR-182 Name** | A rulebook edit's name is computed as the table name, followed by a space, followed by the row key. |
-| **DR-183 Name** | An app user's name is the same as its display name. |
-| **DR-184 Name** | An app role's name is the same as its title. |
-| **DR-185 Name** | A world's name is the same as its label. |
+| **DR-180 Name** | A view use's name is the same as its view use ID. |
+| **DR-181 Name** | A world template's name is the same as its label. |
+| **DR-182 Name** | A rulebook version's name is computed as “v”, followed by the number. |
+| **DR-183 Name** | A rulebook edit's name is computed as the table name, followed by a space, followed by the row key. |
+| **DR-184 Name** | An app user's name is the same as its display name. |
+| **DR-185 Name** | An app role's name is the same as its title. |
+| **DR-186 Name** | A world's name is the same as its label. |
 
 ## 5 Traceability to Schema
 
@@ -1361,6 +1370,7 @@ the same logic the rulebook stores, written for a business reader._
 | **ViewTerms.Name** | formula | `Label` |
 | **Pictures.Name** | formula | `Label` |
 | **PictureUses.Name** | formula | `PictureUseId` |
+| **ViewUses.Name** | formula | `ViewUseId` |
 | **WorldTemplates.Name** | formula | `Label` |
 | **RulebookVersions.Name** | formula | `Concat("v", Number)` |
 | **RulebookEdits.Name** | formula | `Concat(TableName, " ", RowKey)` |
