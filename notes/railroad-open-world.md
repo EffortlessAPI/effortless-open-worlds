@@ -13,7 +13,7 @@ Built here:
 - **The Control room** (`app/public/control-room/`), Imogen's list: a split-flap board with the next train out at the top, the reason a train must not go under its name, a lever
   that holds it, and its bridge to press: `control-room.test.mjs`. It reads through the Railway's `plan.js` and the Manager's `kitchen/desk.js`.
 
-Built in the videos repository (series 28, number 12):
+Built in the videos repository (Effortless Ontologies, series 31, number 12: it is not a small world):
 
 - **The script**, settled, is the `Script` of each scene of the film's rulebook. Draft 4 below is where it came from; people now say their own lines.
 - **The voices** are macOS voices for now (owner: "use the robotic voices for right now ... I want to change the voice later, not the script"). A tag in the script
