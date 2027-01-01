@@ -571,6 +571,13 @@ document.addEventListener('click', (e) => {
   const ends = e.target.closest?.('[data-crust]');
   if (ends) { edit(closeOps(ends.dataset.crust, ends.dataset.on === '1')).catch((err) => { console.error(err); say(err.message); }); return; }
   const b = e.target.closest('button');
+  // A click on a thing picks it, and a click on nothing in the picture lets it go (street/scene/pick.js, as in every visualizer; a press that became a
+  // drag is not a click: Drag.justEnded, above). Its pencil and the buttons on it keep their own clicks. Until 2027-01-01 a click here picked nothing.
+  if (!b && !e.target.closest?.('.pencil, #card-pop, #facts-bar, .choose') && main.contains(e.target)) {
+    const el = e.target.closest?.('[data-thing]');
+    if (el && main.contains(el)) Pick.pick(el.dataset.thing); else if (Pick.picked()) Pick.pick(null);
+    return;
+  }
   if (!b || !document.body.contains(b)) return;
   const d = b.dataset, t = T();
   const guardEdit = (ops) => edit(ops).catch((err) => { console.error(err); say(err.message); });

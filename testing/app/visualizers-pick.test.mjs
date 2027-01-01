@@ -4,7 +4,7 @@
 // be true throughout all of the visualizers"). One implementation, app/public/street/scene/pick.js: a click picks a thing and it stays picked (it
 // wears .picked, its links stay drawn), its edit pencil opens its card (the click opens none), a click on nothing lets it go, and the graph beside the
 // stop picks the same one, both ways (erb-select through the stop's page).
-// Run: node --test testing/app/visualizers-pick.test.mjs        (ports 44101-44108, and 43468)
+// Run: node --test testing/app/visualizers-pick.test.mjs        (ports 44101-44110, 44187, and 43468)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -35,6 +35,8 @@ const CASES = [
   { name: 'Family Tree', file: 'linden-family.world.json', page: '/family-tree/', ready: 'window.familyTree?.plan?.() && document.querySelectorAll(".person").length > 0', thing: '.person .ring', api: 'familyTree', port: 44106 },
   { name: 'Family Map', file: 'linden-family.world.json', page: '/family-map/', ready: 'window.familyMap?.plan?.() && document.querySelectorAll(".person").length > 0', thing: '.person[data-thing="Hugo"] .ring', id: 'Hugo', api: 'familyMap', port: 43468 },
   { name: 'Town Hall', file: 'town-hall.world.json', page: '/town-hall/', ready: 'window.townHall?.plan?.() && document.querySelectorAll(".static-thing").length > 0', thing: '.static-thing.business', api: 'townHall', port: 44108 },
+  // (the Pizzeria took a press on a pizza for a drag alone until 2027-01-01, so a click picked nothing: owner, of the Rocco film)
+  { name: 'Pizzeria', file: 'pizza-bites.world.json', page: '/pizzeria/', ready: 'window.pizzeria?.plan() && document.querySelectorAll(".pizza .pie").length > 0', thing: '.pizza[data-thing="PriyasPizza"] .pie', id: 'PriyasPizza', api: 'pizzeria', port: 44187 },
   { name: 'Fair', file: 'family-fair.world.json', page: '/fair/', ready: 'window.fair?.plan() && document.querySelectorAll(".person").length > 0', thing: '.person[data-thing="Nora"] .ring', id: 'Nora', api: 'fair', port: 44105 },
 ];
 
