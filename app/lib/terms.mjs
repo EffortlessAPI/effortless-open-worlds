@@ -11,7 +11,7 @@
 //
 // Nothing here is a second definition of any term, and nothing is kept between two askings: the files are read each time.
 import { taxonomyOf, typesWithATaxonomy } from './taxonomy.mjs';
-import { classOfRow, propertyOfRow, axiomOfRow, definitionOfRow } from './worldfile.mjs';
+import { classOfRow, propertyOfRow, axiomOfRow, axiomId, definitionOfRow } from './worldfile.mjs';
 import { close } from './world-kinds.mjs';
 import { CATALOG_TYPE } from './catalog.mjs';
 
@@ -56,7 +56,7 @@ export function termSources(builtIns) {
       for (const c of p.classes ?? []) s.classes.set(c.id, { row: c, from: p.from });
       for (const x of p.properties ?? []) s.properties.set(x.id, { row: x, from: p.from });
       for (const d of p.definitions ?? []) s.definitions.set(d.ClassDefinitionId, { row: d, from: p.from });       // (a world's own wording of one of its type's wins: it is said last)
-      for (const a of p.axioms ?? []) s.axioms.push({ row: a, from: p.from });
+      for (const a of p.axioms ?? []) s.axioms.push({ row: { ...a, id: a.id ?? axiomId(a) }, from: p.from });       // (a file may leave an axiom's id out: it is what the axiom says)
     }
     return s;
   };
@@ -78,7 +78,9 @@ const kindIn = (source, id) => {
 // Returns { id, kind: class | link | value | defined, label, about, from, parts: { classes, properties, axioms, definitions }, rules: [RuleId] }: `parts` is
 // the term and all it cannot do without (world-kinds.mjs `close`: a kind of fact's domain and range, the other end of its inverse, a chain's parts, what a
 // formula reads, a class's broader classes, what a definition reads), each as a world file says it, in the order the source has them. `beside`: the terms drawn
-// beside it (besideOf): of a fact somebody states, the values among them whose formula reads it come with it, and all they need.
+// beside it (besideOf): of a fact somebody states, the values among them whose formula reads it come with it, and all they need; and of a kind of fact, the
+// broader kinds among them, with the kinds between (the School view draws who is in a house from livesAt, and a home somebody has is read there through the
+// house they keep). `said`: every axiom of the source that names a kind of fact of the cut, for what is said BETWEEN terms (between, below).
 export function definitionOf(id, sources, visualizerId = null, beside = []) {
   const shown = sources.filter((s) => visualizerId && s.views.includes(visualizerId)), bare = sources.filter((s) => !s.views.length && !shown.includes(s));
   const source = [...shown, ...bare, ...sources.filter((s) => !shown.includes(s) && !bare.includes(s))].find((s) => kindIn(s, id));
@@ -93,7 +95,15 @@ export function definitionOf(id, sources, visualizerId = null, beside = []) {
   };
   const reads = (formula) => (String(formula ?? '').match(/[A-Za-z][A-Za-z0-9]*/g) ?? []).includes(id);
   const shownBy = (kind === 'link' || kind === 'value') && !source.properties.get(id).row.formula ? beside.filter((b) => reads(source.properties.get(b)?.row.formula)) : [];
-  const within = { properties: new Set(kind === 'link' || kind === 'value' ? [id, ...shownBy] : []), classes: new Set(kind === 'class' || kind === 'defined' ? [id] : []) };
+  // (the kinds on the way up from it to a broader kind drawn beside it: a broader kind no widget of its own draws is not needed)
+  const readAs = new Set();
+  const up = (p, path) => { for (const { row: a } of source.axioms) if (a.kind === 'subproperty' && a.property === p && a.first !== id && !path.includes(a.first)) {
+    const way = [...path, a.first];
+    if (beside.includes(a.first)) for (const q of way) readAs.add(q);
+    up(a.first, way);
+  } };
+  if (kind === 'link' || kind === 'value') up(id, []);
+  const within = { properties: new Set(kind === 'link' || kind === 'value' ? [id, ...shownBy, ...readAs] : []), classes: new Set(kind === 'class' || kind === 'defined' ? [id] : []) };
   const defined = new Set();
   for (let grew = true; grew;) {
     grew = false;
@@ -122,5 +132,24 @@ export function definitionOf(id, sources, visualizerId = null, beside = []) {
     return !!source.properties.get(pid)?.row.formula || source.axioms.some(({ row: a }) => (a.kind === 'chain' && a.property === pid) || (a.kind === 'subproperty' && a.first === pid) || (a.kind === 'inverse' && a.property === pid && concluded(a.first, seen))); };
   const own = source[kind === 'defined' ? 'definitions' : kind === 'class' ? 'classes' : 'properties'].get(id);
   return { id, kind, label: (kind === 'defined' ? own.row.Label : own.row.label) ?? id, about: kind === 'defined' ? own.row.Meaning ?? null : null, from: own.from, workedOut: kind === 'defined' || ((kind === 'link' || kind === 'value') && concluded(id)),
-    parts: { classes: rows(classes), properties: rows(properties), axioms: rows(axioms), definitions: rows(definitions) }, rules: [...rules] };
+    parts: { classes: rows(classes), properties: rows(properties), axioms: rows(axioms), definitions: rows(definitions) }, rules: [...rules],
+    said: rows(source.axioms.filter(({ row: a }) => [a.property, a.first, a.second].some((p) => p != null && within.properties.has(p)))) };
+}
+
+// What is said BETWEEN terms: a term is cut out of its source alone, so an axiom that names two terms, neither of which needs the other, is in neither cut (a home
+// somebody has is a house they keep; nobody is the spouse of their own child). `definitions`: those of the terms a change brings and of the terms the world has
+// already (definitionOf), whichever came first. An axiom comes when every term it names is in the world after the change (`after(id)`) and one of them at least
+// is new to it or was asked for (`isNew(id)`): what a person took back is not said again because something else is brought. Two classes that share no member
+// are read the same way: `apart(id)`, the classes that any of the definitions keeps apart from it. Returns { axioms, apart }.
+export function between(definitions, { after, isNew }) {
+  const axioms = new Map(), pairs = new Map();
+  const pair = (a, b) => pairs.set(a, (pairs.get(a) ?? new Set()).add(b));
+  for (const d of definitions) {
+    for (const a of d.said) {
+      const names = [a.property, a.first, a.second, a.through, a.from].filter((x) => x != null);
+      if (!axioms.has(a.id) && names.every(after) && names.some(isNew)) axioms.set(a.id, a);
+    }
+    for (const c of d.parts.classes) for (const o of c.disjointWith ?? []) { pair(c.id, o); pair(o, c.id); }
+  }
+  return { axioms: [...axioms.values()], apart: (id) => [...(pairs.get(id) ?? [])] };
 }

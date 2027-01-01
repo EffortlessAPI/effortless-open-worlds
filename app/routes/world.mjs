@@ -12,7 +12,7 @@ import { route, write, takeFiles, worldNow } from '../core/state.mjs';
 import { rowAdd, rowChange } from './admin.mjs';
 import { comesWith, leftBehind } from '../lib/left-behind.mjs';
 import { changeViews, bringPortrait, wearPicture, picturesUsed, builtIns, worldViews } from './views.mjs';
-import { termsOf, termSources, definitionOf, besideOf } from '../lib/terms.mjs';
+import { termsOf, termSources, definitionOf, besideOf, between } from '../lib/terms.mjs';
 import { hiddenInRows } from '../lib/world-kinds.mjs';
 import { createKinds } from '../lib/kinds.mjs';
 
@@ -151,13 +151,13 @@ async function termsNow({ page = null, view = null } = {}) {
 async function bringTerms(ids) {
   if (!Array.isArray(ids) || !ids.length) throw new Error('Say which terms to bring: { op: \'bring\', terms: [<a term\'s id>] }');
   const { views } = await termsNow(), sources = termSources(builtIns());
-  const parts = { classes: new Map(), properties: new Map(), axioms: new Map(), definitions: new Map() }, rules = new Set(), labels = [], from = new Set();
-  for (const id of ids.map(String)) {
+  const parts = { classes: new Map(), properties: new Map(), axioms: new Map(), definitions: new Map() }, rules = new Set(), labels = [], from = new Set(), asked = new Set(ids.map(String)), definitions = [];
+  for (const id of asked) {
     const view = views.find((v) => v.terms.some((t) => t.id === id));
     if (!view) throw new Error(`None of this world's views draws a term ${id} (they draw ${[...new Set(views.flatMap((v) => v.terms.map((t) => t.id)))].join(', ') || 'none'})`);
     const said = definitionOf(id, sources, view.id, besideOf(id, view.terms));
     if (!said) throw new Error(`Nothing the platform ships defines the term ${id}: it cannot be brought into a world`);
-    labels.push(said.label); from.add(said.from);
+    labels.push(said.label); from.add(said.from); definitions.push(said);
     for (const c of said.parts.classes) if (!parts.classes.has(c.id)) parts.classes.set(c.id, c);
     for (const p of said.parts.properties) if (!parts.properties.has(p.id)) parts.properties.set(p.id, p);
     for (const a of said.parts.axioms) if (!parts.axioms.has(a.id)) parts.axioms.set(a.id, a);
@@ -165,9 +165,19 @@ async function bringTerms(ids) {
     for (const r of said.rules) rules.add(r);
   }
   const hasDefinition = (id) => !!(ws.tables.ClassDefinitions && ws.get('ClassDefinitions', id));
+  // What is said between the terms brought, and between them and the terms the views draw that the world has already (terms.mjs `between`).
+  const there = new Set();
+  for (const v of views) for (const t of v.terms) if (['in', 'off'].includes(t.state) && !asked.has(t.id) && !there.has(t.id)) {
+    there.add(t.id);
+    const said = definitionOf(t.id, sources, v.id, besideOf(t.id, v.terms));
+    if (said) definitions.push(said);                     // (a term of before that nothing defines any more, which a saved world may hold, says nothing of another)
+  }
+  const inWorld = (id) => !!ws.get('Properties', id) || ws.get('Things', id)?.Kind === 'class' || hasDefinition(id);
+  const { axioms: among, apart } = between(definitions, { after: (id) => inWorld(id) || parts.properties.has(id) || parts.classes.has(id) || parts.definitions.has(id), isNew: (id) => asked.has(id) || !inWorld(id) });
+  for (const a of among) { if (!parts.axioms.has(a.id)) parts.axioms.set(a.id, a); rules.add(a.kind); }
   const lacking = {
     // (a class says it shares no member with another only where the other is in the world or comes with it: Pizza without its toppings says nothing of them)
-    classes: [...parts.classes.values()].filter((c) => !ws.get('Things', c.id)).map((c) => { const { disjointWith = [], ...row } = c, here = disjointWith.filter((id) => parts.classes.has(id) || ws.get('Things', id)?.Kind === 'class'); return here.length ? { ...row, disjointWith: here } : row; }),
+    classes: [...parts.classes.values()].filter((c) => !ws.get('Things', c.id)).map((c) => { const { disjointWith: _, ...row } = c, here = apart(c.id).filter((id) => parts.classes.has(id) || ws.get('Things', id)?.Kind === 'class'); return here.length ? { ...row, disjointWith: here } : row; }),
     properties: [...parts.properties.values()].filter((p) => !ws.get('Properties', p.id)),
     axioms: [...parts.axioms.values()].filter((a) => !ws.get('PropertyAxioms', a.id)),
     definitions: [...parts.definitions.values()].filter((d) => !hasDefinition(d.ClassDefinitionId)),

@@ -271,6 +271,13 @@ be able to go to a visualizer, and then be able to easily populate that visualiz
 - **Discuss** is sent the view in front (`view`, from the page's address) and has `view_terms` and `bring_terms`. Ask Discuss under a view puts a sentence in its box
   (`erb-chat-open`, `erb-draft`) and sends nothing.
 - "All" for every view is a test: it found a partial set that said a class was disjoint with one that was not coming (Orders).
+- **What is said between two terms comes with the second of them** (2027-01-01). A session filming a world built by hand took in `hasHome`, `keepsHouseAt` and `livesAt`, and the School
+  view kept everybody under "Not known": each term was cut out of its source alone, so "a home somebody has is a house they keep" was in neither cut. `between` (`terms.mjs`) now reads
+  the definitions of the terms brought and of the terms the views draw that the world has already. An axiom comes when every term it names is in the world after the change and one
+  of them is new to it or was asked for, so an axiom a person took back is not said again because something else is brought. Classes that share no member are read the same way.
+  A kind of fact also needs the broader kind that a widget of its own draws, with the kinds between: `hasHome` alone brings `keepsHouseAt` and `livesAt`, and the popup ticks them
+  with it. The same gap was in Workflow, Railway, Control Room, Family Tree, Family Map and Pizzeria. Test: `testing/app/bring-keeps-axioms.test.mjs` (45050-45055), which compares
+  every view's terms with each world it was made for.
 
 ## The room a picture has, and the bar under it (2027-01-01)
 
