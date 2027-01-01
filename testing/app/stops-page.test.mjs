@@ -326,7 +326,7 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     await page.run(fire('pointerup', martin, '#graph'));
     await page.until(menu('true'), 'the menu a third time');
     await page.run(menu(`[...m.querySelectorAll('[data-link-as]')].find((b) => b.textContent === 'Otto is parent of Martin').click() || true`));
-    await page.until(world(`d.querySelectorAll('#graph .node.waiting').length === 9 && d.querySelectorAll('#graph .edge').length === 1`), 'two people and one link in the picture; nine still wait');
+    await page.until(world(`d.querySelectorAll('#graph .node.waiting').length === 9 && d.querySelectorAll('#graph .edge:not(.line-words)').length === 1`), 'two people and one link in the picture; nine still wait');
     assert.deepEqual(await stated(), ['Otto isParentOf Martin']);
     // The left side follows: the Graph view (the world's graph itself, since 2026-12-20) draws the one link too.
     await page.until(inFrame('stop-editor', `[...d.querySelectorAll('select')].some((x) => x.value === 'Martin') && [...d.querySelectorAll('select')].some((x) => x.value === 'isParentOf')`), 'the Ontology view, on the left, has the statement');

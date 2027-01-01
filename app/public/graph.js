@@ -584,6 +584,9 @@
     const overlap = (b) => taken.reduce((n, o) => n + Math.max(0, Math.min(b[2], o[2]) - Math.max(b[0], o[0])) * Math.max(0, Math.min(b[3], o[3]) - Math.max(b[1], o[1])), 0);
     // The lines. Two people can be joined by several: they fan out, and a line that would run
     // through somebody standing between its ends bends round them.
+    // Each is two groups that say the same data-edge: the line (its path and its wide hit path), and after every line its words (and their pencil), so
+    // no other line's hit path lies over them and the words are reached where they are seen (graph-words-above-lines.test.mjs).
+    let lineWords = '';
     const pairs = new Map();
     for (const e of edges) { const k = e.s < e.o ? `${e.s}\n${e.o}` : `${e.o}\n${e.s}`; pairs.set(k, [...(pairs.get(k) || []), e]); }
     for (const [k, group] of pairs) {
@@ -606,17 +609,17 @@
         const a = edgePoint(A, radius[ka], c), b = edgePoint(B, radius[kb], c);
         const [from, to] = e.s === ka ? [a, b] : [b, a];
         const at = group.length === 1 ? 0.5 : 0.5 + (i - (group.length - 1) / 2) * (0.36 / (group.length - 1));
-        const lift = Math.sign(fan) * 7, half = e.p.Wording.length * 2.9 + 4;      // a label sits on the outer side of its own line
+        const lift = Math.sign(fan) * 7, half = e.p.Wording.length * 2.9 + 4, pen = e.p.Kind === 'link' ? 14 : 0;      // a label sits on the outer side of its own line (pen: the room of the pencil at its end)
         let best = null;
-        for (const step of [0, -0.13, 0.13, -0.25, 0.25]) {
+        for (const step of [0, -0.06, 0.06, -0.13, 0.13, -0.25, 0.25]) {
           const u = Math.max(0.16, Math.min(0.84, at + step));
           const x = (1 - u) ** 2 * a[0] + 2 * (1 - u) * u * c[0] + u ** 2 * b[0] + px * lift, y = (1 - u) ** 2 * a[1] + 2 * (1 - u) * u * c[1] + u ** 2 * b[1] + py * lift;
-          const box = [x - half, y - 8, x + half, y + 6], cost = overlap(box);
+          const box = [x - half, y - 8, x + half + pen, y + 6], cost = overlap(box);
           if (!best || cost < best.cost) best = { x, y, box, cost };
           if (!cost) break;
         }
         taken.push(best.box);
-        reach.push(best.box, [best.box[2], best.box[1], best.box[2] + 14, best.box[3]]);       // (and the pencil at the end of the words)
+        reach.push(best.box);
         for (const u of [0.25, 0.5, 0.75]) reach.push([(1 - u) ** 2 * a[0] + 2 * (1 - u) * u * c[0] + u ** 2 * b[0], (1 - u) ** 2 * a[1] + 2 * (1 - u) * u * c[1] + u ** 2 * b[1]]);
         const lx = best.x, ly = best.y;
         const target = classLabel.get(e.o) ?? nameOf(e.o), sentence = `${nameOf(e.s)} ${WorldTools.isWording(e.p.Wording, target)} ${target}`;
@@ -625,11 +628,14 @@
         const cls = ['edge', e.state === 'concluded' ? 'con' : '', e.bad ? 'bad' : '', selected && e.s !== selected && e.o !== selected ? 'dim' : '', selected && (e.s === selected || e.o === selected) ? 'incident' : '', before.has(key) ? '' : 'fresh'].filter(Boolean).join(' ');
         drawn.add(key);
         const d = `M${from[0].toFixed(1)} ${from[1].toFixed(1)}Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${to[0].toFixed(1)} ${to[1].toFixed(1)}`;
-        out += `<g class="${cls}" data-edge="${esc(e.id)}" data-state="${e.state}" data-s="${esc(e.s)}" data-o="${esc(e.o)}" data-rules="${esc(ruleIds(e.rules))}"${e.p.Kind === 'link' ? ` data-says="${esc(e.p.Property)}"` : ''}>` +
-          `<title>${esc(`${sentence} · ${why}`)}</title><path d="${d}" marker-end="url(#arrow-${e.bad ? 'bad' : e.state})"/><path class="hit" d="${d}"/>` +
+        const about = `data-edge="${esc(e.id)}" data-state="${e.state}" data-s="${esc(e.s)}" data-o="${esc(e.o)}" data-rules="${esc(ruleIds(e.rules))}"`, title = `<title>${esc(`${sentence} · ${why}`)}</title>`;
+        out += `<g class="${cls}" ${about}>${title}<path d="${d}" marker-end="url(#arrow-${e.bad ? 'bad' : e.state})"/><path class="hit" d="${d}"/></g>`;
+        lineWords += `<g class="${cls} line-words" ${about}${e.p.Kind === 'link' ? ` data-says="${esc(e.p.Property)}"` : ''}>${title}` +
           `<text x="${lx.toFixed(1)}" y="${(ly + 3.5).toFixed(1)}" text-anchor="middle">${esc(e.p.Wording)}</text></g>`;
       });
     }
+
+    out += lineWords;
 
     // The people: the same portrait circles as her graph, with what each is known to be underneath.
     let valuesBox = '';
@@ -692,9 +698,14 @@
     if (!pencil) return;
     for (const g of svg.querySelectorAll('.edge[data-says]')) {
       const b = g.querySelector('text').getBBox(), name = g.querySelector('text').textContent;
-      pencil(g, { x: b.x + b.width + 10, y: b.y + b.height / 2, r: 8, label: name, title: T('kind-edit-pencil', { name }), open: () => editKind(g.dataset.says, [g.dataset.s, g.dataset.o], g) });
+      pencil(g, { x: b.x + b.width + 10, y: b.y + b.height / 2, r: 8, label: name, title: T('kind-edit-pencil', { name }), open: () => editKind(g.dataset.says, [g.dataset.s, g.dataset.o], lineOf(g.dataset.edge)) });
     }
   }
+  const lineOf = (fact) => svg.querySelector(`[data-edge="${CSS.escape(fact)}"]`);          // (the line itself: it is drawn before its words)
+  // The line and its words answer the pointer as one: whichever of the two it is on, both are marked (framed.css underlines the words and shows their pencil).
+  const pointAt = (fact) => { for (const g of svg.querySelectorAll('.edge')) g.classList.toggle('pointed', g.dataset.edge === fact); };
+  svg.addEventListener('pointerover', (e) => pointAt(e.target.closest('[data-edge]')?.dataset.edge));
+  svg.addEventListener('pointerleave', () => pointAt(null));
   // The editor of a kind of fact (kind-editor.js): of the one a line says, or empty, to make one (between two, when it was asked for from a drop).
   function editKind(property, between = null, anchor = null) {
     const menu = document.getElementById('link-menu'); if (menu) menu.hidden = true;
@@ -2020,7 +2031,7 @@
   svg.addEventListener('click', (e) => {
     const g = e.target.closest('[data-edge]');
     // (its words: what the line says, for every line that says it)
-    if (g?.dataset.says && e.target.closest('text')) { editKind(g.dataset.says, [g.dataset.s, g.dataset.o], g); return; }
+    if (g?.dataset.says && e.target.closest('text')) { editKind(g.dataset.says, [g.dataset.s, g.dataset.o], lineOf(g.dataset.edge)); return; }
     if (!g || g.dataset.state !== 'stated') return;
     const fact = F.facts.find((f) => f.id === g.dataset.edge && f.state === 'stated');
     if (fact) linkMenu(fact.s, fact.o, e, fact);
@@ -2103,7 +2114,7 @@
       menu.hidden = true;
       if (b.dataset.linkCancel) return null;
       if (b.dataset.linkIs) return edit([isOp(s, nameOf(o))]);
-      if (b.dataset.linkEditKind) return editKind(fact.p.Property, [s, o], svg.querySelector(`[data-edge="${CSS.escape(fact.id)}"]`));
+      if (b.dataset.linkEditKind) return editKind(fact.p.Property, [s, o], lineOf(fact.id));
       if (b.dataset.linkKind) return editKind(null, [s, o]);
       // A property chosen from the ones the world does not have: switched on (with the rules it needs), and used to complete the link, in one change.
       if (b.dataset.linkEnable) {

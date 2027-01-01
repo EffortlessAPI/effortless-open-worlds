@@ -27,7 +27,7 @@ html.framed-graph .headline dd { font-size: 1.05rem; }
 .graph-bar .pop-open[aria-expanded="true"] { background: var(--ink); border-color: var(--ink); color: var(--panel); }
 .graph-bar .pop-open.kind-new { width: auto; padding: 3px 10px; white-space: nowrap; }
 /* The words of a line open the editor of its kind of fact (kind-editor.js), so a press on them is theirs, not the line's. */
-#graph .edge[data-says] > text { pointer-events: auto; cursor: pointer; } #graph .edge[data-says]:hover > text { text-decoration: underline; }
+#graph .edge > text { pointer-events: auto; cursor: pointer; } #graph .edge[data-says].pointed > text { text-decoration: underline; } #graph .edge.pointed > .scene-pencil { opacity: 1; }
 #graph .edge .scene-pencil path { fill: #fff !important; stroke: #fff !important; stroke-width: 0.8 !important; stroke-dasharray: none !important; }      /* (a line's own ink is not its pencil's) */
 html.framed-graph .key [data-text="key-help-graph"] { display: none; }
 html.framed-graph body[data-pop-open="help"] .key [data-text="key-help-graph"] { display: block; flex-basis: 100%; }
