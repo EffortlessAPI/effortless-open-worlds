@@ -153,7 +153,7 @@ description of itself, and the names outside the repository listed above. A new 
 | the Fair's turns and its board (a design, 2026-12-22) | [notes/the-fair-turns-and-its-board.md](notes/the-fair-turns-and-its-board.md) |
 | the HermiT validator, who vouches for a line, Ask HermiT | [notes/the-validator.md](notes/the-validator.md) |
 | a Pizza world, the Pizzeria, the Class tree, a pizza's stages and the Orders board | [notes/the-pizzeria.md](notes/the-pizzeria.md) |
-| a railway with engines and bridges, the film about one (a design) | [notes/railroad-open-world.md](notes/railroad-open-world.md) |
+| a railway with engines and bridges, the Control room, the film about one | [notes/railroad-open-world.md](notes/railroad-open-world.md) |
 | the graph as a world builder (a design) | [notes/the-graph-as-a-world-builder.md](notes/the-graph-as-a-world-builder.md) |
 | the header, Save and Undo, the editors, files taken in | [notes/project-rules.md](notes/project-rules.md) |
 | names, the namespace, standing alone | [notes/names-and-standing-alone.md](notes/names-and-standing-alone.md) |

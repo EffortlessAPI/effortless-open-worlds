@@ -1,7 +1,33 @@
 # The Railroad Open World (a film, and what the platform needs for it)
 
-A design, written 2026-12-31 before the code. The film's question is where decisions go in an open world. Nothing here is built except the drawing
-[under the bridge](railroad-open-world/under-the-bridge.html) (open it in a browser; it plays by itself, and the slider moves through it).
+Designed 2026-12-31, and being built since 2027-01-01. The film's question is where decisions go in an open world.
+
+## What is built, and what is open (2027-01-01)
+
+Built here:
+
+- **The world**, `worlds/railroad-open-world.world.json`, of a type of its own (`Railways`, namespace `ns/railways`). The whole morning of the script is made on
+  it, change by change, on the three engines: `testing/app/railroad-open-world.test.mjs`.
+- **The Railway** draws engines front and back in their own paint and size, the two bridges, the crack, the sign of what a bridge takes, and a signal beside each
+  train. A press on a signal holds a train, and an engine dropped on another train swaps the two: `railway-engines-and-bridges.test.mjs`.
+- **The Control room** (`app/public/control-room/`), Imogen's list: a split-flap board with the next train out at the top, the reason a train must not go under its name, a lever
+  that holds it, and its bridge to press: `control-room.test.mjs`. It reads through the Railway's `plan.js` and the Manager's `kitchen/desk.js`.
+
+Built in the videos repository (series 28, number 12):
+
+- **The script**, settled, is the `Script` of each scene of the film's rulebook. Draft 4 below is where it came from; people now say their own lines.
+- **The voices** are macOS voices for now (owner: "use the robotic voices for right now ... I want to change the voice later, not the script"). A tag in the script
+  names the character and a setting of the film names the voice, so a voice is changed without touching a line.
+- **The drawn people and places**, `server/railroad/` there: a scene is a function of the time, cued to the words of its take, and each mouth moves with its own voice. The engines are
+  drawn by this repository's `app/public/railway/engine.js` at a pinned commit. Scenes 1 to 5 are filmed.
+
+Open:
+
+- the drawn parts of scenes 6 to 21, and the filming of the app's pages in them
+- the chat in scenes 7 and 19: an app a session starts has no key, so it is filmed on an app the owner started
+- "What each picture needs" below, all but the map and the list
+- the whole railroad in one table on the Postgres page (it shows one table at a time), for scenes 15 and 16. The world names eight views, the most a built-in world has, so
+  the film adds the Postgres tables with the +
 
 ## What was decided
 
@@ -18,8 +44,6 @@ A design, written 2026-12-31 before the code. The film's question is where decis
 
 - The narrator keeps everything that is not somebody speaking. Wherever the script says what a person said, that person says it.
 - Speaking parts: Wren, the man in the office, whoever looks out of the window, Imogen, Ansel, Dov, Nell. The kids and the whistle are sound.
-- The videos repository's recorder (`server/vo-record-multi.mjs` there) already splits a scene between speakers by tags in its script. It knows one
-  ElevenLabs voice (the narrator) and two macOS system voices. It has to learn a named voice per character, kept with the film's cast.
 
 ## What was tried
 
@@ -28,16 +52,7 @@ heavy engine; swapping two trains' engines moved the bar from one to the other; 
 The model was `Engine` and `HeavyEngine` (a subclass), links `isPulledBy`, `isPushedBy` and `isMovedBy` from a train to an engine (each named in the
 world's `uses`), and a defined class: a Train, on `isMovedBy`, some values from `HeavyEngine`. The second line is a row of `PropertyAxioms` of kind `subproperty`.
 
-Not tried: the clock on this railroad, the Excel swap, "built the same as" between two bridges, heavy as a number of tons, the last-hour inspection, the
-rule that ends on Friday, and the chat.
-
-## What has to be built
-
-- the world: engines and what they weigh, two bridges, who drives, who is on board, a hold, what a train may cross
-- a list for the control room that reads and writes (there is no railway dashboard; the Kitchen's Manager page is the nearest)
-- the whole railroad in one table on the Postgres page (it shows one table at a time)
-- the places a person can drop into, drawn from the world's facts
-- a formula in a returned workbook is reported and not applied, so in the film a new rule is told to the chat and the workbook changes facts
+A formula in a returned workbook is reported and not applied, so in the film a new rule is told to the chat and the workbook changes facts.
 
 ## What each picture needs
 
