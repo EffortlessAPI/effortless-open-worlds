@@ -60,10 +60,10 @@ test('nothing of a town is anywhere in a world started from scratch, on each eng
     // It OPENS: its views are read and its page comes up with the Graph in front (owner, 2026-12-31, "Nope - not yet": the page was a line of error, the
     // catalog said World starts with the view it opens in, and nothing had asked for the world's views or opened its page).
     const views = await app.api('GET', '/api/views');
-    assert.deepEqual(views.views.map((v) => v.id), ['Graph', 'Validator', 'OntologyEditor', 'Board', 'Docs'], 'the views its file names');
+    assert.deepEqual(views.views.map((v) => v.id), ['Graph'], 'the one view its file names (owner, 2027-01-01: "needs to start with just Graph visualizer")');
     const page = await openPage('http://127.0.0.1:44896/', { timeoutMs: 60000 });
     try {
-      await page.until(`document.querySelectorAll('#steps .line-stops .step').length === 5`, 'a tab for each of its views');
+      await page.until(`document.querySelectorAll('#steps .line-stops .step').length === 1`, 'a tab for its one view');
       await page.until(`document.getElementById('stop-editor')?.contentDocument?.getElementById('graph')`, 'the Graph, in front');
       assert.deepEqual((await page.errors()).filter((e) => /catalog|visualizer/i.test(e)), [], 'and nothing is said of the catalog');
     } finally { await page.close(); }

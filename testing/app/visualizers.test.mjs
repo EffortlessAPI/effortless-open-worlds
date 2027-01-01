@@ -40,8 +40,8 @@ test('the line has a tab for each view: the Board is one + away, its tab shows t
     assert.equal(await page.run(`document.querySelector('#steps .step.here').dataset.view`), 'Street', 'the first is shown');
     assert.match(await page.run(`document.getElementById('stop-editor').src`), /\/street\//);
     await page.run(`document.querySelector('#steps .line-add').click()`);
-    await page.until(`document.querySelector('.line-pop [data-add=Board]')`, 'the + offers the Board');
-    await page.run(`document.querySelector('.line-pop [data-add=Board]').click()`);
+    await page.until(`document.querySelector('#view-pick [data-view-pick=Board]')`, 'the + offers the Board');
+    await page.run(`document.querySelector('#view-pick [data-view-pick=Board]').click()`);
     await page.until(left('d.querySelectorAll(".box").length > 0'), 'the board in the left frame');
     assert.match(await page.run(`document.getElementById('stop-editor').src`), /\/board\//);
     assert.match(await page.run(left('d.getElementById("world-type").textContent')), /a world of type Town$/);

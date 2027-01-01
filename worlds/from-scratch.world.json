@@ -6,7 +6,7 @@
   "description": "An empty world: nobody in it, no classes and no kinds of fact. Add your own people, places and things, say what kinds there are and what is true of them, and see what follows.",
   "source": "Invented for this project: an empty world and a handful of pictures to start with.",
   "picture": { "emoji": "🌍" },
-  "views": ["Graph", "Validator", "OntologyEditor", "Board", "Docs"],
+  "views": ["Graph"],
   "individuals": [],
   "portraits": [
     { "id": "Ada", "name": "Ada", "portrait": { "face": { "age": "adult", "hair": "bun", "hairColor": "#3b2a20", "skin": "#e8b98f", "shirt": "#7a4fd6" } } },

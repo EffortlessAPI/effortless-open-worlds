@@ -101,8 +101,8 @@ window.RulebookAdmin = (function () {
 
   // The line of views (owner, 2026-12-20: "let's change the interface to make that list of tabs extensible, and itself (potentially) part of the world"):
   // ONE row of tabs, the views this world is shown in, in its order (GET /api/views: the world's WorldViews rows, or the ones the catalog suggests for its
-  // type), each at its address (/?stop=<view id>; in a world, /worlds/<world>/v<n>/<view id>). here: the view this page shows. After the last a + lists
-  // every visualizer of the catalog this world does not show yet, with what it is and what it reads; a click installs it ({ op: 'view', id, on: true } of
+  // type), each at its address (/?stop=<view id>; in a world, /worlds/<world>/v<n>/<view id>). here: the view this page shows. After the last a + opens
+  // the view picker (view-pick.js): every visualizer of the catalog, each with its picture; a press installs it ({ op: 'view', id, on: true } of
   // POST /api/world/edit: an unsaved change, saved with a version, undone by Undo) and goes to it. The tab shown has a small menu: move it left or right,
   // or take it away. Each tab's hover is its whole name and what it is; a row wider than its place scrolls sideways. The chat button ends the row.
   // A tab is data-view (the visualizer's id) and data-stop (the Stops row it wears, for the platform's own pages, else its id).
@@ -135,7 +135,7 @@ window.RulebookAdmin = (function () {
     // (now, and once the line's looks and its letters are in: until then the tabs are not yet as wide as they will be)
     bring(); requestAnimationFrame(bring); for (const ms of [150, 600]) setTimeout(bring, ms); document.fonts?.ready.then(bring);
     add.title = S('line-add-hint'); add.setAttribute('aria-label', S('line-add'));
-    // What a click on + or on the tab's menu does: a small box under it, closed by a click elsewhere or Escape.
+    // What a click on the tab's menu does: a small box under it, closed by a click elsewhere or Escape.
     const pop = (anchor, html, wire) => {
       document.querySelector('.line-pop')?.remove();
       const box = document.createElement('div');
@@ -150,13 +150,16 @@ window.RulebookAdmin = (function () {
       wire(box);
       return box;
     };
+    const edit = async (ops) => {
+      const res = await fetch('/api/world/edit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ops }) });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || `/api/world/edit answered ${res.status}`);
+      if (FRAME) parent.postMessage({ type: 'erb-changed' }, location.origin);
+    };
     const change = async (box, ops, then) => {
       for (const b of box.querySelectorAll('button')) b.disabled = true;
       try {
-        const res = await fetch('/api/world/edit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ops }) });
-        const json = await res.json();
-        if (!res.ok) throw new Error(json.error || `/api/world/edit answered ${res.status}`);
-        if (FRAME) parent.postMessage({ type: 'erb-changed' }, location.origin);
+        await edit(ops);
         then();
       } catch (e) {
         console.error(e);
@@ -167,16 +170,12 @@ window.RulebookAdmin = (function () {
       }
     };
     const go = (id) => { const thing = new URLSearchParams(location.search).get('thing'); location.href = `/?stop=${encodeURIComponent(id)}${thing ? `&thing=${encodeURIComponent(thing)}` : ''}`; };
+    // The + opens the view picker (view-pick.js, read when it is first asked for, with the picture chooser whose search and chips it has).
+    const read = (src, there) => (there() ? Promise.resolve() : new Promise((done, failed) => { const s = document.createElement('script'); s.src = src; s.onload = done; s.onerror = () => failed(new Error(`${src} could not be read`)); document.head.append(s); }));
     add.onclick = async () => {
-      let body;
-      try { const res = await fetch('/api/views'); body = await res.json(); if (!res.ok) throw new Error(body.error || `/api/views answered ${res.status}`); } catch (e) { console.error(e); body = { available: [], error: e.message }; }
-      const said = (v) => (v.reads.length || v.writes.length ? fillIn(S('line-add-reads'), { reads: v.reads.join(', ') || '-', writes: v.writes.join(', ') || '-' }) : S('line-add-unsaid'));
-      pop(add, `<h3>${esc(S('line-add-title'))}</h3>` + (body.error ? `<p class="line-pop-bad">${esc(body.error)}</p>` : body.available.length
-        ? `<ul class="line-add-list">${body.available.map((v) => `<li><button type="button" data-add="${esc(v.id)}"><b>${esc(v.label)}</b>` +
-          `${v.description ? `<span>${esc(v.description)}</span>` : ''}<small>${esc(said(v))}</small></button></li>`).join('')}</ul>`
-        : `<p class="hint">${esc(S('line-add-none'))}</p>`), (box) => {
-        for (const b of box.querySelectorAll('[data-add]')) b.addEventListener('click', () => change(box, [{ op: 'view', id: b.dataset.add, on: true }], () => go(b.dataset.add)));
-      });
+      try { await read('/picture-pick.js', () => window.PicturePick); await read('/view-pick.js', () => window.ViewPick); } catch (e) { console.error(e); return void pop(add, `<p class="line-pop-bad">${esc(e.message)}</p>`, () => {}); }
+      const said = fetch('/api/views?pictures').then(async (res) => { const body = await res.json(); if (!res.ok) throw new Error(body.error || `/api/views answered ${res.status}`); return body; });
+      window.ViewPick.open({ words: S, esc, here, said, edit, go });
     };
     const menu = list.querySelector('.step.here .step-menu');
     if (menu) menu.onclick = (e) => {

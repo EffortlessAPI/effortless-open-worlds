@@ -22,14 +22,16 @@
   const images = new Map();                                     // a picture's id -> its image, for the buttons that have come into view
   let asked = null, pressed = null;                             // the library last drawn with the words it was drawn in; the picture last pressed
   const wordsOf = (q) => String(q).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-  const hayOf = (p) => ` ${wordsOf([p.label, ...p.keywords].join(' ')).join(' ')}`;
+  // (one rule of searching, for every chooser: view-pick.js finds a view by it too)
+  const textOf = (text) => ` ${wordsOf(text).join(' ')}`, finds = (text, q) => wordsOf(q).every((w) => text.includes(` ${w}`));
+  const hayOf = (p) => textOf([p.label, ...p.keywords].join(' '));
   // Whether a button shows, for how the chooser was left. of: its group; twin: its image stands in an earlier group too (it is listed once among all of them).
   const fits = (hay, of, twin, world, s) => {
     const q = wordsOf(s.q);
     if (of === RECENT) return !q.length && (s.kind === '' || s.kind === RECENT);
     if (s.kind === RECENT) return false;
     if (s.kind === '' ? twin : s.kind === WORLDS ? !world : of !== s.kind) return false;
-    return q.every((w) => hay.includes(` ${w}`));
+    return finds(hay, s.q);
   };
   const headShows = (of, s) => !wordsOf(s.q).length && (s.kind === '' || (s.kind === WORLDS && of.world));
 
@@ -167,5 +169,5 @@
 .pp-head { margin: 4px 0 0; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #6b7682; }`;
   document.head.appendChild(css);
 
-  root.PicturePick = { html, show };
+  root.PicturePick = { html, show, textOf, finds };
 })(window);

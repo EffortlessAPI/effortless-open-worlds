@@ -5,11 +5,11 @@ import { gzipSync } from 'node:zlib';
 import path from 'node:path';
 import { Workspace } from '../lib/workspace.mjs';
 import { builtInWorlds, worldRows as rowsOfWorldFile, worldFile, portraitsOf } from '../lib/worldfile.mjs';
-import { visualizers as catalogVisualizers, visualizersFor, viewsOf, typePicture } from '../lib/catalog.mjs';
+import { visualizers as catalogVisualizers, visualizersFor, viewsOf, typePicture, portraitsInCatalog } from '../lib/catalog.mjs';
 import { CATALOG_TYPE, catalogOverBuiltIn, readingOf } from '../lib/catalog.mjs';
 import { portraitImage } from '../lib/portraits.mjs';
 import { PROJECT, HUB, AS_WORLD } from '../core/env.mjs';
-import { ws, explainer, worldRow, pictureUses } from '../core/rows.mjs';
+import { ws, explainer, worldRow, pictureUses, viewUses } from '../core/rows.mjs';
 import { first, route } from '../core/state.mjs';
 import { people } from './door.mjs';
 import { catalogHanded } from './explainer.mjs';
@@ -97,7 +97,7 @@ function bringPortrait(key, label) {
 // group for each of the other built-in worlds, named for it, with everybody and everything it has a picture of. A picture is said by its id: a row's, or
 // '<world>/<portrait>' for another world's. The library is the platform's and not the world's (hub.mjs DATABASE_TABLES): it is this build's, whatever
 // version is open, and it is drawn once for a rulebook file, by the hash of its text. `worlds`: which of the groups are worlds. `recent`: the ids
-// picked last in the whole app, newest first (lib/picture-uses.mjs), those that are still offered here.
+// picked last in the whole app, newest first (lib/uses.mjs), those that are still offered here.
 const RECENT = 24;
 // The answer is three megabytes of drawings, a fifteenth of that zipped: this one is zipped for a browser that takes it.
 const zipped = (req, res, next) => {
@@ -181,6 +181,23 @@ async function changeViews(op) {
   } else throw new Error('A view is installed with on: true and taken away with on: false');
   ws.patch('__meta__', 'world-views', { JsonValue: JSON.stringify(ids) });
 }
+// The views used last in the whole app, newest first, those the catalog has (owner, 2027-01-01: "a recently used section sorted by most recent use";
+// lib/uses.mjs): the ones the view picker (view-pick.js) installed or went to, each said to POST /api/views/used when it is pressed.
+const RECENT_VIEWS = 6;
+const inCatalog = ({ views, available }) => new Set([...views.filter((v) => !v.missing), ...available].map((v) => v.id));
+const recentViews = async (said) => { const has = inCatalog(said); return (await viewUses.recent()).filter((id) => has.has(id)).slice(0, RECENT_VIEWS); };
+async function viewUsed(id) {
+  const said = await worldViews();
+  if (!inCatalog(said).has(id)) throw new Error(`The platform's catalog has no visualizer ${id}`);
+  await viewUses.add([{ id }]);
+  return { recent: await recentViews(said) };
+}
+// The same answer with each view's `picture`, for the picker, which asks for it (?pictures): the portrait its individual in the catalog wears, drawn
+// (portraits.mjs), or null for one that wears none. Every page asks for its views, and the drawings are more than a hundred kilobytes.
+async function withPictures(said) {
+  const worn = await fromCatalog((file) => portraitsInCatalog(ws, WORLDS_DIR, { file })), drawn = (v) => ({ ...v, picture: worn[v.id] ? portraitImage(worn[v.id], v.id) : null });
+  return { ...said, views: said.views.map(drawn), available: said.available.map(drawn) };
+}
 // A built-in world's first rows are the same for every asking while its file and this build's rulebook file are the same, so they are made once for that
 // pair (the key says both files' times: a changed file is another key). A world that begins by chance is drawn anew each time and never kept.
 const laidWorlds = new Map();
@@ -207,7 +224,8 @@ app.get('/api/visualizers', route(async () => {
   return fromCatalog((file) => ({ type, visualizers: visualizersFor(ws, WORLDS_DIR, type, { file }),
     pages: catalogVisualizers(ws, WORLDS_DIR, { file }).filter((v) => v.hosting === 'in-page').map((v) => v.page) }));
 }));
-app.get('/api/views', route(async () => ({ ...await worldViews(), world: await worldSaid() })));
+app.get('/api/views', zipped, route(async (req) => { const said = await worldViews(); return { ...(req.query.pictures === undefined ? said : await withPictures(said)), recent: await recentViews(said), world: await worldSaid() }; }));
+app.post('/api/views/used', route(async (req) => viewUsed(String(req.body?.id ?? ''))));
 // One visualizer of the catalog, whatever type of world is open, with its widgets and the terms each reads (catalog.mjs: widgetBindings): a visualizer's page
 // asks which words it draws from here, never from its own code.
 app.get('/api/visualizers/:id', route(async (req) => {

@@ -112,6 +112,7 @@ test('"Edit in the OWL view" goes to the OWL view at this thing, in a world that
   await world(app);
   const { views } = await app.api('GET', '/api/views');
   if (views.some((v) => v.id === 'OwlAndShacl')) await change(app, { op: 'view', id: 'OwlAndShacl', on: false });
+  await change(app, { op: 'view', id: 'Board', on: true });          // (Hello World shows the Graph alone)
   const page = await openPage('http://127.0.0.1:44986/?stop=Board');
   const inGraph = (js) => `(() => { const d = document.getElementById('stop-world').contentDocument, window = document.getElementById('stop-world').contentWindow; return ${js}; })()`;
   const LINK = `d.querySelector('#person-pop .card-details [data-owl-view]')`;

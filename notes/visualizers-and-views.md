@@ -74,7 +74,7 @@ repair shops and some other workflow based thing". A visualizer is an individual
   does arithmetic on the seconds is no count (`countsDown` in `countdown.js`); a look that comes back a moment late never moves a count up (`meet`); a card and the facts lists keep
   their counts with its `countsShown`, so each second stands for at least half of one even when a look comes just as the count has stepped (2026-12-28); and the
   Railway reads each look as of the instant that keeps its clock going on (`steadyReadAt` in `clock.js`), so the station clock and the tag always make the
-  departure. In a stop's frame the drawing takes the frame's shape (`aspectOfPlace`), the line is spread across it (`EDGE`), and the trains are drawn at
+  departure. In a stop's frame the drawing takes the shape of its room (`aspectOfPlace`, `scene/room.js`), the line is spread across it (`EDGE`), and the trains are drawn at
   `TRAIN` of their size; the stop's page scrolls its header off, so the picture is drawn for the part of the frame on the screen (it stood 42 px past the
   window's foot). The depot stands in the widest stretch of meadow clear of every station and the river (`depotPlace`). A design pass the same day: one
   light (the sun high on the right, every surface lit on its right), two mountain ranges in haze, no black outlines, one shared bed of ballast and
@@ -272,6 +272,26 @@ be able to go to a visualizer, and then be able to easily populate that visualiz
   (`erb-chat-open`, `erb-draft`) and sends nothing.
 - "All" for every view is a test: it found a partial set that said a class was disjoint with one that was not coming (Orders).
 
+## The room a picture has, and the bar under it (2027-01-01)
+
+Owner, of a fair of one ride drawn 565 px wide in a pane of 1,190: "the bar at the bottom of that visualizer (and all of them that have the docs like that
+underneath) need to be able to resize (and remember that size) so that it can fill the whole screen". `app/public/street/scene/room.js` is the one place that
+sizes a view's picture; `view-terms.js` loads it, so each view with the list has it.
+
+- What stands under a picture is one list docked at the foot of what can be seen of the page: the notes (`widgets/notes.js`), what the view can draw
+  (`view-terms.js`) and whatever the page marks `data-under` (the Fair's "Has ridden", the Street's strip of trees). The family views' line on whoever is picked
+  stays between the picture and the bar.
+- The bar is dragged, or pressed to fold the list to a strip of 22 px and back (`localStorage` `worlds.under`, one height for every view). Until somebody has
+  dragged it, the list has what the picture leaves, which at 1800 x 979 is the strip alone for the Railway and the Town Hall.
+- The picture is as large as its viewBox's shape allows in the rest. A page never sets its svg's width, height or `max-height`; one that changes its
+  viewBox is sized again by itself, and `fitRoom()` does it at once for a page about to measure. `erb-room` is heard on the window when the room changed.
+- A picture that can take the shape of its room asks `shapeOfRoom(tallest)` and draws to it (the Railway, 150 ms after the bar or the window rests).
+- A stop's frame runs past the window's foot until the stop is scrolled, so the foot is `visibleBox()`'s (`card.js`) and the bar is in sight either way.
+- A page with no picture (the Manager's desk, the Pizzeria, the Workflow) scrolls behind the list, with room kept at its end. A view with nothing to list (the Handbook) has no bar.
+- A fair of one or two rides is still a narrower drawing (the owner's ruling of 2026-12-29: `fair-narrower-for-few-features.test.mjs`), now drawn as large as the page has room for.
+
+Test: `testing/app/picture-fills-its-pane.test.mjs`.
+
 ## Saying what somebody is (2027-01-01)
 
 The owner, in Hello World, with Jo and "accountant" added: the ring between them opened an empty menu, State a fact had an empty list, and "is a" typed under Add a
@@ -310,7 +330,7 @@ identity", and "The other worlds are additional categories I think - so we need 
   `bringPortrait`; two who wear the same picture share the row), so a world's file goes out with the pictures it uses.
 - **Used last** (owner: "a recently used list as well (globally for the app itself)"): `recent` is the ids picked last in the whole app, newest first, at
   most 24. Each pick is a row of `PictureUses` (the picture, how many times, when last) in the app's own database, which a build's reset keeps
-  (`app/lib/picture-uses.mjs`). Undo does not take a use back. A copy of the site has a database that goes with it: the front hands it the list with each
+  (`app/lib/uses.mjs`). Undo does not take a use back. A copy of the site has a database that goes with it: the front hands it the list with each
   world it lays there, and takes what was picked in it whenever it takes what was saved (Save, another house opened, the copy closed), so a pick reaches
   other people then, and not at the moment it is made.
 - **The chooser** (`app/public/picture-pick.js`, `PicturePick.html`) is a card's picture fold and the Add a thing dialog's. A search box, the groups as
@@ -325,3 +345,29 @@ Tests: `testing/app/picture-library.test.mjs` (44950, 44952), `picture-chooser-o
 **"In this world" is the pictures worn in it** (owner, 2027-01-01, of Hello World: "it should only show the ACTUAL people in the world ... there are like 25
 'in this world' but there is currently only 1 actual 'thing'"). The chooser is handed the world's answer (`view`) and lists the portraits an individual or a
 class wears; the spare portraits a world began with are not offered there, and with nothing worn the list is not drawn. Tests: `add-a-thing`, `graph-join`.
+
+## The view picker, and Hello World starts with the Graph (2027-01-01)
+
+Owner: "The Hello world project needs to start with just Graph visualizer. And the plus should bring up a much clearer new UI/UX that makes picking other
+visualizers really easy. each one should have a large picture - logo really (maybe icon?), for that visualizer - and here again, they should be groupable,
+filtered, with a recently used section sorted by most recent use."
+
+- **Hello World** (`worlds/from-scratch.world.json`) names one view, `["Graph"]`. Every other built-in world but The Platform keeps the HermiT validator
+  second (the ruling of 2026-12-28), and what the catalog suggests for a world of type World that names no views is as it was.
+- **The + opens `app/public/view-pick.js`**, a dialog (a sheet below 700 px) that `line` in `admin-shared.js` reads when it is first pressed: a search over names
+  and descriptions, the groups as chips, "Recently used" first when there is any, each group's views the world does not show, then the ones it shows, marked.
+  A press installs the view with the op there was (`{ op: 'view', id, on: true }`) and goes to it; on a view the world shows, it goes there. The search rule and
+  the chips' look are the picture chooser's own (`PicturePick.textOf`, `finds`, the class `pp-kind`). A card says what its view reads and writes when that is
+  something else than facts and facts.
+- **Groups are the catalog's**: a class `ViewGroup` with four individuals (Pictures of a world, Graph and boards, The model as text and tables, Checks and
+  words), and a link `inGroup` from each Visualizer. The picker shows the groups in the order of those individuals. Another group is another individual; a
+  new visualizer says which it is in (`view-picker.test.mjs` fails when it does not). One an admin adds without a group is under "Other views".
+- **A view's picture is the portrait its individual wears**: thirty drawings (`{ svg }`, 64 x 64, shapes alone) where there was an emoji each. They are also its
+  picture on The Platform's own Board and cards. The picker asks `GET /api/views?pictures`, which says each view's `picture` too; without it the
+  answer, which every page asks for, carries no drawing.
+- **Used last** is the whole app's, by the code that keeps it for the pictures, now `app/lib/uses.mjs` (it was `picture-uses.mjs`): `createUses` over a table, and
+  the views have a table of their own, `ViewUses`. A `Kind` column would have needed another key (Garage is both a picture and a view) in a table databases
+  already hold rows of. A press in the picker says `POST /api/views/used { id }`; installing or moving a view any other way is no use. `GET /api/views` carries
+  `recent`, at most six ids, newest first. A copy of the site is handed them and hands its own back, as with the pictures.
+
+Test: `testing/app/view-picker.test.mjs` (45030-45032).

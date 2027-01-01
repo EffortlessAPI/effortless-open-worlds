@@ -213,12 +213,8 @@ body[data-alone] #stop-right, body[data-alone] .splitter, body[data-alone] #stop
 .band .steps.line .step .step-menu { margin-left: 4px; padding: 0 5px; min-height: 22px; border: 0; border-radius: 6px; background: transparent; color: inherit; font: inherit; font-size: 0.8rem; cursor: pointer; }
 .band .steps.line .step .step-menu:hover, .band .steps.line .step .step-menu:focus-visible { background: rgb(0 0 0 / 0.08); outline: none; }
 .line-pop { position: fixed; z-index: 60; max-width: min(420px, calc(100vw - 16px)); max-height: calc(100vh - 120px); overflow: auto; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.45); font-size: 0.88rem; }
-.line-pop h3 { margin: 2px 4px 8px; font-size: 0.92rem; }
-.line-add-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.line-add-list button, .line-view-menu button { width: 100%; display: grid; gap: 2px; text-align: left; padding: 7px 10px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
-.line-add-list button:hover, .line-add-list button:focus-visible, .line-view-menu button:hover:not(:disabled), .line-view-menu button:focus-visible { border-color: var(--line); background: var(--snow); outline: none; }
-.line-add-list button span { color: var(--ink); }
-.line-add-list button small { color: var(--quiet); }
+.line-view-menu button { width: 100%; display: grid; gap: 2px; text-align: left; padding: 7px 10px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.line-view-menu button:hover:not(:disabled), .line-view-menu button:focus-visible { border-color: var(--line); background: var(--snow); outline: none; }
 .line-view-menu { display: grid; gap: 2px; min-width: 190px; }
 .line-view-menu button:disabled { color: var(--quiet); cursor: default; }
 .line-pop-bad { margin: 8px 4px 2px; color: var(--bad, #b3261e); }
