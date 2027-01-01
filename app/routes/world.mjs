@@ -4,7 +4,9 @@ import { syncCandidates } from '../lib/candidates.mjs';
 import { dropOrphans, layWorldInto, worldTables } from '../lib/layworld.mjs';
 import { closedProperties, worldFile, worldRows as rowsOfWorldFile } from '../lib/worldfile.mjs';
 import { grown, growthCounts, bringsNothing, GrowError } from '../lib/grow.mjs';
+import { fileURLToPath } from 'node:url';
 import { HUB } from '../core/env.mjs';
+import { changedSince, unknownChange } from '../lib/stale-code.mjs';
 import { ws, engines, explainer, tables, tablesEngine, engineOf, engineIdOf, worldTexts, metaList, worldRow, fill } from '../core/rows.mjs';
 import { route, write, takeFiles, worldNow } from '../core/state.mjs';
 import { rowAdd, rowChange } from './admin.mjs';
@@ -13,6 +15,9 @@ import { changeViews, bringPortrait, wearPicture, picturesUsed, builtIns, worldV
 import { termsOf, termSources, definitionOf } from '../lib/terms.mjs';
 import { hiddenInRows } from '../lib/world-kinds.mjs';
 import { createKinds } from '../lib/kinds.mjs';
+
+// The server's own code, and when this server read it (lib/stale-code.mjs): a change it does not know says to start the app again when the code is newer.
+const STARTED = Date.now(), SERVER_CODE = ['routes', 'lib', 'core'].map((d) => fileURLToPath(new URL(`../${d}`, import.meta.url)));
 
 const ofFact = createKinds({ ws, explainer });
 
@@ -443,7 +448,7 @@ async function changeWorld(req, ops) {
       // Whoever leaves takes the rows that name them (explainer.removeThings), and the candidate rows follow the cast.
       explainer.removeThings([individual(op.id)]);
       next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
-    } else throw new Error(`Unknown change ${JSON.stringify(op.op)}: it is state, unstate, close, rule, property, set, clock, kind, axiom, derive, grow, bring, join, class, rename, portrait, picture, home, leave, or add, change, remove (a row of one of the ontology's tables)`);
+    } else throw new Error(unknownChange(op.op, `state, unstate, close, rule, property, set, clock, kind, axiom, derive, grow, bring, join, class, rename, portrait, picture, home, leave, or add, change, remove (a row of one of the ontology's tables)`, changedSince(SERVER_CODE, STARTED)));
   }
   // The candidate rows follow what is stated now (candidates.mjs: none for a fact a stated fact rules out, a house as somebody's parent; they come back when
   // that fact is taken back).
