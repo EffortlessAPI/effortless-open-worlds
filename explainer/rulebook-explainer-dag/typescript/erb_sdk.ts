@@ -2918,6 +2918,50 @@ export function loadStreetFeaturesRows(file: string): StreetFeaturesRow[] {
 }
 
 // =============================================================================
+// VIEWTERMS TABLE
+// The kinds of thing and kinds of fact the platform's views can draw, each with its name and what it is in plain words. Which view draws which is the catalog's (the widgets' requiresTerm and supportsTerm); what a term needs is read from its own definition.
+// =============================================================================
+
+/** A row in the ViewTerms table. */
+export interface ViewTermsRow {
+  /** The term, by its local name: what follows the # of its IRI in the catalog (owns, FerrisWheel). */
+  view_term_id: string;
+  /** Its name as a page lists it: the label its definition has where the platform ships it (a type of world's taxonomy, or a built-in world). */
+  label: string;
+  /** What it is, in a sentence or two for somebody who is filling a view: the list under every view, the popup that picks terms, and the conversation read it. */
+  description: string;
+  /** Order 1. The term's name. */
+  name: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const viewTermsFieldTypes: Record<string, FieldType> = {
+  view_term_id: "string",
+  label: "string",
+  description: "string",
+  name: "*string",
+};
+
+/** Computes the Name calculated field.
+ *  Order 1. The term's name.
+ *  Formula: ={{Label}} */
+export function calcViewTermsName(tc: ViewTermsRow): string | null {
+  return toStringPtr(vStrPlain(tc.label));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeViewTerms(tc: ViewTermsRow): ViewTermsRow {
+  // Level 1
+  calcGuard(tc, viewTermsFieldTypes, "name", () => { tc.name = calcViewTermsName(tc); });
+  return tc;
+}
+
+/** Reads ViewTerms rows from a JSON array file. */
+export function loadViewTermsRows(file: string): ViewTermsRow[] {
+  return loadRows(file, { fields: viewTermsFieldTypes }) as unknown as ViewTermsRow[];
+}
+
+// =============================================================================
 // WORLDTEMPLATES TABLE
 // The worlds this platform ships with: each is a world file of the worlds folder (worlds/README.md says what a world file is), offered at home when a world is added. A world is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other world file can be dropped onto the home page.
 // =============================================================================
@@ -4220,7 +4264,7 @@ export function loadWorldsRows(file: string): WorldsRow[] {
 }
 
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 97;
+export const calculatedFieldCount = 98;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
@@ -4577,7 +4621,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["page_text_id"], run: (tc: any) => calcGuard(tc, pageTextsFieldTypes, "name", () => { tc.name = calcPageTextsName(tc as PageTextsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "WorldTexts", file: "world_texts", rulebookRows: 1084, fields: worldTextsFieldTypes,
+  { name: "WorldTexts", file: "world_texts", rulebookRows: 1105, fields: worldTextsFieldTypes,
     columns: { world_text_id: "WorldTextId", text: "Text", name: "Name" },
     stored: ["world_text_id", "text"],
     compute: (row: any) => computeWorldTexts(row as WorldTextsRow),
@@ -4623,6 +4667,14 @@ export const erbTables: TableSpec[] = [
     compute: (row: any) => computeStreetFeatures(row as StreetFeaturesRow),
     calcs: [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, streetFeaturesFieldTypes, "name", () => { tc.name = calcStreetFeaturesName(tc as StreetFeaturesRow); }) },],
+    lookups: [],
+    aggregations: [] },
+  { name: "ViewTerms", file: "view_terms", rulebookRows: 336, fields: viewTermsFieldTypes,
+    columns: { view_term_id: "ViewTermId", label: "Label", description: "Description", name: "Name" },
+    stored: ["view_term_id", "label", "description"],
+    compute: (row: any) => computeViewTerms(row as ViewTermsRow),
+    calcs: [
+      { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, viewTermsFieldTypes, "name", () => { tc.name = calcViewTermsName(tc as ViewTermsRow); }) },],
     lookups: [],
     aggregations: [] },
   { name: "WorldTemplates", file: "world_templates", rulebookRows: 21, fields: worldTemplatesFieldTypes,

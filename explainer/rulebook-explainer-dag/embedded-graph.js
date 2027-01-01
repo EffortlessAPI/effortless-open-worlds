@@ -8019,15 +8019,36 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       { "WorldTextId": "grow-into-title", "Text": "Bring in everything {world} has that this world lacks, as one change. Undo takes it back.", "Name": "grow-into-title" },
       { "WorldTextId": "grow-done", "Text": "Grown into {world}. Brought in: classes {classes}, kinds of fact {properties}, axioms {axioms}, classes worked out {definitions}, individuals {individuals}, facts {facts}. Undo takes it back.", "Name": "grow-done" },
       { "WorldTextId": "grow-nothing-left", "Text": "{world} has nothing this world lacks.", "Name": "grow-nothing-left" },
-      { "WorldTextId": "terms-more-title", "Text": "More this world's views can draw", "Name": "terms-more-title" },
-      { "WorldTextId": "terms-more-about", "Text": "Kinds of thing and kinds of fact that a view of this world knows how to draw and the world does not have. A press adds one to the world's ontology, with what it needs.", "Name": "terms-more-about" },
+      { "WorldTextId": "terms-more-title", "Text": "What this world's views can draw", "Name": "terms-more-title" },
+      { "WorldTextId": "terms-more-about", "Text": "Tick the kinds of thing and kinds of fact this world should have. They are added together, each with what it needs.", "Name": "terms-more-about" },
       { "WorldTextId": "terms-more-view", "Text": "{view} ({count})", "Name": "terms-more-view" },
-      { "WorldTextId": "terms-bring-title", "Text": "Add {label} to this world: it is defined by {from}.", "Name": "terms-bring-title" },
-      { "WorldTextId": "terms-switch-title", "Text": "Switch {label} on in this world.", "Name": "terms-switch-title" },
       { "WorldTextId": "terms-bring-with", "Text": "It comes with {what}.", "Name": "terms-bring-with" },
       { "WorldTextId": "terms-card-title", "Text": "what {view} can draw", "Name": "terms-card-title" },
       { "WorldTextId": "terms-card-all", "Text": "what this world's views can draw", "Name": "terms-card-all" },
-      { "WorldTextId": "terms-in-title", "Text": "{label} is in this world.", "Name": "terms-in-title" },
+      { "WorldTextId": "terms-open", "Text": "Add more kinds of fact ({count})", "Name": "terms-open" },
+      { "WorldTextId": "terms-find", "Text": "Find a kind of fact", "Name": "terms-find" },
+      { "WorldTextId": "terms-ok", "Text": "Add {count}", "Name": "terms-ok" },
+      { "WorldTextId": "terms-adding", "Text": "Adding...", "Name": "terms-adding" },
+      { "WorldTextId": "terms-in", "Text": "in this world", "Name": "terms-in" },
+      { "WorldTextId": "terms-comes-with", "Text": "comes with {label}", "Name": "terms-comes-with" },
+      { "WorldTextId": "terms-from", "Text": "Defined by {from}.", "Name": "terms-from" },
+      { "WorldTextId": "terms-kind-class", "Text": "Kinds of thing", "Name": "terms-kind-class" },
+      { "WorldTextId": "terms-kind-link", "Text": "Links", "Name": "terms-kind-link" },
+      { "WorldTextId": "terms-kind-value", "Text": "Values", "Name": "terms-kind-value" },
+      { "WorldTextId": "terms-kind-defined", "Text": "Classes the world works out", "Name": "terms-kind-defined" },
+      { "WorldTextId": "terms-under-title", "Text": "What {view} can draw", "Name": "terms-under-title" },
+      { "WorldTextId": "terms-under-about", "Text": "Press + to put one into this world. Discuss can do it for you too.", "Name": "terms-under-about" },
+      { "WorldTextId": "terms-several", "Text": "Add several at once", "Name": "terms-several" },
+      { "WorldTextId": "terms-ask", "Text": "Ask Discuss", "Name": "terms-ask" },
+      { "WorldTextId": "terms-ask-draft", "Text": "Set up a small example for {view}, using what it can draw.", "Name": "terms-ask-draft" },
+      { "WorldTextId": "terms-things", "Text": "Things", "Name": "terms-things" },
+      { "WorldTextId": "terms-facts", "Text": "Facts about them", "Name": "terms-facts" },
+      { "WorldTextId": "terms-worked-out", "Text": "Worked out for you ({count})", "Name": "terms-worked-out" },
+      { "WorldTextId": "terms-here", "Text": "{count} here", "Name": "terms-here" },
+      { "WorldTextId": "terms-add-thing", "Text": "Add one: {label}", "Name": "terms-add-thing" },
+      { "WorldTextId": "terms-add-fact", "Text": "State one: {label}", "Name": "terms-add-fact" },
+      { "WorldTextId": "terms-name-it", "Text": "Name it", "Name": "terms-name-it" },
+      { "WorldTextId": "terms-need-things", "Text": "Add something first: a fact needs somebody or something to be about.", "Name": "terms-need-things" },
       { "WorldTextId": "grow-refused", "Text": "It cannot grow into {world} as it is.", "Name": "grow-refused" }
     ]
   },
@@ -8157,6 +8178,353 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       { "StreetFeatureId": "bigSchool", "Label": "A big school is drawn big, with the BIG sign", "Description": "A school the world says is big (at least the big school's number of students) is a bigger building with a parking lot and the BIG neon sign, which flickers on and out as the school grows or shrinks. Reads is a Big school.", "StreetFeatureGroup": "schools", "SwitchField": "StreetBigSchoolIsOn", "RequiresProperty": "attends", "SortOrder": 8, "Name": "A big school is drawn big, with the BIG sign" },
       { "StreetFeatureId": "schoolBus", "Label": "The big school's bus", "Description": "The bus of a big school takes its students there and back, and each of them wears a little bus badge. The bus is parked in the big school's lot, so it runs only where the big school is drawn big. Reads who attends a big school.", "StreetFeatureGroup": "schools", "SwitchField": "StreetSchoolBusIsOn", "RequiresProperty": "attends", "SortOrder": 9, "Name": "The big school's bus" },
       { "StreetFeatureId": "emptySchool", "Label": "The EMPTY sign", "Description": "A building nobody attends (an empty building; a school is a building) has the EMPTY neon sign on its front and a bare playground, sand and fence with no swings, slide or seesaw, until somebody attends it; a place nothing is known about says so when pointed at. Reads is an Empty building.", "StreetFeatureGroup": "schools", "SwitchField": "StreetEmptySchoolIsOn", "RequiresProperty": "attends", "SortOrder": 10, "Name": "The EMPTY sign" }
+    ]
+  },
+  "ViewTerms": {
+    "Description": "The kinds of thing and kinds of fact the platform's views can draw, each with its name and what it is in plain words. Which view draws which is the catalog's (the widgets' requiresTerm and supportsTerm); what a term needs is read from its own definition.",
+    "schema": [
+      { "name": "ViewTermId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The term, by its local name: what follows the # of its IRI in the catalog (owns, FerrisWheel)." },
+      { "name": "Label", "datatype": "string", "type": "raw", "nullable": false, "Description": "Its name as a page lists it: the label its definition has where the platform ships it (a type of world's taxonomy, or a built-in world)." },
+      { "name": "Description", "datatype": "string", "type": "raw", "nullable": false, "Description": "What it is, in a sentence or two for somebody who is filling a view: the list under every view, the popup that picks terms, and the conversation read it." },
+      { "name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The term's name.", "formula": "={{Label}}" }
+    ],
+    "data": [
+      { "ViewTermId": "Person", "Label": "Person", "Description": "Somebody in the world.", "Name": "Person" },
+      { "ViewTermId": "isSpouseOf", "Label": "is spouse of", "Description": "Who somebody is married to. It holds both ways.", "Name": "is spouse of" },
+      { "ViewTermId": "isParentOf", "Label": "is parent of", "Description": "Whose mother or father somebody is.", "Name": "is parent of" },
+      { "ViewTermId": "House", "Label": "House", "Description": "A home on the street, with a front door and a number.", "Name": "House" },
+      { "ViewTermId": "livesAt", "Label": "lives at", "Description": "The house somebody lives in, worked out from who has a home and who they are family with.", "Name": "lives at" },
+      { "ViewTermId": "hasHome", "Label": "has home", "Description": "The house somebody says is theirs.", "Name": "has home" },
+      { "ViewTermId": "houseNumber", "Label": "has house number", "Description": "The number on a house's door.", "Name": "has house number" },
+      { "ViewTermId": "onStreet", "Label": "is on street", "Description": "The name of the street a house stands on.", "Name": "is on street" },
+      { "ViewTermId": "keepsHouseAt", "Label": "keeps house at", "Description": "The house a grown-up runs, where their children live too.", "Name": "keeps house at" },
+      { "ViewTermId": "spouseHome", "Label": "lives at their spouse's home", "Description": "A home somebody shares because their spouse has it.", "Name": "lives at their spouse's home" },
+      { "ViewTermId": "parentHome", "Label": "lives at a parent's home", "Description": "A home a child shares because a parent keeps it.", "Name": "lives at a parent's home" },
+      { "ViewTermId": "Student", "Label": "Student", "Description": "Somebody who goes to a school.", "Name": "Student" },
+      { "ViewTermId": "Building", "Label": "Building", "Description": "A place with walls and a roof: a school, a shop, a hall.", "Name": "Building" },
+      { "ViewTermId": "School", "Label": "School", "Description": "A building that students go to.", "Name": "School" },
+      { "ViewTermId": "attends", "Label": "attends", "Description": "The school a student goes to.", "Name": "attends" },
+      { "ViewTermId": "teachesAt", "Label": "teaches at", "Description": "The school somebody teaches at, worked out from who they teach.", "Name": "teaches at" },
+      { "ViewTermId": "BigSchoolStudent", "Label": "At a big school", "Description": "Somebody who goes to a big school, so they take the bus.", "Name": "At a big school" },
+      { "ViewTermId": "isFriendOf", "Label": "is friend of", "Description": "Who somebody is friends with. It holds both ways.", "Name": "is friend of" },
+      { "ViewTermId": "isSiblingOf", "Label": "is sibling of", "Description": "Whose brother or sister somebody is. It holds both ways.", "Name": "is sibling of" },
+      { "ViewTermId": "BigSchool", "Label": "Big school", "Description": "A school with at least as many students as the world's setting asks for. It gets a bus.", "Name": "Big school" },
+      { "ViewTermId": "EmptyBuilding", "Label": "Empty building", "Description": "A building nobody goes to, as far as the facts say.", "Name": "Empty building" },
+      { "ViewTermId": "hasGradeLevel", "Label": "has grade level", "Description": "The school year a student is in, as a number.", "Name": "has grade level" },
+      { "ViewTermId": "hasFavoriteColor", "Label": "has favorite color", "Description": "The color somebody likes best. It is the ring around their picture.", "Name": "has favorite color" },
+      { "ViewTermId": "Juggles", "Label": "Juggler", "Description": "Somebody who juggles by the park in the afternoon. Say \"is juggler\" of them.", "Name": "Juggler" },
+      { "ViewTermId": "Garage", "Label": "Garage", "Description": "A repair shop, with its bays and the people who work there.", "Name": "Garage" },
+      { "ViewTermId": "Bay", "Label": "Bay", "Description": "A place in a garage where one vehicle is worked on.", "Name": "Bay" },
+      { "ViewTermId": "hasBay", "Label": "has bay", "Description": "Which bays a garage has.", "Name": "has bay" },
+      { "ViewTermId": "worksAt", "Label": "works at", "Description": "The garage a mechanic works at.", "Name": "works at" },
+      { "ViewTermId": "ClosedGarage", "Label": "Closed", "Description": "A garage nobody works at, so its doors are shut.", "Name": "Closed" },
+      { "ViewTermId": "Vehicle", "Label": "Vehicle", "Description": "Anything that comes in to be repaired: a car or a truck.", "Name": "Vehicle" },
+      { "ViewTermId": "isParkedIn", "Label": "is parked in", "Description": "The bay a vehicle stands in.", "Name": "is parked in" },
+      { "ViewTermId": "Car", "Label": "Car", "Description": "A vehicle drawn as a car.", "Name": "Car" },
+      { "ViewTermId": "Truck", "Label": "Truck", "Description": "A vehicle drawn as a truck.", "Name": "Truck" },
+      { "ViewTermId": "hasPlate", "Label": "has plate", "Description": "The license plate on a vehicle.", "Name": "has plate" },
+      { "ViewTermId": "hasProblem", "Label": "has problem", "Description": "What is wrong with a vehicle, on the note stuck to it.", "Name": "has problem" },
+      { "ViewTermId": "isBrandNew", "Label": "is brand new", "Description": "Whether a vehicle is brand new. A new one sparkles.", "Name": "is brand new" },
+      { "ViewTermId": "Mechanic", "Label": "Mechanic", "Description": "Somebody who repairs vehicles.", "Name": "Mechanic" },
+      { "ViewTermId": "isRepairing", "Label": "is repairing", "Description": "The vehicle a mechanic is working on.", "Name": "is repairing" },
+      { "ViewTermId": "usesTool", "Label": "uses tool", "Description": "The tool a mechanic has in hand.", "Name": "uses tool" },
+      { "ViewTermId": "Tool", "Label": "Tool", "Description": "Something a mechanic works with.", "Name": "Tool" },
+      { "ViewTermId": "CarLift", "Label": "Car lift", "Description": "A lift that holds a vehicle up off the floor.", "Name": "Car lift" },
+      { "ViewTermId": "isOnLift", "Label": "is up on", "Description": "The lift a vehicle is raised on.", "Name": "is up on" },
+      { "ViewTermId": "hasLift", "Label": "has lift", "Description": "Which lift stands in a bay.", "Name": "has lift" },
+      { "ViewTermId": "Customer", "Label": "Customer", "Description": "Somebody who brings a vehicle in.", "Name": "Customer" },
+      { "ViewTermId": "waitsBy", "Label": "waits by", "Description": "The bay a customer waits beside, worked out from where their vehicle is parked.", "Name": "waits by" },
+      { "ViewTermId": "owns", "Label": "owns", "Description": "Whose vehicle it is.", "Name": "owns" },
+      { "ViewTermId": "Stressed", "Label": "Stressed", "Description": "A customer whose vehicle is behind its promise.", "Name": "Stressed" },
+      { "ViewTermId": "Fuming", "Label": "Fuming", "Description": "A stressed customer whose vehicle nobody is working on.", "Name": "Fuming" },
+      { "ViewTermId": "minutesPastPromise", "Label": "minutes past the promise", "Description": "How many minutes past its promised time a vehicle is. Below zero, it still has time.", "Name": "minutes past the promise" },
+      { "ViewTermId": "quotedMinutes", "Label": "quoted (minutes)", "Description": "How long the customer was told the work would take.", "Name": "quoted (minutes)" },
+      { "ViewTermId": "droppedOffAt", "Label": "dropped off at", "Description": "When a vehicle was brought in.", "Name": "dropped off at" },
+      { "ViewTermId": "promisedBy", "Label": "promised by", "Description": "When something was promised to be ready. For a vehicle it is worked out from when it came in and its quote.", "Name": "promised by" },
+      { "ViewTermId": "isLate", "Label": "is late", "Description": "Whether the promised time has gone by.", "Name": "is late" },
+      { "ViewTermId": "minutesOfWork", "Label": "work in its steps (minutes)", "Description": "How long a vehicle's steps take when they are added up.", "Name": "work in its steps (minutes)" },
+      { "ViewTermId": "NotSafeToDrive", "Label": "Not safe to drive", "Description": "A vehicle with a step ticked before the ones it depends on were done.", "Name": "Not safe to drive" },
+      { "ViewTermId": "ReadyToGo", "Label": "Ready to go", "Description": "A vehicle whose work is finished and that is safe to drive.", "Name": "Ready to go" },
+      { "ViewTermId": "PlateHold", "Label": "Missing plate", "Description": "A vehicle that is finished but has no plate stated, so it cannot leave.", "Name": "Missing plate" },
+      { "ViewTermId": "expectedReadyAt", "Label": "expected ready at", "Description": "When a vehicle should be ready, going by the work it needs.", "Name": "expected ready at" },
+      { "ViewTermId": "Vendor", "Label": "Parts supplier", "Description": "A place that sells something: parts at the garage, food at the fair.", "Name": "Parts supplier" },
+      { "ViewTermId": "isFetchingFrom", "Label": "is fetching parts from", "Description": "The parts supplier a mechanic has gone to.", "Name": "is fetching parts from" },
+      { "ViewTermId": "Step", "Label": "Step", "Description": "One piece of work in a job.", "Name": "Step" },
+      { "ViewTermId": "isDone", "Label": "is done", "Description": "Whether a step is finished.", "Name": "is done" },
+      { "ViewTermId": "takesMinutes", "Label": "takes minutes", "Description": "How long a step or a dish is expected to take.", "Name": "takes minutes" },
+      { "ViewTermId": "ReadyStep", "Label": "Ready", "Description": "A step that can start now: what comes before it is done.", "Name": "Ready" },
+      { "ViewTermId": "WaitingStep", "Label": "Waiting", "Description": "A step that waits for another to finish.", "Name": "Waiting" },
+      { "ViewTermId": "OpenStep", "Label": "Not done", "Description": "A step that is not done yet.", "Name": "Not done" },
+      { "ViewTermId": "leadsTo", "Label": "leads to", "Description": "The step that comes right after this one.", "Name": "leads to" },
+      { "ViewTermId": "comesBefore", "Label": "comes before", "Description": "Every step that comes later, worked out by following the arrows.", "Name": "comes before" },
+      { "ViewTermId": "needsSkill", "Label": "needs skill", "Description": "The skill a step or a call for help needs.", "Name": "needs skill" },
+      { "ViewTermId": "Skill", "Label": "Skill", "Description": "Something a person can know how to do.", "Name": "Skill" },
+      { "ViewTermId": "expectedStartAt", "Label": "expected to start at", "Description": "When a step should start, going by the steps before it.", "Name": "expected to start at" },
+      { "ViewTermId": "actualMinutes", "Label": "actually took (minutes)", "Description": "How long a step really took.", "Name": "actually took (minutes)" },
+      { "ViewTermId": "overMinutes", "Label": "over its estimate (minutes)", "Description": "How many minutes longer than planned a step took.", "Name": "over its estimate (minutes)" },
+      { "ViewTermId": "startedAt", "Label": "started at", "Description": "When somebody started a step.", "Name": "started at" },
+      { "ViewTermId": "finishedAt", "Label": "finished at", "Description": "When somebody finished a step.", "Name": "finished at" },
+      { "ViewTermId": "minutesBehindQuote", "Label": "behind its quote (minutes)", "Description": "How far the work runs past what the customer was quoted.", "Name": "behind its quote (minutes)" },
+      { "ViewTermId": "runningSince", "Label": "running since", "Description": "When a step that is under way was started.", "Name": "running since" },
+      { "ViewTermId": "runningOverMinutes", "Label": "running over its estimate (minutes)", "Description": "How far a step under way has already run past its plan.", "Name": "running over its estimate (minutes)" },
+      { "ViewTermId": "delayMinutes", "Label": "behind its plan by (minutes)", "Description": "How late a step will start because of the steps before it.", "Name": "behind its plan by (minutes)" },
+      { "ViewTermId": "Ride", "Label": "Ride", "Description": "Something to ride at the fair.", "Name": "Ride" },
+      { "ViewTermId": "FerrisWheel", "Label": "Ferris wheel", "Description": "A ride drawn as a big wheel.", "Name": "Ferris wheel" },
+      { "ViewTermId": "RollerCoaster", "Label": "Roller coaster", "Description": "A ride drawn as a coaster with cars on a track.", "Name": "Roller coaster" },
+      { "ViewTermId": "Carousel", "Label": "Carousel", "Description": "A ride drawn as a merry-go-round with horses.", "Name": "Carousel" },
+      { "ViewTermId": "isRiddenBy", "Label": "is ridden by", "Description": "Who is on a ride now, worked out from their turns.", "Name": "is ridden by" },
+      { "ViewTermId": "minHeightNow", "Label": "minimum height now (cm)", "Description": "How tall a rider has to be today, read from the ride's height board.", "Name": "minimum height now (cm)" },
+      { "ViewTermId": "BusyRide", "Label": "Busy ride", "Description": "A ride with at least two people on it now.", "Name": "Busy ride" },
+      { "ViewTermId": "maxHeightNow", "Label": "maximum height now (cm)", "Description": "The tallest a rider may be today, read from the ride's height board.", "Name": "maximum height now (cm)" },
+      { "ViewTermId": "rideSeconds", "Label": "ride lasts (seconds)", "Description": "How long one go on a ride lasts.", "Name": "ride lasts (seconds)" },
+      { "ViewTermId": "HeightBoard", "Label": "Height board", "Description": "The sign at a ride that says how tall riders must be.", "Name": "Height board" },
+      { "ViewTermId": "hasBoard", "Label": "has the height board", "Description": "Which height board stands at a ride.", "Name": "has the height board" },
+      { "ViewTermId": "minHeight", "Label": "minimum height (cm)", "Description": "The least height a board asks for.", "Name": "minimum height (cm)" },
+      { "ViewTermId": "maxHeight", "Label": "maximum height (cm)", "Description": "The greatest height a board allows.", "Name": "maximum height (cm)" },
+      { "ViewTermId": "inForceFrom", "Label": "in force from", "Description": "From when a height board counts.", "Name": "in force from" },
+      { "ViewTermId": "inForceUntil", "Label": "in force until", "Description": "Until when a height board counts.", "Name": "in force until" },
+      { "ViewTermId": "qualifySeconds", "Label": "height check takes (seconds)", "Description": "How long the height check takes at a ride.", "Name": "height check takes (seconds)" },
+      { "ViewTermId": "exitSeconds", "Label": "way out takes (seconds)", "Description": "How long it takes to walk out of a ride.", "Name": "way out takes (seconds)" },
+      { "ViewTermId": "Fairground", "Label": "Fairground", "Description": "The fair itself. Its name is on the gate.", "Name": "Fairground" },
+      { "ViewTermId": "hasAttraction", "Label": "has the attraction", "Description": "The rides and stands a fairground has.", "Name": "has the attraction" },
+      { "ViewTermId": "hasCustomer", "Label": "has the customer", "Description": "Who has come to a fairground.", "Name": "has the customer" },
+      { "ViewTermId": "HotDogStand", "Label": "Hot dog stand", "Description": "A stand that sells hot dogs.", "Name": "Hot dog stand" },
+      { "ViewTermId": "CottonCandyCart", "Label": "Cotton candy cart", "Description": "A cart that sells cotton candy.", "Name": "Cotton candy cart" },
+      { "ViewTermId": "boughtFrom", "Label": "bought from", "Description": "The stand somebody bought something from. They carry it with them.", "Name": "bought from" },
+      { "ViewTermId": "isQueuingFor", "Label": "is queuing for", "Description": "The ride somebody is in line for, worked out from their turn.", "Name": "is queuing for" },
+      { "ViewTermId": "isWatching", "Label": "is watching", "Description": "The ride somebody watches while the person they came with is on it.", "Name": "is watching" },
+      { "ViewTermId": "isWith", "Label": "is with", "Description": "Who somebody came to the fair with.", "Name": "is with" },
+      { "ViewTermId": "heightCm", "Label": "height (cm)", "Description": "How tall somebody is. The height check reads it.", "Name": "height (cm)" },
+      { "ViewTermId": "isRiding", "Label": "is riding", "Description": "The ride somebody is on now, worked out from their turn.", "Name": "is riding" },
+      { "ViewTermId": "ThrillSeeker", "Label": "Thrill seeker", "Description": "Somebody on a roller coaster right now.", "Name": "Thrill seeker" },
+      { "ViewTermId": "hasRidden", "Label": "has ridden", "Description": "The rides somebody has been on.", "Name": "has ridden" },
+      { "ViewTermId": "Turn", "Label": "Turn", "Description": "One go on a ride by one person, from joining the line to walking out.", "Name": "Turn" },
+      { "ViewTermId": "isTurnOf", "Label": "is the turn of", "Description": "Whose turn it is.", "Name": "is the turn of" },
+      { "ViewTermId": "isTurnOn", "Label": "is a turn on", "Description": "Which ride a turn is on.", "Name": "is a turn on" },
+      { "ViewTermId": "isBehind", "Label": "stood behind", "Description": "The turn just ahead in the line when this one joined.", "Name": "stood behind" },
+      { "ViewTermId": "joinedLineAt", "Label": "joined the line at", "Description": "When somebody joined the line. The rest of the turn's times follow from it.", "Name": "joined the line at" },
+      { "ViewTermId": "turnsAhead", "Label": "turns ahead in the line", "Description": "How many turns were ahead in the line.", "Name": "turns ahead in the line" },
+      { "ViewTermId": "stage", "Label": "stage", "Description": "Where a turn has got to: in line, at the height check, riding, on the way out or done.", "Name": "stage" },
+      { "ViewTermId": "secondsLeftInStage", "Label": "seconds left in its stage", "Description": "How long is left of what a turn is doing now. It is the ring over a rider.", "Name": "seconds left in its stage" },
+      { "ViewTermId": "stageSeconds", "Label": "its stage lasts (seconds)", "Description": "How long the whole of a turn's present stage takes.", "Name": "its stage lasts (seconds)" },
+      { "ViewTermId": "reachesFrontAt", "Label": "reaches the front at", "Description": "When a turn gets to the front of the line.", "Name": "reaches the front at" },
+      { "ViewTermId": "checkDoneAt", "Label": "height check done at", "Description": "When a turn's height check is over.", "Name": "height check done at" },
+      { "ViewTermId": "rideEndsAt", "Label": "ride ends at", "Description": "When a turn's ride stops.", "Name": "ride ends at" },
+      { "ViewTermId": "exitDoneAt", "Label": "through the exit at", "Description": "When a turn's rider is out through the exit.", "Name": "through the exit at" },
+      { "ViewTermId": "QueuingTurn", "Label": "In the line", "Description": "A turn still waiting in line.", "Name": "In the line" },
+      { "ViewTermId": "QualifyingTurn", "Label": "At the height check", "Description": "A turn whose rider is being measured.", "Name": "At the height check" },
+      { "ViewTermId": "RidingTurn", "Label": "On the ride", "Description": "A turn whose rider is on the ride.", "Name": "On the ride" },
+      { "ViewTermId": "ExitingTurn", "Label": "On the way out", "Description": "A turn whose rider is walking out.", "Name": "On the way out" },
+      { "ViewTermId": "DoneTurn", "Label": "Rode it", "Description": "A turn that is over.", "Name": "Rode it" },
+      { "ViewTermId": "TurnedAway", "Label": "Turned away", "Description": "A turn whose rider did not fit the ride's height limits.", "Name": "Turned away" },
+      { "ViewTermId": "TooShortToRideAlone", "Label": "Too short to ride alone", "Description": "A turn whose rider is too short and has no parent riding along.", "Name": "Too short to ride alone" },
+      { "ViewTermId": "TooTallForTheRide", "Label": "Too tall for the ride", "Description": "A turn whose rider is taller than the ride allows.", "Name": "Too tall for the ride" },
+      { "ViewTermId": "TurnWithNoTime", "Label": "No time", "Description": "A turn with no joining time, so no line takes it yet.", "Name": "No time" },
+      { "ViewTermId": "rideMinCm", "Label": "the ride's minimum height at its check (cm)", "Description": "The least height the ride asked for when this turn was checked.", "Name": "the ride's minimum height at its check (cm)" },
+      { "ViewTermId": "rideMaxCm", "Label": "the ride's maximum height at its check (cm)", "Description": "The greatest height the ride allowed when this turn was checked.", "Name": "the ride's maximum height at its check (cm)" },
+      { "ViewTermId": "Station", "Label": "Station", "Description": "A stop on the railway.", "Name": "Station" },
+      { "ViewTermId": "Junction", "Label": "Junction", "Description": "A station with track to at least three others.", "Name": "Junction" },
+      { "ViewTermId": "Terminus", "Label": "Terminus", "Description": "A station at the end of a line.", "Name": "Terminus" },
+      { "ViewTermId": "isTrackTo", "Label": "has track to", "Description": "Two stations joined by a piece of track. It holds both ways.", "Name": "has track to" },
+      { "ViewTermId": "isOutOfServiceTo", "Label": "has track out of service to", "Description": "Two stations whose track is closed for now.", "Name": "has track out of service to" },
+      { "ViewTermId": "canReach", "Label": "can reach", "Description": "Every station you can get to from here along the track.", "Name": "can reach" },
+      { "ViewTermId": "Train", "Label": "Train", "Description": "Something that runs on the track.", "Name": "Train" },
+      { "ViewTermId": "isAt", "Label": "is at", "Description": "The station a train is standing at.", "Name": "is at" },
+      { "ViewTermId": "Express", "Label": "Express", "Description": "A fast passenger train.", "Name": "Express" },
+      { "ViewTermId": "Freight", "Label": "Freight train", "Description": "A train that carries goods.", "Name": "Freight train" },
+      { "ViewTermId": "headsTo", "Label": "heads to", "Description": "The station a train is going to.", "Name": "heads to" },
+      { "ViewTermId": "canGetTo", "Label": "can get to", "Description": "Every station a train can reach from where it is.", "Name": "can get to" },
+      { "ViewTermId": "departsAt", "Label": "departs at", "Description": "When a train leaves.", "Name": "departs at" },
+      { "ViewTermId": "hasLeft", "Label": "has left", "Description": "Whether a train's departure time has gone by.", "Name": "has left" },
+      { "ViewTermId": "timeLeft", "Label": "time left", "Description": "How long until a train leaves. It counts down on the train's tag.", "Name": "time left" },
+      { "ViewTermId": "SignalBox", "Label": "Signal box", "Description": "A hut by the track that looks after a station's signals.", "Name": "Signal box" },
+      { "ViewTermId": "controls", "Label": "controls", "Description": "The station a signal box looks after.", "Name": "controls" },
+      { "ViewTermId": "Cook", "Label": "Cook", "Description": "Somebody who cooks in the kitchen.", "Name": "Cook" },
+      { "ViewTermId": "cooks", "Label": "cooks", "Description": "The dishes a cook makes.", "Name": "cooks" },
+      { "ViewTermId": "Chef", "Label": "Chef", "Description": "The cook in charge.", "Name": "Chef" },
+      { "ViewTermId": "LineCook", "Label": "Line cook", "Description": "A cook who works one station on the line.", "Name": "Line cook" },
+      { "ViewTermId": "worksStation", "Label": "works the station", "Description": "The part of the kitchen a cook stands at.", "Name": "works the station" },
+      { "ViewTermId": "needsIngredient", "Label": "needs the ingredient", "Description": "What a cook will need, worked out from the dishes they make.", "Name": "needs the ingredient" },
+      { "ViewTermId": "reliesOn", "Label": "relies on", "Description": "The suppliers a cook waits for, worked out from the dishes they make.", "Name": "relies on" },
+      { "ViewTermId": "Dish", "Label": "Dish", "Description": "Something on a ticket that the kitchen makes.", "Name": "Dish" },
+      { "ViewTermId": "Soup", "Label": "Soup", "Description": "A dish served as soup.", "Name": "Soup" },
+      { "ViewTermId": "Main", "Label": "Main", "Description": "A main course.", "Name": "Main" },
+      { "ViewTermId": "Dessert", "Label": "Dessert", "Description": "A dish served at the end.", "Name": "Dessert" },
+      { "ViewTermId": "isForTable", "Label": "is for table", "Description": "The table a dish is for, written as a word. Worlds saved before tables were things of their own have it.", "Name": "is for table" },
+      { "ViewTermId": "isCookedBy", "Label": "is cooked by", "Description": "Who makes a dish.", "Name": "is cooked by" },
+      { "ViewTermId": "needs", "Label": "needs", "Description": "What a dish is made from.", "Name": "needs" },
+      { "ViewTermId": "dependsOn", "Label": "depends on", "Description": "The suppliers a dish waits for, worked out from its ingredients.", "Name": "depends on" },
+      { "ViewTermId": "servedBy", "Label": "is to be served by", "Description": "When a dish has to be on the table.", "Name": "is to be served by" },
+      { "ViewTermId": "secondsPastServe", "Label": "seconds past its serving time", "Description": "How many seconds past its serving time a dish is. Below zero, it still has time.", "Name": "seconds past its serving time" },
+      { "ViewTermId": "isPastServe", "Label": "is past its serving time", "Description": "Whether a dish's serving time has gone by.", "Name": "is past its serving time" },
+      { "ViewTermId": "wasServed", "Label": "has been served", "Description": "Whether a dish has gone out to the table.", "Name": "has been served" },
+      { "ViewTermId": "minutesPastServe", "Label": "minutes past its serving time (below nought, minutes left)", "Description": "How many minutes past its serving time a dish is. Below zero, minutes left.", "Name": "minutes past its serving time (below nought, minutes left)" },
+      { "ViewTermId": "leastMinutes", "Label": "can be ready in no less than this many minutes", "Description": "The soonest a dish can be ready: its cooking time and any delivery it waits for.", "Name": "can be ready in no less than this many minutes" },
+      { "ViewTermId": "Table", "Label": "Table", "Description": "A table in the dining room.", "Name": "Table" },
+      { "ViewTermId": "Restaurant", "Label": "Restaurant", "Description": "The restaurant, which promises how soon food comes.", "Name": "Restaurant" },
+      { "ViewTermId": "hasTable", "Label": "has the table", "Description": "Which tables a restaurant has.", "Name": "has the table" },
+      { "ViewTermId": "seatedAt", "Label": "was seated at", "Description": "When the guests sat down at a table.", "Name": "was seated at" },
+      { "ViewTermId": "serveWithinMinutes", "Label": "promises the food within this many minutes of a table being seated", "Description": "How soon after guests sit down the food is promised.", "Name": "promises the food within this many minutes of a table being seated" },
+      { "ViewTermId": "foodDueAt", "Label": "has its food due at", "Description": "When a table's food is due, worked out from when it was seated.", "Name": "has its food due at" },
+      { "ViewTermId": "isServedAt", "Label": "is for the table", "Description": "The table a dish is for.", "Name": "is for the table" },
+      { "ViewTermId": "Ingredient", "Label": "Ingredient", "Description": "Something a dish is made from.", "Name": "Ingredient" },
+      { "ViewTermId": "comesFrom", "Label": "comes from", "Description": "The supplier an ingredient comes from.", "Name": "comes from" },
+      { "ViewTermId": "InStock", "Label": "In stock", "Description": "An ingredient that is on the shelf already.", "Name": "In stock" },
+      { "ViewTermId": "standsInFor", "Label": "stands in for", "Description": "An ingredient that can be used in place of another.", "Name": "stands in for" },
+      { "ViewTermId": "Supplier", "Label": "Supplier", "Description": "Somebody who delivers to the kitchen.", "Name": "Supplier" },
+      { "ViewTermId": "Farm", "Label": "Farm", "Description": "A supplier that grows what it brings.", "Name": "Farm" },
+      { "ViewTermId": "Bakery", "Label": "Bakery", "Description": "A supplier that bakes what it brings.", "Name": "Bakery" },
+      { "ViewTermId": "supplies", "Label": "supplies", "Description": "The ingredients a supplier brings.", "Name": "supplies" },
+      { "ViewTermId": "LateSupplier", "Label": "Late", "Description": "A supplier whose due time has gone by and who has not arrived.", "Name": "Late" },
+      { "ViewTermId": "dueAt", "Label": "is due at", "Description": "When a delivery is due.", "Name": "is due at" },
+      { "ViewTermId": "hasArrived", "Label": "has arrived", "Description": "Whether a delivery is here.", "Name": "has arrived" },
+      { "ViewTermId": "secondsLate", "Label": "seconds past its due time", "Description": "How many seconds past the due or promised time it is. Below zero, it still has time.", "Name": "seconds past its due time" },
+      { "ViewTermId": "minutesLate", "Label": "minutes late", "Description": "How many minutes late a delivery is.", "Name": "minutes late" },
+      { "ViewTermId": "hasPassedDue", "Label": "has passed its due time", "Description": "Whether a delivery's due time has gone by.", "Name": "has passed its due time" },
+      { "ViewTermId": "dueSoonMinutes", "Label": "is due soon this many minutes before its due time", "Description": "How many minutes ahead the kitchen is warned about a delivery.", "Name": "is due soon this many minutes before its due time" },
+      { "ViewTermId": "isNearDue", "Label": "is near its due time", "Description": "Whether a delivery's due time is close.", "Name": "is near its due time" },
+      { "ViewTermId": "wasCalled", "Label": "has been called", "Description": "Whether somebody rang the driver.", "Name": "has been called" },
+      { "ViewTermId": "DueSoon", "Label": "Due soon", "Description": "A delivery whose due time is close and that is not here yet.", "Name": "Due soon" },
+      { "ViewTermId": "Departed", "Label": "Left", "Description": "A delivery that came and whose van has gone.", "Name": "Left" },
+      { "ViewTermId": "AtRiskDish", "Label": "Late", "Description": "A dish waiting for a late delivery.", "Name": "Late" },
+      { "ViewTermId": "WorriedCook", "Label": "Worried", "Description": "A cook waiting for a late delivery.", "Name": "Worried" },
+      { "ViewTermId": "WarnedDish", "Label": "At risk", "Description": "A dish that may miss its serving time.", "Name": "At risk" },
+      { "ViewTermId": "WarnedCook", "Label": "Nervous", "Description": "A cook whose delivery is due soon.", "Name": "Nervous" },
+      { "ViewTermId": "wasAsked", "Label": "the manager has been asked about it", "Description": "Whether the manager was asked about a delivery.", "Name": "the manager has been asked about it" },
+      { "ViewTermId": "bornIn", "Label": "born in", "Description": "The year somebody was born.", "Name": "born in" },
+      { "ViewTermId": "isAncestorOf", "Label": "is ancestor of", "Description": "Everybody who comes down from this person: children, grandchildren and on.", "Name": "is ancestor of" },
+      { "ViewTermId": "isGrandparentOf", "Label": "is grandparent of", "Description": "Whose grandmother or grandfather somebody is, worked out from two parents in a row.", "Name": "is grandparent of" },
+      { "ViewTermId": "livesIn", "Label": "lives in", "Description": "The building somebody lives in.", "Name": "lives in" },
+      { "ViewTermId": "Flat", "Label": "Flat", "Description": "A home in a block in the city.", "Name": "Flat" },
+      { "ViewTermId": "RetirementHome", "Label": "Retirement home", "Description": "A home for older people, with visiting hours.", "Name": "Retirement home" },
+      { "ViewTermId": "isVisiting", "Label": "is visiting", "Description": "The place somebody is on their way to visit.", "Name": "is visiting" },
+      { "ViewTermId": "visitingFrom", "Label": "visiting hours begin", "Description": "When visiting hours start.", "Name": "visiting hours begin" },
+      { "ViewTermId": "visitingUntil", "Label": "visiting hours end", "Description": "When visiting hours end.", "Name": "visiting hours end" },
+      { "ViewTermId": "isOpenNow", "Label": "is open for visits now", "Description": "Whether visitors can come in now.", "Name": "is open for visits now" },
+      { "ViewTermId": "oldestAncestorBornIn", "Label": "oldest ancestor born in", "Description": "The year somebody's oldest known ancestor was born.", "Name": "oldest ancestor born in" },
+      { "ViewTermId": "Capitol", "Label": "Capitol", "Description": "The town hall, where the votes are counted.", "Name": "Capitol" },
+      { "ViewTermId": "pollsCloseAt", "Label": "polls close at", "Description": "When voting ends.", "Name": "polls close at" },
+      { "ViewTermId": "pollsAreClosed", "Label": "polls are closed", "Description": "Whether voting has ended.", "Name": "polls are closed" },
+      { "ViewTermId": "secondsToClose", "Label": "seconds until the polls close", "Description": "How long until voting ends.", "Name": "seconds until the polls close" },
+      { "ViewTermId": "CouncilMember", "Label": "Council member", "Description": "Somebody who sits on the council.", "Name": "Council member" },
+      { "ViewTermId": "Mayor", "Label": "Mayor", "Description": "The council member who leads the town.", "Name": "Mayor" },
+      { "ViewTermId": "sitsFor", "Label": "sits for", "Description": "The ward a council member speaks for.", "Name": "sits for" },
+      { "ViewTermId": "hasCouncillor", "Label": "has councillor", "Description": "Who speaks for a ward.", "Name": "has councillor" },
+      { "ViewTermId": "Ward", "Label": "Ward", "Description": "A part of the town that elects somebody.", "Name": "Ward" },
+      { "ViewTermId": "Candidate", "Label": "Candidate", "Description": "Somebody standing for election.", "Name": "Candidate" },
+      { "ViewTermId": "votesFor", "Label": "votes for", "Description": "The candidate somebody votes for.", "Name": "votes for" },
+      { "ViewTermId": "isVotedForBy", "Label": "is voted for by", "Description": "Who voted for a candidate.", "Name": "is voted for by" },
+      { "ViewTermId": "voteCount", "Label": "votes counted", "Description": "How many votes a candidate has.", "Name": "votes counted" },
+      { "ViewTermId": "runsAt", "Label": "stands for election at", "Description": "The town hall a candidate stands for election at.", "Name": "stands for election at" },
+      { "ViewTermId": "hasRunner", "Label": "has as a candidate", "Description": "Who is standing for election at a town hall.", "Name": "has as a candidate" },
+      { "ViewTermId": "mostVotes", "Label": "most votes any candidate has", "Description": "The highest number of votes any candidate has so far.", "Name": "most votes any candidate has" },
+      { "ViewTermId": "hasTheMost", "Label": "has the most votes", "Description": "Whether nobody has more votes than this candidate.", "Name": "has the most votes" },
+      { "ViewTermId": "leaderMark", "Label": "counts as a candidate with the most votes", "Description": "A 1 for a candidate with the most votes. It is how ties are counted.", "Name": "counts as a candidate with the most votes" },
+      { "ViewTermId": "leaderCount", "Label": "candidates with the most votes", "Description": "How many candidates share the most votes.", "Name": "candidates with the most votes" },
+      { "ViewTermId": "isLeading", "Label": "is leading", "Description": "Whether a candidate is ahead on their own.", "Name": "is leading" },
+      { "ViewTermId": "isTied", "Label": "is tied for the lead", "Description": "Whether a candidate shares the lead.", "Name": "is tied for the lead" },
+      { "ViewTermId": "isWinner", "Label": "has won", "Description": "Whether a candidate was ahead when voting ended.", "Name": "has won" },
+      { "ViewTermId": "LeadingCandidate", "Label": "Leading", "Description": "The candidate who is ahead while voting goes on.", "Name": "Leading" },
+      { "ViewTermId": "TiedCandidate", "Label": "Tied", "Description": "A candidate who shares the lead with another.", "Name": "Tied" },
+      { "ViewTermId": "ElectedCandidate", "Label": "Elected", "Description": "The candidate who was ahead when voting ended.", "Name": "Elected" },
+      { "ViewTermId": "hasLost", "Label": "has lost the election", "Description": "Whether a candidate was behind when voting ended.", "Name": "has lost the election" },
+      { "ViewTermId": "isInRunoff", "Label": "is in a runoff", "Description": "Whether a candidate was tied when voting ended.", "Name": "is in a runoff" },
+      { "ViewTermId": "LostCandidate", "Label": "Lost", "Description": "A candidate who was behind when voting ended.", "Name": "Lost" },
+      { "ViewTermId": "Resident", "Label": "Resident", "Description": "Somebody who lives in a ward.", "Name": "Resident" },
+      { "ViewTermId": "livesInWard", "Label": "lives in ward", "Description": "The ward somebody lives in.", "Name": "lives in ward" },
+      { "ViewTermId": "isRepresentedBy", "Label": "is represented by", "Description": "Who speaks for somebody on the council, worked out from their ward.", "Name": "is represented by" },
+      { "ViewTermId": "Regulation", "Label": "Regulation", "Description": "A rule the town can pass.", "Name": "Regulation" },
+      { "ViewTermId": "Business", "Label": "Business", "Description": "A shop or company in the town.", "Name": "Business" },
+      { "ViewTermId": "isInWard", "Label": "is in ward", "Description": "The ward a building stands in.", "Name": "is in ward" },
+      { "ViewTermId": "appliesIn", "Label": "applies in", "Description": "The ward a regulation is for.", "Name": "applies in" },
+      { "ViewTermId": "isSubjectTo", "Label": "is subject to", "Description": "The regulations a business has to follow, worked out from its ward.", "Name": "is subject to" },
+      { "ViewTermId": "takesEffectAt", "Label": "takes effect at", "Description": "When a regulation starts to count.", "Name": "takes effect at" },
+      { "ViewTermId": "RegulationInForce", "Label": "In force", "Description": "A regulation that passed and has started to count.", "Name": "In force" },
+      { "ViewTermId": "hasRuleText", "Label": "says", "Description": "What a regulation says, in words.", "Name": "says" },
+      { "ViewTermId": "isChampionedBy", "Label": "is championed by", "Description": "The candidate who will pass a regulation if they win.", "Name": "is championed by" },
+      { "ViewTermId": "PassedRegulation", "Label": "Passed", "Description": "A regulation whose candidate won.", "Name": "Passed" },
+      { "ViewTermId": "FailedRegulation", "Label": "Failed", "Description": "A regulation whose candidate lost.", "Name": "Failed" },
+      { "ViewTermId": "champions", "Label": "champions", "Description": "The regulations a candidate promises to pass.", "Name": "champions" },
+      { "ViewTermId": "hasRegulation", "Label": "has regulation", "Description": "The regulations a ward has.", "Name": "has regulation" },
+      { "ViewTermId": "secondsToForce", "Label": "seconds until in force", "Description": "How long until a regulation starts to count.", "Name": "seconds until in force" },
+      { "ViewTermId": "isDue", "Label": "has reached its time", "Description": "Whether a regulation's start time has come.", "Name": "has reached its time" },
+      { "ViewTermId": "Pizza", "Label": "Pizza", "Description": "A pizza on the menu or being made for somebody.", "Name": "Pizza" },
+      { "ViewTermId": "hasTopping", "Label": "has topping", "Description": "What is on a pizza.", "Name": "has topping" },
+      { "ViewTermId": "PizzaTopping", "Label": "Pizza topping", "Description": "Something that goes on a pizza.", "Name": "Pizza topping" },
+      { "ViewTermId": "SauceTopping", "Label": "Sauce", "Description": "A topping that is spread over the base.", "Name": "Sauce" },
+      { "ViewTermId": "spreadsAs", "Label": "spreads over the base in the colour", "Description": "The color a sauce is drawn in.", "Name": "spreads over the base in the colour" },
+      { "ViewTermId": "menuPrice", "Label": "is on the menu at", "Description": "What a pizza costs: its base and its toppings added up.", "Name": "is on the menu at" },
+      { "ViewTermId": "hasBase", "Label": "has base", "Description": "The base a pizza is made on.", "Name": "has base" },
+      { "ViewTermId": "PizzaBase", "Label": "Pizza base", "Description": "What a pizza is built on.", "Name": "Pizza base" },
+      { "ViewTermId": "ThinAndCrispyBase", "Label": "Thin and crispy base", "Description": "A thin base that bakes quickly.", "Name": "Thin and crispy base" },
+      { "ViewTermId": "DeepPanBase", "Label": "Deep pan base", "Description": "A thick base baked in a pan.", "Name": "Deep pan base" },
+      { "ViewTermId": "isBaseOf", "Label": "is the base of", "Description": "Which pizzas use a base.", "Name": "is the base of" },
+      { "ViewTermId": "VegetarianPizza", "Label": "Vegetarian", "Description": "A pizza whose toppings are all vegetarian.", "Name": "Vegetarian" },
+      { "ViewTermId": "NonVegetarianPizza", "Label": "Not vegetarian", "Description": "A pizza with meat or fish on it.", "Name": "Not vegetarian" },
+      { "ViewTermId": "VegetarianTopping", "Label": "Vegetarian topping", "Description": "A topping with no meat or fish in it.", "Name": "Vegetarian topping" },
+      { "ViewTermId": "price", "Label": "costs", "Description": "What a base or a topping costs.", "Name": "costs" },
+      { "ViewTermId": "isToppingOf", "Label": "is a topping of", "Description": "Which pizzas a topping is on.", "Name": "is a topping of" },
+      { "ViewTermId": "CheesyPizza", "Label": "Cheesy", "Description": "A pizza with cheese on it.", "Name": "Cheesy" },
+      { "ViewTermId": "MeatyPizza", "Label": "Meaty", "Description": "A pizza with meat on it.", "Name": "Meaty" },
+      { "ViewTermId": "SpicyPizza", "Label": "Spicy", "Description": "A pizza with a hot topping on it.", "Name": "Spicy" },
+      { "ViewTermId": "InterestingPizza", "Label": "Interesting", "Description": "A pizza with at least three toppings.", "Name": "Interesting" },
+      { "ViewTermId": "RealItalianPizza", "Label": "Real Italian", "Description": "A pizza that comes from Italy.", "Name": "Real Italian" },
+      { "ViewTermId": "hasSpiciness", "Label": "has spiciness", "Description": "How spicy a topping is.", "Name": "has spiciness" },
+      { "ViewTermId": "Spiciness", "Label": "Spiciness", "Description": "A level of spiciness, such as mild or hot.", "Name": "Spiciness" },
+      { "ViewTermId": "heat", "Label": "heat (1 mild to 3 hot)", "Description": "A level of spiciness as a number, 1 for mild to 3 for hot.", "Name": "heat (1 mild to 3 hot)" },
+      { "ViewTermId": "SpicyTopping", "Label": "Spicy topping", "Description": "A topping that is hot.", "Name": "Spicy topping" },
+      { "ViewTermId": "hasCountryOfOrigin", "Label": "comes from", "Description": "The country something comes from.", "Name": "comes from" },
+      { "ViewTermId": "Country", "Label": "Country", "Description": "A country food comes from.", "Name": "Country" },
+      { "ViewTermId": "wentInAt", "Label": "went into the oven at", "Description": "When a pizza went into the oven.", "Name": "went into the oven at" },
+      { "ViewTermId": "bakeMinutes", "Label": "bakes in this many minutes", "Description": "How long a base takes to bake.", "Name": "bakes in this many minutes" },
+      { "ViewTermId": "readyAt", "Label": "is ready at", "Description": "When something will be ready: a pizza's time in the oven is up.", "Name": "is ready at" },
+      { "ViewTermId": "secondsToReady", "Label": "seconds until it is ready", "Description": "How long until a pizza is ready.", "Name": "seconds until it is ready" },
+      { "ViewTermId": "PizzaInTheOven", "Label": "Baking", "Description": "A pizza that is baking now.", "Name": "Baking" },
+      { "ViewTermId": "BakedPizza", "Label": "In a box", "Description": "A pizza that is baked and waits in its box.", "Name": "In a box" },
+      { "ViewTermId": "isBaking", "Label": "is baking", "Description": "Whether a pizza is still baking.", "Name": "is baking" },
+      { "ViewTermId": "isBaked", "Label": "is baked", "Description": "Whether a pizza's time in the oven is up.", "Name": "is baked" },
+      { "ViewTermId": "hasIngredient", "Label": "has ingredient", "Description": "What something is made with. A topping and a base count too.", "Name": "has ingredient" },
+      { "ViewTermId": "isIngredientOf", "Label": "is an ingredient of", "Description": "What something is used in.", "Name": "is an ingredient of" },
+      { "ViewTermId": "IceCream", "Label": "Ice cream", "Description": "Something sweet for after the pizza.", "Name": "Ice cream" },
+      { "ViewTermId": "RoccosPizza", "Label": "Rocco's", "Description": "A pizza with Rocco's twisted rope crust.", "Name": "Rocco's" },
+      { "ViewTermId": "crustEdge", "Label": "has a crust whose edge is a", "Description": "The shape of a pizza's crust, such as a rope.", "Name": "has a crust whose edge is a" },
+      { "ViewTermId": "isFor", "Label": "is for", "Description": "The guest a pizza is for.", "Name": "is for" },
+      { "ViewTermId": "Guest", "Label": "Guest", "Description": "Somebody who ordered a pizza.", "Name": "Guest" },
+      { "ViewTermId": "VegetarianGuest", "Label": "Vegetarian guest", "Description": "A guest who eats no meat or fish.", "Name": "Vegetarian guest" },
+      { "ViewTermId": "WrongForItsGuest", "Label": "Wrong for its guest", "Description": "A pizza with meat or fish on it that is for a vegetarian.", "Name": "Wrong for its guest" },
+      { "ViewTermId": "OnTimePizza", "Label": "On time", "Description": "A pizza that will be ready by the time it was promised.", "Name": "On time" },
+      { "ViewTermId": "LatePizza", "Label": "Late", "Description": "A pizza that will be ready after the time it was promised.", "Name": "Late" },
+      { "ViewTermId": "mustGoInBy", "Label": "must go into the oven by", "Description": "The last moment a pizza can go into the oven and still be on time.", "Name": "must go into the oven by" },
+      { "ViewTermId": "secondsPastStart", "Label": "seconds past its last moment to go in", "Description": "How many seconds past that last moment it is. Below zero, there is still time.", "Name": "seconds past its last moment to go in" },
+      { "ViewTermId": "PastItsStart", "Label": "Past its start", "Description": "A pizza whose last moment to go in has gone by.", "Name": "Past its start" },
+      { "ViewTermId": "TooLatePizza", "Label": "Cannot make its time", "Description": "A pizza still being made that can no longer be on time.", "Name": "Cannot make its time" },
+      { "ViewTermId": "isReadyOnTime", "Label": "is ready by its promised time", "Description": "Whether a pizza will be ready by its promised time.", "Name": "is ready by its promised time" },
+      { "ViewTermId": "isReadyLate", "Label": "is ready after its promised time", "Description": "Whether a pizza will be ready after its promised time.", "Name": "is ready after its promised time" },
+      { "ViewTermId": "hasMissedItsStart", "Label": "has missed its last moment to go in", "Description": "Whether a pizza's last moment to go in has gone by.", "Name": "has missed its last moment to go in" },
+      { "ViewTermId": "Oven", "Label": "Oven", "Description": "Where pizzas are baked.", "Name": "Oven" },
+      { "ViewTermId": "bakes", "Label": "bakes", "Description": "The pizzas put into an oven.", "Name": "bakes" },
+      { "ViewTermId": "holds", "Label": "holds this many pizzas at once", "Description": "How many pizzas fit in an oven at once.", "Name": "holds this many pizzas at once" },
+      { "ViewTermId": "piesBaking", "Label": "pizzas baking in it now", "Description": "How many pizzas are baking in an oven now.", "Name": "pizzas baking in it now" },
+      { "ViewTermId": "FullOven", "Label": "Full", "Description": "An oven with no room for another pizza.", "Name": "Full" },
+      { "ViewTermId": "PreparingPizza", "Label": "Preparing", "Description": "A pizza that is still being made.", "Name": "Preparing" },
+      { "ViewTermId": "DeliveredPizza", "Label": "Delivered", "Description": "A pizza that has reached its guest.", "Name": "Delivered" },
+      { "ViewTermId": "BakingOrBaked", "Label": "Baking or baked", "Description": "A pizza that has gone into the oven and not been delivered.", "Name": "Baking or baked" },
+      { "ViewTermId": "NotDeliveredYet", "Label": "Not delivered yet", "Description": "A pizza that has not reached its guest yet.", "Name": "Not delivered yet" },
+      { "ViewTermId": "deliveredAt", "Label": "was delivered at", "Description": "When a pizza reached its guest.", "Name": "was delivered at" },
+      { "ViewTermId": "secondsSinceIn", "Label": "seconds since it went into the oven", "Description": "How long a pizza has been in the oven.", "Name": "seconds since it went into the oven" },
+      { "ViewTermId": "secondsSinceReady", "Label": "seconds since its time in the oven was up", "Description": "How long ago a pizza was ready.", "Name": "seconds since its time in the oven was up" },
+      { "ViewTermId": "secondsSinceDelivered", "Label": "seconds since it was delivered", "Description": "How long ago a pizza was delivered.", "Name": "seconds since it was delivered" },
+      { "ViewTermId": "bakedNowIfInAt", "Label": "would be baked now had it gone into the oven at", "Description": "When a pizza would have had to go in to be ready right now.", "Name": "would be baked now had it gone into the oven at" },
+      { "ViewTermId": "Mentor", "Label": "Mentor", "Description": "Somebody who can help when they are asked.", "Name": "Mentor" },
+      { "ViewTermId": "HelpCall", "Label": "Help call", "Description": "Somebody asking for help with something.", "Name": "Help call" },
+      { "ViewTermId": "hasExpertise", "Label": "knows", "Description": "The skills a mentor has.", "Name": "knows" },
+      { "ViewTermId": "hasExpert", "Label": "has expert", "Description": "Which mentors have a skill.", "Name": "has expert" },
+      { "ViewTermId": "matchesMentor", "Label": "matches mentor", "Description": "The mentors who could take a call, worked out from the skill it needs.", "Name": "matches mentor" },
+      { "ViewTermId": "pickedBy", "Label": "picked by", "Description": "The mentor who took a call.", "Name": "picked by" },
+      { "ViewTermId": "forfeitedBy", "Label": "passed back by", "Description": "A mentor who gave a call back for somebody else to take.", "Name": "passed back by" },
+      { "ViewTermId": "resolvedBy", "Label": "resolved by", "Description": "The mentor who solved a call.", "Name": "resolved by" },
+      { "ViewTermId": "atDesk", "Label": "at desk", "Description": "The desk a call comes from.", "Name": "at desk" },
+      { "ViewTermId": "requestedAt", "Label": "requested at", "Description": "When somebody asked for help.", "Name": "requested at" }
     ]
   },
   "WorldTemplates": {
@@ -13768,6 +14136,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "ViewTerms.Name": {
+        "table": "ViewTerms",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "A view term's name is the same as its label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewTerms",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -13983,6 +14366,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatures": [
         "A street feature **must** have a label; a description; a switch field; and a sort order."
       ],
+      "ViewTerms": [
+        "A view term **must** have a label and a description."
+      ],
       "WorldTemplates": [
         "A world template **must** have a label; a description; a file; a sort order; and a world type, and record whether it is a default and whether it is a random."
       ],
@@ -14036,6 +14422,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Stops": "stop",
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
+      "ViewTerms": "view term",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -19261,6 +19648,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "ViewTerms.Name": {
+        "table": "ViewTerms",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "حقل «name» في سجل «view term» يطابق حقل «label» في السجل نفسه.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewTerms",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -19482,6 +19885,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatures": [
         "في كل سجل «street feature»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «description»، وحقل «switch field»، وحقل «sort order»."
       ],
+      "ViewTerms": [
+        "في كل سجل «view term»، **يجب أن** تُحدّد قيمة حقل «label» وحقل «description»."
+      ],
       "WorldTemplates": [
         "في كل سجل «world template»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «description»، وحقل «file»، وحقل «sort order»، وحقل «world type»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «default» وما إذا كان مصنّفًا على أنه «random»."
       ],
@@ -19535,6 +19941,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Stops": "stop",
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
+      "ViewTerms": "view term",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -24760,6 +25167,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "ViewTerms.Name": {
+        "table": "ViewTerms",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Ein View Term: Name entspricht Label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewTerms",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -24981,6 +25404,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatures": [
         "Eine Street Feature **muss** ein Label; eine Description; ein Switch Field; und ein Sort Order haben."
       ],
+      "ViewTerms": [
+        "Ein View Term **muss** ein Label und eine Description haben."
+      ],
       "WorldTemplates": [
         "Eine World Template **muss** ein Label; eine Description; eine File; ein Sort Order; und eine World Type haben und erfassen, ob es ist ein Default und ob es ist ein Random."
       ],
@@ -25034,6 +25460,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Stops": "Stop",
       "StreetFeatureGroups": "Street Feature Group",
       "StreetFeatures": "Street Feature",
+      "ViewTerms": "View Term",
       "WorldTemplates": "World Template",
       "RulebookVersions": "Rulebook Version",
       "RulebookEdits": "Rulebook Edit",
@@ -30259,6 +30686,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "ViewTerms.Name": {
+        "table": "ViewTerms",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un view term: name es igual a label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewTerms",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -30480,6 +30923,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatures": [
         "Un street feature **debe** tener un label; un description; un switch field; y un sort order."
       ],
+      "ViewTerms": [
+        "Un view term **debe** tener un label y un description."
+      ],
       "WorldTemplates": [
         "Un world template **debe** tener un label; un description; un file; un sort order; y un world type, y registrar si es un default y si es un random."
       ],
@@ -30533,6 +30979,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Stops": "stop",
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
+      "ViewTerms": "view term",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -35758,6 +36205,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "ViewTerms.Name": {
+        "table": "ViewTerms",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un view term : name est identique à label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewTerms",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -35979,6 +36442,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatures": [
         "Une street feature **doit** avoir un label; une description; un switch field; et un sort order."
       ],
+      "ViewTerms": [
+        "Un view term **doit** avoir un label et une description."
+      ],
       "WorldTemplates": [
         "Un world template **doit** avoir un label; une description; un file; un sort order; et un world type, et consigner si il est un default et si il est un random."
       ],
@@ -36032,6 +36498,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Stops": "stop",
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
+      "ViewTerms": "view term",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -41257,6 +41724,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "ViewTerms.Name": {
+        "table": "ViewTerms",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "view term का “name” उसके “label” के समान है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewTerms",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -41478,6 +41961,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatures": [
         "street feature को label, description, switch field और sort order रखना **अनिवार्य** है।"
       ],
+      "ViewTerms": [
+        "view term को label और description रखना **अनिवार्य** है।"
+      ],
       "WorldTemplates": [
         "world template को label, description, file, sort order और world type रखना, तथा यह कि वह “default” है या नहीं और यह कि वह “random” है या नहीं दर्ज करना **अनिवार्य** है।"
       ],
@@ -41531,6 +42017,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Stops": "stop",
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
+      "ViewTerms": "view term",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -46756,6 +47243,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "ViewTerms.Name": {
+        "table": "ViewTerms",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Untuk setiap view term, name sama dengan label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewTerms",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -46977,6 +47480,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatures": [
         "Setiap street feature **harus** memiliki label, description, switch field, dan sort order."
       ],
+      "ViewTerms": [
+        "Setiap view term **harus** memiliki label dan description."
+      ],
       "WorldTemplates": [
         "Setiap world template **harus** memiliki label, description, file, sort order, dan world type, serta menyatakan apakah tergolong “default” dan apakah tergolong “random”."
       ],
@@ -47030,6 +47536,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Stops": "stop",
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
+      "ViewTerms": "view term",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -52255,6 +52762,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "ViewTerms.Name": {
+        "table": "ViewTerms",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un view term: name è uguale a label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewTerms",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -52476,6 +52999,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatures": [
         "Un street feature **deve** avere un label; un description; un switch field; e un sort order."
       ],
+      "ViewTerms": [
+        "Un view term **deve** avere un label e un description."
+      ],
       "WorldTemplates": [
         "Un world template **deve** avere un label; un description; un file; un sort order; e un world type, e registrare se è un default e se è un random."
       ],
@@ -52529,6 +53055,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Stops": "stop",
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
+      "ViewTerms": "view term",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -57754,6 +58281,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "ViewTerms.Name": {
+        "table": "ViewTerms",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "view termの「name」は label と同じです。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewTerms",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -57975,6 +58518,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatures": [
         "street featureは label、description、switch field、およびsort order を持た**なければなりません**。"
       ],
+      "ViewTerms": [
+        "view termは labelおよびdescription を持た**なければなりません**。"
+      ],
       "WorldTemplates": [
         "world templateは label、description、file、sort order、およびworld type を持た、かつ 「Default」であるかどうかおよび「Random」であるかどうかを記録し**なければなりません**。"
       ],
@@ -58028,6 +58574,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Stops": "stop",
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
+      "ViewTerms": "view term",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -63253,6 +63800,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "ViewTerms.Name": {
+        "table": "ViewTerms",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "‘view term’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewTerms",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -63474,6 +64037,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatures": [
         "‘street feature’ 레코드는 ‘label’, ‘description’, ‘switch field’ 및 ‘sort order’ 값을 포함**해야 합니다**."
       ],
+      "ViewTerms": [
+        "‘view term’ 레코드는 ‘label’ 및 ‘description’ 값을 포함**해야 합니다**."
+      ],
       "WorldTemplates": [
         "‘world template’ 레코드는 ‘label’, ‘description’, ‘file’, ‘sort order’ 및 ‘world type’ 값을 포함하고, 해당 레코드가 ‘default’에 해당하는지 여부 및 해당 레코드가 ‘random’에 해당하는지 여부를 기록**해야 합니다**."
       ],
@@ -63527,6 +64093,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Stops": "stop",
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
+      "ViewTerms": "view term",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -68752,6 +69319,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "ViewTerms.Name": {
+        "table": "ViewTerms",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Een view term: name is gelijk aan label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewTerms",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -68973,6 +69556,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatures": [
         "Een street feature **moet** een label; een description; een switch field; en een sort order hebben."
       ],
+      "ViewTerms": [
+        "Een view term **moet** een label en een description hebben."
+      ],
       "WorldTemplates": [
         "Een world template **moet** een label; een description; een file; een sort order; en een world type hebben, en vastleggen of het is een default en of het is een random."
       ],
@@ -69026,6 +69612,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Stops": "stop",
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
+      "ViewTerms": "view term",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -74251,6 +74838,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "ViewTerms.Name": {
+        "table": "ViewTerms",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Um view term: name é igual a label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewTerms",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -74472,6 +75075,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatures": [
         "Um street feature **deve** ter um label; um description; um switch field; e um sort order."
       ],
+      "ViewTerms": [
+        "Um view term **deve** ter um label e um description."
+      ],
       "WorldTemplates": [
         "Um world template **deve** ter um label; um description; um file; um sort order; e um world type, e registrar se é um default e se é um random."
       ],
@@ -74525,6 +75131,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Stops": "stop",
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
+      "ViewTerms": "view term",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -79750,6 +80357,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "ViewTerms.Name": {
+        "table": "ViewTerms",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "View term: «name» совпадает с label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewTerms",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -79971,6 +80594,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatures": [
         "Street feature **обязан** иметь label; description; switch field; и sort order."
       ],
+      "ViewTerms": [
+        "View term **обязан** иметь label и description."
+      ],
       "WorldTemplates": [
         "World template **обязан** иметь label; description; file; sort order; и world type, а также фиксировать то, он является «default» ли и то, он является «random» ли."
       ],
@@ -80024,6 +80650,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Stops": "stop",
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
+      "ViewTerms": "view term",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -85249,6 +85876,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "ViewTerms.Name": {
+        "table": "ViewTerms",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "“view term” kaydının “name” alanı, “label” alanı ile aynı değeri taşır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewTerms",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -85470,6 +86113,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatures": [
         "“street feature” kaydı, “label” alanı, “description” alanı, “switch field” alanı ve “sort order” alanı dolu olmak **zorundadır**."
       ],
+      "ViewTerms": [
+        "“view term” kaydı, “label” alanı ve “description” alanı dolu olmak **zorundadır**."
+      ],
       "WorldTemplates": [
         "“world template” kaydı, “label” alanı, “description” alanı, “file” alanı, “sort order” alanı ve “world type” alanı dolu olmak, ayrıca “default” olup olmadığı bilgisini ve “random” olup olmadığı bilgisini kaydetmek **zorundadır**."
       ],
@@ -85523,6 +86169,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Stops": "stop",
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
+      "ViewTerms": "view term",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -90748,6 +91395,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "ViewTerms.Name": {
+        "table": "ViewTerms",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Trường “name” của mỗi view term có cùng giá trị với trường “label” của chính view term đó.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewTerms",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -90969,6 +91632,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatures": [
         "Mỗi street feature **phải** có label, description, switch field và sort order."
       ],
+      "ViewTerms": [
+        "Mỗi view term **phải** có label và description."
+      ],
       "WorldTemplates": [
         "Mỗi world template **phải** có label, description, file, sort order và world type, đồng thời được ghi nhận rõ là “default” hay không và là “random” hay không."
       ],
@@ -91022,6 +91688,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Stops": "stop",
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
+      "ViewTerms": "view term",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -96247,6 +96914,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "ViewTerms.Name": {
+        "table": "ViewTerms",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "view term的“name”与 label 相同。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "ViewTerms",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -96468,6 +97151,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatures": [
         "street feature**必须**具有label、description、switch field,且sort order。"
       ],
+      "ViewTerms": [
+        "view term**必须**具有label且description。"
+      ],
       "WorldTemplates": [
         "world template**必须**具有label、description、file、sort order,且world type,并记录其是“Default”与否且其是“Random”与否。"
       ],
@@ -96521,6 +97207,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Stops": "stop",
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
+      "ViewTerms": "view term",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -96550,4 +97237,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "5bfab758b109c0ae" };
+}, stamp: "37b674864c145344" };

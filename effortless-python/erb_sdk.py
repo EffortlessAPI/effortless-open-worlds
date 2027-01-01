@@ -2033,6 +2033,44 @@ def compute_street_features_fields(record: dict) -> dict:
     return result
 
 # =============================================================================
+# VIEWTERMS
+# The kinds of thing and kinds of fact the platform's views can draw, each with its name and what it is in plain words. Which view draws which is the catalog's (the widgets' requiresTerm and supportsTerm); what a term needs is read from its own definition.
+# =============================================================================
+
+# Level 1
+
+def calc_view_terms_name(label):
+    """
+    Order 1. The term's name.
+    
+    Formula: ={{Label}}
+    """
+    return label
+
+
+def compute_view_terms_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for ViewTerms.
+    
+    The kinds of thing and kinds of fact the platform's views can draw, each with its name and what it is in plain words. Which view draws which is the catalog's (the widgets' requiresTerm and supportsTerm); what a term needs is read from its own definition.
+    """
+    result = dict(record)
+
+    # Level 1 calculations
+    try:
+        result['name'] = calc_view_terms_name(result.get('label'))
+    except Exception as _field_exc:
+        result['name'] = None
+        result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
+
+    # Convert empty strings to None for string fields
+    for key in ['name']:
+        if result.get(key) == '':
+            result[key] = None
+
+    return result
+
+# =============================================================================
 # WORLDTEMPLATES
 # The worlds this platform ships with: each is a world file of the worlds folder (worlds/README.md says what a world file is), offered at home when a world is added. A world is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other world file can be dropped onto the home page.
 # =============================================================================
@@ -2677,6 +2715,8 @@ _ERB_COMPUTE_BY_NAME = {
     'street_feature_groups': compute_street_feature_groups_fields,
     'StreetFeatures': compute_street_features_fields,
     'street_features': compute_street_features_fields,
+    'ViewTerms': compute_view_terms_fields,
+    'view_terms': compute_view_terms_fields,
     'WorldTemplates': compute_world_templates_fields,
     'world_templates': compute_world_templates_fields,
     'RulebookVersions': compute_rulebook_versions_fields,
@@ -2740,7 +2780,7 @@ _ERB_COMPUTE_BY_NAME = {
 
 
 # calculated_field_count bounds the runner's passes over the dataset.
-CALCULATED_FIELD_COUNT = 97
+CALCULATED_FIELD_COUNT = 98
 
 # ERB_TABLES is every table, in rulebook order.
 ERB_TABLES = [
@@ -3012,7 +3052,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'WorldTexts', 'file': 'world_texts', 'rulebook_rows': 1084, 'key': 'world_text_id',
+    {'name': 'WorldTexts', 'file': 'world_texts', 'rulebook_rows': 1105, 'key': 'world_text_id',
      'compute': compute_world_texts_fields,
      'fields': ['world_text_id', 'text', 'name'],
      'datatypes': {'name': 'string'},
@@ -3050,6 +3090,13 @@ ERB_TABLES = [
     {'name': 'StreetFeatures', 'file': 'street_features', 'rulebook_rows': 10, 'key': 'street_feature_id',
      'compute': compute_street_features_fields,
      'fields': ['street_feature_id', 'label', 'description', 'street_feature_group', 'switch_field', 'requires_property', 'sort_order', 'name'],
+     'datatypes': {'name': 'string'},
+     'calculated': {'name'},
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'ViewTerms', 'file': 'view_terms', 'rulebook_rows': 336, 'key': 'view_term_id',
+     'compute': compute_view_terms_fields,
+     'fields': ['view_term_id', 'label', 'description', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],

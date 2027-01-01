@@ -1446,6 +1446,28 @@ export function computeStreetFeatures(tc) {
 export function loadStreetFeaturesRows(file) {
     return loadRows(file, { fields: streetFeaturesFieldTypes });
 }
+const viewTermsFieldTypes = {
+    view_term_id: "string",
+    label: "string",
+    description: "string",
+    name: "*string",
+};
+/** Computes the Name calculated field.
+ *  Order 1. The term's name.
+ *  Formula: ={{Label}} */
+export function calcViewTermsName(tc) {
+    return toStringPtr(vStrPlain(tc.label));
+}
+/** Computes every calculated field of the row in dependency order. */
+export function computeViewTerms(tc) {
+    // Level 1
+    calcGuard(tc, viewTermsFieldTypes, "name", () => { tc.name = calcViewTermsName(tc); });
+    return tc;
+}
+/** Reads ViewTerms rows from a JSON array file. */
+export function loadViewTermsRows(file) {
+    return loadRows(file, { fields: viewTermsFieldTypes });
+}
 const worldTemplatesFieldTypes = {
     world_template_id: "string",
     label: "string",
@@ -1974,7 +1996,7 @@ export function loadWorldsRows(file) {
     return loadRows(file, { fields: worldsFieldTypes });
 }
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 97;
+export const calculatedFieldCount = 98;
 /** Every table, in rulebook order. */
 export const erbTables = [
     { name: "__meta__", file: "__meta__", rulebookRows: 22, fields: __meta__FieldTypes,
@@ -2366,7 +2388,7 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "WorldTexts", file: "world_texts", rulebookRows: 1084, fields: worldTextsFieldTypes,
+    { name: "WorldTexts", file: "world_texts", rulebookRows: 1105, fields: worldTextsFieldTypes,
         columns: { world_text_id: "WorldTextId", text: "Text", name: "Name" },
         stored: ["world_text_id", "text"],
         compute: (row) => computeWorldTexts(row),
@@ -2417,6 +2439,15 @@ export const erbTables = [
         compute: (row) => computeStreetFeatures(row),
         calcs: [
             { field: "name", deps: ["label"], run: (tc) => calcGuard(tc, streetFeaturesFieldTypes, "name", () => { tc.name = calcStreetFeaturesName(tc); }) },
+        ],
+        lookups: [],
+        aggregations: [] },
+    { name: "ViewTerms", file: "view_terms", rulebookRows: 336, fields: viewTermsFieldTypes,
+        columns: { view_term_id: "ViewTermId", label: "Label", description: "Description", name: "Name" },
+        stored: ["view_term_id", "label", "description"],
+        compute: (row) => computeViewTerms(row),
+        calcs: [
+            { field: "name", deps: ["label"], run: (tc) => calcGuard(tc, viewTermsFieldTypes, "name", () => { tc.name = calcViewTermsName(tc); }) },
         ],
         lookups: [],
         aggregations: [] },

@@ -22318,19 +22318,13 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('grow-nothing-left', '{world} has nothing this world lacks.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('terms-more-title', 'More this world''s views can draw') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('terms-more-title', 'What this world''s views can draw') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('terms-more-about', 'Kinds of thing and kinds of fact that a view of this world knows how to draw and the world does not have. A press adds one to the world''s ontology, with what it needs.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('terms-more-about', 'Tick the kinds of thing and kinds of fact this world should have. They are added together, each with what it needs.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('terms-more-view', '{view} ({count})') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('terms-bring-title', 'Add {label} to this world: it is defined by {from}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('terms-switch-title', 'Switch {label} on in this world.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('terms-bring-with', 'It comes with {what}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -22342,7 +22336,76 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('terms-card-all', 'what this world''s views can draw') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('terms-in-title', '{label} is in this world.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('terms-open', 'Add more kinds of fact ({count})') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-find', 'Find a kind of fact') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-ok', 'Add {count}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-adding', 'Adding...') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-in', 'in this world') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-comes-with', 'comes with {label}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-from', 'Defined by {from}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-kind-class', 'Kinds of thing') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-kind-link', 'Links') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-kind-value', 'Values') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-kind-defined', 'Classes the world works out') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-under-title', 'What {view} can draw') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-under-about', 'Press + to put one into this world. Discuss can do it for you too.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-several', 'Add several at once') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-ask', 'Ask Discuss') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-ask-draft', 'Set up a small example for {view}, using what it can draw.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-things', 'Things') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-facts', 'Facts about them') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-worked-out', 'Worked out for you ({count})') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-here', '{count} here') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-add-thing', 'Add one: {label}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-add-fact', 'State one: {label}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-name-it', 'Name it') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-need-things', 'Add something first: a fact needs somebody or something to be about.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('grow-refused', 'It cannot grow into {world} as it is.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -22523,6 +22586,1017 @@ VALUES ('schoolBus', 'The big school''s bus', 'The bus of a big school takes its
 
 INSERT INTO street_features (street_feature_id, label, description, street_feature_group, switch_field, requires_property, sort_order)
 VALUES ('emptySchool', 'The EMPTY sign', 'A building nobody attends (an empty building; a school is a building) has the EMPTY neon sign on its front and a bare playground, sand and fence with no swings, slide or seesaw, until somebody attends it; a place nothing is known about says so when pointed at. Reads is an Empty building.', 'schools', 'StreetEmptySchoolIsOn', 'attends', 10) ON CONFLICT (street_feature_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, street_feature_group = EXCLUDED.street_feature_group, switch_field = EXCLUDED.switch_field, requires_property = EXCLUDED.requires_property, sort_order = EXCLUDED.sort_order;
+
+-- ----------------------------------------------------------------------------
+-- ViewTerms: The kinds of thing and kinds of fact the platform's views can draw, each with its name and what it is in plain words. Which view draws which is the catalog's (the widgets' requiresTerm and supportsTerm); what a term needs is read from its own definition.
+-- ----------------------------------------------------------------------------
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Person', 'Person', 'Somebody in the world.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isSpouseOf', 'is spouse of', 'Who somebody is married to. It holds both ways.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isParentOf', 'is parent of', 'Whose mother or father somebody is.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('House', 'House', 'A home on the street, with a front door and a number.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('livesAt', 'lives at', 'The house somebody lives in, worked out from who has a home and who they are family with.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasHome', 'has home', 'The house somebody says is theirs.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('houseNumber', 'has house number', 'The number on a house''s door.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('onStreet', 'is on street', 'The name of the street a house stands on.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('keepsHouseAt', 'keeps house at', 'The house a grown-up runs, where their children live too.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('spouseHome', 'lives at their spouse''s home', 'A home somebody shares because their spouse has it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('parentHome', 'lives at a parent''s home', 'A home a child shares because a parent keeps it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Student', 'Student', 'Somebody who goes to a school.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Building', 'Building', 'A place with walls and a roof: a school, a shop, a hall.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('School', 'School', 'A building that students go to.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('attends', 'attends', 'The school a student goes to.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('teachesAt', 'teaches at', 'The school somebody teaches at, worked out from who they teach.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('BigSchoolStudent', 'At a big school', 'Somebody who goes to a big school, so they take the bus.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isFriendOf', 'is friend of', 'Who somebody is friends with. It holds both ways.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isSiblingOf', 'is sibling of', 'Whose brother or sister somebody is. It holds both ways.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('BigSchool', 'Big school', 'A school with at least as many students as the world''s setting asks for. It gets a bus.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('EmptyBuilding', 'Empty building', 'A building nobody goes to, as far as the facts say.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasGradeLevel', 'has grade level', 'The school year a student is in, as a number.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasFavoriteColor', 'has favorite color', 'The color somebody likes best. It is the ring around their picture.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Juggles', 'Juggler', 'Somebody who juggles by the park in the afternoon. Say "is juggler" of them.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Garage', 'Garage', 'A repair shop, with its bays and the people who work there.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Bay', 'Bay', 'A place in a garage where one vehicle is worked on.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasBay', 'has bay', 'Which bays a garage has.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('worksAt', 'works at', 'The garage a mechanic works at.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('ClosedGarage', 'Closed', 'A garage nobody works at, so its doors are shut.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Vehicle', 'Vehicle', 'Anything that comes in to be repaired: a car or a truck.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isParkedIn', 'is parked in', 'The bay a vehicle stands in.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Car', 'Car', 'A vehicle drawn as a car.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Truck', 'Truck', 'A vehicle drawn as a truck.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasPlate', 'has plate', 'The license plate on a vehicle.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasProblem', 'has problem', 'What is wrong with a vehicle, on the note stuck to it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isBrandNew', 'is brand new', 'Whether a vehicle is brand new. A new one sparkles.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Mechanic', 'Mechanic', 'Somebody who repairs vehicles.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isRepairing', 'is repairing', 'The vehicle a mechanic is working on.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('usesTool', 'uses tool', 'The tool a mechanic has in hand.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Tool', 'Tool', 'Something a mechanic works with.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('CarLift', 'Car lift', 'A lift that holds a vehicle up off the floor.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isOnLift', 'is up on', 'The lift a vehicle is raised on.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasLift', 'has lift', 'Which lift stands in a bay.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Customer', 'Customer', 'Somebody who brings a vehicle in.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('waitsBy', 'waits by', 'The bay a customer waits beside, worked out from where their vehicle is parked.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('owns', 'owns', 'Whose vehicle it is.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Stressed', 'Stressed', 'A customer whose vehicle is behind its promise.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Fuming', 'Fuming', 'A stressed customer whose vehicle nobody is working on.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('minutesPastPromise', 'minutes past the promise', 'How many minutes past its promised time a vehicle is. Below zero, it still has time.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('quotedMinutes', 'quoted (minutes)', 'How long the customer was told the work would take.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('droppedOffAt', 'dropped off at', 'When a vehicle was brought in.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('promisedBy', 'promised by', 'When something was promised to be ready. For a vehicle it is worked out from when it came in and its quote.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isLate', 'is late', 'Whether the promised time has gone by.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('minutesOfWork', 'work in its steps (minutes)', 'How long a vehicle''s steps take when they are added up.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('NotSafeToDrive', 'Not safe to drive', 'A vehicle with a step ticked before the ones it depends on were done.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('ReadyToGo', 'Ready to go', 'A vehicle whose work is finished and that is safe to drive.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('PlateHold', 'Missing plate', 'A vehicle that is finished but has no plate stated, so it cannot leave.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('expectedReadyAt', 'expected ready at', 'When a vehicle should be ready, going by the work it needs.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Vendor', 'Parts supplier', 'A place that sells something: parts at the garage, food at the fair.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isFetchingFrom', 'is fetching parts from', 'The parts supplier a mechanic has gone to.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Step', 'Step', 'One piece of work in a job.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isDone', 'is done', 'Whether a step is finished.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('takesMinutes', 'takes minutes', 'How long a step or a dish is expected to take.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('ReadyStep', 'Ready', 'A step that can start now: what comes before it is done.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('WaitingStep', 'Waiting', 'A step that waits for another to finish.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('OpenStep', 'Not done', 'A step that is not done yet.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('leadsTo', 'leads to', 'The step that comes right after this one.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('comesBefore', 'comes before', 'Every step that comes later, worked out by following the arrows.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('needsSkill', 'needs skill', 'The skill a step or a call for help needs.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Skill', 'Skill', 'Something a person can know how to do.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('expectedStartAt', 'expected to start at', 'When a step should start, going by the steps before it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('actualMinutes', 'actually took (minutes)', 'How long a step really took.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('overMinutes', 'over its estimate (minutes)', 'How many minutes longer than planned a step took.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('startedAt', 'started at', 'When somebody started a step.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('finishedAt', 'finished at', 'When somebody finished a step.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('minutesBehindQuote', 'behind its quote (minutes)', 'How far the work runs past what the customer was quoted.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('runningSince', 'running since', 'When a step that is under way was started.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('runningOverMinutes', 'running over its estimate (minutes)', 'How far a step under way has already run past its plan.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('delayMinutes', 'behind its plan by (minutes)', 'How late a step will start because of the steps before it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Ride', 'Ride', 'Something to ride at the fair.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('FerrisWheel', 'Ferris wheel', 'A ride drawn as a big wheel.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('RollerCoaster', 'Roller coaster', 'A ride drawn as a coaster with cars on a track.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Carousel', 'Carousel', 'A ride drawn as a merry-go-round with horses.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isRiddenBy', 'is ridden by', 'Who is on a ride now, worked out from their turns.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('minHeightNow', 'minimum height now (cm)', 'How tall a rider has to be today, read from the ride''s height board.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('BusyRide', 'Busy ride', 'A ride with at least two people on it now.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('maxHeightNow', 'maximum height now (cm)', 'The tallest a rider may be today, read from the ride''s height board.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('rideSeconds', 'ride lasts (seconds)', 'How long one go on a ride lasts.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('HeightBoard', 'Height board', 'The sign at a ride that says how tall riders must be.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasBoard', 'has the height board', 'Which height board stands at a ride.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('minHeight', 'minimum height (cm)', 'The least height a board asks for.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('maxHeight', 'maximum height (cm)', 'The greatest height a board allows.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('inForceFrom', 'in force from', 'From when a height board counts.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('inForceUntil', 'in force until', 'Until when a height board counts.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('qualifySeconds', 'height check takes (seconds)', 'How long the height check takes at a ride.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('exitSeconds', 'way out takes (seconds)', 'How long it takes to walk out of a ride.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Fairground', 'Fairground', 'The fair itself. Its name is on the gate.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasAttraction', 'has the attraction', 'The rides and stands a fairground has.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasCustomer', 'has the customer', 'Who has come to a fairground.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('HotDogStand', 'Hot dog stand', 'A stand that sells hot dogs.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('CottonCandyCart', 'Cotton candy cart', 'A cart that sells cotton candy.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('boughtFrom', 'bought from', 'The stand somebody bought something from. They carry it with them.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isQueuingFor', 'is queuing for', 'The ride somebody is in line for, worked out from their turn.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isWatching', 'is watching', 'The ride somebody watches while the person they came with is on it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isWith', 'is with', 'Who somebody came to the fair with.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('heightCm', 'height (cm)', 'How tall somebody is. The height check reads it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isRiding', 'is riding', 'The ride somebody is on now, worked out from their turn.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('ThrillSeeker', 'Thrill seeker', 'Somebody on a roller coaster right now.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasRidden', 'has ridden', 'The rides somebody has been on.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Turn', 'Turn', 'One go on a ride by one person, from joining the line to walking out.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isTurnOf', 'is the turn of', 'Whose turn it is.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isTurnOn', 'is a turn on', 'Which ride a turn is on.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isBehind', 'stood behind', 'The turn just ahead in the line when this one joined.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('joinedLineAt', 'joined the line at', 'When somebody joined the line. The rest of the turn''s times follow from it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('turnsAhead', 'turns ahead in the line', 'How many turns were ahead in the line.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('stage', 'stage', 'Where a turn has got to: in line, at the height check, riding, on the way out or done.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('secondsLeftInStage', 'seconds left in its stage', 'How long is left of what a turn is doing now. It is the ring over a rider.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('stageSeconds', 'its stage lasts (seconds)', 'How long the whole of a turn''s present stage takes.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('reachesFrontAt', 'reaches the front at', 'When a turn gets to the front of the line.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('checkDoneAt', 'height check done at', 'When a turn''s height check is over.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('rideEndsAt', 'ride ends at', 'When a turn''s ride stops.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('exitDoneAt', 'through the exit at', 'When a turn''s rider is out through the exit.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('QueuingTurn', 'In the line', 'A turn still waiting in line.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('QualifyingTurn', 'At the height check', 'A turn whose rider is being measured.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('RidingTurn', 'On the ride', 'A turn whose rider is on the ride.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('ExitingTurn', 'On the way out', 'A turn whose rider is walking out.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('DoneTurn', 'Rode it', 'A turn that is over.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('TurnedAway', 'Turned away', 'A turn whose rider did not fit the ride''s height limits.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('TooShortToRideAlone', 'Too short to ride alone', 'A turn whose rider is too short and has no parent riding along.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('TooTallForTheRide', 'Too tall for the ride', 'A turn whose rider is taller than the ride allows.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('TurnWithNoTime', 'No time', 'A turn with no joining time, so no line takes it yet.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('rideMinCm', 'the ride''s minimum height at its check (cm)', 'The least height the ride asked for when this turn was checked.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('rideMaxCm', 'the ride''s maximum height at its check (cm)', 'The greatest height the ride allowed when this turn was checked.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Station', 'Station', 'A stop on the railway.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Junction', 'Junction', 'A station with track to at least three others.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Terminus', 'Terminus', 'A station at the end of a line.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isTrackTo', 'has track to', 'Two stations joined by a piece of track. It holds both ways.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isOutOfServiceTo', 'has track out of service to', 'Two stations whose track is closed for now.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('canReach', 'can reach', 'Every station you can get to from here along the track.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Train', 'Train', 'Something that runs on the track.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isAt', 'is at', 'The station a train is standing at.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Express', 'Express', 'A fast passenger train.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Freight', 'Freight train', 'A train that carries goods.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('headsTo', 'heads to', 'The station a train is going to.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('canGetTo', 'can get to', 'Every station a train can reach from where it is.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('departsAt', 'departs at', 'When a train leaves.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasLeft', 'has left', 'Whether a train''s departure time has gone by.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('timeLeft', 'time left', 'How long until a train leaves. It counts down on the train''s tag.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('SignalBox', 'Signal box', 'A hut by the track that looks after a station''s signals.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('controls', 'controls', 'The station a signal box looks after.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Cook', 'Cook', 'Somebody who cooks in the kitchen.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('cooks', 'cooks', 'The dishes a cook makes.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Chef', 'Chef', 'The cook in charge.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('LineCook', 'Line cook', 'A cook who works one station on the line.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('worksStation', 'works the station', 'The part of the kitchen a cook stands at.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('needsIngredient', 'needs the ingredient', 'What a cook will need, worked out from the dishes they make.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('reliesOn', 'relies on', 'The suppliers a cook waits for, worked out from the dishes they make.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Dish', 'Dish', 'Something on a ticket that the kitchen makes.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Soup', 'Soup', 'A dish served as soup.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Main', 'Main', 'A main course.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Dessert', 'Dessert', 'A dish served at the end.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isForTable', 'is for table', 'The table a dish is for, written as a word. Worlds saved before tables were things of their own have it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isCookedBy', 'is cooked by', 'Who makes a dish.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('needs', 'needs', 'What a dish is made from.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('dependsOn', 'depends on', 'The suppliers a dish waits for, worked out from its ingredients.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('servedBy', 'is to be served by', 'When a dish has to be on the table.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('secondsPastServe', 'seconds past its serving time', 'How many seconds past its serving time a dish is. Below zero, it still has time.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isPastServe', 'is past its serving time', 'Whether a dish''s serving time has gone by.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('wasServed', 'has been served', 'Whether a dish has gone out to the table.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('minutesPastServe', 'minutes past its serving time (below nought, minutes left)', 'How many minutes past its serving time a dish is. Below zero, minutes left.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('leastMinutes', 'can be ready in no less than this many minutes', 'The soonest a dish can be ready: its cooking time and any delivery it waits for.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Table', 'Table', 'A table in the dining room.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Restaurant', 'Restaurant', 'The restaurant, which promises how soon food comes.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasTable', 'has the table', 'Which tables a restaurant has.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('seatedAt', 'was seated at', 'When the guests sat down at a table.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('serveWithinMinutes', 'promises the food within this many minutes of a table being seated', 'How soon after guests sit down the food is promised.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('foodDueAt', 'has its food due at', 'When a table''s food is due, worked out from when it was seated.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isServedAt', 'is for the table', 'The table a dish is for.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Ingredient', 'Ingredient', 'Something a dish is made from.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('comesFrom', 'comes from', 'The supplier an ingredient comes from.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('InStock', 'In stock', 'An ingredient that is on the shelf already.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('standsInFor', 'stands in for', 'An ingredient that can be used in place of another.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Supplier', 'Supplier', 'Somebody who delivers to the kitchen.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Farm', 'Farm', 'A supplier that grows what it brings.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Bakery', 'Bakery', 'A supplier that bakes what it brings.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('supplies', 'supplies', 'The ingredients a supplier brings.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('LateSupplier', 'Late', 'A supplier whose due time has gone by and who has not arrived.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('dueAt', 'is due at', 'When a delivery is due.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasArrived', 'has arrived', 'Whether a delivery is here.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('secondsLate', 'seconds past its due time', 'How many seconds past the due or promised time it is. Below zero, it still has time.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('minutesLate', 'minutes late', 'How many minutes late a delivery is.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasPassedDue', 'has passed its due time', 'Whether a delivery''s due time has gone by.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('dueSoonMinutes', 'is due soon this many minutes before its due time', 'How many minutes ahead the kitchen is warned about a delivery.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isNearDue', 'is near its due time', 'Whether a delivery''s due time is close.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('wasCalled', 'has been called', 'Whether somebody rang the driver.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('DueSoon', 'Due soon', 'A delivery whose due time is close and that is not here yet.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Departed', 'Left', 'A delivery that came and whose van has gone.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('AtRiskDish', 'Late', 'A dish waiting for a late delivery.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('WorriedCook', 'Worried', 'A cook waiting for a late delivery.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('WarnedDish', 'At risk', 'A dish that may miss its serving time.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('WarnedCook', 'Nervous', 'A cook whose delivery is due soon.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('wasAsked', 'the manager has been asked about it', 'Whether the manager was asked about a delivery.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('bornIn', 'born in', 'The year somebody was born.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isAncestorOf', 'is ancestor of', 'Everybody who comes down from this person: children, grandchildren and on.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isGrandparentOf', 'is grandparent of', 'Whose grandmother or grandfather somebody is, worked out from two parents in a row.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('livesIn', 'lives in', 'The building somebody lives in.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Flat', 'Flat', 'A home in a block in the city.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('RetirementHome', 'Retirement home', 'A home for older people, with visiting hours.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isVisiting', 'is visiting', 'The place somebody is on their way to visit.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('visitingFrom', 'visiting hours begin', 'When visiting hours start.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('visitingUntil', 'visiting hours end', 'When visiting hours end.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isOpenNow', 'is open for visits now', 'Whether visitors can come in now.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('oldestAncestorBornIn', 'oldest ancestor born in', 'The year somebody''s oldest known ancestor was born.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Capitol', 'Capitol', 'The town hall, where the votes are counted.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('pollsCloseAt', 'polls close at', 'When voting ends.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('pollsAreClosed', 'polls are closed', 'Whether voting has ended.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('secondsToClose', 'seconds until the polls close', 'How long until voting ends.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('CouncilMember', 'Council member', 'Somebody who sits on the council.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Mayor', 'Mayor', 'The council member who leads the town.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('sitsFor', 'sits for', 'The ward a council member speaks for.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasCouncillor', 'has councillor', 'Who speaks for a ward.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Ward', 'Ward', 'A part of the town that elects somebody.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Candidate', 'Candidate', 'Somebody standing for election.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('votesFor', 'votes for', 'The candidate somebody votes for.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isVotedForBy', 'is voted for by', 'Who voted for a candidate.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('voteCount', 'votes counted', 'How many votes a candidate has.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('runsAt', 'stands for election at', 'The town hall a candidate stands for election at.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasRunner', 'has as a candidate', 'Who is standing for election at a town hall.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('mostVotes', 'most votes any candidate has', 'The highest number of votes any candidate has so far.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasTheMost', 'has the most votes', 'Whether nobody has more votes than this candidate.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('leaderMark', 'counts as a candidate with the most votes', 'A 1 for a candidate with the most votes. It is how ties are counted.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('leaderCount', 'candidates with the most votes', 'How many candidates share the most votes.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isLeading', 'is leading', 'Whether a candidate is ahead on their own.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isTied', 'is tied for the lead', 'Whether a candidate shares the lead.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isWinner', 'has won', 'Whether a candidate was ahead when voting ended.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('LeadingCandidate', 'Leading', 'The candidate who is ahead while voting goes on.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('TiedCandidate', 'Tied', 'A candidate who shares the lead with another.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('ElectedCandidate', 'Elected', 'The candidate who was ahead when voting ended.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasLost', 'has lost the election', 'Whether a candidate was behind when voting ended.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isInRunoff', 'is in a runoff', 'Whether a candidate was tied when voting ended.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('LostCandidate', 'Lost', 'A candidate who was behind when voting ended.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Resident', 'Resident', 'Somebody who lives in a ward.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('livesInWard', 'lives in ward', 'The ward somebody lives in.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isRepresentedBy', 'is represented by', 'Who speaks for somebody on the council, worked out from their ward.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Regulation', 'Regulation', 'A rule the town can pass.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Business', 'Business', 'A shop or company in the town.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isInWard', 'is in ward', 'The ward a building stands in.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('appliesIn', 'applies in', 'The ward a regulation is for.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isSubjectTo', 'is subject to', 'The regulations a business has to follow, worked out from its ward.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('takesEffectAt', 'takes effect at', 'When a regulation starts to count.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('RegulationInForce', 'In force', 'A regulation that passed and has started to count.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasRuleText', 'says', 'What a regulation says, in words.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isChampionedBy', 'is championed by', 'The candidate who will pass a regulation if they win.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('PassedRegulation', 'Passed', 'A regulation whose candidate won.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('FailedRegulation', 'Failed', 'A regulation whose candidate lost.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('champions', 'champions', 'The regulations a candidate promises to pass.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasRegulation', 'has regulation', 'The regulations a ward has.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('secondsToForce', 'seconds until in force', 'How long until a regulation starts to count.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isDue', 'has reached its time', 'Whether a regulation''s start time has come.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Pizza', 'Pizza', 'A pizza on the menu or being made for somebody.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasTopping', 'has topping', 'What is on a pizza.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('PizzaTopping', 'Pizza topping', 'Something that goes on a pizza.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('SauceTopping', 'Sauce', 'A topping that is spread over the base.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('spreadsAs', 'spreads over the base in the colour', 'The color a sauce is drawn in.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('menuPrice', 'is on the menu at', 'What a pizza costs: its base and its toppings added up.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasBase', 'has base', 'The base a pizza is made on.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('PizzaBase', 'Pizza base', 'What a pizza is built on.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('ThinAndCrispyBase', 'Thin and crispy base', 'A thin base that bakes quickly.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('DeepPanBase', 'Deep pan base', 'A thick base baked in a pan.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isBaseOf', 'is the base of', 'Which pizzas use a base.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('VegetarianPizza', 'Vegetarian', 'A pizza whose toppings are all vegetarian.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('NonVegetarianPizza', 'Not vegetarian', 'A pizza with meat or fish on it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('VegetarianTopping', 'Vegetarian topping', 'A topping with no meat or fish in it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('price', 'costs', 'What a base or a topping costs.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isToppingOf', 'is a topping of', 'Which pizzas a topping is on.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('CheesyPizza', 'Cheesy', 'A pizza with cheese on it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('MeatyPizza', 'Meaty', 'A pizza with meat on it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('SpicyPizza', 'Spicy', 'A pizza with a hot topping on it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('InterestingPizza', 'Interesting', 'A pizza with at least three toppings.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('RealItalianPizza', 'Real Italian', 'A pizza that comes from Italy.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasSpiciness', 'has spiciness', 'How spicy a topping is.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Spiciness', 'Spiciness', 'A level of spiciness, such as mild or hot.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('heat', 'heat (1 mild to 3 hot)', 'A level of spiciness as a number, 1 for mild to 3 for hot.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('SpicyTopping', 'Spicy topping', 'A topping that is hot.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasCountryOfOrigin', 'comes from', 'The country something comes from.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Country', 'Country', 'A country food comes from.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('wentInAt', 'went into the oven at', 'When a pizza went into the oven.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('bakeMinutes', 'bakes in this many minutes', 'How long a base takes to bake.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('readyAt', 'is ready at', 'When something will be ready: a pizza''s time in the oven is up.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('secondsToReady', 'seconds until it is ready', 'How long until a pizza is ready.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('PizzaInTheOven', 'Baking', 'A pizza that is baking now.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('BakedPizza', 'In a box', 'A pizza that is baked and waits in its box.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isBaking', 'is baking', 'Whether a pizza is still baking.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isBaked', 'is baked', 'Whether a pizza''s time in the oven is up.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasIngredient', 'has ingredient', 'What something is made with. A topping and a base count too.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isIngredientOf', 'is an ingredient of', 'What something is used in.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('IceCream', 'Ice cream', 'Something sweet for after the pizza.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('RoccosPizza', 'Rocco''s', 'A pizza with Rocco''s twisted rope crust.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('crustEdge', 'has a crust whose edge is a', 'The shape of a pizza''s crust, such as a rope.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isFor', 'is for', 'The guest a pizza is for.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Guest', 'Guest', 'Somebody who ordered a pizza.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('VegetarianGuest', 'Vegetarian guest', 'A guest who eats no meat or fish.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('WrongForItsGuest', 'Wrong for its guest', 'A pizza with meat or fish on it that is for a vegetarian.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('OnTimePizza', 'On time', 'A pizza that will be ready by the time it was promised.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('LatePizza', 'Late', 'A pizza that will be ready after the time it was promised.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('mustGoInBy', 'must go into the oven by', 'The last moment a pizza can go into the oven and still be on time.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('secondsPastStart', 'seconds past its last moment to go in', 'How many seconds past that last moment it is. Below zero, there is still time.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('PastItsStart', 'Past its start', 'A pizza whose last moment to go in has gone by.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('TooLatePizza', 'Cannot make its time', 'A pizza still being made that can no longer be on time.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isReadyOnTime', 'is ready by its promised time', 'Whether a pizza will be ready by its promised time.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isReadyLate', 'is ready after its promised time', 'Whether a pizza will be ready after its promised time.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasMissedItsStart', 'has missed its last moment to go in', 'Whether a pizza''s last moment to go in has gone by.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Oven', 'Oven', 'Where pizzas are baked.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('bakes', 'bakes', 'The pizzas put into an oven.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('holds', 'holds this many pizzas at once', 'How many pizzas fit in an oven at once.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('piesBaking', 'pizzas baking in it now', 'How many pizzas are baking in an oven now.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('FullOven', 'Full', 'An oven with no room for another pizza.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('PreparingPizza', 'Preparing', 'A pizza that is still being made.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('DeliveredPizza', 'Delivered', 'A pizza that has reached its guest.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('BakingOrBaked', 'Baking or baked', 'A pizza that has gone into the oven and not been delivered.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('NotDeliveredYet', 'Not delivered yet', 'A pizza that has not reached its guest yet.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('deliveredAt', 'was delivered at', 'When a pizza reached its guest.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('secondsSinceIn', 'seconds since it went into the oven', 'How long a pizza has been in the oven.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('secondsSinceReady', 'seconds since its time in the oven was up', 'How long ago a pizza was ready.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('secondsSinceDelivered', 'seconds since it was delivered', 'How long ago a pizza was delivered.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('bakedNowIfInAt', 'would be baked now had it gone into the oven at', 'When a pizza would have had to go in to be ready right now.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Mentor', 'Mentor', 'Somebody who can help when they are asked.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('HelpCall', 'Help call', 'Somebody asking for help with something.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasExpertise', 'knows', 'The skills a mentor has.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasExpert', 'has expert', 'Which mentors have a skill.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('matchesMentor', 'matches mentor', 'The mentors who could take a call, worked out from the skill it needs.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('pickedBy', 'picked by', 'The mentor who took a call.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('forfeitedBy', 'passed back by', 'A mentor who gave a call back for somebody else to take.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('resolvedBy', 'resolved by', 'The mentor who solved a call.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('atDesk', 'at desk', 'The desk a call comes from.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('requestedAt', 'requested at', 'When somebody asked for help.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
 
 -- ----------------------------------------------------------------------------
 -- WorldTemplates: The worlds this platform ships with: each is a world file of the worlds folder (worlds/README.md says what a world file is), offered at home when a world is added. A world is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other world file can be dropped onto the home page.

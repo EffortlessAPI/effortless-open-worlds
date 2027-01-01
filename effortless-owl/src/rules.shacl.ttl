@@ -3645,6 +3645,26 @@ effortless-open-worlds-shapes:Things_NodeKind a sh:NodeShape ;
         """ ;
     ] .
 
+# === Rules for ViewTerms ===
+effortless-open-worlds-shapes:ViewTerms_Name a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds:ViewTerms ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_ViewTerms_Name" ;
+        sh:construct """
+            PREFIX effortless-open-worlds: <https://example.org/effortless-open-worlds#>
+            CONSTRUCT {
+                $this effortless-open-worlds:name ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds:ViewTerms .
+    OPTIONAL { $this effortless-open-worlds:label ?label . }
+                BIND(?label AS ?_result)
+            }
+        """ ;
+    ] .
+
 # === Rules for Vocabularies ===
 effortless-open-worlds-shapes:Vocabularies_Name a sh:NodeShape ;
     sh:targetClass effortless-open-worlds:Vocabularies ;
@@ -4006,4 +4026,4 @@ effortless-open-worlds-shapes:WorldsCardinality a sh:NodeShape ;
     sh:targetClass effortless-open-worlds:Worlds ;
     sh:property [ sh:path effortless-open-worlds:appUser ; sh:maxCount 1 ] .
 
-# Generated 182 SHACL rules
+# Generated 183 SHACL rules

@@ -9,7 +9,7 @@ description: 'Jessica Talisman''s ontology explainer, as a rulebook: the page''s
 annotations:
   erb:schema: https://example.com/cmcc-schema/v1
   erb:json: '{"_meta": {"erb": {"modules": {"schema": {"enabled": true}, "security": {"identity": "jwt", "enabled": true}, "delivery": {"enabled": true}}}}}'
-  erb:keys: $schema Name Description __meta__ Graphs Rules FiringKinds Things Portraits PortraitAliases Properties PropertyAxioms ClassDefinitions PickGroups PickLinks Statements Firings DisjointChecks Vocabularies VocabularyLinks CompetencyQuestions Scenarios ScenarioFactChanges ScenarioRuleSettings ScenarioPicks ScenarioDepartures NodeLayouts LayoutSlots PageTexts WorldTexts Engines RulebookTools Stops StreetFeatureGroups StreetFeatures WorldTemplates RulebookVersions RulebookEdits ERBTables ERBFields ERBRoles ERBUsers ERBRoleTablePermissions ERBRoleFieldPermissions ERBContextVariables ERBPackages ERBEpics ERBFeatures ERBEffortClasses ERBDeliveryDisciplines ERBBuildPhases ERBUserStories ERBAcceptanceCriteria ERBProposalSections ERBStatusSnapshots ERBStoryDependencies ERBProposalLines ERBDiscountTiers _meta AppUsers AppRoles ERBCustomizations Worlds
+  erb:keys: $schema Name Description __meta__ Graphs Rules FiringKinds Things Portraits PortraitAliases Properties PropertyAxioms ClassDefinitions PickGroups PickLinks Statements Firings DisjointChecks Vocabularies VocabularyLinks CompetencyQuestions Scenarios ScenarioFactChanges ScenarioRuleSettings ScenarioPicks ScenarioDepartures NodeLayouts LayoutSlots PageTexts WorldTexts Engines RulebookTools Stops StreetFeatureGroups StreetFeatures ViewTerms WorldTemplates RulebookVersions RulebookEdits ERBTables ERBFields ERBRoles ERBUsers ERBRoleTablePermissions ERBRoleFieldPermissions ERBContextVariables ERBPackages ERBEpics ERBFeatures ERBEffortClasses ERBDeliveryDisciplines ERBBuildPhases ERBUserStories ERBAcceptanceCriteria ERBProposalSections ERBStatusSnapshots ERBStoryDependencies ERBProposalLines ERBDiscountTiers _meta AppUsers AppRoles ERBCustomizations Worlds
 prefixes:
   linkml: https://w3id.org/linkml/
   towns: https://effortlessapi.github.io/effortless-open-worlds/ns/towns#
@@ -151,6 +151,10 @@ classes:
         inlined_as_list: true
       StreetFeatures:
         range: StreetFeatures
+        multivalued: true
+        inlined_as_list: true
+      ViewTerms:
+        range: ViewTerms
         multivalued: true
         inlined_as_list: true
       WorldTemplates:
@@ -2479,6 +2483,28 @@ classes:
         required: true
       Name:
         description: Order 1. The drawing, as the page words it.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{Label}}
+  ViewTerms:
+    description: The kinds of thing and kinds of fact the platform's views can draw, each with its name and what it is in plain words. Which view draws which is the catalog's (the widgets' requiresTerm and supportsTerm); what a term needs is read from its own definition.
+    attributes:
+      ViewTermId:
+        description: 'The term, by its local name: what follows the # of its IRI in the catalog (owns, FerrisWheel).'
+        range: string
+        identifier: true
+      Label:
+        description: 'Its name as a page lists it: the label its definition has where the platform ships it (a type of world''s taxonomy, or a built-in world).'
+        range: string
+        required: true
+      Description:
+        description: 'What it is, in a sentence or two for somebody who is filling a view: the list under every view, the popup that picks terms, and the conversation read it.'
+        range: string
+        required: true
+      Name:
+        description: Order 1. The term's name.
         range: string
         annotations:
           erb:fieldType: calculated

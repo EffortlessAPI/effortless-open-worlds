@@ -2888,6 +2888,16 @@ RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(label, '') FROM street_features WHERE street_feature_id = p_street_feature_id))::text;
 $$ LANGUAGE sql STABLE;
 
+-- calc_view_terms_name
+-- Field: ViewTerms.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_view_terms_name(p_view_term_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(label, '') FROM view_terms WHERE view_term_id = p_view_term_id))::text;
+$$ LANGUAGE sql STABLE;
+
 -- calc_world_templates_name
 -- Field: WorldTemplates.Name
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -4678,6 +4688,12 @@ DROP TRIGGER IF EXISTS erb_memo_upd ON street_features;
 DROP TRIGGER IF EXISTS erb_memo_del ON street_features;
 DROP TRIGGER IF EXISTS erb_memo_trunc ON street_features;
 DROP TRIGGER IF EXISTS erb_memo_old ON street_features;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON view_terms;
+DROP TRIGGER IF EXISTS erb_memo_ins ON view_terms;
+DROP TRIGGER IF EXISTS erb_memo_upd ON view_terms;
+DROP TRIGGER IF EXISTS erb_memo_del ON view_terms;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON view_terms;
+DROP TRIGGER IF EXISTS erb_memo_old ON view_terms;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON world_templates;
 DROP TRIGGER IF EXISTS erb_memo_ins ON world_templates;
 DROP TRIGGER IF EXISTS erb_memo_upd ON world_templates;
