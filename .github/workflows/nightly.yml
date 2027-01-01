@@ -19,7 +19,55 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # The pages are made once and handed to each part: three machines asking the hosted tool for the same 26 MB at the same moment were answered with an error
+  # (run 53186214362, 2027-01-01).
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      # same as tests.yml (a service cannot be shared by a composite action)
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+    steps:
+      # (the night's run is of the line the work is on, which main has once its pull request is squashed)
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'schedule' && 'effortless-loops-talismans-towns' || '' }}
+
+      - uses: ./.github/actions/setup
+
+      - name: The effortless CLI, installed globally
+        run: npm install -g @effortlessapi/cli
+
+      # The two documentation pages the app serves (app/public/rulespeak/ and app/public/world-docs/ documentation.html, 26 MB each) are git-ignored and
+      # made by the build's steps rulebooktorulespeak and worldrulebooktodocumentation (effortless.json): the same two calls, here, in their folders.
+      # Without them the pages answer 404 (concepts, front, lap, stops-page: nightly run 51668418444). The step fails when a page is not made.
+      - name: The documentation pages the build writes
+        run: |
+          (cd app/public/rulespeak && effortless rulebook-to-documentation -i ../../../effortless-rulebook/effortless-rulebook.json -p languages=all -p rulespeak=true)
+          (cd app/public/world-docs && effortless rulebook-to-documentation -i ../../../world-tables/effortless-rulebook.rulebook.json -p languages=all -p rulespeak=true)
+          ls -la app/public/rulespeak/documentation.html app/public/world-docs/documentation.html
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: documentation-pages
+          path: app/public/*/documentation.html
+          if-no-files-found: error
+
   slow-tests:
+    needs: pages
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -76,14 +124,11 @@ jobs:
           npm install -g @effortlessapi/cli
           command -v effortless
 
-      # The two documentation pages the app serves (app/public/rulespeak/ and app/public/world-docs/ documentation.html, 26 MB each) are git-ignored and
-      # made by the build's steps rulebooktorulespeak and worldrulebooktodocumentation (effortless.json): the same two calls, here, in their folders.
-      # Without them the pages answer 404 (concepts, front, lap, stops-page: nightly run 51668418444). The step fails when a page is not made.
-      - name: The documentation pages the build writes
-        run: |
-          (cd app/public/rulespeak && effortless rulebook-to-documentation -i ../../../effortless-rulebook/effortless-rulebook.json -p languages=all -p rulespeak=true)
-          (cd app/public/world-docs && effortless rulebook-to-documentation -i ../../../world-tables/effortless-rulebook.rulebook.json -p languages=all -p rulespeak=true)
-          ls -la app/public/rulespeak/documentation.html app/public/world-docs/documentation.html
+      # (the two documentation pages, made by the job before this one)
+      - uses: actions/download-artifact@v4
+        with:
+          name: documentation-pages
+          path: app/public
 
       - name: The slow tests (every file the quick run leaves out)
         run: node testing/run-all.mjs --over 30 --shard ${{ matrix.shard }}/3
