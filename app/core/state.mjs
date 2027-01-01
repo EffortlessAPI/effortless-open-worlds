@@ -174,7 +174,8 @@ function write(fn, { log = true } = {}) {
 // An error is a 400 unless it says its own status (a route throws Object.assign(new Error(...), { status: 404 })), which is the one answered.
 const statusOf = (e) => (Number.isInteger(e?.status) && e.status >= 400 && e.status < 600 ? e.status : 400);
 const route = (fn) => async (req, res) => {
-  try { res.json(await fn(req)); } catch (e) { console.error(e.message); res.status(statusOf(e)).json({ error: e.message }); }
+  // (a refusal says itself; a fault of the program, a TypeError, is written with where it happened)
+  try { res.json(await fn(req)); } catch (e) { console.error(e instanceof TypeError ? `${req.method} ${req.path}: ${e.stack}` : e.message); res.status(statusOf(e)).json({ error: e.message }); }
 };
 // A page action: the write, then the page as the request's engine now computes it.
 const action = (fn) => route((req) => write(async () => {

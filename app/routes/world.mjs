@@ -427,12 +427,12 @@ async function changeWorld(req, ops) {
 }
 
 export function mount(app) {
-app.get('/api/tables/facts', route((req) => tablesEngine.facts(engineOf(req), engineIdOf(req))));
+app.get('/api/tables/facts', route(async (req) => { await takeFiles(engineOf(req)); return tablesEngine.facts(engineOf(req), engineIdOf(req)); }));
 // The world's closed-world checks as SHACL, written by the platform from the tables as they are now (the OWL stop shows them beside the ontology's Turtle).
 app.get('/api/tables/shapes.ttl', async (req, res) => {
   try { res.type('text/turtle').attachment('world.shapes.ttl').send(await tables.shapes(await tablesEngine.written(engineOf(req)))); } catch (e) { console.error(e.message); res.status(500).type('text/plain').send(e.message); }
 });
-app.get('/api/tables/rows', route((req) => tablesEngine.rows(engineOf(req), engineIdOf(req))));
+app.get('/api/tables/rows', route(async (req) => { await takeFiles(engineOf(req)); return tablesEngine.rows(engineOf(req), engineIdOf(req)); }));
 // The tables as a page lists them (the Postgres stop): each with its fields and every value, and the property a class is said with.
 app.get('/api/tables/view', route(async (req) => {
   await takeFiles(engineOf(req));
@@ -444,7 +444,7 @@ app.post('/api/tables/conformance', route((req) => tablesEngine.compare(engineOf
 
 app.get('/api/world', route(async (req) => { await takeFiles(engineOf(req)); return worldNow(req); }));
 // The world's clock alone (what the clock on every page's band reads every few seconds): the engine's WorldNow at the instant `at`, and the clock's fields.
-app.get('/api/world/clock', route(async (req) => ({ clock: (await tablesEngine.facts(engineOf(req), engineIdOf(req))).clock })));
+app.get('/api/world/clock', route(async (req) => (await takeFiles(engineOf(req)), { clock: (await tablesEngine.facts(engineOf(req), engineIdOf(req))).clock })));
 // (what the change itself has to say comes back beside the world: a growth says what it brought)
 app.post('/api/world/edit', route((req) => write(async () => { const said = await changeWorld(req, req.body?.ops); return { ...said, view: await worldNow(req) }; })));
 // The worlds this one can grow into, with what each would bring (the gear's foot).

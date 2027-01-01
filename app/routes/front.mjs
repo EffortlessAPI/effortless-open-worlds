@@ -10,8 +10,8 @@ import { typePicture, CATALOG_TYPE } from '../lib/catalog.mjs';
 import { portraitImage } from '../lib/portraits.mjs';
 import { HUB, LAUNCH, FRONT } from '../core/env.mjs';
 import { onShutdown } from '../core/shutdown.mjs';
-import { ws, engines, explainer, runningEngine, fill } from '../core/rows.mjs';
-import { first, route, layHere, savedAfter, rowsNow } from '../core/state.mjs';
+import { engineOf, ws, engines, explainer, runningEngine, fill } from '../core/rows.mjs';
+import { first, route, layHere, savedAfter, rowsNow, takeFiles } from '../core/state.mjs';
 import { signIn, people } from './door.mjs';
 import { BOOT_STEPS } from './explainer.mjs';
 import { saysOf, sinceOf, partTables, shipped } from './versions.mjs';
@@ -176,6 +176,7 @@ const partChanges = (part, theirs, base) => Object.fromEntries(Object.entries(pa
 
 export function mount(app) {
 app.get('/api/home', route(async (req) => {
+  await takeFiles(engineOf(req));          // (a rulebook file a build wrote is taken in first: what each world says is worked out with every table it has)
   const who = whoIs(req);
   await ensureStarter(who);
   const worlds = await people.worldsOf(who.id);

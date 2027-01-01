@@ -239,6 +239,7 @@ export class Workspace {
     const out = [];
     for (const [name, t] of Object.entries(this.tables)) {
       if (this.tableVersion[name] === versions[name]) continue;
+      if (!Array.isArray(data[name])) continue;          // (a table the rulebook file gained since, by a build: its rows are the file's, no change of the reader's)
       const before = new Map(data[name].map((row, index) => [String(row[t.key]), { row, index }]));
       this.data[name].forEach((row, index) => {
         const key = String(row[t.key]), old = before.get(key);
