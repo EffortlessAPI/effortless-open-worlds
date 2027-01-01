@@ -45,10 +45,10 @@ test('classes never together: said, contradicted, taken back; and a class with a
     // out as a file and in again: the pictures are still theirs. (The world has spare portraits named Library and Accountant, and classes by those names too: a
     // file that named one id twice was refused when it came back.)
     const file = await fileOf(app, hub);
-    assert.ok(file.classes.find((c) => c.id === 'Office').portrait.emoji, 'the class says its picture');
+    assert.ok(file.classes.find((c) => c.id === 'Office').portrait.svg, 'the class says its picture, as it is drawn');
     const back = worldRows(JSON.stringify(file), hub);
     const specOf = (image) => (image ? portraitSpec(image) : null), worn = (id) => specOf(back.Portraits.find((p) => p.PortraitId === back.Things.find((x) => x.ThingId === id).Portrait)?.Image);
-    assert.deepEqual(['Office', 'Building', 'Person', 'Place', 'Library'].map(worn), [{ emoji: '🏢' }, { url: 'https://example.org/building.png' }, specOf(cls(t, 'Person').image), null, null]);
+    assert.deepEqual(['Office', 'Building', 'Person', 'Place', 'Library'].map(worn), [portraitSpec(image('OfficeBuilding')), { url: 'https://example.org/building.png' }, specOf(cls(t, 'Person').image), null, null]);
     assert.equal(back.Portraits.length, t.portraits.length, 'every portrait the world had, worn or spare');
 
     // (and a change made in the concept form, where a class is a table, leaves them as they were)

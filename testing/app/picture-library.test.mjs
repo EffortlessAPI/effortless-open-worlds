@@ -24,6 +24,7 @@ test('the library: drawn pictures in groups, the emoji one of them, a group for 
     const { kinds, worlds, recent, pictures } = await app.api('GET', '/api/pictures');
     assert.deepEqual(kinds, [...KINDS, ...worlds], 'the groups, in the order the chooser files them: the library\'s, then the other worlds\'');
     assert.deepEqual(recent, [], 'nothing has been used yet');
+    assert.equal((await fetch('http://127.0.0.1:44950/api/pictures')).headers.get('content-encoding'), 'gzip', 'some megabytes of drawings, sent zipped');
     const own = pictures.filter((p) => !p.id.includes('/'));
     for (const [kind, n] of Object.entries(AT_LEAST)) assert.ok(own.filter((p) => p.kind === kind).length >= n, `${kind}: ${own.filter((p) => p.kind === kind).length} of at least ${n}`);
     for (const what of ['id', 'label', 'image']) assert.equal(new Set(own.map((p) => p[what])).size, own.length, `every picture of the library has its own ${what}`);

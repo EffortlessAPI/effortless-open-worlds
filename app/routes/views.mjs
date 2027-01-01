@@ -1,6 +1,7 @@
 // What the platform's catalog says can show a world (its visualizers), the views a world is shown in, the portraits of the
 // other built-in worlds, and the built-in worlds themselves with a version's rows as a world file (read by routes/front.mjs).
 import fs from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import path from 'node:path';
 import { Workspace } from '../lib/workspace.mjs';
 import { builtInWorlds, worldRows as rowsOfWorldFile, worldFile, portraitsOf } from '../lib/worldfile.mjs';
@@ -91,6 +92,14 @@ function bringPortrait(key, label) {
 // version is open, and it is drawn once for a rulebook file, by the hash of its text. `worlds`: which of the groups are worlds. `recent`: the ids
 // picked last in the whole app, newest first (lib/picture-uses.mjs), those that are still offered here.
 const RECENT = 24;
+// The answer is three megabytes of drawings, a fifteenth of that zipped: this one is zipped for a browser that takes it.
+const zipped = (req, res, next) => {
+  if (/\bgzip\b/.test(req.get('Accept-Encoding') ?? '')) {
+    const plain = res.json.bind(res);
+    res.json = (body) => (res.statusCode === 200 ? res.type('json').set({ 'Content-Encoding': 'gzip', Vary: 'Accept-Encoding' }).send(gzipSync(JSON.stringify(body))) : plain(body));
+  }
+  next();
+};
 let drawn = { hash: null, kinds: [], pictures: [] };
 function library() {
   if (drawn.hash !== ws.hub.hash) {
@@ -183,7 +192,7 @@ function worldFileOf(rows, as) {
 
 export function mount(app) {
 app.get('/api/portraits/other-worlds', route(async () => ({ worlds: otherWorldsPortraits() })));
-app.get('/api/pictures', route(pictureLibrary));
+app.get('/api/pictures', zipped, route(pictureLibrary));
 app.get('/api/pictures/recent', route(async () => ({ recent: (await pictureLibrary()).recent })));      // (what a page that has the library asks again after a pick)
 
 app.get('/api/visualizers', route(async () => {
