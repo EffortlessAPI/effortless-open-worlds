@@ -14,8 +14,8 @@
     rdfs:comment "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
     dcterms:title "The Platform" ;
     dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/administration/version/968499a50dd87fdf> ;
-    owl:versionInfo "968499a50dd87fdf" .
+    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/administration/version/9b84223751ee742a> ;
+    owl:versionInfo "9b84223751ee742a" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
@@ -190,7 +190,7 @@ admin:Board a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Board" ;
     admin:hasPage "/board/"^^xsd:string ;
     admin:hosting "in-page"^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World ;
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:Railways, admin:World ;
     admin:implements admin:Unknowns, admin:BoxesAndArrows ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "nothing"^^xsd:string ;
@@ -230,8 +230,8 @@ admin:Railway a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Railway" ;
     admin:hasPage "/railway/"^^xsd:string ;
     admin:hosting "in-page"^^xsd:string ;
-    admin:shows admin:Town, admin:Garages ;
-    admin:implements admin:RailStation, admin:RailTrack, admin:Reach, admin:RailTrain, admin:Signalling, admin:Unknowns, admin:LinksOnHover ;
+    admin:shows admin:Town, admin:Garages, admin:Railways ;
+    admin:implements admin:RailStation, admin:RailTrack, admin:Reach, admin:RailTrain, admin:Signalling, admin:Unknowns, admin:LinksOnHover, admin:RailEngine, admin:RailBridge, admin:RailSignal, admin:OnBoard ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
     admin:hasDescription "A railway: stations, the track between them and where a train can get."^^xsd:string .
@@ -390,15 +390,15 @@ admin:Catalog a owl:NamedIndividual, admin:Story ;
 
 admin:TypeScript a owl:NamedIndividual, admin:Engine ;
     rdfs:label "TypeScript" ;
-    admin:computes admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World .
+    admin:computes admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:Railways, admin:World .
 
 admin:Postgres a owl:NamedIndividual, admin:Engine ;
     rdfs:label "Postgres" ;
-    admin:computes admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World .
+    admin:computes admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:Railways, admin:World .
 
 admin:OWL a owl:NamedIndividual, admin:Engine ;
     rdfs:label "OWL" ;
-    admin:computes admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World .
+    admin:computes admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:Railways, admin:World .
 
 admin:Workshop a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Workshop" ;
@@ -475,8 +475,8 @@ admin:Signalling a owl:NamedIndividual, admin:Widget ;
 
 admin:RailJourneys a owl:NamedIndividual, admin:Story ;
     rdfs:label "Rail journeys" ;
-    admin:isStoryOf admin:Town ;
-    admin:uses admin:RailStation, admin:RailTrack, admin:Reach, admin:RailTrain, admin:Signalling .
+    admin:isStoryOf admin:Town, admin:Railways ;
+    admin:uses admin:RailStation, admin:RailTrack, admin:Reach, admin:RailTrain, admin:Signalling, admin:RailEngine, admin:RailBridge, admin:RailSignal, admin:OnBoard .
 
 admin:Stove a owl:NamedIndividual, admin:Widget ;
     rdfs:label "Stove" ;
@@ -632,7 +632,7 @@ admin:Graph a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
     admin:hasDescription "The world's graph, the one beside every view, on its own: everybody, the links between them and what follows from them."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:Railways, admin:World .
 
 admin:OwlAndShacl a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "OWL and SHACL" ;
@@ -642,7 +642,7 @@ admin:OwlAndShacl a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "OWL file"^^xsd:string ;
     admin:writes "an import of the ontology form"^^xsd:string ;
     admin:hasDescription "The world as the Turtle an ontologist opens, with the SHACL checks beside it."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:Railways, admin:World .
 
 admin:LinkML a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "LinkML" ;
@@ -652,7 +652,7 @@ admin:LinkML a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "LinkML file"^^xsd:string ;
     admin:writes "an import of the concept form"^^xsd:string ;
     admin:hasDescription "The same model as a LinkML schema and its data; the data is edited on the page."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:Railways, admin:World .
 
 admin:OntologyEditor a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Ontology editor" ;
@@ -662,7 +662,7 @@ admin:OntologyEditor a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "ontology form"^^xsd:string ;
     admin:writes "the ontology form"^^xsd:string ;
     admin:hasDescription "The ontology as tables: things, properties, statements, axioms and rules."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:Railways, admin:World .
 
 admin:ConceptEditor a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Concept editor" ;
@@ -672,7 +672,7 @@ admin:ConceptEditor a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "concept form"^^xsd:string ;
     admin:writes "the concept form"^^xsd:string ;
     admin:hasDescription "A table per class and per property, as a domain expert would lay it out."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:Railways, admin:World .
 
 admin:PostgresTables a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Postgres database" ;
@@ -682,7 +682,7 @@ admin:PostgresTables a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "tables"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
     admin:hasDescription "The world as the tables the platform writes from its rulebook: a fact is a row, a rule a column."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:Railways, admin:World .
 
 admin:RulebookEditor a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Rulebook editor" ;
@@ -692,7 +692,7 @@ admin:RulebookEditor a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "tables"^^xsd:string ;
     admin:writes "an import of the tables"^^xsd:string ;
     admin:hasDescription "The general-purpose editor every rulebook gets, on the world's tables."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:Railways, admin:World .
 
 admin:Excel a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Excel" ;
@@ -702,7 +702,7 @@ admin:Excel a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "Excel file"^^xsd:string ;
     admin:writes "an import of the tables"^^xsd:string ;
     admin:hasDescription "The world's tables as a workbook: every rule a live formula."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:Railways, admin:World .
 
 admin:Docs a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Docs" ;
@@ -712,7 +712,7 @@ admin:Docs a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "tables"^^xsd:string ;
     admin:writes "nothing"^^xsd:string ;
     admin:hasDescription "The rules of the world's tables in plain language, in 16 languages."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:Railways, admin:World .
 
 admin:Discuss a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Discuss" ;
@@ -721,7 +721,7 @@ admin:Discuss a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
     admin:hasDescription "A conversation that changes the world: say in your own words what should change, and a language model makes the change."^^xsd:string ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World .
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:Railways, admin:World .
 
 admin:TownHall a owl:NamedIndividual, admin:Visualizer ;
     rdfs:label "Town Hall" ;
@@ -790,7 +790,7 @@ admin:Validator a owl:NamedIndividual, admin:Visualizer ;
     admin:hasPage "/validator/"^^xsd:string ;
     admin:hosting "in-page"^^xsd:string ;
     admin:showsGraphBeside "false"^^xsd:boolean ;
-    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:World ;
+    admin:shows admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Pizza, admin:Railways, admin:World ;
     admin:implements admin:PointOfView, admin:Doors, admin:Vouchers, admin:Blanks, admin:Questions, admin:Cast ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
@@ -816,7 +816,7 @@ admin:Cast a owl:NamedIndividual, admin:Widget ;
 
 admin:PointsOfView a owl:NamedIndividual, admin:Story ;
     rdfs:label "Points of view" ;
-    admin:isStoryOf admin:Town, admin:Garages, admin:Administration, admin:Process, admin:World ;
+    admin:isStoryOf admin:Town, admin:Garages, admin:Administration, admin:Process, admin:Railways, admin:World ;
     admin:uses admin:PointOfView, admin:Doors, admin:Vouchers, admin:Blanks, admin:Questions, admin:Cast .
 
 admin:Pizza a owl:NamedIndividual, admin:WorldType ;
@@ -824,6 +824,36 @@ admin:Pizza a owl:NamedIndividual, admin:WorldType ;
     admin:opensIn admin:Pizzeria ;
     admin:startsWith admin:Graph, admin:OntologyEditor ;
     admin:offersNext admin:Docs, admin:Discuss .
+
+admin:Railways a owl:NamedIndividual, admin:WorldType ;
+    rdfs:label "Railways" ;
+    admin:opensIn admin:Railway ;
+    admin:startsWith admin:Graph, admin:OntologyEditor ;
+    admin:offersNext admin:Docs, admin:Discuss .
+
+admin:RailEngine a owl:NamedIndividual, admin:Widget ;
+    rdfs:label "Engine on a train" ;
+    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#Engine"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#isPulledBy"^^xsd:string ;
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#isPushedBy"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#weighsTons"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#isPainted"^^xsd:string ;
+    admin:binds "engine=Engine"^^xsd:string, "pulledBy=isPulledBy"^^xsd:string, "pushedBy=isPushedBy"^^xsd:string, "weighs=weighsTons"^^xsd:string, "paint=isPainted"^^xsd:string .
+
+admin:RailBridge a owl:NamedIndividual, admin:Widget ;
+    rdfs:label "Railway bridge" ;
+    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#Bridge"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#carriesTrackTo"^^xsd:string ;
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#goesOver"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#crackInches"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#takesEnginesUpTo"^^xsd:string ;
+    admin:binds "bridge=Bridge"^^xsd:string, "carries=carriesTrackTo"^^xsd:string, "over=goesOver"^^xsd:string, "crack=crackInches"^^xsd:string, "takes=takesEnginesUpTo"^^xsd:string .
+
+admin:RailSignal a owl:NamedIndividual, admin:Widget ;
+    rdfs:label "Signal" ;
+    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#Barred"^^xsd:string ;
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#ClearToGo"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#OnHold"^^xsd:string, "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#isOnHold"^^xsd:string ;
+    admin:binds "barred=Barred"^^xsd:string, "clear=ClearToGo"^^xsd:string, "onHold=OnHold"^^xsd:string, "hold=isOnHold"^^xsd:string .
+
+admin:OnBoard a owl:NamedIndividual, admin:Widget ;
+    rdfs:label "Who is on board" ;
+    admin:requiresTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#isDrivenBy"^^xsd:string ;
+    admin:supportsTerm "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#carriesChildren"^^xsd:string ;
+    admin:binds "drivenBy=isDrivenBy"^^xsd:string, "children=carriesChildren"^^xsd:string .
 
 admin:World a owl:NamedIndividual, admin:WorldType ;
     rdfs:label "World" ;
@@ -945,7 +975,7 @@ admin:ClassTree a owl:NamedIndividual, admin:Visualizer ;
     admin:reads "facts"^^xsd:string ;
     admin:writes "facts"^^xsd:string ;
     admin:hasDescription "Every class as the tree it is: who is stated to be in it, who the rules put there, and which classes share no member."^^xsd:string ;
-    admin:shows admin:Pizza, admin:Town, admin:Administration, admin:Process, admin:Garages, admin:World ;
+    admin:shows admin:Pizza, admin:Town, admin:Administration, admin:Process, admin:Garages, admin:Railways, admin:World ;
     admin:implements admin:ClassBranches, admin:ClassMembers, admin:Clashes .
 
 admin:Orders a owl:NamedIndividual, admin:Visualizer ;

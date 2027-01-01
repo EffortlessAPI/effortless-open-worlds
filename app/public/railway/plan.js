@@ -14,8 +14,14 @@
 //                the track, and back. A train the world says has not left yet (left: false, a value the world works out from its
 //                departure and its own clock) waits at its platform, with the seconds it has left (wait); one the world says nothing of either way runs
 //   Signalling   a signal box (box) beside the station it controls (runs)
+//   RailEngine   the engine at the front of a train (pulledBy) and the one at its back (pushedBy), each in its own paint (paint) and as big as it is heavy
+//                (weighs); a train the world names no engine of is drawn with the engine of its kind, as before
+//   RailBridge   a bridge (bridge) where the track it carries crosses the river (carries: a station at each end of that track), the crack in it as long as it
+//                is (crack) and the sign that says what it takes (takes); a train that goes over a bridge (over) goes that way round
+//   RailSignal   the signal beside a train: at stop for a train that must not go (barred) or that somebody holds (onHold, hold), at go for one that may (clear)
+//   OnBoard      who drives a train (drivenBy) and how many children are on it (children)
 //
-// Each individual is drawn as ONE thing, the first of: station, train, signal box. Whatever is none of them is carried: kept in the world as it is, listed
+// Each individual is drawn as ONE thing, the first of: station, train, signal box, engine, bridge. Whatever is none of them is carried: kept in the world as it is, listed
 // at the side, never drawn as something it is not. A kind of fact no widget reads is carried too.
 export function railwayPlan(view, bindings) {
   const term = (widget, role) => {
@@ -24,12 +30,17 @@ export function railwayPlan(view, bindings) {
     if (!t) throw new Error(`The catalog says nothing of the role ${role} of the widget ${widget}, which it says this picture implements`);
     return t;
   };
+  const may = (widget, role) => bindings?.[widget]?.roles?.[role] ?? null;      // (a term the widget supports, not one it requires: a catalog may leave it out)
   const T = {
     station: term('RailStation', 'station'), junction: term('RailStation', 'junction'), terminus: term('RailStation', 'terminus'),
     track: term('RailTrack', 'track'), closed: bindings?.RailTrack?.roles?.closed ?? null /* (a term the widget supports, not one it requires: a catalog may leave it out) */, reaches: term('Reach', 'reaches'),
     train: term('RailTrain', 'train'), express: term('RailTrain', 'express'), freight: term('RailTrain', 'freight'), at: term('RailTrain', 'at'),
     headsTo: term('RailTrain', 'heads'), canGetTo: term('RailTrain', 'gets'), departs: term('RailTrain', 'departs'), left: term('RailTrain', 'left'), wait: term('RailTrain', 'wait'),
     box: term('Signalling', 'box'), controls: term('Signalling', 'runs'),
+    engine: term('RailEngine', 'engine'), pulledBy: term('RailEngine', 'pulledBy'), pushedBy: may('RailEngine', 'pushedBy'), weighs: may('RailEngine', 'weighs'), paint: may('RailEngine', 'paint'),
+    bridge: term('RailBridge', 'bridge'), carries: term('RailBridge', 'carries'), over: may('RailBridge', 'over'), crack: may('RailBridge', 'crack'), takes: may('RailBridge', 'takes'),
+    barred: term('RailSignal', 'barred'), clear: may('RailSignal', 'clear'), onHold: may('RailSignal', 'onHold'), hold: may('RailSignal', 'hold'),
+    drivenBy: term('OnBoard', 'drivenBy'), children: may('OnBoard', 'children'),
   };
   for (const key of ['individuals', 'isA', 'links', 'values']) if (!Array.isArray(view?.[key])) throw new Error(`The world's answer has no list of ${key}`);
   const who = new Map(view.individuals.map((i) => [i.id, i]));
@@ -74,6 +85,18 @@ export function railwayPlan(view, bindings) {
   const reach = Object.fromEntries(stations.map((s) => [s.id, objects(T.reaches, s.id).filter((o) => station.has(o))]));
   const reachRules = Object.fromEntries(stations.map((s) => [s.id, [...new Set(linksOf(T.reaches).filter((l) => l.subject === s.id && station.has(l.object)).flatMap((l) => (l.stated ? ['stated'] : l.rules ?? [])))]]));
 
+  const numberOf = (property, id) => { const v = property ? rawOf(property, id) : null; return v == null || !Number.isFinite(Number(v)) ? null : Number(v); };
+  const yes = (v) => v === true || String(v).toLowerCase() === 'true';
+  // The engines, as the world says each looks; and the bridges that carry a piece of track of this map.
+  const engineOf = (id) => ({ ...face(id), tons: numberOf(T.weighs, id), paint: T.paint ? valueOf(T.paint, id) : null });
+  const isEngine = (id) => !!T.engine && is(id, T.engine);
+  const bridges = (T.bridge ? view.individuals.filter((i) => !taken.has(i.id) && is(i.id, T.bridge)) : []).map((i) => {
+    const ends = [...new Set(objects(T.carries, i.id).filter((x) => station.has(x)))];
+    const track = [...tracks.values()].find((t) => ends.includes(t.a) && ends.includes(t.b)) ?? null;
+    return { ...face(i.id), track: track?.key ?? null, crack: numberOf(T.crack, i.id), takes: numberOf(T.takes, i.id) };
+  }).filter((b) => b.track);
+  const bridge = new Map(bridges.map((b) => [b.id, b]));
+
   const trains = claim(T.train).map((id) => {
     const at = objects(T.at, id).find((x) => station.has(x)) ?? null, headsTo = objects(T.headsTo, id).find((x) => station.has(x)) ?? null;
     const gets = objects(T.canGetTo, id).filter((x) => station.has(x));
@@ -83,13 +106,31 @@ export function railwayPlan(view, bindings) {
       waits: left === false, secondsLeft: wait == null ? null : Number(wait),
       // the world says whether it can get where it heads; a train that is there already has nowhere to go
       canGet: !!(at && headsTo && headsTo !== at && gets.includes(headsTo)), there: !!(at && headsTo === at), route: null };
-    if (t.canGet) t.route = routeOf(at, headsTo);
+    const engines = (property) => (property ? objects(property, id).filter(isEngine).map(engineOf) : []);
+    t.front = engines(T.pulledBy)[0] ?? null; t.back = engines(T.pushedBy)[0] ?? null;
+    t.over = (T.over ? objects(T.over, id) : []).filter((x) => bridge.has(x));
+    // (whether it must not go, may go or is being held is the world's to say, each a class it is or is not in)
+    t.barred = !!T.barred && is(id, T.barred); t.clear = !!T.clear && is(id, T.clear);
+    t.held = (!!T.onHold && is(id, T.onHold)) || (!!T.hold && yes(rawOf(T.hold, id)));
+    t.signalled = t.barred || t.held || t.clear;
+    t.driver = T.drivenBy ? objects(T.drivenBy, id)[0] ?? null : null; t.children = numberOf(T.children, id);
+    if (t.canGet) t.route = routeOver(at, headsTo, t.over.map((b) => bridge.get(b).track)) ?? routeOf(at, headsTo);
     return t;
   });
   // The way along the track the drawing runs a train: only when the world says it can get where it heads, and only over track in service. It is the
   // shortest walk over the track to where it heads (the fewest pieces of track, the first station of the world's order first where two walks are as short),
   // calling at the stations on the way and nowhere else (owner, 2026-12-22: Old Bess "not go to Millbrook, and instead just go up and down the mountain").
   // Whether it can get there is the world's conclusion; the walk is the picture's.
+  // A train the world says goes over a bridge goes round by it: to one end of the track the bridge carries, over it, and on.
+  function routeOver(from, to, keys) {
+    const t = keys.map((k) => tracks.get(k)).find((x) => x && !x.closed);
+    if (!t) return null;
+    const ways = [[t.a, t.b, t.ab], [t.b, t.a, t.ba]].filter(([, , runs]) => runs).map(([x, y]) => {
+      const there = from === x ? [x] : routeOf(from, x), on = y === to ? [y] : routeOf(y, to);
+      return there && on && !there.includes(y) && !on.includes(x) ? [...there, ...on] : null;
+    }).filter(Boolean);
+    return ways.sort((a, b) => a.length - b.length)[0] ?? null;
+  }
   function routeOf(from, to) {
     const next = new Map(stations.map((s) => [s.id, []]));
     for (const t of tracks.values()) { if (t.closed) continue; if (t.ab) next.get(t.a).push(t.b); if (t.ba) next.get(t.b).push(t.a); }
@@ -104,6 +145,8 @@ export function railwayPlan(view, bindings) {
   const boxes = view.individuals.filter((i) => !taken.has(i.id) && is(i.id, T.box)).map((i) => ({ ...face(i.id), controls: objects(T.controls, i.id).find((x) => station.has(x)) ?? null }))
     .filter((b) => b.controls);
   for (const b of boxes) taken.add(b.id);
+  for (const b of bridges) taken.add(b.id);
+  for (const t of trains) for (const e of [t.front, t.back]) if (e) taken.add(e.id);
 
   const carried = view.individuals.filter((i) => !taken.has(i.id)).map((i) => face(i.id));
   const read = new Set(Object.values(T));
@@ -113,7 +156,7 @@ export function railwayPlan(view, bindings) {
     const k = kinds.get(f.property) ?? { property: f.property, words: f.words || f.property, count: 0 };
     k.count += 1; kinds.set(f.property, k);
   }
-  return { terms: T, stations, tracks: [...tracks.values()], reach, reachRules, trains, boxes, carried, carriedKinds: [...kinds.values()], none: stations.length === 0, drawn: [...taken] };
+  return { terms: T, stations, tracks: [...tracks.values()], reach, reachRules, trains, boxes, bridges, carried, carriedKinds: [...kinds.values()], none: stations.length === 0, drawn: [...taken] };
 }
 
 // Where each station stands on the map: along the line from its first terminus, a column a piece of track, a branch a row higher up into the hills.
@@ -153,6 +196,15 @@ export function mapOf(plan, kept = {}) {
   let start = Math.max(-1, ...Object.values(place).map((p) => p.col)) + 1;
   const visit = (id, col, row) => {
     put(id, col, row);
+    // A way round: a station next to this one and to the one the line goes on to stands up in the hills over the gap between the two, and the rest of
+    // the branches here lean back the other way, so neither runs through the station down the line.
+    const fresh = next.get(id).filter((n) => !place[n]), round = fresh.length > 1 ? fresh.slice(1).find((n) => next.get(fresh[0]).includes(n) && free(col, row + 1)) : null;
+    if (round) {
+      put(round, col, row + 1);
+      for (const n of fresh.slice(1)) if (n !== round && !place[n] && col > 0 && free(col - 1, row + 1)) visit(n, col - 1, row + 1);
+      visit(fresh[0], col + 1, row);
+      for (const n of next.get(round)) if (!place[n]) grow(round, n);
+    }
     let k = 0;
     for (const n of next.get(id)) if (!place[n]) { visit(n, place[id].col + 1, place[id].row + (k ? k : 0)); k += 1; }
   };
@@ -183,6 +235,10 @@ export function mapOf(plan, kept = {}) {
 export function riverOf(plan, place, keptRight = null) {
   const cols = Math.max(0, ...Object.values(place).map((p) => p.col));
   if (keptRight && place[keptRight] && place[keptRight].col >= 1) return { gap: place[keptRight].col - 1, right: keptRight };
+  // (a bridge of the world's own stands on the line: the river runs under it)
+  const own = (plan.bridges ?? []).map((b) => plan.tracks.find((t) => t.key === b.track)).filter((t) => t && !place[t.a]?.row && !place[t.b]?.row && Math.abs(place[t.a].col - place[t.b].col) === 1)
+    .map((t) => (place[t.a].col > place[t.b].col ? t.a : t.b))[0];
+  if (own) return { gap: place[own].col - 1, right: own };
   // (a branch crosses a gap where it is drawn: a station up in the hills stands half a column along, so one over the gap itself is in the river's way too)
   const drawn = (p) => p.col + (p.row ? 0.5 : 0);
   const branchy = (g) => plan.tracks.filter((t) => { const [p, q] = [place[t.a], place[t.b]]; return Math.min(drawn(p), drawn(q)) <= g + 0.5 && Math.max(drawn(p), drawn(q)) >= g + 0.5 && (p.row || q.row); }).length;

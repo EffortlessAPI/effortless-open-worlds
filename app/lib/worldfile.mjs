@@ -31,7 +31,7 @@ const fromXsd = Object.fromEntries(Object.entries(XSD).map(([k, v]) => [v, k]));
 const NOT_SETTINGS = ['Label', 'WorldId', 'WorldDescription', 'WorldSource', 'WorldType', 'LiteralQuote', 'LiteralTypeMarker', 'BuiltInSourceText', 'UserSourceText', 'NoConclusionsText', 'Rounds'];
 // The types of world (the rulebook's __meta__ type-namespaces gives each its namespace, and the catalog states each a WorldType: namespaces.test.mjs holds the three level).
 // World is a world started from scratch: of no domain, standing on no taxonomy but its own terms (2026-12-31).
-export const WORLD_TYPES = ['Town', 'Administration', 'Process', 'Garages', 'Pizza', 'World'];
+export const WORLD_TYPES = ['Town', 'Administration', 'Process', 'Garages', 'Pizza', 'Railways', 'World'];
 const KNOWN = ['format', 'type', 'id', 'name', 'description', 'source', 'classes', 'properties', 'axioms', 'definitions', 'individuals', 'portraits', 'facts', 'closed', 'rules', 'uses', 'settings', 'questions', 'random', 'views', 'picture', 'groups', 'growsInto'];
 
 const fail = (what) => { throw new Error(`The world file ${what}`); };

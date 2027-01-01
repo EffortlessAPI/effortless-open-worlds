@@ -20,6 +20,7 @@ const ADMIN = 'https://effortlessapi.github.io/effortless-open-worlds/ns/adminis
 const PROCESS = 'https://effortlessapi.github.io/effortless-open-worlds/ns/process#';
 const GARAGES = 'https://effortlessapi.github.io/effortless-open-worlds/ns/garages#';
 const PIZZA = 'https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#';
+const RAILWAYS = 'https://effortlessapi.github.io/effortless-open-worlds/ns/railways#';
 const WORLD = 'https://effortlessapi.github.io/effortless-open-worlds/ns/world#';
 
 const turtleOf = async (port) => {
@@ -40,7 +41,7 @@ test('the rulebook says the namespace of each type of world, as data', () => {
   const doc = JSON.parse(fs.readFileSync(committedHub(), 'utf8'));
   const row = doc.__meta__.data.find((r) => r.MetaKey === 'type-namespaces');
   assert.ok(row, '__meta__ has the row type-namespaces');
-  assert.deepEqual(JSON.parse(row.JsonValue), { Town: { iri: TOWNS, prefix: 'towns' }, Administration: { iri: ADMIN, prefix: 'admin' }, Process: { iri: PROCESS, prefix: 'process' }, Garages: { iri: GARAGES, prefix: 'garages' }, Pizza: { iri: PIZZA, prefix: 'pizza' }, World: { iri: WORLD, prefix: 'world' } });
+  assert.deepEqual(JSON.parse(row.JsonValue), { Town: { iri: TOWNS, prefix: 'towns' }, Administration: { iri: ADMIN, prefix: 'admin' }, Process: { iri: PROCESS, prefix: 'process' }, Garages: { iri: GARAGES, prefix: 'garages' }, Pizza: { iri: PIZZA, prefix: 'pizza' }, Railways: { iri: RAILWAYS, prefix: 'railways' }, World: { iri: WORLD, prefix: 'world' } });
   for (const t of doc.WorldTemplates.data) assert.ok(JSON.parse(row.JsonValue)[t.WorldType], `${t.WorldTemplateId} is of type ${t.WorldType}, which has a namespace`);
 });
 
@@ -220,6 +221,26 @@ test('the pizza worlds are of type Pizza: every term is under the pizza namespac
     assert.equal(fs.readFileSync(published, 'utf8'), text, 'docs/ns/pizza/pizza.ttl is not the export: python3 tools/publish-namespace.py');
     const page = fs.readFileSync(path.join(PROJECT, 'docs', 'ns', 'pizza', 'index.html'), 'utf8');
     assert.ok(page.includes('id="PizzaTopping"') && page.includes(`${PIZZA}hasTopping`));
+  } finally { app.stop(); }
+});
+
+// 2027-01-01: a railroad's world is of type Railways from its first day, and every term of it is railways: (a domain's terms live in a namespace of the domain). The Valley Line's
+// worlds are Towns still, their terms towns:, until they are moved.
+test('the railroad world is of type Railways: every term is under the railways namespace (none under towns), it opens in the Railway, and the published page is the export', { timeout: 20 * 60 * 1000 }, async () => {
+  const doc = JSON.parse(fs.readFileSync(committedHub(), 'utf8')), id = 'railroad-open-world';
+  assert.equal(doc.WorldTemplates.data.find((t) => t.WorldTemplateId === id).WorldType, 'Railways');
+  assert.equal(readWorldFile(fs.readFileSync(path.join(PROJECT, 'worlds', `${id}.world.json`), 'utf8')).type, 'Railways');
+  const catalog = JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds', 'administration.world.json'), 'utf8'));
+  assert.ok(catalog.facts.some(([s, p, o]) => s === 'Railways' && p === 'opensIn' && o === 'Railway'), 'a Railways world opens in the Railway');
+  const app = await world(44127, id);
+  try {
+    const { text, disposition } = await turtleOf(44127);
+    assert.match(disposition, /filename="railways\.ttl"/);
+    assert.ok(text.includes(`@prefix railways: <${RAILWAYS}> .`));
+    assert.ok(!text.includes(`<${TOWNS}`) && !/@prefix (towns|admin|process|garages|pizza):/.test(text));
+    assert.match(text, /^railways:HeavyEngine a owl:Class/m);
+    assert.match(text, /^railways:isPulledBy a owl:ObjectProperty/m);
+    assert.equal(fs.readFileSync(path.join(PROJECT, 'docs', 'ns', 'railways', 'railways.ttl'), 'utf8'), text, 'docs/ns/railways/railways.ttl is not the export: python3 tools/publish-namespace.py');
   } finally { app.stop(); }
 });
 

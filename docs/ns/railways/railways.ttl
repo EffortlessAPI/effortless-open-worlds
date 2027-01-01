@@ -1,0 +1,343 @@
+# The Railroad Open World
+# Generated from the rulebook by rulebook-to-ontology.
+# Change the rulebook, not this file.
+
+@prefix railways: <https://effortlessapi.github.io/effortless-open-worlds/ns/railways#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix erb: <https://effortlessapi.com/ns/erb#> .
+
+<https://effortlessapi.github.io/effortless-open-worlds/ns/railways> a owl:Ontology ;
+    rdfs:label "The Railroad Open World" ;
+    rdfs:comment "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
+    dcterms:title "The Railroad Open World" ;
+    dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
+    rdfs:comment "Outside OWL 2 RL (inside OWL 2 DL): the definition of railways:Junction (a minimum cardinality)." ;
+    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/railways/version/aa354e21bc681113> ;
+    owl:versionInfo "aa354e21bc681113" .
+
+dcterms:title a owl:AnnotationProperty .
+dcterms:description a owl:AnnotationProperty .
+
+# Classes
+
+railways:Person a owl:Class ;
+    rdfs:label "Person" .
+
+railways:Driver a owl:Class ;
+    rdfs:label "Driver" ;
+    rdfs:subClassOf railways:Person .
+
+railways:Station a owl:Class ;
+    rdfs:label "Station" .
+
+railways:Junction a owl:Class ;
+    rdfs:label "Junction" ;
+    rdfs:subClassOf railways:Station .
+
+railways:Terminus a owl:Class ;
+    rdfs:label "Terminus" ;
+    rdfs:subClassOf railways:Station .
+
+railways:Bridge a owl:Class ;
+    rdfs:label "Bridge" .
+
+railways:Engine a owl:Class ;
+    rdfs:label "Engine" .
+
+railways:HeavyEngine a owl:Class ;
+    rdfs:label "Heavy engine" ;
+    rdfs:subClassOf railways:Engine .
+
+railways:Train a owl:Class ;
+    rdfs:label "Train" .
+
+railways:Express a owl:Class ;
+    rdfs:label "Express" ;
+    rdfs:subClassOf railways:Train .
+
+railways:Freight a owl:Class ;
+    rdfs:label "Freight train" ;
+    rdfs:subClassOf railways:Train .
+
+railways:OnHold a owl:Class ;
+    rdfs:label "On hold" ;
+    rdfs:subClassOf railways:Train .
+
+railways:Barred a owl:Class ;
+    rdfs:label "Must not go" .
+
+railways:OverTheLimit a owl:Class ;
+    rdfs:label "Too heavy for its bridge" ;
+    rdfs:subClassOf railways:Barred .
+
+railways:ClearToGo a owl:Class ;
+    rdfs:label "Clear to go" ;
+    rdfs:subClassOf railways:Train .
+
+# Properties
+
+railways:isTrackTo a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "has track to" ;
+    rdfs:domain railways:Station ;
+    rdfs:range railways:Station ;
+    rdfs:subPropertyOf railways:canReach .
+
+railways:canReach a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:label "can reach" ;
+    rdfs:domain railways:Station ;
+    rdfs:range railways:Station .
+
+railways:isAt a owl:ObjectProperty ;
+    rdfs:label "is at" ;
+    rdfs:domain railways:Train ;
+    rdfs:range railways:Station .
+
+railways:headsTo a owl:ObjectProperty ;
+    rdfs:label "heads to" ;
+    rdfs:domain railways:Train ;
+    rdfs:range railways:Station .
+
+railways:canGetTo a owl:ObjectProperty ;
+    rdfs:label "can get to" ;
+    rdfs:domain railways:Train ;
+    rdfs:range railways:Station ;
+    owl:propertyChainAxiom ( railways:isAt railways:canReach ) .
+
+railways:isPulledBy a owl:ObjectProperty ;
+    rdfs:label "is pulled by" ;
+    rdfs:domain railways:Train ;
+    rdfs:range railways:Engine ;
+    rdfs:subPropertyOf railways:isMovedBy .
+
+railways:isPushedBy a owl:ObjectProperty ;
+    rdfs:label "is pushed by" ;
+    rdfs:domain railways:Train ;
+    rdfs:range railways:Engine .
+
+railways:isMovedBy a owl:ObjectProperty ;
+    rdfs:label "is moved by" ;
+    rdfs:domain railways:Train ;
+    rdfs:range railways:Engine .
+
+railways:isDrivenBy a owl:ObjectProperty ;
+    rdfs:label "is driven by" ;
+    rdfs:domain railways:Train ;
+    rdfs:range railways:Driver .
+
+railways:looksAfter a owl:ObjectProperty ;
+    rdfs:label "looks after" ;
+    rdfs:domain railways:Person .
+
+railways:carriesTrackTo a owl:ObjectProperty ;
+    rdfs:label "carries the track to" ;
+    rdfs:domain railways:Bridge ;
+    rdfs:range railways:Station .
+
+railways:goesOver a owl:ObjectProperty ;
+    rdfs:label "goes over" ;
+    rdfs:domain railways:Train ;
+    rdfs:range railways:Bridge ;
+    rdfs:subPropertyOf railways:reliesOnBuildOf .
+
+railways:isBuiltSameAs a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:label "is built the same as" ;
+    rdfs:domain railways:Bridge ;
+    rdfs:range railways:Bridge .
+
+railways:reliesOnBuildOf a owl:ObjectProperty ;
+    rdfs:label "relies on the build of" ;
+    rdfs:domain railways:Train ;
+    rdfs:range railways:Bridge ;
+    owl:propertyChainAxiom ( railways:goesOver railways:isBuiltSameAs ) .
+
+railways:departsAt a owl:DatatypeProperty ;
+    rdfs:label "departs at" ;
+    rdfs:domain railways:Train ;
+    rdfs:range xsd:dateTime .
+
+railways:timeLeft a owl:DatatypeProperty ;
+    erb:valueFormula "=IF(DATETIME_DIFF({{departsAt}}, NOW(), \"seconds\") > 0, DATETIME_DIFF({{departsAt}}, NOW(), \"seconds\"), 0)" ;
+    rdfs:label "time left" ;
+    rdfs:domain railways:Train ;
+    rdfs:range xsd:integer .
+
+railways:hasLeft a owl:DatatypeProperty ;
+    erb:valueFormula "=DATETIME_DIFF(NOW(), {{departsAt}}, \"seconds\") >= 0" ;
+    rdfs:label "has left" ;
+    rdfs:domain railways:Train ;
+    rdfs:range xsd:boolean .
+
+railways:carriesChildren a owl:DatatypeProperty ;
+    rdfs:label "carries this many children" ;
+    rdfs:domain railways:Train ;
+    rdfs:range xsd:integer .
+
+railways:isOnHold a owl:DatatypeProperty ;
+    rdfs:label "is on hold" ;
+    rdfs:domain railways:Train ;
+    rdfs:range xsd:boolean .
+
+railways:weighsTons a owl:DatatypeProperty ;
+    rdfs:label "weighs (tons)" ;
+    rdfs:domain railways:Engine ;
+    rdfs:range xsd:integer .
+
+railways:isPainted a owl:DatatypeProperty ;
+    rdfs:label "is painted" ;
+    rdfs:domain railways:Engine ;
+    rdfs:range xsd:string .
+
+railways:crackInches a owl:DatatypeProperty ;
+    rdfs:label "has a crack this long (inches)" ;
+    rdfs:domain railways:Bridge ;
+    rdfs:range xsd:integer .
+
+railways:takesEnginesUpTo a owl:DatatypeProperty ;
+    rdfs:label "takes engines up to (tons)" ;
+    rdfs:domain railways:Bridge ;
+    rdfs:range xsd:integer .
+
+railways:heaviestEngine a owl:DatatypeProperty ;
+    erb:valueFormula "=MAX({{isMovedBy.weighsTons}})" ;
+    rdfs:label "its heaviest engine weighs (tons)" ;
+    rdfs:domain railways:Train ;
+    rdfs:range xsd:integer .
+
+railways:bridgeLimit a owl:DatatypeProperty ;
+    erb:valueFormula "=MIN({{reliesOnBuildOf.takesEnginesUpTo}})" ;
+    rdfs:label "its bridge takes up to (tons)" ;
+    rdfs:domain railways:Train ;
+    rdfs:range xsd:integer .
+
+railways:isOverTheLimit a owl:DatatypeProperty ;
+    erb:valueFormula "={{heaviestEngine}} > {{bridgeLimit}}" ;
+    rdfs:label "is over what its bridge takes" ;
+    rdfs:domain railways:Train ;
+    rdfs:range xsd:boolean .
+
+# Said by the rulebook beyond the ontology form (class axioms, ERBOntologyAxioms)
+
+railways:Junction owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( railways:Station [ a owl:Restriction ; owl:onProperty railways:isTrackTo ; owl:minQualifiedCardinality "3"^^xsd:nonNegativeInteger ; owl:onClass railways:Station ] ) ] .
+railways:Junction rdfs:comment "Junction is defined: a member is exactly something that is a Station, and that has isTrackTo to at least 3 Station. Membership is concluded, never stated." .
+railways:OnHold owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( railways:Train [ a owl:Restriction ; owl:onProperty railways:isOnHold ; owl:hasValue "true"^^xsd:boolean ] ) ] .
+railways:OnHold rdfs:comment "OnHold is defined: a member is exactly something that is a Train, and that has isOnHold \"true\". Membership is concluded, never stated." .
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( railways:Ansel railways:BeachTrain railways:Colliery railways:Dov railways:Goliath railways:Hightop railways:Imogen railways:Juniper railways:Linnet railways:MilkTrain railways:Millbrook railways:Nell railways:OldBess railways:OldViaduct railways:RiverBridge railways:Riverside railways:Saltmouth railways:Samson railways:Tansy railways:ValleyFlyer railways:Wren ) .
+
+# What the rulebook says that OWL has no word for
+
+erb:valueFormula a owl:AnnotationProperty ;
+    rdfs:label "derived value" ;
+    rdfs:comment "What an individual's value of this property is: a formula over its own values, the values at the other ends of its links and the world's clock (NOW()), in the ontology's own names. Computed by the rulebook's engines, never by an OWL reasoner, which cannot compute it." .
+
+# Individuals, and the facts stated about each
+
+railways:Millbrook a owl:NamedIndividual, railways:Station ;
+    rdfs:label "Millbrook" ;
+    railways:isTrackTo railways:Riverside .
+
+railways:Riverside a owl:NamedIndividual, railways:Station ;
+    rdfs:label "Riverside" ;
+    railways:isTrackTo railways:Saltmouth, railways:Hightop .
+
+railways:Saltmouth a owl:NamedIndividual, railways:Station ;
+    rdfs:label "Saltmouth" .
+
+railways:Colliery a owl:NamedIndividual, railways:Station ;
+    rdfs:label "Colliery" ;
+    railways:isTrackTo railways:Riverside .
+
+railways:Hightop a owl:NamedIndividual, railways:Station ;
+    rdfs:label "Hightop" ;
+    railways:isTrackTo railways:Saltmouth .
+
+railways:RiverBridge a owl:NamedIndividual, railways:Bridge ;
+    rdfs:label "River bridge" ;
+    railways:carriesTrackTo railways:Riverside, railways:Saltmouth ;
+    railways:crackInches "4"^^xsd:integer .
+
+railways:OldViaduct a owl:NamedIndividual, railways:Bridge ;
+    rdfs:label "Old viaduct" ;
+    railways:carriesTrackTo railways:Hightop, railways:Saltmouth .
+
+railways:BeachTrain a owl:NamedIndividual, railways:Express ;
+    rdfs:label "Beach train" ;
+    railways:isAt railways:Millbrook ;
+    railways:headsTo railways:Saltmouth ;
+    railways:departsAt "2026-12-21T09:00:00Z"^^xsd:dateTime ;
+    railways:isPulledBy railways:Linnet ;
+    railways:goesOver railways:RiverBridge ;
+    railways:isPushedBy railways:Samson ;
+    railways:carriesChildren "27"^^xsd:integer ;
+    railways:isDrivenBy railways:Nell .
+
+railways:MilkTrain a owl:NamedIndividual, railways:Freight ;
+    rdfs:label "Milk train" ;
+    railways:isAt railways:Hightop ;
+    railways:headsTo railways:Saltmouth ;
+    railways:departsAt "2026-12-21T09:20:00Z"^^xsd:dateTime ;
+    railways:isPulledBy railways:Goliath ;
+    railways:goesOver railways:RiverBridge .
+
+railways:OldBess a owl:NamedIndividual, railways:Freight ;
+    rdfs:label "Old Bess" ;
+    railways:isAt railways:Colliery ;
+    railways:headsTo railways:Saltmouth ;
+    railways:departsAt "2026-12-21T09:10:00Z"^^xsd:dateTime ;
+    railways:isPulledBy railways:Tansy ;
+    railways:goesOver railways:RiverBridge .
+
+railways:ValleyFlyer a owl:NamedIndividual, railways:Express ;
+    rdfs:label "Valley Flyer" ;
+    railways:isAt railways:Riverside ;
+    railways:headsTo railways:Saltmouth ;
+    railways:departsAt "2026-12-21T09:40:00Z"^^xsd:dateTime ;
+    railways:isPulledBy railways:Juniper ;
+    railways:goesOver railways:RiverBridge .
+
+railways:Linnet a owl:NamedIndividual, railways:Engine ;
+    rdfs:label "Linnet" ;
+    railways:weighsTons "38"^^xsd:integer ;
+    railways:isPainted "#3f9b6c"^^xsd:string .
+
+railways:Samson a owl:NamedIndividual, railways:HeavyEngine ;
+    rdfs:label "Samson" ;
+    railways:weighsTons "90"^^xsd:integer ;
+    railways:isPainted "#39434f"^^xsd:string .
+
+railways:Goliath a owl:NamedIndividual, railways:HeavyEngine ;
+    rdfs:label "Goliath" ;
+    railways:weighsTons "88"^^xsd:integer ;
+    railways:isPainted "#8e3b46"^^xsd:string .
+
+railways:Tansy a owl:NamedIndividual, railways:Engine ;
+    rdfs:label "Tansy" ;
+    railways:weighsTons "52"^^xsd:integer ;
+    railways:isPainted "#f0b429"^^xsd:string .
+
+railways:Juniper a owl:NamedIndividual, railways:Engine ;
+    rdfs:label "Juniper" ;
+    railways:weighsTons "57"^^xsd:integer ;
+    railways:isPainted "#3567b8"^^xsd:string .
+
+railways:Wren a owl:NamedIndividual, railways:Person ;
+    rdfs:label "Wren" ;
+    railways:looksAfter railways:RiverBridge, railways:OldViaduct .
+
+railways:Imogen a owl:NamedIndividual, railways:Person ;
+    rdfs:label "Imogen" ;
+    railways:looksAfter railways:BeachTrain, railways:MilkTrain, railways:OldBess, railways:ValleyFlyer .
+
+railways:Nell a owl:NamedIndividual, railways:Driver ;
+    rdfs:label "Nell" .
+
+railways:Dov a owl:NamedIndividual, railways:Person ;
+    rdfs:label "Dov" ;
+    railways:looksAfter railways:Linnet, railways:Samson, railways:Goliath, railways:Tansy, railways:Juniper .
+
+railways:Ansel a owl:NamedIndividual, railways:Person ;
+    rdfs:label "Ansel" .
