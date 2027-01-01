@@ -79,3 +79,17 @@ test('the image published is the tagged commit, with the ignored build outputs a
   assert.equal(t.git(t.bare, 'rev-parse', 'image/2099-01-01a^{commit}'), t.git(t.repo, 'rev-parse', 'HEAD'), 'the commit is tagged, on the server');
   assert.throws(() => t.run('2099-01-01a'), /is taken/, 'a tag is never used twice');
 });
+
+// 2027-01-01: the image of that day was not made: an app a test had started wrote its working folder (.run/<its process>) and took it away between the listing and
+// the copy. What a running app keeps for itself is this machine's and no part of the image.
+test('the working folders of the apps and tests running on this machine are not in the image', () => {
+  const t = throwaway();
+  fs.writeFileSync(path.join(t.repo, '.gitignore'), 'out/\n.env\n.run/\n.run-all/\n');
+  t.git(t.repo, 'commit', '-qam', 'ignores');
+  t.put(path.join(t.repo, 'out/page.html'), 'built\n');
+  t.put(path.join(t.repo, '.run/43871/tables/summary.json'), '{}\n');
+  t.put(path.join(t.repo, 'testing/.run-all/a.log'), 'ok\n');
+  t.run('2027-01-01t');
+  assert.ok(fs.existsSync(path.join(t.seen, 'out/page.html')), 'what the build made and git ignores is');
+  assert.deepEqual(['.run', 'testing/.run-all'].filter((d) => fs.existsSync(path.join(t.seen, d))), []);
+});

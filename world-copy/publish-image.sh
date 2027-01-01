@@ -21,9 +21,9 @@ COMMIT="$(git rev-parse HEAD)"
 CONTEXT="$(mktemp -d)"
 trap 'rm -rf "$CONTEXT"' EXIT
 git archive "$COMMIT" | tar -x -C "$CONTEXT"
-# the build's outputs that git ignores (generated pages, a package lock): the image needs them. Never packages or settings of this machine.
+# the build's outputs that git ignores (generated pages, a package lock): the image needs them. Never packages or settings of this machine, nor what an app or a test running on it keeps for itself (.run, .run-all).
 git ls-files -z --others --ignored --exclude-standard | while IFS= read -r -d '' f; do
-  case "/$f" in */node_modules/*|*/.env*|*/dist/*|*/__pycache__/*) continue ;; esac
+  case "/$f" in */node_modules/*|*/.env*|*/.run/*|*/.run-all/*|*/dist/*|*/__pycache__/*) continue ;; esac
   mkdir -p "$CONTEXT/$(dirname "$f")"
   cp -P "$f" "$CONTEXT/$f"
 done
