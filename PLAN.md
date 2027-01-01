@@ -113,10 +113,6 @@ From `series/29-open-world-shorts/REVIEW-second-cuts.md` in the videos repositor
   publish and a build here. Right for a build's output, wrong for a world's text, which the platform takes back in.
 - **A world's Turtle carries another world's classes** (the kitchen's file has `towns:BigSchool`): the export writes every row of the rulebook, and
   it goes with moving each domain's terms into its own namespace (the Pizza section above says the same).
-- **Every world's Turtle has a `dcterms:source` naming the article the platform began from.** The writer reads the stored rulebook's `__meta__`
-  `source_article`, the platform's credit (`notes/names-and-standing-alone.md`), and writes it into the file of every world, the Corner Kitchen's
-  among them, whose own `source` says nothing is taken from any other work. `app/lib/owl.mjs` hands the writer the rows: a world's file should say
-  the world's own source. Not decided: what the file of a world that states no source says, and whether a world of the first model keeps the credit.
 - **The Kitchen: what the driver said is not a fact of its own.** Since 2026-12-25 the van's phone says what the world holds of a call (the manager has
   been asked, the driver has been called) and the sign under it the delivery's facts, so the answer is the due time somebody then states
   (`kitchen-call-says-facts`). A kind of fact for the driver's words ("the driver said ...") is a new term, and a new term of the kitchen waits for the
