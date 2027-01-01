@@ -37,8 +37,8 @@ export const steadyReadAt = (was, wasReadAt, clock, readAt) => {
   if (!was?.running || !clock?.running || !was.now || !clock.now) return readAt;
   const sp = Number(clock.speed) || 0;
   if (!sp || sp !== Number(was.speed)) return readAt;
-  const behind = Date.parse(was.now) + (readAt - wasReadAt) * sp - Date.parse(clock.now);
-  return behind > 0 && behind <= 2000 * sp ? readAt - behind / sp : readAt;
+  const behind = (Date.parse(was.now) + (readAt - wasReadAt) * sp - Date.parse(clock.now)) / sp;      // in outside ms, whichever way the clock runs
+  return behind > 0 && behind <= 2000 ? readAt - behind : readAt;
 };
 // A clock face in a picture, telling the world's own time (the kitchen's wall clock, the railway's station clock; owner, 2026-12-22: "the town needs a train
 // station clock somewhere on the screen so that the time is measured against that"): a round face with its hours marked, two hands, and the time in digits

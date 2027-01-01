@@ -383,7 +383,7 @@ async function changeWorld(req, ops) {
       if (op.running != null) values.ClockIsRunning = op.running === true;
       if (op.speed != null) {
         const speed = Number(op.speed);
-        if (!Number.isFinite(speed) || speed <= 0 || speed > 1000) throw new Error(`The clock's speed is a number above 0 (1: as fast as outside; 10: ten times as fast), not ${JSON.stringify(op.speed)}`);
+        if (!Number.isFinite(speed) || speed === 0 || Math.abs(speed) > 19200) throw new Error(`The clock's speed is a number up to 19200 either way (1: as fast as outside; 10: ten times as fast; -10: ten times as fast, backwards; stopping it is running: false), not ${JSON.stringify(op.speed)}`);
         values.ClockSpeed = speed;
       }
       ws.patch('Graphs', worldRow()[ws.table('Graphs').key], values);

@@ -649,6 +649,19 @@
         "Name": "https://example.org/effortless-open-worlds#name"
       }
     },
+    "Pictures": {
+      "class": "https://example.org/effortless-open-worlds#Pictures",
+      "keyField": "PictureId",
+      "fields": {
+        "PictureId": "https://example.org/effortless-open-worlds#pictureId",
+        "Label": "https://example.org/effortless-open-worlds#label",
+        "Kind": "https://example.org/effortless-open-worlds#kind_Pictures",
+        "Keywords": "https://example.org/effortless-open-worlds#keywords",
+        "Emoji": "https://example.org/effortless-open-worlds#emoji",
+        "SortOrder": "https://example.org/effortless-open-worlds#sortOrder",
+        "Name": "https://example.org/effortless-open-worlds#name"
+      }
+    },
     "WorldTemplates": {
       "class": "https://example.org/effortless-open-worlds#WorldTemplates",
       "keyField": "WorldTemplateId",
@@ -1023,9 +1036,9 @@
   },
   "junctions": {},
   "conclusionsFromAbsence": {
-    "derivedFields": 183,
+    "derivedFields": 184,
     "fromAbsence": 102,
-    "neverFromAbsence": 81,
+    "neverFromAbsence": 82,
     "tablesCountedWithoutBeingDeclaredComplete": [
       "DisjointChecks",
       "Firings",

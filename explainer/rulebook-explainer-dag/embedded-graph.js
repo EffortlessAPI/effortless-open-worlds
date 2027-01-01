@@ -74,7 +74,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       { "name": "ClockInstant", "datatype": "datetime", "type": "raw", "nullable": true, "Description": "The world's own clock: the time it showed when it was last set (stopped, run, sped up, wound back or on). NOW() in a derived value is the world's now, never the time outside it." },
       { "name": "ClockSetAt", "datatype": "datetime", "type": "raw", "nullable": true, "Description": "The time outside the world when the clock was last set: while it runs, the world's now is ClockInstant and as many seconds more as have passed outside since then, times ClockSpeed (the tables' Reasoning.WorldNow)." },
       { "name": "ClockIsRunning", "datatype": "boolean", "type": "raw", "nullable": true, "Description": "Whether the world's clock runs. Stopped, the world's time stands still at ClockInstant, and every value worked out from NOW() with it." },
-      { "name": "ClockSpeed", "datatype": "number", "type": "raw", "nullable": true, "Description": "How many of the world's seconds pass in each second outside it while the clock runs (1: as fast as outside; 10: ten times as fast)." },
+      { "name": "ClockSpeed", "datatype": "number", "type": "raw", "nullable": true, "Description": "How many of the world's seconds pass in each second outside it while the clock runs (1: as fast as outside; 10: ten times as fast; below 0, the world's time runs backwards)." },
       { "name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. Display name of the graph.", "formula": "={{Label}}" },
       { "name": "CountOfStatedFacts", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Order 5. Facts that are switched on and in effect.", "formula": "=SUMIFS(Statements!{{InEffectUnit}}, Statements!{{Graph}}, {{GraphId}})" },
       { "name": "CountOfConclusions", "datatype": "integer", "type": "aggregation", "nullable": false, "Description": "Order 18. Facts that hold only because an enabled rule concluded them.", "formula": "=SUMIFS(Statements!{{ConclusionUnit}}, Statements!{{Graph}}, {{GraphId}})" },
@@ -6906,20 +6906,17 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       { "PageTextId": "jsonfile-heading-tables", "Text": "The world's tables, as the build wrote them from version 1", "Name": "jsonfile-heading-tables" },
       { "PageTextId": "jsonfile-heading-tables-live", "Text": "The world's tables, written from the rows here", "Name": "jsonfile-heading-tables-live" },
       { "PageTextId": "clock-title", "Text": "The world's clock", "Name": "clock-title" },
-      { "PageTextId": "clock-hint", "Text": "What time it is in this world. Its clock runs at its own speed: stop it, speed it up, wind it back or on, or set it. Every value worked out from NOW() follows it.", "Name": "clock-hint" },
+      { "PageTextId": "clock-hint", "Text": "What time it is in this world. Its clock runs at its own speed: pause it, run it faster or backwards, or set it. Every value worked out from NOW() follows it.", "Name": "clock-hint" },
       { "PageTextId": "clock-none", "Text": "no clock", "Name": "clock-none" },
       { "PageTextId": "clock-stopped", "Text": "stopped", "Name": "clock-stopped" },
       { "PageTextId": "clock-speed", "Text": "Speed", "Name": "clock-speed" },
       { "PageTextId": "clock-speed-n", "Text": "{n}×", "Name": "clock-speed-n" },
-      { "PageTextId": "clock-wind", "Text": "Wind", "Name": "clock-wind" },
-      { "PageTextId": "clock-step-s", "Text": "{sign}{n} s", "Name": "clock-step-s" },
-      { "PageTextId": "clock-step-min", "Text": "{sign}{n} min", "Name": "clock-step-min" },
       { "PageTextId": "clock-set", "Text": "Set to", "Name": "clock-set" },
       { "PageTextId": "clock-set-go", "Text": "Set", "Name": "clock-set-go" },
       { "PageTextId": "clock-now", "Text": "Now", "Name": "clock-now" },
       { "PageTextId": "clock-now-title", "Text": "Set the world's clock to the time it is now", "Name": "clock-now-title" },
-      { "PageTextId": "clock-run", "Text": "Run", "Name": "clock-run" },
-      { "PageTextId": "clock-stop", "Text": "Stop", "Name": "clock-stop" },
+      { "PageTextId": "clock-pause", "Text": "Pause", "Name": "clock-pause" },
+      { "PageTextId": "clock-runs-back", "Text": "Running backwards, {n}× as fast as outside the world.", "Name": "clock-runs-back" },
       { "PageTextId": "clock-runs", "Text": "Running, {n}× as fast as outside the world.", "Name": "clock-runs" },
       { "PageTextId": "clock-is-stopped", "Text": "Stopped: the world's time stands still, and everything worked out from it.", "Name": "clock-is-stopped" },
       { "PageTextId": "clock-copy", "Text": "Copy", "Name": "clock-copy" },
@@ -8530,6 +8527,224 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       { "ViewTermId": "resolvedBy", "Label": "resolved by", "Description": "The mentor who solved a call.", "Name": "resolved by" },
       { "ViewTermId": "atDesk", "Label": "at desk", "Description": "The desk a call comes from.", "Name": "at desk" },
       { "ViewTermId": "requestedAt", "Label": "requested at", "Description": "When somebody asked for help.", "Name": "requested at" }
+    ]
+  },
+  "Pictures": {
+    "Description": "The pictures the platform offers for somebody or something new in a world: each with a name, the group it is filed under and the words a search finds it by. One that is picked becomes a portrait of that world (a Portraits row), so the world goes out with the pictures it uses and no others.",
+    "schema": [
+      { "name": "PictureId", "datatype": "string", "type": "raw", "nullable": false, "Description": "The picture, by a short name of its own (Accountant, OfficeBuilding)." },
+      { "name": "Label", "datatype": "string", "type": "raw", "nullable": false, "Description": "Its name as the chooser lists it and as a search finds it." },
+      { "name": "Kind", "datatype": "string", "type": "raw", "nullable": false, "Description": "The group the chooser files it under and filters by: People, Jobs, Buildings, Places, Vehicles, Objects, Papers and money, Animals, Food." },
+      { "name": "Keywords", "datatype": "string", "type": "raw", "nullable": false, "Description": "Other words a search finds it by, separated by spaces." },
+      { "name": "Emoji", "datatype": "string", "type": "raw", "nullable": false, "Description": "The picture itself: one emoji, drawn as a portrait the way a world file's { emoji } is." },
+      { "name": "SortOrder", "datatype": "integer", "type": "raw", "nullable": false, "Description": "Position in the chooser: the groups in order, and the pictures of a group in order." },
+      { "name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The picture's name.", "formula": "={{Label}}" }
+    ],
+    "data": [
+      { "PictureId": "Woman", "Label": "Woman", "Kind": "People", "Keywords": "woman lady adult person mother", "Emoji": "👩", "SortOrder": 1, "Name": "Woman" },
+      { "PictureId": "Man", "Label": "Man", "Kind": "People", "Keywords": "man adult person father", "Emoji": "👨", "SortOrder": 2, "Name": "Man" },
+      { "PictureId": "Person", "Label": "Person", "Kind": "People", "Keywords": "person adult somebody anyone", "Emoji": "🧑", "SortOrder": 3, "Name": "Person" },
+      { "PictureId": "Girl", "Label": "Girl", "Kind": "People", "Keywords": "girl child kid daughter", "Emoji": "👧", "SortOrder": 4, "Name": "Girl" },
+      { "PictureId": "Boy", "Label": "Boy", "Kind": "People", "Keywords": "boy child kid son", "Emoji": "👦", "SortOrder": 5, "Name": "Boy" },
+      { "PictureId": "Baby", "Label": "Baby", "Kind": "People", "Keywords": "baby infant child", "Emoji": "👶", "SortOrder": 6, "Name": "Baby" },
+      { "PictureId": "OlderWoman", "Label": "Older woman", "Kind": "People", "Keywords": "grandmother elder old woman gran", "Emoji": "👵", "SortOrder": 7, "Name": "Older woman" },
+      { "PictureId": "OlderMan", "Label": "Older man", "Kind": "People", "Keywords": "grandfather elder old man grandpa", "Emoji": "👴", "SortOrder": 8, "Name": "Older man" },
+      { "PictureId": "WomanWithCurlyHair", "Label": "Woman with curly hair", "Kind": "People", "Keywords": "woman curly hair person", "Emoji": "👩‍🦱", "SortOrder": 9, "Name": "Woman with curly hair" },
+      { "PictureId": "ManWithCurlyHair", "Label": "Man with curly hair", "Kind": "People", "Keywords": "man curly hair person", "Emoji": "👨‍🦱", "SortOrder": 10, "Name": "Man with curly hair" },
+      { "PictureId": "WomanWithRedHair", "Label": "Woman with red hair", "Kind": "People", "Keywords": "woman red hair person", "Emoji": "👩‍🦰", "SortOrder": 11, "Name": "Woman with red hair" },
+      { "PictureId": "ManWithABeard", "Label": "Man with a beard", "Kind": "People", "Keywords": "man beard person", "Emoji": "🧔", "SortOrder": 12, "Name": "Man with a beard" },
+      { "PictureId": "ManWithWhiteHair", "Label": "Man with white hair", "Kind": "People", "Keywords": "man white hair older person", "Emoji": "👨‍🦳", "SortOrder": 13, "Name": "Man with white hair" },
+      { "PictureId": "WomanWithWhiteHair", "Label": "Woman with white hair", "Kind": "People", "Keywords": "woman white hair older person", "Emoji": "👩‍🦳", "SortOrder": 14, "Name": "Woman with white hair" },
+      { "PictureId": "Accountant", "Label": "Accountant", "Kind": "Jobs", "Keywords": "accountant bookkeeper office worker clerk finance", "Emoji": "🧑‍💼", "SortOrder": 15, "Name": "Accountant" },
+      { "PictureId": "Manager", "Label": "Manager", "Kind": "Jobs", "Keywords": "manager boss director executive office", "Emoji": "👩‍💼", "SortOrder": 16, "Name": "Manager" },
+      { "PictureId": "Banker", "Label": "Banker", "Kind": "Jobs", "Keywords": "banker broker adviser salesman office", "Emoji": "👨‍💼", "SortOrder": 17, "Name": "Banker" },
+      { "PictureId": "Doctor", "Label": "Doctor", "Kind": "Jobs", "Keywords": "doctor physician medic health", "Emoji": "🧑‍⚕️", "SortOrder": 18, "Name": "Doctor" },
+      { "PictureId": "Nurse", "Label": "Nurse", "Kind": "Jobs", "Keywords": "nurse carer health hospital", "Emoji": "👩‍⚕️", "SortOrder": 19, "Name": "Nurse" },
+      { "PictureId": "Dentist", "Label": "Dentist", "Kind": "Jobs", "Keywords": "dentist surgeon vet health", "Emoji": "👨‍⚕️", "SortOrder": 20, "Name": "Dentist" },
+      { "PictureId": "Teacher", "Label": "Teacher", "Kind": "Jobs", "Keywords": "teacher tutor school lesson", "Emoji": "🧑‍🏫", "SortOrder": 21, "Name": "Teacher" },
+      { "PictureId": "Professor", "Label": "Professor", "Kind": "Jobs", "Keywords": "professor lecturer university", "Emoji": "👨‍🏫", "SortOrder": 22, "Name": "Professor" },
+      { "PictureId": "Student", "Label": "Student", "Kind": "Jobs", "Keywords": "student pupil graduate school", "Emoji": "🧑‍🎓", "SortOrder": 23, "Name": "Student" },
+      { "PictureId": "Judge", "Label": "Judge", "Kind": "Jobs", "Keywords": "judge court law", "Emoji": "🧑‍⚖️", "SortOrder": 24, "Name": "Judge" },
+      { "PictureId": "Lawyer", "Label": "Lawyer", "Kind": "Jobs", "Keywords": "lawyer solicitor attorney law", "Emoji": "👩‍⚖️", "SortOrder": 25, "Name": "Lawyer" },
+      { "PictureId": "Farmer", "Label": "Farmer", "Kind": "Jobs", "Keywords": "farmer grower farm", "Emoji": "🧑‍🌾", "SortOrder": 26, "Name": "Farmer" },
+      { "PictureId": "Gardener", "Label": "Gardener", "Kind": "Jobs", "Keywords": "gardener grower garden", "Emoji": "👩‍🌾", "SortOrder": 27, "Name": "Gardener" },
+      { "PictureId": "Cook", "Label": "Cook", "Kind": "Jobs", "Keywords": "cook kitchen restaurant", "Emoji": "🧑‍🍳", "SortOrder": 28, "Name": "Cook" },
+      { "PictureId": "Chef", "Label": "Chef", "Kind": "Jobs", "Keywords": "chef head cook kitchen restaurant", "Emoji": "👨‍🍳", "SortOrder": 29, "Name": "Chef" },
+      { "PictureId": "Baker", "Label": "Baker", "Kind": "Jobs", "Keywords": "baker bakery bread", "Emoji": "👩‍🍳", "SortOrder": 30, "Name": "Baker" },
+      { "PictureId": "Mechanic", "Label": "Mechanic", "Kind": "Jobs", "Keywords": "mechanic repair garage fitter", "Emoji": "🧑‍🔧", "SortOrder": 31, "Name": "Mechanic" },
+      { "PictureId": "Plumber", "Label": "Plumber", "Kind": "Jobs", "Keywords": "plumber pipes repair", "Emoji": "👨‍🔧", "SortOrder": 32, "Name": "Plumber" },
+      { "PictureId": "Electrician", "Label": "Electrician", "Kind": "Jobs", "Keywords": "electrician wiring repair", "Emoji": "👩‍🔧", "SortOrder": 33, "Name": "Electrician" },
+      { "PictureId": "FactoryWorker", "Label": "Factory worker", "Kind": "Jobs", "Keywords": "factory worker welder plant", "Emoji": "🧑‍🏭", "SortOrder": 34, "Name": "Factory worker" },
+      { "PictureId": "Scientist", "Label": "Scientist", "Kind": "Jobs", "Keywords": "scientist researcher lab chemist", "Emoji": "🧑‍🔬", "SortOrder": 35, "Name": "Scientist" },
+      { "PictureId": "Programmer", "Label": "Programmer", "Kind": "Jobs", "Keywords": "programmer developer engineer software computer", "Emoji": "🧑‍💻", "SortOrder": 36, "Name": "Programmer" },
+      { "PictureId": "Designer", "Label": "Designer", "Kind": "Jobs", "Keywords": "designer analyst computer", "Emoji": "👩‍💻", "SortOrder": 37, "Name": "Designer" },
+      { "PictureId": "Singer", "Label": "Singer", "Kind": "Jobs", "Keywords": "singer musician band performer", "Emoji": "🧑‍🎤", "SortOrder": 38, "Name": "Singer" },
+      { "PictureId": "Artist", "Label": "Artist", "Kind": "Jobs", "Keywords": "artist painter illustrator", "Emoji": "🧑‍🎨", "SortOrder": 39, "Name": "Artist" },
+      { "PictureId": "Pilot", "Label": "Pilot", "Kind": "Jobs", "Keywords": "pilot captain airline", "Emoji": "🧑‍✈️", "SortOrder": 40, "Name": "Pilot" },
+      { "PictureId": "Astronaut", "Label": "Astronaut", "Kind": "Jobs", "Keywords": "astronaut space", "Emoji": "🧑‍🚀", "SortOrder": 41, "Name": "Astronaut" },
+      { "PictureId": "Firefighter", "Label": "Firefighter", "Kind": "Jobs", "Keywords": "firefighter fire brigade", "Emoji": "🧑‍🚒", "SortOrder": 42, "Name": "Firefighter" },
+      { "PictureId": "PoliceOfficer", "Label": "Police officer", "Kind": "Jobs", "Keywords": "police officer constable", "Emoji": "👮", "SortOrder": 43, "Name": "Police officer" },
+      { "PictureId": "Detective", "Label": "Detective", "Kind": "Jobs", "Keywords": "detective investigator inspector auditor", "Emoji": "🕵️", "SortOrder": 44, "Name": "Detective" },
+      { "PictureId": "Guard", "Label": "Guard", "Kind": "Jobs", "Keywords": "guard security sentry", "Emoji": "💂", "SortOrder": 45, "Name": "Guard" },
+      { "PictureId": "Builder", "Label": "Builder", "Kind": "Jobs", "Keywords": "builder construction worker site", "Emoji": "👷", "SortOrder": 46, "Name": "Builder" },
+      { "PictureId": "Waiter", "Label": "Waiter", "Kind": "Jobs", "Keywords": "waiter server butler restaurant", "Emoji": "🤵", "SortOrder": 47, "Name": "Waiter" },
+      { "PictureId": "Receptionist", "Label": "Receptionist", "Kind": "Jobs", "Keywords": "receptionist help desk assistant front", "Emoji": "💁", "SortOrder": 48, "Name": "Receptionist" },
+      { "PictureId": "Customer", "Label": "Customer", "Kind": "Jobs", "Keywords": "customer client visitor buyer", "Emoji": "🙋", "SortOrder": 49, "Name": "Customer" },
+      { "PictureId": "Juggler", "Label": "Juggler", "Kind": "Jobs", "Keywords": "juggler performer circus", "Emoji": "🤹", "SortOrder": 50, "Name": "Juggler" },
+      { "PictureId": "Clown", "Label": "Clown", "Kind": "Jobs", "Keywords": "clown performer circus", "Emoji": "🤡", "SortOrder": 51, "Name": "Clown" },
+      { "PictureId": "Dancer", "Label": "Dancer", "Kind": "Jobs", "Keywords": "dancer performer", "Emoji": "💃", "SortOrder": 52, "Name": "Dancer" },
+      { "PictureId": "Runner", "Label": "Runner", "Kind": "Jobs", "Keywords": "runner athlete courier", "Emoji": "🏃", "SortOrder": 53, "Name": "Runner" },
+      { "PictureId": "Cyclist", "Label": "Cyclist", "Kind": "Jobs", "Keywords": "cyclist rider courier", "Emoji": "🚴", "SortOrder": 54, "Name": "Cyclist" },
+      { "PictureId": "Barber", "Label": "Barber", "Kind": "Jobs", "Keywords": "barber hairdresser salon", "Emoji": "💇", "SortOrder": 55, "Name": "Barber" },
+      { "PictureId": "Wizard", "Label": "Wizard", "Kind": "Jobs", "Keywords": "wizard magician", "Emoji": "🧙", "SortOrder": 56, "Name": "Wizard" },
+      { "PictureId": "House", "Label": "House", "Kind": "Buildings", "Keywords": "house home dwelling", "Emoji": "🏠", "SortOrder": 57, "Name": "House" },
+      { "PictureId": "HouseWithAGarden", "Label": "House with a garden", "Kind": "Buildings", "Keywords": "house home garden cottage", "Emoji": "🏡", "SortOrder": 58, "Name": "House with a garden" },
+      { "PictureId": "RowOfHouses", "Label": "Row of houses", "Kind": "Buildings", "Keywords": "houses street estate homes", "Emoji": "🏘️", "SortOrder": 59, "Name": "Row of houses" },
+      { "PictureId": "OldHouse", "Label": "Old house", "Kind": "Buildings", "Keywords": "old house derelict empty building", "Emoji": "🏚️", "SortOrder": 60, "Name": "Old house" },
+      { "PictureId": "Hut", "Label": "Hut", "Kind": "Buildings", "Keywords": "hut cabin shed", "Emoji": "🛖", "SortOrder": 61, "Name": "Hut" },
+      { "PictureId": "OfficeBuilding", "Label": "Office building", "Kind": "Buildings", "Keywords": "office building company firm headquarters", "Emoji": "🏢", "SortOrder": 62, "Name": "Office building" },
+      { "PictureId": "Bank", "Label": "Bank", "Kind": "Buildings", "Keywords": "bank finance building", "Emoji": "🏦", "SortOrder": 63, "Name": "Bank" },
+      { "PictureId": "Hospital", "Label": "Hospital", "Kind": "Buildings", "Keywords": "hospital clinic health building", "Emoji": "🏥", "SortOrder": 64, "Name": "Hospital" },
+      { "PictureId": "School", "Label": "School", "Kind": "Buildings", "Keywords": "school college building", "Emoji": "🏫", "SortOrder": 65, "Name": "School" },
+      { "PictureId": "PostOffice", "Label": "Post office", "Kind": "Buildings", "Keywords": "post office building", "Emoji": "🏤", "SortOrder": 66, "Name": "Post office" },
+      { "PictureId": "Hotel", "Label": "Hotel", "Kind": "Buildings", "Keywords": "hotel inn building", "Emoji": "🏨", "SortOrder": 67, "Name": "Hotel" },
+      { "PictureId": "Shop", "Label": "Shop", "Kind": "Buildings", "Keywords": "shop store corner building", "Emoji": "🏪", "SortOrder": 68, "Name": "Shop" },
+      { "PictureId": "DepartmentStore", "Label": "Department store", "Kind": "Buildings", "Keywords": "department store mall building", "Emoji": "🏬", "SortOrder": 69, "Name": "Department store" },
+      { "PictureId": "Factory", "Label": "Factory", "Kind": "Buildings", "Keywords": "factory plant works building", "Emoji": "🏭", "SortOrder": 70, "Name": "Factory" },
+      { "PictureId": "TownHall", "Label": "Town hall", "Kind": "Buildings", "Keywords": "town hall court museum government building", "Emoji": "🏛️", "SortOrder": 71, "Name": "Town hall" },
+      { "PictureId": "Castle", "Label": "Castle", "Kind": "Buildings", "Keywords": "castle fort building", "Emoji": "🏰", "SortOrder": 72, "Name": "Castle" },
+      { "PictureId": "Church", "Label": "Church", "Kind": "Buildings", "Keywords": "church chapel building", "Emoji": "⛪", "SortOrder": 73, "Name": "Church" },
+      { "PictureId": "Mosque", "Label": "Mosque", "Kind": "Buildings", "Keywords": "mosque building", "Emoji": "🕌", "SortOrder": 74, "Name": "Mosque" },
+      { "PictureId": "Synagogue", "Label": "Synagogue", "Kind": "Buildings", "Keywords": "synagogue building", "Emoji": "🕍", "SortOrder": 75, "Name": "Synagogue" },
+      { "PictureId": "Temple", "Label": "Temple", "Kind": "Buildings", "Keywords": "temple building", "Emoji": "🛕", "SortOrder": 76, "Name": "Temple" },
+      { "PictureId": "Stadium", "Label": "Stadium", "Kind": "Buildings", "Keywords": "stadium arena ground", "Emoji": "🏟️", "SortOrder": 77, "Name": "Stadium" },
+      { "PictureId": "BuildingSite", "Label": "Building site", "Kind": "Buildings", "Keywords": "building site construction crane", "Emoji": "🏗️", "SortOrder": 78, "Name": "Building site" },
+      { "PictureId": "Tower", "Label": "Tower", "Kind": "Buildings", "Keywords": "tower mast", "Emoji": "🗼", "SortOrder": 79, "Name": "Tower" },
+      { "PictureId": "Station", "Label": "Station", "Kind": "Buildings", "Keywords": "station railway platform", "Emoji": "🚉", "SortOrder": 80, "Name": "Station" },
+      { "PictureId": "CircusTent", "Label": "Circus tent", "Kind": "Buildings", "Keywords": "circus tent big top", "Emoji": "🎪", "SortOrder": 81, "Name": "Circus tent" },
+      { "PictureId": "Tent", "Label": "Tent", "Kind": "Buildings", "Keywords": "tent camp", "Emoji": "⛺", "SortOrder": 82, "Name": "Tent" },
+      { "PictureId": "Park", "Label": "Park", "Kind": "Places", "Keywords": "park valley river", "Emoji": "🏞️", "SortOrder": 83, "Name": "Park" },
+      { "PictureId": "Beach", "Label": "Beach", "Kind": "Places", "Keywords": "beach seaside coast", "Emoji": "🏖️", "SortOrder": 84, "Name": "Beach" },
+      { "PictureId": "Mountain", "Label": "Mountain", "Kind": "Places", "Keywords": "mountain hill", "Emoji": "⛰️", "SortOrder": 85, "Name": "Mountain" },
+      { "PictureId": "Island", "Label": "Island", "Kind": "Places", "Keywords": "island", "Emoji": "🏝️", "SortOrder": 86, "Name": "Island" },
+      { "PictureId": "Desert", "Label": "Desert", "Kind": "Places", "Keywords": "desert", "Emoji": "🏜️", "SortOrder": 87, "Name": "Desert" },
+      { "PictureId": "Campsite", "Label": "Campsite", "Kind": "Places", "Keywords": "campsite camp woods", "Emoji": "🏕️", "SortOrder": 88, "Name": "Campsite" },
+      { "PictureId": "City", "Label": "City", "Kind": "Places", "Keywords": "city town skyline", "Emoji": "🏙️", "SortOrder": 89, "Name": "City" },
+      { "PictureId": "Bridge", "Label": "Bridge", "Kind": "Places", "Keywords": "bridge river crossing", "Emoji": "🌉", "SortOrder": 90, "Name": "Bridge" },
+      { "PictureId": "FerrisWheel", "Label": "Ferris wheel", "Kind": "Places", "Keywords": "ferris wheel fair ride", "Emoji": "🎡", "SortOrder": 91, "Name": "Ferris wheel" },
+      { "PictureId": "RollerCoaster", "Label": "Roller coaster", "Kind": "Places", "Keywords": "roller coaster fair ride", "Emoji": "🎢", "SortOrder": 92, "Name": "Roller coaster" },
+      { "PictureId": "Carousel", "Label": "Carousel", "Kind": "Places", "Keywords": "carousel fair ride", "Emoji": "🎠", "SortOrder": 93, "Name": "Carousel" },
+      { "PictureId": "Playground", "Label": "Playground", "Kind": "Places", "Keywords": "playground slide", "Emoji": "🛝", "SortOrder": 94, "Name": "Playground" },
+      { "PictureId": "Fountain", "Label": "Fountain", "Kind": "Places", "Keywords": "fountain square", "Emoji": "⛲", "SortOrder": 95, "Name": "Fountain" },
+      { "PictureId": "Forest", "Label": "Forest", "Kind": "Places", "Keywords": "forest woods tree", "Emoji": "🌲", "SortOrder": 96, "Name": "Forest" },
+      { "PictureId": "Map", "Label": "Map", "Kind": "Places", "Keywords": "map region country", "Emoji": "🗺️", "SortOrder": 97, "Name": "Map" },
+      { "PictureId": "Globe", "Label": "Globe", "Kind": "Places", "Keywords": "globe world earth", "Emoji": "🌍", "SortOrder": 98, "Name": "Globe" },
+      { "PictureId": "Car", "Label": "Car", "Kind": "Vehicles", "Keywords": "car vehicle auto", "Emoji": "🚗", "SortOrder": 99, "Name": "Car" },
+      { "PictureId": "Taxi", "Label": "Taxi", "Kind": "Vehicles", "Keywords": "taxi cab car vehicle", "Emoji": "🚕", "SortOrder": 100, "Name": "Taxi" },
+      { "PictureId": "FourByFour", "Label": "Four by four", "Kind": "Vehicles", "Keywords": "suv jeep car vehicle", "Emoji": "🚙", "SortOrder": 101, "Name": "Four by four" },
+      { "PictureId": "Bus", "Label": "Bus", "Kind": "Vehicles", "Keywords": "bus coach vehicle", "Emoji": "🚌", "SortOrder": 102, "Name": "Bus" },
+      { "PictureId": "Van", "Label": "Van", "Kind": "Vehicles", "Keywords": "van minibus vehicle", "Emoji": "🚐", "SortOrder": 103, "Name": "Van" },
+      { "PictureId": "DeliveryTruck", "Label": "Delivery truck", "Kind": "Vehicles", "Keywords": "delivery truck lorry vehicle", "Emoji": "🚚", "SortOrder": 104, "Name": "Delivery truck" },
+      { "PictureId": "Lorry", "Label": "Lorry", "Kind": "Vehicles", "Keywords": "lorry truck haulage vehicle", "Emoji": "🚛", "SortOrder": 105, "Name": "Lorry" },
+      { "PictureId": "PickupTruck", "Label": "Pickup truck", "Kind": "Vehicles", "Keywords": "pickup truck vehicle", "Emoji": "🛻", "SortOrder": 106, "Name": "Pickup truck" },
+      { "PictureId": "Tractor", "Label": "Tractor", "Kind": "Vehicles", "Keywords": "tractor farm vehicle", "Emoji": "🚜", "SortOrder": 107, "Name": "Tractor" },
+      { "PictureId": "FireEngine", "Label": "Fire engine", "Kind": "Vehicles", "Keywords": "fire engine truck vehicle", "Emoji": "🚒", "SortOrder": 108, "Name": "Fire engine" },
+      { "PictureId": "Ambulance", "Label": "Ambulance", "Kind": "Vehicles", "Keywords": "ambulance vehicle", "Emoji": "🚑", "SortOrder": 109, "Name": "Ambulance" },
+      { "PictureId": "PoliceCar", "Label": "Police car", "Kind": "Vehicles", "Keywords": "police car vehicle", "Emoji": "🚓", "SortOrder": 110, "Name": "Police car" },
+      { "PictureId": "Motorcycle", "Label": "Motorcycle", "Kind": "Vehicles", "Keywords": "motorcycle motorbike vehicle", "Emoji": "🏍️", "SortOrder": 111, "Name": "Motorcycle" },
+      { "PictureId": "Scooter", "Label": "Scooter", "Kind": "Vehicles", "Keywords": "scooter moped vehicle", "Emoji": "🛵", "SortOrder": 112, "Name": "Scooter" },
+      { "PictureId": "Bicycle", "Label": "Bicycle", "Kind": "Vehicles", "Keywords": "bicycle bike cycle", "Emoji": "🚲", "SortOrder": 113, "Name": "Bicycle" },
+      { "PictureId": "Train", "Label": "Train", "Kind": "Vehicles", "Keywords": "train railway", "Emoji": "🚆", "SortOrder": 114, "Name": "Train" },
+      { "PictureId": "SteamEngine", "Label": "Steam engine", "Kind": "Vehicles", "Keywords": "steam engine locomotive train railway", "Emoji": "🚂", "SortOrder": 115, "Name": "Steam engine" },
+      { "PictureId": "Tram", "Label": "Tram", "Kind": "Vehicles", "Keywords": "tram streetcar", "Emoji": "🚊", "SortOrder": 116, "Name": "Tram" },
+      { "PictureId": "Plane", "Label": "Plane", "Kind": "Vehicles", "Keywords": "plane aeroplane aircraft flight", "Emoji": "✈️", "SortOrder": 117, "Name": "Plane" },
+      { "PictureId": "Helicopter", "Label": "Helicopter", "Kind": "Vehicles", "Keywords": "helicopter aircraft", "Emoji": "🚁", "SortOrder": 118, "Name": "Helicopter" },
+      { "PictureId": "Rocket", "Label": "Rocket", "Kind": "Vehicles", "Keywords": "rocket space", "Emoji": "🚀", "SortOrder": 119, "Name": "Rocket" },
+      { "PictureId": "Ship", "Label": "Ship", "Kind": "Vehicles", "Keywords": "ship ferry liner", "Emoji": "🚢", "SortOrder": 120, "Name": "Ship" },
+      { "PictureId": "SailingBoat", "Label": "Sailing boat", "Kind": "Vehicles", "Keywords": "sailing boat yacht", "Emoji": "⛵", "SortOrder": 121, "Name": "Sailing boat" },
+      { "PictureId": "Speedboat", "Label": "Speedboat", "Kind": "Vehicles", "Keywords": "speedboat boat", "Emoji": "🚤", "SortOrder": 122, "Name": "Speedboat" },
+      { "PictureId": "Phone", "Label": "Phone", "Kind": "Objects", "Keywords": "phone mobile device", "Emoji": "📱", "SortOrder": 123, "Name": "Phone" },
+      { "PictureId": "Laptop", "Label": "Laptop", "Kind": "Objects", "Keywords": "laptop computer device", "Emoji": "💻", "SortOrder": 124, "Name": "Laptop" },
+      { "PictureId": "Computer", "Label": "Computer", "Kind": "Objects", "Keywords": "computer desktop screen device", "Emoji": "🖥️", "SortOrder": 125, "Name": "Computer" },
+      { "PictureId": "Printer", "Label": "Printer", "Kind": "Objects", "Keywords": "printer device", "Emoji": "🖨️", "SortOrder": 126, "Name": "Printer" },
+      { "PictureId": "Camera", "Label": "Camera", "Kind": "Objects", "Keywords": "camera photo device", "Emoji": "📷", "SortOrder": 127, "Name": "Camera" },
+      { "PictureId": "Television", "Label": "Television", "Kind": "Objects", "Keywords": "television tv screen", "Emoji": "📺", "SortOrder": 128, "Name": "Television" },
+      { "PictureId": "Clock", "Label": "Clock", "Kind": "Objects", "Keywords": "clock time", "Emoji": "🕰️", "SortOrder": 129, "Name": "Clock" },
+      { "PictureId": "Watch", "Label": "Watch", "Kind": "Objects", "Keywords": "watch time", "Emoji": "⌚", "SortOrder": 130, "Name": "Watch" },
+      { "PictureId": "Key", "Label": "Key", "Kind": "Objects", "Keywords": "key", "Emoji": "🔑", "SortOrder": 131, "Name": "Key" },
+      { "PictureId": "Lock", "Label": "Lock", "Kind": "Objects", "Keywords": "lock padlock", "Emoji": "🔒", "SortOrder": 132, "Name": "Lock" },
+      { "PictureId": "Toolbox", "Label": "Toolbox", "Kind": "Objects", "Keywords": "toolbox tools kit", "Emoji": "🧰", "SortOrder": 133, "Name": "Toolbox" },
+      { "PictureId": "Spanner", "Label": "Spanner", "Kind": "Objects", "Keywords": "spanner wrench tool", "Emoji": "🔧", "SortOrder": 134, "Name": "Spanner" },
+      { "PictureId": "Hammer", "Label": "Hammer", "Kind": "Objects", "Keywords": "hammer tool", "Emoji": "🔨", "SortOrder": 135, "Name": "Hammer" },
+      { "PictureId": "Gear", "Label": "Gear", "Kind": "Objects", "Keywords": "gear cog part machine", "Emoji": "⚙️", "SortOrder": 136, "Name": "Gear" },
+      { "PictureId": "LightBulb", "Label": "Light bulb", "Kind": "Objects", "Keywords": "light bulb lamp idea", "Emoji": "💡", "SortOrder": 137, "Name": "Light bulb" },
+      { "PictureId": "Battery", "Label": "Battery", "Kind": "Objects", "Keywords": "battery power", "Emoji": "🔋", "SortOrder": 138, "Name": "Battery" },
+      { "PictureId": "Box", "Label": "Box", "Kind": "Objects", "Keywords": "box package parcel delivery product", "Emoji": "📦", "SortOrder": 139, "Name": "Box" },
+      { "PictureId": "Gift", "Label": "Gift", "Kind": "Objects", "Keywords": "gift present", "Emoji": "🎁", "SortOrder": 140, "Name": "Gift" },
+      { "PictureId": "ShoppingTrolley", "Label": "Shopping trolley", "Kind": "Objects", "Keywords": "shopping trolley cart order basket", "Emoji": "🛒", "SortOrder": 141, "Name": "Shopping trolley" },
+      { "PictureId": "Briefcase", "Label": "Briefcase", "Kind": "Objects", "Keywords": "briefcase case work", "Emoji": "💼", "SortOrder": 142, "Name": "Briefcase" },
+      { "PictureId": "Backpack", "Label": "Backpack", "Kind": "Objects", "Keywords": "backpack bag school", "Emoji": "🎒", "SortOrder": 143, "Name": "Backpack" },
+      { "PictureId": "Book", "Label": "Book", "Kind": "Objects", "Keywords": "book", "Emoji": "📕", "SortOrder": 144, "Name": "Book" },
+      { "PictureId": "Books", "Label": "Books", "Kind": "Objects", "Keywords": "books library", "Emoji": "📚", "SortOrder": 145, "Name": "Books" },
+      { "PictureId": "Pencil", "Label": "Pencil", "Kind": "Objects", "Keywords": "pencil", "Emoji": "✏️", "SortOrder": 146, "Name": "Pencil" },
+      { "PictureId": "Chair", "Label": "Chair", "Kind": "Objects", "Keywords": "chair seat furniture", "Emoji": "🪑", "SortOrder": 147, "Name": "Chair" },
+      { "PictureId": "Bed", "Label": "Bed", "Kind": "Objects", "Keywords": "bed furniture", "Emoji": "🛏️", "SortOrder": 148, "Name": "Bed" },
+      { "PictureId": "Guitar", "Label": "Guitar", "Kind": "Objects", "Keywords": "guitar instrument music", "Emoji": "🎸", "SortOrder": 149, "Name": "Guitar" },
+      { "PictureId": "Ball", "Label": "Ball", "Kind": "Objects", "Keywords": "ball football", "Emoji": "⚽", "SortOrder": 150, "Name": "Ball" },
+      { "PictureId": "Trophy", "Label": "Trophy", "Kind": "Objects", "Keywords": "trophy cup prize award", "Emoji": "🏆", "SortOrder": 151, "Name": "Trophy" },
+      { "PictureId": "Ticket", "Label": "Ticket", "Kind": "Objects", "Keywords": "ticket pass", "Emoji": "🎫", "SortOrder": 152, "Name": "Ticket" },
+      { "PictureId": "Umbrella", "Label": "Umbrella", "Kind": "Objects", "Keywords": "umbrella", "Emoji": "☂️", "SortOrder": 153, "Name": "Umbrella" },
+      { "PictureId": "Tree", "Label": "Tree", "Kind": "Objects", "Keywords": "tree", "Emoji": "🌳", "SortOrder": 154, "Name": "Tree" },
+      { "PictureId": "Flower", "Label": "Flower", "Kind": "Objects", "Keywords": "flower sunflower plant", "Emoji": "🌻", "SortOrder": 155, "Name": "Flower" },
+      { "PictureId": "Invoice", "Label": "Invoice", "Kind": "Papers and money", "Keywords": "invoice receipt bill", "Emoji": "🧾", "SortOrder": 156, "Name": "Invoice" },
+      { "PictureId": "Document", "Label": "Document", "Kind": "Papers and money", "Keywords": "document page paper", "Emoji": "📄", "SortOrder": 157, "Name": "Document" },
+      { "PictureId": "Contract", "Label": "Contract", "Kind": "Papers and money", "Keywords": "contract memo agreement form", "Emoji": "📝", "SortOrder": 158, "Name": "Contract" },
+      { "PictureId": "Clipboard", "Label": "Clipboard", "Kind": "Papers and money", "Keywords": "clipboard checklist report", "Emoji": "📋", "SortOrder": 159, "Name": "Clipboard" },
+      { "PictureId": "Folder", "Label": "Folder", "Kind": "Papers and money", "Keywords": "folder file", "Emoji": "📁", "SortOrder": 160, "Name": "Folder" },
+      { "PictureId": "CardIndex", "Label": "Card index", "Kind": "Papers and money", "Keywords": "card index dividers files account", "Emoji": "🗂️", "SortOrder": 161, "Name": "Card index" },
+      { "PictureId": "TaxReturn", "Label": "Tax return", "Kind": "Papers and money", "Keywords": "tax return file box records archive", "Emoji": "🗃️", "SortOrder": 162, "Name": "Tax return" },
+      { "PictureId": "Ledger", "Label": "Ledger", "Kind": "Papers and money", "Keywords": "ledger account book", "Emoji": "📒", "SortOrder": 163, "Name": "Ledger" },
+      { "PictureId": "Notebook", "Label": "Notebook", "Kind": "Papers and money", "Keywords": "notebook", "Emoji": "📓", "SortOrder": 164, "Name": "Notebook" },
+      { "PictureId": "Calendar", "Label": "Calendar", "Kind": "Papers and money", "Keywords": "calendar date period month", "Emoji": "📅", "SortOrder": 165, "Name": "Calendar" },
+      { "PictureId": "BarChart", "Label": "Bar chart", "Kind": "Papers and money", "Keywords": "bar chart report", "Emoji": "📊", "SortOrder": 166, "Name": "Bar chart" },
+      { "PictureId": "ChartGoingUp", "Label": "Chart going up", "Kind": "Papers and money", "Keywords": "chart up growth income", "Emoji": "📈", "SortOrder": 167, "Name": "Chart going up" },
+      { "PictureId": "ChartGoingDown", "Label": "Chart going down", "Kind": "Papers and money", "Keywords": "chart down loss expense", "Emoji": "📉", "SortOrder": 168, "Name": "Chart going down" },
+      { "PictureId": "Banknotes", "Label": "Banknotes", "Kind": "Papers and money", "Keywords": "banknotes money cash payment", "Emoji": "💵", "SortOrder": 169, "Name": "Banknotes" },
+      { "PictureId": "MoneyBag", "Label": "Money bag", "Kind": "Papers and money", "Keywords": "money bag funds budget", "Emoji": "💰", "SortOrder": 170, "Name": "Money bag" },
+      { "PictureId": "Coin", "Label": "Coin", "Kind": "Papers and money", "Keywords": "coin money", "Emoji": "🪙", "SortOrder": 171, "Name": "Coin" },
+      { "PictureId": "PaymentCard", "Label": "Payment card", "Kind": "Papers and money", "Keywords": "payment card credit debit", "Emoji": "💳", "SortOrder": 172, "Name": "Payment card" },
+      { "PictureId": "Envelope", "Label": "Envelope", "Kind": "Papers and money", "Keywords": "envelope letter mail", "Emoji": "✉️", "SortOrder": 173, "Name": "Envelope" },
+      { "PictureId": "LetterBox", "Label": "Letter box", "Kind": "Papers and money", "Keywords": "letter box mail post", "Emoji": "📬", "SortOrder": 174, "Name": "Letter box" },
+      { "PictureId": "Abacus", "Label": "Abacus", "Kind": "Papers and money", "Keywords": "abacus calculator count", "Emoji": "🧮", "SortOrder": 175, "Name": "Abacus" },
+      { "PictureId": "Scales", "Label": "Scales", "Kind": "Papers and money", "Keywords": "scales balance law", "Emoji": "⚖️", "SortOrder": 176, "Name": "Scales" },
+      { "PictureId": "Newspaper", "Label": "Newspaper", "Kind": "Papers and money", "Keywords": "newspaper news", "Emoji": "📰", "SortOrder": 177, "Name": "Newspaper" },
+      { "PictureId": "PriceTag", "Label": "Price tag", "Kind": "Papers and money", "Keywords": "price tag label", "Emoji": "🏷️", "SortOrder": 178, "Name": "Price tag" },
+      { "PictureId": "Dog", "Label": "Dog", "Kind": "Animals", "Keywords": "dog pet animal", "Emoji": "🐕", "SortOrder": 179, "Name": "Dog" },
+      { "PictureId": "Cat", "Label": "Cat", "Kind": "Animals", "Keywords": "cat pet animal", "Emoji": "🐈", "SortOrder": 180, "Name": "Cat" },
+      { "PictureId": "Horse", "Label": "Horse", "Kind": "Animals", "Keywords": "horse animal", "Emoji": "🐎", "SortOrder": 181, "Name": "Horse" },
+      { "PictureId": "Cow", "Label": "Cow", "Kind": "Animals", "Keywords": "cow cattle animal", "Emoji": "🐄", "SortOrder": 182, "Name": "Cow" },
+      { "PictureId": "Pig", "Label": "Pig", "Kind": "Animals", "Keywords": "pig animal", "Emoji": "🐖", "SortOrder": 183, "Name": "Pig" },
+      { "PictureId": "Sheep", "Label": "Sheep", "Kind": "Animals", "Keywords": "sheep animal", "Emoji": "🐑", "SortOrder": 184, "Name": "Sheep" },
+      { "PictureId": "Goat", "Label": "Goat", "Kind": "Animals", "Keywords": "goat animal", "Emoji": "🐐", "SortOrder": 185, "Name": "Goat" },
+      { "PictureId": "Cockerel", "Label": "Cockerel", "Kind": "Animals", "Keywords": "cockerel rooster chicken bird animal", "Emoji": "🐓", "SortOrder": 186, "Name": "Cockerel" },
+      { "PictureId": "Duck", "Label": "Duck", "Kind": "Animals", "Keywords": "duck bird animal", "Emoji": "🦆", "SortOrder": 187, "Name": "Duck" },
+      { "PictureId": "Rabbit", "Label": "Rabbit", "Kind": "Animals", "Keywords": "rabbit pet animal", "Emoji": "🐇", "SortOrder": 188, "Name": "Rabbit" },
+      { "PictureId": "Fish", "Label": "Fish", "Kind": "Animals", "Keywords": "fish animal", "Emoji": "🐟", "SortOrder": 189, "Name": "Fish" },
+      { "PictureId": "Bird", "Label": "Bird", "Kind": "Animals", "Keywords": "bird animal", "Emoji": "🐦", "SortOrder": 190, "Name": "Bird" },
+      { "PictureId": "Bee", "Label": "Bee", "Kind": "Animals", "Keywords": "bee insect animal", "Emoji": "🐝", "SortOrder": 191, "Name": "Bee" },
+      { "PictureId": "Pizza", "Label": "Pizza", "Kind": "Food", "Keywords": "pizza food", "Emoji": "🍕", "SortOrder": 192, "Name": "Pizza" },
+      { "PictureId": "Bread", "Label": "Bread", "Kind": "Food", "Keywords": "bread loaf food", "Emoji": "🍞", "SortOrder": 193, "Name": "Bread" },
+      { "PictureId": "Cake", "Label": "Cake", "Kind": "Food", "Keywords": "cake birthday food", "Emoji": "🎂", "SortOrder": 194, "Name": "Cake" },
+      { "PictureId": "Apple", "Label": "Apple", "Kind": "Food", "Keywords": "apple fruit food", "Emoji": "🍎", "SortOrder": 195, "Name": "Apple" },
+      { "PictureId": "Cheese", "Label": "Cheese", "Kind": "Food", "Keywords": "cheese food", "Emoji": "🧀", "SortOrder": 196, "Name": "Cheese" },
+      { "PictureId": "Burger", "Label": "Burger", "Kind": "Food", "Keywords": "burger food", "Emoji": "🍔", "SortOrder": 197, "Name": "Burger" },
+      { "PictureId": "HotDog", "Label": "Hot dog", "Kind": "Food", "Keywords": "hot dog food", "Emoji": "🌭", "SortOrder": 198, "Name": "Hot dog" },
+      { "PictureId": "Coffee", "Label": "Coffee", "Kind": "Food", "Keywords": "coffee tea drink cup", "Emoji": "☕", "SortOrder": 199, "Name": "Coffee" },
+      { "PictureId": "IceCream", "Label": "Ice cream", "Kind": "Food", "Keywords": "ice cream food", "Emoji": "🍦", "SortOrder": 200, "Name": "Ice cream" },
+      { "PictureId": "Salad", "Label": "Salad", "Kind": "Food", "Keywords": "salad food", "Emoji": "🥗", "SortOrder": 201, "Name": "Salad" },
+      { "PictureId": "Egg", "Label": "Egg", "Kind": "Food", "Keywords": "egg food", "Emoji": "🥚", "SortOrder": 202, "Name": "Egg" },
+      { "PictureId": "Carrot", "Label": "Carrot", "Kind": "Food", "Keywords": "carrot vegetable food", "Emoji": "🥕", "SortOrder": 203, "Name": "Carrot" },
+      { "PictureId": "Soup", "Label": "Soup", "Kind": "Food", "Keywords": "soup stew pot food", "Emoji": "🍲", "SortOrder": 204, "Name": "Soup" }
     ]
   },
   "WorldTemplates": {
@@ -14156,6 +14371,21 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         ],
         "structure": null
       },
+      "Pictures.Name": {
+        "table": "Pictures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "A picture's name is the same as its label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Pictures",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -14374,6 +14604,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": [
         "A view term **must** have a label and a description."
       ],
+      "Pictures": [
+        "A picture **must** have a label; a kind; a keywords; an emoji; and a sort order."
+      ],
       "WorldTemplates": [
         "A world template **must** have a label; a description; a file; a sort order; and a world type, and record whether it is a default and whether it is a random."
       ],
@@ -14428,6 +14661,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
       "ViewTerms": "view term",
+      "Pictures": "picture",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -19669,6 +19903,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Pictures.Name": {
+        "table": "Pictures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "حقل «name» في سجل «picture» يطابق حقل «label» في السجل نفسه.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Pictures",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -19893,6 +20143,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": [
         "في كل سجل «view term»، **يجب أن** تُحدّد قيمة حقل «label» وحقل «description»."
       ],
+      "Pictures": [
+        "في كل سجل «picture»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «kind»، وحقل «keywords»، وحقل «emoji»، وحقل «sort order»."
+      ],
       "WorldTemplates": [
         "في كل سجل «world template»، **يجب أن** تُحدّد قيمة حقل «label»، وحقل «description»، وحقل «file»، وحقل «sort order»، وحقل «world type»، وأن يُسجّل ما إذا كان مصنّفًا على أنه «default» وما إذا كان مصنّفًا على أنه «random»."
       ],
@@ -19947,6 +20200,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
       "ViewTerms": "view term",
+      "Pictures": "picture",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -25188,6 +25442,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Pictures.Name": {
+        "table": "Pictures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Eine Picture: Name entspricht Label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Pictures",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -25412,6 +25682,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": [
         "Ein View Term **muss** ein Label und eine Description haben."
       ],
+      "Pictures": [
+        "Eine Picture **muss** ein Label; ein Kind; ein Keywords; ein Emoji; und ein Sort Order haben."
+      ],
       "WorldTemplates": [
         "Eine World Template **muss** ein Label; eine Description; eine File; ein Sort Order; und eine World Type haben und erfassen, ob es ist ein Default und ob es ist ein Random."
       ],
@@ -25466,6 +25739,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatureGroups": "Street Feature Group",
       "StreetFeatures": "Street Feature",
       "ViewTerms": "View Term",
+      "Pictures": "Picture",
       "WorldTemplates": "World Template",
       "RulebookVersions": "Rulebook Version",
       "RulebookEdits": "Rulebook Edit",
@@ -30707,6 +30981,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Pictures.Name": {
+        "table": "Pictures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un picture: name es igual a label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Pictures",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -30931,6 +31221,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": [
         "Un view term **debe** tener un label y un description."
       ],
+      "Pictures": [
+        "Un picture **debe** tener un label; un kind; un keywords; un emoji; y un sort order."
+      ],
       "WorldTemplates": [
         "Un world template **debe** tener un label; un description; un file; un sort order; y un world type, y registrar si es un default y si es un random."
       ],
@@ -30985,6 +31278,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
       "ViewTerms": "view term",
+      "Pictures": "picture",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -36226,6 +36520,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Pictures.Name": {
+        "table": "Pictures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Une picture : name est identique à label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Pictures",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -36450,6 +36760,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": [
         "Un view term **doit** avoir un label et une description."
       ],
+      "Pictures": [
+        "Une picture **doit** avoir un label; un kind; un keywords; un emoji; et un sort order."
+      ],
       "WorldTemplates": [
         "Un world template **doit** avoir un label; une description; un file; un sort order; et un world type, et consigner si il est un default et si il est un random."
       ],
@@ -36504,6 +36817,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
       "ViewTerms": "view term",
+      "Pictures": "picture",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -41745,6 +42059,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Pictures.Name": {
+        "table": "Pictures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "picture का “name” उसके “label” के समान है।",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Pictures",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -41969,6 +42299,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": [
         "view term को label और description रखना **अनिवार्य** है।"
       ],
+      "Pictures": [
+        "picture को label, kind, keywords, emoji और sort order रखना **अनिवार्य** है।"
+      ],
       "WorldTemplates": [
         "world template को label, description, file, sort order और world type रखना, तथा यह कि वह “default” है या नहीं और यह कि वह “random” है या नहीं दर्ज करना **अनिवार्य** है।"
       ],
@@ -42023,6 +42356,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
       "ViewTerms": "view term",
+      "Pictures": "picture",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -47264,6 +47598,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Pictures.Name": {
+        "table": "Pictures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Untuk setiap picture, name sama dengan label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Pictures",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -47488,6 +47838,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": [
         "Setiap view term **harus** memiliki label dan description."
       ],
+      "Pictures": [
+        "Setiap picture **harus** memiliki label, kind, keywords, emoji, dan sort order."
+      ],
       "WorldTemplates": [
         "Setiap world template **harus** memiliki label, description, file, sort order, dan world type, serta menyatakan apakah tergolong “default” dan apakah tergolong “random”."
       ],
@@ -47542,6 +47895,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
       "ViewTerms": "view term",
+      "Pictures": "picture",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -52783,6 +53137,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Pictures.Name": {
+        "table": "Pictures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Un picture: name è uguale a label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Pictures",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -53007,6 +53377,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": [
         "Un view term **deve** avere un label e un description."
       ],
+      "Pictures": [
+        "Un picture **deve** avere un label; un kind; un keywords; un emoji; e un sort order."
+      ],
       "WorldTemplates": [
         "Un world template **deve** avere un label; un description; un file; un sort order; e un world type, e registrare se è un default e se è un random."
       ],
@@ -53061,6 +53434,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
       "ViewTerms": "view term",
+      "Pictures": "picture",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -58302,6 +58676,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Pictures.Name": {
+        "table": "Pictures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "pictureの「name」は label と同じです。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Pictures",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -58526,6 +58916,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": [
         "view termは labelおよびdescription を持た**なければなりません**。"
       ],
+      "Pictures": [
+        "pictureは label、kind、keywords、emoji、およびsort order を持た**なければなりません**。"
+      ],
       "WorldTemplates": [
         "world templateは label、description、file、sort order、およびworld type を持た、かつ 「Default」であるかどうかおよび「Random」であるかどうかを記録し**なければなりません**。"
       ],
@@ -58580,6 +58973,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
       "ViewTerms": "view term",
+      "Pictures": "picture",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -63821,6 +64215,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Pictures.Name": {
+        "table": "Pictures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "‘picture’ 레코드의 ‘name’ 값은 같은 레코드의 ‘label’ 값과 같습니다.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Pictures",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -64045,6 +64455,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": [
         "‘view term’ 레코드는 ‘label’ 및 ‘description’ 값을 포함**해야 합니다**."
       ],
+      "Pictures": [
+        "‘picture’ 레코드는 ‘label’, ‘kind’, ‘keywords’, ‘emoji’ 및 ‘sort order’ 값을 포함**해야 합니다**."
+      ],
       "WorldTemplates": [
         "‘world template’ 레코드는 ‘label’, ‘description’, ‘file’, ‘sort order’ 및 ‘world type’ 값을 포함하고, 해당 레코드가 ‘default’에 해당하는지 여부 및 해당 레코드가 ‘random’에 해당하는지 여부를 기록**해야 합니다**."
       ],
@@ -64099,6 +64512,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
       "ViewTerms": "view term",
+      "Pictures": "picture",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -69340,6 +69754,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Pictures.Name": {
+        "table": "Pictures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Een picture: name is gelijk aan label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Pictures",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -69564,6 +69994,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": [
         "Een view term **moet** een label en een description hebben."
       ],
+      "Pictures": [
+        "Een picture **moet** een label; een kind; een keywords; een emoji; en een sort order hebben."
+      ],
       "WorldTemplates": [
         "Een world template **moet** een label; een description; een file; een sort order; en een world type hebben, en vastleggen of het is een default en of het is een random."
       ],
@@ -69618,6 +70051,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
       "ViewTerms": "view term",
+      "Pictures": "picture",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -74859,6 +75293,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Pictures.Name": {
+        "table": "Pictures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Um picture: name é igual a label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Pictures",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -75083,6 +75533,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": [
         "Um view term **deve** ter um label e um description."
       ],
+      "Pictures": [
+        "Um picture **deve** ter um label; um kind; um keywords; um emoji; e um sort order."
+      ],
       "WorldTemplates": [
         "Um world template **deve** ter um label; um description; um file; um sort order; e um world type, e registrar se é um default e se é um random."
       ],
@@ -75137,6 +75590,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
       "ViewTerms": "view term",
+      "Pictures": "picture",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -80378,6 +80832,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Pictures.Name": {
+        "table": "Pictures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Picture: «name» совпадает с label.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Pictures",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -80602,6 +81072,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": [
         "View term **обязан** иметь label и description."
       ],
+      "Pictures": [
+        "Picture **обязан** иметь label; kind; keywords; emoji; и sort order."
+      ],
       "WorldTemplates": [
         "World template **обязан** иметь label; description; file; sort order; и world type, а также фиксировать то, он является «default» ли и то, он является «random» ли."
       ],
@@ -80656,6 +81129,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
       "ViewTerms": "view term",
+      "Pictures": "picture",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -85897,6 +86371,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Pictures.Name": {
+        "table": "Pictures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "“picture” kaydının “name” alanı, “label” alanı ile aynı değeri taşır.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Pictures",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -86121,6 +86611,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": [
         "“view term” kaydı, “label” alanı ve “description” alanı dolu olmak **zorundadır**."
       ],
+      "Pictures": [
+        "“picture” kaydı, “label” alanı, “kind” alanı, “keywords” alanı, “emoji” alanı ve “sort order” alanı dolu olmak **zorundadır**."
+      ],
       "WorldTemplates": [
         "“world template” kaydı, “label” alanı, “description” alanı, “file” alanı, “sort order” alanı ve “world type” alanı dolu olmak, ayrıca “default” olup olmadığı bilgisini ve “random” olup olmadığı bilgisini kaydetmek **zorundadır**."
       ],
@@ -86175,6 +86668,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
       "ViewTerms": "view term",
+      "Pictures": "picture",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -91416,6 +91910,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Pictures.Name": {
+        "table": "Pictures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "Trường “name” của mỗi picture có cùng giá trị với trường “label” của chính picture đó.",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Pictures",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -91640,6 +92150,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": [
         "Mỗi view term **phải** có label và description."
       ],
+      "Pictures": [
+        "Mỗi picture **phải** có label, kind, keywords, emoji và sort order."
+      ],
       "WorldTemplates": [
         "Mỗi world template **phải** có label, description, file, sort order và world type, đồng thời được ghi nhận rõ là “default” hay không và là “random” hay không."
       ],
@@ -91694,6 +92207,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
       "ViewTerms": "view term",
+      "Pictures": "picture",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -96935,6 +97449,22 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
         "structure": null,
         "plain": "Label"
       },
+      "Pictures.Name": {
+        "table": "Pictures",
+        "field": "Name",
+        "kind": "formula",
+        "rule": "picture的“name”与 label 相同。",
+        "mechanical": false,
+        "refs": [
+          {
+            "table": "Pictures",
+            "field": "Label",
+            "label": "label"
+          }
+        ],
+        "structure": null,
+        "plain": "Label"
+      },
       "WorldTemplates.Name": {
         "table": "WorldTemplates",
         "field": "Name",
@@ -97159,6 +97689,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "ViewTerms": [
         "view term**必须**具有label且description。"
       ],
+      "Pictures": [
+        "picture**必须**具有label、kind、keywords、emoji,且sort order。"
+      ],
       "WorldTemplates": [
         "world template**必须**具有label、description、file、sort order,且world type,并记录其是“Default”与否且其是“Random”与否。"
       ],
@@ -97213,6 +97746,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "StreetFeatureGroups": "street feature group",
       "StreetFeatures": "street feature",
       "ViewTerms": "view term",
+      "Pictures": "picture",
       "WorldTemplates": "world template",
       "RulebookVersions": "rulebook version",
       "RulebookEdits": "rulebook edit",
@@ -97242,4 +97776,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "8b6eb045cc3634ef" };
+}, stamp: "817fee237e3faae0" };

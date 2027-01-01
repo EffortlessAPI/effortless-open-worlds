@@ -2071,6 +2071,44 @@ def compute_view_terms_fields(record: dict) -> dict:
     return result
 
 # =============================================================================
+# PICTURES
+# The pictures the platform offers for somebody or something new in a world: each with a name, the group it is filed under and the words a search finds it by. One that is picked becomes a portrait of that world (a Portraits row), so the world goes out with the pictures it uses and no others.
+# =============================================================================
+
+# Level 1
+
+def calc_pictures_name(label):
+    """
+    Order 1. The picture's name.
+    
+    Formula: ={{Label}}
+    """
+    return label
+
+
+def compute_pictures_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for Pictures.
+    
+    The pictures the platform offers for somebody or something new in a world: each with a name, the group it is filed under and the words a search finds it by. One that is picked becomes a portrait of that world (a Portraits row), so the world goes out with the pictures it uses and no others.
+    """
+    result = dict(record)
+
+    # Level 1 calculations
+    try:
+        result['name'] = calc_pictures_name(result.get('label'))
+    except Exception as _field_exc:
+        result['name'] = None
+        result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
+
+    # Convert empty strings to None for string fields
+    for key in ['name']:
+        if result.get(key) == '':
+            result[key] = None
+
+    return result
+
+# =============================================================================
 # WORLDTEMPLATES
 # The worlds this platform ships with: each is a world file of the worlds folder (worlds/README.md says what a world file is), offered at home when a world is added. A world is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other world file can be dropped onto the home page.
 # =============================================================================
@@ -2717,6 +2755,8 @@ _ERB_COMPUTE_BY_NAME = {
     'street_features': compute_street_features_fields,
     'ViewTerms': compute_view_terms_fields,
     'view_terms': compute_view_terms_fields,
+    'Pictures': compute_pictures_fields,
+    'pictures': compute_pictures_fields,
     'WorldTemplates': compute_world_templates_fields,
     'world_templates': compute_world_templates_fields,
     'RulebookVersions': compute_rulebook_versions_fields,
@@ -2780,7 +2820,7 @@ _ERB_COMPUTE_BY_NAME = {
 
 
 # calculated_field_count bounds the runner's passes over the dataset.
-CALCULATED_FIELD_COUNT = 98
+CALCULATED_FIELD_COUNT = 99
 
 # ERB_TABLES is every table, in rulebook order.
 ERB_TABLES = [
@@ -3045,7 +3085,7 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 751, 'key': 'page_text_id',
+    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 748, 'key': 'page_text_id',
      'compute': compute_page_texts_fields,
      'fields': ['page_text_id', 'text', 'name'],
      'datatypes': {'name': 'string'},
@@ -3097,6 +3137,13 @@ ERB_TABLES = [
     {'name': 'ViewTerms', 'file': 'view_terms', 'rulebook_rows': 336, 'key': 'view_term_id',
      'compute': compute_view_terms_fields,
      'fields': ['view_term_id', 'label', 'description', 'name'],
+     'datatypes': {'name': 'string'},
+     'calculated': {'name'},
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'Pictures', 'file': 'pictures', 'rulebook_rows': 204, 'key': 'picture_id',
+     'compute': compute_pictures_fields,
+     'fields': ['picture_id', 'label', 'kind', 'keywords', 'emoji', 'sort_order', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],

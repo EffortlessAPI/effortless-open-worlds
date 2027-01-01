@@ -196,6 +196,11 @@ effortless-open-worlds:PickLinks a owl:Class ;
     rdfs:label "PickLinks" ;
     rdfs:comment "How the picks of the world's panel are connected where no axiom says it: a rule produces a class, a defined class counts a relationship, reads another class or a setting, or needs a rule. Ticking a pick switches on what it needs." .
 
+# === Class: Pictures ===
+effortless-open-worlds:Pictures a owl:Class ;
+    rdfs:label "Pictures" ;
+    rdfs:comment "The pictures the platform offers for somebody or something new in a world: each with a name, the group it is filed under and the words a search finds it by. One that is picked becomes a portrait of that world (a Portraits row), so the world goes out with the pictures it uses and no others." .
+
 # === Class: PortraitAliases ===
 effortless-open-worlds:PortraitAliases a owl:Class ;
     rdfs:label "PortraitAliases" ;
@@ -562,7 +567,7 @@ effortless-open-worlds:clockSpeed a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds:Graphs ;
     rdfs:range xsd:decimal ;
     rdfs:label "ClockSpeed" ;
-    rdfs:comment "How many of the world's seconds pass in each second outside it while the clock runs (1: as fast as outside; 10: ten times as fast)." .
+    rdfs:comment "How many of the world's seconds pass in each second outside it while the clock runs (1: as fast as outside; 10: ten times as fast; below 0, the world's time runs backwards)." .
 
 effortless-open-worlds:closedProperties a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds:Things ;
@@ -1007,6 +1012,12 @@ effortless-open-worlds:editorPath a owl:DatatypeProperty ;
 effortless-open-worlds:emailAddress a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "EmailAddress" .
+
+effortless-open-worlds:emoji a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds:Pictures ;
+    rdfs:range xsd:string ;
+    rdfs:label "Emoji" ;
+    rdfs:comment "The picture itself: one emoji, drawn as a portrait the way a world file's { emoji } is." .
 
 effortless-open-worlds:emptyBuildingIsOn a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds:Graphs ;
@@ -1611,6 +1622,12 @@ effortless-open-worlds:isUserAddable a owl:DatatypeProperty ;
     rdfs:label "IsUserAddable" ;
     rdfs:comment "Offered in the page's Add fact form." .
 
+effortless-open-worlds:keywords a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds:Pictures ;
+    rdfs:range xsd:string ;
+    rdfs:label "Keywords" ;
+    rdfs:comment "Other words a search finds it by, separated by spaces." .
+
 effortless-open-worlds:kind a owl:ObjectProperty ;
     rdfs:range effortless-open-worlds:FiringKinds ;
     rdfs:label "Kind" .
@@ -1632,6 +1649,12 @@ effortless-open-worlds:kind_ERBProposalLines a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     rdfs:label "Kind" ;
     rdfs:comment "build (a deliverable we build: counts toward the build total), service (time-based work such as lab or field-trial support), license, maintenance, pass-through (a third party cost charged at cost: never discounted, shown apart from our price) or other." .
+
+effortless-open-worlds:kind_Pictures a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds:Pictures ;
+    rdfs:range xsd:string ;
+    rdfs:label "Kind" ;
+    rdfs:comment "The group the chooser files it under and filters by: People, Jobs, Buildings, Places, Vehicles, Objects, Papers and money, Animals, Food." .
 
 effortless-open-worlds:kind_Things a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds:Things ;
@@ -2012,6 +2035,12 @@ effortless-open-worlds:picksDefault a owl:DatatypeProperty ;
     rdfs:range xsd:boolean ;
     rdfs:label "PicksDefault" ;
     rdfs:comment "For a template (ButtonGroup reset): whether a pick (a relationship, a rule or a defined class) with no ScenarioPicks row is on or off in it. Blank: the template does not touch the picks. A template lists only what differs from its default, so a relationship added later is in the full world and out of the others without anybody editing the others." .
+
+effortless-open-worlds:pictureId a owl:DatatypeProperty ;
+    rdfs:domain effortless-open-worlds:Pictures ;
+    rdfs:range xsd:string ;
+    rdfs:label "PictureId" ;
+    rdfs:comment "The picture, by a short name of its own (Accountant, OfficeBuilding)." .
 
 effortless-open-worlds:placeUnit a owl:DatatypeProperty ;
     rdfs:domain effortless-open-worlds:Statements ;
@@ -3078,6 +3107,11 @@ effortless-open-worlds:PickLinks
 
 [] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds:rule-domain-produces-Student effortless-open-worlds:rule-domain-produces-School effortless-open-worlds:class-EmptyBuilding-counts-attends effortless-open-worlds:class-EmptyBuilding-needs-rule-domain effortless-open-worlds:class-EmptyBuilding-needs-rule-subclass effortless-open-worlds:class-BigSchool-counts-attends effortless-open-worlds:class-BigSchool-needs-rule-domain effortless-open-worlds:class-BigSchool-reads-setting-BigSchoolMinSize effortless-open-worlds:class-BigSchoolStudent-reads-class-BigSchool effortless-open-worlds:class-BigSchoolStudent-needs-class-BigSchool effortless-open-worlds:isGrandparentOf-needs-rule-chain effortless-open-worlds:isGrandparentOf-reads-isParentOf effortless-open-worlds:isAncestorOf-needs-rule-subproperty effortless-open-worlds:isAncestorOf-needs-rule-transitive ) .
 
+effortless-open-worlds:Pictures
+    owl:hasKey ( erb:key ) .
+
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds:Woman effortless-open-worlds:Man effortless-open-worlds:Pictures-Person effortless-open-worlds:Girl effortless-open-worlds:Boy effortless-open-worlds:Baby effortless-open-worlds:OlderWoman effortless-open-worlds:OlderMan effortless-open-worlds:WomanWithCurlyHair effortless-open-worlds:ManWithCurlyHair effortless-open-worlds:WomanWithRedHair effortless-open-worlds:ManWithABeard effortless-open-worlds:ManWithWhiteHair effortless-open-worlds:WomanWithWhiteHair effortless-open-worlds:Accountant effortless-open-worlds:Manager effortless-open-worlds:Banker effortless-open-worlds:Doctor effortless-open-worlds:Nurse effortless-open-worlds:Dentist effortless-open-worlds:Pictures-Teacher effortless-open-worlds:Professor effortless-open-worlds:Pictures-Student effortless-open-worlds:Judge effortless-open-worlds:Lawyer effortless-open-worlds:Farmer effortless-open-worlds:Gardener effortless-open-worlds:Pictures-Cook effortless-open-worlds:Pictures-Chef effortless-open-worlds:Baker effortless-open-worlds:Pictures-Mechanic effortless-open-worlds:Plumber effortless-open-worlds:Electrician effortless-open-worlds:FactoryWorker effortless-open-worlds:Scientist effortless-open-worlds:Programmer effortless-open-worlds:Designer effortless-open-worlds:Singer effortless-open-worlds:Artist effortless-open-worlds:Pilot effortless-open-worlds:Astronaut effortless-open-worlds:Firefighter effortless-open-worlds:PoliceOfficer effortless-open-worlds:Detective effortless-open-worlds:Guard effortless-open-worlds:Builder effortless-open-worlds:Waiter effortless-open-worlds:Receptionist effortless-open-worlds:Pictures-Customer effortless-open-worlds:Juggler effortless-open-worlds:Clown effortless-open-worlds:Dancer effortless-open-worlds:Runner effortless-open-worlds:Cyclist effortless-open-worlds:Barber effortless-open-worlds:Wizard effortless-open-worlds:Pictures-House effortless-open-worlds:HouseWithAGarden effortless-open-worlds:RowOfHouses effortless-open-worlds:OldHouse effortless-open-worlds:Hut effortless-open-worlds:OfficeBuilding effortless-open-worlds:Bank effortless-open-worlds:Hospital effortless-open-worlds:Pictures-School effortless-open-worlds:PostOffice effortless-open-worlds:Hotel effortless-open-worlds:Shop effortless-open-worlds:DepartmentStore effortless-open-worlds:Factory effortless-open-worlds:TownHall effortless-open-worlds:Castle effortless-open-worlds:Church effortless-open-worlds:Mosque effortless-open-worlds:Synagogue effortless-open-worlds:Temple effortless-open-worlds:Stadium effortless-open-worlds:BuildingSite effortless-open-worlds:Tower effortless-open-worlds:Pictures-Station effortless-open-worlds:CircusTent effortless-open-worlds:Tent effortless-open-worlds:Park effortless-open-worlds:Beach effortless-open-worlds:Mountain effortless-open-worlds:Island effortless-open-worlds:Desert effortless-open-worlds:Campsite effortless-open-worlds:City effortless-open-worlds:Bridge effortless-open-worlds:Pictures-FerrisWheel effortless-open-worlds:Pictures-RollerCoaster effortless-open-worlds:Pictures-Carousel effortless-open-worlds:Playground effortless-open-worlds:Fountain effortless-open-worlds:Forest effortless-open-worlds:Map effortless-open-worlds:Globe effortless-open-worlds:Pictures-Car effortless-open-worlds:Taxi effortless-open-worlds:FourByFour effortless-open-worlds:Bus effortless-open-worlds:Van effortless-open-worlds:DeliveryTruck effortless-open-worlds:Lorry effortless-open-worlds:PickupTruck effortless-open-worlds:Tractor effortless-open-worlds:FireEngine effortless-open-worlds:Ambulance effortless-open-worlds:PoliceCar effortless-open-worlds:Motorcycle effortless-open-worlds:Scooter effortless-open-worlds:Bicycle effortless-open-worlds:Pictures-Train effortless-open-worlds:SteamEngine effortless-open-worlds:Tram effortless-open-worlds:Plane effortless-open-worlds:Helicopter effortless-open-worlds:Rocket effortless-open-worlds:Ship effortless-open-worlds:SailingBoat effortless-open-worlds:Speedboat effortless-open-worlds:Phone effortless-open-worlds:Laptop effortless-open-worlds:Computer effortless-open-worlds:Printer effortless-open-worlds:Camera effortless-open-worlds:Television effortless-open-worlds:Clock effortless-open-worlds:Watch effortless-open-worlds:Key effortless-open-worlds:Lock effortless-open-worlds:Toolbox effortless-open-worlds:Spanner effortless-open-worlds:Hammer effortless-open-worlds:Gear effortless-open-worlds:LightBulb effortless-open-worlds:Battery effortless-open-worlds:Box effortless-open-worlds:Gift effortless-open-worlds:ShoppingTrolley effortless-open-worlds:Briefcase effortless-open-worlds:Backpack effortless-open-worlds:Book effortless-open-worlds:Books effortless-open-worlds:Pencil effortless-open-worlds:Chair effortless-open-worlds:Bed effortless-open-worlds:Guitar effortless-open-worlds:Ball effortless-open-worlds:Trophy effortless-open-worlds:Ticket effortless-open-worlds:Umbrella effortless-open-worlds:Tree effortless-open-worlds:Flower effortless-open-worlds:Invoice effortless-open-worlds:Document effortless-open-worlds:Contract effortless-open-worlds:Clipboard effortless-open-worlds:Folder effortless-open-worlds:CardIndex effortless-open-worlds:TaxReturn effortless-open-worlds:Ledger effortless-open-worlds:Notebook effortless-open-worlds:Calendar effortless-open-worlds:BarChart effortless-open-worlds:ChartGoingUp effortless-open-worlds:ChartGoingDown effortless-open-worlds:Banknotes effortless-open-worlds:MoneyBag effortless-open-worlds:Coin effortless-open-worlds:PaymentCard effortless-open-worlds:Envelope effortless-open-worlds:LetterBox effortless-open-worlds:Abacus effortless-open-worlds:Scales effortless-open-worlds:Newspaper effortless-open-worlds:PriceTag effortless-open-worlds:Dog effortless-open-worlds:Cat effortless-open-worlds:Horse effortless-open-worlds:Cow effortless-open-worlds:Pig effortless-open-worlds:Sheep effortless-open-worlds:Goat effortless-open-worlds:Cockerel effortless-open-worlds:Duck effortless-open-worlds:Rabbit effortless-open-worlds:Fish effortless-open-worlds:Bird effortless-open-worlds:Bee effortless-open-worlds:Pictures-Pizza effortless-open-worlds:Bread effortless-open-worlds:Cake effortless-open-worlds:Apple effortless-open-worlds:Cheese effortless-open-worlds:Burger effortless-open-worlds:HotDog effortless-open-worlds:Coffee effortless-open-worlds:Pictures-IceCream effortless-open-worlds:Salad effortless-open-worlds:Egg effortless-open-worlds:Carrot effortless-open-worlds:Pictures-Soup ) .
+
 effortless-open-worlds:PortraitAliases
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds:portrait ; owl:someValuesFrom effortless-open-worlds:Portraits ] ;
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds:portrait ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
@@ -3196,12 +3230,12 @@ effortless-open-worlds:Things
     rdfs:subClassOf [ a owl:Restriction ; owl:onProperty effortless-open-worlds:portrait ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ;
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds:Things-Otto effortless-open-worlds:Things-Martin effortless-open-worlds:Things-Clara effortless-open-worlds:Things-Donny effortless-open-worlds:Things-Dax effortless-open-worlds:Things-Cleo effortless-open-worlds:Things-Rory effortless-open-worlds:Things-MsCarter effortless-open-worlds:Things-Home14OldMillRd effortless-open-worlds:Things-Home12OldMillRd effortless-open-worlds:Things-Home16OldMillRd effortless-open-worlds:Things-Home3MarketSq effortless-open-worlds:Things-BremenElementary effortless-open-worlds:Things-TownBandstand effortless-open-worlds:Things-Person effortless-open-worlds:Things-Building effortless-open-worlds:Things-School effortless-open-worlds:Things-Student effortless-open-worlds:Things-House effortless-open-worlds:Teacher effortless-open-worlds:Bandstand ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds:Things-Otto effortless-open-worlds:Things-Martin effortless-open-worlds:Things-Clara effortless-open-worlds:Things-Donny effortless-open-worlds:Things-Dax effortless-open-worlds:Things-Cleo effortless-open-worlds:Things-Rory effortless-open-worlds:Things-MsCarter effortless-open-worlds:Things-Home14OldMillRd effortless-open-worlds:Things-Home12OldMillRd effortless-open-worlds:Things-Home16OldMillRd effortless-open-worlds:Things-Home3MarketSq effortless-open-worlds:Things-BremenElementary effortless-open-worlds:Things-TownBandstand effortless-open-worlds:Things-Person effortless-open-worlds:Things-Building effortless-open-worlds:Things-School effortless-open-worlds:Things-Student effortless-open-worlds:Things-House effortless-open-worlds:Things-Teacher effortless-open-worlds:Bandstand ) .
 
 effortless-open-worlds:ViewTerms
     owl:hasKey ( erb:key ) .
 
-[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds:ViewTerms-Person effortless-open-worlds:ViewTerms-isSpouseOf effortless-open-worlds:ViewTerms-isParentOf effortless-open-worlds:ViewTerms-House effortless-open-worlds:ViewTerms-livesAt effortless-open-worlds:ViewTerms-hasHome effortless-open-worlds:ViewTerms-houseNumber effortless-open-worlds:ViewTerms-onStreet effortless-open-worlds:ViewTerms-keepsHouseAt effortless-open-worlds:ViewTerms-spouseHome effortless-open-worlds:ViewTerms-parentHome effortless-open-worlds:ViewTerms-Student effortless-open-worlds:ViewTerms-Building effortless-open-worlds:ViewTerms-School effortless-open-worlds:ViewTerms-attends effortless-open-worlds:ViewTerms-teachesAt effortless-open-worlds:ViewTerms-BigSchoolStudent effortless-open-worlds:ViewTerms-isFriendOf effortless-open-worlds:ViewTerms-isSiblingOf effortless-open-worlds:ViewTerms-BigSchool effortless-open-worlds:ViewTerms-EmptyBuilding effortless-open-worlds:ViewTerms-hasGradeLevel effortless-open-worlds:ViewTerms-hasFavoriteColor effortless-open-worlds:ViewTerms-Juggles effortless-open-worlds:Garage effortless-open-worlds:Bay effortless-open-worlds:hasBay effortless-open-worlds:worksAt effortless-open-worlds:ClosedGarage effortless-open-worlds:Vehicle effortless-open-worlds:isParkedIn effortless-open-worlds:Car effortless-open-worlds:Truck effortless-open-worlds:hasPlate effortless-open-worlds:hasProblem effortless-open-worlds:isBrandNew effortless-open-worlds:Mechanic effortless-open-worlds:isRepairing effortless-open-worlds:usesTool effortless-open-worlds:Tool effortless-open-worlds:CarLift effortless-open-worlds:isOnLift effortless-open-worlds:hasLift effortless-open-worlds:Customer effortless-open-worlds:waitsBy effortless-open-worlds:owns effortless-open-worlds:Stressed effortless-open-worlds:Fuming effortless-open-worlds:minutesPastPromise effortless-open-worlds:quotedMinutes effortless-open-worlds:droppedOffAt effortless-open-worlds:promisedBy effortless-open-worlds:isLate effortless-open-worlds:minutesOfWork effortless-open-worlds:NotSafeToDrive effortless-open-worlds:ReadyToGo effortless-open-worlds:PlateHold effortless-open-worlds:expectedReadyAt effortless-open-worlds:Vendor effortless-open-worlds:isFetchingFrom effortless-open-worlds:Step effortless-open-worlds:isDone effortless-open-worlds:takesMinutes effortless-open-worlds:ReadyStep effortless-open-worlds:WaitingStep effortless-open-worlds:OpenStep effortless-open-worlds:leadsTo effortless-open-worlds:comesBefore effortless-open-worlds:needsSkill effortless-open-worlds:Skill effortless-open-worlds:expectedStartAt effortless-open-worlds:actualMinutes effortless-open-worlds:overMinutes effortless-open-worlds:startedAt effortless-open-worlds:finishedAt effortless-open-worlds:minutesBehindQuote effortless-open-worlds:runningSince effortless-open-worlds:runningOverMinutes effortless-open-worlds:delayMinutes effortless-open-worlds:Ride effortless-open-worlds:FerrisWheel effortless-open-worlds:RollerCoaster effortless-open-worlds:Carousel effortless-open-worlds:isRiddenBy effortless-open-worlds:minHeightNow effortless-open-worlds:BusyRide effortless-open-worlds:maxHeightNow effortless-open-worlds:rideSeconds effortless-open-worlds:HeightBoard effortless-open-worlds:hasBoard effortless-open-worlds:minHeight effortless-open-worlds:maxHeight effortless-open-worlds:inForceFrom effortless-open-worlds:inForceUntil effortless-open-worlds:qualifySeconds effortless-open-worlds:exitSeconds effortless-open-worlds:Fairground effortless-open-worlds:hasAttraction effortless-open-worlds:hasCustomer effortless-open-worlds:HotDogStand effortless-open-worlds:CottonCandyCart effortless-open-worlds:boughtFrom effortless-open-worlds:isQueuingFor effortless-open-worlds:isWatching effortless-open-worlds:isWith effortless-open-worlds:heightCm effortless-open-worlds:isRiding effortless-open-worlds:ThrillSeeker effortless-open-worlds:hasRidden effortless-open-worlds:Turn effortless-open-worlds:isTurnOf effortless-open-worlds:isTurnOn effortless-open-worlds:isBehind effortless-open-worlds:joinedLineAt effortless-open-worlds:turnsAhead effortless-open-worlds:stage effortless-open-worlds:secondsLeftInStage effortless-open-worlds:stageSeconds effortless-open-worlds:reachesFrontAt effortless-open-worlds:checkDoneAt effortless-open-worlds:rideEndsAt effortless-open-worlds:exitDoneAt effortless-open-worlds:QueuingTurn effortless-open-worlds:QualifyingTurn effortless-open-worlds:RidingTurn effortless-open-worlds:ExitingTurn effortless-open-worlds:DoneTurn effortless-open-worlds:TurnedAway effortless-open-worlds:TooShortToRideAlone effortless-open-worlds:TooTallForTheRide effortless-open-worlds:TurnWithNoTime effortless-open-worlds:rideMinCm effortless-open-worlds:rideMaxCm effortless-open-worlds:Station effortless-open-worlds:Junction effortless-open-worlds:Terminus effortless-open-worlds:isTrackTo effortless-open-worlds:isOutOfServiceTo effortless-open-worlds:canReach effortless-open-worlds:Train effortless-open-worlds:isAt effortless-open-worlds:Express effortless-open-worlds:Freight effortless-open-worlds:headsTo effortless-open-worlds:canGetTo effortless-open-worlds:departsAt effortless-open-worlds:hasLeft effortless-open-worlds:timeLeft effortless-open-worlds:SignalBox effortless-open-worlds:controls effortless-open-worlds:Cook effortless-open-worlds:cooks effortless-open-worlds:Chef effortless-open-worlds:LineCook effortless-open-worlds:worksStation effortless-open-worlds:needsIngredient effortless-open-worlds:reliesOn effortless-open-worlds:Dish effortless-open-worlds:Soup effortless-open-worlds:Main effortless-open-worlds:Dessert effortless-open-worlds:isForTable effortless-open-worlds:isCookedBy effortless-open-worlds:needs effortless-open-worlds:dependsOn effortless-open-worlds:servedBy effortless-open-worlds:secondsPastServe effortless-open-worlds:isPastServe effortless-open-worlds:wasServed effortless-open-worlds:minutesPastServe effortless-open-worlds:leastMinutes effortless-open-worlds:Table effortless-open-worlds:Restaurant effortless-open-worlds:hasTable effortless-open-worlds:seatedAt effortless-open-worlds:serveWithinMinutes effortless-open-worlds:foodDueAt effortless-open-worlds:isServedAt effortless-open-worlds:Ingredient effortless-open-worlds:comesFrom effortless-open-worlds:InStock effortless-open-worlds:standsInFor effortless-open-worlds:Supplier effortless-open-worlds:Farm effortless-open-worlds:Bakery effortless-open-worlds:supplies effortless-open-worlds:LateSupplier effortless-open-worlds:dueAt effortless-open-worlds:hasArrived effortless-open-worlds:secondsLate effortless-open-worlds:minutesLate effortless-open-worlds:hasPassedDue effortless-open-worlds:dueSoonMinutes effortless-open-worlds:isNearDue effortless-open-worlds:wasCalled effortless-open-worlds:DueSoon effortless-open-worlds:Departed effortless-open-worlds:AtRiskDish effortless-open-worlds:WorriedCook effortless-open-worlds:WarnedDish effortless-open-worlds:WarnedCook effortless-open-worlds:wasAsked effortless-open-worlds:bornIn effortless-open-worlds:ViewTerms-isAncestorOf effortless-open-worlds:ViewTerms-isGrandparentOf effortless-open-worlds:livesIn effortless-open-worlds:Flat effortless-open-worlds:RetirementHome effortless-open-worlds:isVisiting effortless-open-worlds:visitingFrom effortless-open-worlds:visitingUntil effortless-open-worlds:isOpenNow effortless-open-worlds:oldestAncestorBornIn effortless-open-worlds:Capitol effortless-open-worlds:pollsCloseAt effortless-open-worlds:pollsAreClosed effortless-open-worlds:secondsToClose effortless-open-worlds:CouncilMember effortless-open-worlds:Mayor effortless-open-worlds:sitsFor effortless-open-worlds:hasCouncillor effortless-open-worlds:Ward effortless-open-worlds:Candidate effortless-open-worlds:votesFor effortless-open-worlds:isVotedForBy effortless-open-worlds:voteCount effortless-open-worlds:runsAt effortless-open-worlds:hasRunner effortless-open-worlds:mostVotes effortless-open-worlds:hasTheMost effortless-open-worlds:leaderMark effortless-open-worlds:leaderCount effortless-open-worlds:isLeading effortless-open-worlds:isTied effortless-open-worlds:isWinner effortless-open-worlds:LeadingCandidate effortless-open-worlds:TiedCandidate effortless-open-worlds:ElectedCandidate effortless-open-worlds:hasLost effortless-open-worlds:isInRunoff effortless-open-worlds:LostCandidate effortless-open-worlds:Resident effortless-open-worlds:livesInWard effortless-open-worlds:isRepresentedBy effortless-open-worlds:Regulation effortless-open-worlds:Business effortless-open-worlds:isInWard effortless-open-worlds:appliesIn effortless-open-worlds:isSubjectTo effortless-open-worlds:takesEffectAt effortless-open-worlds:RegulationInForce effortless-open-worlds:hasRuleText effortless-open-worlds:isChampionedBy effortless-open-worlds:PassedRegulation effortless-open-worlds:FailedRegulation effortless-open-worlds:champions effortless-open-worlds:hasRegulation effortless-open-worlds:secondsToForce effortless-open-worlds:isDue effortless-open-worlds:Pizza effortless-open-worlds:hasTopping effortless-open-worlds:PizzaTopping effortless-open-worlds:SauceTopping effortless-open-worlds:spreadsAs effortless-open-worlds:menuPrice effortless-open-worlds:hasBase effortless-open-worlds:PizzaBase effortless-open-worlds:ThinAndCrispyBase effortless-open-worlds:DeepPanBase effortless-open-worlds:isBaseOf effortless-open-worlds:VegetarianPizza effortless-open-worlds:NonVegetarianPizza effortless-open-worlds:VegetarianTopping effortless-open-worlds:price effortless-open-worlds:isToppingOf effortless-open-worlds:CheesyPizza effortless-open-worlds:MeatyPizza effortless-open-worlds:SpicyPizza effortless-open-worlds:InterestingPizza effortless-open-worlds:RealItalianPizza effortless-open-worlds:hasSpiciness effortless-open-worlds:Spiciness effortless-open-worlds:heat effortless-open-worlds:SpicyTopping effortless-open-worlds:hasCountryOfOrigin effortless-open-worlds:Country effortless-open-worlds:wentInAt effortless-open-worlds:bakeMinutes effortless-open-worlds:readyAt effortless-open-worlds:secondsToReady effortless-open-worlds:PizzaInTheOven effortless-open-worlds:BakedPizza effortless-open-worlds:isBaking effortless-open-worlds:isBaked effortless-open-worlds:hasIngredient effortless-open-worlds:isIngredientOf effortless-open-worlds:IceCream effortless-open-worlds:RoccosPizza effortless-open-worlds:crustEdge effortless-open-worlds:isFor effortless-open-worlds:Guest effortless-open-worlds:VegetarianGuest effortless-open-worlds:WrongForItsGuest effortless-open-worlds:OnTimePizza effortless-open-worlds:LatePizza effortless-open-worlds:mustGoInBy effortless-open-worlds:secondsPastStart effortless-open-worlds:PastItsStart effortless-open-worlds:TooLatePizza effortless-open-worlds:isReadyOnTime effortless-open-worlds:isReadyLate effortless-open-worlds:hasMissedItsStart effortless-open-worlds:Oven effortless-open-worlds:bakes effortless-open-worlds:holds effortless-open-worlds:piesBaking effortless-open-worlds:FullOven effortless-open-worlds:PreparingPizza effortless-open-worlds:DeliveredPizza effortless-open-worlds:BakingOrBaked effortless-open-worlds:NotDeliveredYet effortless-open-worlds:deliveredAt effortless-open-worlds:secondsSinceIn effortless-open-worlds:secondsSinceReady effortless-open-worlds:secondsSinceDelivered effortless-open-worlds:bakedNowIfInAt effortless-open-worlds:Mentor effortless-open-worlds:HelpCall effortless-open-worlds:hasExpertise effortless-open-worlds:hasExpert effortless-open-worlds:matchesMentor effortless-open-worlds:pickedBy effortless-open-worlds:forfeitedBy effortless-open-worlds:resolvedBy effortless-open-worlds:atDesk effortless-open-worlds:requestedAt ) .
+[] a owl:AllDifferent ; owl:distinctMembers ( effortless-open-worlds:ViewTerms-Person effortless-open-worlds:ViewTerms-isSpouseOf effortless-open-worlds:ViewTerms-isParentOf effortless-open-worlds:ViewTerms-House effortless-open-worlds:ViewTerms-livesAt effortless-open-worlds:ViewTerms-hasHome effortless-open-worlds:ViewTerms-houseNumber effortless-open-worlds:ViewTerms-onStreet effortless-open-worlds:ViewTerms-keepsHouseAt effortless-open-worlds:ViewTerms-spouseHome effortless-open-worlds:ViewTerms-parentHome effortless-open-worlds:ViewTerms-Student effortless-open-worlds:ViewTerms-Building effortless-open-worlds:ViewTerms-School effortless-open-worlds:ViewTerms-attends effortless-open-worlds:ViewTerms-teachesAt effortless-open-worlds:ViewTerms-BigSchoolStudent effortless-open-worlds:ViewTerms-isFriendOf effortless-open-worlds:ViewTerms-isSiblingOf effortless-open-worlds:ViewTerms-BigSchool effortless-open-worlds:ViewTerms-EmptyBuilding effortless-open-worlds:ViewTerms-hasGradeLevel effortless-open-worlds:ViewTerms-hasFavoriteColor effortless-open-worlds:ViewTerms-Juggles effortless-open-worlds:Garage effortless-open-worlds:Bay effortless-open-worlds:hasBay effortless-open-worlds:worksAt effortless-open-worlds:ClosedGarage effortless-open-worlds:Vehicle effortless-open-worlds:isParkedIn effortless-open-worlds:ViewTerms-Car effortless-open-worlds:Truck effortless-open-worlds:hasPlate effortless-open-worlds:hasProblem effortless-open-worlds:isBrandNew effortless-open-worlds:ViewTerms-Mechanic effortless-open-worlds:isRepairing effortless-open-worlds:usesTool effortless-open-worlds:Tool effortless-open-worlds:CarLift effortless-open-worlds:isOnLift effortless-open-worlds:hasLift effortless-open-worlds:ViewTerms-Customer effortless-open-worlds:waitsBy effortless-open-worlds:owns effortless-open-worlds:Stressed effortless-open-worlds:Fuming effortless-open-worlds:minutesPastPromise effortless-open-worlds:quotedMinutes effortless-open-worlds:droppedOffAt effortless-open-worlds:promisedBy effortless-open-worlds:isLate effortless-open-worlds:minutesOfWork effortless-open-worlds:NotSafeToDrive effortless-open-worlds:ReadyToGo effortless-open-worlds:PlateHold effortless-open-worlds:expectedReadyAt effortless-open-worlds:Vendor effortless-open-worlds:isFetchingFrom effortless-open-worlds:Step effortless-open-worlds:isDone effortless-open-worlds:takesMinutes effortless-open-worlds:ReadyStep effortless-open-worlds:WaitingStep effortless-open-worlds:OpenStep effortless-open-worlds:leadsTo effortless-open-worlds:comesBefore effortless-open-worlds:needsSkill effortless-open-worlds:Skill effortless-open-worlds:expectedStartAt effortless-open-worlds:actualMinutes effortless-open-worlds:overMinutes effortless-open-worlds:startedAt effortless-open-worlds:finishedAt effortless-open-worlds:minutesBehindQuote effortless-open-worlds:runningSince effortless-open-worlds:runningOverMinutes effortless-open-worlds:delayMinutes effortless-open-worlds:Ride effortless-open-worlds:ViewTerms-FerrisWheel effortless-open-worlds:ViewTerms-RollerCoaster effortless-open-worlds:ViewTerms-Carousel effortless-open-worlds:isRiddenBy effortless-open-worlds:minHeightNow effortless-open-worlds:BusyRide effortless-open-worlds:maxHeightNow effortless-open-worlds:rideSeconds effortless-open-worlds:HeightBoard effortless-open-worlds:hasBoard effortless-open-worlds:minHeight effortless-open-worlds:maxHeight effortless-open-worlds:inForceFrom effortless-open-worlds:inForceUntil effortless-open-worlds:qualifySeconds effortless-open-worlds:exitSeconds effortless-open-worlds:Fairground effortless-open-worlds:hasAttraction effortless-open-worlds:hasCustomer effortless-open-worlds:HotDogStand effortless-open-worlds:CottonCandyCart effortless-open-worlds:boughtFrom effortless-open-worlds:isQueuingFor effortless-open-worlds:isWatching effortless-open-worlds:isWith effortless-open-worlds:heightCm effortless-open-worlds:isRiding effortless-open-worlds:ThrillSeeker effortless-open-worlds:hasRidden effortless-open-worlds:Turn effortless-open-worlds:isTurnOf effortless-open-worlds:isTurnOn effortless-open-worlds:isBehind effortless-open-worlds:joinedLineAt effortless-open-worlds:turnsAhead effortless-open-worlds:stage effortless-open-worlds:secondsLeftInStage effortless-open-worlds:stageSeconds effortless-open-worlds:reachesFrontAt effortless-open-worlds:checkDoneAt effortless-open-worlds:rideEndsAt effortless-open-worlds:exitDoneAt effortless-open-worlds:QueuingTurn effortless-open-worlds:QualifyingTurn effortless-open-worlds:RidingTurn effortless-open-worlds:ExitingTurn effortless-open-worlds:DoneTurn effortless-open-worlds:TurnedAway effortless-open-worlds:TooShortToRideAlone effortless-open-worlds:TooTallForTheRide effortless-open-worlds:TurnWithNoTime effortless-open-worlds:rideMinCm effortless-open-worlds:rideMaxCm effortless-open-worlds:ViewTerms-Station effortless-open-worlds:Junction effortless-open-worlds:Terminus effortless-open-worlds:isTrackTo effortless-open-worlds:isOutOfServiceTo effortless-open-worlds:canReach effortless-open-worlds:ViewTerms-Train effortless-open-worlds:isAt effortless-open-worlds:Express effortless-open-worlds:Freight effortless-open-worlds:headsTo effortless-open-worlds:canGetTo effortless-open-worlds:departsAt effortless-open-worlds:hasLeft effortless-open-worlds:timeLeft effortless-open-worlds:SignalBox effortless-open-worlds:controls effortless-open-worlds:ViewTerms-Cook effortless-open-worlds:cooks effortless-open-worlds:ViewTerms-Chef effortless-open-worlds:LineCook effortless-open-worlds:worksStation effortless-open-worlds:needsIngredient effortless-open-worlds:reliesOn effortless-open-worlds:Dish effortless-open-worlds:ViewTerms-Soup effortless-open-worlds:Main effortless-open-worlds:Dessert effortless-open-worlds:isForTable effortless-open-worlds:isCookedBy effortless-open-worlds:needs effortless-open-worlds:dependsOn effortless-open-worlds:servedBy effortless-open-worlds:secondsPastServe effortless-open-worlds:isPastServe effortless-open-worlds:wasServed effortless-open-worlds:minutesPastServe effortless-open-worlds:leastMinutes effortless-open-worlds:Table effortless-open-worlds:Restaurant effortless-open-worlds:hasTable effortless-open-worlds:seatedAt effortless-open-worlds:serveWithinMinutes effortless-open-worlds:foodDueAt effortless-open-worlds:isServedAt effortless-open-worlds:Ingredient effortless-open-worlds:comesFrom effortless-open-worlds:InStock effortless-open-worlds:standsInFor effortless-open-worlds:Supplier effortless-open-worlds:Farm effortless-open-worlds:Bakery effortless-open-worlds:supplies effortless-open-worlds:LateSupplier effortless-open-worlds:dueAt effortless-open-worlds:hasArrived effortless-open-worlds:secondsLate effortless-open-worlds:minutesLate effortless-open-worlds:hasPassedDue effortless-open-worlds:dueSoonMinutes effortless-open-worlds:isNearDue effortless-open-worlds:wasCalled effortless-open-worlds:DueSoon effortless-open-worlds:Departed effortless-open-worlds:AtRiskDish effortless-open-worlds:WorriedCook effortless-open-worlds:WarnedDish effortless-open-worlds:WarnedCook effortless-open-worlds:wasAsked effortless-open-worlds:bornIn effortless-open-worlds:ViewTerms-isAncestorOf effortless-open-worlds:ViewTerms-isGrandparentOf effortless-open-worlds:livesIn effortless-open-worlds:Flat effortless-open-worlds:RetirementHome effortless-open-worlds:isVisiting effortless-open-worlds:visitingFrom effortless-open-worlds:visitingUntil effortless-open-worlds:isOpenNow effortless-open-worlds:oldestAncestorBornIn effortless-open-worlds:Capitol effortless-open-worlds:pollsCloseAt effortless-open-worlds:pollsAreClosed effortless-open-worlds:secondsToClose effortless-open-worlds:CouncilMember effortless-open-worlds:Mayor effortless-open-worlds:sitsFor effortless-open-worlds:hasCouncillor effortless-open-worlds:Ward effortless-open-worlds:Candidate effortless-open-worlds:votesFor effortless-open-worlds:isVotedForBy effortless-open-worlds:voteCount effortless-open-worlds:runsAt effortless-open-worlds:hasRunner effortless-open-worlds:mostVotes effortless-open-worlds:hasTheMost effortless-open-worlds:leaderMark effortless-open-worlds:leaderCount effortless-open-worlds:isLeading effortless-open-worlds:isTied effortless-open-worlds:isWinner effortless-open-worlds:LeadingCandidate effortless-open-worlds:TiedCandidate effortless-open-worlds:ElectedCandidate effortless-open-worlds:hasLost effortless-open-worlds:isInRunoff effortless-open-worlds:LostCandidate effortless-open-worlds:Resident effortless-open-worlds:livesInWard effortless-open-worlds:isRepresentedBy effortless-open-worlds:Regulation effortless-open-worlds:Business effortless-open-worlds:isInWard effortless-open-worlds:appliesIn effortless-open-worlds:isSubjectTo effortless-open-worlds:takesEffectAt effortless-open-worlds:RegulationInForce effortless-open-worlds:hasRuleText effortless-open-worlds:isChampionedBy effortless-open-worlds:PassedRegulation effortless-open-worlds:FailedRegulation effortless-open-worlds:champions effortless-open-worlds:hasRegulation effortless-open-worlds:secondsToForce effortless-open-worlds:isDue effortless-open-worlds:ViewTerms-Pizza effortless-open-worlds:hasTopping effortless-open-worlds:PizzaTopping effortless-open-worlds:SauceTopping effortless-open-worlds:spreadsAs effortless-open-worlds:menuPrice effortless-open-worlds:hasBase effortless-open-worlds:PizzaBase effortless-open-worlds:ThinAndCrispyBase effortless-open-worlds:DeepPanBase effortless-open-worlds:isBaseOf effortless-open-worlds:VegetarianPizza effortless-open-worlds:NonVegetarianPizza effortless-open-worlds:VegetarianTopping effortless-open-worlds:price effortless-open-worlds:isToppingOf effortless-open-worlds:CheesyPizza effortless-open-worlds:MeatyPizza effortless-open-worlds:SpicyPizza effortless-open-worlds:InterestingPizza effortless-open-worlds:RealItalianPizza effortless-open-worlds:hasSpiciness effortless-open-worlds:Spiciness effortless-open-worlds:heat effortless-open-worlds:SpicyTopping effortless-open-worlds:hasCountryOfOrigin effortless-open-worlds:Country effortless-open-worlds:wentInAt effortless-open-worlds:bakeMinutes effortless-open-worlds:readyAt effortless-open-worlds:secondsToReady effortless-open-worlds:PizzaInTheOven effortless-open-worlds:BakedPizza effortless-open-worlds:isBaking effortless-open-worlds:isBaked effortless-open-worlds:hasIngredient effortless-open-worlds:isIngredientOf effortless-open-worlds:ViewTerms-IceCream effortless-open-worlds:RoccosPizza effortless-open-worlds:crustEdge effortless-open-worlds:isFor effortless-open-worlds:Guest effortless-open-worlds:VegetarianGuest effortless-open-worlds:WrongForItsGuest effortless-open-worlds:OnTimePizza effortless-open-worlds:LatePizza effortless-open-worlds:mustGoInBy effortless-open-worlds:secondsPastStart effortless-open-worlds:PastItsStart effortless-open-worlds:TooLatePizza effortless-open-worlds:isReadyOnTime effortless-open-worlds:isReadyLate effortless-open-worlds:hasMissedItsStart effortless-open-worlds:Oven effortless-open-worlds:bakes effortless-open-worlds:holds effortless-open-worlds:piesBaking effortless-open-worlds:FullOven effortless-open-worlds:PreparingPizza effortless-open-worlds:DeliveredPizza effortless-open-worlds:BakingOrBaked effortless-open-worlds:NotDeliveredYet effortless-open-worlds:deliveredAt effortless-open-worlds:secondsSinceIn effortless-open-worlds:secondsSinceReady effortless-open-worlds:secondsSinceDelivered effortless-open-worlds:bakedNowIfInAt effortless-open-worlds:Mentor effortless-open-worlds:HelpCall effortless-open-worlds:hasExpertise effortless-open-worlds:hasExpert effortless-open-worlds:matchesMentor effortless-open-worlds:pickedBy effortless-open-worlds:forfeitedBy effortless-open-worlds:resolvedBy effortless-open-worlds:atDesk effortless-open-worlds:requestedAt ) .
 
 effortless-open-worlds:Vocabularies
     owl:hasKey ( erb:key ) .
@@ -42560,7 +42594,7 @@ effortless-open-worlds:clock-title a owl:NamedIndividual , effortless-open-world
 effortless-open-worlds:clock-hint a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "clock-hint" ;
     effortless-open-worlds:pageTextId "clock-hint" ;
-    effortless-open-worlds:text "What time it is in this world. Its clock runs at its own speed: stop it, speed it up, wind it back or on, or set it. Every value worked out from NOW() follows it." .
+    effortless-open-worlds:text "What time it is in this world. Its clock runs at its own speed: pause it, run it faster or backwards, or set it. Every value worked out from NOW() follows it." .
 
 effortless-open-worlds:clock-none a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "clock-none" ;
@@ -42582,21 +42616,6 @@ effortless-open-worlds:clock-speed-n a owl:NamedIndividual , effortless-open-wor
     effortless-open-worlds:pageTextId "clock-speed-n" ;
     effortless-open-worlds:text "{n}×" .
 
-effortless-open-worlds:clock-wind a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "clock-wind" ;
-    effortless-open-worlds:pageTextId "clock-wind" ;
-    effortless-open-worlds:text "Wind" .
-
-effortless-open-worlds:clock-step-s a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "clock-step-s" ;
-    effortless-open-worlds:pageTextId "clock-step-s" ;
-    effortless-open-worlds:text "{sign}{n} s" .
-
-effortless-open-worlds:clock-step-min a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "clock-step-min" ;
-    effortless-open-worlds:pageTextId "clock-step-min" ;
-    effortless-open-worlds:text "{sign}{n} min" .
-
 effortless-open-worlds:clock-set a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "clock-set" ;
     effortless-open-worlds:pageTextId "clock-set" ;
@@ -42617,15 +42636,15 @@ effortless-open-worlds:clock-now-title a owl:NamedIndividual , effortless-open-w
     effortless-open-worlds:pageTextId "clock-now-title" ;
     effortless-open-worlds:text "Set the world's clock to the time it is now" .
 
-effortless-open-worlds:clock-run a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "clock-run" ;
-    effortless-open-worlds:pageTextId "clock-run" ;
-    effortless-open-worlds:text "Run" .
+effortless-open-worlds:clock-pause a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
+    erb:key "clock-pause" ;
+    effortless-open-worlds:pageTextId "clock-pause" ;
+    effortless-open-worlds:text "Pause" .
 
-effortless-open-worlds:clock-stop a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
-    erb:key "clock-stop" ;
-    effortless-open-worlds:pageTextId "clock-stop" ;
-    effortless-open-worlds:text "Stop" .
+effortless-open-worlds:clock-runs-back a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
+    erb:key "clock-runs-back" ;
+    effortless-open-worlds:pageTextId "clock-runs-back" ;
+    effortless-open-worlds:text "Running backwards, {n}× as fast as outside the world." .
 
 effortless-open-worlds:clock-runs a owl:NamedIndividual , effortless-open-worlds:PageTexts ;
     erb:key "clock-runs" ;
@@ -42852,6 +42871,1844 @@ effortless-open-worlds:isAncestorOf-needs-rule-transitive a owl:NamedIndividual 
     effortless-open-worlds:relation "needs" ;
     effortless-open-worlds:toPick "rule:transitive" ;
     effortless-open-worlds:isRequired true .
+
+# === Individuals: Pictures ===
+
+effortless-open-worlds:Woman a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Woman" ;
+    effortless-open-worlds:pictureId "Woman" ;
+    effortless-open-worlds:label "Woman" ;
+    effortless-open-worlds:kind_Pictures "People" ;
+    effortless-open-worlds:keywords "woman lady adult person mother" ;
+    effortless-open-worlds:emoji "👩" ;
+    effortless-open-worlds:sortOrder 1 .
+
+effortless-open-worlds:Man a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Man" ;
+    effortless-open-worlds:pictureId "Man" ;
+    effortless-open-worlds:label "Man" ;
+    effortless-open-worlds:kind_Pictures "People" ;
+    effortless-open-worlds:keywords "man adult person father" ;
+    effortless-open-worlds:emoji "👨" ;
+    effortless-open-worlds:sortOrder 2 .
+
+effortless-open-worlds:Pictures-Person a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Person" ;
+    effortless-open-worlds:pictureId "Person" ;
+    effortless-open-worlds:label "Person" ;
+    effortless-open-worlds:kind_Pictures "People" ;
+    effortless-open-worlds:keywords "person adult somebody anyone" ;
+    effortless-open-worlds:emoji "🧑" ;
+    effortless-open-worlds:sortOrder 3 .
+
+effortless-open-worlds:Girl a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Girl" ;
+    effortless-open-worlds:pictureId "Girl" ;
+    effortless-open-worlds:label "Girl" ;
+    effortless-open-worlds:kind_Pictures "People" ;
+    effortless-open-worlds:keywords "girl child kid daughter" ;
+    effortless-open-worlds:emoji "👧" ;
+    effortless-open-worlds:sortOrder 4 .
+
+effortless-open-worlds:Boy a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Boy" ;
+    effortless-open-worlds:pictureId "Boy" ;
+    effortless-open-worlds:label "Boy" ;
+    effortless-open-worlds:kind_Pictures "People" ;
+    effortless-open-worlds:keywords "boy child kid son" ;
+    effortless-open-worlds:emoji "👦" ;
+    effortless-open-worlds:sortOrder 5 .
+
+effortless-open-worlds:Baby a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Baby" ;
+    effortless-open-worlds:pictureId "Baby" ;
+    effortless-open-worlds:label "Baby" ;
+    effortless-open-worlds:kind_Pictures "People" ;
+    effortless-open-worlds:keywords "baby infant child" ;
+    effortless-open-worlds:emoji "👶" ;
+    effortless-open-worlds:sortOrder 6 .
+
+effortless-open-worlds:OlderWoman a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "OlderWoman" ;
+    effortless-open-worlds:pictureId "OlderWoman" ;
+    effortless-open-worlds:label "Older woman" ;
+    effortless-open-worlds:kind_Pictures "People" ;
+    effortless-open-worlds:keywords "grandmother elder old woman gran" ;
+    effortless-open-worlds:emoji "👵" ;
+    effortless-open-worlds:sortOrder 7 .
+
+effortless-open-worlds:OlderMan a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "OlderMan" ;
+    effortless-open-worlds:pictureId "OlderMan" ;
+    effortless-open-worlds:label "Older man" ;
+    effortless-open-worlds:kind_Pictures "People" ;
+    effortless-open-worlds:keywords "grandfather elder old man grandpa" ;
+    effortless-open-worlds:emoji "👴" ;
+    effortless-open-worlds:sortOrder 8 .
+
+effortless-open-worlds:WomanWithCurlyHair a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "WomanWithCurlyHair" ;
+    effortless-open-worlds:pictureId "WomanWithCurlyHair" ;
+    effortless-open-worlds:label "Woman with curly hair" ;
+    effortless-open-worlds:kind_Pictures "People" ;
+    effortless-open-worlds:keywords "woman curly hair person" ;
+    effortless-open-worlds:emoji "👩‍🦱" ;
+    effortless-open-worlds:sortOrder 9 .
+
+effortless-open-worlds:ManWithCurlyHair a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "ManWithCurlyHair" ;
+    effortless-open-worlds:pictureId "ManWithCurlyHair" ;
+    effortless-open-worlds:label "Man with curly hair" ;
+    effortless-open-worlds:kind_Pictures "People" ;
+    effortless-open-worlds:keywords "man curly hair person" ;
+    effortless-open-worlds:emoji "👨‍🦱" ;
+    effortless-open-worlds:sortOrder 10 .
+
+effortless-open-worlds:WomanWithRedHair a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "WomanWithRedHair" ;
+    effortless-open-worlds:pictureId "WomanWithRedHair" ;
+    effortless-open-worlds:label "Woman with red hair" ;
+    effortless-open-worlds:kind_Pictures "People" ;
+    effortless-open-worlds:keywords "woman red hair person" ;
+    effortless-open-worlds:emoji "👩‍🦰" ;
+    effortless-open-worlds:sortOrder 11 .
+
+effortless-open-worlds:ManWithABeard a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "ManWithABeard" ;
+    effortless-open-worlds:pictureId "ManWithABeard" ;
+    effortless-open-worlds:label "Man with a beard" ;
+    effortless-open-worlds:kind_Pictures "People" ;
+    effortless-open-worlds:keywords "man beard person" ;
+    effortless-open-worlds:emoji "🧔" ;
+    effortless-open-worlds:sortOrder 12 .
+
+effortless-open-worlds:ManWithWhiteHair a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "ManWithWhiteHair" ;
+    effortless-open-worlds:pictureId "ManWithWhiteHair" ;
+    effortless-open-worlds:label "Man with white hair" ;
+    effortless-open-worlds:kind_Pictures "People" ;
+    effortless-open-worlds:keywords "man white hair older person" ;
+    effortless-open-worlds:emoji "👨‍🦳" ;
+    effortless-open-worlds:sortOrder 13 .
+
+effortless-open-worlds:WomanWithWhiteHair a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "WomanWithWhiteHair" ;
+    effortless-open-worlds:pictureId "WomanWithWhiteHair" ;
+    effortless-open-worlds:label "Woman with white hair" ;
+    effortless-open-worlds:kind_Pictures "People" ;
+    effortless-open-worlds:keywords "woman white hair older person" ;
+    effortless-open-worlds:emoji "👩‍🦳" ;
+    effortless-open-worlds:sortOrder 14 .
+
+effortless-open-worlds:Accountant a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Accountant" ;
+    effortless-open-worlds:pictureId "Accountant" ;
+    effortless-open-worlds:label "Accountant" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "accountant bookkeeper office worker clerk finance" ;
+    effortless-open-worlds:emoji "🧑‍💼" ;
+    effortless-open-worlds:sortOrder 15 .
+
+effortless-open-worlds:Manager a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Manager" ;
+    effortless-open-worlds:pictureId "Manager" ;
+    effortless-open-worlds:label "Manager" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "manager boss director executive office" ;
+    effortless-open-worlds:emoji "👩‍💼" ;
+    effortless-open-worlds:sortOrder 16 .
+
+effortless-open-worlds:Banker a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Banker" ;
+    effortless-open-worlds:pictureId "Banker" ;
+    effortless-open-worlds:label "Banker" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "banker broker adviser salesman office" ;
+    effortless-open-worlds:emoji "👨‍💼" ;
+    effortless-open-worlds:sortOrder 17 .
+
+effortless-open-worlds:Doctor a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Doctor" ;
+    effortless-open-worlds:pictureId "Doctor" ;
+    effortless-open-worlds:label "Doctor" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "doctor physician medic health" ;
+    effortless-open-worlds:emoji "🧑‍⚕️" ;
+    effortless-open-worlds:sortOrder 18 .
+
+effortless-open-worlds:Nurse a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Nurse" ;
+    effortless-open-worlds:pictureId "Nurse" ;
+    effortless-open-worlds:label "Nurse" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "nurse carer health hospital" ;
+    effortless-open-worlds:emoji "👩‍⚕️" ;
+    effortless-open-worlds:sortOrder 19 .
+
+effortless-open-worlds:Dentist a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Dentist" ;
+    effortless-open-worlds:pictureId "Dentist" ;
+    effortless-open-worlds:label "Dentist" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "dentist surgeon vet health" ;
+    effortless-open-worlds:emoji "👨‍⚕️" ;
+    effortless-open-worlds:sortOrder 20 .
+
+effortless-open-worlds:Pictures-Teacher a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Teacher" ;
+    effortless-open-worlds:pictureId "Teacher" ;
+    effortless-open-worlds:label "Teacher" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "teacher tutor school lesson" ;
+    effortless-open-worlds:emoji "🧑‍🏫" ;
+    effortless-open-worlds:sortOrder 21 .
+
+effortless-open-worlds:Professor a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Professor" ;
+    effortless-open-worlds:pictureId "Professor" ;
+    effortless-open-worlds:label "Professor" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "professor lecturer university" ;
+    effortless-open-worlds:emoji "👨‍🏫" ;
+    effortless-open-worlds:sortOrder 22 .
+
+effortless-open-worlds:Pictures-Student a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Student" ;
+    effortless-open-worlds:pictureId "Student" ;
+    effortless-open-worlds:label "Student" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "student pupil graduate school" ;
+    effortless-open-worlds:emoji "🧑‍🎓" ;
+    effortless-open-worlds:sortOrder 23 .
+
+effortless-open-worlds:Judge a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Judge" ;
+    effortless-open-worlds:pictureId "Judge" ;
+    effortless-open-worlds:label "Judge" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "judge court law" ;
+    effortless-open-worlds:emoji "🧑‍⚖️" ;
+    effortless-open-worlds:sortOrder 24 .
+
+effortless-open-worlds:Lawyer a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Lawyer" ;
+    effortless-open-worlds:pictureId "Lawyer" ;
+    effortless-open-worlds:label "Lawyer" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "lawyer solicitor attorney law" ;
+    effortless-open-worlds:emoji "👩‍⚖️" ;
+    effortless-open-worlds:sortOrder 25 .
+
+effortless-open-worlds:Farmer a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Farmer" ;
+    effortless-open-worlds:pictureId "Farmer" ;
+    effortless-open-worlds:label "Farmer" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "farmer grower farm" ;
+    effortless-open-worlds:emoji "🧑‍🌾" ;
+    effortless-open-worlds:sortOrder 26 .
+
+effortless-open-worlds:Gardener a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Gardener" ;
+    effortless-open-worlds:pictureId "Gardener" ;
+    effortless-open-worlds:label "Gardener" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "gardener grower garden" ;
+    effortless-open-worlds:emoji "👩‍🌾" ;
+    effortless-open-worlds:sortOrder 27 .
+
+effortless-open-worlds:Pictures-Cook a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Cook" ;
+    effortless-open-worlds:pictureId "Cook" ;
+    effortless-open-worlds:label "Cook" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "cook kitchen restaurant" ;
+    effortless-open-worlds:emoji "🧑‍🍳" ;
+    effortless-open-worlds:sortOrder 28 .
+
+effortless-open-worlds:Pictures-Chef a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Chef" ;
+    effortless-open-worlds:pictureId "Chef" ;
+    effortless-open-worlds:label "Chef" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "chef head cook kitchen restaurant" ;
+    effortless-open-worlds:emoji "👨‍🍳" ;
+    effortless-open-worlds:sortOrder 29 .
+
+effortless-open-worlds:Baker a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Baker" ;
+    effortless-open-worlds:pictureId "Baker" ;
+    effortless-open-worlds:label "Baker" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "baker bakery bread" ;
+    effortless-open-worlds:emoji "👩‍🍳" ;
+    effortless-open-worlds:sortOrder 30 .
+
+effortless-open-worlds:Pictures-Mechanic a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Mechanic" ;
+    effortless-open-worlds:pictureId "Mechanic" ;
+    effortless-open-worlds:label "Mechanic" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "mechanic repair garage fitter" ;
+    effortless-open-worlds:emoji "🧑‍🔧" ;
+    effortless-open-worlds:sortOrder 31 .
+
+effortless-open-worlds:Plumber a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Plumber" ;
+    effortless-open-worlds:pictureId "Plumber" ;
+    effortless-open-worlds:label "Plumber" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "plumber pipes repair" ;
+    effortless-open-worlds:emoji "👨‍🔧" ;
+    effortless-open-worlds:sortOrder 32 .
+
+effortless-open-worlds:Electrician a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Electrician" ;
+    effortless-open-worlds:pictureId "Electrician" ;
+    effortless-open-worlds:label "Electrician" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "electrician wiring repair" ;
+    effortless-open-worlds:emoji "👩‍🔧" ;
+    effortless-open-worlds:sortOrder 33 .
+
+effortless-open-worlds:FactoryWorker a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "FactoryWorker" ;
+    effortless-open-worlds:pictureId "FactoryWorker" ;
+    effortless-open-worlds:label "Factory worker" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "factory worker welder plant" ;
+    effortless-open-worlds:emoji "🧑‍🏭" ;
+    effortless-open-worlds:sortOrder 34 .
+
+effortless-open-worlds:Scientist a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Scientist" ;
+    effortless-open-worlds:pictureId "Scientist" ;
+    effortless-open-worlds:label "Scientist" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "scientist researcher lab chemist" ;
+    effortless-open-worlds:emoji "🧑‍🔬" ;
+    effortless-open-worlds:sortOrder 35 .
+
+effortless-open-worlds:Programmer a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Programmer" ;
+    effortless-open-worlds:pictureId "Programmer" ;
+    effortless-open-worlds:label "Programmer" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "programmer developer engineer software computer" ;
+    effortless-open-worlds:emoji "🧑‍💻" ;
+    effortless-open-worlds:sortOrder 36 .
+
+effortless-open-worlds:Designer a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Designer" ;
+    effortless-open-worlds:pictureId "Designer" ;
+    effortless-open-worlds:label "Designer" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "designer analyst computer" ;
+    effortless-open-worlds:emoji "👩‍💻" ;
+    effortless-open-worlds:sortOrder 37 .
+
+effortless-open-worlds:Singer a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Singer" ;
+    effortless-open-worlds:pictureId "Singer" ;
+    effortless-open-worlds:label "Singer" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "singer musician band performer" ;
+    effortless-open-worlds:emoji "🧑‍🎤" ;
+    effortless-open-worlds:sortOrder 38 .
+
+effortless-open-worlds:Artist a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Artist" ;
+    effortless-open-worlds:pictureId "Artist" ;
+    effortless-open-worlds:label "Artist" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "artist painter illustrator" ;
+    effortless-open-worlds:emoji "🧑‍🎨" ;
+    effortless-open-worlds:sortOrder 39 .
+
+effortless-open-worlds:Pilot a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Pilot" ;
+    effortless-open-worlds:pictureId "Pilot" ;
+    effortless-open-worlds:label "Pilot" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "pilot captain airline" ;
+    effortless-open-worlds:emoji "🧑‍✈️" ;
+    effortless-open-worlds:sortOrder 40 .
+
+effortless-open-worlds:Astronaut a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Astronaut" ;
+    effortless-open-worlds:pictureId "Astronaut" ;
+    effortless-open-worlds:label "Astronaut" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "astronaut space" ;
+    effortless-open-worlds:emoji "🧑‍🚀" ;
+    effortless-open-worlds:sortOrder 41 .
+
+effortless-open-worlds:Firefighter a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Firefighter" ;
+    effortless-open-worlds:pictureId "Firefighter" ;
+    effortless-open-worlds:label "Firefighter" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "firefighter fire brigade" ;
+    effortless-open-worlds:emoji "🧑‍🚒" ;
+    effortless-open-worlds:sortOrder 42 .
+
+effortless-open-worlds:PoliceOfficer a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "PoliceOfficer" ;
+    effortless-open-worlds:pictureId "PoliceOfficer" ;
+    effortless-open-worlds:label "Police officer" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "police officer constable" ;
+    effortless-open-worlds:emoji "👮" ;
+    effortless-open-worlds:sortOrder 43 .
+
+effortless-open-worlds:Detective a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Detective" ;
+    effortless-open-worlds:pictureId "Detective" ;
+    effortless-open-worlds:label "Detective" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "detective investigator inspector auditor" ;
+    effortless-open-worlds:emoji "🕵️" ;
+    effortless-open-worlds:sortOrder 44 .
+
+effortless-open-worlds:Guard a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Guard" ;
+    effortless-open-worlds:pictureId "Guard" ;
+    effortless-open-worlds:label "Guard" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "guard security sentry" ;
+    effortless-open-worlds:emoji "💂" ;
+    effortless-open-worlds:sortOrder 45 .
+
+effortless-open-worlds:Builder a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Builder" ;
+    effortless-open-worlds:pictureId "Builder" ;
+    effortless-open-worlds:label "Builder" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "builder construction worker site" ;
+    effortless-open-worlds:emoji "👷" ;
+    effortless-open-worlds:sortOrder 46 .
+
+effortless-open-worlds:Waiter a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Waiter" ;
+    effortless-open-worlds:pictureId "Waiter" ;
+    effortless-open-worlds:label "Waiter" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "waiter server butler restaurant" ;
+    effortless-open-worlds:emoji "🤵" ;
+    effortless-open-worlds:sortOrder 47 .
+
+effortless-open-worlds:Receptionist a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Receptionist" ;
+    effortless-open-worlds:pictureId "Receptionist" ;
+    effortless-open-worlds:label "Receptionist" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "receptionist help desk assistant front" ;
+    effortless-open-worlds:emoji "💁" ;
+    effortless-open-worlds:sortOrder 48 .
+
+effortless-open-worlds:Pictures-Customer a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Customer" ;
+    effortless-open-worlds:pictureId "Customer" ;
+    effortless-open-worlds:label "Customer" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "customer client visitor buyer" ;
+    effortless-open-worlds:emoji "🙋" ;
+    effortless-open-worlds:sortOrder 49 .
+
+effortless-open-worlds:Juggler a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Juggler" ;
+    effortless-open-worlds:pictureId "Juggler" ;
+    effortless-open-worlds:label "Juggler" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "juggler performer circus" ;
+    effortless-open-worlds:emoji "🤹" ;
+    effortless-open-worlds:sortOrder 50 .
+
+effortless-open-worlds:Clown a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Clown" ;
+    effortless-open-worlds:pictureId "Clown" ;
+    effortless-open-worlds:label "Clown" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "clown performer circus" ;
+    effortless-open-worlds:emoji "🤡" ;
+    effortless-open-worlds:sortOrder 51 .
+
+effortless-open-worlds:Dancer a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Dancer" ;
+    effortless-open-worlds:pictureId "Dancer" ;
+    effortless-open-worlds:label "Dancer" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "dancer performer" ;
+    effortless-open-worlds:emoji "💃" ;
+    effortless-open-worlds:sortOrder 52 .
+
+effortless-open-worlds:Runner a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Runner" ;
+    effortless-open-worlds:pictureId "Runner" ;
+    effortless-open-worlds:label "Runner" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "runner athlete courier" ;
+    effortless-open-worlds:emoji "🏃" ;
+    effortless-open-worlds:sortOrder 53 .
+
+effortless-open-worlds:Cyclist a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Cyclist" ;
+    effortless-open-worlds:pictureId "Cyclist" ;
+    effortless-open-worlds:label "Cyclist" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "cyclist rider courier" ;
+    effortless-open-worlds:emoji "🚴" ;
+    effortless-open-worlds:sortOrder 54 .
+
+effortless-open-worlds:Barber a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Barber" ;
+    effortless-open-worlds:pictureId "Barber" ;
+    effortless-open-worlds:label "Barber" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "barber hairdresser salon" ;
+    effortless-open-worlds:emoji "💇" ;
+    effortless-open-worlds:sortOrder 55 .
+
+effortless-open-worlds:Wizard a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Wizard" ;
+    effortless-open-worlds:pictureId "Wizard" ;
+    effortless-open-worlds:label "Wizard" ;
+    effortless-open-worlds:kind_Pictures "Jobs" ;
+    effortless-open-worlds:keywords "wizard magician" ;
+    effortless-open-worlds:emoji "🧙" ;
+    effortless-open-worlds:sortOrder 56 .
+
+effortless-open-worlds:Pictures-House a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "House" ;
+    effortless-open-worlds:pictureId "House" ;
+    effortless-open-worlds:label "House" ;
+    effortless-open-worlds:kind_Pictures "Buildings" ;
+    effortless-open-worlds:keywords "house home dwelling" ;
+    effortless-open-worlds:emoji "🏠" ;
+    effortless-open-worlds:sortOrder 57 .
+
+effortless-open-worlds:HouseWithAGarden a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "HouseWithAGarden" ;
+    effortless-open-worlds:pictureId "HouseWithAGarden" ;
+    effortless-open-worlds:label "House with a garden" ;
+    effortless-open-worlds:kind_Pictures "Buildings" ;
+    effortless-open-worlds:keywords "house home garden cottage" ;
+    effortless-open-worlds:emoji "🏡" ;
+    effortless-open-worlds:sortOrder 58 .
+
+effortless-open-worlds:RowOfHouses a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "RowOfHouses" ;
+    effortless-open-worlds:pictureId "RowOfHouses" ;
+    effortless-open-worlds:label "Row of houses" ;
+    effortless-open-worlds:kind_Pictures "Buildings" ;
+    effortless-open-worlds:keywords "houses street estate homes" ;
+    effortless-open-worlds:emoji "🏘️" ;
+    effortless-open-worlds:sortOrder 59 .
+
+effortless-open-worlds:OldHouse a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "OldHouse" ;
+    effortless-open-worlds:pictureId "OldHouse" ;
+    effortless-open-worlds:label "Old house" ;
+    effortless-open-worlds:kind_Pictures "Buildings" ;
+    effortless-open-worlds:keywords "old house derelict empty building" ;
+    effortless-open-worlds:emoji "🏚️" ;
+    effortless-open-worlds:sortOrder 60 .
+
+effortless-open-worlds:Hut a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Hut" ;
+    effortless-open-worlds:pictureId "Hut" ;
+    effortless-open-worlds:label "Hut" ;
+    effortless-open-worlds:kind_Pictures "Buildings" ;
+    effortless-open-worlds:keywords "hut cabin shed" ;
+    effortless-open-worlds:emoji "🛖" ;
+    effortless-open-worlds:sortOrder 61 .
+
+effortless-open-worlds:OfficeBuilding a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "OfficeBuilding" ;
+    effortless-open-worlds:pictureId "OfficeBuilding" ;
+    effortless-open-worlds:label "Office building" ;
+    effortless-open-worlds:kind_Pictures "Buildings" ;
+    effortless-open-worlds:keywords "office building company firm headquarters" ;
+    effortless-open-worlds:emoji "🏢" ;
+    effortless-open-worlds:sortOrder 62 .
+
+effortless-open-worlds:Bank a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Bank" ;
+    effortless-open-worlds:pictureId "Bank" ;
+    effortless-open-worlds:label "Bank" ;
+    effortless-open-worlds:kind_Pictures "Buildings" ;
+    effortless-open-worlds:keywords "bank finance building" ;
+    effortless-open-worlds:emoji "🏦" ;
+    effortless-open-worlds:sortOrder 63 .
+
+effortless-open-worlds:Hospital a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Hospital" ;
+    effortless-open-worlds:pictureId "Hospital" ;
+    effortless-open-worlds:label "Hospital" ;
+    effortless-open-worlds:kind_Pictures "Buildings" ;
+    effortless-open-worlds:keywords "hospital clinic health building" ;
+    effortless-open-worlds:emoji "🏥" ;
+    effortless-open-worlds:sortOrder 64 .
+
+effortless-open-worlds:Pictures-School a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "School" ;
+    effortless-open-worlds:pictureId "School" ;
+    effortless-open-worlds:label "School" ;
+    effortless-open-worlds:kind_Pictures "Buildings" ;
+    effortless-open-worlds:keywords "school college building" ;
+    effortless-open-worlds:emoji "🏫" ;
+    effortless-open-worlds:sortOrder 65 .
+
+effortless-open-worlds:PostOffice a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "PostOffice" ;
+    effortless-open-worlds:pictureId "PostOffice" ;
+    effortless-open-worlds:label "Post office" ;
+    effortless-open-worlds:kind_Pictures "Buildings" ;
+    effortless-open-worlds:keywords "post office building" ;
+    effortless-open-worlds:emoji "🏤" ;
+    effortless-open-worlds:sortOrder 66 .
+
+effortless-open-worlds:Hotel a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Hotel" ;
+    effortless-open-worlds:pictureId "Hotel" ;
+    effortless-open-worlds:label "Hotel" ;
+    effortless-open-worlds:kind_Pictures "Buildings" ;
+    effortless-open-worlds:keywords "hotel inn building" ;
+    effortless-open-worlds:emoji "🏨" ;
+    effortless-open-worlds:sortOrder 67 .
+
+effortless-open-worlds:Shop a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Shop" ;
+    effortless-open-worlds:pictureId "Shop" ;
+    effortless-open-worlds:label "Shop" ;
+    effortless-open-worlds:kind_Pictures "Buildings" ;
+    effortless-open-worlds:keywords "shop store corner building" ;
+    effortless-open-worlds:emoji "🏪" ;
+    effortless-open-worlds:sortOrder 68 .
+
+effortless-open-worlds:DepartmentStore a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "DepartmentStore" ;
+    effortless-open-worlds:pictureId "DepartmentStore" ;
+    effortless-open-worlds:label "Department store" ;
+    effortless-open-worlds:kind_Pictures "Buildings" ;
+    effortless-open-worlds:keywords "department store mall building" ;
+    effortless-open-worlds:emoji "🏬" ;
+    effortless-open-worlds:sortOrder 69 .
+
+effortless-open-worlds:Factory a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Factory" ;
+    effortless-open-worlds:pictureId "Factory" ;
+    effortless-open-worlds:label "Factory" ;
+    effortless-open-worlds:kind_Pictures "Buildings" ;
+    effortless-open-worlds:keywords "factory plant works building" ;
+    effortless-open-worlds:emoji "🏭" ;
+    effortless-open-worlds:sortOrder 70 .
+
+effortless-open-worlds:TownHall a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "TownHall" ;
+    effortless-open-worlds:pictureId "TownHall" ;
+    effortless-open-worlds:label "Town hall" ;
+    effortless-open-worlds:kind_Pictures "Buildings" ;
+    effortless-open-worlds:keywords "town hall court museum government building" ;
+    effortless-open-worlds:emoji "🏛️" ;
+    effortless-open-worlds:sortOrder 71 .
+
+effortless-open-worlds:Castle a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Castle" ;
+    effortless-open-worlds:pictureId "Castle" ;
+    effortless-open-worlds:label "Castle" ;
+    effortless-open-worlds:kind_Pictures "Buildings" ;
+    effortless-open-worlds:keywords "castle fort building" ;
+    effortless-open-worlds:emoji "🏰" ;
+    effortless-open-worlds:sortOrder 72 .
+
+effortless-open-worlds:Church a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Church" ;
+    effortless-open-worlds:pictureId "Church" ;
+    effortless-open-worlds:label "Church" ;
+    effortless-open-worlds:kind_Pictures "Buildings" ;
+    effortless-open-worlds:keywords "church chapel building" ;
+    effortless-open-worlds:emoji "⛪" ;
+    effortless-open-worlds:sortOrder 73 .
+
+effortless-open-worlds:Mosque a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Mosque" ;
+    effortless-open-worlds:pictureId "Mosque" ;
+    effortless-open-worlds:label "Mosque" ;
+    effortless-open-worlds:kind_Pictures "Buildings" ;
+    effortless-open-worlds:keywords "mosque building" ;
+    effortless-open-worlds:emoji "🕌" ;
+    effortless-open-worlds:sortOrder 74 .
+
+effortless-open-worlds:Synagogue a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Synagogue" ;
+    effortless-open-worlds:pictureId "Synagogue" ;
+    effortless-open-worlds:label "Synagogue" ;
+    effortless-open-worlds:kind_Pictures "Buildings" ;
+    effortless-open-worlds:keywords "synagogue building" ;
+    effortless-open-worlds:emoji "🕍" ;
+    effortless-open-worlds:sortOrder 75 .
+
+effortless-open-worlds:Temple a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Temple" ;
+    effortless-open-worlds:pictureId "Temple" ;
+    effortless-open-worlds:label "Temple" ;
+    effortless-open-worlds:kind_Pictures "Buildings" ;
+    effortless-open-worlds:keywords "temple building" ;
+    effortless-open-worlds:emoji "🛕" ;
+    effortless-open-worlds:sortOrder 76 .
+
+effortless-open-worlds:Stadium a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Stadium" ;
+    effortless-open-worlds:pictureId "Stadium" ;
+    effortless-open-worlds:label "Stadium" ;
+    effortless-open-worlds:kind_Pictures "Buildings" ;
+    effortless-open-worlds:keywords "stadium arena ground" ;
+    effortless-open-worlds:emoji "🏟️" ;
+    effortless-open-worlds:sortOrder 77 .
+
+effortless-open-worlds:BuildingSite a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "BuildingSite" ;
+    effortless-open-worlds:pictureId "BuildingSite" ;
+    effortless-open-worlds:label "Building site" ;
+    effortless-open-worlds:kind_Pictures "Buildings" ;
+    effortless-open-worlds:keywords "building site construction crane" ;
+    effortless-open-worlds:emoji "🏗️" ;
+    effortless-open-worlds:sortOrder 78 .
+
+effortless-open-worlds:Tower a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Tower" ;
+    effortless-open-worlds:pictureId "Tower" ;
+    effortless-open-worlds:label "Tower" ;
+    effortless-open-worlds:kind_Pictures "Buildings" ;
+    effortless-open-worlds:keywords "tower mast" ;
+    effortless-open-worlds:emoji "🗼" ;
+    effortless-open-worlds:sortOrder 79 .
+
+effortless-open-worlds:Pictures-Station a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Station" ;
+    effortless-open-worlds:pictureId "Station" ;
+    effortless-open-worlds:label "Station" ;
+    effortless-open-worlds:kind_Pictures "Buildings" ;
+    effortless-open-worlds:keywords "station railway platform" ;
+    effortless-open-worlds:emoji "🚉" ;
+    effortless-open-worlds:sortOrder 80 .
+
+effortless-open-worlds:CircusTent a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "CircusTent" ;
+    effortless-open-worlds:pictureId "CircusTent" ;
+    effortless-open-worlds:label "Circus tent" ;
+    effortless-open-worlds:kind_Pictures "Buildings" ;
+    effortless-open-worlds:keywords "circus tent big top" ;
+    effortless-open-worlds:emoji "🎪" ;
+    effortless-open-worlds:sortOrder 81 .
+
+effortless-open-worlds:Tent a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Tent" ;
+    effortless-open-worlds:pictureId "Tent" ;
+    effortless-open-worlds:label "Tent" ;
+    effortless-open-worlds:kind_Pictures "Buildings" ;
+    effortless-open-worlds:keywords "tent camp" ;
+    effortless-open-worlds:emoji "⛺" ;
+    effortless-open-worlds:sortOrder 82 .
+
+effortless-open-worlds:Park a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Park" ;
+    effortless-open-worlds:pictureId "Park" ;
+    effortless-open-worlds:label "Park" ;
+    effortless-open-worlds:kind_Pictures "Places" ;
+    effortless-open-worlds:keywords "park valley river" ;
+    effortless-open-worlds:emoji "🏞️" ;
+    effortless-open-worlds:sortOrder 83 .
+
+effortless-open-worlds:Beach a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Beach" ;
+    effortless-open-worlds:pictureId "Beach" ;
+    effortless-open-worlds:label "Beach" ;
+    effortless-open-worlds:kind_Pictures "Places" ;
+    effortless-open-worlds:keywords "beach seaside coast" ;
+    effortless-open-worlds:emoji "🏖️" ;
+    effortless-open-worlds:sortOrder 84 .
+
+effortless-open-worlds:Mountain a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Mountain" ;
+    effortless-open-worlds:pictureId "Mountain" ;
+    effortless-open-worlds:label "Mountain" ;
+    effortless-open-worlds:kind_Pictures "Places" ;
+    effortless-open-worlds:keywords "mountain hill" ;
+    effortless-open-worlds:emoji "⛰️" ;
+    effortless-open-worlds:sortOrder 85 .
+
+effortless-open-worlds:Island a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Island" ;
+    effortless-open-worlds:pictureId "Island" ;
+    effortless-open-worlds:label "Island" ;
+    effortless-open-worlds:kind_Pictures "Places" ;
+    effortless-open-worlds:keywords "island" ;
+    effortless-open-worlds:emoji "🏝️" ;
+    effortless-open-worlds:sortOrder 86 .
+
+effortless-open-worlds:Desert a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Desert" ;
+    effortless-open-worlds:pictureId "Desert" ;
+    effortless-open-worlds:label "Desert" ;
+    effortless-open-worlds:kind_Pictures "Places" ;
+    effortless-open-worlds:keywords "desert" ;
+    effortless-open-worlds:emoji "🏜️" ;
+    effortless-open-worlds:sortOrder 87 .
+
+effortless-open-worlds:Campsite a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Campsite" ;
+    effortless-open-worlds:pictureId "Campsite" ;
+    effortless-open-worlds:label "Campsite" ;
+    effortless-open-worlds:kind_Pictures "Places" ;
+    effortless-open-worlds:keywords "campsite camp woods" ;
+    effortless-open-worlds:emoji "🏕️" ;
+    effortless-open-worlds:sortOrder 88 .
+
+effortless-open-worlds:City a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "City" ;
+    effortless-open-worlds:pictureId "City" ;
+    effortless-open-worlds:label "City" ;
+    effortless-open-worlds:kind_Pictures "Places" ;
+    effortless-open-worlds:keywords "city town skyline" ;
+    effortless-open-worlds:emoji "🏙️" ;
+    effortless-open-worlds:sortOrder 89 .
+
+effortless-open-worlds:Bridge a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Bridge" ;
+    effortless-open-worlds:pictureId "Bridge" ;
+    effortless-open-worlds:label "Bridge" ;
+    effortless-open-worlds:kind_Pictures "Places" ;
+    effortless-open-worlds:keywords "bridge river crossing" ;
+    effortless-open-worlds:emoji "🌉" ;
+    effortless-open-worlds:sortOrder 90 .
+
+effortless-open-worlds:Pictures-FerrisWheel a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "FerrisWheel" ;
+    effortless-open-worlds:pictureId "FerrisWheel" ;
+    effortless-open-worlds:label "Ferris wheel" ;
+    effortless-open-worlds:kind_Pictures "Places" ;
+    effortless-open-worlds:keywords "ferris wheel fair ride" ;
+    effortless-open-worlds:emoji "🎡" ;
+    effortless-open-worlds:sortOrder 91 .
+
+effortless-open-worlds:Pictures-RollerCoaster a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "RollerCoaster" ;
+    effortless-open-worlds:pictureId "RollerCoaster" ;
+    effortless-open-worlds:label "Roller coaster" ;
+    effortless-open-worlds:kind_Pictures "Places" ;
+    effortless-open-worlds:keywords "roller coaster fair ride" ;
+    effortless-open-worlds:emoji "🎢" ;
+    effortless-open-worlds:sortOrder 92 .
+
+effortless-open-worlds:Pictures-Carousel a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Carousel" ;
+    effortless-open-worlds:pictureId "Carousel" ;
+    effortless-open-worlds:label "Carousel" ;
+    effortless-open-worlds:kind_Pictures "Places" ;
+    effortless-open-worlds:keywords "carousel fair ride" ;
+    effortless-open-worlds:emoji "🎠" ;
+    effortless-open-worlds:sortOrder 93 .
+
+effortless-open-worlds:Playground a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Playground" ;
+    effortless-open-worlds:pictureId "Playground" ;
+    effortless-open-worlds:label "Playground" ;
+    effortless-open-worlds:kind_Pictures "Places" ;
+    effortless-open-worlds:keywords "playground slide" ;
+    effortless-open-worlds:emoji "🛝" ;
+    effortless-open-worlds:sortOrder 94 .
+
+effortless-open-worlds:Fountain a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Fountain" ;
+    effortless-open-worlds:pictureId "Fountain" ;
+    effortless-open-worlds:label "Fountain" ;
+    effortless-open-worlds:kind_Pictures "Places" ;
+    effortless-open-worlds:keywords "fountain square" ;
+    effortless-open-worlds:emoji "⛲" ;
+    effortless-open-worlds:sortOrder 95 .
+
+effortless-open-worlds:Forest a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Forest" ;
+    effortless-open-worlds:pictureId "Forest" ;
+    effortless-open-worlds:label "Forest" ;
+    effortless-open-worlds:kind_Pictures "Places" ;
+    effortless-open-worlds:keywords "forest woods tree" ;
+    effortless-open-worlds:emoji "🌲" ;
+    effortless-open-worlds:sortOrder 96 .
+
+effortless-open-worlds:Map a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Map" ;
+    effortless-open-worlds:pictureId "Map" ;
+    effortless-open-worlds:label "Map" ;
+    effortless-open-worlds:kind_Pictures "Places" ;
+    effortless-open-worlds:keywords "map region country" ;
+    effortless-open-worlds:emoji "🗺️" ;
+    effortless-open-worlds:sortOrder 97 .
+
+effortless-open-worlds:Globe a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Globe" ;
+    effortless-open-worlds:pictureId "Globe" ;
+    effortless-open-worlds:label "Globe" ;
+    effortless-open-worlds:kind_Pictures "Places" ;
+    effortless-open-worlds:keywords "globe world earth" ;
+    effortless-open-worlds:emoji "🌍" ;
+    effortless-open-worlds:sortOrder 98 .
+
+effortless-open-worlds:Pictures-Car a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Car" ;
+    effortless-open-worlds:pictureId "Car" ;
+    effortless-open-worlds:label "Car" ;
+    effortless-open-worlds:kind_Pictures "Vehicles" ;
+    effortless-open-worlds:keywords "car vehicle auto" ;
+    effortless-open-worlds:emoji "🚗" ;
+    effortless-open-worlds:sortOrder 99 .
+
+effortless-open-worlds:Taxi a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Taxi" ;
+    effortless-open-worlds:pictureId "Taxi" ;
+    effortless-open-worlds:label "Taxi" ;
+    effortless-open-worlds:kind_Pictures "Vehicles" ;
+    effortless-open-worlds:keywords "taxi cab car vehicle" ;
+    effortless-open-worlds:emoji "🚕" ;
+    effortless-open-worlds:sortOrder 100 .
+
+effortless-open-worlds:FourByFour a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "FourByFour" ;
+    effortless-open-worlds:pictureId "FourByFour" ;
+    effortless-open-worlds:label "Four by four" ;
+    effortless-open-worlds:kind_Pictures "Vehicles" ;
+    effortless-open-worlds:keywords "suv jeep car vehicle" ;
+    effortless-open-worlds:emoji "🚙" ;
+    effortless-open-worlds:sortOrder 101 .
+
+effortless-open-worlds:Bus a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Bus" ;
+    effortless-open-worlds:pictureId "Bus" ;
+    effortless-open-worlds:label "Bus" ;
+    effortless-open-worlds:kind_Pictures "Vehicles" ;
+    effortless-open-worlds:keywords "bus coach vehicle" ;
+    effortless-open-worlds:emoji "🚌" ;
+    effortless-open-worlds:sortOrder 102 .
+
+effortless-open-worlds:Van a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Van" ;
+    effortless-open-worlds:pictureId "Van" ;
+    effortless-open-worlds:label "Van" ;
+    effortless-open-worlds:kind_Pictures "Vehicles" ;
+    effortless-open-worlds:keywords "van minibus vehicle" ;
+    effortless-open-worlds:emoji "🚐" ;
+    effortless-open-worlds:sortOrder 103 .
+
+effortless-open-worlds:DeliveryTruck a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "DeliveryTruck" ;
+    effortless-open-worlds:pictureId "DeliveryTruck" ;
+    effortless-open-worlds:label "Delivery truck" ;
+    effortless-open-worlds:kind_Pictures "Vehicles" ;
+    effortless-open-worlds:keywords "delivery truck lorry vehicle" ;
+    effortless-open-worlds:emoji "🚚" ;
+    effortless-open-worlds:sortOrder 104 .
+
+effortless-open-worlds:Lorry a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Lorry" ;
+    effortless-open-worlds:pictureId "Lorry" ;
+    effortless-open-worlds:label "Lorry" ;
+    effortless-open-worlds:kind_Pictures "Vehicles" ;
+    effortless-open-worlds:keywords "lorry truck haulage vehicle" ;
+    effortless-open-worlds:emoji "🚛" ;
+    effortless-open-worlds:sortOrder 105 .
+
+effortless-open-worlds:PickupTruck a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "PickupTruck" ;
+    effortless-open-worlds:pictureId "PickupTruck" ;
+    effortless-open-worlds:label "Pickup truck" ;
+    effortless-open-worlds:kind_Pictures "Vehicles" ;
+    effortless-open-worlds:keywords "pickup truck vehicle" ;
+    effortless-open-worlds:emoji "🛻" ;
+    effortless-open-worlds:sortOrder 106 .
+
+effortless-open-worlds:Tractor a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Tractor" ;
+    effortless-open-worlds:pictureId "Tractor" ;
+    effortless-open-worlds:label "Tractor" ;
+    effortless-open-worlds:kind_Pictures "Vehicles" ;
+    effortless-open-worlds:keywords "tractor farm vehicle" ;
+    effortless-open-worlds:emoji "🚜" ;
+    effortless-open-worlds:sortOrder 107 .
+
+effortless-open-worlds:FireEngine a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "FireEngine" ;
+    effortless-open-worlds:pictureId "FireEngine" ;
+    effortless-open-worlds:label "Fire engine" ;
+    effortless-open-worlds:kind_Pictures "Vehicles" ;
+    effortless-open-worlds:keywords "fire engine truck vehicle" ;
+    effortless-open-worlds:emoji "🚒" ;
+    effortless-open-worlds:sortOrder 108 .
+
+effortless-open-worlds:Ambulance a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Ambulance" ;
+    effortless-open-worlds:pictureId "Ambulance" ;
+    effortless-open-worlds:label "Ambulance" ;
+    effortless-open-worlds:kind_Pictures "Vehicles" ;
+    effortless-open-worlds:keywords "ambulance vehicle" ;
+    effortless-open-worlds:emoji "🚑" ;
+    effortless-open-worlds:sortOrder 109 .
+
+effortless-open-worlds:PoliceCar a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "PoliceCar" ;
+    effortless-open-worlds:pictureId "PoliceCar" ;
+    effortless-open-worlds:label "Police car" ;
+    effortless-open-worlds:kind_Pictures "Vehicles" ;
+    effortless-open-worlds:keywords "police car vehicle" ;
+    effortless-open-worlds:emoji "🚓" ;
+    effortless-open-worlds:sortOrder 110 .
+
+effortless-open-worlds:Motorcycle a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Motorcycle" ;
+    effortless-open-worlds:pictureId "Motorcycle" ;
+    effortless-open-worlds:label "Motorcycle" ;
+    effortless-open-worlds:kind_Pictures "Vehicles" ;
+    effortless-open-worlds:keywords "motorcycle motorbike vehicle" ;
+    effortless-open-worlds:emoji "🏍️" ;
+    effortless-open-worlds:sortOrder 111 .
+
+effortless-open-worlds:Scooter a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Scooter" ;
+    effortless-open-worlds:pictureId "Scooter" ;
+    effortless-open-worlds:label "Scooter" ;
+    effortless-open-worlds:kind_Pictures "Vehicles" ;
+    effortless-open-worlds:keywords "scooter moped vehicle" ;
+    effortless-open-worlds:emoji "🛵" ;
+    effortless-open-worlds:sortOrder 112 .
+
+effortless-open-worlds:Bicycle a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Bicycle" ;
+    effortless-open-worlds:pictureId "Bicycle" ;
+    effortless-open-worlds:label "Bicycle" ;
+    effortless-open-worlds:kind_Pictures "Vehicles" ;
+    effortless-open-worlds:keywords "bicycle bike cycle" ;
+    effortless-open-worlds:emoji "🚲" ;
+    effortless-open-worlds:sortOrder 113 .
+
+effortless-open-worlds:Pictures-Train a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Train" ;
+    effortless-open-worlds:pictureId "Train" ;
+    effortless-open-worlds:label "Train" ;
+    effortless-open-worlds:kind_Pictures "Vehicles" ;
+    effortless-open-worlds:keywords "train railway" ;
+    effortless-open-worlds:emoji "🚆" ;
+    effortless-open-worlds:sortOrder 114 .
+
+effortless-open-worlds:SteamEngine a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "SteamEngine" ;
+    effortless-open-worlds:pictureId "SteamEngine" ;
+    effortless-open-worlds:label "Steam engine" ;
+    effortless-open-worlds:kind_Pictures "Vehicles" ;
+    effortless-open-worlds:keywords "steam engine locomotive train railway" ;
+    effortless-open-worlds:emoji "🚂" ;
+    effortless-open-worlds:sortOrder 115 .
+
+effortless-open-worlds:Tram a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Tram" ;
+    effortless-open-worlds:pictureId "Tram" ;
+    effortless-open-worlds:label "Tram" ;
+    effortless-open-worlds:kind_Pictures "Vehicles" ;
+    effortless-open-worlds:keywords "tram streetcar" ;
+    effortless-open-worlds:emoji "🚊" ;
+    effortless-open-worlds:sortOrder 116 .
+
+effortless-open-worlds:Plane a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Plane" ;
+    effortless-open-worlds:pictureId "Plane" ;
+    effortless-open-worlds:label "Plane" ;
+    effortless-open-worlds:kind_Pictures "Vehicles" ;
+    effortless-open-worlds:keywords "plane aeroplane aircraft flight" ;
+    effortless-open-worlds:emoji "✈️" ;
+    effortless-open-worlds:sortOrder 117 .
+
+effortless-open-worlds:Helicopter a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Helicopter" ;
+    effortless-open-worlds:pictureId "Helicopter" ;
+    effortless-open-worlds:label "Helicopter" ;
+    effortless-open-worlds:kind_Pictures "Vehicles" ;
+    effortless-open-worlds:keywords "helicopter aircraft" ;
+    effortless-open-worlds:emoji "🚁" ;
+    effortless-open-worlds:sortOrder 118 .
+
+effortless-open-worlds:Rocket a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Rocket" ;
+    effortless-open-worlds:pictureId "Rocket" ;
+    effortless-open-worlds:label "Rocket" ;
+    effortless-open-worlds:kind_Pictures "Vehicles" ;
+    effortless-open-worlds:keywords "rocket space" ;
+    effortless-open-worlds:emoji "🚀" ;
+    effortless-open-worlds:sortOrder 119 .
+
+effortless-open-worlds:Ship a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Ship" ;
+    effortless-open-worlds:pictureId "Ship" ;
+    effortless-open-worlds:label "Ship" ;
+    effortless-open-worlds:kind_Pictures "Vehicles" ;
+    effortless-open-worlds:keywords "ship ferry liner" ;
+    effortless-open-worlds:emoji "🚢" ;
+    effortless-open-worlds:sortOrder 120 .
+
+effortless-open-worlds:SailingBoat a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "SailingBoat" ;
+    effortless-open-worlds:pictureId "SailingBoat" ;
+    effortless-open-worlds:label "Sailing boat" ;
+    effortless-open-worlds:kind_Pictures "Vehicles" ;
+    effortless-open-worlds:keywords "sailing boat yacht" ;
+    effortless-open-worlds:emoji "⛵" ;
+    effortless-open-worlds:sortOrder 121 .
+
+effortless-open-worlds:Speedboat a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Speedboat" ;
+    effortless-open-worlds:pictureId "Speedboat" ;
+    effortless-open-worlds:label "Speedboat" ;
+    effortless-open-worlds:kind_Pictures "Vehicles" ;
+    effortless-open-worlds:keywords "speedboat boat" ;
+    effortless-open-worlds:emoji "🚤" ;
+    effortless-open-worlds:sortOrder 122 .
+
+effortless-open-worlds:Phone a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Phone" ;
+    effortless-open-worlds:pictureId "Phone" ;
+    effortless-open-worlds:label "Phone" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "phone mobile device" ;
+    effortless-open-worlds:emoji "📱" ;
+    effortless-open-worlds:sortOrder 123 .
+
+effortless-open-worlds:Laptop a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Laptop" ;
+    effortless-open-worlds:pictureId "Laptop" ;
+    effortless-open-worlds:label "Laptop" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "laptop computer device" ;
+    effortless-open-worlds:emoji "💻" ;
+    effortless-open-worlds:sortOrder 124 .
+
+effortless-open-worlds:Computer a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Computer" ;
+    effortless-open-worlds:pictureId "Computer" ;
+    effortless-open-worlds:label "Computer" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "computer desktop screen device" ;
+    effortless-open-worlds:emoji "🖥️" ;
+    effortless-open-worlds:sortOrder 125 .
+
+effortless-open-worlds:Printer a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Printer" ;
+    effortless-open-worlds:pictureId "Printer" ;
+    effortless-open-worlds:label "Printer" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "printer device" ;
+    effortless-open-worlds:emoji "🖨️" ;
+    effortless-open-worlds:sortOrder 126 .
+
+effortless-open-worlds:Camera a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Camera" ;
+    effortless-open-worlds:pictureId "Camera" ;
+    effortless-open-worlds:label "Camera" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "camera photo device" ;
+    effortless-open-worlds:emoji "📷" ;
+    effortless-open-worlds:sortOrder 127 .
+
+effortless-open-worlds:Television a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Television" ;
+    effortless-open-worlds:pictureId "Television" ;
+    effortless-open-worlds:label "Television" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "television tv screen" ;
+    effortless-open-worlds:emoji "📺" ;
+    effortless-open-worlds:sortOrder 128 .
+
+effortless-open-worlds:Clock a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Clock" ;
+    effortless-open-worlds:pictureId "Clock" ;
+    effortless-open-worlds:label "Clock" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "clock time" ;
+    effortless-open-worlds:emoji "🕰️" ;
+    effortless-open-worlds:sortOrder 129 .
+
+effortless-open-worlds:Watch a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Watch" ;
+    effortless-open-worlds:pictureId "Watch" ;
+    effortless-open-worlds:label "Watch" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "watch time" ;
+    effortless-open-worlds:emoji "⌚" ;
+    effortless-open-worlds:sortOrder 130 .
+
+effortless-open-worlds:Key a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Key" ;
+    effortless-open-worlds:pictureId "Key" ;
+    effortless-open-worlds:label "Key" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "key" ;
+    effortless-open-worlds:emoji "🔑" ;
+    effortless-open-worlds:sortOrder 131 .
+
+effortless-open-worlds:Lock a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Lock" ;
+    effortless-open-worlds:pictureId "Lock" ;
+    effortless-open-worlds:label "Lock" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "lock padlock" ;
+    effortless-open-worlds:emoji "🔒" ;
+    effortless-open-worlds:sortOrder 132 .
+
+effortless-open-worlds:Toolbox a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Toolbox" ;
+    effortless-open-worlds:pictureId "Toolbox" ;
+    effortless-open-worlds:label "Toolbox" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "toolbox tools kit" ;
+    effortless-open-worlds:emoji "🧰" ;
+    effortless-open-worlds:sortOrder 133 .
+
+effortless-open-worlds:Spanner a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Spanner" ;
+    effortless-open-worlds:pictureId "Spanner" ;
+    effortless-open-worlds:label "Spanner" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "spanner wrench tool" ;
+    effortless-open-worlds:emoji "🔧" ;
+    effortless-open-worlds:sortOrder 134 .
+
+effortless-open-worlds:Hammer a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Hammer" ;
+    effortless-open-worlds:pictureId "Hammer" ;
+    effortless-open-worlds:label "Hammer" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "hammer tool" ;
+    effortless-open-worlds:emoji "🔨" ;
+    effortless-open-worlds:sortOrder 135 .
+
+effortless-open-worlds:Gear a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Gear" ;
+    effortless-open-worlds:pictureId "Gear" ;
+    effortless-open-worlds:label "Gear" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "gear cog part machine" ;
+    effortless-open-worlds:emoji "⚙️" ;
+    effortless-open-worlds:sortOrder 136 .
+
+effortless-open-worlds:LightBulb a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "LightBulb" ;
+    effortless-open-worlds:pictureId "LightBulb" ;
+    effortless-open-worlds:label "Light bulb" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "light bulb lamp idea" ;
+    effortless-open-worlds:emoji "💡" ;
+    effortless-open-worlds:sortOrder 137 .
+
+effortless-open-worlds:Battery a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Battery" ;
+    effortless-open-worlds:pictureId "Battery" ;
+    effortless-open-worlds:label "Battery" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "battery power" ;
+    effortless-open-worlds:emoji "🔋" ;
+    effortless-open-worlds:sortOrder 138 .
+
+effortless-open-worlds:Box a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Box" ;
+    effortless-open-worlds:pictureId "Box" ;
+    effortless-open-worlds:label "Box" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "box package parcel delivery product" ;
+    effortless-open-worlds:emoji "📦" ;
+    effortless-open-worlds:sortOrder 139 .
+
+effortless-open-worlds:Gift a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Gift" ;
+    effortless-open-worlds:pictureId "Gift" ;
+    effortless-open-worlds:label "Gift" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "gift present" ;
+    effortless-open-worlds:emoji "🎁" ;
+    effortless-open-worlds:sortOrder 140 .
+
+effortless-open-worlds:ShoppingTrolley a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "ShoppingTrolley" ;
+    effortless-open-worlds:pictureId "ShoppingTrolley" ;
+    effortless-open-worlds:label "Shopping trolley" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "shopping trolley cart order basket" ;
+    effortless-open-worlds:emoji "🛒" ;
+    effortless-open-worlds:sortOrder 141 .
+
+effortless-open-worlds:Briefcase a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Briefcase" ;
+    effortless-open-worlds:pictureId "Briefcase" ;
+    effortless-open-worlds:label "Briefcase" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "briefcase case work" ;
+    effortless-open-worlds:emoji "💼" ;
+    effortless-open-worlds:sortOrder 142 .
+
+effortless-open-worlds:Backpack a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Backpack" ;
+    effortless-open-worlds:pictureId "Backpack" ;
+    effortless-open-worlds:label "Backpack" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "backpack bag school" ;
+    effortless-open-worlds:emoji "🎒" ;
+    effortless-open-worlds:sortOrder 143 .
+
+effortless-open-worlds:Book a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Book" ;
+    effortless-open-worlds:pictureId "Book" ;
+    effortless-open-worlds:label "Book" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "book" ;
+    effortless-open-worlds:emoji "📕" ;
+    effortless-open-worlds:sortOrder 144 .
+
+effortless-open-worlds:Books a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Books" ;
+    effortless-open-worlds:pictureId "Books" ;
+    effortless-open-worlds:label "Books" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "books library" ;
+    effortless-open-worlds:emoji "📚" ;
+    effortless-open-worlds:sortOrder 145 .
+
+effortless-open-worlds:Pencil a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Pencil" ;
+    effortless-open-worlds:pictureId "Pencil" ;
+    effortless-open-worlds:label "Pencil" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "pencil" ;
+    effortless-open-worlds:emoji "✏️" ;
+    effortless-open-worlds:sortOrder 146 .
+
+effortless-open-worlds:Chair a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Chair" ;
+    effortless-open-worlds:pictureId "Chair" ;
+    effortless-open-worlds:label "Chair" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "chair seat furniture" ;
+    effortless-open-worlds:emoji "🪑" ;
+    effortless-open-worlds:sortOrder 147 .
+
+effortless-open-worlds:Bed a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Bed" ;
+    effortless-open-worlds:pictureId "Bed" ;
+    effortless-open-worlds:label "Bed" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "bed furniture" ;
+    effortless-open-worlds:emoji "🛏️" ;
+    effortless-open-worlds:sortOrder 148 .
+
+effortless-open-worlds:Guitar a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Guitar" ;
+    effortless-open-worlds:pictureId "Guitar" ;
+    effortless-open-worlds:label "Guitar" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "guitar instrument music" ;
+    effortless-open-worlds:emoji "🎸" ;
+    effortless-open-worlds:sortOrder 149 .
+
+effortless-open-worlds:Ball a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Ball" ;
+    effortless-open-worlds:pictureId "Ball" ;
+    effortless-open-worlds:label "Ball" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "ball football" ;
+    effortless-open-worlds:emoji "⚽" ;
+    effortless-open-worlds:sortOrder 150 .
+
+effortless-open-worlds:Trophy a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Trophy" ;
+    effortless-open-worlds:pictureId "Trophy" ;
+    effortless-open-worlds:label "Trophy" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "trophy cup prize award" ;
+    effortless-open-worlds:emoji "🏆" ;
+    effortless-open-worlds:sortOrder 151 .
+
+effortless-open-worlds:Ticket a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Ticket" ;
+    effortless-open-worlds:pictureId "Ticket" ;
+    effortless-open-worlds:label "Ticket" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "ticket pass" ;
+    effortless-open-worlds:emoji "🎫" ;
+    effortless-open-worlds:sortOrder 152 .
+
+effortless-open-worlds:Umbrella a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Umbrella" ;
+    effortless-open-worlds:pictureId "Umbrella" ;
+    effortless-open-worlds:label "Umbrella" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "umbrella" ;
+    effortless-open-worlds:emoji "☂️" ;
+    effortless-open-worlds:sortOrder 153 .
+
+effortless-open-worlds:Tree a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Tree" ;
+    effortless-open-worlds:pictureId "Tree" ;
+    effortless-open-worlds:label "Tree" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "tree" ;
+    effortless-open-worlds:emoji "🌳" ;
+    effortless-open-worlds:sortOrder 154 .
+
+effortless-open-worlds:Flower a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Flower" ;
+    effortless-open-worlds:pictureId "Flower" ;
+    effortless-open-worlds:label "Flower" ;
+    effortless-open-worlds:kind_Pictures "Objects" ;
+    effortless-open-worlds:keywords "flower sunflower plant" ;
+    effortless-open-worlds:emoji "🌻" ;
+    effortless-open-worlds:sortOrder 155 .
+
+effortless-open-worlds:Invoice a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Invoice" ;
+    effortless-open-worlds:pictureId "Invoice" ;
+    effortless-open-worlds:label "Invoice" ;
+    effortless-open-worlds:kind_Pictures "Papers and money" ;
+    effortless-open-worlds:keywords "invoice receipt bill" ;
+    effortless-open-worlds:emoji "🧾" ;
+    effortless-open-worlds:sortOrder 156 .
+
+effortless-open-worlds:Document a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Document" ;
+    effortless-open-worlds:pictureId "Document" ;
+    effortless-open-worlds:label "Document" ;
+    effortless-open-worlds:kind_Pictures "Papers and money" ;
+    effortless-open-worlds:keywords "document page paper" ;
+    effortless-open-worlds:emoji "📄" ;
+    effortless-open-worlds:sortOrder 157 .
+
+effortless-open-worlds:Contract a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Contract" ;
+    effortless-open-worlds:pictureId "Contract" ;
+    effortless-open-worlds:label "Contract" ;
+    effortless-open-worlds:kind_Pictures "Papers and money" ;
+    effortless-open-worlds:keywords "contract memo agreement form" ;
+    effortless-open-worlds:emoji "📝" ;
+    effortless-open-worlds:sortOrder 158 .
+
+effortless-open-worlds:Clipboard a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Clipboard" ;
+    effortless-open-worlds:pictureId "Clipboard" ;
+    effortless-open-worlds:label "Clipboard" ;
+    effortless-open-worlds:kind_Pictures "Papers and money" ;
+    effortless-open-worlds:keywords "clipboard checklist report" ;
+    effortless-open-worlds:emoji "📋" ;
+    effortless-open-worlds:sortOrder 159 .
+
+effortless-open-worlds:Folder a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Folder" ;
+    effortless-open-worlds:pictureId "Folder" ;
+    effortless-open-worlds:label "Folder" ;
+    effortless-open-worlds:kind_Pictures "Papers and money" ;
+    effortless-open-worlds:keywords "folder file" ;
+    effortless-open-worlds:emoji "📁" ;
+    effortless-open-worlds:sortOrder 160 .
+
+effortless-open-worlds:CardIndex a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "CardIndex" ;
+    effortless-open-worlds:pictureId "CardIndex" ;
+    effortless-open-worlds:label "Card index" ;
+    effortless-open-worlds:kind_Pictures "Papers and money" ;
+    effortless-open-worlds:keywords "card index dividers files account" ;
+    effortless-open-worlds:emoji "🗂️" ;
+    effortless-open-worlds:sortOrder 161 .
+
+effortless-open-worlds:TaxReturn a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "TaxReturn" ;
+    effortless-open-worlds:pictureId "TaxReturn" ;
+    effortless-open-worlds:label "Tax return" ;
+    effortless-open-worlds:kind_Pictures "Papers and money" ;
+    effortless-open-worlds:keywords "tax return file box records archive" ;
+    effortless-open-worlds:emoji "🗃️" ;
+    effortless-open-worlds:sortOrder 162 .
+
+effortless-open-worlds:Ledger a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Ledger" ;
+    effortless-open-worlds:pictureId "Ledger" ;
+    effortless-open-worlds:label "Ledger" ;
+    effortless-open-worlds:kind_Pictures "Papers and money" ;
+    effortless-open-worlds:keywords "ledger account book" ;
+    effortless-open-worlds:emoji "📒" ;
+    effortless-open-worlds:sortOrder 163 .
+
+effortless-open-worlds:Notebook a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Notebook" ;
+    effortless-open-worlds:pictureId "Notebook" ;
+    effortless-open-worlds:label "Notebook" ;
+    effortless-open-worlds:kind_Pictures "Papers and money" ;
+    effortless-open-worlds:keywords "notebook" ;
+    effortless-open-worlds:emoji "📓" ;
+    effortless-open-worlds:sortOrder 164 .
+
+effortless-open-worlds:Calendar a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Calendar" ;
+    effortless-open-worlds:pictureId "Calendar" ;
+    effortless-open-worlds:label "Calendar" ;
+    effortless-open-worlds:kind_Pictures "Papers and money" ;
+    effortless-open-worlds:keywords "calendar date period month" ;
+    effortless-open-worlds:emoji "📅" ;
+    effortless-open-worlds:sortOrder 165 .
+
+effortless-open-worlds:BarChart a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "BarChart" ;
+    effortless-open-worlds:pictureId "BarChart" ;
+    effortless-open-worlds:label "Bar chart" ;
+    effortless-open-worlds:kind_Pictures "Papers and money" ;
+    effortless-open-worlds:keywords "bar chart report" ;
+    effortless-open-worlds:emoji "📊" ;
+    effortless-open-worlds:sortOrder 166 .
+
+effortless-open-worlds:ChartGoingUp a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "ChartGoingUp" ;
+    effortless-open-worlds:pictureId "ChartGoingUp" ;
+    effortless-open-worlds:label "Chart going up" ;
+    effortless-open-worlds:kind_Pictures "Papers and money" ;
+    effortless-open-worlds:keywords "chart up growth income" ;
+    effortless-open-worlds:emoji "📈" ;
+    effortless-open-worlds:sortOrder 167 .
+
+effortless-open-worlds:ChartGoingDown a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "ChartGoingDown" ;
+    effortless-open-worlds:pictureId "ChartGoingDown" ;
+    effortless-open-worlds:label "Chart going down" ;
+    effortless-open-worlds:kind_Pictures "Papers and money" ;
+    effortless-open-worlds:keywords "chart down loss expense" ;
+    effortless-open-worlds:emoji "📉" ;
+    effortless-open-worlds:sortOrder 168 .
+
+effortless-open-worlds:Banknotes a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Banknotes" ;
+    effortless-open-worlds:pictureId "Banknotes" ;
+    effortless-open-worlds:label "Banknotes" ;
+    effortless-open-worlds:kind_Pictures "Papers and money" ;
+    effortless-open-worlds:keywords "banknotes money cash payment" ;
+    effortless-open-worlds:emoji "💵" ;
+    effortless-open-worlds:sortOrder 169 .
+
+effortless-open-worlds:MoneyBag a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "MoneyBag" ;
+    effortless-open-worlds:pictureId "MoneyBag" ;
+    effortless-open-worlds:label "Money bag" ;
+    effortless-open-worlds:kind_Pictures "Papers and money" ;
+    effortless-open-worlds:keywords "money bag funds budget" ;
+    effortless-open-worlds:emoji "💰" ;
+    effortless-open-worlds:sortOrder 170 .
+
+effortless-open-worlds:Coin a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Coin" ;
+    effortless-open-worlds:pictureId "Coin" ;
+    effortless-open-worlds:label "Coin" ;
+    effortless-open-worlds:kind_Pictures "Papers and money" ;
+    effortless-open-worlds:keywords "coin money" ;
+    effortless-open-worlds:emoji "🪙" ;
+    effortless-open-worlds:sortOrder 171 .
+
+effortless-open-worlds:PaymentCard a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "PaymentCard" ;
+    effortless-open-worlds:pictureId "PaymentCard" ;
+    effortless-open-worlds:label "Payment card" ;
+    effortless-open-worlds:kind_Pictures "Papers and money" ;
+    effortless-open-worlds:keywords "payment card credit debit" ;
+    effortless-open-worlds:emoji "💳" ;
+    effortless-open-worlds:sortOrder 172 .
+
+effortless-open-worlds:Envelope a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Envelope" ;
+    effortless-open-worlds:pictureId "Envelope" ;
+    effortless-open-worlds:label "Envelope" ;
+    effortless-open-worlds:kind_Pictures "Papers and money" ;
+    effortless-open-worlds:keywords "envelope letter mail" ;
+    effortless-open-worlds:emoji "✉️" ;
+    effortless-open-worlds:sortOrder 173 .
+
+effortless-open-worlds:LetterBox a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "LetterBox" ;
+    effortless-open-worlds:pictureId "LetterBox" ;
+    effortless-open-worlds:label "Letter box" ;
+    effortless-open-worlds:kind_Pictures "Papers and money" ;
+    effortless-open-worlds:keywords "letter box mail post" ;
+    effortless-open-worlds:emoji "📬" ;
+    effortless-open-worlds:sortOrder 174 .
+
+effortless-open-worlds:Abacus a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Abacus" ;
+    effortless-open-worlds:pictureId "Abacus" ;
+    effortless-open-worlds:label "Abacus" ;
+    effortless-open-worlds:kind_Pictures "Papers and money" ;
+    effortless-open-worlds:keywords "abacus calculator count" ;
+    effortless-open-worlds:emoji "🧮" ;
+    effortless-open-worlds:sortOrder 175 .
+
+effortless-open-worlds:Scales a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Scales" ;
+    effortless-open-worlds:pictureId "Scales" ;
+    effortless-open-worlds:label "Scales" ;
+    effortless-open-worlds:kind_Pictures "Papers and money" ;
+    effortless-open-worlds:keywords "scales balance law" ;
+    effortless-open-worlds:emoji "⚖️" ;
+    effortless-open-worlds:sortOrder 176 .
+
+effortless-open-worlds:Newspaper a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Newspaper" ;
+    effortless-open-worlds:pictureId "Newspaper" ;
+    effortless-open-worlds:label "Newspaper" ;
+    effortless-open-worlds:kind_Pictures "Papers and money" ;
+    effortless-open-worlds:keywords "newspaper news" ;
+    effortless-open-worlds:emoji "📰" ;
+    effortless-open-worlds:sortOrder 177 .
+
+effortless-open-worlds:PriceTag a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "PriceTag" ;
+    effortless-open-worlds:pictureId "PriceTag" ;
+    effortless-open-worlds:label "Price tag" ;
+    effortless-open-worlds:kind_Pictures "Papers and money" ;
+    effortless-open-worlds:keywords "price tag label" ;
+    effortless-open-worlds:emoji "🏷️" ;
+    effortless-open-worlds:sortOrder 178 .
+
+effortless-open-worlds:Dog a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Dog" ;
+    effortless-open-worlds:pictureId "Dog" ;
+    effortless-open-worlds:label "Dog" ;
+    effortless-open-worlds:kind_Pictures "Animals" ;
+    effortless-open-worlds:keywords "dog pet animal" ;
+    effortless-open-worlds:emoji "🐕" ;
+    effortless-open-worlds:sortOrder 179 .
+
+effortless-open-worlds:Cat a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Cat" ;
+    effortless-open-worlds:pictureId "Cat" ;
+    effortless-open-worlds:label "Cat" ;
+    effortless-open-worlds:kind_Pictures "Animals" ;
+    effortless-open-worlds:keywords "cat pet animal" ;
+    effortless-open-worlds:emoji "🐈" ;
+    effortless-open-worlds:sortOrder 180 .
+
+effortless-open-worlds:Horse a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Horse" ;
+    effortless-open-worlds:pictureId "Horse" ;
+    effortless-open-worlds:label "Horse" ;
+    effortless-open-worlds:kind_Pictures "Animals" ;
+    effortless-open-worlds:keywords "horse animal" ;
+    effortless-open-worlds:emoji "🐎" ;
+    effortless-open-worlds:sortOrder 181 .
+
+effortless-open-worlds:Cow a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Cow" ;
+    effortless-open-worlds:pictureId "Cow" ;
+    effortless-open-worlds:label "Cow" ;
+    effortless-open-worlds:kind_Pictures "Animals" ;
+    effortless-open-worlds:keywords "cow cattle animal" ;
+    effortless-open-worlds:emoji "🐄" ;
+    effortless-open-worlds:sortOrder 182 .
+
+effortless-open-worlds:Pig a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Pig" ;
+    effortless-open-worlds:pictureId "Pig" ;
+    effortless-open-worlds:label "Pig" ;
+    effortless-open-worlds:kind_Pictures "Animals" ;
+    effortless-open-worlds:keywords "pig animal" ;
+    effortless-open-worlds:emoji "🐖" ;
+    effortless-open-worlds:sortOrder 183 .
+
+effortless-open-worlds:Sheep a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Sheep" ;
+    effortless-open-worlds:pictureId "Sheep" ;
+    effortless-open-worlds:label "Sheep" ;
+    effortless-open-worlds:kind_Pictures "Animals" ;
+    effortless-open-worlds:keywords "sheep animal" ;
+    effortless-open-worlds:emoji "🐑" ;
+    effortless-open-worlds:sortOrder 184 .
+
+effortless-open-worlds:Goat a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Goat" ;
+    effortless-open-worlds:pictureId "Goat" ;
+    effortless-open-worlds:label "Goat" ;
+    effortless-open-worlds:kind_Pictures "Animals" ;
+    effortless-open-worlds:keywords "goat animal" ;
+    effortless-open-worlds:emoji "🐐" ;
+    effortless-open-worlds:sortOrder 185 .
+
+effortless-open-worlds:Cockerel a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Cockerel" ;
+    effortless-open-worlds:pictureId "Cockerel" ;
+    effortless-open-worlds:label "Cockerel" ;
+    effortless-open-worlds:kind_Pictures "Animals" ;
+    effortless-open-worlds:keywords "cockerel rooster chicken bird animal" ;
+    effortless-open-worlds:emoji "🐓" ;
+    effortless-open-worlds:sortOrder 186 .
+
+effortless-open-worlds:Duck a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Duck" ;
+    effortless-open-worlds:pictureId "Duck" ;
+    effortless-open-worlds:label "Duck" ;
+    effortless-open-worlds:kind_Pictures "Animals" ;
+    effortless-open-worlds:keywords "duck bird animal" ;
+    effortless-open-worlds:emoji "🦆" ;
+    effortless-open-worlds:sortOrder 187 .
+
+effortless-open-worlds:Rabbit a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Rabbit" ;
+    effortless-open-worlds:pictureId "Rabbit" ;
+    effortless-open-worlds:label "Rabbit" ;
+    effortless-open-worlds:kind_Pictures "Animals" ;
+    effortless-open-worlds:keywords "rabbit pet animal" ;
+    effortless-open-worlds:emoji "🐇" ;
+    effortless-open-worlds:sortOrder 188 .
+
+effortless-open-worlds:Fish a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Fish" ;
+    effortless-open-worlds:pictureId "Fish" ;
+    effortless-open-worlds:label "Fish" ;
+    effortless-open-worlds:kind_Pictures "Animals" ;
+    effortless-open-worlds:keywords "fish animal" ;
+    effortless-open-worlds:emoji "🐟" ;
+    effortless-open-worlds:sortOrder 189 .
+
+effortless-open-worlds:Bird a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Bird" ;
+    effortless-open-worlds:pictureId "Bird" ;
+    effortless-open-worlds:label "Bird" ;
+    effortless-open-worlds:kind_Pictures "Animals" ;
+    effortless-open-worlds:keywords "bird animal" ;
+    effortless-open-worlds:emoji "🐦" ;
+    effortless-open-worlds:sortOrder 190 .
+
+effortless-open-worlds:Bee a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Bee" ;
+    effortless-open-worlds:pictureId "Bee" ;
+    effortless-open-worlds:label "Bee" ;
+    effortless-open-worlds:kind_Pictures "Animals" ;
+    effortless-open-worlds:keywords "bee insect animal" ;
+    effortless-open-worlds:emoji "🐝" ;
+    effortless-open-worlds:sortOrder 191 .
+
+effortless-open-worlds:Pictures-Pizza a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Pizza" ;
+    effortless-open-worlds:pictureId "Pizza" ;
+    effortless-open-worlds:label "Pizza" ;
+    effortless-open-worlds:kind_Pictures "Food" ;
+    effortless-open-worlds:keywords "pizza food" ;
+    effortless-open-worlds:emoji "🍕" ;
+    effortless-open-worlds:sortOrder 192 .
+
+effortless-open-worlds:Bread a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Bread" ;
+    effortless-open-worlds:pictureId "Bread" ;
+    effortless-open-worlds:label "Bread" ;
+    effortless-open-worlds:kind_Pictures "Food" ;
+    effortless-open-worlds:keywords "bread loaf food" ;
+    effortless-open-worlds:emoji "🍞" ;
+    effortless-open-worlds:sortOrder 193 .
+
+effortless-open-worlds:Cake a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Cake" ;
+    effortless-open-worlds:pictureId "Cake" ;
+    effortless-open-worlds:label "Cake" ;
+    effortless-open-worlds:kind_Pictures "Food" ;
+    effortless-open-worlds:keywords "cake birthday food" ;
+    effortless-open-worlds:emoji "🎂" ;
+    effortless-open-worlds:sortOrder 194 .
+
+effortless-open-worlds:Apple a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Apple" ;
+    effortless-open-worlds:pictureId "Apple" ;
+    effortless-open-worlds:label "Apple" ;
+    effortless-open-worlds:kind_Pictures "Food" ;
+    effortless-open-worlds:keywords "apple fruit food" ;
+    effortless-open-worlds:emoji "🍎" ;
+    effortless-open-worlds:sortOrder 195 .
+
+effortless-open-worlds:Cheese a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Cheese" ;
+    effortless-open-worlds:pictureId "Cheese" ;
+    effortless-open-worlds:label "Cheese" ;
+    effortless-open-worlds:kind_Pictures "Food" ;
+    effortless-open-worlds:keywords "cheese food" ;
+    effortless-open-worlds:emoji "🧀" ;
+    effortless-open-worlds:sortOrder 196 .
+
+effortless-open-worlds:Burger a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Burger" ;
+    effortless-open-worlds:pictureId "Burger" ;
+    effortless-open-worlds:label "Burger" ;
+    effortless-open-worlds:kind_Pictures "Food" ;
+    effortless-open-worlds:keywords "burger food" ;
+    effortless-open-worlds:emoji "🍔" ;
+    effortless-open-worlds:sortOrder 197 .
+
+effortless-open-worlds:HotDog a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "HotDog" ;
+    effortless-open-worlds:pictureId "HotDog" ;
+    effortless-open-worlds:label "Hot dog" ;
+    effortless-open-worlds:kind_Pictures "Food" ;
+    effortless-open-worlds:keywords "hot dog food" ;
+    effortless-open-worlds:emoji "🌭" ;
+    effortless-open-worlds:sortOrder 198 .
+
+effortless-open-worlds:Coffee a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Coffee" ;
+    effortless-open-worlds:pictureId "Coffee" ;
+    effortless-open-worlds:label "Coffee" ;
+    effortless-open-worlds:kind_Pictures "Food" ;
+    effortless-open-worlds:keywords "coffee tea drink cup" ;
+    effortless-open-worlds:emoji "☕" ;
+    effortless-open-worlds:sortOrder 199 .
+
+effortless-open-worlds:Pictures-IceCream a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "IceCream" ;
+    effortless-open-worlds:pictureId "IceCream" ;
+    effortless-open-worlds:label "Ice cream" ;
+    effortless-open-worlds:kind_Pictures "Food" ;
+    effortless-open-worlds:keywords "ice cream food" ;
+    effortless-open-worlds:emoji "🍦" ;
+    effortless-open-worlds:sortOrder 200 .
+
+effortless-open-worlds:Salad a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Salad" ;
+    effortless-open-worlds:pictureId "Salad" ;
+    effortless-open-worlds:label "Salad" ;
+    effortless-open-worlds:kind_Pictures "Food" ;
+    effortless-open-worlds:keywords "salad food" ;
+    effortless-open-worlds:emoji "🥗" ;
+    effortless-open-worlds:sortOrder 201 .
+
+effortless-open-worlds:Egg a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Egg" ;
+    effortless-open-worlds:pictureId "Egg" ;
+    effortless-open-worlds:label "Egg" ;
+    effortless-open-worlds:kind_Pictures "Food" ;
+    effortless-open-worlds:keywords "egg food" ;
+    effortless-open-worlds:emoji "🥚" ;
+    effortless-open-worlds:sortOrder 202 .
+
+effortless-open-worlds:Carrot a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Carrot" ;
+    effortless-open-worlds:pictureId "Carrot" ;
+    effortless-open-worlds:label "Carrot" ;
+    effortless-open-worlds:kind_Pictures "Food" ;
+    effortless-open-worlds:keywords "carrot vegetable food" ;
+    effortless-open-worlds:emoji "🥕" ;
+    effortless-open-worlds:sortOrder 203 .
+
+effortless-open-worlds:Pictures-Soup a owl:NamedIndividual , effortless-open-worlds:Pictures ;
+    erb:key "Soup" ;
+    effortless-open-worlds:pictureId "Soup" ;
+    effortless-open-worlds:label "Soup" ;
+    effortless-open-worlds:kind_Pictures "Food" ;
+    effortless-open-worlds:keywords "soup stew pot food" ;
+    effortless-open-worlds:emoji "🍲" ;
+    effortless-open-worlds:sortOrder 204 .
 
 # === Individuals: PortraitAliases ===
 
@@ -45230,7 +47087,7 @@ effortless-open-worlds:MsCarter-isA-Teacher a owl:NamedIndividual , effortless-o
     effortless-open-worlds:graph effortless-open-worlds:world ;
     effortless-open-worlds:subject effortless-open-worlds:Things-MsCarter ;
     effortless-open-worlds:property effortless-open-worlds:isA ;
-    effortless-open-worlds:objectThing effortless-open-worlds:Teacher ;
+    effortless-open-worlds:objectThing effortless-open-worlds:Things-Teacher ;
     effortless-open-worlds:isListed true ;
     effortless-open-worlds:isBuiltIn true ;
     effortless-open-worlds:isDetail false ;
@@ -59202,7 +61059,7 @@ effortless-open-worlds:Otto-isA-Teacher a owl:NamedIndividual , effortless-open-
     effortless-open-worlds:graph effortless-open-worlds:world ;
     effortless-open-worlds:subject effortless-open-worlds:Things-Otto ;
     effortless-open-worlds:property effortless-open-worlds:isA ;
-    effortless-open-worlds:objectThing effortless-open-worlds:Teacher ;
+    effortless-open-worlds:objectThing effortless-open-worlds:Things-Teacher ;
     effortless-open-worlds:isListed false ;
     effortless-open-worlds:isBuiltIn false ;
     effortless-open-worlds:isDetail false ;
@@ -59300,7 +61157,7 @@ effortless-open-worlds:Martin-isA-Teacher a owl:NamedIndividual , effortless-ope
     effortless-open-worlds:graph effortless-open-worlds:world ;
     effortless-open-worlds:subject effortless-open-worlds:Things-Martin ;
     effortless-open-worlds:property effortless-open-worlds:isA ;
-    effortless-open-worlds:objectThing effortless-open-worlds:Teacher ;
+    effortless-open-worlds:objectThing effortless-open-worlds:Things-Teacher ;
     effortless-open-worlds:isListed false ;
     effortless-open-worlds:isBuiltIn false ;
     effortless-open-worlds:isDetail false ;
@@ -59398,7 +61255,7 @@ effortless-open-worlds:Clara-isA-Teacher a owl:NamedIndividual , effortless-open
     effortless-open-worlds:graph effortless-open-worlds:world ;
     effortless-open-worlds:subject effortless-open-worlds:Things-Clara ;
     effortless-open-worlds:property effortless-open-worlds:isA ;
-    effortless-open-worlds:objectThing effortless-open-worlds:Teacher ;
+    effortless-open-worlds:objectThing effortless-open-worlds:Things-Teacher ;
     effortless-open-worlds:isListed false ;
     effortless-open-worlds:isBuiltIn false ;
     effortless-open-worlds:isDetail false ;
@@ -59496,7 +61353,7 @@ effortless-open-worlds:Donny-isA-Teacher a owl:NamedIndividual , effortless-open
     effortless-open-worlds:graph effortless-open-worlds:world ;
     effortless-open-worlds:subject effortless-open-worlds:Things-Donny ;
     effortless-open-worlds:property effortless-open-worlds:isA ;
-    effortless-open-worlds:objectThing effortless-open-worlds:Teacher ;
+    effortless-open-worlds:objectThing effortless-open-worlds:Things-Teacher ;
     effortless-open-worlds:isListed false ;
     effortless-open-worlds:isBuiltIn false ;
     effortless-open-worlds:isDetail false ;
@@ -59594,7 +61451,7 @@ effortless-open-worlds:Dax-isA-Teacher a owl:NamedIndividual , effortless-open-w
     effortless-open-worlds:graph effortless-open-worlds:world ;
     effortless-open-worlds:subject effortless-open-worlds:Things-Dax ;
     effortless-open-worlds:property effortless-open-worlds:isA ;
-    effortless-open-worlds:objectThing effortless-open-worlds:Teacher ;
+    effortless-open-worlds:objectThing effortless-open-worlds:Things-Teacher ;
     effortless-open-worlds:isListed false ;
     effortless-open-worlds:isBuiltIn false ;
     effortless-open-worlds:isDetail false ;
@@ -59692,7 +61549,7 @@ effortless-open-worlds:Cleo-isA-Teacher a owl:NamedIndividual , effortless-open-
     effortless-open-worlds:graph effortless-open-worlds:world ;
     effortless-open-worlds:subject effortless-open-worlds:Things-Cleo ;
     effortless-open-worlds:property effortless-open-worlds:isA ;
-    effortless-open-worlds:objectThing effortless-open-worlds:Teacher ;
+    effortless-open-worlds:objectThing effortless-open-worlds:Things-Teacher ;
     effortless-open-worlds:isListed false ;
     effortless-open-worlds:isBuiltIn false ;
     effortless-open-worlds:isDetail false ;
@@ -59790,7 +61647,7 @@ effortless-open-worlds:Rory-isA-Teacher a owl:NamedIndividual , effortless-open-
     effortless-open-worlds:graph effortless-open-worlds:world ;
     effortless-open-worlds:subject effortless-open-worlds:Things-Rory ;
     effortless-open-worlds:property effortless-open-worlds:isA ;
-    effortless-open-worlds:objectThing effortless-open-worlds:Teacher ;
+    effortless-open-worlds:objectThing effortless-open-worlds:Things-Teacher ;
     effortless-open-worlds:isListed false ;
     effortless-open-worlds:isBuiltIn false ;
     effortless-open-worlds:isDetail false ;
@@ -59902,7 +61759,7 @@ effortless-open-worlds:Home14OldMillRd-isA-Teacher a owl:NamedIndividual , effor
     effortless-open-worlds:graph effortless-open-worlds:world ;
     effortless-open-worlds:subject effortless-open-worlds:Things-Home14OldMillRd ;
     effortless-open-worlds:property effortless-open-worlds:isA ;
-    effortless-open-worlds:objectThing effortless-open-worlds:Teacher ;
+    effortless-open-worlds:objectThing effortless-open-worlds:Things-Teacher ;
     effortless-open-worlds:isListed false ;
     effortless-open-worlds:isBuiltIn false ;
     effortless-open-worlds:isDetail false ;
@@ -59958,7 +61815,7 @@ effortless-open-worlds:Home12OldMillRd-isA-Teacher a owl:NamedIndividual , effor
     effortless-open-worlds:graph effortless-open-worlds:world ;
     effortless-open-worlds:subject effortless-open-worlds:Things-Home12OldMillRd ;
     effortless-open-worlds:property effortless-open-worlds:isA ;
-    effortless-open-worlds:objectThing effortless-open-worlds:Teacher ;
+    effortless-open-worlds:objectThing effortless-open-worlds:Things-Teacher ;
     effortless-open-worlds:isListed false ;
     effortless-open-worlds:isBuiltIn false ;
     effortless-open-worlds:isDetail false ;
@@ -60014,7 +61871,7 @@ effortless-open-worlds:Home16OldMillRd-isA-Teacher a owl:NamedIndividual , effor
     effortless-open-worlds:graph effortless-open-worlds:world ;
     effortless-open-worlds:subject effortless-open-worlds:Things-Home16OldMillRd ;
     effortless-open-worlds:property effortless-open-worlds:isA ;
-    effortless-open-worlds:objectThing effortless-open-worlds:Teacher ;
+    effortless-open-worlds:objectThing effortless-open-worlds:Things-Teacher ;
     effortless-open-worlds:isListed false ;
     effortless-open-worlds:isBuiltIn false ;
     effortless-open-worlds:isDetail false ;
@@ -60070,7 +61927,7 @@ effortless-open-worlds:Home3MarketSq-isA-Teacher a owl:NamedIndividual , effortl
     effortless-open-worlds:graph effortless-open-worlds:world ;
     effortless-open-worlds:subject effortless-open-worlds:Things-Home3MarketSq ;
     effortless-open-worlds:property effortless-open-worlds:isA ;
-    effortless-open-worlds:objectThing effortless-open-worlds:Teacher ;
+    effortless-open-worlds:objectThing effortless-open-worlds:Things-Teacher ;
     effortless-open-worlds:isListed false ;
     effortless-open-worlds:isBuiltIn false ;
     effortless-open-worlds:isDetail false ;
@@ -60168,7 +62025,7 @@ effortless-open-worlds:BremenElementary-isA-Teacher a owl:NamedIndividual , effo
     effortless-open-worlds:graph effortless-open-worlds:world ;
     effortless-open-worlds:subject effortless-open-worlds:Things-BremenElementary ;
     effortless-open-worlds:property effortless-open-worlds:isA ;
-    effortless-open-worlds:objectThing effortless-open-worlds:Teacher ;
+    effortless-open-worlds:objectThing effortless-open-worlds:Things-Teacher ;
     effortless-open-worlds:isListed false ;
     effortless-open-worlds:isBuiltIn false ;
     effortless-open-worlds:isDetail false ;
@@ -60266,7 +62123,7 @@ effortless-open-worlds:TownBandstand-isA-Teacher a owl:NamedIndividual , effortl
     effortless-open-worlds:graph effortless-open-worlds:world ;
     effortless-open-worlds:subject effortless-open-worlds:Things-TownBandstand ;
     effortless-open-worlds:property effortless-open-worlds:isA ;
-    effortless-open-worlds:objectThing effortless-open-worlds:Teacher ;
+    effortless-open-worlds:objectThing effortless-open-worlds:Things-Teacher ;
     effortless-open-worlds:isListed false ;
     effortless-open-worlds:isBuiltIn false ;
     effortless-open-worlds:isDetail false ;
@@ -63724,7 +65581,7 @@ effortless-open-worlds:Things-House a owl:NamedIndividual , effortless-open-worl
     effortless-open-worlds:disjointWith "Person" ;
     effortless-open-worlds:isCarried false .
 
-effortless-open-worlds:Teacher a owl:NamedIndividual , effortless-open-worlds:Things ;
+effortless-open-worlds:Things-Teacher a owl:NamedIndividual , effortless-open-worlds:Things ;
     erb:key "Teacher" ;
     effortless-open-worlds:thingId "Teacher" ;
     effortless-open-worlds:label "Teacher" ;
@@ -63928,7 +65785,7 @@ effortless-open-worlds:isParkedIn a owl:NamedIndividual , effortless-open-worlds
     effortless-open-worlds:label "is parked in" ;
     effortless-open-worlds:description "The bay a vehicle stands in." .
 
-effortless-open-worlds:Car a owl:NamedIndividual , effortless-open-worlds:ViewTerms ;
+effortless-open-worlds:ViewTerms-Car a owl:NamedIndividual , effortless-open-worlds:ViewTerms ;
     erb:key "Car" ;
     effortless-open-worlds:viewTermId "Car" ;
     effortless-open-worlds:label "Car" ;
@@ -63958,7 +65815,7 @@ effortless-open-worlds:isBrandNew a owl:NamedIndividual , effortless-open-worlds
     effortless-open-worlds:label "is brand new" ;
     effortless-open-worlds:description "Whether a vehicle is brand new. A new one sparkles." .
 
-effortless-open-worlds:Mechanic a owl:NamedIndividual , effortless-open-worlds:ViewTerms ;
+effortless-open-worlds:ViewTerms-Mechanic a owl:NamedIndividual , effortless-open-worlds:ViewTerms ;
     erb:key "Mechanic" ;
     effortless-open-worlds:viewTermId "Mechanic" ;
     effortless-open-worlds:label "Mechanic" ;
@@ -64000,7 +65857,7 @@ effortless-open-worlds:hasLift a owl:NamedIndividual , effortless-open-worlds:Vi
     effortless-open-worlds:label "has lift" ;
     effortless-open-worlds:description "Which lift stands in a bay." .
 
-effortless-open-worlds:Customer a owl:NamedIndividual , effortless-open-worlds:ViewTerms ;
+effortless-open-worlds:ViewTerms-Customer a owl:NamedIndividual , effortless-open-worlds:ViewTerms ;
     erb:key "Customer" ;
     effortless-open-worlds:viewTermId "Customer" ;
     effortless-open-worlds:label "Customer" ;
@@ -64222,19 +66079,19 @@ effortless-open-worlds:Ride a owl:NamedIndividual , effortless-open-worlds:ViewT
     effortless-open-worlds:label "Ride" ;
     effortless-open-worlds:description "Something to ride at the fair." .
 
-effortless-open-worlds:FerrisWheel a owl:NamedIndividual , effortless-open-worlds:ViewTerms ;
+effortless-open-worlds:ViewTerms-FerrisWheel a owl:NamedIndividual , effortless-open-worlds:ViewTerms ;
     erb:key "FerrisWheel" ;
     effortless-open-worlds:viewTermId "FerrisWheel" ;
     effortless-open-worlds:label "Ferris wheel" ;
     effortless-open-worlds:description "A ride drawn as a big wheel." .
 
-effortless-open-worlds:RollerCoaster a owl:NamedIndividual , effortless-open-worlds:ViewTerms ;
+effortless-open-worlds:ViewTerms-RollerCoaster a owl:NamedIndividual , effortless-open-worlds:ViewTerms ;
     erb:key "RollerCoaster" ;
     effortless-open-worlds:viewTermId "RollerCoaster" ;
     effortless-open-worlds:label "Roller coaster" ;
     effortless-open-worlds:description "A ride drawn as a coaster with cars on a track." .
 
-effortless-open-worlds:Carousel a owl:NamedIndividual , effortless-open-worlds:ViewTerms ;
+effortless-open-worlds:ViewTerms-Carousel a owl:NamedIndividual , effortless-open-worlds:ViewTerms ;
     erb:key "Carousel" ;
     effortless-open-worlds:viewTermId "Carousel" ;
     effortless-open-worlds:label "Carousel" ;
@@ -64540,7 +66397,7 @@ effortless-open-worlds:rideMaxCm a owl:NamedIndividual , effortless-open-worlds:
     effortless-open-worlds:label "the ride's maximum height at its check (cm)" ;
     effortless-open-worlds:description "The greatest height the ride allowed when this turn was checked." .
 
-effortless-open-worlds:Station a owl:NamedIndividual , effortless-open-worlds:ViewTerms ;
+effortless-open-worlds:ViewTerms-Station a owl:NamedIndividual , effortless-open-worlds:ViewTerms ;
     erb:key "Station" ;
     effortless-open-worlds:viewTermId "Station" ;
     effortless-open-worlds:label "Station" ;
@@ -64576,7 +66433,7 @@ effortless-open-worlds:canReach a owl:NamedIndividual , effortless-open-worlds:V
     effortless-open-worlds:label "can reach" ;
     effortless-open-worlds:description "Every station you can get to from here along the track." .
 
-effortless-open-worlds:Train a owl:NamedIndividual , effortless-open-worlds:ViewTerms ;
+effortless-open-worlds:ViewTerms-Train a owl:NamedIndividual , effortless-open-worlds:ViewTerms ;
     erb:key "Train" ;
     effortless-open-worlds:viewTermId "Train" ;
     effortless-open-worlds:label "Train" ;
@@ -64642,7 +66499,7 @@ effortless-open-worlds:controls a owl:NamedIndividual , effortless-open-worlds:V
     effortless-open-worlds:label "controls" ;
     effortless-open-worlds:description "The station a signal box looks after." .
 
-effortless-open-worlds:Cook a owl:NamedIndividual , effortless-open-worlds:ViewTerms ;
+effortless-open-worlds:ViewTerms-Cook a owl:NamedIndividual , effortless-open-worlds:ViewTerms ;
     erb:key "Cook" ;
     effortless-open-worlds:viewTermId "Cook" ;
     effortless-open-worlds:label "Cook" ;
@@ -64654,7 +66511,7 @@ effortless-open-worlds:cooks a owl:NamedIndividual , effortless-open-worlds:View
     effortless-open-worlds:label "cooks" ;
     effortless-open-worlds:description "The dishes a cook makes." .
 
-effortless-open-worlds:Chef a owl:NamedIndividual , effortless-open-worlds:ViewTerms ;
+effortless-open-worlds:ViewTerms-Chef a owl:NamedIndividual , effortless-open-worlds:ViewTerms ;
     erb:key "Chef" ;
     effortless-open-worlds:viewTermId "Chef" ;
     effortless-open-worlds:label "Chef" ;
@@ -64690,7 +66547,7 @@ effortless-open-worlds:Dish a owl:NamedIndividual , effortless-open-worlds:ViewT
     effortless-open-worlds:label "Dish" ;
     effortless-open-worlds:description "Something on a ticket that the kitchen makes." .
 
-effortless-open-worlds:Soup a owl:NamedIndividual , effortless-open-worlds:ViewTerms ;
+effortless-open-worlds:ViewTerms-Soup a owl:NamedIndividual , effortless-open-worlds:ViewTerms ;
     erb:key "Soup" ;
     effortless-open-worlds:viewTermId "Soup" ;
     effortless-open-worlds:label "Soup" ;
@@ -65296,7 +67153,7 @@ effortless-open-worlds:isDue a owl:NamedIndividual , effortless-open-worlds:View
     effortless-open-worlds:label "has reached its time" ;
     effortless-open-worlds:description "Whether a regulation's start time has come." .
 
-effortless-open-worlds:Pizza a owl:NamedIndividual , effortless-open-worlds:ViewTerms ;
+effortless-open-worlds:ViewTerms-Pizza a owl:NamedIndividual , effortless-open-worlds:ViewTerms ;
     erb:key "Pizza" ;
     effortless-open-worlds:viewTermId "Pizza" ;
     effortless-open-worlds:label "Pizza" ;
@@ -65518,7 +67375,7 @@ effortless-open-worlds:isIngredientOf a owl:NamedIndividual , effortless-open-wo
     effortless-open-worlds:label "is an ingredient of" ;
     effortless-open-worlds:description "What something is used in." .
 
-effortless-open-worlds:IceCream a owl:NamedIndividual , effortless-open-worlds:ViewTerms ;
+effortless-open-worlds:ViewTerms-IceCream a owl:NamedIndividual , effortless-open-worlds:ViewTerms ;
     erb:key "IceCream" ;
     effortless-open-worlds:viewTermId "IceCream" ;
     effortless-open-worlds:label "Ice cream" ;

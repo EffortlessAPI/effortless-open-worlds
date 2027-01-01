@@ -1,8 +1,9 @@
 // The world's own clock, on the band of every page of the line (beside the chat button): what time it is in the world, and
 // its controls: run or stop it, how fast it runs, wind it back or on, or set it to a time. Its box (owner, 2026-12-27: "The time window needs to be better
 // designed. We need to be able to set the time. But also copy/paste that time. The speed should be a slider rather than a series of buttons. And all of the
-// wrapping is kind of distracting"): the time and its day as text a person can select, Copy (the ISO instant), the speed a slider over the speeds offered,
-// the wind steps one line, and a field a time is pasted or typed into (ISO, or as the box shows it), with the browser's chooser behind a calendar beside it.
+// wrapping is kind of distracting"): the time and its day as text a person can select, Copy (the ISO instant), one slider for how time goes, and a field a time is pasted or typed into (ISO, or as the box shows it), with the browser's chooser behind a calendar beside it.
+// The slider (owner, 2027-01-01: "The timeUI should just have 1 slider"): the middle is paused, seven clicks to the right run time forwards, 1x first and each
+// click much faster, seven to the left run it backwards the same way; Pause puts it back in the middle. No row of buttons.
 // Nothing in it wraps, at the band's width or on a phone (world-clock-panel.test.mjs).
 //
 // The clock is the world's (fields of its one world row: ClockInstant, ClockSetAt, ClockIsRunning, ClockSpeed), a setting like
@@ -14,10 +15,9 @@
 // should maybe be more prominent"): a dot that pulses while it runs, a "stopped" badge while it does not (stops.css).
 (function () {
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const SPEEDS = [1, 2, 5, 10, 60];
+  const SPEEDS = [1, 10, 60, 300, 1200, 4800, 19200];      // the seven clicks each side of the middle
 // A speed as a person reads it: at most one decimal, whatever a caller set (the world's edit takes any speed above 0: 3.188... read '3.2').
-const speedWords = (n) => String(Math.round(Number(n) * 10) / 10);
-  const STEPS = [-600, -60, -10, 10, 60, 600];
+const speedWords = (n) => String(Math.round(Number(n) * 10) / 10).replace('-', '\u2212');
 
   function worldClock(el, S) {
     const wrap = document.createElement('span');
@@ -34,15 +34,11 @@ const speedWords = (n) => String(Math.round(Number(n) * 10) / 10);
       '<div class="clock-face"><div class="clock-now"><span class="clock-big">--:--:--</span><span class="clock-day"></span></div>' +
       `<button type="button" class="clock-copy" title="${esc(S('clock-copy-title'))}">${COPY}<span>${esc(S('clock-copy'))}</span></button></div>` +
       '<p class="clock-says"></p>' +
-      // Run or Stop, and the speed: a slider whose stops are the speeds offered, said as it moves and set when it is let go
+      // how time goes: Pause, the one slider (its middle paused, backwards to the left, forwards to the right), and the speed it stands at
       `<div class="clock-sec"><span class="clock-label">${esc(S('clock-speed'))}</span><div class="clock-speed-row">` +
-      '<button type="button" class="clock-run"></button>' +
-      `<input type="range" class="clock-speed" min="0" max="${SPEEDS.length - 1}" step="1" value="0" data-speeds="${SPEEDS.join(',')}" aria-label="${esc(S('clock-speed'))}">` +
-      '<output class="clock-speed-now"></output>' +
-      `<div class="clock-marks" aria-hidden="true">${SPEEDS.map((n) => `<span>${esc(speedLabel(n))}</span>`).join('')}</div></div></div>` +
-      // wind it back or on: one line of steps, back on the left and on on the right
-      `<div class="clock-sec"><span class="clock-label">${esc(S('clock-wind'))}</span><div class="clock-steps" role="group" aria-label="${esc(S('clock-wind'))}">` +
-      STEPS.map((by) => `<button type="button" data-by="${by}"${by > 0 && by === Math.min(...STEPS.filter((x) => x > 0)) ? ' class="on-side"' : ''}>${esc(step(S, by))}</button>`).join('') + '</div></div>' +
+      `<button type="button" class="clock-pause">${esc(S('clock-pause'))}</button>` +
+      `<input type="range" class="clock-speed" min="${-SPEEDS.length}" max="${SPEEDS.length}" step="1" value="0" data-speeds="${SPEEDS.join(',')}" aria-label="${esc(S('clock-speed'))}">` +
+      '<output class="clock-speed-now"></output></div></div>' +
       // set it: a time pasted or typed (ISO, or as the box shows it), or chosen with the browser's own date and time chooser behind the calendar
       `<div class="clock-sec"><div class="clock-set-head"><span class="clock-label">${esc(S('clock-set'))}</span>` +
       `<button type="button" class="clock-today" title="${esc(S('clock-now-title'))}">${esc(S('clock-now'))}</button></div><form class="clock-set" novalidate>` +
@@ -56,7 +52,7 @@ const speedWords = (n) => String(Math.round(Number(n) * 10) / 10);
     const button = wrap.querySelector('.clock-open'), pop = wrap.querySelector('.clock-pop');
     const slider = wrap.querySelector('.clock-speed'), speedNow = wrap.querySelector('.clock-speed-now'), error = wrap.querySelector('.clock-error');
     const form = wrap.querySelector('.clock-set'), paste = form.elements.paste, picker = form.elements.at;
-    let clock = null, readAt = 0, busy = false, sliding = false;
+    let clock = null, readAt = 0, busy = 0, sliding = false;      // (busy: how many changes are on their way)
 
     // The world's now as drawn: the engine's reading, moved on at the clock's speed while it runs (the next reading replaces it).
     const shown = () => {
@@ -68,8 +64,10 @@ const speedWords = (n) => String(Math.round(Number(n) * 10) / 10);
     let TW = null;
     import('/time-words.js').then((m) => { TW = m; draw(); });
     const hms = (d) => (TW ? TW.clockTime(d) : '--:--:--');
-    // The stop of the slider nearest a speed (a speed set elsewhere, 3.19, stands at 2): the nearest by ratio, the stops being a ratio apart.
-    const stopOf = (speed) => { const n = Number(speed) || 1; let best = 0; SPEEDS.forEach((s, i) => { if (Math.abs(Math.log(s / n)) < Math.abs(Math.log(SPEEDS[best] / n))) best = i; }); return best; };
+    // Where the slider stands: the middle while stopped, else the click nearest the speed (a speed set elsewhere, 2, stands at 1x: nearest by ratio, the
+    // clicks being a ratio apart), on the side of its sign. And the speed a click of the slider says.
+    const stopOf = (c) => { if (!c?.running) return 0; const n = Math.abs(Number(c.speed)) || 1; let best = 0; SPEEDS.forEach((s, i) => { if (Math.abs(Math.log(s / n)) < Math.abs(Math.log(SPEEDS[best] / n))) best = i; }); return Math.sign(Number(c.speed) || 1) * (best + 1); };
+    const speedAt = (stop) => (stop ? Math.sign(stop) * SPEEDS[Math.abs(stop) - 1] : 0);
     const say = (text) => { error.textContent = text; error.hidden = !text; };
     function draw() {
       const now = shown();
@@ -89,16 +87,16 @@ const speedWords = (n) => String(Math.round(Number(n) * 10) / 10);
         if (big.textContent !== t) big.textContent = t;
         if (day.textContent !== d) day.textContent = d;
       }
-      wrap.querySelector('.clock-says').textContent = !clock ? S('clock-none') : clock.running ? S('clock-runs').replace('{n}', speedWords(clock.speed)) : S('clock-is-stopped');
-      const run = wrap.querySelector('.clock-run');
-      run.textContent = clock?.running ? S('clock-stop') : S('clock-run');
-      run.classList.toggle('stop', !!clock?.running);
-      run.disabled = !clock || busy;
-      // (a slider being moved is the person's: it is not put back by a draw until what it set has come back)
-      if (!sliding) { slider.value = String(stopOf(clock?.speed)); speedNow.textContent = clock ? speedLabel(clock.speed) : ''; }
+      wrap.querySelector('.clock-says').textContent = !clock ? S('clock-none') : !clock.running ? S('clock-is-stopped') : S(Number(clock.speed) < 0 ? 'clock-runs-back' : 'clock-runs').replace('{n}', speedWords(Math.abs(Number(clock.speed))));
+      const pause = wrap.querySelector('.clock-pause');
+      pause.setAttribute('aria-pressed', String(!!clock && !clock.running));
+      pause.disabled = !clock;
+      // (a slider being moved is the person's: it is not put back by a draw until what it set has come back. It is not disabled while a change is on its
+      // way, so the arrow keys keep it)
+      if (!sliding) { slider.value = String(stopOf(clock)); speedNow.textContent = !clock ? '' : speedLabel(clock.running ? clock.speed : 0); }
       slider.setAttribute('aria-valuetext', speedNow.textContent);
-      slider.disabled = !clock || busy;
-      for (const b of wrap.querySelectorAll('[data-by], .clock-go, .clock-today')) b.disabled = !clock || busy;
+      slider.disabled = !clock;
+      for (const b of wrap.querySelectorAll('.clock-go, .clock-today')) b.disabled = !clock || busy > 0;
     }
     async function read() {
       try {
@@ -110,7 +108,7 @@ const speedWords = (n) => String(Math.round(Number(n) * 10) / 10);
       draw();
     }
     async function change(op) {
-      busy = true; draw();
+      busy++; draw();
       try {
         const r = await fetch('/api/world/edit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ops: [{ op: 'clock', ...op }] }) });
         const body = await r.json();
@@ -120,7 +118,8 @@ const speedWords = (n) => String(Math.round(Number(n) * 10) / 10);
         window.postMessage({ type: 'erb-changed' }, location.origin);          // (the stop's page has the pages beside it look again)
         if (window.RulebookAdmin?.refresh) window.RulebookAdmin.refresh();
       } catch (e) { say(e.message); }
-      busy = false; sliding = false; draw();
+      if (!--busy) sliding = false;
+      draw();
     }
     // The box is placed under the clock, its right edge at the clock's; on a narrow screen it is moved in until it is whole on it.
     const place = () => {
@@ -139,10 +138,9 @@ const speedWords = (n) => String(Math.round(Number(n) * 10) / 10);
     document.addEventListener('pointerdown', (e) => { if (!pop.hidden && !wrap.contains(e.target)) open(false); }, true);
     window.addEventListener('message', (e) => { if (!pop.hidden && e.origin === location.origin && e.data?.type === 'erb-pointer') open(false); });
     wrap.querySelector('.clock-today').addEventListener('click', () => { if (TW) change({ at: TW.isoInstant(Date.now()) }); });
-    wrap.querySelector('.clock-run').addEventListener('click', () => change({ running: !clock?.running }));
-    slider.addEventListener('input', () => { sliding = true; speedNow.textContent = speedLabel(SPEEDS[Number(slider.value)]); draw(); });
-    slider.addEventListener('change', () => { sliding = true; change({ speed: SPEEDS[Number(slider.value)], running: true }); });
-    for (const b of wrap.querySelectorAll('[data-by]')) b.addEventListener('click', () => change({ by: Number(b.dataset.by) }));
+    wrap.querySelector('.clock-pause').addEventListener('click', () => { sliding = false; change({ running: false }); });
+    slider.addEventListener('input', () => { sliding = true; speedNow.textContent = speedLabel(speedAt(Number(slider.value))); draw(); });
+    slider.addEventListener('change', () => { sliding = true; const speed = speedAt(Number(slider.value)); change(speed ? { speed, running: true } : { running: false }); });
     // Copy: the instant shown, to the second, as ISO; the button says so for a moment.
     const copy = wrap.querySelector('.clock-copy');
     copy.addEventListener('click', async () => {
@@ -179,11 +177,6 @@ const speedWords = (n) => String(Math.round(Number(n) * 10) / 10);
     setInterval(read, 5000);
     setInterval(draw, 250);
     window.worldClock = { read, change, now: () => shown()?.toISOString() ?? null, state: () => clock };
-  }
-
-  function step(S, by) {
-    const sign = by < 0 ? '\u2212' : '+', n = Math.abs(by);
-    return n >= 60 ? S('clock-step-min').replace('{sign}', sign).replace('{n}', n / 60) : S('clock-step-s').replace('{sign}', sign).replace('{n}', n);
   }
 
   window.WorldClock = { attach: worldClock };

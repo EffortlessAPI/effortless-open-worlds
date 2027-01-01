@@ -19006,7 +19006,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('clock-title', 'The world''s clock') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('clock-hint', 'What time it is in this world. Its clock runs at its own speed: stop it, speed it up, wind it back or on, or set it. Every value worked out from NOW() follows it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('clock-hint', 'What time it is in this world. Its clock runs at its own speed: pause it, run it faster or backwards, or set it. Every value worked out from NOW() follows it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('clock-none', 'no clock') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -19021,15 +19021,6 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('clock-speed-n', '{n}×') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('clock-wind', 'Wind') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('clock-step-s', '{sign}{n} s') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('clock-step-min', '{sign}{n} min') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('clock-set', 'Set to') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
@@ -19042,10 +19033,10 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('clock-now-title', 'Set the world''s clock to the time it is now') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('clock-run', 'Run') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('clock-pause', 'Pause') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('clock-stop', 'Stop') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('clock-runs-back', 'Running backwards, {n}× as fast as outside the world.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('clock-runs', 'Running, {n}× as fast as outside the world.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -23612,6 +23603,621 @@ VALUES ('atDesk', 'at desk', 'The desk a call comes from.') ON CONFLICT (view_te
 
 INSERT INTO view_terms (view_term_id, label, description)
 VALUES ('requestedAt', 'requested at', 'When somebody asked for help.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+-- ----------------------------------------------------------------------------
+-- Pictures: The pictures the platform offers for somebody or something new in a world: each with a name, the group it is filed under and the words a search finds it by. One that is picked becomes a portrait of that world (a Portraits row), so the world goes out with the pictures it uses and no others.
+-- ----------------------------------------------------------------------------
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Woman', 'Woman', 'People', 'woman lady adult person mother', '👩', 1) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Man', 'Man', 'People', 'man adult person father', '👨', 2) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Person', 'Person', 'People', 'person adult somebody anyone', '🧑', 3) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Girl', 'Girl', 'People', 'girl child kid daughter', '👧', 4) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Boy', 'Boy', 'People', 'boy child kid son', '👦', 5) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Baby', 'Baby', 'People', 'baby infant child', '👶', 6) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('OlderWoman', 'Older woman', 'People', 'grandmother elder old woman gran', '👵', 7) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('OlderMan', 'Older man', 'People', 'grandfather elder old man grandpa', '👴', 8) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('WomanWithCurlyHair', 'Woman with curly hair', 'People', 'woman curly hair person', '👩‍🦱', 9) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('ManWithCurlyHair', 'Man with curly hair', 'People', 'man curly hair person', '👨‍🦱', 10) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('WomanWithRedHair', 'Woman with red hair', 'People', 'woman red hair person', '👩‍🦰', 11) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('ManWithABeard', 'Man with a beard', 'People', 'man beard person', '🧔', 12) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('ManWithWhiteHair', 'Man with white hair', 'People', 'man white hair older person', '👨‍🦳', 13) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('WomanWithWhiteHair', 'Woman with white hair', 'People', 'woman white hair older person', '👩‍🦳', 14) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Accountant', 'Accountant', 'Jobs', 'accountant bookkeeper office worker clerk finance', '🧑‍💼', 15) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Manager', 'Manager', 'Jobs', 'manager boss director executive office', '👩‍💼', 16) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Banker', 'Banker', 'Jobs', 'banker broker adviser salesman office', '👨‍💼', 17) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Doctor', 'Doctor', 'Jobs', 'doctor physician medic health', '🧑‍⚕️', 18) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Nurse', 'Nurse', 'Jobs', 'nurse carer health hospital', '👩‍⚕️', 19) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Dentist', 'Dentist', 'Jobs', 'dentist surgeon vet health', '👨‍⚕️', 20) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Teacher', 'Teacher', 'Jobs', 'teacher tutor school lesson', '🧑‍🏫', 21) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Professor', 'Professor', 'Jobs', 'professor lecturer university', '👨‍🏫', 22) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Student', 'Student', 'Jobs', 'student pupil graduate school', '🧑‍🎓', 23) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Judge', 'Judge', 'Jobs', 'judge court law', '🧑‍⚖️', 24) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Lawyer', 'Lawyer', 'Jobs', 'lawyer solicitor attorney law', '👩‍⚖️', 25) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Farmer', 'Farmer', 'Jobs', 'farmer grower farm', '🧑‍🌾', 26) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Gardener', 'Gardener', 'Jobs', 'gardener grower garden', '👩‍🌾', 27) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Cook', 'Cook', 'Jobs', 'cook kitchen restaurant', '🧑‍🍳', 28) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Chef', 'Chef', 'Jobs', 'chef head cook kitchen restaurant', '👨‍🍳', 29) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Baker', 'Baker', 'Jobs', 'baker bakery bread', '👩‍🍳', 30) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Mechanic', 'Mechanic', 'Jobs', 'mechanic repair garage fitter', '🧑‍🔧', 31) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Plumber', 'Plumber', 'Jobs', 'plumber pipes repair', '👨‍🔧', 32) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Electrician', 'Electrician', 'Jobs', 'electrician wiring repair', '👩‍🔧', 33) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('FactoryWorker', 'Factory worker', 'Jobs', 'factory worker welder plant', '🧑‍🏭', 34) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Scientist', 'Scientist', 'Jobs', 'scientist researcher lab chemist', '🧑‍🔬', 35) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Programmer', 'Programmer', 'Jobs', 'programmer developer engineer software computer', '🧑‍💻', 36) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Designer', 'Designer', 'Jobs', 'designer analyst computer', '👩‍💻', 37) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Singer', 'Singer', 'Jobs', 'singer musician band performer', '🧑‍🎤', 38) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Artist', 'Artist', 'Jobs', 'artist painter illustrator', '🧑‍🎨', 39) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Pilot', 'Pilot', 'Jobs', 'pilot captain airline', '🧑‍✈️', 40) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Astronaut', 'Astronaut', 'Jobs', 'astronaut space', '🧑‍🚀', 41) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Firefighter', 'Firefighter', 'Jobs', 'firefighter fire brigade', '🧑‍🚒', 42) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('PoliceOfficer', 'Police officer', 'Jobs', 'police officer constable', '👮', 43) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Detective', 'Detective', 'Jobs', 'detective investigator inspector auditor', '🕵️', 44) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Guard', 'Guard', 'Jobs', 'guard security sentry', '💂', 45) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Builder', 'Builder', 'Jobs', 'builder construction worker site', '👷', 46) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Waiter', 'Waiter', 'Jobs', 'waiter server butler restaurant', '🤵', 47) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Receptionist', 'Receptionist', 'Jobs', 'receptionist help desk assistant front', '💁', 48) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Customer', 'Customer', 'Jobs', 'customer client visitor buyer', '🙋', 49) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Juggler', 'Juggler', 'Jobs', 'juggler performer circus', '🤹', 50) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Clown', 'Clown', 'Jobs', 'clown performer circus', '🤡', 51) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Dancer', 'Dancer', 'Jobs', 'dancer performer', '💃', 52) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Runner', 'Runner', 'Jobs', 'runner athlete courier', '🏃', 53) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Cyclist', 'Cyclist', 'Jobs', 'cyclist rider courier', '🚴', 54) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Barber', 'Barber', 'Jobs', 'barber hairdresser salon', '💇', 55) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Wizard', 'Wizard', 'Jobs', 'wizard magician', '🧙', 56) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('House', 'House', 'Buildings', 'house home dwelling', '🏠', 57) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('HouseWithAGarden', 'House with a garden', 'Buildings', 'house home garden cottage', '🏡', 58) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('RowOfHouses', 'Row of houses', 'Buildings', 'houses street estate homes', '🏘️', 59) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('OldHouse', 'Old house', 'Buildings', 'old house derelict empty building', '🏚️', 60) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Hut', 'Hut', 'Buildings', 'hut cabin shed', '🛖', 61) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('OfficeBuilding', 'Office building', 'Buildings', 'office building company firm headquarters', '🏢', 62) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Bank', 'Bank', 'Buildings', 'bank finance building', '🏦', 63) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Hospital', 'Hospital', 'Buildings', 'hospital clinic health building', '🏥', 64) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('School', 'School', 'Buildings', 'school college building', '🏫', 65) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('PostOffice', 'Post office', 'Buildings', 'post office building', '🏤', 66) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Hotel', 'Hotel', 'Buildings', 'hotel inn building', '🏨', 67) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Shop', 'Shop', 'Buildings', 'shop store corner building', '🏪', 68) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('DepartmentStore', 'Department store', 'Buildings', 'department store mall building', '🏬', 69) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Factory', 'Factory', 'Buildings', 'factory plant works building', '🏭', 70) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('TownHall', 'Town hall', 'Buildings', 'town hall court museum government building', '🏛️', 71) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Castle', 'Castle', 'Buildings', 'castle fort building', '🏰', 72) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Church', 'Church', 'Buildings', 'church chapel building', '⛪', 73) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Mosque', 'Mosque', 'Buildings', 'mosque building', '🕌', 74) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Synagogue', 'Synagogue', 'Buildings', 'synagogue building', '🕍', 75) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Temple', 'Temple', 'Buildings', 'temple building', '🛕', 76) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Stadium', 'Stadium', 'Buildings', 'stadium arena ground', '🏟️', 77) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('BuildingSite', 'Building site', 'Buildings', 'building site construction crane', '🏗️', 78) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Tower', 'Tower', 'Buildings', 'tower mast', '🗼', 79) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Station', 'Station', 'Buildings', 'station railway platform', '🚉', 80) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('CircusTent', 'Circus tent', 'Buildings', 'circus tent big top', '🎪', 81) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Tent', 'Tent', 'Buildings', 'tent camp', '⛺', 82) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Park', 'Park', 'Places', 'park valley river', '🏞️', 83) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Beach', 'Beach', 'Places', 'beach seaside coast', '🏖️', 84) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Mountain', 'Mountain', 'Places', 'mountain hill', '⛰️', 85) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Island', 'Island', 'Places', 'island', '🏝️', 86) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Desert', 'Desert', 'Places', 'desert', '🏜️', 87) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Campsite', 'Campsite', 'Places', 'campsite camp woods', '🏕️', 88) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('City', 'City', 'Places', 'city town skyline', '🏙️', 89) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Bridge', 'Bridge', 'Places', 'bridge river crossing', '🌉', 90) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('FerrisWheel', 'Ferris wheel', 'Places', 'ferris wheel fair ride', '🎡', 91) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('RollerCoaster', 'Roller coaster', 'Places', 'roller coaster fair ride', '🎢', 92) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Carousel', 'Carousel', 'Places', 'carousel fair ride', '🎠', 93) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Playground', 'Playground', 'Places', 'playground slide', '🛝', 94) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Fountain', 'Fountain', 'Places', 'fountain square', '⛲', 95) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Forest', 'Forest', 'Places', 'forest woods tree', '🌲', 96) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Map', 'Map', 'Places', 'map region country', '🗺️', 97) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Globe', 'Globe', 'Places', 'globe world earth', '🌍', 98) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Car', 'Car', 'Vehicles', 'car vehicle auto', '🚗', 99) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Taxi', 'Taxi', 'Vehicles', 'taxi cab car vehicle', '🚕', 100) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('FourByFour', 'Four by four', 'Vehicles', 'suv jeep car vehicle', '🚙', 101) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Bus', 'Bus', 'Vehicles', 'bus coach vehicle', '🚌', 102) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Van', 'Van', 'Vehicles', 'van minibus vehicle', '🚐', 103) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('DeliveryTruck', 'Delivery truck', 'Vehicles', 'delivery truck lorry vehicle', '🚚', 104) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Lorry', 'Lorry', 'Vehicles', 'lorry truck haulage vehicle', '🚛', 105) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('PickupTruck', 'Pickup truck', 'Vehicles', 'pickup truck vehicle', '🛻', 106) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Tractor', 'Tractor', 'Vehicles', 'tractor farm vehicle', '🚜', 107) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('FireEngine', 'Fire engine', 'Vehicles', 'fire engine truck vehicle', '🚒', 108) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Ambulance', 'Ambulance', 'Vehicles', 'ambulance vehicle', '🚑', 109) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('PoliceCar', 'Police car', 'Vehicles', 'police car vehicle', '🚓', 110) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Motorcycle', 'Motorcycle', 'Vehicles', 'motorcycle motorbike vehicle', '🏍️', 111) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Scooter', 'Scooter', 'Vehicles', 'scooter moped vehicle', '🛵', 112) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Bicycle', 'Bicycle', 'Vehicles', 'bicycle bike cycle', '🚲', 113) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Train', 'Train', 'Vehicles', 'train railway', '🚆', 114) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('SteamEngine', 'Steam engine', 'Vehicles', 'steam engine locomotive train railway', '🚂', 115) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Tram', 'Tram', 'Vehicles', 'tram streetcar', '🚊', 116) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Plane', 'Plane', 'Vehicles', 'plane aeroplane aircraft flight', '✈️', 117) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Helicopter', 'Helicopter', 'Vehicles', 'helicopter aircraft', '🚁', 118) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Rocket', 'Rocket', 'Vehicles', 'rocket space', '🚀', 119) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Ship', 'Ship', 'Vehicles', 'ship ferry liner', '🚢', 120) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('SailingBoat', 'Sailing boat', 'Vehicles', 'sailing boat yacht', '⛵', 121) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Speedboat', 'Speedboat', 'Vehicles', 'speedboat boat', '🚤', 122) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Phone', 'Phone', 'Objects', 'phone mobile device', '📱', 123) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Laptop', 'Laptop', 'Objects', 'laptop computer device', '💻', 124) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Computer', 'Computer', 'Objects', 'computer desktop screen device', '🖥️', 125) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Printer', 'Printer', 'Objects', 'printer device', '🖨️', 126) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Camera', 'Camera', 'Objects', 'camera photo device', '📷', 127) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Television', 'Television', 'Objects', 'television tv screen', '📺', 128) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Clock', 'Clock', 'Objects', 'clock time', '🕰️', 129) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Watch', 'Watch', 'Objects', 'watch time', '⌚', 130) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Key', 'Key', 'Objects', 'key', '🔑', 131) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Lock', 'Lock', 'Objects', 'lock padlock', '🔒', 132) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Toolbox', 'Toolbox', 'Objects', 'toolbox tools kit', '🧰', 133) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Spanner', 'Spanner', 'Objects', 'spanner wrench tool', '🔧', 134) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Hammer', 'Hammer', 'Objects', 'hammer tool', '🔨', 135) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Gear', 'Gear', 'Objects', 'gear cog part machine', '⚙️', 136) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('LightBulb', 'Light bulb', 'Objects', 'light bulb lamp idea', '💡', 137) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Battery', 'Battery', 'Objects', 'battery power', '🔋', 138) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Box', 'Box', 'Objects', 'box package parcel delivery product', '📦', 139) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Gift', 'Gift', 'Objects', 'gift present', '🎁', 140) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('ShoppingTrolley', 'Shopping trolley', 'Objects', 'shopping trolley cart order basket', '🛒', 141) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Briefcase', 'Briefcase', 'Objects', 'briefcase case work', '💼', 142) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Backpack', 'Backpack', 'Objects', 'backpack bag school', '🎒', 143) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Book', 'Book', 'Objects', 'book', '📕', 144) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Books', 'Books', 'Objects', 'books library', '📚', 145) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Pencil', 'Pencil', 'Objects', 'pencil', '✏️', 146) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Chair', 'Chair', 'Objects', 'chair seat furniture', '🪑', 147) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Bed', 'Bed', 'Objects', 'bed furniture', '🛏️', 148) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Guitar', 'Guitar', 'Objects', 'guitar instrument music', '🎸', 149) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Ball', 'Ball', 'Objects', 'ball football', '⚽', 150) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Trophy', 'Trophy', 'Objects', 'trophy cup prize award', '🏆', 151) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Ticket', 'Ticket', 'Objects', 'ticket pass', '🎫', 152) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Umbrella', 'Umbrella', 'Objects', 'umbrella', '☂️', 153) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Tree', 'Tree', 'Objects', 'tree', '🌳', 154) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Flower', 'Flower', 'Objects', 'flower sunflower plant', '🌻', 155) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Invoice', 'Invoice', 'Papers and money', 'invoice receipt bill', '🧾', 156) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Document', 'Document', 'Papers and money', 'document page paper', '📄', 157) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Contract', 'Contract', 'Papers and money', 'contract memo agreement form', '📝', 158) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Clipboard', 'Clipboard', 'Papers and money', 'clipboard checklist report', '📋', 159) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Folder', 'Folder', 'Papers and money', 'folder file', '📁', 160) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('CardIndex', 'Card index', 'Papers and money', 'card index dividers files account', '🗂️', 161) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('TaxReturn', 'Tax return', 'Papers and money', 'tax return file box records archive', '🗃️', 162) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Ledger', 'Ledger', 'Papers and money', 'ledger account book', '📒', 163) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Notebook', 'Notebook', 'Papers and money', 'notebook', '📓', 164) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Calendar', 'Calendar', 'Papers and money', 'calendar date period month', '📅', 165) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('BarChart', 'Bar chart', 'Papers and money', 'bar chart report', '📊', 166) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('ChartGoingUp', 'Chart going up', 'Papers and money', 'chart up growth income', '📈', 167) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('ChartGoingDown', 'Chart going down', 'Papers and money', 'chart down loss expense', '📉', 168) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Banknotes', 'Banknotes', 'Papers and money', 'banknotes money cash payment', '💵', 169) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('MoneyBag', 'Money bag', 'Papers and money', 'money bag funds budget', '💰', 170) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Coin', 'Coin', 'Papers and money', 'coin money', '🪙', 171) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('PaymentCard', 'Payment card', 'Papers and money', 'payment card credit debit', '💳', 172) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Envelope', 'Envelope', 'Papers and money', 'envelope letter mail', '✉️', 173) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('LetterBox', 'Letter box', 'Papers and money', 'letter box mail post', '📬', 174) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Abacus', 'Abacus', 'Papers and money', 'abacus calculator count', '🧮', 175) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Scales', 'Scales', 'Papers and money', 'scales balance law', '⚖️', 176) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Newspaper', 'Newspaper', 'Papers and money', 'newspaper news', '📰', 177) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('PriceTag', 'Price tag', 'Papers and money', 'price tag label', '🏷️', 178) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Dog', 'Dog', 'Animals', 'dog pet animal', '🐕', 179) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Cat', 'Cat', 'Animals', 'cat pet animal', '🐈', 180) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Horse', 'Horse', 'Animals', 'horse animal', '🐎', 181) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Cow', 'Cow', 'Animals', 'cow cattle animal', '🐄', 182) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Pig', 'Pig', 'Animals', 'pig animal', '🐖', 183) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Sheep', 'Sheep', 'Animals', 'sheep animal', '🐑', 184) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Goat', 'Goat', 'Animals', 'goat animal', '🐐', 185) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Cockerel', 'Cockerel', 'Animals', 'cockerel rooster chicken bird animal', '🐓', 186) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Duck', 'Duck', 'Animals', 'duck bird animal', '🦆', 187) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Rabbit', 'Rabbit', 'Animals', 'rabbit pet animal', '🐇', 188) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Fish', 'Fish', 'Animals', 'fish animal', '🐟', 189) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Bird', 'Bird', 'Animals', 'bird animal', '🐦', 190) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Bee', 'Bee', 'Animals', 'bee insect animal', '🐝', 191) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Pizza', 'Pizza', 'Food', 'pizza food', '🍕', 192) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Bread', 'Bread', 'Food', 'bread loaf food', '🍞', 193) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Cake', 'Cake', 'Food', 'cake birthday food', '🎂', 194) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Apple', 'Apple', 'Food', 'apple fruit food', '🍎', 195) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Cheese', 'Cheese', 'Food', 'cheese food', '🧀', 196) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Burger', 'Burger', 'Food', 'burger food', '🍔', 197) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('HotDog', 'Hot dog', 'Food', 'hot dog food', '🌭', 198) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Coffee', 'Coffee', 'Food', 'coffee tea drink cup', '☕', 199) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('IceCream', 'Ice cream', 'Food', 'ice cream food', '🍦', 200) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Salad', 'Salad', 'Food', 'salad food', '🥗', 201) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Egg', 'Egg', 'Food', 'egg food', '🥚', 202) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Carrot', 'Carrot', 'Food', 'carrot vegetable food', '🥕', 203) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, emoji, sort_order)
+VALUES ('Soup', 'Soup', 'Food', 'soup stew pot food', '🍲', 204) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, emoji = EXCLUDED.emoji, sort_order = EXCLUDED.sort_order;
 
 -- ----------------------------------------------------------------------------
 -- WorldTemplates: The worlds this platform ships with: each is a world file of the worlds folder (worlds/README.md says what a world file is), offered at home when a world is added. A world is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other world file can be dropped onto the home page.

@@ -226,7 +226,7 @@ export interface GraphsRow {
   clock_set_at: string | null;
   /** Whether the world's clock runs. Stopped, the world's time stands still at ClockInstant, and every value worked out from NOW() with it. */
   clock_is_running: boolean | null;
-  /** How many of the world's seconds pass in each second outside it while the clock runs (1: as fast as outside; 10: ten times as fast). */
+  /** How many of the world's seconds pass in each second outside it while the clock runs (1: as fast as outside; 10: ten times as fast; below 0, the world's time runs backwards). */
   clock_speed: number | null;
   /** Order 1. Display name of the graph. */
   name: string | null;
@@ -2962,6 +2962,59 @@ export function loadViewTermsRows(file: string): ViewTermsRow[] {
 }
 
 // =============================================================================
+// PICTURES TABLE
+// The pictures the platform offers for somebody or something new in a world: each with a name, the group it is filed under and the words a search finds it by. One that is picked becomes a portrait of that world (a Portraits row), so the world goes out with the pictures it uses and no others.
+// =============================================================================
+
+/** A row in the Pictures table. */
+export interface PicturesRow {
+  /** The picture, by a short name of its own (Accountant, OfficeBuilding). */
+  picture_id: string;
+  /** Its name as the chooser lists it and as a search finds it. */
+  label: string;
+  /** The group the chooser files it under and filters by: People, Jobs, Buildings, Places, Vehicles, Objects, Papers and money, Animals, Food. */
+  kind: string;
+  /** Other words a search finds it by, separated by spaces. */
+  keywords: string;
+  /** The picture itself: one emoji, drawn as a portrait the way a world file's { emoji } is. */
+  emoji: string;
+  /** Position in the chooser: the groups in order, and the pictures of a group in order. */
+  sort_order: number;
+  /** Order 1. The picture's name. */
+  name: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const picturesFieldTypes: Record<string, FieldType> = {
+  picture_id: "string",
+  label: "string",
+  kind: "string",
+  keywords: "string",
+  emoji: "string",
+  sort_order: "int",
+  name: "*string",
+};
+
+/** Computes the Name calculated field.
+ *  Order 1. The picture's name.
+ *  Formula: ={{Label}} */
+export function calcPicturesName(tc: PicturesRow): string | null {
+  return toStringPtr(vStrPlain(tc.label));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computePictures(tc: PicturesRow): PicturesRow {
+  // Level 1
+  calcGuard(tc, picturesFieldTypes, "name", () => { tc.name = calcPicturesName(tc); });
+  return tc;
+}
+
+/** Reads Pictures rows from a JSON array file. */
+export function loadPicturesRows(file: string): PicturesRow[] {
+  return loadRows(file, { fields: picturesFieldTypes }) as unknown as PicturesRow[];
+}
+
+// =============================================================================
 // WORLDTEMPLATES TABLE
 // The worlds this platform ships with: each is a world file of the worlds folder (worlds/README.md says what a world file is), offered at home when a world is added. A world is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other world file can be dropped onto the home page.
 // =============================================================================
@@ -4264,7 +4317,7 @@ export function loadWorldsRows(file: string): WorldsRow[] {
 }
 
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 98;
+export const calculatedFieldCount = 99;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
@@ -4613,7 +4666,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["layout_slot_id"], run: (tc: any) => calcGuard(tc, layoutSlotsFieldTypes, "name", () => { tc.name = calcLayoutSlotsName(tc as LayoutSlotsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "PageTexts", file: "page_texts", rulebookRows: 751, fields: pageTextsFieldTypes,
+  { name: "PageTexts", file: "page_texts", rulebookRows: 748, fields: pageTextsFieldTypes,
     columns: { page_text_id: "PageTextId", text: "Text", name: "Name" },
     stored: ["page_text_id", "text"],
     compute: (row: any) => computePageTexts(row as PageTextsRow),
@@ -4675,6 +4728,14 @@ export const erbTables: TableSpec[] = [
     compute: (row: any) => computeViewTerms(row as ViewTermsRow),
     calcs: [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, viewTermsFieldTypes, "name", () => { tc.name = calcViewTermsName(tc as ViewTermsRow); }) },],
+    lookups: [],
+    aggregations: [] },
+  { name: "Pictures", file: "pictures", rulebookRows: 204, fields: picturesFieldTypes,
+    columns: { picture_id: "PictureId", label: "Label", kind: "Kind", keywords: "Keywords", emoji: "Emoji", sort_order: "SortOrder", name: "Name" },
+    stored: ["picture_id", "label", "kind", "keywords", "emoji", "sort_order"],
+    compute: (row: any) => computePictures(row as PicturesRow),
+    calcs: [
+      { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, picturesFieldTypes, "name", () => { tc.name = calcPicturesName(tc as PicturesRow); }) },],
     lookups: [],
     aggregations: [] },
   { name: "WorldTemplates", file: "world_templates", rulebookRows: 21, fields: worldTemplatesFieldTypes,

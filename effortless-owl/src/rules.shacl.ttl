@@ -1752,6 +1752,26 @@ effortless-open-worlds-shapes:PickLinks_Name a sh:NodeShape ;
         """ ;
     ] .
 
+# === Rules for Pictures ===
+effortless-open-worlds-shapes:Pictures_Name a sh:NodeShape ;
+    sh:targetClass effortless-open-worlds:Pictures ;
+    sh:order 1 ;
+    sh:rule [
+        a sh:SPARQLRule ;
+        rdfs:label "rule_Pictures_Name" ;
+        sh:construct """
+            PREFIX effortless-open-worlds: <https://example.org/effortless-open-worlds#>
+            CONSTRUCT {
+                $this effortless-open-worlds:name ?_result .
+            }
+            WHERE {
+    $this a effortless-open-worlds:Pictures .
+    OPTIONAL { $this effortless-open-worlds:label ?label . }
+                BIND(?label AS ?_result)
+            }
+        """ ;
+    ] .
+
 # === Rules for PortraitAliases ===
 effortless-open-worlds-shapes:PortraitAliases_Name a sh:NodeShape ;
     sh:targetClass effortless-open-worlds:PortraitAliases ;
@@ -4026,4 +4046,4 @@ effortless-open-worlds-shapes:WorldsCardinality a sh:NodeShape ;
     sh:targetClass effortless-open-worlds:Worlds ;
     sh:property [ sh:path effortless-open-worlds:appUser ; sh:maxCount 1 ] .
 
-# Generated 183 SHACL rules
+# Generated 184 SHACL rules

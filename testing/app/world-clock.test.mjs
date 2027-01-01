@@ -87,6 +87,15 @@ test('every engine computes the same end time, seconds left and who has finished
     assert.ok(passed >= 15 && passed <= 40, `at speed 10, about 20 world seconds in 2 outside: ${passed}`);
     assert.equal(world.clock.running, true);
     assert.equal(Number(world.clock.speed), 10);
+    // Run backwards, 60 times as fast: on every engine the world's time goes back.
+    await clock({ running: true, speed: -60 });
+    const from = Date.parse((await app.api('GET', '/api/world')).clock.now);
+    await new Promise((r) => setTimeout(r, 2200));
+    for (const engine of ENGINES) {
+      const went = (from - Date.parse((await asked(port, engine)('GET', '/api/world')).clock.now)) / 1000;
+      assert.ok(went >= 60 && went <= 900, `${engine}: at speed -60, the world's time went back: ${went}`);
+    }
+    await clock({ running: true, speed: 10 });
     // The clock is a setting of the world: in the world row, and an unsaved change.
     assert.equal(world.world.ClockIsRunning, true);
     assert.ok(world.unsaved > 0, 'the clock\'s changes are unsaved changes, the reader\'s to save');

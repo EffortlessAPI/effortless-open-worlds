@@ -1468,6 +1468,31 @@ export function computeViewTerms(tc) {
 export function loadViewTermsRows(file) {
     return loadRows(file, { fields: viewTermsFieldTypes });
 }
+const picturesFieldTypes = {
+    picture_id: "string",
+    label: "string",
+    kind: "string",
+    keywords: "string",
+    emoji: "string",
+    sort_order: "int",
+    name: "*string",
+};
+/** Computes the Name calculated field.
+ *  Order 1. The picture's name.
+ *  Formula: ={{Label}} */
+export function calcPicturesName(tc) {
+    return toStringPtr(vStrPlain(tc.label));
+}
+/** Computes every calculated field of the row in dependency order. */
+export function computePictures(tc) {
+    // Level 1
+    calcGuard(tc, picturesFieldTypes, "name", () => { tc.name = calcPicturesName(tc); });
+    return tc;
+}
+/** Reads Pictures rows from a JSON array file. */
+export function loadPicturesRows(file) {
+    return loadRows(file, { fields: picturesFieldTypes });
+}
 const worldTemplatesFieldTypes = {
     world_template_id: "string",
     label: "string",
@@ -1996,7 +2021,7 @@ export function loadWorldsRows(file) {
     return loadRows(file, { fields: worldsFieldTypes });
 }
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 98;
+export const calculatedFieldCount = 99;
 /** Every table, in rulebook order. */
 export const erbTables = [
     { name: "__meta__", file: "__meta__", rulebookRows: 22, fields: __meta__FieldTypes,
@@ -2379,7 +2404,7 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "PageTexts", file: "page_texts", rulebookRows: 751, fields: pageTextsFieldTypes,
+    { name: "PageTexts", file: "page_texts", rulebookRows: 748, fields: pageTextsFieldTypes,
         columns: { page_text_id: "PageTextId", text: "Text", name: "Name" },
         stored: ["page_text_id", "text"],
         compute: (row) => computePageTexts(row),
@@ -2448,6 +2473,15 @@ export const erbTables = [
         compute: (row) => computeViewTerms(row),
         calcs: [
             { field: "name", deps: ["label"], run: (tc) => calcGuard(tc, viewTermsFieldTypes, "name", () => { tc.name = calcViewTermsName(tc); }) },
+        ],
+        lookups: [],
+        aggregations: [] },
+    { name: "Pictures", file: "pictures", rulebookRows: 204, fields: picturesFieldTypes,
+        columns: { picture_id: "PictureId", label: "Label", kind: "Kind", keywords: "Keywords", emoji: "Emoji", sort_order: "SortOrder", name: "Name" },
+        stored: ["picture_id", "label", "kind", "keywords", "emoji", "sort_order"],
+        compute: (row) => computePictures(row),
+        calcs: [
+            { field: "name", deps: ["label"], run: (tc) => calcGuard(tc, picturesFieldTypes, "name", () => { tc.name = calcPicturesName(tc); }) },
         ],
         lookups: [],
         aggregations: [] },

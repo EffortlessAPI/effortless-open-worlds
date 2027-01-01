@@ -2898,6 +2898,16 @@ RETURNS TEXT AS $$
   SELECT ((SELECT NULLIF(label, '') FROM view_terms WHERE view_term_id = p_view_term_id))::text;
 $$ LANGUAGE sql STABLE;
 
+-- calc_pictures_name
+-- Field: Pictures.Name
+-- Type: calculated | DataType: string | Returns: TEXT
+
+
+CREATE OR REPLACE FUNCTION calc_pictures_name(p_picture_id TEXT)
+RETURNS TEXT AS $$
+  SELECT ((SELECT NULLIF(label, '') FROM pictures WHERE picture_id = p_picture_id))::text;
+$$ LANGUAGE sql STABLE;
+
 -- calc_world_templates_name
 -- Field: WorldTemplates.Name
 -- Type: calculated | DataType: string | Returns: TEXT
@@ -4694,6 +4704,12 @@ DROP TRIGGER IF EXISTS erb_memo_upd ON view_terms;
 DROP TRIGGER IF EXISTS erb_memo_del ON view_terms;
 DROP TRIGGER IF EXISTS erb_memo_trunc ON view_terms;
 DROP TRIGGER IF EXISTS erb_memo_old ON view_terms;
+DROP TRIGGER IF EXISTS erb_memo_invalidate ON pictures;
+DROP TRIGGER IF EXISTS erb_memo_ins ON pictures;
+DROP TRIGGER IF EXISTS erb_memo_upd ON pictures;
+DROP TRIGGER IF EXISTS erb_memo_del ON pictures;
+DROP TRIGGER IF EXISTS erb_memo_trunc ON pictures;
+DROP TRIGGER IF EXISTS erb_memo_old ON pictures;
 DROP TRIGGER IF EXISTS erb_memo_invalidate ON world_templates;
 DROP TRIGGER IF EXISTS erb_memo_ins ON world_templates;
 DROP TRIGGER IF EXISTS erb_memo_upd ON world_templates;

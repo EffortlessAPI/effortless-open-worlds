@@ -9,7 +9,7 @@ description: 'Jessica Talisman''s ontology explainer, as a rulebook: the page''s
 annotations:
   erb:schema: https://example.com/cmcc-schema/v1
   erb:json: '{"_meta": {"erb": {"modules": {"schema": {"enabled": true}, "security": {"identity": "jwt", "enabled": true}, "delivery": {"enabled": true}}}}}'
-  erb:keys: $schema Name Description __meta__ Graphs Rules FiringKinds Things Portraits PortraitAliases Properties PropertyAxioms ClassDefinitions PickGroups PickLinks Statements Firings DisjointChecks Vocabularies VocabularyLinks CompetencyQuestions Scenarios ScenarioFactChanges ScenarioRuleSettings ScenarioPicks ScenarioDepartures NodeLayouts LayoutSlots PageTexts WorldTexts Engines RulebookTools Stops StreetFeatureGroups StreetFeatures ViewTerms WorldTemplates RulebookVersions RulebookEdits ERBTables ERBFields ERBRoles ERBUsers ERBRoleTablePermissions ERBRoleFieldPermissions ERBContextVariables ERBPackages ERBEpics ERBFeatures ERBEffortClasses ERBDeliveryDisciplines ERBBuildPhases ERBUserStories ERBAcceptanceCriteria ERBProposalSections ERBStatusSnapshots ERBStoryDependencies ERBProposalLines ERBDiscountTiers _meta AppUsers AppRoles ERBCustomizations Worlds
+  erb:keys: $schema Name Description __meta__ Graphs Rules FiringKinds Things Portraits PortraitAliases Properties PropertyAxioms ClassDefinitions PickGroups PickLinks Statements Firings DisjointChecks Vocabularies VocabularyLinks CompetencyQuestions Scenarios ScenarioFactChanges ScenarioRuleSettings ScenarioPicks ScenarioDepartures NodeLayouts LayoutSlots PageTexts WorldTexts Engines RulebookTools Stops StreetFeatureGroups StreetFeatures ViewTerms Pictures WorldTemplates RulebookVersions RulebookEdits ERBTables ERBFields ERBRoles ERBUsers ERBRoleTablePermissions ERBRoleFieldPermissions ERBContextVariables ERBPackages ERBEpics ERBFeatures ERBEffortClasses ERBDeliveryDisciplines ERBBuildPhases ERBUserStories ERBAcceptanceCriteria ERBProposalSections ERBStatusSnapshots ERBStoryDependencies ERBProposalLines ERBDiscountTiers _meta AppUsers AppRoles ERBCustomizations Worlds
 prefixes:
   linkml: https://w3id.org/linkml/
   towns: https://effortlessapi.github.io/effortless-open-worlds/ns/towns#
@@ -155,6 +155,10 @@ classes:
         inlined_as_list: true
       ViewTerms:
         range: ViewTerms
+        multivalued: true
+        inlined_as_list: true
+      Pictures:
+        range: Pictures
         multivalued: true
         inlined_as_list: true
       WorldTemplates:
@@ -419,7 +423,7 @@ classes:
         description: Whether the world's clock runs. Stopped, the world's time stands still at ClockInstant, and every value worked out from NOW() with it.
         range: boolean
       ClockSpeed:
-        description: 'How many of the world''s seconds pass in each second outside it while the clock runs (1: as fast as outside; 10: ten times as fast).'
+        description: 'How many of the world''s seconds pass in each second outside it while the clock runs (1: as fast as outside; 10: ten times as fast; below 0, the world''s time runs backwards).'
         range: float
       Name:
         description: Order 1. Display name of the graph.
@@ -2505,6 +2509,40 @@ classes:
         required: true
       Name:
         description: Order 1. The term's name.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{Label}}
+  Pictures:
+    description: 'The pictures the platform offers for somebody or something new in a world: each with a name, the group it is filed under and the words a search finds it by. One that is picked becomes a portrait of that world (a Portraits row), so the world goes out with the pictures it uses and no others.'
+    attributes:
+      PictureId:
+        description: The picture, by a short name of its own (Accountant, OfficeBuilding).
+        range: string
+        identifier: true
+      Label:
+        description: Its name as the chooser lists it and as a search finds it.
+        range: string
+        required: true
+      Kind:
+        description: 'The group the chooser files it under and filters by: People, Jobs, Buildings, Places, Vehicles, Objects, Papers and money, Animals, Food.'
+        range: string
+        required: true
+      Keywords:
+        description: Other words a search finds it by, separated by spaces.
+        range: string
+        required: true
+      Emoji:
+        description: 'The picture itself: one emoji, drawn as a portrait the way a world file''s { emoji } is.'
+        range: string
+        required: true
+      SortOrder:
+        description: 'Position in the chooser: the groups in order, and the pictures of a group in order.'
+        range: integer
+        required: true
+      Name:
+        description: Order 1. The picture's name.
         range: string
         annotations:
           erb:fieldType: calculated
