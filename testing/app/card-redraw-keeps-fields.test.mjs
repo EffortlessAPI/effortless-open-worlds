@@ -35,6 +35,8 @@ test('a card drawn again puts what was in a field back in that field, when boxes
     // the reader picks a kind of fact (not the first) in State a fact
     const picked = await page.run(`(() => { const c = ${CARD_OF}; c.querySelector('details.person-more').open = true; const s = c.querySelector('form[data-add] select'); s.selectedIndex = 1; return s.value; })()`);
     await page.run(`(() => { ${CARD_OF}.querySelectorAll('details').forEach((d) => { d.open = true; }); return true; })()`);
+    // (the picture fold, open now, asks for the library of pictures: its search box is a field of the card once that is here)
+    await page.until(`!!${CARD_OF}.querySelector('input[data-pp-search]')`, 'the picture chooser with its library');
     const before = await page.run(HELD);
     // a date is set on a kind of fact nobody had stated of them: its line moves up the card, past others, and the card is drawn again around it
     await page.run(`(() => { window.__sent = []; const f = window.fetch; window.fetch = (url, o) => { if (String(url).includes('/api/world/edit')) window.__sent.push(JSON.parse(o.body).ops); return f(url, o); }; const i = ${CARD_OF}.querySelector('input[data-value="seatedAt"]'); i.focus(); i.value = '2026-12-21T17:00:00Z'; i.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); return true; })()`);

@@ -1471,6 +1471,15 @@
     return null;
   });
   document.addEventListener('keydown', (e) => { if (WORLD && e.key === 'Escape') closePanel(); });
+  // The platform's pictures (GET /api/pictures), asked for once, when a chooser is first opened: null while they are on their way.
+  let LIBRARY = null, libraryAsked = false;
+  function wantLibrary() {
+    if (!LIBRARY && !libraryAsked) {
+      libraryAsked = true;
+      api('GET', '/api/pictures').then((r) => { LIBRARY = r; fillPop(); }, (e) => { libraryAsked = false; console.error(e); say(e.message, true); });
+    }
+    return LIBRARY;
+  }
   // A picture by its address, for one individual: the portrait of their own.
   function changePortrait(form) {
     const url = form.querySelector('input[type="text"]').value.trim();
@@ -1624,10 +1633,7 @@
           <details class="chip-pop" data-chip="${esc(id)}|portrait"${openChips.has(`${id}|portrait`) ? ' open' : ''}>
             <summary title="${esc(T('portrait-title'))}">${row.image ? `<img src="${esc(row.image)}" alt="">` : '<span class="chip-blank"></span>'}<span>${esc(T('portrait-title'))}</span></summary>
             <div class="chip-panel">
-              <div class="portrait-grid" role="group" aria-label="${esc(T('portrait-title'))}">
-                <button type="button" class="pick none${row.portrait ? '' : ' on'}" data-portrait-pick="" title="${esc(T('portrait-none'))}" aria-pressed="${!row.portrait}">&#8709;</button>
-                ${V.portraits.map((r) => { const key = String(r.PortraitId); return `<button type="button" class="pick${key === String(row.portrait) ? ' on' : ''}" data-portrait-pick="${esc(key)}" title="${esc(r.DisplayName)}" aria-pressed="${key === String(row.portrait)}"><img src="${esc(r.Image)}" alt="${esc(r.DisplayName)}" loading="lazy"></button>`; }).join('')}
-              </div>
+              ${window.PicturePick.html({ key: id, words: T, library: openChips.has(`${id}|portrait`) ? wantLibrary() : undefined, portraits: V.portraits, worn: row.portrait })}
               <form class="composer" data-portrait>
                 <input type="text" placeholder="${esc(T('portrait-address'))}" aria-label="${esc(T('portrait-address'))}">
                 <button type="submit" class="go" title="${esc(T('portrait-button'))}" aria-label="${esc(T('portrait-button'))}"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></button>
@@ -1838,6 +1844,7 @@
     if (personCard && d.linkPlus) { window.FactPop.open({ anchor: b, view: V, words: T, edit, subject: personCard.dataset.id, property: patternById(d.linkPlus).Property }); return null; }
     if (d.statedPlus !== undefined) { window.FactPop.open({ anchor: b, view: V, words: T, edit, subject: selected && person(selected) ? selected : null }); return null; }
     if (personCard && d.portraitPick !== undefined) return edit([{ op: 'portrait', id: personCard.dataset.id, portrait: d.portraitPick || null }]);
+    if (personCard && d.picturePick) return edit([{ op: 'portrait', id: personCard.dataset.id, picture: d.picturePick }]);      // (one of the library: picture-pick.js)
     if (d.removePerson !== undefined) return edit([{ op: 'leave', id: personCard.dataset.id }]);
     return null;
   });
@@ -2232,7 +2239,8 @@
     const more = e.target.dataset?.more;
     if (more !== undefined) { if (e.target.open) openMore.add(more); else openMore.delete(more); return; }
     const chip = e.target.dataset?.chip;
-    if (chip !== undefined) { if (e.target.open) openChips.add(chip); else openChips.delete(chip); return; }
+    // (a picture fold holds the library only while it is open, so it is drawn again when it opens)
+    if (chip !== undefined) { if (e.target.open) openChips.add(chip); else openChips.delete(chip); if (chip.endsWith('|portrait')) fillPop(); return; }
   }, true);
   document.addEventListener('pointerover', (e) => {
     if (GRAPH) { pointedAt = drag ? null : pointerTarget(e.target); tellBeside(); }

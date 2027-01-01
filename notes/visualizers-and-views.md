@@ -298,7 +298,11 @@ and searchable with jobs, kinds of buildings, kinds of objects, etc. Let's aim f
 - **`GET /api/pictures`** lists them with the groups in order. **`{ op: 'join', label, picture }`** and **`{ op: 'portrait', id, picture }`** wear one: it
   becomes a `Portraits` row of the world (`wearPicture` in `app/routes/views.mjs`; two who wear the same picture share the row), so a world's file goes out
   with the pictures it uses.
-- No page shows the library yet. The chooser, and the rest of the graph as a world builder, is designed in
+- **The chooser** (`app/public/picture-pick.js`, `PicturePick.html`) is a card's picture fold: a search box over each picture's name and its other
+  words, the groups as filters, every picture with its name under it, then the world's own portraits and the box for an address. It is text the card
+  draws, and how it was left (the search, the group) is kept by whose chooser it is, so a card drawn again shows it as it was. The library is asked
+  for when a fold is first opened, and a shut fold holds none of it. A press is `{ op: 'portrait', id, picture }`.
+- The Add a thing dialog, which uses the same chooser, and the rest of the graph as a world builder are designed in
   [the-graph-as-a-world-builder.md](the-graph-as-a-world-builder.md).
 
-Test: `testing/app/picture-library.test.mjs` (44930).
+Tests: `testing/app/picture-library.test.mjs` (44930), `picture-chooser-on-a-card.test.mjs` (44931).
