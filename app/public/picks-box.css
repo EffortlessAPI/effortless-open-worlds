@@ -29,12 +29,7 @@
 .ss-picks .ss-mode button { flex: 1; padding: 4px 11px; border: 0; background: #fff; color: #33475b; font: 700 11.5px/1.2 Figtree, system-ui, sans-serif; cursor: pointer; }
 .ss-picks .ss-mode button[aria-pressed="true"] { background: #1c2a3a; color: #fff; }
 .ss-picks .pk.held { cursor: not-allowed; opacity: 0.75; }
-/* What the world's views can draw and the world does not have: a line for each view, its terms as pills with a plus. A press adds one to the world. */
-.ss-picks .pk-more-view { margin: 0 0 6px; }
-.ss-picks .pk-more-view > summary { cursor: pointer; font-size: 12px; color: #33475b; margin: 0 0 5px; }
-.ss-picks .pm { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 10px 0 7px; box-sizing: border-box; border: 1px dashed #c9d3dc; border-radius: 999px; background: #fff; color: #33475b; font: inherit; font-size: 12px; cursor: pointer; }
-.ss-picks .pm i { font-style: normal; font-weight: 700; }
-.ss-picks .pm:hover { border-color: #17635a; background: #e3f3ef; color: #0f4f46; }
-.ss-picks .pm:disabled { opacity: 0.5; cursor: progress; }
-.ss-picks .pm-defined { border-color: #c4b3ee; color: #4b32a3; }
-.ss-picks .pm-class { border-color: #9fb3c6; }
+/* What the world's views can draw and the world does not have: one button, which opens the popup that picks among them (terms-pick.js). */
+.ss-picks .pk-more-open { display: flex; align-items: center; justify-content: center; gap: 7px; width: 100%; padding: 8px 12px; box-sizing: border-box; border: 1px dashed #3b2fb8; border-radius: 10px; background: #f3f2fd; color: #3b2fb8; font: inherit; font-weight: 600; cursor: pointer; }
+.ss-picks .pk-more-open i { font-style: normal; font-weight: 700; }
+.ss-picks .pk-more-open:hover { background: #e6e4fb; }

@@ -101,7 +101,7 @@ function growWorld(into) {
 //   absent      the world has no such term, and the platform ships a definition of it: { op: 'bring', terms: [id] } takes it in
 //   undefined   nothing the platform ships defines it (a term of before, which a saved world may still hold)
 // `brings` is what comes with it that the world lacks or has switched out (a kind of fact's classes, what a definition reads).
-async function termsNow(page = null) {
+async function termsNow({ page = null, view = null } = {}) {
   const { views } = await worldViews(), sources = termSources(builtIns());
   const world = worldRow(), hidden = hiddenInRows(ws);
   const definition = (id) => ws.tables.ClassDefinitions ? ws.get('ClassDefinitions', id) : null;
@@ -116,13 +116,18 @@ async function termsNow(page = null) {
   const shown = views.filter((v) => !v.missing).map((v) => ({ id: v.id, label: v.label, page: v.page ?? null, terms: termsOf(v).map((t) => {
     const here = standing(t.id), said = definitionOf(t.id, sources, v.id);
     const parts = said ? [...said.parts.definitions.map((d) => [d.ClassDefinitionId, d.Label]), ...said.parts.classes.map((c) => [c.id, c.label]), ...said.parts.properties.map((x) => [x.id, x.label])] : [];
-    return { ...t, label: here?.label ?? said?.label ?? t.id, kind: here?.kind ?? said?.kind ?? null, about: said?.about ?? null, from: said?.from ?? null,
+    // (what a kind of fact is said of and what its other end is, in words, and the formula that works it out: the world's own where it has the term)
+    const row = here ? ws.get('Properties', t.id) : null, parts1 = said?.parts.properties.find((x) => x.id === t.id);
+    const named = (id) => (id ? ws.get('Things', id)?.Label ?? said?.parts.classes.find((c) => c.id === id)?.label ?? id : null);
+    const of = named(row ? row.DomainClass : parts1?.domain), to = named(row ? row.RangeClass : parts1?.range), formula = (row ? row.ValueFormula : parts1?.formula) ?? null;
+    return { ...t, label: here?.label ?? said?.label ?? t.id, kind: here?.kind ?? said?.kind ?? null, about: said?.about ?? null, from: said?.from ?? null, of, to, formula,
       state: here ? (here.on ? 'in' : 'off') : said ? 'absent' : 'undefined',
       brings: parts.filter(([id]) => id !== t.id && standing(id)?.on !== true).map(([id, label]) => ({ id, label: label ?? id })) };
   }) }));
-  // (the view a page is the page of: a card beside the Street lists the Street's terms)
+  // (the view a reader is in front of: the one named, or the one whose page asks, a card beside the Street; it is said only when it draws terms of its own)
   const path = page ? String(page).split('?')[0] : null;
-  return { views: shown, here: shown.find((v) => path && v.page && String(v.page).split('?')[0] === path && v.terms.length)?.id ?? null };
+  const here = shown.find((v) => v.id === view && v.terms.length) ?? shown.find((v) => path && v.page && String(v.page).split('?')[0] === path && v.terms.length);
+  return { views: shown, here: here?.id ?? null };
 }
 // Terms taken into the world: each with everything it cannot do without. What the world has already (its type's taxonomy does, or its file brought it) is
 // switched on where it is out; what it lacks is added to the world as its own, through the one way a world takes in terms (grow.mjs: a term the world says
@@ -443,8 +448,8 @@ app.post('/api/world/edit', route((req) => write(async () => { const said = awai
 // The worlds this one can grow into, with what each would bring (the gear's foot).
 app.get('/api/world/grows', route(async () => ({ worlds: growsNow() })));
 // The terms each of the world's views can draw, and how each stands in this world (the gear's "more this world's views can draw", a card's +). `page`: the
-// address of the page that asks, so the answer says which view it is the page of.
-app.get('/api/world/terms', route(async (req) => termsNow(req.query.page ?? null)));
+// address of the page that asks, or `view`: the view a reader is in front of, so the answer says which one that is (`here`).
+app.get('/api/world/terms', route(async (req) => termsNow({ page: req.query.page ?? null, view: req.query.view ?? null })));
 }
 
-export { changeWorld, railOf };
+export { changeWorld, railOf, termsNow };

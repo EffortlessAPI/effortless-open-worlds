@@ -6,7 +6,7 @@
 // Which terms a view draws is the catalog's say; what a term is, is said where the platform ships it (lib/terms.mjs). A world asks which of them it has
 // (GET /api/world/terms) and takes one in with everything it needs ({ op: 'bring', terms }), whatever its type: a world started from scratch, which stands on
 // no taxonomy, gets a juggler and a big school on its street the same way a town switches them on.
-// Run: node --test testing/app/terms-a-view-can-draw.test.mjs        (ports 44904-44906)
+// Run: node --test testing/app/terms-a-view-can-draw.test.mjs        (ports 44904-44906, 44909)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -138,37 +138,99 @@ test('a town switches on what its taxonomy has: the same change, and nothing is 
   } finally { app.stop(); }
 });
 
-test('the gear lists what the world\'s views can draw and the world lacks, and a press takes one in; a card\'s + lists what its view draws', { timeout: 300000 }, async () => {
+// Owner, 2027-01-01: "the UI is currently pretty clumsy for adding those predicates manually. We should be able to get a popup - and then tick off all/none/select
+// ones etc - and then to click okay and just have it add them all, as a set."
+test('one popup, from the gear and from a card: ticks, All and None, what comes with a ticked one, and OK adds the set as one change', { timeout: 300000 }, async () => {
   const hubPath = scratchHub(), port = 44906;
   const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: hubPath } });
+  const box = (sel) => `document.querySelector('#terms-pick ${sel}')`, ticks = `[...document.querySelectorAll('#terms-pick input[data-term]')]`;
+  const count = `Number(/\\d+/.exec(${box('.tp-ok')}.textContent)?.[0] ?? 0)`;
   try {
     await change(app, { op: 'view', id: 'Street', on: true });
+    await change(app, { op: 'view', id: 'Garage', on: true });
     await change(app, { op: 'join', label: 'Ada', portrait: 'Ada' });
     const ada = (await worldOf(app)).individuals[0].id;
     const page = await openPage(`http://127.0.0.1:${port}/street/?backend=typescript`, { timeoutMs: 60000 });
     try {
-      // the gear: under the world's own picks, what the Street can draw and the world has not
+      // from the gear
       await page.until(`document.getElementById('street-gear') && !document.getElementById('street-gear').hidden`, 'the gear');
       await page.run(`document.getElementById('street-gear').click()`);
       await page.until(`document.querySelector('#street-settings [data-ss-tab="ontology"]')`, 'the gear\'s Ontology half');
       await page.run(`document.querySelector('#street-settings [data-ss-tab="ontology"]').click()`);
-      await page.until(`document.querySelector('.pk-more [data-bring="Juggles"]')`, 'the gear offers a juggler');
-      assert.match(await page.run(`document.querySelector('.pk-more').textContent`), /Street/, 'under the name of the view that draws it');
-      await page.run(`document.querySelector('.pk-more [data-bring="Juggles"]').click()`);
-      await page.until(`!document.querySelector('.pk-more [data-bring="Juggles"]') && document.querySelector('.ss-picks input[data-pick="isJuggler"]')?.checked`, 'a press takes it in: is juggler is a pick of the world, on');
-      assert.ok((await worldOf(app)).definitions.some((d) => d.ClassDefinitionId === 'Juggles'), 'and the world works out who juggles');
+      await page.until(`document.querySelector('[data-more-terms]')`, 'the gear offers more kinds of fact');
+      await page.run(`document.querySelector('[data-more-terms]').click()`);
+      await page.until(`document.getElementById('terms-pick')?.open`, 'the popup');
+      assert.deepEqual(await page.run(`[...document.querySelectorAll('#terms-pick [data-view]')].map((b) => [b.dataset.view, b.getAttribute('aria-selected')])`), [['Street', 'true'], ['Garage', 'false']], 'a tab for each view, the one in front first and open');
+      assert.equal(await page.run(box('.tp-ok') + '.disabled'), true, 'nothing ticked: nothing to add');
+      // All, then None
+      await page.run(box('.tp-all') + '.click()');
+      assert.ok(await page.run(`${ticks}.length > 15 && ${ticks}.every((i) => i.checked)`), 'All ticks every one the view draws');
+      await page.run(box('.tp-none') + '.click()');
+      assert.ok(await page.run(`${ticks}.every((i) => !i.checked)`), 'None takes them back');
+      // one of them: what it cannot do without is ticked with it, and says so
+      await page.run(box('input[data-term="BigSchool"]') + '.click()');
+      assert.deepEqual(await page.run(`['School', 'Student', 'attends'].map((id) => { const i = document.querySelector('#terms-pick input[data-term="' + id + '"]'); return [i.checked, i.disabled, /Big school/.test(i.closest('label').textContent)]; })`), [[true, true, true], [true, true, true], [true, true, true]], 'School, Student and attends come with Big school');
+      // one of another view, and the words typed find it
+      await page.run(box('[data-view="Garage"]') + '.click()');
+      await page.run(`(() => { const f = ${box('.tp-find')}; f.value = 'owns'; f.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+      assert.deepEqual(await page.run(`${ticks}.map((i) => i.dataset.term)`), ['owns'], 'found by a word');
+      assert.match(await page.run(box('input[data-term="owns"]') + `.closest('label').textContent`), /Customer → Vehicle/, 'and it says what it joins');
+      await page.run(box('input[data-term="owns"]') + '.click()');
+      const n = await page.run(count);
+      assert.ok(n >= 5, `the button counts what is ticked over both views and what comes along (${n})`);
+      const undoBefore = (await app.api('GET', '/api/world-admin/changes'));
+      await page.run(box('.tp-ok') + '.click()');
+      await page.until(`!document.getElementById('terms-pick')`, 'OK closes the popup once the world has them');
+      const t = await worldOf(app);
+      for (const id of ['attends', 'owns']) assert.ok(t.properties.some((p) => p.PropertyId === id && p.IsOutOfOntology !== true), `${id} is in the world`);
+      assert.ok(t.definitions.some((d) => d.ClassDefinitionId === 'BigSchool'));
+      assert.ok(!t.definitions.some((d) => d.ClassDefinitionId === 'Juggles'), 'and nothing that was not ticked');
+      await app.api('POST', '/api/world-admin/undo');
+      const back = await worldOf(app);
+      assert.ok(!back.properties.some((p) => ['attends', 'owns'].includes(p.PropertyId)), 'one Undo takes the whole set back');
+      assert.ok(undoBefore);
+      // Cancel changes nothing
+      await page.reload();
+      // from a card beside the Street
+      await page.until(`window.card && document.getElementById('street-gear')`, 'the street');
+      await page.run(`window.card.show(${JSON.stringify(ada)}, document.getElementById('street-gear')); window.__card = document.querySelector('#card-pop iframe'); true`);
+      await page.until(`__card.contentDocument?.querySelector('#person-pop [data-view-terms]')`, 'Ada\'s card, with the + of what its view draws');
+      await page.run(`__card.contentDocument.querySelector('#person-pop [data-view-terms]').click()`);
+      await page.until(`document.getElementById('terms-pick')?.open`, 'the same popup, over the whole page and not inside the card');
+      await page.run(box('input[data-term="hasFavoriteColor"]') + '.click()');
+      await page.run(box('.tp-cancel') + '.click()');
+      await page.until(`!document.getElementById('terms-pick')`, 'Cancel');
+      assert.ok(!(await worldOf(app)).properties.some((p) => p.PropertyId === 'hasFavoriteColor'), 'Cancel changes nothing');
+      await page.run(`__card.contentDocument.querySelector('#person-pop [data-view-terms]').click()`);
+      await page.until(`document.getElementById('terms-pick')?.open`, 'open again');
+      for (const id of ['hasFavoriteColor', 'Juggles']) await page.run(box(`input[data-term="${id}"]`) + '.click()');
+      await page.run(box('.tp-ok') + '.click()');
+      await page.until(`!document.getElementById('terms-pick') && __card.contentDocument.querySelector('#person-pop input[data-value="hasFavoriteColor"]') && __card.contentDocument.querySelector('#person-pop input[data-value="isJuggler"]')`, 'both are boxes on the card, which is still open');
+      assert.deepEqual(await page.errors(), []);
     } finally { await page.close(); }
-    // a card beside the Street: its + lists the kinds of fact the Street draws, the ones the world has and the ones it can take in
-    const card = await openPage(`http://127.0.0.1:${port}/street/?backend=typescript`, { timeoutMs: 60000 });
-    try {
-      await card.until(`window.card && document.getElementById('street-gear')`, 'the street');
-      await card.run(`window.card.show(${JSON.stringify(ada)}, document.getElementById('street-gear')); window.__card = document.querySelector('#card-pop iframe'); true`);
-      await card.until(`__card.contentDocument?.querySelector('#person-pop')?.open`, 'Ada\'s card');
-      await card.until(`__card.contentDocument.querySelector('#person-pop [data-view-terms]')`, 'the card has the + of what its view draws');
-      await card.run(`(() => { const d = __card.contentDocument; d.querySelector('#person-pop [data-view-terms]').click(); })()`);
-      await card.until(`__card.contentDocument.querySelector('#person-pop [data-term="Juggles"].in') && __card.contentDocument.querySelector('#person-pop [data-bring="hasFavoriteColor"]')`, 'it lists the juggler the world has and the favourite colour it can take in');
-      await card.run(`__card.contentDocument.querySelector('#person-pop [data-bring="hasFavoriteColor"]').click()`);
-      await card.until(`__card.contentDocument.querySelector('#person-pop [data-term="hasFavoriteColor"].in') && __card.contentDocument.querySelector('#person-pop input[data-value="hasFavoriteColor"]')`, 'taken in from the card, it is a box on the card to state');
-    } finally { await card.close(); }
+  } finally { app.stop(); }
+});
+
+test('All, for every view the platform ships: a world started from scratch takes the whole set in at once and is computed', { timeout: 10 * 60 * 1000 }, async () => {
+  const hubPath = scratchHub(), port = 44909;
+  const app = await startApp({ port, engine: 'typescript', env: { RULEBOOK_PATH: hubPath } });
+  const ws = new Workspace(committedHub()), views = visualizers(ws, WORLDS).filter((v) => termsOf(v).length).map((v) => v.id);
+  const trouble = [];
+  try {
+    assert.ok(views.length >= 12, `views with terms: ${views.join(', ')}`);
+    for (const id of views) {
+      await change(app, { op: 'view', id, on: true });
+      const { here, views: now } = await app.api('GET', `/api/world/terms?view=${id}`);
+      assert.equal(here, id);
+      const all = now.find((v) => v.id === id).terms.filter((t) => t.state === 'absent' || t.state === 'off').map((t) => t.id);
+      try {
+        await change(app, { op: 'bring', terms: all });
+        const left = (await app.api('GET', `/api/world/terms?view=${id}`)).views.find((v) => v.id === id).terms.filter((t) => t.state !== 'in' && t.state !== 'undefined').map((t) => t.id);
+        if (left.length) trouble.push(`${id}: still not in the world: ${left.join(', ')}`);
+        await app.api('POST', '/api/world-admin/undo');
+      } catch (e) { trouble.push(`${id}: ${e.message.slice(0, 300)}`); }
+      await app.api('POST', '/api/world-admin/undo');         // (the view itself)
+    }
+    assert.deepEqual(trouble, []);
   } finally { app.stop(); }
 });

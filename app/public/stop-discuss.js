@@ -42,6 +42,8 @@
   // A message is a job on the server (POST /api/discuss answers its id at once): the page asks how it is going every second and shows each change as
   // it is made, so a long ask is seen working (owner, 2026-12-31: three dots for minutes). The id is kept with the conversation, so the page opened
   // again while it runs goes on watching it.
+  // The view the reader is in front of, as the page's address says it (/worlds/<world>/v<n>/<view>): the conversation is told what that view can draw.
+  const viewInFront = () => { try { return /^\/worlds\/[^/]+\/v\d+\/([A-Za-z0-9]+)/.exec(window.top.location.pathname)?.[1] ?? null; } catch { return null; } };
   let talk = null;            // how the message being answered is going: { running, checking, steps, reply, actions, error }
   const asking = () => `${KEPT}.asking`;
   const call = async (method, url, body) => {
@@ -85,7 +87,7 @@
     busy = true; save(); draw(); H.say('');
     let id;
     try {
-      ({ id } = await call('POST', '/api/discuss', { messages: turns.map(({ role, content }) => ({ role, content })) }));
+      ({ id } = await call('POST', '/api/discuss', { view: viewInFront(), messages: turns.map(({ role, content }) => ({ role, content })) }));
       try { localStorage.setItem(asking(), id); } catch { /* not kept */ }
     } catch (e) {
       console.error(e);

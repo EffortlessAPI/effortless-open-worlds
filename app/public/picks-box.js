@@ -9,7 +9,7 @@
 // WorldTools.pickOps says them, or "draw me again"), and the page sends them its own way.
 //   const box = PicksBox.make({ tools: WorldTools, words: (key, values) => '...', wordsOr: (key, fallback) => '...' });
 //   el.innerHTML = box.html(view);                                    (the world's answer, GET /api/world)
-//   const asked = box.click(view, event.target);                       null | { redraw: true } | { ops, also, ids, on } | { bring: true, ops, ids: [], on, also }
+//   const asked = box.click(view, event.target);                       null | { redraw: true } | { ops, also, ids, on } | { terms: true } (open the popup of terms, TermsPick)
 // `redraw`: what the page does to draw the box again (the box asks for it when the list of what the views can draw has come).
 // Its looks are picks-box.css beside this file (loaded by `make`).
 (function (root, factory) { if (typeof module === 'object' && module.exports) module.exports = factory(); else root.PicksBox = factory(); })(this, function () {
@@ -27,15 +27,14 @@
   }
 
   // What the world's views can draw and the world does not have (owner, 2026-12-31: "an add more - and have it show those extra items to 'turn them on' and
-  // basically define them in the ontology"): under the picks, a line for each view with the terms its widgets state in the catalog and this world lacks or
-  // keeps out (GET /api/world/terms). A press on one asks for { op: 'bring', terms: [id] }: the platform adds it to the world with what it needs. The box
-  // asks for the list itself, once for each state of the world it is drawn for, and then asks the page to draw it again (`redraw`).
+  // basically define them in the ontology"): under the picks, one button with how many there are, which opens the popup that picks among them
+  // (terms-pick.js; owner, 2027-01-01, of a pill for each, pressed one at a time: "pretty clumsy"). The box asks for the list itself (GET /api/world/terms),
+  // once for each state of the world it is drawn for, and then asks the page to draw it again (`redraw`).
   const askTerms = () => fetch('/api/world/terms').then(async (r) => { const j = await r.json().catch(() => null); if (!r.ok) throw new Error(j?.error ?? `GET /api/world/terms: ${r.status}`); return j; });
 
   function make({ tools, words, wordsOr, redraw = () => {}, ask = askTerms }) {
     style();
     let last = null, terms = null, termsAt = null, asking = false;
-    const openViews = new Set();
     const stamp = (view) => `${view.boot}/${view.rowsAt}`;
     function wantTerms(view) {
       if (asking || termsAt === stamp(view)) return;
@@ -43,17 +42,10 @@
       const at = stamp(view);
       ask().then((t) => { terms = t; }, (e) => { console.error(e); terms = null; }).finally(() => { termsAt = at; asking = false; redraw(); });
     }
-    const more = () => {
-      const seen = new Set();                                      // (a term two views draw is offered once, under the first)
-      return (terms?.views ?? []).map((v) => ({ id: v.id, label: v.label, terms: v.terms.filter((t) => (t.state === 'absent' || t.state === 'off') && !seen.has(t.id) && seen.add(t.id)) })).filter((v) => v.terms.length);
-    };
     function moreHtml() {
-      const views = more();
-      if (!views.length) return '';
-      const title = (t) => [t.state === 'absent' ? words('terms-bring-title', { label: t.label, from: t.from }) : words('terms-switch-title', { label: t.label }), t.about, t.brings.length ? words('terms-bring-with', { what: t.brings.map((b) => b.label).join(', ') }) : ''].filter(Boolean).join(' ');
-      const chip = (t) => `<button type="button" class="pm pm-${esc(t.kind)}" data-bring="${esc(t.id)}" title="${esc(title(t))}"><i>+</i>${esc(t.label)}</button>`;
-      return `<div class="pk-group pk-more"><b class="pk-name" title="${esc(words('terms-more-about'))}">${esc(words('terms-more-title'))}</b>` +
-        views.map((v) => `<details class="pk-more-view" data-more-view="${esc(v.id)}"${openViews.has(v.id) || views.length === 1 ? ' open' : ''}><summary>${esc(words('terms-more-view', { view: v.label, count: v.terms.length }))}</summary><div class="pk-row pk-row-more">${v.terms.map(chip).join('')}</div></details>`).join('') + '</div>';
+      const offered = new Set((terms?.views ?? []).flatMap((v) => v.terms.filter((t) => t.state === 'absent' || t.state === 'off').map((t) => t.id)));
+      if (!offered.size) return '';
+      return `<div class="pk-group pk-more"><button type="button" class="pk-more-open" data-more-terms title="${esc(words('terms-more-about'))}"><i>+</i>${esc(words('terms-open', { count: offered.size }))}</button></div>`;
     }
     // What a pick's hover says: by what it is held, what it is, what it needs.
     const about = (p) => {
@@ -78,10 +70,7 @@
     }
     // A press in the box: the mode (draw again), a pick (its changes, with what it needs), All or None (every kind of fact and class, in one change).
     function click(view, target) {
-      const view1 = target.closest?.('details[data-more-view] > summary');
-      if (view1) { const id = view1.parentElement.dataset.moreView; if (view1.parentElement.open) openViews.delete(id); else openViews.add(id); return null; }     // (the line opens by itself; which are open is kept for the next drawing)
-      const bring = target.closest?.('[data-bring]');
-      if (bring) { bring.disabled = true; return { bring: true, ids: [], on: true, ops: [{ op: 'bring', terms: [bring.dataset.bring] }], also: [] }; }
+      if (target.closest?.('[data-more-terms]')) return { terms: true };
       const m = target.closest?.('[data-picks-mode]');
       if (m) { setMode(m.dataset.picksMode); return { redraw: true }; }
       const pk = target.closest?.('input[data-pick]');

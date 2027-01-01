@@ -1,0 +1,36 @@
+/* The popup that picks which of the things a view can draw a world has (terms-pick.js), drawn over the whole page whatever page opened it. */
+#terms-pick { width: min(860px, calc(100vw - 32px)); max-height: min(760px, calc(100vh - 32px)); padding: 0; border: 0; border-radius: 16px; background: #fff; color: #1c2a3a; font: 14px/1.4 Figtree, system-ui, sans-serif; box-shadow: 0 24px 70px rgba(20, 25, 60, 0.35); flex-direction: column; overflow: hidden; margin: auto; }
+#terms-pick[open] { display: flex; }
+#terms-pick::backdrop { background: rgba(20, 25, 60, 0.45); }
+#terms-pick button { font: inherit; cursor: pointer; }
+#terms-pick button:disabled { cursor: default; opacity: 0.55; }
+#terms-pick header { padding: 18px 22px 10px; }
+#terms-pick h2 { margin: 0 0 4px; font-size: 20px; line-height: 1.25; }
+#terms-pick header p { margin: 0; color: #5a6877; }
+#terms-pick .tp-views { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 22px 10px; }
+#terms-pick .tp-views:empty { display: none; }
+#terms-pick .tp-views button { padding: 5px 12px; border: 1px solid #c9d3dc; border-radius: 999px; background: #fff; color: #33475b; }
+#terms-pick .tp-views button[aria-selected="true"] { border-color: #3b2fb8; background: #3b2fb8; color: #fff; }
+#terms-pick .tp-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 22px; border-top: 1px solid #e3e9ee; border-bottom: 1px solid #e3e9ee; }
+#terms-pick .tp-bar span { display: inline-flex; gap: 6px; }
+#terms-pick .tp-find { flex: 1; min-width: 140px; max-width: 320px; padding: 7px 12px; border: 1px solid #c9d3dc; border-radius: 999px; background: #fff; color: inherit; font: inherit; }
+#terms-pick .tp-bar button { padding: 5px 14px; border: 1px solid #c9d3dc; border-radius: 999px; background: #fff; color: #33475b; }
+#terms-pick .tp-list { flex: 1; min-height: 120px; overflow: auto; padding: 4px 22px 14px; }
+#terms-pick h3 { margin: 14px 0 6px; font-size: 13px; color: #5a6877; }
+#terms-pick section > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; }
+#terms-pick .tp-term { display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border: 1px solid #dbe3ea; border-radius: 10px; cursor: pointer; }
+#terms-pick .tp-term:hover { border-color: #8d86dd; }
+#terms-pick .tp-term.on { border-color: #3b2fb8; background: #f3f2fd; }
+#terms-pick .tp-term.in { border-color: #dbe3ea; background: #f6f8fa; color: #5a6877; cursor: default; }
+#terms-pick .tp-term input { width: 16px; height: 16px; margin: 2px 0 0; accent-color: #3b2fb8; flex: none; }
+#terms-pick .tp-term span { min-width: 0; display: flex; flex-direction: column; }
+#terms-pick .tp-term b { font-weight: 600; }
+#terms-pick .tp-term small { color: #5a6877; font-size: 12px; }
+#terms-pick .tp-term i { color: #3b2fb8; font-size: 12px; font-style: normal; }
+#terms-pick .tp-term.in i { color: #5a6877; }
+#terms-pick .tp-trouble { margin: 0; padding: 8px 22px; color: #b42318; background: #fdf1ef; }
+#terms-pick .tp-trouble:empty { display: none; }
+#terms-pick footer { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 22px 16px; border-top: 1px solid #e3e9ee; }
+#terms-pick footer button { padding: 9px 18px; border: 1px solid #c9d3dc; border-radius: 999px; background: #fff; color: #33475b; }
+#terms-pick footer .tp-ok { border-color: #3b2fb8; background: #3b2fb8; color: #fff; font-weight: 600; }
+@media (max-width: 520px) { #terms-pick header, #terms-pick .tp-bar, #terms-pick .tp-list, #terms-pick footer { padding-left: 14px; padding-right: 14px; } #terms-pick .tp-views { padding-left: 14px; padding-right: 14px; } }

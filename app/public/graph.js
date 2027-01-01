@@ -1416,6 +1416,7 @@
     // A press in the gear's picks (a pick, All, None, Simple or Advanced): what the shared box asks for, sent as one change (with what each pick needs).
     const asked = BARRED && t.closest('#props-pop .ss-picks') ? Picks.click(V, t) : null;
     if (asked?.redraw) { renderProps(); return null; }
+    if (asked?.terms) { pickTerms(); return null; }
     if (asked) return asked.ops.length ? edit(asked.ops).then(() => { if (asked.also?.length && asked.ids.length === 1) say(T(asked.on ? 'world-also-on' : 'world-also-off', { rules: asked.also.join(', '), what: pickLabel(fromTool(asked.ids[0])) })); }) : (renderProps(), null);
     if (bigNum) return edit([setWorld({ [bigNum.dataset.setting]: Number(bigNum.dataset.value) })]);
     if (!pop || !WORLD) return null;
@@ -1452,10 +1453,9 @@
     return `<button type="button" class="fact-plus" data-link-plus="${esc(pattern)}" title="${esc(T('link-plus-title', { wording }))}" aria-label="${esc(T('link-plus-title', { wording }))}">+</button>`;
   }
   // What the view a card stands beside can draw (owner, 2026-12-31: "the UI (when adding or changing data on a card) needs to be able to click + and then see a
-  // list of all of the different kinds of facts that specific visualizer can handle"): a + at the end of the card's State a fact row, which lists the terms the view's widgets state in the
-  // catalog (GET /api/world/terms, asked with the address of the page the card is in, so the Street's card lists the Street's). One the world has is marked so;
-  // one it lacks or keeps out is a press away: { op: 'bring', terms: [id] } adds it to the world with what it needs, and the card then has its line to state.
-  // A card that stands beside no view with terms of its own (the Graph's) lists every view's.
+  // list of all of the different kinds of facts that specific visualizer can handle"): a + on the card's State a fact line opens the popup that picks among them
+  // (terms-pick.js, the gear's too), asked with the address of the page the card is in, so the Street's card shows the Street's first. What is ticked there is
+  // taken into the world as one change, and the card then has a line to state each. The + is there while a view of the world draws terms of its own.
   let VIEW_TERMS = null, viewTermsAt = null, viewTermsAsked = false;
   const pageAround = () => { try { return (window.parent !== window ? window.parent : window).location.pathname; } catch { return location.pathname; } };
   function wantViewTerms() {
@@ -1465,21 +1465,22 @@
     api('GET', `/api/world/terms?page=${encodeURIComponent(pageAround())}`).then((t) => { VIEW_TERMS = t; }, (e) => { console.error(e); VIEW_TERMS = null; })
       .finally(() => { viewTermsAt = at; viewTermsAsked = false; fillPop(); });
   }
-  function viewTerms(id) {
+  function viewTermsPlus() {
     wantViewTerms();
     const views = (VIEW_TERMS?.views ?? []).filter((v) => v.terms.length && (!VIEW_TERMS.here || v.id === VIEW_TERMS.here));
-    if (!views.length) return { plus: '', list: '' };
-    const key = `${id}|view-terms`;
-    const chip = (t) => (t.state === 'in' ? `<span class="chip vt in" data-term="${esc(t.id)}" title="${esc([T('terms-in-title', { label: t.label }), t.about].filter(Boolean).join(' '))}">${esc(t.label)}</span>`
-      : t.state === 'undefined' ? ''
-        : `<button type="button" class="chip vt" data-term="${esc(t.id)}" data-bring="${esc(t.id)}" data-for="${esc(id)}" title="${esc([t.state === 'absent' ? T('terms-bring-title', { label: t.label, from: t.from }) : T('terms-switch-title', { label: t.label }), t.about, t.brings.length ? T('terms-bring-with', { what: t.brings.map((b) => b.label).join(', ') }) : ''].filter(Boolean).join(' '))}">+ ${esc(t.label)}</button>`);
-    const list = (v) => `${views.length > 1 ? `<h4>${esc(v.label)}</h4>` : ''}<div class="vt-list">${v.terms.map(chip).join('')}</div>`;
-    const title = views.length === 1 ? T('terms-card-title', { view: views[0].label }) : T('terms-card-all'), open = openMore.has(key);
-    // (a + on the State a fact line, so a card is no taller for it, and never a button of the form, which states on entry; the list is drawn only while it is open: a card's words are what is said of
-    // its individual, and a list that is shut says nothing of anybody)
-    return { plus: `<button type="button" class="vt-open" data-view-terms="${esc(key)}" aria-expanded="${open}" title="${esc(title)}" aria-label="${esc(title)}">+</button>`,
-      list: open ? `<div class="view-terms"><b>${esc(title)}</b>${views.map(list).join('')}</div>` : '' };
+    if (!views.length) return '';
+    const title = views.length === 1 ? T('terms-card-title', { view: views[0].label }) : T('terms-card-all');
+    // (on the State a fact line, so a card is no taller for it, and never a button of the form, which states on entry)
+    return `<button type="button" class="vt-open" data-view-terms title="${esc(title)}" aria-label="${esc(title)}">+</button>`;
   }
+  // Terms picked in the popup, taken into the world as one change; what the world refuses is thrown, for the popup to say.
+  async function bringTerms(ids) {
+    const r = await api('POST', '/api/world/edit', { ops: [{ op: 'bring', terms: ids }] });
+    if (takes(r.view)) render();
+    await H.refresh();
+    if (WORLD) await loadVersions();
+  }
+  const pickTerms = (done) => window.TermsPick.open({ words: T, page: pageAround(), bring: bringTerms, done }).catch((e) => { console.error(e); say(e.message, true); });
   // One individual's card: the name, what they are, each fact about them with its x, the values they say, and a form to state one more.
   function card(row) {
     const id = row.id, isA = typeProperty();
@@ -1564,7 +1565,6 @@
     const farFacts = farGroups.length ? `<details class="kinds-more" data-more="${esc(farKey)}"${openMore.has(farKey) ? ' open' : ''}><summary>${esc(T('another-kind-of-fact'))}</summary>${farGroups.map(([name, lines]) => section(name, lines)).join('')}</details>` : '';
 
     const clashes = clashesOf(id).map((c) => `<p class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</p>`).join('');
-    const canDraw = viewTerms(id);
     const choices = [...linkKinds(), ...kind('value').filter((p) => isDefined(p.Property) && !p.formula)].map((p) => `<option value="${esc(p.FactPatternId)}">${esc(p.Wording)}</option>`).join('');
     return `<article class="person card${id === selected ? ' sel' : ''}${clashes ? ' clash' : ''}" data-id="${esc(id)}" data-light="who:${esc(id)}">
       <div class="person-top">
@@ -1577,13 +1577,12 @@
       ${clashes}
       ${facts}${farFacts}
       <details class="person-more" data-more="${esc(id)}"${openMore.has(id) ? ' open' : ''}>
-        <summary>${esc(T('add-fact-title'))}${canDraw.plus}</summary>
+        <summary>${esc(T('add-fact-title'))}${viewTermsPlus()}</summary>
         <form class="composer" data-add>
           <select aria-label="${esc(T('add-fact-what'))}">${choices}</select>
           <input type="text" list="names" enterkeyhint="done" placeholder="${esc(T('add-fact-placeholder'))}" aria-label="${esc(T('add-fact-placeholder'))}" title="${esc(T('add-fact-button'))}">
         </form>
         <datalist id="names">${nameOptions([id])}</datalist>
-        ${canDraw.list}
         <div class="chips">
           <details class="chip-pop" data-chip="${esc(id)}|portrait"${openChips.has(`${id}|portrait`) ? ' open' : ''}>
             <summary title="${esc(T('portrait-title'))}">${row.image ? `<img src="${esc(row.image)}" alt="">` : '<span class="chip-blank"></span>'}<span>${esc(T('portrait-title'))}</span></summary>
@@ -1793,10 +1792,9 @@
     if (personCard && d.class && d.on !== undefined) return edit([{ op: d.on === '1' ? 'state' : 'unstate', subject: personCard.dataset.id, property: typeProperty().PropertyId, object: d.class }]);
     if (d.unstate) { const f = F.facts.find((x) => x.id === d.unstate && x.state === 'stated'); return f ? edit([unstateOp(f.s, f.p.Property, f.o)]) : null; }
     if (d.unstateSaid) { const op = saidOps.get(d.unstateSaid); return op ? edit([op]) : null; }
-    // (the + on the State a fact line: the list of what the card's view can draw, under the form, which it opens with it; the line itself is not folded by the press)
-    if (personCard && d.viewTerms) { e.preventDefault(); if (openMore.has(d.viewTerms)) openMore.delete(d.viewTerms); else { openMore.add(d.viewTerms); openMore.add(personCard.dataset.id); } fillPop(); return null; }
-    // (a term the card's view can draw, taken into the world from the card: the fold of kinds of fact is opened, where its line to state stands)
-    if (personCard && d.bring) { b.disabled = true; openMore.add(`${personCard.dataset.id}|kinds`); openMore.add(`${personCard.dataset.id}|view-terms`); openMore.add(personCard.dataset.id); return edit([{ op: 'bring', terms: [d.bring] }]); }
+    // (the + on the State a fact line: the popup of what the card's view can draw; the line itself is not folded by the press. What is taken in opens the card's
+    // fold of other kinds of fact, where its line to state stands)
+    if (personCard && d.viewTerms !== undefined) { e.preventDefault(); const who = personCard.dataset.id; pickTerms(() => { openMore.add(`${who}|kinds`); fillPop(); }); return null; }
     if (personCard && d.linkPlus) { window.FactPop.open({ anchor: b, view: V, words: T, edit, subject: personCard.dataset.id, property: patternById(d.linkPlus).Property }); return null; }
     if (d.statedPlus !== undefined) { window.FactPop.open({ anchor: b, view: V, words: T, edit, subject: selected && person(selected) ? selected : null }); return null; }
     if (personCard && d.portraitPick !== undefined) return edit([{ op: 'portrait', id: personCard.dataset.id, portrait: d.portraitPick || null }]);

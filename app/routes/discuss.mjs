@@ -3,7 +3,7 @@ import { createDiscuss, askModel } from '../lib/discuss.mjs';
 import { AS_WORLD, WORLD } from '../core/env.mjs';
 import { ws, edits, explainer, engineOf } from '../core/rows.mjs';
 import { route, write, worldNow } from '../core/state.mjs';
-import { changeWorld, railOf } from './world.mjs';
+import { changeWorld, railOf, termsNow } from './world.mjs';
 import { editStep } from './admin.mjs';
 
 // ------------------------------------------------------------------ the conversation
@@ -52,6 +52,19 @@ const discuss = createDiscuss({
         }
         return refused;
       },
+      // What the world's views can draw, and the one the reader is in front of (the page says which with each message: `view`); owner, 2027-01-01: "The
+      // discuss tab needs to be able to see all of the predicates that the current visualizer supports, so that it can build, change/update the current
+      // ontology". The same answer the popup of terms is drawn from (GET /api/world/terms).
+      async viewTerms() {
+        const { views, here } = await termsNow({ view: req.body?.view ?? null });
+        return JSON.stringify({ reader_is_in_front_of: here, views: views.filter((v) => v.terms.length).sort((a, b) => (b.id === here) - (a.id === here)).map((v) => ({ view: v.id, name: v.label,
+          terms: v.terms.filter((t) => t.state !== 'undefined').map((t) => ({ id: t.id, name: t.label, is: { class: 'a kind of thing', defined: 'a class the world works out', link: 'a link', value: 'a value' }[t.kind],
+            ...(t.of ? { said_of: t.of } : {}), ...(t.to ? { to: t.to } : {}), ...(t.formula ? { worked_out: true } : {}), ...(t.about ? { says: t.about } : {}), in_this_world: t.state })) })) });
+      },
+      bringTerms: ({ terms }) => write(async () => {
+        const { brought } = await changeWorld(req, [{ op: 'bring', terms }]);
+        return `In this world now: ${brought.terms.join(', ')}${brought.added > brought.terms.length ? ` (${brought.added} terms added, with what they need)` : ''}`;
+      }),
       // One of the ontology's own tables: what it is, its fields with what each means (the rulebook's own descriptions), and its rows.
       readTable: ({ table }) => { const name = railOf(table), t = ws.table(name); return JSON.stringify({ table: name, says: t.description, key: t.key,
         fields: t.fields.filter((f) => f.stored).map((f) => ({ name: f.name, holds: f.relatedTo ? `the ${ws.table(f.relatedTo).key} of a row of ${f.relatedTo}` : f.datatype, says: f.description })), rows: rowsOf(name) }); },
