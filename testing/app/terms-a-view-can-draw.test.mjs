@@ -53,6 +53,25 @@ test('every term a visualizer names is defined by something the platform ships, 
   assert.deepEqual([juggles.kind, juggles.from, juggles.parts.properties.map((p) => p.id), juggles.parts.classes.map((c) => c.id)], ['defined', 'the Town taxonomy', ['isJuggler'], ['Person']]);
 });
 
+// Owner, 2026-12-31: "Why doesn't car ownership show up in the garage world?" The Garage draws a customer, a vehicle and the line "owns" between them (its links on
+// hover), and its widgets named the first two and not the third, so a world that took the Garage's terms in was offered no way to say whose car it is.
+test('a kind of link a built-in world states between two classes its view draws is a term of that view', () => {
+  const ws = new Workspace(committedHub()), builtIns = builtInWorlds(ws, WORLDS), missing = [];
+  for (const v of visualizers(ws, WORLDS)) {
+    const terms = new Set(termsOf(v).map((t) => t.id));
+    for (const t of builtIns.filter((b) => !b.isRandom)) {
+      const file = t.read();
+      if (!terms.size || !(file.views ?? []).includes(v.id)) continue;
+      const stated = new Set((file.facts ?? []).map((f) => f[1]));
+      for (const p of file.properties ?? []) {
+        const ends = [p.domain, p.range].filter(Boolean);
+        if (p.kind === 'link' && stated.has(p.id) && ends.length && ends.every((c) => terms.has(c)) && !terms.has(p.id)) missing.push(`${v.id}: ${p.id} (${t.id})`);
+      }
+    }
+  }
+  assert.deepEqual(missing, []);
+});
+
 test('a world started from scratch takes in a juggler and a big school for its street, and each engine works them out', { timeout: 20 * 60 * 1000 }, async () => {
   const hubPath = scratchHub(), port = 44904;
   const app = await startApp({ port, env: { RULEBOOK_PATH: hubPath } });

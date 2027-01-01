@@ -551,3 +551,11 @@ once; a newly drawn person comes in from the right of the green; a ride that end
 the carousel's front by the exit, within 2 world seconds) before its riders step off, and rests there up to 5 world seconds for a rider
 beside them whose own ride ends next (Max, a check after his mother, steps off the same car). A stopped clock stops that too. Tests: `fair-with-a-parent` (three engines),
 `fair-ride-brings-riders-home` (browser), `fair-purchase-is-seen` (Gran).
+
+## The turn that is drawn is the one that has begun (2026-12-31)
+
+Owner, of a fair he built in a Hello World, saved as v2 and opened again: "Why can't I see the time left on the ferris wheel?", "Why is ben not on the ride
+either?" The world said Ben was riding Ferry with six seconds left, and the picture had him on the green. He had two turns: one that joined at 12:03:12, and,
+made after the save, one that joined at 12:00:09, since a world that is opened starts its clock again at the world's own time. The Fair draws one turn of a
+person and took the last by its joining time, which was three minutes ahead of the clock. It now takes the last that has joined by the world's now
+(`plan.js`). The older turn still begins when the clock reaches it. Test: `fair-draws-the-turn-under-way`.

@@ -51,6 +51,7 @@ test('the World panel\'s header does not cover what is scrolled to the top of it
     // a saved version puts a message in the header; it is that message that covered the row scrolled under it
     await page.run(`(() => { const n = document.getElementById('world-save-name'); n.value = 'a name'; n.dispatchEvent(new Event('input')); document.getElementById('world-save').click(); })()`);
     await page.until(`(document.getElementById('message')?.textContent || '').trim().length > 0`, 'the message after Save');
+    await page.run(`document.querySelector('#world-pop [data-sec-tab="rules"]').click()`);          // (the picks are a tab of the panel since 2026-12-31)
     const hits = await page.run(`(() => [...document.querySelectorAll('#world-pop [data-rule], #world-pop [data-define]')].slice(0, 6).map((el) => { const li = el.closest('li') || el;
       li.scrollIntoView({ block: 'start' }); const r = li.getBoundingClientRect(); const hit = document.elementFromPoint(r.left + 6, r.top + r.height / 2); return !!hit && li.contains(hit); }))()`);
     assert.ok(hits.length > 0 && hits.every(Boolean), `each pick scrolled to the top is what a click lands on (${hits})`);

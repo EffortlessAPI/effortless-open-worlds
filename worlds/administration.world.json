@@ -2725,6 +2725,11 @@
     ],
     [
       "WaitingRoom",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#owns"
+    ],
+    [
+      "WaitingRoom",
       "binds",
       "customer=Customer"
     ],
@@ -3877,6 +3882,16 @@
       "Midway",
       "supportsTerm",
       "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Fairground"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasAttraction"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasCustomer"
     ],
     [
       "Midway",

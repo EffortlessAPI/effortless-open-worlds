@@ -249,3 +249,7 @@ date holds.
   namespace, with no `VocabularyLinks` row back to the term it came from.
 
 Test: `testing/app/terms-a-view-can-draw.test.mjs` (44904-44906).
+
+Later the same day the owner asked "Why doesn't car ownership show up in the garage world?": the Garage's widgets named the customer and the vehicle and not
+"owns", the line between them. Named now (`WaitingRoom`), with the Fair's "has attraction" and "has customer" (`Midway`), and the test holds every view to it: a kind
+of link that a built-in world states between two classes its view draws is a term of that view.

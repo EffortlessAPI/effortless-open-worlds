@@ -212,3 +212,10 @@
   machine was short of memory, and the app answered nothing for hours. The document goes over
   as a file now and the call ends after 30 s with an error. Any new call of this kind gets
   both.
+
+## The panel under the version button shows one part at a time (2026-12-31)
+
+Owner, of Pick rules, Avatars and Versions one under the other: "They are very different things ... If we click versions it needs to go to the versions." Three
+tabs now stand at the panel's top, the versions first, and the version button opens it on the versions every time. The rows "Start again from" (The full world,
+The basic world, Empty world) are gone from it, and so are the picks' hover words about them: a world is started from a template at home. The route
+`POST /api/world/reset/:id` and its `Scenarios` rows are used by tests alone. Test: `world-panel-one-part`.

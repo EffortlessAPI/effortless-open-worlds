@@ -88,7 +88,12 @@ export function fairPlan(view, bindings) {
   for (const t of turns) if (person.has(t.of)) person.get(t.of).turns.push(t);
   // (a person's turns in the order they joined: the time is the world's, compared as an instant; the one drawn is the last)
   const when = (t) => { const ms = Date.parse(String(t.joined ?? '').replace(' ', 'T')); return Number.isFinite(ms) ? ms : -1; };
-  for (const p of people) { p.turns.sort((a, b) => when(a) - when(b) || a.id.localeCompare(b.id)); p.turn = p.turns[p.turns.length - 1] ?? null; }
+  // (the last that has JOINED by the world's clock: a turn that joins later than now is nobody's turn yet. A world saved and opened again starts its clock at
+  // the world's own time, so a turn made before the save can stand minutes ahead of one made after it, and drawn in its place it took the rider off a ride the
+  // world says they are on: owner, 2026-12-31, "Why is ben not on the ride either?". With no clock to read, or no turn begun, it is the last, as before.)
+  const nowMs = Date.parse(String(view.clock?.now ?? '').replace(' ', 'T'));
+  const begun = (t) => !Number.isFinite(nowMs) || when(t) <= nowMs;
+  for (const p of people) { p.turns.sort((a, b) => when(a) - when(b) || a.id.localeCompare(b.id)); p.turn = p.turns.filter(begun).pop() ?? p.turns[p.turns.length - 1] ?? null; }
   for (const v of vendors) v.customers = people.filter((p) => objects(T.boughtFrom, p.id).includes(v.id)).map((p) => p.id);
 
   // Where the turn puts its rider. (The plan orders, for drawing; the stage and every number are the world's.)

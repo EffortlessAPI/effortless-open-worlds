@@ -781,7 +781,7 @@
       const effects = effectsOf(p);
       // Its hover: what the rule does, and (beside a stop) the relationships it touches.
       const touches = PANEL ? governedBy(p).map((d) => d.label) : [];
-      const hover = `${p.description}${touches.length ? ` · ${T('world-reads', { what: touches.join(', ') })}` : ''}${templateLine('rule', p.Property)}`;
+      const hover = `${p.description}${touches.length ? ` · ${T('world-reads', { what: touches.join(', ') })}` : ''}`;
       return `<li data-light="rule:${esc(p.Property)}"><label class="row" title="${esc(PANEL ? hover : p.description)}"><input type="checkbox" data-rule="${esc(p.Property)}" ${p.on ? 'checked' : ''}>` +
         `<span><span class="rule-name">${esc(p.Wording)}</span><span class="rule-desc">${esc(p.description)}</span>` +
         `<span class="effects" aria-label="${esc(T('rule-effects', { rule: p.Wording }))}">${effects}</span></span></label></li>`;
@@ -896,7 +896,7 @@
   // template), the avatars (click one to add that person) and the picks (the classes the world works out, the rules, the relationships and
   // values a fact can be stated with). Every pick is a row of the rulebook, read here, never a list in code; every chip's hover is its
   // definition, built from the rows that define it (the axioms of a relationship as the world's tables state them, a class's definition).
-  let versionsView = null, resets = null, worldOpen = new Set(JSON.parse(localStorage.getItem('worlds.world.open') || '["rules","avatars","versions"]'));
+  let versionsView = null;
   // What a relationship or a value is in the ontology: the Schema row of its table in the world's tables (named for it, or naming it as its
   // inverse), or of its column. The axioms are that row's columns, in the platform's own words (InverseLabel, IsSymmetric, ChainOf...).
   const AXIOMS = ['IsSymmetric', 'IsTransitive', 'IsIrreflexive', 'IsAsymmetric', 'InverseLabel', 'SubPropertyOf', 'DisjointWith', 'ChainOf', 'DomainClass', 'RangeClass'];
@@ -947,7 +947,7 @@
   }
   // What a relationship needs, from rows: the rules whose axiom is set on the relationship's row and that are required (Inverse for a child
   // link, Symmetric for a friend link). A rule that only enriches is not needed.
-  let ruleChipOf = null, ruleEffectsOf = null, resetsCache = null;
+  let ruleChipOf = null, ruleEffectsOf = null;
   // What a link needs, from rows (owner, 2026-12-13: "if we turn on parent of, that does not REQUIRE inverse - but child of does"): a required rule is needed by the link that
   // IS its other end (is child of is the inverse of is parent of: it cannot exist without the Inverse rule), and by a link whose axiom cell is simply true (a friend link,
   // Symmetric) or names a class (attends, Domain and range); the link a cell names as its OTHER end is not needed by it (is parent of works without Inverse).
@@ -957,9 +957,6 @@
   let picksOf = null, picksAre = null;
   const worldPicks = () => { if (picksOf !== V) { picksOf = V; picksAre = Tools.picks(V); } return picksAre; };
   const needsOf = (d) => { const needs = worldPicks().byId.get(d.id)?.needs ?? []; return kind('switch').filter((r) => needs.includes(r.FactPatternId)); };
-  // Which templates a pick is in (the template's own rows, read with the resets): a hover line.
-  const templatesOf = (pickKind, key) => (resetsCache || []).filter((r) => { const row = r.picks.find((x) => x.kind === pickKind && x.pick === key); return row ? row.on : r.picksDefault === true; }).map((r) => r.label);
-  const templateLine = (pickKind, key) => { if (!resetsCache) return ''; const names = templatesOf(pickKind, key); return ` · ${names.length ? T('world-in-templates', { names: names.join(', ') }) : T('world-in-no-template')}`; };
   // ------------------------------------------------------------------------------------------------------------------------------------------
   // The picks are three kinds of thing that LOOK different and are CONNECTED (owner, 2026-12-13: "the RULES and properties and classes are all totally mixed together ...
   // Inverse is a parent of certain property. Symmetry of others. Transitive of others ... Big School and the subclass and its properties"): a LINK (a relationship: a round
@@ -1041,7 +1038,7 @@
     const tag = carriedTag + (missing.length ? `<small class="needs" title="${esc(T('world-needs-title', { rules: missing.map((s) => s.Wording).join(', '), what: d.label }))}">${esc(T('world-needs', { rules: missing.map((s) => s.Wording).join(', ') }))}</small>` : '');
     const badges = rules.map((r) => `<i class="rule-badge${r.on ? ' on' : ''}" data-badge="${esc(r.FactPatternId)}" title="${esc(r.Wording)}">${esc(r.RuleGlyph || '•')}</i>`).join('');
     const held = heldNote(pick);
-    const hover = `${held ? `${held} · ` : ''}${defineProperty(d)}${needed.length ? ` · ${T('world-needs-hover', { rules: needed.map((s) => s.Wording).join(', ') })}` : ''}${templateLine('relationship', d.id)}`;
+    const hover = `${held ? `${held} · ` : ''}${defineProperty(d)}${needed.length ? ` · ${T('world-needs-hover', { rules: needed.map((s) => s.Wording).join(', ') })}` : ''}`;
     return `<li class="link-pill${held ? ' held' : ''}"${heldAttr(pick)} data-pick="${esc(pick)}" data-related="${esc(relatedOf(pick).join(' '))}" data-light="rel:${esc(d.id)}"><label class="row" title="${esc(hover)}"><input type="checkbox" data-define="${esc(d.id)}" ${d.on ? 'checked' : ''}${held ? ' disabled' : ''}><span><span class="rule-name">${esc(d.label)}</span>${badges ? `<span class="badges">${badges}</span>` : ''}${tag}</span></label></li>`;
   }
   // A rule's tab: its switch, its glyph, its name, and the line that names the links it acts on (the effects it has now beside it).
@@ -1049,14 +1046,14 @@
     const pick = p.FactPatternId, sentence = ruleSentence(p), held = heldNote(pick);
     if (ghostOf) return `<li class="rule-tab ghost" data-pick="${esc(pick)}" data-related="${esc(relatedOf(pick).join(' '))}" data-goto="${esc(pick)}" title="${esc(T('pick-ghost', { rule: p.Wording, links: ghostOf.join(', '), group: groupLabel(p.PickGroup) }))}"><span class="glyph">${esc(p.RuleGlyph || '•')}</span><b>${esc(p.Wording)}</b><span class="sentence">${esc(ghostOf.join(', '))}</span></li>`;
     const touches = governedBy(p).map((d) => d.label);
-    const hover = `${held ? `${held} · ` : ''}${p.description}${touches.length ? ` · ${T('world-reads', { what: touches.join(', ') })}` : ''}${templateLine('rule', p.Property)}`;
+    const hover = `${held ? `${held} · ` : ''}${p.description}${touches.length ? ` · ${T('world-reads', { what: touches.join(', ') })}` : ''}`;
     return `<li class="rule-tab${held ? ' held' : ''}"${heldAttr(pick)} data-pick="${esc(pick)}" data-related="${esc(relatedOf(pick).join(' '))}" data-light="rule:${esc(p.Property)}" id="pick-${esc(pick.replace(/\W/g, '-'))}"><label class="row" title="${esc(hover)}"><input type="checkbox" data-rule="${esc(p.Property)}" ${p.on ? 'checked' : ''}${held ? ' disabled' : ''}>` +
       `<span class="glyph">${esc(p.RuleGlyph || '•')}</span><span class="rule-main"><b class="rule-name">${esc(p.Wording)}</b><span class="sentence">${esc(sentence)}</span></span><span class="effects">${ruleEffectsOf ? ruleEffectsOf(p) : ''}</span></label></li>`;
   }
   // A class the world works out: a dashed equation, with the number a class reads (the big-school minimum) kept where it is read.
   function definedChip(p, w) {
     const pick = p.FactPatternId, held = heldNote(pick), some = V.isA.some((m) => m.class === p.ObjectClass);
-    return `<li class="class-eq${held ? ' held' : ''}"${heldAttr(pick)} data-pick="${esc(pick)}" data-related="${esc(relatedOf(pick).join(' '))}" data-light="class:${esc(p.ObjectClass)}" id="pick-${esc(pick.replace(/\W/g, '-'))}"><label class="row" title="${esc((held ? `${held} · ` : '') + defineClass(p) + templateLine('defined', p.SwitchField))}"><input type="checkbox" data-world="${esc(p.SwitchField)}" ${w[p.SwitchField] ? 'checked' : ''}${held ? ' disabled' : ''}>` +
+    return `<li class="class-eq${held ? ' held' : ''}"${heldAttr(pick)} data-pick="${esc(pick)}" data-related="${esc(relatedOf(pick).join(' '))}" data-light="class:${esc(p.ObjectClass)}" id="pick-${esc(pick.replace(/\W/g, '-'))}"><label class="row" title="${esc((held ? `${held} · ` : '') + defineClass(p))}"><input type="checkbox" data-world="${esc(p.SwitchField)}" ${w[p.SwitchField] ? 'checked' : ''}${held ? ' disabled' : ''}>` +
       `<span class="glyph">≡</span><span class="rule-main"><b class="rule-name">${esc(className(p))}</b><span class="sentence">${esc(classFormula(p))}</span></span>${p.row.IsClosedWorld === true ? `<small class="world-only" title="${esc(T('world-defined-world-only-hint'))}">${esc(T('world-defined-world-only'))}</small>` : ''}` +
       `<span class="effects"><span class="effect${some ? ' some' : ''}">${esc(className(p))}</span></span></label></li>`;
   }
@@ -1077,11 +1074,17 @@
   const says = (v) => T('world-says', { people: v.data.people.length, in: H.T(`world-in-${v.data.type}`), facts: v.data.facts, rules: v.rules.on.length, ruleCount: v.rules.count, props: v.rules.properties.length, propCount: v.rules.propertyCount,
     settings: v.rules.settings.map((s) => ` · ${H.T('worlds-setting', s)}`).join('') });
   async function loadVersions() {
-    try { [versionsView, resets] = await Promise.all([api('GET', '/api/versions'), resets ? Promise.resolve({ resets }) : api('GET', '/api/world/resets')]).then(([v, r]) => [v, r.resets]); resetsCache = resets; }
+    try { versionsView = await api('GET', '/api/versions'); }
     catch (e) { console.error(e); say(e.message, true); return; }
     renderWorldPop();
   }
-  const worldSection = (id, title, summary, body, extra = '') => `<details class="world-sec" data-sec="${id}"${worldOpen.has(id) ? ' open' : ''}><summary><b>${esc(title)}</b> <span class="sum">${summary}</span>${extra}</summary><div class="sec-body">${body}</div></details>`;
+  // The panel under the header's version button shows ONE part at a time (owner, 2026-12-31: "These are either 3 separate buttons - or there is a button and the
+  // dropdown picks one of these 3. They are very different things ... If we click versions it needs to go to the versions"): three tabs at its top, the versions
+  // first, and the versions are what it opens on every time the button opens it. Until this date the three stood one under the other, the picks first.
+  const WORLD_TABS = ['versions', 'rules', 'avatars'];
+  let worldTab = 'versions';
+  const worldTabsHtml = (titles) => `<div class="world-tabs" role="tablist">${WORLD_TABS.map((id) => `<button type="button" role="tab" data-sec-tab="${id}" aria-selected="${id === worldTab}"><b>${esc(titles[id].title)}</b> <span class="sum">${titles[id].summary}</span></button>`).join('')}</div>`;
+  const worldSection = (id, body, extra = '') => `<section class="world-sec" data-sec="${id}" role="tabpanel"${id === worldTab ? '' : ' hidden'}>${extra}<div class="sec-body">${body}</div></section>`;
   // The world's one big setting as the numbers 1 to 5 (a value the rules read). Drawn in the World panel and in the graph's relationships pop-up: one markup.
   function settingsHtml() {
     const w = world();
@@ -1107,7 +1110,7 @@
     if (renderWorldPop.told !== label) { renderWorldPop.told = label; parent.postMessage({ type: 'erb-world-label', version: number, unsaved: total, name: vv?.name ?? '', text: T('world-button', { number }), title: T('world-open-title', { number, name: vv?.name ? ` · ${vv.name}` : '' }) }, location.origin); }
     // ① the one big setting (a value the rules read; the street's own input is the same cell)
     const settings = settingsHtml();
-    // ② versions: the unsaved row, the saved versions (each the button), the templates, and the footer
+    // ② versions: the unsaved row, the saved versions (each the button), and the footer
     let versions = '';
     if (vv) {
       const p = vv.pending, locked = p ? ' aria-disabled="true"' : '';
@@ -1121,8 +1124,8 @@
           `<span class="vsays" title="${esc(says(v))}">${esc(says(v))}</span>` +
           `<span class="vact">${here ? '' : `<button type="button" class="small" data-pull="${v.number}" title="${esc(H.T('versions-pull-hint'))}"${locked}>${esc(T('world-pull'))}</button>`}</span><div class="pull-slot"></div></div>`;
       }).join('');
-      const templates = (resets || []).map((r) => `<div class="vrow template"><button type="button" class="vname" data-reset="${esc(r.id)}" title="${esc(T('world-go-template', { label: r.label }))} ${esc(r.note || '')}"${locked}>${esc(r.label)}</button><span class="vsays off">${esc(r.note || '')}</span></div>`).join('');
-      versions = pending + rows + (templates ? `<div class="vhead">${esc(T('world-resets-title'))}</div>${templates}` : '') +
+      // (no world to start again from under the versions: a world is started from a template at home, owner 2026-12-31)
+      versions = pending + rows +
         `<div class="vfoot">${H.copy() ? '<span></span>' : `<a href="/worlds.html" target="_top" data-kind="page" id="world-through-time">${esc(H.T('worlds-link'))}</a>`}` +
         `<span><button type="button" class="small" id="world-undo" title="${esc(H.T('bar-undo'))}">↶</button><button type="button" class="small" id="world-redo" title="${esc(H.T('bar-redo'))}">↷</button></span></div>`;
     } else versions = `<span class="off">…</span>`;
@@ -1137,7 +1140,7 @@
     const asum = T('world-avatars-summary', { inWorld: worn.size, count: V.portraits.length });
     // ④ picks, GROUPED by story (the rulebook's pick groups): each group holds the relationships, the rules and the classes the world works out
     // that belong together (Family: parent, child, spouse, ancestor and what follows; Friends and siblings: friend, sibling and Symmetric; School...), with
-    // what each needs (Inverse for a child link, Symmetric for a friend) read from rows, and the templates it is in on hover.
+    // what each needs (Inverse for a child link, Symmetric for a friend) read from rows.
     const definedPatterns = kind('defined').filter((p) => !isBlank(p.SwitchField)), switches = kind('switch');
     const defs = definitions();
     const groups = groupsOf();
@@ -1164,13 +1167,13 @@
     const rsum = T('world-rules-summary', { rulesOn: switches.filter((p) => p.on).length, rules: switches.length, propsOn: defs.filter((d) => d.on).length, props: defs.length, definedOn: definedPatterns.filter((p) => w[p.SwitchField]).length, defined: definedPatterns.length });
     const typed = document.getElementById('world-save-name')?.value ?? '', openPull = pop.querySelector('.pull-slot:not(:empty)')?.closest('[data-version]')?.dataset.version;
     pop.innerHTML = `<div class="world-head"><b>${esc(T('world-open', { number }))}</b><button type="button" class="x" id="world-close" aria-label="${esc(T('close'))}">×</button></div>` +
-      worldSection('rules', T('world-rules-title'), esc(rsum), picks + settings) +
-      worldSection('avatars', T('world-avatars-title'), esc(asum), `<div class="avatar-grid">${avatars}</div>`, `<a href="#" class="all-leave" id="leave-all" title="${esc(T('leave-all-title'))}">${esc(T('world-all-leave'))}</a>`) +
-      worldSection('versions', T('world-versions-title'), vsum, versions);
+      worldTabsHtml({ versions: { title: T('world-versions-title'), summary: vsum }, rules: { title: T('world-rules-title'), summary: esc(rsum) }, avatars: { title: T('world-avatars-title'), summary: esc(asum) } }) +
+      worldSection('versions', versions) +
+      worldSection('rules', picks + settings) +
+      worldSection('avatars', `<div class="avatar-grid">${avatars}</div>`, `<a href="#" class="all-leave" id="leave-all" title="${esc(T('leave-all-title'))}">${esc(T('world-all-leave'))}</a>`);
     const name = document.getElementById('world-save-name');
     if (name) { name.value = typed; const ready = () => { document.getElementById('world-save').disabled = !name.value.trim(); }; ready(); name.addEventListener('input', ready); name.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !document.getElementById('world-save').disabled) document.getElementById('world-save').click(); }); }
     if (openPull) openPullChooser(Number(openPull));
-    for (const d of pop.querySelectorAll('details.world-sec')) d.addEventListener('toggle', () => { if (d.open) worldOpen.add(d.dataset.sec); else worldOpen.delete(d.dataset.sec); localStorage.setItem('worlds.world.open', JSON.stringify([...worldOpen])); });
   }
   function openPullChooser(n) {
     const row = document.querySelector(`#world-pop [data-version="${n}"]`), v = versionsView?.versions.find((x) => x.number === n);
@@ -1184,7 +1187,10 @@
     const pop = document.getElementById('world-pop');
     if (!pop) return;
     loadVersions();
-    if (section) { worldOpen.add(section); const d = pop.querySelector(`details[data-sec="${section}"]`); if (d) { d.open = true; d.scrollIntoView({ block: 'start' }); } }
+    // (opened with no part named, by the version button: the versions; a part named is that part)
+    worldTab = WORLD_TABS.includes(section) ? section : 'versions';
+    renderWorldPop();
+    pop.scrollTop = 0; window.scrollTo(0, 0);
   }
   const closePanel = () => { joinFrom = null; parent.postMessage({ type: 'erb-world-close' }, location.origin); };
   // Pointing at (or focusing) a pick keeps it and what it is connected to at full strength and puts the rest of the panel back.
@@ -1413,10 +1419,10 @@
     if (asked) return asked.ops.length ? edit(asked.ops).then(() => { if (asked.also?.length && asked.ids.length === 1) say(T(asked.on ? 'world-also-on' : 'world-also-off', { rules: asked.also.join(', '), what: pickLabel(fromTool(asked.ids[0])) })); }) : (renderProps(), null);
     if (bigNum) return edit([setWorld({ [bigNum.dataset.setting]: Number(bigNum.dataset.value) })]);
     if (!pop || !WORLD) return null;
+    const tab = t.closest('#world-pop [data-sec-tab]'); if (tab) { worldTab = tab.dataset.secTab; renderWorldPop(); return null; }
     if (t.closest('#world-close')) { closePanel(); return null; }
     if (t.closest('#leave-all')) { e.preventDefault(); return everyoneLeaves(); }
     const sw = t.closest('[data-switch]'); if (sw && !sw.disabled) return worldAct(() => api('POST', `/api/versions/${sw.dataset.switch}/switch`));
-    const rs = t.closest('[data-reset]'); if (rs) return worldAct(() => api('POST', `/api/world/reset/${encodeURIComponent(rs.dataset.reset)}`));
     const pl = t.closest('[data-pull]'); if (pl) { openPullChooser(Number(pl.dataset.pull)); return null; }
     if (t.closest('#world-save')) { const name = document.getElementById('world-save-name'); return worldAct(() => api('POST', '/api/world-admin/save', { name: name ? name.value : '' })); }
     if (t.closest('#world-discard')) return worldAct(() => api('POST', '/api/world-admin/discard'));

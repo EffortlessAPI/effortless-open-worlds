@@ -102,6 +102,8 @@ test('the pop-up: big setting slider, versions, avatars that add a person and go
     await page.size(700, 1100);
     await page.until(`document.querySelector('#world-pop .pick-group') && document.querySelector('#world-pop .world-num')`, 'the graph');
         await page.until(`document.querySelectorAll('#world-pop .avatar-cell').length > 5 && document.querySelector('#world-pop .vrow')`, 'the pop-up, with its avatars and versions');
+    await page.run(`document.querySelector('#world-pop [data-sec-tab="rules"]').click()`);
+    await page.until(`document.querySelector('#world-pop .pick-group').getBoundingClientRect().height > 0`, 'the picks, on show');
     assert.equal(await page.run(`!!document.querySelector('#world-pop input[data-feature]')`), false, 'what the street draws is not here');
     assert.equal(await page.run(`document.querySelectorAll('#world-pop input[data-define]').length`), 20, 'every relationship is a switch (the six of a home among them, 2026-12-25)');
     assert.equal(await page.run(`document.querySelectorAll('#world-pop input[data-rule]').length`), 8, 'her rules and ours');
@@ -121,7 +123,9 @@ test('the pop-up: big setting slider, versions, avatars that add a person and go
     await page.run(`document.querySelector('#world-pop .world-num[data-value="4"]').click()`);
     await page.until(`document.querySelector('#world-pop .world-num.on')?.textContent === '4' && document.querySelector('#world-pop .world-setting-label').textContent.includes('4')`, 'the setting says 4');
     assert.equal((await world(app)).world.BigSchoolMinSize, 4);
-    assert.deepEqual(await page.run(`[...document.querySelectorAll('#world-pop details.world-sec')].map((d) => d.dataset.sec)`), ['rules', 'avatars', 'versions'], 'the picks first, then the avatars, then the versions');
+    // (one part on show at a time since 2026-12-31, the versions first: world-panel-one-part.test.mjs)
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#world-pop .world-tabs [data-sec-tab]')].map((d) => d.dataset.secTab)`), ['versions', 'rules', 'avatars'], 'a tab for the versions, the picks and the avatars');
+    await page.run(`document.querySelector('#world-pop [data-sec-tab="avatars"]').click()`);
 
     // an avatar: hover says add; a click adds that person and the cell goes grey
     const free = await page.run(`document.querySelector('#world-pop .avatar-cell:not([disabled])').dataset.join`);
@@ -193,9 +197,6 @@ test('picks are grouped by rows; ticking a relationship switches on what it need
     // All switches the group on
     await page.run(`document.querySelector('#world-pop [data-group-all="friends"]').click()`);
     await page.until(`document.querySelector('#world-pop input[data-define="isSiblingOf"]').checked`, 'All of the group');
-    // Each pick says which templates it is in
-    assert.match(await page.run(`document.querySelector('#world-pop li[data-light="rel:isFriendOf"] label').title`), /In the templates: The full world, The basic world/);
-    assert.match(await page.run(`document.querySelector('#world-pop li[data-light="rel:isJuggler"] label').title`), /In the templates: The full world(?!, The basic)/);
   } finally { await page.close(); app.stop(); }
 });
 
