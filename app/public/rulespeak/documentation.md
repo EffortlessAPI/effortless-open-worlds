@@ -544,13 +544,20 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
-| **Picture** | The pictures the platform offers for somebody or something new in a world: each with a name, the group it is filed under and the words a search finds it by. One that is picked becomes a portrait of that world (a Portraits row), so the world goes out with the pictures it uses and no others. | — |
-| Label | A defined attribute. | _Its name as the chooser lists it and as a search finds it._ |
-| Kind | A defined attribute. | _The group the chooser files it under and filters by: People, Jobs, Buildings, Places, Vehicles, Objects, Papers and money, Animals, Food._ |
-| Keywords | A defined attribute. | _Other words a search finds it by, separated by spaces._ |
-| Emoji | A defined attribute. | _The picture itself: one emoji, drawn as a portrait the way a world file's { emoji } is._ |
+| **Picture** | The platform's library of pictures: what somebody or something in a world can be given to wear. Each has a name, the group it is filed under, the words a search finds it by and the description it is drawn from. One that is picked becomes a portrait of that world (a Portraits row), so a world goes out with the pictures it uses and no others; the library itself is no part of any world. | — |
+| Label | A defined attribute. | _Its name as the chooser lists it and as a search finds it. No two pictures have the same._ |
+| Kind | A defined attribute. | _The group the chooser files it under and filters by: People, Jobs, Moods, Buildings, Places, Vehicles, Objects, Papers and money, Animals, Food, Emoji._ |
+| Keywords | A defined attribute. | _Other words a search finds it by, separated by spaces, in small letters._ |
+| Portrait | A defined attribute. | _The picture itself: the JSON of a portrait description as a world file says one (worlds/README.md, Portraits): a drawn face, a drawn building, an svg or an emoji._ |
 | Sort Order | A defined attribute. | _Position in the chooser: the groups in order, and the pictures of a group in order._ |
 | Name | The same as its label. | _Order 1. The picture's name._ |
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **Picture Use** | The pictures that have been picked, across the whole app: how many times each, and when last, so the chooser offers the ones used last first. The app's own state, in its own database, and about no world: the rulebook file holds no rows, and a build's reset of the database keeps them (effortless.json, keepAcrossDatabaseReset). | — |
+| Uses | A defined attribute. | _How many times it has been picked._ |
+| Last Used At | A defined attribute. | _When it was picked last._ |
+| Name | The same as its picture use ID. | _Order 1. The picture, by its id._ |
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
@@ -964,7 +971,8 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 - A street feature group **must** have a label; a description; and a sort order.
 - A street feature **must** have a label; a description; a switch field; and a sort order.
 - A view term **must** have a label and a description.
-- A picture **must** have a label; a kind; a keywords; an emoji; and a sort order.
+- A picture **must** have a label; a kind; a keywords; a portrait; and a sort order.
+- A picture use **must** have an uses and a last used at.
 - A world template **must** have a label; a description; a file; a sort order; and a world type, and record whether it is a default and whether it is a random.
 - An app user **must** have an email address, and record whether it is active.
 - An ERB customization **must** have a name.
@@ -1159,12 +1167,13 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-176 Name** | A street feature's name is the same as its label. |
 | **DR-177 Name** | A view term's name is the same as its label. |
 | **DR-178 Name** | A picture's name is the same as its label. |
-| **DR-179 Name** | A world template's name is the same as its label. |
-| **DR-180 Name** | A rulebook version's name is computed as “v”, followed by the number. |
-| **DR-181 Name** | A rulebook edit's name is computed as the table name, followed by a space, followed by the row key. |
-| **DR-182 Name** | An app user's name is the same as its display name. |
-| **DR-183 Name** | An app role's name is the same as its title. |
-| **DR-184 Name** | A world's name is the same as its label. |
+| **DR-179 Name** | A picture use's name is the same as its picture use ID. |
+| **DR-180 Name** | A world template's name is the same as its label. |
+| **DR-181 Name** | A rulebook version's name is computed as “v”, followed by the number. |
+| **DR-182 Name** | A rulebook edit's name is computed as the table name, followed by a space, followed by the row key. |
+| **DR-183 Name** | An app user's name is the same as its display name. |
+| **DR-184 Name** | An app role's name is the same as its title. |
+| **DR-185 Name** | A world's name is the same as its label. |
 
 ## 5 Traceability to Schema
 
@@ -1351,6 +1360,7 @@ the same logic the rulebook stores, written for a business reader._
 | **StreetFeatures.Name** | formula | `Label` |
 | **ViewTerms.Name** | formula | `Label` |
 | **Pictures.Name** | formula | `Label` |
+| **PictureUses.Name** | formula | `PictureUseId` |
 | **WorldTemplates.Name** | formula | `Label` |
 | **RulebookVersions.Name** | formula | `Concat("v", Number)` |
 | **RulebookEdits.Name** | formula | `Concat(TableName, " ", RowKey)` |

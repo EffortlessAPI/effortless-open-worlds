@@ -1473,7 +1473,7 @@ const picturesFieldTypes = {
     label: "string",
     kind: "string",
     keywords: "string",
-    emoji: "string",
+    portrait: "string",
     sort_order: "int",
     name: "*string",
 };
@@ -1492,6 +1492,28 @@ export function computePictures(tc) {
 /** Reads Pictures rows from a JSON array file. */
 export function loadPicturesRows(file) {
     return loadRows(file, { fields: picturesFieldTypes });
+}
+const pictureUsesFieldTypes = {
+    picture_use_id: "string",
+    uses: "int",
+    last_used_at: "string",
+    name: "*string",
+};
+/** Computes the Name calculated field.
+ *  Order 1. The picture, by its id.
+ *  Formula: ={{PictureUseId}} */
+export function calcPictureUsesName(tc) {
+    return toStringPtr(vStrPlain(tc.picture_use_id));
+}
+/** Computes every calculated field of the row in dependency order. */
+export function computePictureUses(tc) {
+    // Level 1
+    calcGuard(tc, pictureUsesFieldTypes, "name", () => { tc.name = calcPictureUsesName(tc); });
+    return tc;
+}
+/** Reads PictureUses rows from a JSON array file. */
+export function loadPictureUsesRows(file) {
+    return loadRows(file, { fields: pictureUsesFieldTypes });
 }
 const worldTemplatesFieldTypes = {
     world_template_id: "string",
@@ -2021,7 +2043,7 @@ export function loadWorldsRows(file) {
     return loadRows(file, { fields: worldsFieldTypes });
 }
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 99;
+export const calculatedFieldCount = 100;
 /** Every table, in rulebook order. */
 export const erbTables = [
     { name: "__meta__", file: "__meta__", rulebookRows: 22, fields: __meta__FieldTypes,
@@ -2404,7 +2426,7 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "PageTexts", file: "page_texts", rulebookRows: 748, fields: pageTextsFieldTypes,
+    { name: "PageTexts", file: "page_texts", rulebookRows: 749, fields: pageTextsFieldTypes,
         columns: { page_text_id: "PageTextId", text: "Text", name: "Name" },
         stored: ["page_text_id", "text"],
         compute: (row) => computePageTexts(row),
@@ -2413,7 +2435,7 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "WorldTexts", file: "world_texts", rulebookRows: 1110, fields: worldTextsFieldTypes,
+    { name: "WorldTexts", file: "world_texts", rulebookRows: 1139, fields: worldTextsFieldTypes,
         columns: { world_text_id: "WorldTextId", text: "Text", name: "Name" },
         stored: ["world_text_id", "text"],
         compute: (row) => computeWorldTexts(row),
@@ -2467,7 +2489,7 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "ViewTerms", file: "view_terms", rulebookRows: 336, fields: viewTermsFieldTypes,
+    { name: "ViewTerms", file: "view_terms", rulebookRows: 352, fields: viewTermsFieldTypes,
         columns: { view_term_id: "ViewTermId", label: "Label", description: "Description", name: "Name" },
         stored: ["view_term_id", "label", "description"],
         compute: (row) => computeViewTerms(row),
@@ -2476,16 +2498,25 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "Pictures", file: "pictures", rulebookRows: 204, fields: picturesFieldTypes,
-        columns: { picture_id: "PictureId", label: "Label", kind: "Kind", keywords: "Keywords", emoji: "Emoji", sort_order: "SortOrder", name: "Name" },
-        stored: ["picture_id", "label", "kind", "keywords", "emoji", "sort_order"],
+    { name: "Pictures", file: "pictures", rulebookRows: 807, fields: picturesFieldTypes,
+        columns: { picture_id: "PictureId", label: "Label", kind: "Kind", keywords: "Keywords", portrait: "Portrait", sort_order: "SortOrder", name: "Name" },
+        stored: ["picture_id", "label", "kind", "keywords", "portrait", "sort_order"],
         compute: (row) => computePictures(row),
         calcs: [
             { field: "name", deps: ["label"], run: (tc) => calcGuard(tc, picturesFieldTypes, "name", () => { tc.name = calcPicturesName(tc); }) },
         ],
         lookups: [],
         aggregations: [] },
-    { name: "WorldTemplates", file: "world_templates", rulebookRows: 21, fields: worldTemplatesFieldTypes,
+    { name: "PictureUses", file: "picture_uses", rulebookRows: 0, fields: pictureUsesFieldTypes,
+        columns: { picture_use_id: "PictureUseId", uses: "Uses", last_used_at: "LastUsedAt", name: "Name" },
+        stored: ["picture_use_id", "uses", "last_used_at"],
+        compute: (row) => computePictureUses(row),
+        calcs: [
+            { field: "name", deps: ["picture_use_id"], run: (tc) => calcGuard(tc, pictureUsesFieldTypes, "name", () => { tc.name = calcPictureUsesName(tc); }) },
+        ],
+        lookups: [],
+        aggregations: [] },
+    { name: "WorldTemplates", file: "world_templates", rulebookRows: 22, fields: worldTemplatesFieldTypes,
         columns: { world_template_id: "WorldTemplateId", label: "Label", description: "Description", file: "File", is_default: "IsDefault", is_random: "IsRandom", sort_order: "SortOrder", world_type: "WorldType", name: "Name" },
         stored: ["world_template_id", "label", "description", "file", "is_default", "is_random", "sort_order", "world_type"],
         compute: (row) => computeWorldTemplates(row),

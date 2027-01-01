@@ -307,8 +307,25 @@ One of:
 - `{ "ascii": ["(\\_/)", "(o.o)"] }` up to 5 lines of up to 9 characters, drawn in a fixed-width font. Optional `"color"` (the ink) and `"background"`: `#rgb`, `#rrggbb` or a colour name, so that characters are told apart by colour (the default is terminal green on dark).
 - `{ "face": { ... } }` a drawn face. Every part is optional:
   `age` `"child" | "adult" | "elder"`, `skin` and `hairColor` and `shirt` and `background` (CSS colors),
-  `hair` `"short" | "long" | "bun" | "curly" | "braids" | "spiky" | "bald" | "cap"`,
-  `glasses` `true`, `beard` `true`, `ears` `"donkey" | "dog" | "cat" | "rooster"` (a costume hood).
+  `hair` `"short" | "long" | "bun" | "curly" | "braids" | "spiky" | "bald" | "cap"` or one of `"bob" | "fringe" | "ponytail" | "pigtails" | "wavy" |
+  "afro" | "locs" | "swept" | "sidepart" | "quiff" | "flattop" | "buzz" | "receding" | "mohawk"`,
+  `glasses` `true`, `beard` `true` or `"stubble" | "full" | "long"`, `ears` `"donkey" | "dog" | "cat" | "rooster"` (a costume hood),
+  `moustache` `true`, `freckles` `true`, `lashes` `true`, `lips` (a colour), `earrings` (`true` for gold, or a colour).
+  - `wears`: what is on the head, the face or the shoulders: a name, or a list of names, each of which may be `[name, colour]`:
+    `"wears": ["suit", ["tie", "#b6423b"]]`. Hats: `hardhat`, `firehelmet`, `chefhat`, `nursecap`, `policecap`, `pilotcap`, `drivercap`, `gradcap`,
+    `strawhat`, `sunhat`, `widehat`, `bucket`, `beanie`, `beret`, `flatcap`, `pillbox`, `tophat`, `crown`, `partyhat`, `surgeoncap`, `cyclehelmet`,
+    `bandana`, `wig`, `turban`, `headscarf`, `spacehelmet`. Also on the head: `headset`, `headphones`, `headband`, `headlamp`, `visor`. On the face:
+    `sunglasses`, `goggles`, `mask`, `weldmask`, `clownnose`, `facepaint`. On the shoulders: `labcoat`, `suit`, `collar`, `tie`, `bowtie`, `scrubs`,
+    `stethoscope`, `apron`, `overalls`, `vest`, `stripes`, `neckerchief`, `scarf`, `clerical`, `robe`, `hoodie`, `chefjacket`, `chain`, `medal`,
+    `pearls`, `badge`, `lanyard`, `whistle`, `tapemeasure`.
+  - `holds`: one thing, in a hand at the front: `calculator`, `book`, `books`, `ledger`, `paper`, `plans`, `wrench`, `hammer`, `brush`, `roller`, `palette`,
+    `scissors`, `flowers`, `plant`, `parcel`, `letter`, `tray`, `cup`, `microphone`, `magnifier`, `scales`, `key`, `laptop`, `spray`, `fish`, `loaf`,
+    `pills`, `tooth`, `kitten`, `bolt`, `tap`, `coins`, `pricetag`, `bell`, `camera`, `guitar`, `apple`, `syringe`, `flask`, `suitcase`, `cleaver`,
+    `wheel`, `ball`, `basket`, `wand`, `balls`, `phone`.
+  - `mood`: the eyes, brows and mouth of a feeling, in place of the plain ones: `happy`, `laughing`, `angry`, `shouting`, `worried`, `scared`, `surprised`,
+    `sad`, `crying`, `tired`, `sleeping`, `sick`, `confused`, `thinking`, `loving`, `winking`, `bored`, `shy`, `calm`.
+
+  (The drawings of these are `app/lib/face-parts.mjs`. A name that is not one of them is refused, with the ones there are.)
 - `{ "building": "school" | "hall" | "plain", "color": "#b5651d" }` for a place.
 - `{ "svg": "<svg viewBox=\"0 0 64 64\">...</svg>" }` your own drawing.
 - `{ "url": "https://..." }` a picture somewhere else. Never in a world of this folder.

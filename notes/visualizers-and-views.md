@@ -291,18 +291,32 @@ Test: `testing/app/say-what-somebody-is.test.mjs` (44920-44922).
 ## A library of pictures (2027-01-01)
 
 Owner: "When you are picking a new thing to add to the world we only need a name and (ooptionally) a picture", and "a whole list of unique pictures, named,
-and searchable with jobs, kinds of buildings, kinds of objects, etc. Let's aim for like 150 of them."
+and searchable with jobs, kinds of buildings, kinds of objects, etc." Of the first library, 204 emoji: "they are also all VERY similar to each other. It's
+hard to represent linda and bob, and aaron since what we are really picking is what each of their emotional state is - and we are trying to represent their
+identity", and "The other worlds are additional categories I think - so we need a good way to filter/sort".
 
-- **`Pictures`** (a table of the rulebook) has 204 rows: a name, the group it is filed under (People, Jobs, Buildings, Places, Vehicles, Objects, Papers and
-  money, Animals, Food), the words a search finds it by, and one emoji, drawn as a world file's `{ emoji }` portrait is.
-- **`GET /api/pictures`** lists them with the groups in order. **`{ op: 'join', label, picture }`** and **`{ op: 'portrait', id, picture }`** wear one: it
-  becomes a `Portraits` row of the world (`wearPicture` in `app/routes/views.mjs`; two who wear the same picture share the row), so a world's file goes out
-  with the pictures it uses.
-- **The chooser** (`app/public/picture-pick.js`, `PicturePick.html`) is a card's picture fold: a search box over each picture's name and its other
-  words, the groups as filters, every picture with its name under it, then the world's own portraits and the box for an address. It is text the card
-  draws, and how it was left (the search, the group) is kept by whose chooser it is, so a card drawn again shows it as it was. The library is asked
-  for when a fold is first opened, and a shut fold holds none of it. A press is `{ op: 'portrait', id, picture }`.
-- The Add a thing dialog, which uses the same chooser, and the rest of the graph as a world builder are designed in
-  [the-graph-as-a-world-builder.md](the-graph-as-a-world-builder.md).
+- **`Pictures`** (a table of the rulebook) has 807 rows: a name, the group it is filed under, the words a search finds it by, and `Portrait`, the JSON of a
+  portrait description as a world file says one. The groups: People 144, Jobs 80, Moods 21, Buildings 56, Places 29, Vehicles 32, Objects 92, Papers and
+  money 55, Animals 47, Food 47, and Emoji 204 (the first library, each `Emoji<its old id>`, with its old group among its words). People, Jobs and Moods
+  are faces of the drawer (`app/lib/portraits.mjs`, whose further parts are `app/lib/face-parts.mjs`: more hair, `wears`, `holds`, `mood`; the list is
+  `worlds/README.md`, "Portraits"); the rest are `{ svg }`. A face that names none of the further parts is drawn as it always was: a world holds its
+  pictures as drawn, and a drawing that changed would be another picture.
+- **The library is the platform's, not the world's** (`Pictures` is one of `DATABASE_TABLES` in `app/lib/hub.mjs`: no engine computes it, no version
+  carries it). It is read from the rulebook file of this build, so a world saved before the library grew offers today's.
+- **`GET /api/pictures`**: `{ kinds, worlds, recent, pictures }`. After the library's groups there is one for each of the other built-in worlds, named for it
+  (`worlds` says which these are), its pictures said as `<world>/<portrait>`. **`{ op: 'join', label, picture }`** and **`{ op: 'portrait', id, picture }`**
+  wear one, whichever it is: it becomes a `Portraits` row of the world (`wearPicture` in `app/routes/views.mjs`, which brings another world's in through
+  `bringPortrait`; two who wear the same picture share the row), so a world's file goes out with the pictures it uses.
+- **Used last** (owner: "a recently used list as well (globally for the app itself)"): `recent` is the ids picked last in the whole app, newest first, at
+  most 24. Each pick is a row of `PictureUses` (the picture, how many times, when last) in the app's own database, which a build's reset keeps
+  (`app/lib/picture-uses.mjs`). Undo does not take a use back. A copy of the site has a database that goes with it: the front hands it the list with each
+  world it lays there, and takes what was picked in it whenever it takes what was saved (Save, another house opened, the copy closed), so a pick reaches
+  other people then, and not at the moment it is made.
+- **The chooser** (`app/public/picture-pick.js`, `PicturePick.html`) is a card's picture fold and the Add a thing dialog's. A search box, the groups as
+  filters ("Recently used" when there are any, and "Other worlds", which opens a line of the worlds), every picture with its name under it, then the
+  world's own portraits. A search looks across every group, at where a word begins ("man" is no woman); a group pressed after it narrows what was found.
+  Every button is in the page and an image is put in when it comes into view. How it was left (the search, the group, how far down) is kept by whose
+  chooser it is, so a card drawn again shows it as it was. The library is asked for when a fold is first opened, and a shut fold holds none of it.
+- The rest of the graph as a world builder is designed in [the-graph-as-a-world-builder.md](the-graph-as-a-world-builder.md).
 
-Tests: `testing/app/picture-library.test.mjs` (44930), `picture-chooser-on-a-card.test.mjs` (44931).
+Tests: `testing/app/picture-library.test.mjs` (44950, 44952), `picture-chooser-on-a-card.test.mjs` (44951).

@@ -10,7 +10,7 @@ import { typePicture, CATALOG_TYPE } from '../lib/catalog.mjs';
 import { portraitImage } from '../lib/portraits.mjs';
 import { HUB, LAUNCH, FRONT } from '../core/env.mjs';
 import { onShutdown } from '../core/shutdown.mjs';
-import { engineOf, ws, engines, explainer, runningEngine, fill } from '../core/rows.mjs';
+import { engineOf, ws, engines, explainer, runningEngine, fill, pictureUses } from '../core/rows.mjs';
 import { first, route, layHere, savedAfter, rowsNow, takeFiles } from '../core/state.mjs';
 import { signIn, people } from './door.mjs';
 import { BOOT_STEPS } from './explainer.mjs';
@@ -83,7 +83,8 @@ async function houseFor(who, key) {
 }
 // Keeps what was saved in a copy as the next versions of the world it was opened from, and notes which house the copy's rows now are (copy.of.at).
 // pulled: what copies.pull answered. Returns the numbers kept.
-async function keepSaved(copy, { saved, current }) {
+async function keepSaved(copy, { saved, current, pictureUses: picked }) {
+  if (picked) await keepPicked(copy, picked);
   const kept = [];
   for (const v of [...saved].sort((a, b) => a.number - b.number)) {
     const rows = storedRows(parseHub(JSON.stringify(v.rulebook), `copy ${copy.id}`));
@@ -94,6 +95,14 @@ async function keepSaved(copy, { saved, current }) {
   }
   if (copy.of.numbers[current] != null) copy.of.at = copy.of.numbers[current];
   return kept;
+}
+// The pictures picked in a copy, as the app's own (lib/picture-uses.mjs). The copy says how many times each was picked in it since it started, so what is
+// added is what it has picked since it was last asked.
+async function keepPicked(copy, picked) {
+  copy.picked ??= new Map();
+  const more = picked.map((u) => ({ ...u, uses: u.uses - (copy.picked.get(u.id) ?? 0) })).filter((u) => u.uses > 0);
+  await pictureUses.add(more);
+  for (const u of picked) copy.picked.set(u.id, u.uses);
 }
 // The world in a person's engine is left for another (owner, 2026-12-15: the next world replaces it, and its unsaved changes are "kept for later"): what was
 // saved in it is kept as houses, and what was not is parked in the engine's record, under the house it was made over, until that house is opened again.
@@ -379,7 +388,7 @@ app.post('/api/houses/open', route(async (req) => {
       const after = Math.max(facts.number, ...(await people.housesOf(who.id)).filter((h) => h.world === facts.world).map((h) => h.number));
       // (a copy is handed the platform's catalog as it is now; one that cannot be read is handed as the error it is, which its visualizers then say)
       const catalog = copy === SITE ? undefined : await savedCatalog().catch((e) => ({ error: e.message }));
-      await ops.lay({ world, changes, engine, number: facts.number, after, catalog, of: { world: facts.world, at: facts.number, numbers: { [facts.number]: facts.number }, engine } });
+      await ops.lay({ world, changes, engine, number: facts.number, after, catalog, pictureUses: copy === SITE ? undefined : (await pictureUses.own()).slice(0, 100), of: { world: facts.world, at: facts.number, numbers: { [facts.number]: facts.number }, engine } });
       // (the version says when its clock started, as the house does: opened again it is the same world, and a Save of the same rows is still this version)
       if (isFirst) { await people.restate({ key: facts.key, hash: contentHash(ws.hub, kept), rows: kept }); unopened.delete(facts.world); }
       if (!rules && !from) copy.parked.delete(parkKey(facts.world, facts.number));

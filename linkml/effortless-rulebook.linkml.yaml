@@ -9,7 +9,7 @@ description: 'Jessica Talisman''s ontology explainer, as a rulebook: the page''s
 annotations:
   erb:schema: https://example.com/cmcc-schema/v1
   erb:json: '{"_meta": {"erb": {"modules": {"schema": {"enabled": true}, "security": {"identity": "jwt", "enabled": true}, "delivery": {"enabled": true}}}}}'
-  erb:keys: $schema Name Description __meta__ Graphs Rules FiringKinds Things Portraits PortraitAliases Properties PropertyAxioms ClassDefinitions PickGroups PickLinks Statements Firings DisjointChecks Vocabularies VocabularyLinks CompetencyQuestions Scenarios ScenarioFactChanges ScenarioRuleSettings ScenarioPicks ScenarioDepartures NodeLayouts LayoutSlots PageTexts WorldTexts Engines RulebookTools Stops StreetFeatureGroups StreetFeatures ViewTerms Pictures WorldTemplates RulebookVersions RulebookEdits ERBTables ERBFields ERBRoles ERBUsers ERBRoleTablePermissions ERBRoleFieldPermissions ERBContextVariables ERBPackages ERBEpics ERBFeatures ERBEffortClasses ERBDeliveryDisciplines ERBBuildPhases ERBUserStories ERBAcceptanceCriteria ERBProposalSections ERBStatusSnapshots ERBStoryDependencies ERBProposalLines ERBDiscountTiers _meta AppUsers AppRoles ERBCustomizations Worlds
+  erb:keys: $schema Name Description __meta__ Graphs Rules FiringKinds Things Portraits PortraitAliases Properties PropertyAxioms ClassDefinitions PickGroups PickLinks Statements Firings DisjointChecks Vocabularies VocabularyLinks CompetencyQuestions Scenarios ScenarioFactChanges ScenarioRuleSettings ScenarioPicks ScenarioDepartures NodeLayouts LayoutSlots PageTexts WorldTexts Engines RulebookTools Stops StreetFeatureGroups StreetFeatures ViewTerms Pictures PictureUses WorldTemplates RulebookVersions RulebookEdits ERBTables ERBFields ERBRoles ERBUsers ERBRoleTablePermissions ERBRoleFieldPermissions ERBContextVariables ERBPackages ERBEpics ERBFeatures ERBEffortClasses ERBDeliveryDisciplines ERBBuildPhases ERBUserStories ERBAcceptanceCriteria ERBProposalSections ERBStatusSnapshots ERBStoryDependencies ERBProposalLines ERBDiscountTiers _meta AppUsers AppRoles ERBCustomizations Worlds
 prefixes:
   linkml: https://w3id.org/linkml/
   towns: https://effortlessapi.github.io/effortless-open-worlds/ns/towns#
@@ -159,6 +159,10 @@ classes:
         inlined_as_list: true
       Pictures:
         range: Pictures
+        multivalued: true
+        inlined_as_list: true
+      PictureUses:
+        range: PictureUses
         multivalued: true
         inlined_as_list: true
       WorldTemplates:
@@ -2515,26 +2519,26 @@ classes:
           erb:nullable: false
           erb:formula: ={{Label}}
   Pictures:
-    description: 'The pictures the platform offers for somebody or something new in a world: each with a name, the group it is filed under and the words a search finds it by. One that is picked becomes a portrait of that world (a Portraits row), so the world goes out with the pictures it uses and no others.'
+    description: 'The platform''s library of pictures: what somebody or something in a world can be given to wear. Each has a name, the group it is filed under, the words a search finds it by and the description it is drawn from. One that is picked becomes a portrait of that world (a Portraits row), so a world goes out with the pictures it uses and no others; the library itself is no part of any world.'
     attributes:
       PictureId:
-        description: The picture, by a short name of its own (Accountant, OfficeBuilding).
+        description: 'The picture, by a short name of its own (Accountant, OfficeBuilding, EmojiCat). It holds no slash: an id with one is another world''s portrait.'
         range: string
         identifier: true
       Label:
-        description: Its name as the chooser lists it and as a search finds it.
+        description: Its name as the chooser lists it and as a search finds it. No two pictures have the same.
         range: string
         required: true
       Kind:
-        description: 'The group the chooser files it under and filters by: People, Jobs, Buildings, Places, Vehicles, Objects, Papers and money, Animals, Food.'
+        description: 'The group the chooser files it under and filters by: People, Jobs, Moods, Buildings, Places, Vehicles, Objects, Papers and money, Animals, Food, Emoji.'
         range: string
         required: true
       Keywords:
-        description: Other words a search finds it by, separated by spaces.
+        description: Other words a search finds it by, separated by spaces, in small letters.
         range: string
         required: true
-      Emoji:
-        description: 'The picture itself: one emoji, drawn as a portrait the way a world file''s { emoji } is.'
+      Portrait:
+        description: 'The picture itself: the JSON of a portrait description as a world file says one (worlds/README.md, Portraits): a drawn face, a drawn building, an svg or an emoji.'
         range: string
         required: true
       SortOrder:
@@ -2548,6 +2552,28 @@ classes:
           erb:fieldType: calculated
           erb:nullable: false
           erb:formula: ={{Label}}
+  PictureUses:
+    description: 'The pictures that have been picked, across the whole app: how many times each, and when last, so the chooser offers the ones used last first. The app''s own state, in its own database, and about no world: the rulebook file holds no rows, and a build''s reset of the database keeps them (effortless.json, keepAcrossDatabaseReset).'
+    attributes:
+      PictureUseId:
+        description: 'The picture that was picked: a Pictures row''s id, or <world>/<portrait> for a portrait of another built-in world.'
+        range: string
+        identifier: true
+      Uses:
+        description: How many times it has been picked.
+        range: integer
+        required: true
+      LastUsedAt:
+        description: When it was picked last.
+        range: datetime
+        required: true
+      Name:
+        description: Order 1. The picture, by its id.
+        range: string
+        annotations:
+          erb:fieldType: calculated
+          erb:nullable: false
+          erb:formula: ={{PictureUseId}}
   WorldTemplates:
     description: 'The worlds this platform ships with: each is a world file of the worlds folder (worlds/README.md says what a world file is), offered at home when a world is added. A world is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other world file can be dropped onto the home page.'
     attributes:

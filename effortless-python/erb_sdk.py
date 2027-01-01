@@ -2072,7 +2072,7 @@ def compute_view_terms_fields(record: dict) -> dict:
 
 # =============================================================================
 # PICTURES
-# The pictures the platform offers for somebody or something new in a world: each with a name, the group it is filed under and the words a search finds it by. One that is picked becomes a portrait of that world (a Portraits row), so the world goes out with the pictures it uses and no others.
+# The platform's library of pictures: what somebody or something in a world can be given to wear. Each has a name, the group it is filed under, the words a search finds it by and the description it is drawn from. One that is picked becomes a portrait of that world (a Portraits row), so a world goes out with the pictures it uses and no others; the library itself is no part of any world.
 # =============================================================================
 
 # Level 1
@@ -2090,13 +2090,51 @@ def compute_pictures_fields(record: dict) -> dict:
     """
     Compute all calculated fields for Pictures.
     
-    The pictures the platform offers for somebody or something new in a world: each with a name, the group it is filed under and the words a search finds it by. One that is picked becomes a portrait of that world (a Portraits row), so the world goes out with the pictures it uses and no others.
+    The platform's library of pictures: what somebody or something in a world can be given to wear. Each has a name, the group it is filed under, the words a search finds it by and the description it is drawn from. One that is picked becomes a portrait of that world (a Portraits row), so a world goes out with the pictures it uses and no others; the library itself is no part of any world.
     """
     result = dict(record)
 
     # Level 1 calculations
     try:
         result['name'] = calc_pictures_name(result.get('label'))
+    except Exception as _field_exc:
+        result['name'] = None
+        result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
+
+    # Convert empty strings to None for string fields
+    for key in ['name']:
+        if result.get(key) == '':
+            result[key] = None
+
+    return result
+
+# =============================================================================
+# PICTUREUSES
+# The pictures that have been picked, across the whole app: how many times each, and when last, so the chooser offers the ones used last first. The app's own state, in its own database, and about no world: the rulebook file holds no rows, and a build's reset of the database keeps them (effortless.json, keepAcrossDatabaseReset).
+# =============================================================================
+
+# Level 1
+
+def calc_picture_uses_name(picture_use_id):
+    """
+    Order 1. The picture, by its id.
+    
+    Formula: ={{PictureUseId}}
+    """
+    return picture_use_id
+
+
+def compute_picture_uses_fields(record: dict) -> dict:
+    """
+    Compute all calculated fields for PictureUses.
+    
+    The pictures that have been picked, across the whole app: how many times each, and when last, so the chooser offers the ones used last first. The app's own state, in its own database, and about no world: the rulebook file holds no rows, and a build's reset of the database keeps them (effortless.json, keepAcrossDatabaseReset).
+    """
+    result = dict(record)
+
+    # Level 1 calculations
+    try:
+        result['name'] = calc_picture_uses_name(result.get('picture_use_id'))
     except Exception as _field_exc:
         result['name'] = None
         result.setdefault('_erb_errors', {})['name'] = str(_field_exc)
@@ -2757,6 +2795,8 @@ _ERB_COMPUTE_BY_NAME = {
     'view_terms': compute_view_terms_fields,
     'Pictures': compute_pictures_fields,
     'pictures': compute_pictures_fields,
+    'PictureUses': compute_picture_uses_fields,
+    'picture_uses': compute_picture_uses_fields,
     'WorldTemplates': compute_world_templates_fields,
     'world_templates': compute_world_templates_fields,
     'RulebookVersions': compute_rulebook_versions_fields,
@@ -2820,7 +2860,7 @@ _ERB_COMPUTE_BY_NAME = {
 
 
 # calculated_field_count bounds the runner's passes over the dataset.
-CALCULATED_FIELD_COUNT = 99
+CALCULATED_FIELD_COUNT = 100
 
 # ERB_TABLES is every table, in rulebook order.
 ERB_TABLES = [
@@ -3085,14 +3125,14 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 748, 'key': 'page_text_id',
+    {'name': 'PageTexts', 'file': 'page_texts', 'rulebook_rows': 749, 'key': 'page_text_id',
      'compute': compute_page_texts_fields,
      'fields': ['page_text_id', 'text', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'WorldTexts', 'file': 'world_texts', 'rulebook_rows': 1110, 'key': 'world_text_id',
+    {'name': 'WorldTexts', 'file': 'world_texts', 'rulebook_rows': 1139, 'key': 'world_text_id',
      'compute': compute_world_texts_fields,
      'fields': ['world_text_id', 'text', 'name'],
      'datatypes': {'name': 'string'},
@@ -3134,21 +3174,28 @@ ERB_TABLES = [
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'ViewTerms', 'file': 'view_terms', 'rulebook_rows': 336, 'key': 'view_term_id',
+    {'name': 'ViewTerms', 'file': 'view_terms', 'rulebook_rows': 352, 'key': 'view_term_id',
      'compute': compute_view_terms_fields,
      'fields': ['view_term_id', 'label', 'description', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'Pictures', 'file': 'pictures', 'rulebook_rows': 204, 'key': 'picture_id',
+    {'name': 'Pictures', 'file': 'pictures', 'rulebook_rows': 807, 'key': 'picture_id',
      'compute': compute_pictures_fields,
-     'fields': ['picture_id', 'label', 'kind', 'keywords', 'emoji', 'sort_order', 'name'],
+     'fields': ['picture_id', 'label', 'kind', 'keywords', 'portrait', 'sort_order', 'name'],
      'datatypes': {'name': 'string'},
      'calculated': {'name'},
      'lookups': [],
      'aggregations': []},
-    {'name': 'WorldTemplates', 'file': 'world_templates', 'rulebook_rows': 21, 'key': 'world_template_id',
+    {'name': 'PictureUses', 'file': 'picture_uses', 'rulebook_rows': 0, 'key': 'picture_use_id',
+     'compute': compute_picture_uses_fields,
+     'fields': ['picture_use_id', 'uses', 'last_used_at', 'name'],
+     'datatypes': {'name': 'string'},
+     'calculated': {'name'},
+     'lookups': [],
+     'aggregations': []},
+    {'name': 'WorldTemplates', 'file': 'world_templates', 'rulebook_rows': 22, 'key': 'world_template_id',
      'compute': compute_world_templates_fields,
      'fields': ['world_template_id', 'label', 'description', 'file', 'is_default', 'is_random', 'sort_order', 'world_type', 'name'],
      'datatypes': {'name': 'string'},

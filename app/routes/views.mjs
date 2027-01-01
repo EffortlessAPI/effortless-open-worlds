@@ -8,7 +8,7 @@ import { visualizers as catalogVisualizers, visualizersFor, viewsOf } from '../l
 import { CATALOG_TYPE, catalogOverBuiltIn, readingOf } from '../lib/catalog.mjs';
 import { portraitImage } from '../lib/portraits.mjs';
 import { PROJECT, HUB, AS_WORLD } from '../core/env.mjs';
-import { ws, explainer, worldRow } from '../core/rows.mjs';
+import { ws, explainer, worldRow, pictureUses } from '../core/rows.mjs';
 import { first, route } from '../core/state.mjs';
 import { people } from './door.mjs';
 import { catalogHanded } from './explainer.mjs';
@@ -57,12 +57,12 @@ async function fromCatalog(fn) {
 // whatever type of world is open.
 // The portraits of the other built-in worlds, to mix into this one (owner, 2026-12-20: "an add profile plus (to the portraits list) that brings up all of the
 // portraits from all of the other worlds. It would be great to be able to mix and match"): each world's own people and spare portraits, less any picture
-// this world has already. One is brought in by the op join { portraitFrom: '<world>/<portrait>' } (bringPortrait).
-function otherWorldsPortraits() {
+// this world has already (all: those too). One is brought in by the op join { portraitFrom: '<world>/<portrait>' } (bringPortrait).
+function otherWorldsPortraits({ all = false } = {}) {
   const here = worldRow().WorldId, have = new Set(ws.rows('Portraits').map((p) => p.Image));
   return builtIns().filter((t) => t.id !== here && !t.isRandom).map((t) => {
     const file = t.read();
-    return { id: t.id, label: t.label, portraits: portraitsOf(file).filter((p) => !have.has(p.row.Image)).map((p) => ({ key: `${t.id}/${p.row.PortraitId}`, name: p.row.DisplayName, label: p.label ?? p.row.DisplayName, image: p.row.Image })) };
+    return { id: t.id, label: t.label, portraits: portraitsOf(file).filter((p) => all || !have.has(p.row.Image)).map((p) => ({ key: `${t.id}/${p.row.PortraitId}`, name: p.row.DisplayName, label: p.label ?? p.row.DisplayName, image: p.row.Image })) };
   }).filter((w) => w.portraits.length);
 }
 // That portrait, as a row of this world's Portraits (its id kept unless this world has the id already), and the name its person joins by (the one they go
@@ -84,26 +84,48 @@ function bringPortrait(key, label) {
   const name = [label, found.label, found.row.DisplayName, `${found.label ?? found.row.DisplayName} (${world.label})`].filter(Boolean).find((x) => !taken(x)) ?? `${found.row.DisplayName} (${world.label})`;
   return { label: name, portrait };
 }
-// The platform's own pictures (owner, 2027-01-01: "a whole list of unique pictures, named, and searchable with jobs, kinds of buildings, kinds of objects"):
-// the rulebook's Pictures rows, each drawn as the portrait its emoji describes (portraits.mjs), with the group it is filed under and the words a search
-// finds it by. The groups are in the order their first picture stands in.
-function pictureLibrary() {
-  const rows = [...ws.rows('Pictures')].sort((a, b) => Number(a.SortOrder) - Number(b.SortOrder));
-  return { kinds: [...new Set(rows.map((r) => r.Kind))],
-    pictures: rows.map((r) => ({ id: r.PictureId, label: r.Label, kind: r.Kind, keywords: String(r.Keywords ?? '').split(/\s+/).filter(Boolean), image: portraitImage({ emoji: r.Emoji }) })) };
+// The pictures a page offers (owner, 2027-01-01: "a whole list of unique pictures, named, and searchable", "The other worlds are additional categories"):
+// the platform's library, the rulebook file's Pictures rows (each drawn from the description its Portrait holds, portraits.mjs) in their groups, then a
+// group for each of the other built-in worlds, named for it, with everybody and everything it has a picture of. A picture is said by its id: a row's, or
+// '<world>/<portrait>' for another world's. The library is the platform's and not the world's (hub.mjs DATABASE_TABLES): it is this build's, whatever
+// version is open, and it is drawn once for a rulebook file, by the hash of its text. `worlds`: which of the groups are worlds. `recent`: the ids
+// picked last in the whole app, newest first (lib/picture-uses.mjs), those that are still offered here.
+const RECENT = 24;
+let drawn = { hash: null, kinds: [], pictures: [] };
+function library() {
+  if (drawn.hash !== ws.hub.hash) {
+    const rows = [...ws.hub.doc.Pictures.data].sort((a, b) => Number(a.SortOrder) - Number(b.SortOrder));
+    drawn = { hash: ws.hub.hash, kinds: [...new Set(rows.map((r) => r.Kind))],
+      pictures: rows.map((r) => ({ id: r.PictureId, label: r.Label, kind: r.Kind, keywords: String(r.Keywords ?? '').split(/\s+/).filter(Boolean), image: pictureImage(r) })) };
+  }
+  return drawn;
 }
+function pictureImage(row) {
+  try { return portraitImage(JSON.parse(row.Portrait), row.PictureId); } catch (e) { throw new Error(`The Pictures row ${row.PictureId} cannot be drawn: ${e.message}`); }
+}
+const wordsIn = (text) => String(text).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+async function pictureLibrary() {
+  const { kinds, pictures } = library(), worlds = otherWorldsPortraits({ all: true });
+  const theirs = worlds.flatMap((w) => w.portraits.map((p) => ({ id: p.key, label: p.name, kind: w.label, keywords: [...new Set([...wordsIn(p.label), ...wordsIn(w.label), 'world'])], image: p.image })));
+  const all = [...pictures, ...theirs];
+  return { kinds: [...kinds, ...worlds.map((w) => w.label)], worlds: worlds.map((w) => w.label), recent: await recentPictures(new Set(all.map((p) => p.id))), pictures: all };
+}
+const recentPictures = async (offered) => (await pictureUses.recent()).filter((id) => offered.has(id)).slice(0, RECENT);
 // One of them, as a portrait of this world (join { picture } and portrait { picture } of POST /api/world/edit): the Portraits row that holds that picture
-// already, or a new one named as the picture is. The world then goes out with the pictures it uses, and no others.
+// already, or a new one named as the picture is (another world's: bringPortrait). The world then goes out with the pictures it uses, and no others.
 function wearPicture(id) {
-  const row = ws.get('Pictures', id);
+  if (id.includes('/')) return bringPortrait(id).portrait;
+  const row = ws.hub.doc.Pictures.data.find((r) => r.PictureId === id);
   if (!row) throw new Error(`The platform has no picture ${id}`);
-  const image = portraitImage({ emoji: row.Emoji }), same = ws.rows('Portraits').find((p) => p.Image === image);
+  const image = pictureImage(row), same = ws.rows('Portraits').find((p) => p.Image === image);
   if (same) return same.PortraitId;
   let portrait = row.PictureId;
   for (let n = 2; ws.get('Portraits', portrait); n++) portrait = `${row.PictureId}${n}`;
   ws.insert('Portraits', { PortraitId: portrait, DisplayName: row.Label, Page: null, Image: image, SortOrder: Math.max(0, ...ws.rows('Portraits').map((r) => Number(r.SortOrder) || 0)) + 1 });
   return portrait;
 }
+// The pictures a change put on somebody (its ops, as the page said them), remembered as the ones used last.
+const picturesUsed = (ops) => pictureUses.add(ops.filter((o) => ['join', 'portrait'].includes(o.op)).map((o) => o.picture ?? o.portraitFrom).filter((id) => id != null).map((id) => ({ id: String(id) })));
 // The views this world is shown in, in order (owner, 2026-12-20: "let's change the interface to make that list of tabs extensible, and itself (potentially)
 // part of the world"): one row of tabs, the line, each at its address /worlds/<world>/v<n>/<view id>, and after it a + listing `available`, every visualizer
 // of the catalog this world does not show yet. The world names them in its __meta__ row world-views (the view part of a saved world); a world that names none is
@@ -161,7 +183,8 @@ function worldFileOf(rows, as) {
 
 export function mount(app) {
 app.get('/api/portraits/other-worlds', route(async () => ({ worlds: otherWorldsPortraits() })));
-app.get('/api/pictures', route(async () => pictureLibrary()));
+app.get('/api/pictures', route(pictureLibrary));
+app.get('/api/pictures/recent', route(async () => ({ recent: (await pictureLibrary()).recent })));      // (what a page that has the library asks again after a pick)
 
 app.get('/api/visualizers', route(async () => {
   const type = ws.rows('Graphs')[0]?.WorldType ?? 'Town';
@@ -178,4 +201,4 @@ app.get('/api/visualizers/:id', route(async (req) => {
 }));
 }
 
-export { fullRows, WORLDS_DIR, WORLD_KEY, builtIns, builtInRows, worldFileOf, savedCatalog, fromCatalog, viewsSaid, worldViews, changeViews, bringPortrait, wearPicture };
+export { fullRows, WORLDS_DIR, WORLD_KEY, builtIns, builtInRows, worldFileOf, savedCatalog, fromCatalog, viewsSaid, worldViews, changeViews, bringPortrait, wearPicture, picturesUsed };
