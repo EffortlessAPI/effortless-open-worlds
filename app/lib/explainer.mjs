@@ -253,7 +253,10 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
     if (taken) throw new Error(`${taken.Label} is somebody or something in the world; a class cannot take the name`);
     // (where the world HAS that class: a world of a type with no Person, a pizzeria or one started from scratch, gets a class that is a kind of nothing)
     const usual = ws.get('__meta__', 'new-class-kind-of')?.StringValue ?? null;
-    const said = subClassOf != null && String(subClassOf).trim() !== '' ? subClassOf : usual != null && classSaid(usual) ? usual : null;
+    // (and where it is the platform's: a Person somebody made in a world started from scratch is a class like the others there, and the Building made after it, for what
+    // somebody works at, is no kind of it. Until 2027-01-01 it was, and Bingham Financial was concluded to be a Person: kind-of-fact-op.test.mjs)
+    const person = usual == null ? null : classSaid(usual);
+    const said = subClassOf != null && String(subClassOf).trim() !== '' ? subClassOf : person && person.IsCarried !== true ? usual : null;
     let broader = null;
     if (said != null) {
       broader = classSaid(said);
@@ -283,7 +286,7 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
   // A kind of itself, by any number of steps, is refused; so is a parent that is no class. The platform's own classes (the rows no world
   // brought) keep the place the build gives them: a world is laid with the build's rows for them, so a change here would be gone at the next
   // opening, and it is refused in words in place of that.
-  function changeClass(said, { subClassOf, label } = {}) {
+  function changeClass(said, { subClassOf, label, disjointWith } = {}) {
     const cls = classSaid(said);
     if (!cls) throw notAClass(said);
     const changes = {};
@@ -305,7 +308,16 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
       if (taken) throw new Error(`${name} is taken: ${taken.Kind === 'class' ? 'another class' : 'somebody or something in the world'} has that name`);
       changes.Label = name;
     }
-    if (!Object.keys(changes).length) throw new Error(`Say what to change of ${cls.Label}: what it is a kind of, or its name`);
+    // The classes it shares no member with (Things.DisjointWith): the whole list, each by its name or id; none clears it.
+    if (disjointWith !== undefined) {
+      if (cls.IsCarried !== true) throw new Error(`${cls.Label} is one of the platform's own classes: what it is never together with is the build's to say. Say it of the other class: it holds both ways`);
+      const named = disjointWith === null ? [] : Array.isArray(disjointWith) ? disjointWith : String(disjointWith).split(',').filter((x) => x.trim());
+      const others = [...new Set(named.map((x) => { const other = classSaid(x); if (!other) throw notAClass(x); return other.ThingId; }))];
+      if (others.includes(cls.ThingId)) throw new Error(`${cls.Label} cannot be never together with itself: it would be a class nobody can be of`);
+      changes.DisjointWith = others.length ? others.join(', ') : null;
+      if (others.length) switchRule(ws.need('FiringKinds', 'disjoint').Rule, true);
+    }
+    if (!Object.keys(changes).length) throw new Error(`Say what to change of ${cls.Label}: what it is a kind of, its name, or what it is never together with`);
     const row = ws.patch('Things', cls.ThingId, changes);
     // (a class made a kind of one the world does not hold, the platform's Building in the Family Fair, brings it in, and what it is a kind of: as a
     // class added as a kind of one does (classNamed). Owner, 2026-12-22: "make all of the rides subclass of building. Then the rides will just show up
@@ -389,5 +401,5 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
     return { id: thing.ThingId, created };
   }
 
-  return { page, tools, switchFact, switchRule, removeFact, removeThings, runScenario, addFact, addThing, thingNamed, classNamed, classOfName, changeClass, classSaid, stateFact, nextNumbers, text };
+  return { page, tools, switchFact, switchRule, removeFact, removeThings, runScenario, addFact, addThing, thingNamed, classNamed, classOfName, changeClass, classSaid, bringIn, stateFact, nextNumbers, text };
 }

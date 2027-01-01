@@ -2,8 +2,9 @@
 // at the bottom", "I want to be able to go to a visualizer, and then be able to easily populate that visualizer manually, or with the help of discuss").
 //
 // A view's page loads this file and nothing else: it finds which view the page is, by its address, and draws itself after the page's `main`. Each kind of thing
-// and kind of fact the view knows stands there with its name, what it is (the rulebook's ViewTerms) and how many the world has. A + puts one in: a thing by its
-// name, a fact through the one popup that states facts (fact-pop.js). One this world does not have yet is taken into its ontology first, with what it needs.
+// and kind of fact the view knows stands there with its name, what it is (the rulebook's ViewTerms) and how many the world has. A + puts one in: a thing through
+// the dialog that adds one (add-thing.js), its kind picked already, a fact through the one popup that states facts (fact-pop.js). One
+// this world does not have yet is taken into its ontology first, with what it needs.
 // "Add several at once" is the popup of ticks (terms-pick.js); "Ask Discuss" opens the conversation with a first sentence in its box. What the world works out is
 // folded at the foot. Nothing is decided here: the terms are GET /api/world/terms, the world GET /api/world, a change POST /api/world/edit.
 import { worldChanged, onWorldChanged } from './world-changes.js';
@@ -30,15 +31,14 @@ const CSS = `#view-terms { margin: 12px; padding: 16px 18px 14px; background: #f
 #view-terms li { display: flex; align-items: flex-start; gap: 10px; padding: 9px 10px; border: 1px solid #e0e6ec; border-radius: 10px; } #view-terms li.absent { border-style: dashed; }
 #view-terms li > div { flex: 1; min-width: 0; } #view-terms li b { font-weight: 600; font-size: 14px; color: inherit; } #view-terms li small { color: #5a6877; margin-left: 6px; font-size: 12px; } #view-terms li p { margin: 2px 0 0; color: #44525f; font-size: 13px; }
 #view-terms .vt-plus { flex: none; width: 26px; height: 26px; padding: 0; border: 1px solid #3b2fb8; border-radius: 50%; background: #fff; color: #3b2fb8; font-weight: 700; font-size: 16px; line-height: 1; } #view-terms .vt-plus:hover { background: #3b2fb8; color: #fff; }
-#view-terms form { margin: 6px 0 0; } #view-terms input { width: 100%; box-sizing: border-box; padding: 5px 10px; border: 1px solid #b8c2cc; border-radius: 999px; background: #fff; color: inherit; font: inherit; }
 #view-terms details { margin-top: 14px; } #view-terms summary { cursor: pointer; color: #4b5866; } #view-terms details ul { margin-top: 8px; }
 #view-terms .vt-said { margin: 10px 0 0; color: #b42318; } #view-terms .vt-said:empty { display: none; }
 @media (prefers-color-scheme: dark) { #view-terms { background: #162231; border-color: #33465a; color: #e6edf5; } #view-terms li { border-color: #33465a; } #view-terms h3, #view-terms .vt-head p, #view-terms li small, #view-terms li p, #view-terms summary { color: #9fb0c3; }
-  #view-terms input, #view-terms .vt-plus, #view-terms .vt-ask { background: #0f1926; } #view-terms .vt-plus, #view-terms .vt-ask { color: #b9b3ff; border-color: #8d86dd; } #view-terms .vt-said { color: #ff9c8f; } }`;
+  #view-terms .vt-plus, #view-terms .vt-ask { background: #0f1926; } #view-terms .vt-plus, #view-terms .vt-ask { color: #b9b3ff; border-color: #8d86dd; } #view-terms .vt-said { color: #ff9c8f; } }`;
 
 const box = document.createElement('section');
 box.id = 'view-terms'; box.hidden = true;
-let view = null, mine = null, naming = null, busy = false, trouble = '', drawn = '';
+let view = null, mine = null, library = null, busy = false, trouble = '', drawn = '';
 const words = (key, values) => { const t = view?.texts?.[key]; if (t == null) throw new Error(`The world has no page text ${key}`); return values ? t.replace(/\{(\w+)\}/g, (_, k) => values[k]) : t; };
 const term = (id) => mine.terms.find((t) => t.id === id);
 
@@ -54,8 +54,7 @@ const countOf = (t) => (t.state !== 'in' ? 0 : t.kind === 'class' || t.kind === 
 function item(t) {
   const n = countOf(t), shape = [t.of, t.to].filter(Boolean).join(' → ');
   const plus = t.workedOut ? '' : `<button type="button" class="vt-plus" data-plus="${esc(t.id)}"${busy ? ' disabled' : ''} title="${esc(words(t.kind === 'class' ? 'terms-add-thing' : 'terms-add-fact', { label: t.label }))}" aria-label="${esc(words(t.kind === 'class' ? 'terms-add-thing' : 'terms-add-fact', { label: t.label }))}">+</button>`;
-  return `<li data-term="${esc(t.id)}" class="${t.state === 'in' ? 'in' : 'absent'}"${shape ? ` title="${esc(shape)}"` : ''}><div><b>${esc(t.label)}</b>${n ? `<small>${esc(words('terms-here', { count: n }))}</small>` : ''}${t.about ? `<p>${esc(t.about)}</p>` : ''}` +
-    `${naming === t.id ? `<form data-name="${esc(t.id)}"><input autocomplete="off" enterkeyhint="done" placeholder="${esc(words('terms-name-it'))}" aria-label="${esc(words('terms-name-it'))}"></form>` : ''}</div>${plus}</li>`;
+  return `<li data-term="${esc(t.id)}" class="${t.state === 'in' ? 'in' : 'absent'}"${shape ? ` title="${esc(shape)}"` : ''}><div><b>${esc(t.label)}</b>${n ? `<small>${esc(words('terms-here', { count: n }))}</small>` : ''}${t.about ? `<p>${esc(t.about)}</p>` : ''}</div>${plus}</li>`;
 }
 function draw() {
   box.hidden = !mine;
@@ -67,10 +66,7 @@ function draw() {
     group('terms-things', said.filter((t) => t.kind === 'class')) + group('terms-facts', said.filter((t) => t.kind !== 'class')) +
     (worked.length ? `<details${box.querySelector('details')?.open ? ' open' : ''}><summary>${esc(words('terms-worked-out', { count: worked.length }))}</summary>${list(worked)}</details>` : '');
   if (html === drawn) return;
-  const typed = box.querySelector('form input')?.value ?? '';
   drawn = html; box.innerHTML = html;
-  const input = box.querySelector('form input');
-  if (input) { input.value = typed; input.focus({ preventScroll: true }); }
 }
 // A change: the world as it is then, and every page that shows it looks (this one's picture too).
 async function edit(ops) {
@@ -90,29 +86,25 @@ box.addEventListener('click', (e) => {
   const plus = e.target.closest('[data-plus]');
   if (!plus) return;
   const t = term(plus.dataset.plus);
-  if (t.kind === 'class') { naming = naming === t.id ? null : t.id; trouble = ''; draw(); return; }
+  if (t.kind === 'class') {
+    trouble = ''; draw();
+    library ??= call('GET', '/api/pictures').catch((err) => { library = null; throw err; });
+    // (a kind this world does not have yet is taken in when the thing is saved, never by opening the dialog)
+    window.AddThing.open({ view, words, library, is: [{ id: t.id, label: t.label }], nameLike: words('terms-name-it'),
+      edit: async (ops) => { if (ops.some((o) => o.object === t.id)) await have(t.id); await edit(ops); } });
+    return;
+  }
   attempt(async () => {
     if (!view.individuals.length) throw new Error(words('terms-need-things'));
     await have(t.id);
   }).then(() => { const anchor = box.querySelector(`[data-plus="${t.id}"]`); if (!trouble && anchor) window.FactPop.open({ anchor, view, words, property: t.id, edit: async (ops) => { await edit(ops); return true; } }); });
 });
-box.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const id = e.target.dataset.name, label = e.target.querySelector('input').value.trim();
-  if (!label || busy) return;
-  attempt(async () => {
-    await have(id);
-    await edit([{ op: 'join', label }, { op: 'state', subjectNamed: label, property: view.properties.find((p) => p.PropertyKind === 'type').PropertyId, object: id }]);
-    naming = null;
-  });
-});
-box.addEventListener('keydown', (e) => { if (e.key === 'Escape' && naming) { e.stopPropagation(); naming = null; draw(); } });
 
 (async () => {
   const style = document.createElement('style');
   style.textContent = CSS; document.head.append(style);
   await script('/world-tools.js', () => window.WorldTools);
-  await Promise.all([script('/fact-pop.js', () => window.FactPop), script('/terms-pick.js', () => window.TermsPick)]);
+  await Promise.all([script('/fact-pop.js', () => window.FactPop), script('/terms-pick.js', () => window.TermsPick), script('/picture-pick.js', () => window.PicturePick), script('/add-thing.js', () => window.AddThing)]);
   (document.querySelector('main') ?? document.body.lastElementChild).after(box);
   const again = () => { if (!busy) look().catch((e) => console.error(e)); };
   await look();

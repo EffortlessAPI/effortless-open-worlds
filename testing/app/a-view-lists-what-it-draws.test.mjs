@@ -49,9 +49,10 @@ test('an empty garage is filled from the list under it: a thing by its name, a f
     const add = async (id, name) => {
       await page.until(`${li(id)}?.querySelector('[data-plus]:not([disabled])')`, `a + for ${id}`);
       await page.run(`${li(id)}.querySelector('[data-plus]').click()`);
-      await page.until(`${li(id)}.querySelector('form input')`, 'a box for its name');
-      await page.run(`(() => { const i = ${li(id)}.querySelector('form input'); i.value = ${JSON.stringify(name)}; i.form.requestSubmit(); })()`);
-      await page.until(`!${li(id)}.querySelector('form') && /1 here/.test(${li(id)}.textContent)`, `${name} is here`);
+      // (since 2027-01-01 the name is typed in Add a thing, the dialog of the graph's +, with this kind picked; until then a box opened in the line itself)
+      await page.until(`document.querySelector('#add-thing [data-at-class="${id}"][aria-pressed="true"]')`, 'Add a thing, its kind picked');
+      await page.run(`(() => { const i = document.querySelector('#add-thing [data-at="name"]'); i.value = ${JSON.stringify(name)}; i.form.requestSubmit(); })()`);
+      await page.until(`!document.getElementById('add-thing') && /1 here/.test(${li(id)}.textContent)`, `${name} is here`);
     };
     try {
       await page.until(`document.getElementById('view-terms') && !document.getElementById('view-terms').hidden`, 'the list under the garage');

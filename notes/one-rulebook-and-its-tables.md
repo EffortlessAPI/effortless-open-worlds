@@ -351,3 +351,41 @@ formulas. `TOWNS-PLAN.md` ("One stored rulebook; the town as tables is generated
 - **A carried kind of link gets its rules in the tables**: there every property is a table like any other, so a
   symmetric kind somebody brings is mirrored once it is switched into the ontology. The stored rulebook's own engine
   still concludes nothing for a carried kind (it has no candidate rows); where the two differ, the tables are right.
+
+## Changes that say what a kind of fact, an axiom or a class is (2027-01-01)
+
+The server half of [the graph as a world builder](the-graph-as-a-world-builder.md). Until this date a page made a kind of fact
+through the rails, naming the table `Properties` and its columns, and composed an axiom's id itself. Each of these is an op of
+`POST /api/world/edit` (`changeWorld` in `app/routes/world.mjs`), and the kinds and axioms are made in one module, `app/lib/kinds.mjs`.
+
+- **`{ op: 'kind', label, inverseLabel?, from?, to?, single?, symmetric?, transitive?, datatype? }`** makes a kind of fact. With `datatype`
+  (`text`, `number`, `integer`, `yes/no`, `moment`) it is a value, one at a time unless `single: false`; without it, a link, many
+  unless `single: true`. `from` and `to` are classes by name or id. A name the world has no class by is made one, as "is a" makes one.
+- **`{ op: 'kind', property, ... }`** changes what is said of one and leaves the rest. `from`, `to` and `inverseLabel` are cleared
+  with `null`. The id stays when the words change, so new words can give an id that is taken: the next one is used (`worksAt2`).
+- **`{ op: 'axiom', kind, property, first, second?, on }`**, `kind` being `inverse`, `subproperty`, `chain` or `disjoint`. The id is
+  `axiomId` in `worldfile.mjs`, the one a world file's axiom has. An inverse is said of both kinds (two rows), as OWL's is, and taken back of
+  both. A kind of fact has one inverse and one chain: a second is refused by name, and `on: false` for the old one may go in the
+  same change. `on: false` for an axiom nobody stated changes nothing.
+- **A rule that is off is switched on** with the axiom it reads (`FiringKinds.Rule` says which), for `symmetric`, `transitive`, `from`,
+  `to`, each kind of axiom and `disjointWith`. Taking the axiom back leaves the rule as it is.
+- **`{ op: 'class', label | class, disjointWith }`** takes the whole list, by names or ids; `null` or `[]` clears it. In `GET /api/world` a class says
+  `disjointWith` (its own list) and `disjointSaidBy` (the classes that list it), with its `portrait` and `image`.
+- **`{ op: 'portrait' }` and `{ op: 'picture' }`** take a class of the world's own. Its picture is in the world's file (`classes[].portrait`).
+- **`{ op: 'derive', property, formula?, label? }`** changes a worked-out value. Its class and datatype are changed with `op: 'kind'`.
+- **A kind of fact is named by its id or its words** in `state`, `unstate`, `kind`, `axiom` and `derive`, so one change can make a kind and state a
+  fact of it. The answer's `kinds` lists the ids that `kind` and `derive` made or changed.
+- **The platform's own are refused in words**: the kinds of fact, axioms and classes of the world's type. A world file does not say
+  them, so a change would be gone when the world goes out as a file or grows. The rails (`add`, `change`, `remove`) still let a
+  page change a platform kind of fact, with that loss.
+- **`GET /api/owl/ontology.ttl?of=<id>`** is what the whole file says of one thing, under the file's prefixes: `turtleOf` in `app/lib/owl.mjs` cuts
+  it from the writer's text. An id the world does not have is a 404.
+
+Two things were put right on the way. A Person somebody made in a world started from scratch no longer makes each later class a kind of Person
+(`classNamed`: that default is for the platform's Person). And a world with a class and a spare portrait of one id (a class Library beside
+the spare portrait Library) wrote a file that was refused when it came back: the spare portrait goes out under the next free id.
+
+A chain that extends its own head by one link (`a` follows from `b` and then `a`) is computed by TypeScript and Postgres, and the OWL rules fail to
+build for it: `rulebook-to-owl` stops with "closure ABSteps.ABStepsClosure: ABSteps.StepFrom is not a relationship". That is the hosted tool's to fix.
+
+Tests: `kind-of-fact-op`, `axiom-op`, `class-says-more`, `derive-changed` and `turtle-of-one-thing`, in `testing/app/`.

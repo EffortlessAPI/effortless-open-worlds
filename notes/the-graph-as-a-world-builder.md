@@ -1,6 +1,7 @@
 # The Graph as a world builder (a design, 2027-01-01)
 
-> A design, not yet built. The mock that goes with it is [world-builder-mock.html](world-builder-mock.html): open it from
+> A design. Built so far: the picture chooser on a card, and Add a thing from the +, from a drag and under a view (`add-thing.js`,
+> `add-a-thing.test.mjs`; "Somebody from another world" left its foot: other worlds' pictures belong to the library). The mock that goes with it is [world-builder-mock.html](world-builder-mock.html): open it from
 > the file system and click through it. Its data is in the page and it saves nothing.
 
 Owner, 2027-01-01: "Let's make the + button work better in the visualizers tabs", "there should be a list of avatars - not

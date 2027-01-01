@@ -44,11 +44,13 @@ app.post('/api/concepts/rulebook', route((req) => write(async () => {
 })));
 app.get('/api/owl/ontology.ttl', async (req, res) => {
   try {
-    const text = await owl.turtle(engineOf(req), { switched: req.query.switched === '1' });
+    const whole = await owl.turtle(engineOf(req), { switched: req.query.switched === '1' });
+    // (of: what the file says of one thing, a class or a kind of fact, by its id; a card's Details)
+    const of = req.query.of === undefined ? null : String(req.query.of), text = of === null ? whole : owl.of(of, whole);
     res.type('text/turtle').set('Content-Disposition', `${req.query.view === '1' ? 'inline' : 'attachment'}; filename="${owlFileName()}"`).send(text);
   } catch (e) {
     console.error(e.message);
-    res.status(400).json({ error: e.message });
+    res.status(e.status ?? 400).json({ error: e.message });
   }
 });
 // A Turtle file taken in: its classes, properties, axioms, individuals and facts become the ontology's, as unsaved

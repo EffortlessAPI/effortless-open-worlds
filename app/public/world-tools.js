@@ -170,6 +170,17 @@
   }
   // The links one individual can be stated to have to another: the kinds of link the world keeps that a reader may state.
   const linkable = (view) => need(view, 'properties').filter((p) => p.PropertyKind === 'object' && p.IsOutOfOntology !== true && p.IsUserAddable === true).map((p) => ({ id: p.PropertyId, label: p.Label }));
+  // Which kind of link words mean: one the world has, whatever the case (switched on when the world keeps it out), or a new one, made by the same change.
+  // { property, ops }, a kind being said by its words as well as by its id; { taken: label } when the words are another kind of fact's (a value's, is a's, one
+  // nobody states); null for no words. What cannot be a name is the world's to refuse.
+  function linkInWords(view, text) {
+    const words = String(text ?? '').trim();
+    if (!words) return null;
+    const there = need(view, 'properties').find((p) => String(p.Label ?? '').trim().toLowerCase() === words.toLowerCase());
+    if (!there) return { property: words, ops: [{ op: 'kind', label: words }] };
+    if (there.PropertyKind !== 'object' || there.IsUserAddable !== true) return { taken: there.Label };
+    return { property: there.PropertyId, ops: there.IsOutOfOntology === true ? [{ op: 'uses', property: there.PropertyId, on: true }] : [] };
+  }
   // The kinds of fact a reader may state between two things, with the classes their domain and range name (null: said of anything), less the ones the
   // world works out from others (a chain's, a subproperty's or a transitive property's), the one place every visualizer's drop menu reads them.
   const statable = (view) => {
@@ -180,5 +191,5 @@
 
   // The small trash can beside a stated fact, on the street's lists and the graph's (its only drawing: one icon, so both draw the same one).
   const TRASH = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.2c0 .4.4.8.8.8h4.2c.4 0 .8-.4.8-.8l.6-8.2M7 7v4M9 7v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  return { isWording, articled, needsAn, waiting, joinOp, newOp, fromOp, otherWorldsHtml, leaveOps, facts, unstateOp, picks, pickOps, linkable, statable, spaced, TRASH };
+  return { isWording, articled, needsAn, waiting, joinOp, newOp, fromOp, otherWorldsHtml, leaveOps, facts, unstateOp, picks, pickOps, linkable, statable, linkInWords, spaced, TRASH };
 });

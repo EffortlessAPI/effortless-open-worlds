@@ -121,7 +121,16 @@ export function createTablesEngine({ tables, ws, projectDir, workDir, effortless
   // stamp.json, counted as made, was kept beside .made-by, and every later asker got Express's 404 page: 16 test files red on one CI run).
   // A making that leaves any out is refused by name, nothing of it is kept, and the next asker tries again; a part left that way by an
   // earlier run (.made-by and the rest, one file missing) is made again, not served.
-  async function generate(h, folder, proofs, command, after = () => {}) {
+  // One making of a place at a time: a change undone and done again is a new home of the same folder, asked for while the first home's making is still at work
+  // there. The second waits, and finds it made (testing/tables/a-part-is-made-once-at-a-time.test.mjs).
+  const makings = new Map();           // place -> the last making asked for
+  function generate(h, folder, ...rest) {
+    const place = path.join(h.dir, folder), before = makings.get(place) ?? Promise.resolve();
+    const mine = before.catch(() => {}).then(() => make(h, folder, ...rest)).finally(() => { if (makings.get(place) === mine) makings.delete(place); });
+    makings.set(place, mine);
+    return mine;
+  }
+  async function make(h, folder, proofs, command, after = () => {}) {
     const place = path.join(h.dir, folder), madeBy = path.join(place, '.made-by'), said = JSON.stringify([...command, toolOfBuild(command[0])]);
     const missingIn = (dir) => proofs.filter((f) => !fs.existsSync(path.join(dir, f)));
     const made = missingIn(place).length === 0;

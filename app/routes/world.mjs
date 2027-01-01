@@ -9,9 +9,12 @@ import { ws, engines, explainer, tables, tablesEngine, engineOf, engineIdOf, wor
 import { route, write, takeFiles, worldNow } from '../core/state.mjs';
 import { rowAdd, rowChange } from './admin.mjs';
 import { comesWith, leftBehind } from '../lib/left-behind.mjs';
-import { changeViews, bringPortrait, wearPicture, builtIns, worldViews } from './views.mjs';
+import { changeViews, bringPortrait, wearPicture, picturesUsed, builtIns, worldViews } from './views.mjs';
 import { termsOf, termSources, definitionOf } from '../lib/terms.mjs';
 import { hiddenInRows } from '../lib/world-kinds.mjs';
+import { createKinds } from '../lib/kinds.mjs';
+
+const ofFact = createKinds({ ws, explainer });
 
 // A change to the world, said as what it is: a fact stated or taken back, a rule or a kind of fact switched, a value of the one
 // world row set. Each is the stored rulebook's own operation (the ones her page's Add fact form and rule switches use), all of
@@ -24,6 +27,12 @@ import { hiddenInRows } from '../lib/world-kinds.mjs';
 //   { op: 'join', label, portrait? }    { op: 'leave', id }    { op: 'rename', id, label }    { op: 'portrait', id, portrait }
 //   { op: 'clock', running?, speed?, at?, by? }    the world's clock run or stopped, sped up or slowed, set to the instant `at`, or wound on (or back) by `by` seconds
 //   { op: 'derive', label, formula, datatype?, of? }    a value worked out by a formula in the ontology's own names (worlds/README.md)
+//   { op: 'derive', property, formula?, label? }        one the world works out already, its formula or its words changed
+//   { op: 'kind', label, inverseLabel?, from?, to?, single?, symmetric?, transitive?, datatype? }    a kind of fact: a link, or with datatype a value
+//   { op: 'kind', property, <any of the same> }         one there is, changed in what is said (lib/kinds.mjs; a class by its name or id, made when there is none)
+//   { op: 'axiom', kind: 'inverse' | 'subproperty' | 'chain' | 'disjoint', property, first, second?, on }    how kinds of fact relate, said or taken back
+//   { op: 'class', label | class, subClassOf?, newLabel?, disjointWith? }    a class made or changed; portrait and picture take a class's id too
+//   (a kind of fact is said by its id or its words in state, unstate, kind, axiom and derive; the answer's `kinds` are the ids kind and derive made or changed)
 //   { op: 'grow', into }        the world grown into a bigger built-in world of the same terms (lib/grow.mjs; a change of its own)
 //   { op: 'bring', terms }      terms one of the world's views can draw, taken into the world with what they need (lib/terms.mjs; a change of its own)
 // What a page may set on the world row is what rows say it may: a street feature's switch, a defined class's switch and the
@@ -201,8 +210,15 @@ async function changeWorld(req, ops) {
     return ws.rows('Portraits').find((r) => !worn.has(r.PortraitId) && (spaced(r.PortraitId).toLowerCase() === k || String(r.DisplayName || '').toLowerCase() === k));
   };
   const individual = (id) => { const t = ws.need('Things', String(id)); if (t.Kind !== 'individual') throw new Error(`${id} is a ${t.Kind}, not somebody or something in the world`); return t.ThingId; };
+  // (who can wear a picture: an individual, or a class of the world's own. A class of the platform's is the build's row at every opening, its picture with it)
+  const pictured = (id) => {
+    const t = ws.need('Things', String(id));
+    if (t.Kind !== 'class') return individual(id);
+    if (t.IsCarried !== true) throw new Error(`${t.Label} is one of the platform's own classes: it is the same in every world, its picture too`);
+    return t.ThingId;
+  };
   const factOf = (op) => {
-    const prop = ws.need('Properties', String(op.property)), literal = prop.PropertyKind === 'datatype';
+    const prop = ofFact.kindSaid(op.property), literal = prop.PropertyKind === 'datatype';
     if (literal && op.value == null) throw new Error(`${prop.Label} is said of a value: send value`);
     const value = literal ? String(op.value).trim() : null;
     if (literal && value === '') throw new Error(`${prop.Label} needs a value`);
@@ -238,7 +254,7 @@ async function changeWorld(req, ops) {
     return { prop, subject, object, value };
   };
   // (a list that grows while it is read: somebody who joins may bring what is said of them, right after they come)
-  const todo = [...ops];
+  const todo = [...ops], kinds = new Set();
   for (const [at, op] of todo.entries()) {
     if (op.op === 'state') { const f = factOf(op); explainer.stateFact(next, f.subject, f.prop, f.object, f.value); }
     else if (op.op === 'unstate') {
@@ -313,9 +329,13 @@ async function changeWorld(req, ops) {
       // somebody is then stated to be one like any other class.
       // A class there is already is changed (what it is a kind of, its name in words: explainer.changeClass), when the change says which.
       const there = explainer.classSaid(op.class ?? op.label);
-      if (there && (op.subClassOf !== undefined || op.newLabel !== undefined)) explainer.changeClass(there.ThingId, { subClassOf: op.subClassOf, label: op.newLabel });
+      // (and the classes it is never together with, disjointWith: the rule that reads it is switched on with it)
+      if (there && (op.subClassOf !== undefined || op.newLabel !== undefined || op.disjointWith !== undefined)) explainer.changeClass(there.ThingId, { subClassOf: op.subClassOf, label: op.newLabel, disjointWith: op.disjointWith });
       else if (op.class != null && !there) throw new Error(`"${op.class}" is not a class of this world`);
-      else explainer.classNamed(op.label, { subClassOf: op.subClassOf });
+      else {
+        const made = explainer.classNamed(op.label, { subClassOf: op.subClassOf });
+        if (op.disjointWith !== undefined) explainer.changeClass(made.ThingId, { disjointWith: op.disjointWith });
+      }
       next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
     } else if (op.op === 'add' || op.op === 'change' || op.op === 'remove') {
       // The rails (owner, 2026-12-19: "Why can't we open up the rails, and basically train that bot to update anything about the ontology. Nothing
@@ -354,10 +374,10 @@ async function changeWorld(req, ops) {
     } else if (op.op === 'portrait') {
       // The picture somebody wears: one of the rulebook's portraits, one of the platform's library (picture: '<PictureId>'), or none.
       const worn = op.picture != null ? wearPicture(String(op.picture)) : op.portrait;
-      ws.patch('Things', individual(op.id), { Portrait: worn == null || worn === '' ? null : ws.need('Portraits', String(worn)).PortraitId });
+      ws.patch('Things', pictured(op.id), { Portrait: worn == null || worn === '' ? null : ws.need('Portraits', String(worn)).PortraitId });
     } else if (op.op === 'picture') {
-      // A picture by its address: the portrait of this individual's own (<id>-picture), made or changed, and worn.
-      const id = individual(op.id), image = String(op.image ?? '').trim(), key = `${id}-picture`;
+      // A picture by its address: the portrait of this individual's (or class's) own (<id>-picture), made or changed, and worn.
+      const id = pictured(op.id), image = String(op.image ?? '').trim(), key = `${id}-picture`;
       if (!/^https?:\/\/\S+$/i.test(image)) throw new Error('A picture is the address of an image (https://...)');
       if (ws.get('Portraits', key)) ws.patch('Portraits', key, { Image: image });
       else ws.insert('Portraits', { PortraitId: key, DisplayName: ws.need('Things', id).Label, Page: null, Image: image, SortOrder: Math.max(0, ...ws.rows('Portraits').map((r) => Number(r.SortOrder) || 0)) + 1 });
@@ -388,23 +408,18 @@ async function changeWorld(req, ops) {
       }
       ws.patch('Graphs', worldRow()[ws.table('Graphs').key], values);
     } else if (op.op === 'derive') {
-      // A value worked out by a formula (Properties.ValueFormula), a kind of fact like any other: a Properties row the ontology form holds as it
-      // holds every value property, added through the rails' own rowAdd, and the world's own (IsCarried), so it goes out with the world's file.
+      // A value worked out by a formula (Properties.ValueFormula), made, or (with property) its formula or its words changed: lib/kinds.mjs.
       // The formula names the ontology's values and links ({{heightCm}}, {{isRiding.rideSeconds}}, SUM/MIN/MAX/COUNT, NOW()); the platform writes
       // it as the tables' formulas, and a formula it cannot compute is refused in words with the whole change (the write computes the world).
-      const label = String(op.label ?? '').trim(), formula = String(op.formula ?? '').trim();
-      if (!label || !formula) throw new Error('A derived value needs a name (label) and a formula');
-      const datatypes = { number: 'xsd:decimal', integer: 'xsd:integer', text: 'xsd:string', string: 'xsd:string', boolean: 'xsd:boolean', datetime: 'xsd:dateTime', time: 'xsd:dateTime' };
-      const datatype = datatypes[String(op.datatype ?? 'number').toLowerCase()];
-      if (!datatype) throw new Error(`A derived value is ${Object.keys(datatypes).join(', ')}, not ${JSON.stringify(op.datatype)}`);
-      const id = op.id ? String(op.id) : label.replace(/[^A-Za-z0-9]+(.)?/g, (_, c) => (c ? c.toUpperCase() : '')).replace(/^./, (c) => c.toLowerCase());
-      if (!/^[A-Za-z][A-Za-z0-9]*$/.test(id)) throw new Error(`"${label}" gives no name a property can have: use letters and digits`);
-      if (ws.get('Properties', id)) throw new Error(`The world has a kind of fact ${id} already`);
-      const domain = op.of == null ? null : (explainer.classSaid(op.of)?.ThingId ?? (() => { throw new Error(`"${op.of}" is not a class of this world`); })());
-      const blank = Object.fromEntries(ws.table('Properties').stored.map((f) => [f, null]));
-      await rowAdd(engine, 'Properties', { ...blank, PropertyId: id, Label: label, PropertyKind: 'datatype', Datatype: datatype, IsUserAddable: false, HasOneCurrentValue: true,
-        IsSymmetric: false, IsTransitive: false, IsOutOfOntology: false, IsCarried: true, DomainClass: domain, ValueFormula: formula.startsWith('=') ? formula : `=${formula}`,
-        SortOrder: Math.max(0, ...ws.rows('Properties').map((r) => Number(r.SortOrder) || 0)) + 1 }, next);
+      kinds.add(ofFact.derive(op));
+      next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
+    } else if (op.op === 'kind') {
+      // A kind of fact made or changed, said as what it is: its words, the classes it runs between, one or many, both ways, carrying on, what it holds.
+      kinds.add(ofFact.changeKind(op));
+      next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
+    } else if (op.op === 'axiom') {
+      // How two kinds of fact relate: an inverse, a kind of, a chain, never together.
+      ofFact.sayAxiom(op);
       next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
     } else if (op.op === 'home') {
       // A new home of the world for somebody (the street's empty lot): a House whose number is the world's next (Graphs.NextHouseNumber, worked out by
@@ -428,12 +443,13 @@ async function changeWorld(req, ops) {
       // Whoever leaves takes the rows that name them (explainer.removeThings), and the candidate rows follow the cast.
       explainer.removeThings([individual(op.id)]);
       next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
-    } else throw new Error(`Unknown change ${JSON.stringify(op.op)}: it is state, unstate, close, rule, property, set, clock, derive, grow, bring, join, class, rename, portrait, picture, home, leave, or add, change, remove (a row of one of the ontology's tables)`);
+    } else throw new Error(`Unknown change ${JSON.stringify(op.op)}: it is state, unstate, close, rule, property, set, clock, kind, axiom, derive, grow, bring, join, class, rename, portrait, picture, home, leave, or add, change, remove (a row of one of the ontology's tables)`);
   }
   // The candidate rows follow what is stated now (candidates.mjs: none for a fact a stated fact rules out, a house as somebody's parent; they come back when
   // that fact is taken back).
   next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
-  return {};
+  await picturesUsed(ops);        // (the app's list of the pictures used last: routes/views.mjs)
+  return kinds.size ? { kinds: [...kinds] } : {};
 }
 
 export function mount(app) {

@@ -139,6 +139,8 @@ export function drawWorld(file, random = Math.random) {
 
 // The file, laid over this build's rulebook file (hubPath): a whole version's rows { Table: rows }.
 export const AXIOM_KINDS = ['inverse', 'subproperty', 'chain', 'disjoint'];
+// The id an axiom has, by what it says ({ kind, property, first }): the ontology form's own (any other is refused when the world's tables are written).
+export const axiomId = (a) => (['inverse', 'chain'].includes(a.kind) ? `${a.kind}:${a.property}` : `${a.kind}:${a.property}~${a.first}`);
 export function worldRows(given, hubPath, { random = Math.random } = {}) {
   const file = drawWorld(readWorldFile(given), random);
   const ws = new Workspace(hubPath);
@@ -174,8 +176,9 @@ export function worldRows(given, hubPath, { random = Math.random } = {}) {
 
   const world = {};
   const people = new Set(their.individuals.map((i) => i.id));
-  const pictured = [...their.individuals.filter((i) => i.portrait), ...list(file.portraits)];
-  world.Portraits = pictured.map((p, i) => portraitRow(p, file.id, i + 1));
+  const pictured = [...their.individuals.filter((i) => i.portrait), ...list(file.portraits)], classPictures = their.classes.filter((c) => c.portrait);
+  // (a class of the world's own may wear a picture too, as an individual does: a portrait by the class's id)
+  world.Portraits = [...pictured, ...classPictures].map((p, i) => portraitRow(p, file.id, i + 1));
   // A name typed where a person is added finds their picture (PortraitAliases): the label and the full name, in lower case.
   const aliases = new Map();
   for (const p of pictured) for (const words of [p.label, p.name, p.id]) if (words && !aliases.has(String(words).toLowerCase())) aliases.set(String(words).toLowerCase(), p.id);
@@ -214,7 +217,7 @@ export function worldRows(given, hubPath, { random = Math.random } = {}) {
   world.Things = [
     ...their.individuals.map((i, n) => ({ ThingId: i.id, Label: i.label, Kind: 'individual', SortOrder: n + 1, Portrait: i.portrait ? i.id : null, SubClassOf: null, IsCarried: false, ...closedOf(i.id) })),
     ...platformClasses.map((t) => ({ ...t, IsOutOfOntology: null, ...classIn(t.ThingId) })),
-    ...their.classes.map((c, n) => ({ ThingId: c.id, Label: c.label ?? c.id, Kind: 'class', SortOrder: order + their.individuals.length + n + 1, Portrait: null, SubClassOf: c.subClassOf ?? null, ...(ws.table('Things').byName.DisjointWith ? { DisjointWith: disjointCells.get(c.id) } : {}), IsCarried: true, ...(uses[c.id] === false ? { IsOutOfOntology: true } : {}) })),
+    ...their.classes.map((c, n) => ({ ThingId: c.id, Label: c.label ?? c.id, Kind: 'class', SortOrder: order + their.individuals.length + n + 1, Portrait: c.portrait ? c.id : null, SubClassOf: c.subClassOf ?? null, ...(ws.table('Things').byName.DisjointWith ? { DisjointWith: disjointCells.get(c.id) } : {}), IsCarried: true, ...(uses[c.id] === false ? { IsOutOfOntology: true } : {}) })),
   ];
   if (world.Things.some((t) => t.IsOutOfOntology === true) && !ws.table('Things').byName.IsOutOfOntology) fail("says a class is out of its ontology, and this build's Things has no IsOutOfOntology to hold it");
 
@@ -258,7 +261,7 @@ export function worldRows(given, hubPath, { random = Math.random } = {}) {
         if (!('From' in axiomRow)) fail(`has a chain of ${a.property} from ${a.from}, and this build's PropertyAxioms has no From to hold it`);
         if (!classIds.has(a.from) && !definedIds.has(a.from)) fail(`has a chain of ${a.property} from ${a.from}, which is no class of the platform's or of the world's, and no class either works out`);
       }
-      return { ...axiomRow, PropertyAxiomId: a.id ?? (['inverse', 'chain'].includes(a.kind) ? `${a.kind}:${a.property}` : `${a.kind}:${a.property}~${a.first}`), Kind: a.kind, Property: a.property, First: a.first, Second: a.second ?? null,
+      return { ...axiomRow, PropertyAxiomId: a.id ?? axiomId(a), Kind: a.kind, Property: a.property, First: a.first, Second: a.second ?? null,
         ...(a.through !== undefined ? { Through: a.through } : {}), ...(a.from !== undefined ? { From: a.from } : {}), IsCarried: true };
     }),
   ];
@@ -366,7 +369,12 @@ export function worldFile(ws, as = {}) {
   const portraits = new Map(ws.rows('Portraits').map((p) => [p.PortraitId, p]));
   const pictureOf = (p) => { const spec = portraitSpec(p.Image); if (spec?.url && p.Page && p.Page !== spec.url && !String(p.Page).startsWith('world:')) spec.page = p.Page; return spec; };
   const individuals = things.filter((t) => t.Kind === 'individual').sort(bySort);
-  const worn = new Set(individuals.map((t) => t.Portrait).filter(Boolean));
+  const typeTaxonomy = taxonomyIds(world.WorldType || TYPE_OF_BEFORE), platforms = typeTaxonomy.properties;
+  const ownClass = (t) => t.IsCarried === true || !typeTaxonomy.classes.has(t.ThingId);
+  const ownClasses = things.filter((t) => t.Kind === 'class' && ownClass(t)).sort(bySort);
+  const worn = new Set([...individuals, ...ownClasses].map((t) => t.Portrait).filter(Boolean));
+  // The picture an individual or a class wears, as the file says it, with the portrait's own name where that is another.
+  const wears = (t) => { const p = t.Portrait ? portraits.get(t.Portrait) : null; return { ...(p && p.DisplayName !== t.Label ? { name: p.DisplayName } : {}), ...(p ? { portrait: pictureOf(p) } : {}) }; };
   const property = new Map(properties.map((p) => [p.PropertyId, p]));
   const valueOf = (row) => {
     if (row.ObjectThing != null) return row.ObjectThing;
@@ -379,9 +387,12 @@ export function worldFile(ws, as = {}) {
   // own, marked IsCarried false in every build, is not): both go out in the file, so a property the conversation added is not lost with it.
   // (a world saved before kinds of fact were marked has no mark on the platform's own: those are known by the build's file)
   // (the platform's own are the taxonomy of the world's type, lib/taxonomy.mjs: a class or a kind of fact that is not in it is the world's, whatever it is called)
-  const typeTaxonomy = taxonomyIds(world.WorldType || TYPE_OF_BEFORE), platforms = typeTaxonomy.properties;
   const own = (p) => p.IsCarried === true || (!platforms.has(p.PropertyId) && p.PropertyKind !== 'type');
-  const ownClass = (t) => t.IsCarried === true || !typeTaxonomy.classes.has(t.ThingId);
+  // A spare portrait's id in the file: its own, or the next free one where an individual, a class or a kind of fact of the world's own has that id (a class named Library
+  // beside the spare portrait Library). A file names each id once (readWorldFile), and until 2027-01-01 such a world's own file was refused when it came back.
+  const spare = [...portraits.values()].filter((p) => !worn.has(p.PortraitId)).sort(bySort);
+  const named = new Set([...individuals, ...ownClasses].map((t) => t.ThingId).concat(properties.filter(own).map((p) => p.PropertyId))), held = new Set([...named, ...portraits.keys()]);
+  const spareId = (p) => { let id = p.PortraitId; if (named.has(id)) for (let n = 2; held.has(id); n++) id = `${p.PortraitId}${n}`; held.add(id); return id; };
   const file = {
     format: FORMAT,
     ...((as.type ?? world.WorldType) && (as.type ?? world.WorldType) !== 'Town' ? { type: as.type ?? world.WorldType } : {}),
@@ -389,15 +400,12 @@ export function worldFile(ws, as = {}) {
     name,
     description: as.description ?? world.WorldDescription ?? undefined,
     source: as.source ?? world.WorldSource ?? undefined,
-    classes: things.filter((t) => t.Kind === 'class' && ownClass(t)).sort(bySort).map(classOfRow),
+    classes: ownClasses.map((t) => ({ ...classOfRow(t), ...wears(t) })),
     properties: properties.filter(own).sort(bySort).map(propertyOfRow),
     axioms: ws.rows('PropertyAxioms').filter((x) => x.IsCarried === true).map(axiomOfRow),
     definitions: (ws.tables.ClassDefinitions ? ws.rows('ClassDefinitions') : []).filter((d) => d.IsCarried === true).sort(bySort).map((d) => definitionOfRow(d, ws.table('ClassDefinitions').stored)),
-    individuals: individuals.map((t) => {
-      const p = t.Portrait ? portraits.get(t.Portrait) : null;
-      return { id: t.ThingId, label: t.Label, ...(p && p.DisplayName !== t.Label ? { name: p.DisplayName } : {}), ...(p ? { portrait: pictureOf(p) } : {}) };
-    }),
-    portraits: [...portraits.values()].filter((p) => !worn.has(p.PortraitId)).sort(bySort).map((p) => ({ id: p.PortraitId, name: p.DisplayName, portrait: pictureOf(p) })),
+    individuals: individuals.map((t) => ({ id: t.ThingId, label: t.Label, ...wears(t) })),
+    portraits: spare.map((p) => ({ id: spareId(p), name: p.DisplayName, portrait: pictureOf(p) })),
     facts: ws.rows('Statements').filter((r) => r.IsStated).sort((a, b) => (a.ActivationSeq - b.ActivationSeq) || bySort(a, b)).map((r) => [r.Subject, r.Property, valueOf(r)]),
     closed: individuals.flatMap((t) => closedProperties(t).map((kind) => [t.ThingId, kind])),
     rules: Object.fromEntries(ws.rows('Rules').sort(bySort).map((r) => [r.RuleId, !!r.IsEnabled])),

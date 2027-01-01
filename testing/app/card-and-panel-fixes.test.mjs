@@ -22,9 +22,10 @@ test('a card offers "has age" only while it is ticked; a ring at the top of the 
     await graph.until(`document.getElementById('join-open') && !document.getElementById('join-open').hidden`, 'the plus');
     for (const who of ['Martin', 'Donny']) {
       await graph.run(`document.getElementById('join-open').click()`);
-      await graph.until(`document.querySelector('[data-plus-join="${who}"]')`, `${who} in the plus`);
-      await graph.run(`document.querySelector('[data-plus-join="${who}"]').click()`);
-      await graph.until(`document.querySelector('#graph [data-node="${who}"]')`, `${who} on the graph`);
+      // (the + opens Add a thing since 2027-01-01: the portrait is picked and the name typed, where one press on a portrait did both)
+      await graph.until(`document.querySelector('#add-thing [data-portrait-pick="${who}"]')`, `${who}'s portrait in what the plus opens`);
+      await graph.run(`(() => { document.querySelector('#add-thing [data-portrait-pick="${who}"]').click(); document.querySelector('#add-thing [data-at="name"]').value = '${who}'; document.querySelector('#add-thing [data-at-save]').click(); return 1; })()`);
+      await graph.until(`document.querySelector('#graph [data-node="${who}"]') && !document.getElementById('add-thing')`, `${who} on the graph, and the dialog gone`);
     }
     // 3. the ring's top is the ring, not the caption over it
     const hit = await graph.run(`(() => { const r = document.querySelector('#graph [data-node="Martin"] .ring').getBoundingClientRect();

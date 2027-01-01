@@ -791,11 +791,11 @@
     if (BARRED && !document.getElementById('graph-bar')) {
       const bar = document.createElement('div');
       bar.id = 'graph-bar'; bar.className = 'graph-bar';
-      // The graph's bar, in the top right corner: a plus that brings up the portraits nobody wears yet (to add someone to the canvas), the gear (the
+      // The graph's bar, in the top right corner: a plus that opens Add a thing (add-thing.js), the gear (the
       // relationships and rules that can be used, as a thumbnail) and the how-to. The gear is beside the plus, like every other control of the experience
       // (owner, 2026-12-15: "Move the settings button up to the top right corner next to the add people"); until then it was alone in the bottom right
       // corner of the frame and opened upward. Its pop-up opens under the bar, as the plus's does.
-      bar.innerHTML = `<span class="join-wrap"><button type="button" id="join-open" class="pop-open quiet plus" aria-expanded="false" aria-controls="join-pop" title="${esc(T('join-title'))}" aria-label="${esc(T('join-title'))}">+</button><div id="join-pop" class="join-pop" hidden></div></span>` +
+      bar.innerHTML = `<span class="join-wrap"><button type="button" id="join-open" class="pop-open quiet plus" aria-expanded="false" aria-haspopup="dialog" title="${esc(T('add-thing-title'))}" aria-label="${esc(T('add-thing-title'))}">+</button></span>` +
         `<span class="join-wrap"><button type="button" id="props-open" class="pop-open quiet gear" aria-expanded="false" aria-controls="props-pop">⚙</button><div id="props-pop" class="join-pop props-pop" hidden></div></span>` +
         `<button type="button" class="pop-open quiet" data-pop="help" aria-expanded="false" title="${esc(T('pop-help'))}" aria-label="${esc(T('pop-help'))}">?</button>`;
       if (BAR) document.body.prepend(bar); else $('headline').after(bar);
@@ -820,7 +820,7 @@
         `<span class="effects" aria-label="${esc(T('rule-effects', { rule: p.Wording }))}">${effects}</span></span></label></li>`;
     };
     ruleChipOf = ruleRow;      // the pop-up draws each rule's chip inside its group
-    if (BARRED) { renderPlus(); renderProps(); }
+    if (BARRED) renderProps();
     if (WORLD) renderWorldPop();
     // Her five rules, then the ones this rebuild added (the rule's own row says which: IsAddition).
     const hers = switches.filter((p) => !p.IsAddition), added = switches.filter((p) => p.IsAddition);
@@ -896,23 +896,12 @@
   const joinable = () => Tools.waiting(V);                       // { id, label, name, image }
   const portraitLabel = (row) => Tools.spaced(row.PortraitId);       // as the cast's own are (Martin, Bremen Elementary)
   // One of them joins: a new individual with that portrait, named as its id is.
-  let joinFrom = null, joinOpenedAt = 0;       // who an arrow was drawn from when the list was opened by dropping it on the canvas (so the new person is linked from them)
+  let joinFrom = null;                         // who an arrow was drawn from when the panel's list was opened by it (so the new person is linked from them)
   function join(portraitId, from = null, at = null) {
     const row = V.portraits.find((r) => String(r.PortraitId) === portraitId);
     if (!row) throw new Error(`There is no portrait ${portraitId}`);
     return joinAs(Tools.joinOp(portraitId), from, at);
   }
-  // (or somebody wearing another world's portrait: Tools.fromOp; the server names them, so who joined is who is new afterwards)
-  function joinFrom2(key, from = null, at = null) {
-    const before = new Set(things().map((r) => r.id));
-    return edit([Tools.fromOp(key)]).then((done) => {
-      const id = done ? things().find((r) => !before.has(r.id))?.id : null;
-      if (!id) return;
-      say(T('join-done', { name: nameOf(id) }));
-      if (WORLD && from) parent.postMessage({ type: 'erb-person-added', id, from }, location.origin); else if (from && at) linkMenu(from, id, at);
-    });
-  }
-  // (or somebody new by the name typed after the portraits: Tools.newOp)
   function joinAs(op, from = null, at = null) {
     const label = op.label;
     if (!label) return Promise.resolve();
@@ -1368,76 +1357,22 @@
     };
     addEventListener('pointermove', move); addEventListener('pointerup', up);
   });
-  // The plus on the graph's bar (owner, 2026-12-13): JUST the list of the portraits nobody wears yet, to add someone to the canvas; one click adds that person and the list goes.
-  // Its foot (owner, 2026-12-15): Everyone leaves the world, asked twice: the first click asks "are you sure" in place, and only Yes takes everybody out (Undo brings them back).
-  let leaveArmed = false, newName = null, elsewhere = null;      // (elsewhere: the other worlds' portraits, once asked for)
-  function renderPlus() {
-    const list = document.getElementById('join-pop'), open = document.getElementById('join-open');
-    if (!list || !open) return;
-    // (a name being typed after the + is not drawn over: the pop is drawn again once the box is left)
-    if (!list.hidden && document.activeElement?.id === 'join-new-name') return;
-    const waiting = joinable(), here = things().length;
-    open.hidden = false;                                   // (the + after the portraits is always there: somebody new by name)
-    if (list.hidden || !here) leaveArmed = false;
-    if (list.hidden) { newName = null; elsewhere = null; }
-    open.setAttribute('aria-expanded', String(!list.hidden));
-    open.title = open.ariaLabel = `${T('join-title')} (${waiting.length})`;
-    const foot = !here ? '' : leaveArmed
-      ? `<div class="join-foot armed"><span>${esc(T('leave-all-confirm', { count: here }))}</span><button type="button" class="small danger" id="join-leave-yes">${esc(T('leave-all-yes'))}</button><button type="button" class="small" id="join-leave-no">${esc(T('leave-all-cancel'))}</button></div>`
-      : `<div class="join-foot"><a href="#" class="all-leave" id="join-leave-all" title="${esc(T('leave-all-title'))}">${esc(T('leave-all'))}</a></div>`;
-    list.innerHTML = `<h3>${esc(T(waiting.length ? 'join-title' : 'join-none'))}</h3>` + `<div class="join-grid">` + waiting.map((r) => `<button type="button" class="join-item" data-plus-join="${esc(r.id)}" title="${esc(T('join-add', { name: r.name }))}">` +
-      `${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<span class="join-blank"></span>'}<span>${esc(r.label)}</span></button>`).join('') +
-      `<button type="button" class="join-item join-new" data-join-new title="${esc(T('join-new-title'))}"><span class="join-blank join-plus">+</span><span>${esc(T('join-new'))}</span></button>` +
-      `<button type="button" class="join-item join-new" data-join-elsewhere aria-expanded="${elsewhere !== null}" title="${esc(T('join-elsewhere-title'))}"><span class="join-blank join-plus">+</span><span>${esc(T('join-elsewhere'))}</span></button></div>` +
-      (elsewhere === null ? '' : `<div class="join-elsewhere">${elsewhere === 'loading' ? '…' : Tools.otherWorldsHtml(elsewhere, T, esc, 'data-join-from')}</div>`) +
-      (newName === null ? '' : `<form class="join-new-form" data-join-new-form><input id="join-new-name" autocomplete="off" placeholder="${esc(T('join-new-name'))}" value="${esc(newName)}"><button type="submit" class="small" title="${esc(T('join-new-title'))}">✓</button></form>`) + foot;
+  // The plus on the graph's bar, and an arrow dropped on the empty canvas: Add a thing (add-thing.js; owner, 2027-01-01). A name is enough; a picture, what it is
+  // and, from an arrow, the fact that joins it to where the arrow was drawn from are said in the same change. Everyone leaves the world is at its foot, asked
+  // twice. Until this date both opened a grid of the portraits nobody wore. In a visualizer's corner (?frame=bar) it is a box under the bar, as the gear's is.
+  function addThing(from = null) {
+    const open = document.getElementById('join-open'), before = new Set(things().map((r) => r.id));
+    window.AddThing.open({ view: V, words: T, edit: sendOps, library: askLibrary(), from, host: BAR ? open.parentElement : null, anchor: open,
+      leave: before.size ? { count: before.size, run: everyoneLeaves } : null,
+      closed: () => open.setAttribute('aria-expanded', 'false'),
+      done: ({ label }) => {
+        const id = (things().find((r) => r.label === label) ?? things().find((r) => !before.has(r.id)))?.id;
+        say(T('join-done', { name: id ? nameOf(id) : label }));
+        if (GRAPH && id && selected !== id) select(id, 'graph');
+      } });
+    open.setAttribute('aria-expanded', 'true');
   }
-  if (BARRED) {
-    document.addEventListener('click', (e) => {
-      const list = document.getElementById('join-pop'), open = document.getElementById('join-open');
-      if (!list || !open) return;
-      if (e.target.closest('#join-leave-all')) { e.preventDefault(); leaveArmed = true; renderPlus(); return; }
-      if (e.target.closest('#join-leave-no')) { leaveArmed = false; renderPlus(); return; }
-      if (e.target.closest('#join-leave-yes')) { leaveArmed = false; pendingJoin = null; list.hidden = true; open.setAttribute('aria-expanded', 'false'); everyoneLeaves(); return; }
-      if (e.target.closest('#join-open')) { pendingJoin = null; leaveArmed = false; renderPlus(); list.style.left = ''; list.style.right = '10px'; list.style.top = `${Math.round(open.closest('.graph-bar').getBoundingClientRect().bottom + 6)}px`; list.hidden = !list.hidden; open.setAttribute('aria-expanded', String(!list.hidden)); return; }
-      if (e.target.closest('[data-join-elsewhere]')) {
-        if (elsewhere !== null) { elsewhere = null; renderPlus(); return; }
-        elsewhere = 'loading'; renderPlus();
-        api('GET', '/api/portraits/other-worlds').then((r) => { if (elsewhere === 'loading') { elsewhere = r.worlds; renderPlus(); } }).catch((err) => { elsewhere = null; say(err.message, true); renderPlus(); });
-        return;
-      }
-      const from = e.target.closest('[data-join-from]');
-      if (from) { const pj = pendingJoin; pendingJoin = null; elsewhere = null; list.hidden = true; open.setAttribute('aria-expanded', 'false'); joinFrom2(from.dataset.joinFrom, pj?.from ?? null, pj?.at ?? null); return; }
-      if (e.target.closest('[data-join-new]')) { newName = newName === null ? '' : null; renderPlus(); document.getElementById('join-new-name')?.focus(); return; }
-      const item = e.target.closest('[data-plus-join]');
-      if (item) { const pj = pendingJoin; pendingJoin = null; list.hidden = true; open.setAttribute('aria-expanded', 'false'); join(item.dataset.plusJoin, pj?.from ?? null, pj?.at ?? null); return; }
-      if (!list.hidden && !e.target.closest('#join-pop') && performance.now() - joinOpenedAt > 400) { pendingJoin = null; list.hidden = true; open.setAttribute('aria-expanded', 'false'); }
-    });
-    document.addEventListener('submit', (e) => {
-      if (!e.target.closest?.('[data-join-new-form]')) return;
-      e.preventDefault();
-      const name = document.getElementById('join-new-name')?.value ?? '', pj = pendingJoin, list = document.getElementById('join-pop');
-      pendingJoin = null; newName = null; list.hidden = true; document.getElementById('join-open')?.setAttribute('aria-expanded', 'false');
-      joinAs(Tools.newOp(name), pj?.from ?? null, pj?.at ?? null).catch((err) => { console.error(err); say(err.message); });
-    });
-    document.addEventListener('keydown', (e) => { const list = document.getElementById('join-pop'); if (e.key === 'Escape' && list && !list.hidden) { pendingJoin = null; list.hidden = true; document.getElementById('join-open')?.setAttribute('aria-expanded', 'false'); } });
-  }
-  // An arrow dropped on the empty canvas (owner, 2026-12-13: "it should popup the people list like it does with the plus - not the one with the whole world"): the plus's list opens
-  // where the arrow was dropped, and the one picked joins and is asked which link it is from where the arrow was drawn.
-  let pendingJoin = null;
-  function offerJoin(from, e) {
-    const list = document.getElementById('join-pop');
-    if (!list) return null;
-    pendingJoin = { from, at: e };
-    renderPlus();
-    list.hidden = false;
-    list.style.right = 'auto';
-    list.style.left = `${Math.max(8, Math.min(window.innerWidth - list.offsetWidth - 8, e.clientX - 20))}px`;
-    list.style.top = `${Math.max(8, Math.min(window.innerHeight * 0.4, e.clientY - 10))}px`;
-    document.getElementById('join-open')?.setAttribute('aria-expanded', 'true');
-    joinOpenedAt = performance.now();
-    return null;
-  }
+  if (BARRED) document.addEventListener('click', (e) => { if (e.target.closest('#join-open')) { if (window.AddThing.isOpen()) window.AddThing.close(); else addThing(); } });
   function everyoneLeaves() {
     if (!things().length) return null;
     return edit(Tools.leaveOps(V)).then(() => say(T('leave-all-done')));
@@ -1472,11 +1407,13 @@
   });
   document.addEventListener('keydown', (e) => { if (WORLD && e.key === 'Escape') closePanel(); });
   // The platform's pictures (GET /api/pictures), asked for once, when a chooser is first opened: null while they are on their way.
-  let LIBRARY = null, libraryAsked = false;
+  // askLibrary is the asking itself, for the Add a thing dialog, which waits for it; wantLibrary is what there is now, for a card, drawn again when they come.
+  let LIBRARY = null, libraryAsked = null, cardWaits = false;
+  const askLibrary = () => (libraryAsked ??= api('GET', '/api/pictures').then((r) => (LIBRARY = r), (e) => { libraryAsked = null; throw e; }));
   function wantLibrary() {
-    if (!LIBRARY && !libraryAsked) {
-      libraryAsked = true;
-      api('GET', '/api/pictures').then((r) => { LIBRARY = r; fillPop(); }, (e) => { libraryAsked = false; console.error(e); say(e.message, true); });
+    if (!LIBRARY && !cardWaits) {
+      cardWaits = true;
+      askLibrary().then(() => { cardWaits = false; fillPop(); }, (e) => { cardWaits = false; console.error(e); say(e.message, true); });
     }
     return LIBRARY;
   }
@@ -1516,8 +1453,10 @@
     return `<button type="button" class="vt-open" data-view-terms title="${esc(title)}" aria-label="${esc(title)}">+</button>`;
   }
   // Terms picked in the popup, taken into the world as one change; what the world refuses is thrown, for the popup to say.
-  async function bringTerms(ids) {
-    const r = await api('POST', '/api/world/edit', { ops: [{ op: 'bring', terms: ids }] });
+  const bringTerms = (ids) => sendOps([{ op: 'bring', terms: ids }]);
+  // A change whose refusal is thrown, for what asked for it to say (`edit` says it in the header's tray).
+  async function sendOps(ops) {
+    const r = await api('POST', '/api/world/edit', { ops });
     if (takes(r.view)) render();
     await H.refresh();
     if (WORLD) await loadVersions();
@@ -1944,7 +1883,7 @@
       drag = null;
       const cls = onto && statedClass(onto);
       if (cls) return V.isA.some((m) => m.stated && String(m.individual) === id && m.class === cls) ? null : edit([stateOp(id, typeProperty().PropertyId, cls)]);
-      return onto ? linkMenu(id, onto, e) : (GRAPH ? offerJoin(id, e) : null);
+      return onto ? linkMenu(id, onto, e) : (GRAPH ? addThing(id) : null);
     }
     drag = null;
     if (!wasMoved) return select(id, 'graph');
@@ -1975,8 +1914,7 @@
     if (!/^[a-z]/.test(id)) return say(T('add-property-name'), true);
     if (there && there.PropertyKind === 'type') return edit([isOp(s, nameOf(o))]);
     if (there) return say(T('add-property-there', { name: there.Label }), true);
-    return edit([{ op: 'add', table: 'Properties', values: { PropertyId: id, Label: words, PropertyKind: 'object', Datatype: null, IsUserAddable: true, HasOneCurrentValue: false, IsSymmetric: false,
-      IsTransitive: false, IsOutOfOntology: false, IsCarried: false, DomainClass: null, RangeClass: null, InputName: words } }, stateOp(s, id, o)]);
+    return edit([{ op: 'kind', label: words }, stateOp(s, words, o)]);
   }
   function linkMenu(s, o, e, fact = null) {
     let menu = document.getElementById('link-menu');
@@ -2081,7 +2019,7 @@
     // it has open when a press lands anywhere else there, and shows its own words for the ? (a visualizer's words are its own, not the graph's how-to).
     if (BAR) {
       const OPEN_WIDTH = 420;                         // (a box opens at most this wide; the frame is that wide while one is open, and the page gives it that room: worldbar.js)
-      const boxes = () => ['join-pop', 'props-pop'].map((id) => document.getElementById(id)).filter((el) => el && !el.hidden);
+      const boxes = () => ['add-thing', 'props-pop'].map((id) => document.getElementById(id)).filter((el) => el && !el.hidden);
       let said = '';
       const tell = () => {
         const bar = document.getElementById('graph-bar');
@@ -2097,6 +2035,7 @@
       window.addEventListener('message', (e) => {
         if (e.origin !== location.origin || e.source !== parent) return;
         if (e.data?.type === 'erb-bar-close') {
+          window.AddThing.close();
           for (const el of boxes()) el.hidden = true;
           for (const b of document.querySelectorAll('#graph-bar [aria-expanded="true"]')) b.setAttribute('aria-expanded', 'false');
           if (document.body.dataset.popOpen) pop('');

@@ -563,9 +563,12 @@ async function worldNow(req) {
   const off = new Set(ws.rows('Rules').filter((r) => r.IsEnabled !== true).map((r) => r.RuleId));
   const onRules = (f) => (f.rules?.some((r) => off.has(r)) ? { ...f, rules: f.rules.filter((r) => !off.has(r)) } : f);
   facts = { ...facts, links: facts.links.map(onRules), classes: facts.classes.map(onRules) };
+  const classIds = inOrder(things.filter((t) => t.Kind === 'class')).map((t) => t.ThingId), apart = (id) => String(ws.get('Things', id)?.DisjointWith ?? '').split(',').map((x) => x.trim()).filter((x) => classIds.includes(x));
   return {
     individuals: inOrder(things.filter((t) => t.Kind === 'individual')).map((t) => ({ id: t.ThingId, label: t.Label, sortOrder: t.SortOrder, portrait: t.Portrait ?? null, image: t.PortraitImage || null, portraitName: t.PortraitName ?? null, portraitPage: t.PortraitPage ?? null })),
-    classes: inOrder(things.filter((t) => t.Kind === 'class')).map((t) => ({ id: t.ThingId, label: t.Label, badge: t.Badge ?? null, carried: t.IsCarried === true, subClassOf: t.SubClassOf ?? null, in: t.IsOutOfOntology !== true })),
+    classes: inOrder(things.filter((t) => t.Kind === 'class')).map((t) => ({ id: t.ThingId, label: t.Label, badge: t.Badge ?? null, carried: t.IsCarried === true, subClassOf: t.SubClassOf ?? null, in: t.IsOutOfOntology !== true,
+      // (its own picture; the classes it says it shares no member with, and the ones that say it of this class: either way the two are never together)
+      portrait: t.Portrait ?? null, image: t.PortraitImage || null, disjointWith: apart(t.ThingId), disjointSaidBy: classIds.filter((c) => apart(c).includes(t.ThingId)) })),
     links: facts.links, isA: facts.classes, values: facts.values, checks: facts.checks,
     // (closed: the closures stated, each { individual, property }: the links of that kind stated of the individual are all it has (Things.ClosedProperties).
     // provenNot: who the tables PROVE is not of a class, for the classes some definition's open-world NotIn reads: what an open world keeps apart from "not

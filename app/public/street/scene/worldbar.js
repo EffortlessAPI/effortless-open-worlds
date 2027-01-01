@@ -1,9 +1,9 @@
 // The world's bar, + ⚙ ?, in the top right corner of a visualizer (owner, 2026-12-20, of the graph's bar: "This construct needs to also appear on the
 // visualizers page. It is a little disorienting not having these controls on the bespoke editor"). It is the graph's own bar, never a copy of it: the
-// graph page in a frame that shows only its bar (/graph.html?frame=bar): the + (who could join, somebody new, the other worlds' portraits, everyone
+// graph page in a frame that shows only its bar (/graph.html?frame=bar): the + (Add a thing, add-thing.js, and everyone
 // leaves), the gear (the kinds of fact, the rules and the classes the world works out) and the ?. Shared by every visualizer, as the card is (card.js).
 //   const bar = worldBar({ engine: () => '<engine id or blank>', onChanged: () => {...} });
-//   bar.lookAgain()   (the bar draws again from the world as it is now: its counts, who could join)
+//   bar.lookAgain()   (the bar draws again from the world as it is now: its counts)
 // The frame says how big it is (erb-bar-size: the bar, or the bar and the box it has open) and that it changed the world (erb-changed); a press anywhere
 // else closes what it has open (erb-bar-close). Its looks are `#world-bar` (worldbar.css beside this file).
 const STYLE = 'world-bar-style';

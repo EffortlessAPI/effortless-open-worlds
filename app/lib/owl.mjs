@@ -53,7 +53,29 @@ export function saidOfThisWorld(doc, ws) {
   return { ...doc, __meta__: { ...doc.__meta__, data: meta }, ...(portraits ? { Portraits: { ...doc.Portraits, data: portraits } } : {}) };
 }
 
+// The statements of a Turtle file the writer wrote whose subject is one term (its IRI), under the file's prefixes: what the whole file says of that term, cut out of it and
+// written nowhere else (GET /api/owl/ontology.ttl?of=). The writer's form is a statement to a block: it starts at the margin with its subject, its further lines are indented,
+// and a text in it has no line break of its own (ontology_owl.py `block`, `_string`). null: the file says nothing of the term.
+export function turtleOf(text, iri) {
+  const lines = text.split('\n'), prefixes = lines.filter((l) => l.startsWith('@prefix '));
+  const names = new Map(prefixes.map((l) => { const m = /^@prefix ([^:]*): <([^>]*)> \.$/.exec(l); if (!m) throw new Error(`The ontology's file has a prefix line this cannot read: ${l}`); return [m[1], m[2]]; }));
+  const iriOf = (subject) => { if (subject.startsWith('<')) return subject.slice(1, -1); const at = subject.indexOf(':'); return at >= 0 && names.has(subject.slice(0, at)) ? names.get(subject.slice(0, at)) + subject.slice(at + 1) : null; };
+  const out = [];
+  let mine = false;
+  for (const line of lines) {
+    if (!/^\s/.test(line)) mine = line !== '' && !line.startsWith('#') && !line.startsWith('@') && iriOf(line.split(' ')[0]) === iri;
+    if (mine) out.push(line);
+  }
+  return out.length ? `${prefixes.join('\n')}\n\n${out.join('\n')}\n` : null;
+}
+
 export function createOwl({ ws, concepts, worldFacts }) {
+  // The IRI of a term of the world by its id, as the writer gives it (ontology_owl.py `_Ontology`): the outside term it IS (VocabularyLinks), or its id in the world's own namespace.
+  const iriOfTerm = (id) => {
+    const is = ws.tables.VocabularyLinks ? ws.rows('VocabularyLinks').find((l) => l.Relation === 'is' && (l.Thing === id || l.Property === id)) : null;
+    return is ? `${ws.need('Vocabularies', is.Vocabulary).Namespace}${is.LocalName}` : `${ws.need('__meta__', 'model_namespace').StringValue}${encodeURIComponent(id)}`;
+  };
+
   // Whether what this app concludes of a world is what its tables hold: a world past the step-by-step size, or one that brings a kind of fact of its own.
   // (a kind of link a world brought that the platform does not model has no candidate rows, so the stored rulebook's own engine concludes nothing of it
   // (candidates.mjs, Properties.IsCarried): a small world that brings one is read from its tables too, which is what its pages show. Until 2026-12-24
@@ -149,6 +171,17 @@ export function createOwl({ ws, concepts, worldFacts }) {
 
   return {
     available: concepts.available,
+
+    // The Turtle of one term (an individual, a class or a kind of fact, by its id), cut from the text of the whole file (turtle, below, with the same switches).
+    of: (id, text) => {
+      const missing = (why) => Object.assign(new Error(why), { status: 404 });
+      const property = ws.get('Properties', id), defined = ws.tables.ClassDefinitions ? ws.get('ClassDefinitions', id) : null;
+      if (!ws.get('Things', id) && !property && !defined) throw missing(`This world has no individual, class or kind of fact ${id}`);
+      if (property?.PropertyKind === 'type') throw missing(`"${property.Label}" is rdf:type, RDF's own word: the ontology's file says it of each individual, and nothing of the word itself`);
+      const said = turtleOf(text, iriOfTerm(id));
+      if (said === null) throw missing(`The ontology's file says nothing of ${id}: this world keeps it out`);
+      return said;
+    },
 
     // The ontology as Turtle. switched: the file HermiT reads (Ask HermiT, the validator): only the axioms of the rules that are switched on, with the
     // definitions OWL 2 DL can state and the closures (owl_reasoner.py file, the one writer of that file).

@@ -1,6 +1,12 @@
 // What a test asks of the world and tells it, in a few words. The two calls are the pages' own: GET /api/world (what holds in the
 // world's tables, read through their contract, beside what is stored and is no conclusion) and POST /api/world/edit (a change
 // said as what it is: a fact stated or taken back, a rule or a property switched, a setting, somebody joining or leaving).
+import fs from 'node:fs';
+import path from 'node:path';
+import { PROJECT, committedHub, tempDir } from '../her-app/lib.mjs';
+import { worldRows, worldFile } from '../../app/lib/worldfile.mjs';
+import { Workspace } from '../../app/lib/workspace.mjs';
+import { layWorld } from '../../app/lib/layworld.mjs';
 export const worldOf = (app) => app.api('GET', '/api/world');
 export const change = (app, ...ops) => app.api('POST', '/api/world/edit', { ops });
 export const ruleIsOn = (t, id) => t.rules.find((r) => r.RuleId === id).IsEnabled === true;
@@ -29,4 +35,28 @@ export async function worldSays(app, says, what, ms = 8000) {
     if (Date.now() - start > ms) throw new Error(`The world never said: ${what}`);
     await new Promise((r) => setTimeout(r, 150));
   }
+}
+
+// A rulebook for an app to run on (RULEBOOK_PATH), with a world laid over the build: a built-in one by its id (from-scratch is the empty one), or a world file's text.
+export function hubOf(world) {
+  const hubPath = path.join(tempDir('a-world-'), 'effortless-rulebook.json');
+  fs.copyFileSync(committedHub(), hubPath);
+  const rows = worldRows(world.trimStart().startsWith('{') ? world : fs.readFileSync(path.join(PROJECT, 'worlds', `${world}.world.json`), 'utf8'), hubPath);
+  layWorld({ hubPath, world: Object.fromEntries(Object.entries(rows).map(([name, data]) => [name, { data }])) });
+  return hubPath;
+}
+// The world as each of the three engines answers it: says(world, engine) for each.
+export async function onEveryEngine(port, says) {
+  for (const engine of ['typescript', 'postgres', 'owl']) {
+    const r = await fetch(`http://127.0.0.1:${port}/api/world`, { headers: { 'X-ERB-Backend': engine } }), world = await r.json();
+    if (!r.ok) throw new Error(`${engine}: ${world.error}`);
+    await says(world, engine);
+  }
+}
+// The world a running app holds, unsaved changes and all, as the file it would go out as. hubPath: the rulebook the app runs on.
+export async function fileOf(app, hubPath) {
+  const ws = new Workspace(hubPath), rows = {};
+  for (const name of Object.keys(ws.tables)) rows[name] = (await app.api('GET', `/api/world-admin/tables/${name}`)).rows;
+  ws.replaceAll(rows);
+  return worldFile(ws);
 }
