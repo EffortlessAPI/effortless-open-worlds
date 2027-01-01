@@ -1,7 +1,7 @@
 // The Control room (app/public/control-room/): a railway's trains as a split-flap departure board, the next one out at the top, drawn from the same answer and by the same plan.js as the
 // Railway's map. Whether a train may go and why it must not is the world's to say: the reason under it is the name of the class the world puts it in. A lever holds a train, its bridge is
 // pressed to send it over the other one, and each is one change of the world that every other page sees.
-// Run: node --test testing/app/control-room.test.mjs        (port 44133)
+// Run: node --test testing/app/control-room.test.mjs        (port 44720)
 import test, { before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -13,7 +13,7 @@ import { widgetBindings } from '../../app/lib/catalog.mjs';
 import { change } from './world.mjs';
 import { openPage } from './browser.mjs';
 
-const PORT = 44133;
+const PORT = 44720;
 let app, page;
 before(async () => {
   const hubPath = path.join(tempDir('control-room-'), 'effortless-rulebook.json');
@@ -47,6 +47,21 @@ test('8:41: the next train out is at the top, with what moves it, the bridge it 
   // the flaps come to rest on what they say
   await page.until(`[...document.querySelectorAll('article[data-train="OldBess"] .name .flap')].map((f) => f.textContent).join('').trim() === 'OLD BESS'`, 'the letters at rest');
   const dir = shotsDir('control-room'); fs.mkdirSync(dir, { recursive: true }); await page.shot(path.join(dir, 'morning.png'), { width: 1500, height: 900 });
+});
+
+test('at every width a row keeps inside the board, and nothing in it lies over anything else', async () => {
+  for (const width of [1500, 1340, 1280, 1190, 1100, 860, 810, 700, 390]) {
+    await page.size(width, 900);
+    // (the room a part takes is what is in it, which can be wider than its cell; the edge is the board's, which a row can run past)
+    const faults = await page.run(`(() => { const out = new Set(), edge = document.getElementById('board').getBoundingClientRect().right;
+      const takes = (e) => [e, ...e.querySelectorAll('*')].map((c) => c.getBoundingClientRect()).filter((r) => r.width).reduce((a, r) => ({ l: Math.min(a.l, r.left), r: Math.max(a.r, r.right), t: Math.min(a.t, r.top), b: Math.max(a.b, r.bottom) }), { l: 1e9, r: -1e9, t: 1e9, b: -1e9 });
+      for (const row of document.querySelectorAll('#board article')) { const parts = ['.time', '.names', '.to', '.engines', '.over', '.wait', '.word', '.lever'].map((s) => [s, takes(row.querySelector(s))]).filter(([, r]) => r.r > r.l);
+        if (row.getBoundingClientRect().right > edge) out.add('a row past the edge');
+        parts.forEach(([s, a], i) => { if (a.r > edge) out.add(s + ' past the edge'); for (const [u, c] of parts.slice(i + 1)) if (Math.min(a.r, c.r) - Math.max(a.l, c.l) > 1 && Math.min(a.b, c.b) - Math.max(a.t, c.t) > 1) out.add(s + ' over ' + u); }); }
+      return [...out].join(', '); })()`);
+    assert.equal(faults, '', `${width} wide`);
+  }
+  await page.size(1500, 900);
 });
 
 test('the lever holds a train and lets it go, and the world says so', async () => {
