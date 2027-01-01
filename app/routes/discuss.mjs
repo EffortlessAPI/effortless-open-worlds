@@ -59,7 +59,7 @@ const discuss = createDiscuss({
         const { views, here } = await termsNow({ view: req.body?.view ?? null });
         return JSON.stringify({ reader_is_in_front_of: here, views: views.filter((v) => v.terms.length).sort((a, b) => (b.id === here) - (a.id === here)).map((v) => ({ view: v.id, name: v.label,
           terms: v.terms.filter((t) => t.state !== 'undefined').map((t) => ({ id: t.id, name: t.label, is: { class: 'a kind of thing', defined: 'a class the world works out', link: 'a link', value: 'a value' }[t.kind],
-            ...(t.of ? { said_of: t.of } : {}), ...(t.to ? { to: t.to } : {}), ...(t.formula ? { worked_out: true } : {}), ...(t.about ? { says: t.about } : {}), in_this_world: t.state })) })) });
+            ...(t.of ? { said_of: t.of } : {}), ...(t.to ? { to: t.to } : {}), ...(t.workedOut ? { worked_out_by_the_world: true } : {}), ...(t.about ? { says: t.about } : {}), in_this_world: t.state })) })) });
       },
       bringTerms: ({ terms }) => write(async () => {
         const { brought } = await changeWorld(req, [{ op: 'bring', terms }]);

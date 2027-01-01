@@ -255,6 +255,16 @@ window.RulebookAdmin = (function () {
       wrap.classList.toggle('open', on);
       if (on) frame.contentWindow?.postMessage({ type: 'erb-focus' }, location.origin);
     };
+    // A view asks for the conversation with words ready to send (the list under it: view-terms.js). They are put in its box for the person to read, change and
+    // send; they wait for a conversation that is still loading (it says when it is there: erb-chat-busy).
+    let draft = null;
+    const hand = () => { if (draft !== null && frame?.contentWindow) { frame.contentWindow.postMessage({ type: 'erb-draft', text: draft }, location.origin); } };
+    window.addEventListener('message', (e) => {
+      if (e.origin !== location.origin) return;
+      if (e.data?.type === 'erb-chat-open') { draft = String(e.data.draft ?? ''); open(true); hand(); }
+      if (e.data?.type === 'erb-chat-drafted') draft = null;
+      if (frame && e.source === frame.contentWindow && e.data?.type === 'erb-chat-busy') hand();
+    });
     button.addEventListener('click', () => open(pop.hidden));
     pop.querySelector('.chat-x').addEventListener('click', () => { open(false); button.focus(); });
     // The title bar drags it. The conversation's frame would swallow the pointer while it passes over it, so the

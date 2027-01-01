@@ -100,7 +100,8 @@ function growWorld(into) {
 //   off         the world has it (its type's taxonomy does, or a file brought it) and it is switched out
 //   absent      the world has no such term, and the platform ships a definition of it: { op: 'bring', terms: [id] } takes it in
 //   undefined   nothing the platform ships defines it (a term of before, which a saved world may still hold)
-// `brings` is what comes with it that the world lacks or has switched out (a kind of fact's classes, what a definition reads).
+// `about` is the rulebook's own description of it (ViewTerms: every term a view draws has a row there, its name and what it is in plain words), and
+// `workedOut` says that nobody states it. `brings` is what comes with it that the world lacks or has switched out (a kind of fact's classes, what a definition reads).
 async function termsNow({ page = null, view = null } = {}) {
   const { views } = await worldViews(), sources = termSources(builtIns());
   const world = worldRow(), hidden = hiddenInRows(ws);
@@ -120,7 +121,7 @@ async function termsNow({ page = null, view = null } = {}) {
     const row = here ? ws.get('Properties', t.id) : null, parts1 = said?.parts.properties.find((x) => x.id === t.id);
     const named = (id) => (id ? ws.get('Things', id)?.Label ?? said?.parts.classes.find((c) => c.id === id)?.label ?? id : null);
     const of = named(row ? row.DomainClass : parts1?.domain), to = named(row ? row.RangeClass : parts1?.range), formula = (row ? row.ValueFormula : parts1?.formula) ?? null;
-    return { ...t, label: here?.label ?? said?.label ?? t.id, kind: here?.kind ?? said?.kind ?? null, about: said?.about ?? null, from: said?.from ?? null, of, to, formula,
+    return { ...t, label: here?.label ?? said?.label ?? ws.get('ViewTerms', t.id)?.Label ?? t.id, kind: here?.kind ?? said?.kind ?? null, about: ws.get('ViewTerms', t.id)?.Description ?? said?.about ?? null, from: said?.from ?? null, of, to, formula, workedOut: said?.workedOut ?? !!formula,
       state: here ? (here.on ? 'in' : 'off') : said ? 'absent' : 'undefined',
       brings: parts.filter(([id]) => id !== t.id && standing(id)?.on !== true).map(([id, label]) => ({ id, label: label ?? id })) };
   }) }));
@@ -150,7 +151,8 @@ async function bringTerms(ids) {
   }
   const hasDefinition = (id) => !!(ws.tables.ClassDefinitions && ws.get('ClassDefinitions', id));
   const lacking = {
-    classes: [...parts.classes.values()].filter((c) => !ws.get('Things', c.id)),
+    // (a class says it shares no member with another only where the other is in the world or comes with it: Pizza without its toppings says nothing of them)
+    classes: [...parts.classes.values()].filter((c) => !ws.get('Things', c.id)).map((c) => { const { disjointWith = [], ...row } = c, here = disjointWith.filter((id) => parts.classes.has(id) || ws.get('Things', id)?.Kind === 'class'); return here.length ? { ...row, disjointWith: here } : row; }),
     properties: [...parts.properties.values()].filter((p) => !ws.get('Properties', p.id)),
     axioms: [...parts.axioms.values()].filter((a) => !ws.get('PropertyAxioms', a.id)),
     definitions: [...parts.definitions.values()].filter((d) => !hasDefinition(d.ClassDefinitionId)),

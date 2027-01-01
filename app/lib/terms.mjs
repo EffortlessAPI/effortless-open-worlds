@@ -94,7 +94,9 @@ export function definitionOf(id, sources, visualizerId = null) {
   }
   const held = (x) => x == null || within.properties.has(x), heldClass = (x) => x == null || within.classes.has(x);
   const pick = (part, ids) => [...source[part]].filter(([k]) => ids.has(k)).map(([, v]) => v);
-  const classes = pick('classes', within.classes), properties = pick('properties', within.properties), definitions = pick('definitions', defined);
+  // (two classes that share no member say it of each other, whichever of them the source says it of: so whichever comes into a world second says it there)
+  const apart = (id) => [...new Set([...(source.classes.get(id).row.disjointWith ?? []), ...[...source.classes].filter(([, v]) => v.row.disjointWith?.includes(id)).map(([k]) => k)])];
+  const classes = pick('classes', within.classes).map((v) => { const { disjointWith: _, ...row } = v.row, others = apart(row.id); return { ...v, row: others.length ? { ...row, disjointWith: others } : row }; }), properties = pick('properties', within.properties), definitions = pick('definitions', defined);
   const axioms = source.axioms.filter(({ row: a }) => [a.property, a.first, a.second].every(held) && [a.through, a.from].every(heldClass));
   const rows = (items) => items.map((x) => x.row);
   const rules = new Set(axioms.map(({ row: a }) => a.kind));
@@ -103,7 +105,11 @@ export function definitionOf(id, sources, visualizerId = null) {
   if (properties.some(({ row: p }) => p.domain || p.range)) rules.add('domain');
   if (classes.some(({ row: c }) => c.subClassOf)) rules.add('subclass');
   if (classes.some(({ row: c }) => c.disjointWith?.length)) rules.add('disjoint');
+  // Whether the world works it out, so nobody states it: a class with a definition, a value with a formula, a link that a chain concludes or that a narrower kind
+  // of link makes, and the other end of one of those.
+  const concluded = (pid, seen = new Set()) => { if (seen.has(pid)) return false; seen.add(pid);
+    return !!source.properties.get(pid)?.row.formula || source.axioms.some(({ row: a }) => (a.kind === 'chain' && a.property === pid) || (a.kind === 'subproperty' && a.first === pid) || (a.kind === 'inverse' && a.property === pid && concluded(a.first, seen))); };
   const own = source[kind === 'defined' ? 'definitions' : kind === 'class' ? 'classes' : 'properties'].get(id);
-  return { id, kind, label: (kind === 'defined' ? own.row.Label : own.row.label) ?? id, about: kind === 'defined' ? own.row.Meaning ?? null : null, from: own.from,
+  return { id, kind, label: (kind === 'defined' ? own.row.Label : own.row.label) ?? id, about: kind === 'defined' ? own.row.Meaning ?? null : null, from: own.from, workedOut: kind === 'defined' || ((kind === 'link' || kind === 'value') && concluded(id)),
     parts: { classes: rows(classes), properties: rows(properties), axioms: rows(axioms), definitions: rows(definitions) }, rules: [...rules] };
 }

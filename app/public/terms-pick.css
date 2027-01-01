@@ -26,6 +26,7 @@
 #terms-pick .tp-term span { min-width: 0; display: flex; flex-direction: column; }
 #terms-pick .tp-term b { font-weight: 600; }
 #terms-pick .tp-term small { color: #5a6877; font-size: 12px; }
+#terms-pick .tp-term em { font-style: normal; font-size: 12.5px; color: #44525f; }
 #terms-pick .tp-term i { color: #3b2fb8; font-size: 12px; font-style: normal; }
 #terms-pick .tp-term.in i { color: #5a6877; }
 #terms-pick .tp-trouble { margin: 0; padding: 8px 22px; color: #b42318; background: #fdf1ef; }
