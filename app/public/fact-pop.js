@@ -14,7 +14,9 @@
     const links = root.WorldTools.linkable(view).map((k) => ({ ...k, link: true }));
     const values = (view.properties || []).filter((p) => p.PropertyKind === 'datatype' && p.IsOutOfOntology !== true && p.IsUserAddable === true && !p.ValueFormula)
       .map((p) => ({ id: p.PropertyId, label: p.Label, link: false, datatype: p.Datatype }));
-    return [...links, ...values];
+    // (what somebody is, last: a class the world has, or a new one it gets; say-what-somebody-is.test.mjs)
+    const is = (view.properties || []).filter((p) => p.PropertyKind === 'type').map((p) => ({ id: p.PropertyId, label: p.Label, link: false, is: true }));
+    return [...links, ...values, ...is];
   }
 
   function close() { if (pop) { const host = pop.parentElement; pop.remove(); pop = null; host?.dispatchEvent(new CustomEvent('fact-pop-closed')); } if (closing) { document.removeEventListener('pointerdown', closing, true); closing = null; } }
@@ -36,6 +38,7 @@
         : `<select data-fp="what" aria-label="${esc(W('fact-add-link', 'What'))}">${all.map((k) => `<option value="${esc(k.id)}">${esc(k.label)}</option>`).join('')}</select>`}` +
       `<input type="text" data-fp="whom" list="fact-pop-names" autocomplete="off" enterkeyhint="done" placeholder="${esc(W('add-fact-placeholder', 'who, or what value'))}" aria-label="${esc(W('fact-add-whom', 'Whom'))}"></span>` +
       `<datalist id="fact-pop-names">${people.map((i) => `<option value="${esc(i.label)}">`).join('')}</datalist>` +
+      `<datalist id="fact-pop-classes">${(view.classes || []).filter((c) => c.in !== false && !(view.definitions || []).some((d) => d.ClassDefinitionId === c.id)).map((c) => `<option value="${esc(c.label ?? c.id)}">`).join('')}</datalist>` +
       `<p class="fp-said" role="status" hidden></p>`;
     // (inside a dialog the popup must be in it, or the dialog's page makes it unreachable)
     (anchor.closest('dialog') || document.body).append(pop);
@@ -43,13 +46,18 @@
     pop.style.left = `${Math.max(6, Math.min(innerWidth - w - 6, r.left))}px`;
     pop.style.top = `${r.bottom + 6 + h <= innerHeight ? r.bottom + 6 : Math.max(6, r.top - h - 6)}px`;
     const input = pop.querySelector('[data-fp="whom"]');
+    // (the box offers what the kind of fact takes: the classes for what somebody is, the names for the rest)
+    const chosen = () => kind ?? all.find((x) => x.id === pop.querySelector('[data-fp="what"]').value);
+    const offer = () => { const is = !!chosen()?.is; input.setAttribute('list', is ? 'fact-pop-classes' : 'fact-pop-names'); input.placeholder = is ? W('add-fact-class', 'what they are, like accountant') : W('add-fact-placeholder', 'who, or what value'); };
+    pop.querySelector('[data-fp="what"]')?.addEventListener('change', offer);
+    offer();
     let busy = false;
     async function state() {
       const text = input.value.trim();
       if (!text || busy) return;
       const who = subject ?? pop.querySelector('[data-fp="who"]').value;
-      const k = kind ?? all.find((x) => x.id === pop.querySelector('[data-fp="what"]').value);
-      const op = k.link ? { op: 'state', subject: who, property: k.id, objectNamed: text } : { op: 'state', subject: who, property: k.id, value: text };
+      const k = chosen();
+      const op = k.is ? { op: 'state', subject: who, property: k.id, objectNamed: text, newClass: true } : k.link ? { op: 'state', subject: who, property: k.id, objectNamed: text } : { op: 'state', subject: who, property: k.id, value: text };
       busy = true;
       const done = await edit([op]).catch((e) => { const said = pop?.querySelector('.fp-said'); if (said) { said.hidden = false; said.textContent = e.message; } return false; });
       busy = false;

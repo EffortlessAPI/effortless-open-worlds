@@ -264,6 +264,20 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
     return ws.insert('Things', { ThingId: id, Label: name, Kind: 'class', SortOrder: order, Portrait: null, SubClassOf: broader ? broader.ThingId : null, IsCarried: true });
   }
 
+  // The class somebody is said to be, when the world has none by that name: a new one. Something in the world by that name, with nothing said of it or to it,
+  // was added to be what somebody is (an "accountant" put beside Jo): it leaves as a thing and is the class, spelled as it was. One of whom something is said
+  // stays who it is, and the change is refused.
+  function classOfName(text, subjectId = null) {
+    const k = String(text ?? '').trim().toLowerCase();
+    const thing = ws.rows('Things').find((t) => t.Kind === 'individual' && String(t.Label).toLowerCase() === k);
+    if (!thing) return classNamed(text);
+    if (thing.ThingId === subjectId) throw new Error(`${thing.Label} cannot be what ${thing.Label} is: say a kind of thing`);
+    const said = ws.rows('Statements').filter((r) => r.IsStated === true && (r.Subject === thing.ThingId || r.ObjectThing === thing.ThingId)).length;
+    if (said || String(thing.ClosedProperties ?? '').trim()) throw new Error(`${thing.Label} is somebody or something in this world, with facts of its own, so it cannot be what somebody is: take those facts back first, or use another name`);
+    removeThings([thing.ThingId]);
+    return classNamed(thing.Label);
+  }
+
   // A class there is, changed: what it is a kind of (SubClassOf: another class, or none), and its name in words. Owner, 2026-12-19, three
   // times in one evening: "I want to make Library a subclass of Building ... Why can't we do this?" (the conversation could only add a class).
   // A kind of itself, by any number of steps, is refused; so is a parent that is no class. The platform's own classes (the rows no world
@@ -375,5 +389,5 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
     return { id: thing.ThingId, created };
   }
 
-  return { page, tools, switchFact, switchRule, removeFact, removeThings, runScenario, addFact, addThing, thingNamed, classNamed, changeClass, classSaid, stateFact, nextNumbers, text };
+  return { page, tools, switchFact, switchRule, removeFact, removeThings, runScenario, addFact, addThing, thingNamed, classNamed, classOfName, changeClass, classSaid, stateFact, nextNumbers, text };
 }

@@ -108,6 +108,7 @@
   const stateOp = (subject, property, object) => ({ op: 'state', subject, property, object });
   const unstateOp = (subject, property, object) => ({ op: 'unstate', subject, property, object });
   const saidOps = new Map();          // the change that takes back each line of What is stated (its trash can), by the line's key
+  const isOp = (subject, words) => ({ op: 'state', subject, property: typeProperty().PropertyId, objectNamed: words, newClass: true });     // (what somebody is, in words)
   const setWorld = (values) => ({ op: 'set', values });
 
   // An answer of the world that is older than the one drawn (it was asked before a change, and came back after the answer that followed it) is not drawn:
@@ -150,6 +151,10 @@
     const id = form.closest('.person').dataset.id, name = camel(label);
     if (!label) return;
     say('');
+    // (a kind of fact the world has already, by its words or its id: the reader means to state it, so State a fact is opened on it. Owner, 2027-01-01, who typed
+    // "is a" here to say what Jo is: "its saying that is a is aleady a thing")
+    const there = V.properties.find((p) => p.PropertyId === name || String(p.Label ?? '').trim().toLowerCase() === label.toLowerCase());
+    if (there && isBlank(there.ValueFormula)) return stateInstead(id, there);
     try {
       if (!/^[a-z]/.test(name)) throw new Error(T('add-property-name'));
       if (type === 'formula') {
@@ -164,6 +169,32 @@
       await H.refresh();
       say(tops.length > 1 ? T('add-property-home-chosen', { name: label, home, classes: tops.join(', ') }) : T('add-property-done', { name: label }));
     } catch (e) { console.error(e); say(e.message, true); await load(); }
+  }
+  // A card's State a fact, opened on one kind of fact with the caret in its box.
+  async function stateInstead(id, property) {
+    if (!isDefined(property.PropertyId) && !await edit([{ op: 'uses', property: property.PropertyId, on: true }])) return;
+    openChips.delete(`${id}|property`);
+    openMore.add(id);
+    const at = `.person[data-id="${CSS.escape(id)}"]`, chip = document.querySelector(`${at} details[data-chip$="|property"]`);
+    if (chip) { for (const el of chip.querySelectorAll('input[type="text"]')) el.value = ''; chip.open = false; }
+    sayFact(id, property.PropertyId);
+    say(T('add-property-there', { name: property.Label }));
+  }
+  function sayFact(id, pattern) {
+    const more = document.querySelector(`.person[data-id="${CSS.escape(id)}"] details.person-more`);
+    if (!more) return;
+    openMore.add(id);
+    more.open = true;
+    const form = more.querySelector('form[data-add]'), select = form.querySelector('select');
+    if ([...select.options].some((o) => o.value === pattern)) select.value = pattern;
+    offerFor(form);
+    form.querySelector('input[type="text"]').focus();
+  }
+  // The box of State a fact offers what its kind of fact takes: the classes for "is a", the names for the rest.
+  function offerFor(form) {
+    const is = patternById(form.querySelector('select').value)?.Kind === 'is', input = form.querySelector('input[type="text"]');
+    input.setAttribute('list', is ? 'class-names' : 'names');
+    input.placeholder = T(is ? 'add-fact-class' : 'add-fact-placeholder');
   }
   async function load() {
     const view = await api('GET', '/api/world');
@@ -278,7 +309,9 @@
   const definitions = () => V.properties.map((r) => ({ id: r.PropertyId, label: r.Label, on: r.IsOutOfOntology !== true, sort: Number(r.SortOrder) || 0, group: r.IsCarried === true ? CARRIED : r.PickGroup ?? null, carried: r.IsCarried === true, kind: r.PropertyKind }));
   const isDefined = (property) => definitions().find((d) => d.id === property)?.on !== false;
   const linkKinds = () => kind('link').filter((p) => isDefined(p.Property));
-  const patternById = (id) => [...kind('link'), ...kind('value')].find((p) => p.FactPatternId === id);
+  // What somebody is ("is a") is stated like any other fact: what is typed is a class the world has, or a new one it gets (op newClass).
+  const isKind = () => { const p = typeProperty(); return { FactPatternId: p.PropertyId, Kind: 'is', Property: p.PropertyId, Wording: p.Label }; };
+  const patternById = (id) => [...kind('link'), ...kind('value'), isKind()].find((p) => p.FactPatternId === id);
   // The kinds of link the world can have but does not yet (the property is out of its ontology in this version).
   const absentKinds = () => kind('link').filter((p) => !isDefined(p.Property));
   // The explainer's visible mark (owner, 2026-12-18: "All of the concluded facts need an explainer icon"): a small i after a fact, with the same marker as the
@@ -1565,13 +1598,16 @@
     const farFacts = farGroups.length ? `<details class="kinds-more" data-more="${esc(farKey)}"${openMore.has(farKey) ? ' open' : ''}><summary>${esc(T('another-kind-of-fact'))}</summary>${farGroups.map(([name, lines]) => section(name, lines)).join('')}</details>` : '';
 
     const clashes = clashesOf(id).map((c) => `<p class="alarm">${esc(T('contradiction', { sentence: c.sentence }))}</p>`).join('');
-    const choices = [...linkKinds(), ...kind('value').filter((p) => isDefined(p.Property) && !p.formula)].map((p) => `<option value="${esc(p.FactPatternId)}">${esc(p.Wording)}</option>`).join('');
+    // ("is a" stands first; the one picked to begin with is the first other kind of fact, when the world has one)
+    const others = [...linkKinds(), ...kind('value').filter((p) => isDefined(p.Property) && !p.formula)];
+    const choices = [isKind(), ...others].map((p) => `<option value="${esc(p.FactPatternId)}"${p === others[0] ? ' selected' : ''}>${esc(p.Wording)}</option>`).join('');
+    const firstIs = !others.length, whom = esc(T('add-fact-placeholder'));
     return `<article class="person card${id === selected ? ' sel' : ''}${clashes ? ' clash' : ''}" data-id="${esc(id)}" data-light="who:${esc(id)}">
       <div class="person-top">
         <button type="button" class="face" data-select="${esc(id)}" aria-pressed="${id === selected}" title="${esc(T('show-in-graph', { name: row.label }))}" aria-label="${esc(T('show-in-graph', { name: row.label }))}">${avatar(row)}</button>
         <div class="who">
           <input type="text" class="name" data-name value="${esc(row.label)}" aria-label="${esc(T('name-label'))}">
-          ${isDefined(isA.PropertyId) ? `<div class="classes"><span class="wording">${esc(isA.Label)}</span>${classes}</div>` : ''}
+          ${isDefined(isA.PropertyId) ? `<div class="classes"><span class="wording">${esc(isA.Label)}</span>${classes || `<button type="button" class="chip off" data-say-is title="${esc(T('add-fact-class'))}" aria-label="${esc(T('add-fact-class'))}">+</button>`}</div>` : ''}
         </div>
       </div>
       ${clashes}
@@ -1580,9 +1616,10 @@
         <summary>${esc(T('add-fact-title'))}${viewTermsPlus()}</summary>
         <form class="composer" data-add>
           <select aria-label="${esc(T('add-fact-what'))}">${choices}</select>
-          <input type="text" list="names" enterkeyhint="done" placeholder="${esc(T('add-fact-placeholder'))}" aria-label="${esc(T('add-fact-placeholder'))}" title="${esc(T('add-fact-button'))}">
+          <input type="text" list="${firstIs ? 'class-names' : 'names'}" enterkeyhint="done" placeholder="${firstIs ? esc(T('add-fact-class')) : whom}" aria-label="${whom}" title="${esc(T('add-fact-button'))}">
         </form>
         <datalist id="names">${nameOptions([id])}</datalist>
+        <datalist id="class-names">${kind('class').map((c) => `<option value="${esc(c.Label)}">`).join('')}</datalist>
         <div class="chips">
           <details class="chip-pop" data-chip="${esc(id)}|portrait"${openChips.has(`${id}|portrait`) ? ' open' : ''}>
             <summary title="${esc(T('portrait-title'))}">${row.image ? `<img src="${esc(row.image)}" alt="">` : '<span class="chip-blank"></span>'}<span>${esc(T('portrait-title'))}</span></summary>
@@ -1629,6 +1666,7 @@
   // a newcomer the stored rulebook makes for the name).
   function stating(pattern, subject, text, ops) {
     if (pattern.Kind === 'value') ops.push({ op: 'state', subject, property: pattern.Property, value: text });
+    else if (pattern.Kind === 'is') ops.push(isOp(subject, text));
     else ops.push({ op: 'state', subject, property: pattern.Property, objectNamed: text });
   }
 
@@ -1768,6 +1806,7 @@
     const more = document.querySelector(`.person[data-id="${CSS.escape(id)}"] details.person-more`);
     if (more) more.open = false;
   }
+  document.addEventListener('change', (e) => { if (e.target.matches?.('form[data-add] select')) offerFor(e.target.form); });
   document.addEventListener('change', (e) => { const form = e.target.closest?.('form[data-add]'); if (form && !drawingPop && e.target.matches('input[type="text"]')) stateFromCard(form); });
   // (a name picked from the list of names is entered at once: the browser says so as an input that replaces the text)
   document.addEventListener('input', (e) => {
@@ -1795,6 +1834,7 @@
     // (the + on the State a fact line: the popup of what the card's view can draw; the line itself is not folded by the press. What is taken in opens the card's
     // fold of other kinds of fact, where its line to state stands)
     if (personCard && d.viewTerms !== undefined) { e.preventDefault(); const who = personCard.dataset.id; pickTerms(() => { openMore.add(`${who}|kinds`); fillPop(); }); return null; }
+    if (personCard && d.sayIs !== undefined) return sayFact(personCard.dataset.id, typeProperty().PropertyId);
     if (personCard && d.linkPlus) { window.FactPop.open({ anchor: b, view: V, words: T, edit, subject: personCard.dataset.id, property: patternById(d.linkPlus).Property }); return null; }
     if (d.statedPlus !== undefined) { window.FactPop.open({ anchor: b, view: V, words: T, edit, subject: selected && person(selected) ? selected : null }); return null; }
     if (personCard && d.portraitPick !== undefined) return edit([{ op: 'portrait', id: personCard.dataset.id, portrait: d.portraitPick || null }]);
@@ -1919,6 +1959,14 @@
 
   // ---- the menu a drop or a click opens: every kind of link the world has (a property whose values are individuals), from
   // the first to the second; for a link already stated, the others it can become, and taking it away.
+  function newLink(s, words, o) {
+    const id = camel(words), there = V.properties.find((p) => p.PropertyId === id);
+    if (!/^[a-z]/.test(id)) return say(T('add-property-name'), true);
+    if (there && there.PropertyKind === 'type') return edit([isOp(s, nameOf(o))]);
+    if (there) return say(T('add-property-there', { name: there.Label }), true);
+    return edit([{ op: 'add', table: 'Properties', values: { PropertyId: id, Label: words, PropertyKind: 'object', Datatype: null, IsUserAddable: true, HasOneCurrentValue: false, IsSymmetric: false,
+      IsTransitive: false, IsOutOfOntology: false, IsCarried: false, DomainClass: null, RangeClass: null, InputName: words } }, stateOp(s, id, o)]);
+  }
   function linkMenu(s, o, e, fact = null) {
     let menu = document.getElementById('link-menu');
     if (!menu) {
@@ -1929,6 +1977,11 @@
     }
     // In the same order every time: by what each says (is ancestor of, is child of, is friend of, ...), whichever link opened the menu.
     const options = linkKinds().filter((p) => !fact || p.FactPatternId !== fact.p.FactPatternId).sort((a, b) => a.Wording.localeCompare(b.Wording, undefined, { sensitivity: 'base' }));
+    // Something nothing is said of may be what the first one is (an "accountant" put beside Jo): offered when it wears no picture, or when there is no link to
+    // offer. And where the world has no kind of link yet, one in the reader's own words. Owner, 2027-01-01: the menu between Jo and accountant was empty.
+    const bare = !fact && !V.links.some((l) => l.stated && (l.subject === o || l.object === o)) && !V.isA.some((m) => m.stated && String(m.individual) === o) && !V.values.some((v) => !v.derived && String(v.individual) === o);
+    const isBtn = bare && (!person(o)?.portrait || !options.length) ? `<button type="button" data-link-is="1" title="${esc(T('link-is-title', { o: nameOf(o) }))}">${esc(`${nameOf(s)} ${WorldTools.isWording(typeProperty().Label, nameOf(o))} ${nameOf(o)}`)}</button>` : '';
+    const ownWords = fact || options.length ? '' : `<label class="menu-retarget"><span>${esc(T('link-words', { s: nameOf(s), o: nameOf(o) }))}</span><input type="text" data-link-words autocomplete="off" enterkeyhint="done" placeholder="${esc(T('link-words-like'))}"></label>`;
     // Beside a stop it is a small menu: an x to leave it, a bin to take the link away, and for a link already
     // there, the others it could point at.
     menu.classList.toggle('compact', GRAPH);
@@ -1940,11 +1993,11 @@
     if (GRAPH) menu.innerHTML = `<p class="menu-title"><span>${esc(fact ? `${nameOf(s)} ${fact.p.Wording} ${nameOf(o)}` : T('link-menu-title', { s: nameOf(s), o: nameOf(o) }))}</span>` +
       (fact ? `<button type="button" class="icon danger" data-link-remove="1" title="${esc(T('link-remove'))}" aria-label="${esc(T('link-remove'))}">${icon('M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5M6.8 7v4M9.2 7v4')}</button>` : '') +
       `<button type="button" class="icon" data-link-cancel="1" title="${esc(T('link-cancel'))}" aria-label="${esc(T('link-cancel'))}">${icon('M4 4l8 8M12 4l-8 8')}</button></p>` +
-      options.map((p) => `<button type="button" data-link-as="${esc(p.FactPatternId)}">${esc(fact ? p.Wording : `${nameOf(s)} ${p.Wording} ${nameOf(o)}`)}</button>`).join('') + addBtn +
+      options.map((p) => `<button type="button" data-link-as="${esc(p.FactPatternId)}">${esc(fact ? p.Wording : `${nameOf(s)} ${p.Wording} ${nameOf(o)}`)}</button>`).join('') + isBtn + addBtn +
       (fact ? '' : options.flatMap((p) => F.facts.filter((f) => f.state === 'stated' && f.p.Property === p.Property && f.s === s && f.o !== o).sort((x, y) => nameOf(x.o).localeCompare(nameOf(y.o))).map((f) =>
-        `<button type="button" data-link-as="${esc(p.FactPatternId)}" data-link-instead="${esc(f.key)}">${esc(T('link-instead', { sentence: `${nameOf(s)} ${p.Wording} ${nameOf(o)}`, old: nameOf(f.o) }))}</button>`)).join('')) + others;
+        `<button type="button" data-link-as="${esc(p.FactPatternId)}" data-link-instead="${esc(f.key)}">${esc(T('link-instead', { sentence: `${nameOf(s)} ${p.Wording} ${nameOf(o)}`, old: nameOf(f.o) }))}</button>`)).join('')) + others + ownWords;
     else menu.innerHTML = `<p class="menu-title">${esc(fact ? T('link-change-title', { sentence: `${nameOf(s)} ${fact.p.Wording} ${nameOf(o)}` }) : T('link-menu-title', { s: nameOf(s), o: nameOf(o) }))}</p>` +
-      options.map((p) => `<button type="button" data-link-as="${esc(p.FactPatternId)}">${esc(`${nameOf(s)} ${p.Wording} ${nameOf(o)}`)}</button>`).join('') + addBtn +
+      options.map((p) => `<button type="button" data-link-as="${esc(p.FactPatternId)}">${esc(`${nameOf(s)} ${p.Wording} ${nameOf(o)}`)}</button>`).join('') + isBtn + ownWords + addBtn +
       // Moving: the same kind of link, taken from where it points now (Milo attends Bremen High, instead of Bremen Elementary).
       (fact ? '' : options.flatMap((p) => F.facts.filter((f) => f.state === 'stated' && f.p.Property === p.Property && f.s === s && f.o !== o).sort((x, y) => nameOf(x.o).localeCompare(nameOf(y.o))).map((f) =>
         `<button type="button" data-link-as="${esc(p.FactPatternId)}" data-link-instead="${esc(f.key)}">${esc(T('link-instead', { sentence: `${nameOf(s)} ${p.Wording} ${nameOf(o)}`, old: nameOf(f.o) }))}</button>`)).join('')) +
@@ -1957,6 +2010,9 @@
     menu.animate([{ opacity: 0, transform: 'translateY(-4px)' }, { opacity: 1, transform: 'none' }], { duration: 120, easing: 'ease-out' });
     // The same link pointed at somebody else: the one there is taken away and the new one stated, in one edit.
     menu.onchange = (ev) => {
+      // (a link in the reader's own words: a new kind of fact of the world, and stated of these two, in one change)
+      const words = ev.target.closest('[data-link-words]')?.value.trim();
+      if (words) { menu.hidden = true; return newLink(s, words, o); }
       // Typed: a name that is somebody's is them; a name nobody has is a new thing, made here and then linked to, like any other.
       const typed = ev.target.closest('[data-link-to]')?.value.trim();
       if (!typed || !fact) return null;
@@ -1976,6 +2032,7 @@
       if (b.dataset.linkBack) return linkMenu(s, o, e, fact);
       menu.hidden = true;
       if (b.dataset.linkCancel) return null;
+      if (b.dataset.linkIs) return edit([isOp(s, nameOf(o))]);
       // A property chosen from the ones the world does not have: switched on (with the rules it needs), and used to complete the link, in one change.
       if (b.dataset.linkEnable) {
         const p = absentKinds().find((x) => x.FactPatternId === b.dataset.linkEnable);
@@ -2143,6 +2200,7 @@
         if (el.type === 'radio') el.checked = k.checked;       // (which kind of property is being added: a formula's box shows while it is the choice)
         else if (el.matches('select') ? [...el.options].some((o) => o.value === k.value) : true) el.value = k.value;
       }
+      if (el.matches('form[data-add] select')) offerFor(el.form);
       if (k.focused) { el.focus(); if (k.at) try { el.setSelectionRange(k.at[0], k.at[1]); } catch { /* a field with no caret */ } }
     });
     if (explainerReady) window.RulebookAdmin.wireMarks(pop, () => window.EffortlessExplainer.enhanceCells(pop));      // a card opened between two looks at the world has its marks at once
