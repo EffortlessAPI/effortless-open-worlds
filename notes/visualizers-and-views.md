@@ -287,3 +287,18 @@ property was refused ("There already is a property isA"). "Is a" is the property
 - The OWL file is headed with the world's name, and a picture's key (`world:<id>`) is no longer written as `rdfs:seeAlso` (`owl.mjs` `saidOfThisWorld`).
 
 Test: `testing/app/say-what-somebody-is.test.mjs` (44920-44922).
+
+## A library of pictures (2027-01-01)
+
+Owner: "When you are picking a new thing to add to the world we only need a name and (ooptionally) a picture", and "a whole list of unique pictures, named,
+and searchable with jobs, kinds of buildings, kinds of objects, etc. Let's aim for like 150 of them."
+
+- **`Pictures`** (a table of the rulebook) has 204 rows: a name, the group it is filed under (People, Jobs, Buildings, Places, Vehicles, Objects, Papers and
+  money, Animals, Food), the words a search finds it by, and one emoji, drawn as a world file's `{ emoji }` portrait is.
+- **`GET /api/pictures`** lists them with the groups in order. **`{ op: 'join', label, picture }`** and **`{ op: 'portrait', id, picture }`** wear one: it
+  becomes a `Portraits` row of the world (`wearPicture` in `app/routes/views.mjs`; two who wear the same picture share the row), so a world's file goes out
+  with the pictures it uses.
+- No page shows the library yet. The chooser, and the rest of the graph as a world builder, is designed in
+  [the-graph-as-a-world-builder.md](the-graph-as-a-world-builder.md).
+
+Test: `testing/app/picture-library.test.mjs` (44930).

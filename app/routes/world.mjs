@@ -9,7 +9,7 @@ import { ws, engines, explainer, tables, tablesEngine, engineOf, engineIdOf, wor
 import { route, write, takeFiles, worldNow } from '../core/state.mjs';
 import { rowAdd, rowChange } from './admin.mjs';
 import { comesWith, leftBehind } from '../lib/left-behind.mjs';
-import { changeViews, bringPortrait, builtIns, worldViews } from './views.mjs';
+import { changeViews, bringPortrait, wearPicture, builtIns, worldViews } from './views.mjs';
 import { termsOf, termSources, definitionOf } from '../lib/terms.mjs';
 import { hiddenInRows } from '../lib/world-kinds.mjs';
 
@@ -284,6 +284,8 @@ async function changeWorld(req, ops) {
       // makes one), with a portrait when one is named; a name that is in the world already is that individual.
       // A portrait of another world (portraitFrom: '<world>/<portrait>', the + after the portraits: otherWorldsPortraits) is brought into this one first.
       if (op.portraitFrom != null) Object.assign(op, bringPortrait(String(op.portraitFrom), op.label));
+      // Or a picture of the platform's library (picture: '<PictureId>', GET /api/pictures), which becomes a portrait of this world (wearPicture).
+      if (op.picture != null) op.portrait = wearPicture(String(op.picture));
       const label = String(op.label ?? '').trim();
       if (!label) throw new Error('Somebody new in the world needs a name');
       const { thing, created } = explainer.thingNamed(label);
@@ -350,8 +352,9 @@ async function changeWorld(req, ops) {
       if (!label) throw new Error('A name cannot be blank');
       ws.patch('Things', individual(op.id), { Label: label });
     } else if (op.op === 'portrait') {
-      // The picture somebody wears: one of the rulebook's portraits, or none.
-      ws.patch('Things', individual(op.id), { Portrait: op.portrait == null || op.portrait === '' ? null : ws.need('Portraits', String(op.portrait)).PortraitId });
+      // The picture somebody wears: one of the rulebook's portraits, one of the platform's library (picture: '<PictureId>'), or none.
+      const worn = op.picture != null ? wearPicture(String(op.picture)) : op.portrait;
+      ws.patch('Things', individual(op.id), { Portrait: worn == null || worn === '' ? null : ws.need('Portraits', String(worn)).PortraitId });
     } else if (op.op === 'picture') {
       // A picture by its address: the portrait of this individual's own (<id>-picture), made or changed, and worn.
       const id = individual(op.id), image = String(op.image ?? '').trim(), key = `${id}-picture`;

@@ -150,10 +150,11 @@ description of itself, and the names outside the repository listed above. A new 
 | Administration, the catalog | [notes/administration-and-the-catalog.md](notes/administration-and-the-catalog.md) |
 | sign-in, a person's engine, the copy's image, the database reset | [notes/the-front-and-engines-of-ones-own.md](notes/the-front-and-engines-of-ones-own.md) |
 | the street, the graph beside a view, the pages of a view | [notes/the-street-and-the-stops.md](notes/the-street-and-the-stops.md) |
-| the Fair's turns (queue, check, ride, exit) and its board (a design, 2026-12-22) | [notes/the-fair-turns-and-its-board.md](notes/the-fair-turns-and-its-board.md) |
-| the HermiT validator, who vouches for a line, Ask HermiT (2026-12-24) | [notes/the-validator.md](notes/the-validator.md) |
-| a Pizza world, the Pizzeria, the Class tree (2026-12-25), a pizza's stages and the Orders board (2026-12-27) | [notes/the-pizzeria.md](notes/the-pizzeria.md) |
-| a railway with engines and bridges, the film about one (a design, 2026-12-31) | [notes/railroad-open-world.md](notes/railroad-open-world.md) |
+| the Fair's turns and its board (a design, 2026-12-22) | [notes/the-fair-turns-and-its-board.md](notes/the-fair-turns-and-its-board.md) |
+| the HermiT validator, who vouches for a line, Ask HermiT | [notes/the-validator.md](notes/the-validator.md) |
+| a Pizza world, the Pizzeria, the Class tree, a pizza's stages and the Orders board | [notes/the-pizzeria.md](notes/the-pizzeria.md) |
+| a railway with engines and bridges, the film about one (a design) | [notes/railroad-open-world.md](notes/railroad-open-world.md) |
+| the graph as a world builder (a design) | [notes/the-graph-as-a-world-builder.md](notes/the-graph-as-a-world-builder.md) |
 | the header, Save and Undo, the editors, files taken in | [notes/project-rules.md](notes/project-rules.md) |
 | names, the namespace, standing alone | [notes/names-and-standing-alone.md](notes/names-and-standing-alone.md) |
 | (what is gone: the hand-written model, the four tabs) | [notes/history.md](notes/history.md) |

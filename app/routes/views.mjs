@@ -6,6 +6,7 @@ import { Workspace } from '../lib/workspace.mjs';
 import { builtInWorlds, worldRows as rowsOfWorldFile, worldFile, portraitsOf } from '../lib/worldfile.mjs';
 import { visualizers as catalogVisualizers, visualizersFor, viewsOf } from '../lib/catalog.mjs';
 import { CATALOG_TYPE, catalogOverBuiltIn, readingOf } from '../lib/catalog.mjs';
+import { portraitImage } from '../lib/portraits.mjs';
 import { PROJECT, HUB, AS_WORLD } from '../core/env.mjs';
 import { ws, explainer, worldRow } from '../core/rows.mjs';
 import { first, route } from '../core/state.mjs';
@@ -83,6 +84,26 @@ function bringPortrait(key, label) {
   const name = [label, found.label, found.row.DisplayName, `${found.label ?? found.row.DisplayName} (${world.label})`].filter(Boolean).find((x) => !taken(x)) ?? `${found.row.DisplayName} (${world.label})`;
   return { label: name, portrait };
 }
+// The platform's own pictures (owner, 2027-01-01: "a whole list of unique pictures, named, and searchable with jobs, kinds of buildings, kinds of objects"):
+// the rulebook's Pictures rows, each drawn as the portrait its emoji describes (portraits.mjs), with the group it is filed under and the words a search
+// finds it by. The groups are in the order their first picture stands in.
+function pictureLibrary() {
+  const rows = [...ws.rows('Pictures')].sort((a, b) => Number(a.SortOrder) - Number(b.SortOrder));
+  return { kinds: [...new Set(rows.map((r) => r.Kind))],
+    pictures: rows.map((r) => ({ id: r.PictureId, label: r.Label, kind: r.Kind, keywords: String(r.Keywords ?? '').split(/\s+/).filter(Boolean), image: portraitImage({ emoji: r.Emoji }) })) };
+}
+// One of them, as a portrait of this world (join { picture } and portrait { picture } of POST /api/world/edit): the Portraits row that holds that picture
+// already, or a new one named as the picture is. The world then goes out with the pictures it uses, and no others.
+function wearPicture(id) {
+  const row = ws.get('Pictures', id);
+  if (!row) throw new Error(`The platform has no picture ${id}`);
+  const image = portraitImage({ emoji: row.Emoji }), same = ws.rows('Portraits').find((p) => p.Image === image);
+  if (same) return same.PortraitId;
+  let portrait = row.PictureId;
+  for (let n = 2; ws.get('Portraits', portrait); n++) portrait = `${row.PictureId}${n}`;
+  ws.insert('Portraits', { PortraitId: portrait, DisplayName: row.Label, Page: null, Image: image, SortOrder: Math.max(0, ...ws.rows('Portraits').map((r) => Number(r.SortOrder) || 0)) + 1 });
+  return portrait;
+}
 // The views this world is shown in, in order (owner, 2026-12-20: "let's change the interface to make that list of tabs extensible, and itself (potentially)
 // part of the world"): one row of tabs, the line, each at its address /worlds/<world>/v<n>/<view id>, and after it a + listing `available`, every visualizer
 // of the catalog this world does not show yet. The world names them in its __meta__ row world-views (the view part of a saved world); a world that names none is
@@ -140,6 +161,7 @@ function worldFileOf(rows, as) {
 
 export function mount(app) {
 app.get('/api/portraits/other-worlds', route(async () => ({ worlds: otherWorldsPortraits() })));
+app.get('/api/pictures', route(async () => pictureLibrary()));
 
 app.get('/api/visualizers', route(async () => {
   const type = ws.rows('Graphs')[0]?.WorldType ?? 'Town';
@@ -156,4 +178,4 @@ app.get('/api/visualizers/:id', route(async (req) => {
 }));
 }
 
-export { fullRows, WORLDS_DIR, WORLD_KEY, builtIns, builtInRows, worldFileOf, savedCatalog, fromCatalog, viewsSaid, worldViews, changeViews, bringPortrait };
+export { fullRows, WORLDS_DIR, WORLD_KEY, builtIns, builtInRows, worldFileOf, savedCatalog, fromCatalog, viewsSaid, worldViews, changeViews, bringPortrait, wearPicture };

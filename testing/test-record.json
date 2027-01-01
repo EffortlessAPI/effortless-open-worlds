@@ -1442,6 +1442,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/picture-library.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/pizza-bites-engines-and-hermit.test.mjs": {
    "green": true,
    "seconds": 42,
