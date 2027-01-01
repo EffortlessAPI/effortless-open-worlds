@@ -2,10 +2,10 @@
   "format": "effortless-world/1",
   "type": "World",
   "id": "from-scratch",
-  "name": "From scratch",
+  "name": "Hello World",
   "description": "An empty world: nobody in it, no classes and no kinds of fact. Add your own people, places and things, say what kinds there are and what is true of them, and see what follows.",
   "source": "Invented for this project: an empty world and a handful of pictures to start with.",
-  "picture": { "emoji": "🌱" },
+  "picture": { "emoji": "🌍" },
   "views": ["Graph", "Validator", "OntologyEditor", "Board", "Docs"],
   "individuals": [],
   "portraits": [

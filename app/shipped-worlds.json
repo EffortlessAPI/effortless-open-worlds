@@ -1,7 +1,7 @@
 {
- "rulebook": "36108719306c2a4e40cd24ba8beafd7f5224c2bd4461ae9e561ff5234d0bdf23",
+ "rulebook": "81f661c8ab9bd717a9b294ef4eaf90531d275a7f7692fc12195c10a3bbadb8a6",
  "versionOne": {
-  "rows": "eb8a01b9da32178ee940a365bc58fb1bc6df81314c513e3020765472508aa2ba",
+  "rows": "14126fb96f3f51c6c420004dd7e3ab9c85c4bc666b10771c8f8d0e17dd0c7bff",
   "says": {
    "view": {
     "features": [
@@ -354,7 +354,7 @@
  },
  "worlds": {
   "from-scratch": {
-   "file": "a958630e06adb3732e518ff85a6b1432b76f4cffaf332423473c84c438361225",
+   "file": "16b8976236aca5348c85f6f380d72253bf8dad2c69c6870167a47b91e97c7bbf",
    "says": {
     "view": {
      "features": [
@@ -5822,7 +5822,7 @@
    }
   },
   "administration": {
-   "file": "47034a50c8b25684ed5fb82c0d1b47a8f537343e251bbf58c577d4532226b47f",
+   "file": "214085f92cab7b14965911db465deddb5d9c42ab50aca1920b1448527162df15",
    "says": {
     "view": {
      "features": [
@@ -6618,7 +6618,7 @@
        "id": "World",
        "label": "World",
        "kind": "person",
-       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8C%B1%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8C%B1%3C%2Ftext%3E%3C%2Fsvg%3E"
+       "image": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cmetadata%20id%3D%22effortless-town-portrait%22%3E%7B%26quot%3Bemoji%26quot%3B%3A%26quot%3B%F0%9F%8C%8D%26quot%3B%7D%3C%2Fmetadata%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22%23fff7df%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2247%22%20font-size%3D%2242%22%20text-anchor%3D%22middle%22%3E%F0%9F%8C%8D%3C%2Ftext%3E%3C%2Fsvg%3E"
       },
       {
        "id": "Pizzeria",

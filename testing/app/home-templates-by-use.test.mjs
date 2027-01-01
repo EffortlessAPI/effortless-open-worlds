@@ -29,7 +29,9 @@ test('home counts the worlds started from each template, by anybody, and lists t
     await admin('POST', '/api/auth/simulated/sign-in', { email: 'admin@towns.test' });
     await visitor('POST', '/api/join', { email: 'visitor@example.org' });
     await visitor('POST', '/api/auth/simulated/sign-in', { email: 'visitor@example.org' });
-    const templates = async (who) => (await who('GET', '/api/home')).templates.filter((t) => t.builtIn);
+    // (a world started from scratch is the first card whatever was used, 2026-12-31: the order by use is of the ones after it)
+    const all = async (who) => (await who('GET', '/api/home')).templates;
+    const templates = async (who) => (await all(who)).filter((t) => t.builtIn && !t.fromScratch);
     const before = await templates(admin);
     assert.ok(before.every((t) => t.startedCount === 0), `nothing started yet: ${before.map((t) => `${t.name} ${t.startedCount}`).join(', ')}`);
     await admin('POST', '/api/worlds', { from: 'world:hack-q', label: 'One' });
@@ -53,13 +55,25 @@ test('home counts the worlds started from each template, by anybody, and lists t
       await page.run(`fetch('/api/auth/simulated/sign-in', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: 'admin@towns.test' }) }).then(() => { location.reload(); })`);
       await page.until(`document.querySelectorAll('.template-card .template-used').length === 3`, 'three cards say how often they were started');
       assert.deepEqual(await page.run(`[...document.querySelectorAll('.template-card')].filter((c) => c.querySelector('.template-used')).map((c) => [c.querySelector('h3').textContent, c.querySelector('.template-used').textContent])`), [['Hack-q', 'Started 2 times'], ['Family Fair', 'Started once'], ["Rosa's Garage", 'Started once']]);
-      // the list opens at its first template: the click brings the top of the list on screen, never its middle
-      await page.run(`window.scrollTo(0, 0); document.getElementById('add-world').click()`);
+      // Owner, 2026-12-31: "The + should be at the top of the page at least - maybe also the bottom ... And the list of templates should be a popup (from
+      // the top at that point) - and the first card should be a start from scratch that has no world defined."
+      assert.equal((await all(admin))[0].name, 'Hello World', 'the empty world is the first template, though nobody started from it');
+      assert.deepEqual(await page.run(`[...document.querySelectorAll('#street > *')].map((el) => el.id || el.className.split(' ')[0])`).then((x) => [x[0], x.at(-1), x.filter((k) => k === 'world').length > 0]),
+        ['add-world', 'add-world-foot', true], 'the + is above the worlds, and under them too');
+      await page.run(`window.scrollTo(0, document.body.scrollHeight); document.getElementById('add-world-foot').click()`);
       await page.until(`!document.getElementById('models').hidden`, 'the list of templates is open');
-      await new Promise((r) => setTimeout(r, 1500));                                   // (the scroll is smooth)
-      const first = await page.run(`(() => { const r = document.querySelector('.template-card').getBoundingClientRect(); return { top: r.top, bottom: r.bottom, height: innerHeight, name: document.querySelector('.template-card h3').textContent }; })()`);
-      assert.equal(first.name, 'Hack-q');
+      const first = await page.run(`(() => { const m = document.getElementById('models'), r = document.querySelector('.template-card').getBoundingClientRect(); return { position: getComputedStyle(m).position, windowTop: m.getBoundingClientRect().top, top: r.top, height: innerHeight, name: document.querySelector('.template-card h3').textContent }; })()`);
+      assert.equal(first.position, 'fixed', 'the list is a window over the page');
+      assert.equal(first.windowTop, 0, 'from its top, wherever the page was scrolled to');
+      assert.equal(first.name, 'Hello World', 'its first card');
       assert.ok(first.top >= 0 && first.top < first.height / 2, `the first template is on screen, in its upper half (its top is at ${first.top} of ${first.height})`);
+      // Escape closes it, and so does its x; the + at the top opens it again
+      await page.run(`document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); true`);
+      await page.until(`document.getElementById('models').hidden`, 'Escape closes the list');
+      await page.run(`window.scrollTo(0, 0); document.getElementById('add-world').click()`);
+      await page.until(`!document.getElementById('models').hidden`, 'the + at the top opens it');
+      await page.run(`document.getElementById('models-close').click()`);
+      await page.until(`document.getElementById('models').hidden`, 'its x closes it');
     } finally { await page.close(); }
   } finally { app.stop(); }
 });

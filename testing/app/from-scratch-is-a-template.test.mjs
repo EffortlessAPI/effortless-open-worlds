@@ -32,7 +32,7 @@ test('from scratch is the first template, and a world made from it has nobody, n
   try {
     await ask('POST', '/api/auth/simulated/sign-in', { email: 'admin@towns.test' });
     const templates = (await ask('GET', '/api/home')).templates;
-    assert.equal(templates[0].name, 'From scratch', `first in the list: ${templates.map((t) => t.name).join(', ')}`);
+    assert.equal(templates[0].name, 'Hello World', `first in the list: ${templates.map((t) => t.name).join(', ')}`);
     assert.ok(!templates.some((t) => /empty town/i.test(t.name)), 'the empty town is gone');
     const { world } = await ask('POST', '/api/worlds', { from: 'world:from-scratch', label: 'Nothing yet' });
     const house = (await ask('GET', '/api/home')).worlds.find((w) => w.id === world).houses[0];

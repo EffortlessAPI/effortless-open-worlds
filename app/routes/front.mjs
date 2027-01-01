@@ -203,7 +203,7 @@ app.get('/api/home', route(async (req) => {
   const offered = [];
   for (const t of builtIns()) {
     const says = t.isRandom ? null : shipped.ofWorld(ws.hub, t) ?? await (async (rows) => saysOf(rows, contentHash(ws.hub, rows)))(builtInRows(t));      // (written down by the build: lib/shipped.mjs)
-    offered.push({ key: WORLD_KEY + t.id, name: t.label, description: t.description, builtIn: true, isDefault: t.isDefault, isRandom: t.isRandom, engine: engines.defaultId(),
+    offered.push({ key: WORLD_KEY + t.id, name: t.label, description: t.description, builtIn: true, isDefault: t.isDefault, isRandom: t.isRandom, fromScratch: t.worldType === 'World', startsAs: t.read().name ?? t.label, engine: engines.defaultId(),
       picture: await pictureOf(t.read().picture, t.worldType, t.id), ...(says ?? {}) });
   }
   // The templates are the worlds the build ships with, and only those (owner, 2026-12-31: "don't add my templates to the list of templates. Those are all (at this
@@ -215,7 +215,9 @@ app.get('/api/home', route(async (req) => {
   // template's name), the most worlds first, then the one started from last; the rest keep their order.
   const use = await people.templateUse();
   const order = new Map(offered.map((t, i) => [t, i]));
-  offered.sort((a, b) => (use.get(b.name)?.count ?? 0) - (use.get(a.name)?.count ?? 0) || (use.get(b.name)?.lastUsed ?? '').localeCompare(use.get(a.name)?.lastUsed ?? '') || order.get(a) - order.get(b));
+  // (a world started from scratch, the type that stands on nothing, is the first card whatever was used: owner, 2026-12-31, "the first card should be a start
+  // from scratch that has no world defined")
+  offered.sort((a, b) => Number(b.fromScratch) - Number(a.fromScratch) || (use.get(b.name)?.count ?? 0) - (use.get(a.name)?.count ?? 0) || (use.get(b.name)?.lastUsed ?? '').localeCompare(use.get(a.name)?.lastUsed ?? '') || order.get(a) - order.get(b));
   for (const t of offered) { t.startedCount = use.get(t.name)?.count ?? 0; if (use.has(t.name)) t.lastUsed = use.get(t.name).lastUsed; }
   const engine = statusOf(engineFor(who, req));        // the person's world engine starts as soon as they are home (an admin's is the site itself)
   const slugs = worldSlugs(worlds);

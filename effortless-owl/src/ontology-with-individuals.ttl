@@ -63838,7 +63838,7 @@ effortless-open-worlds:isFriendOf-rel-friendOf a owl:NamedIndividual , effortles
 effortless-open-worlds:from-scratch a owl:NamedIndividual , effortless-open-worlds:WorldTemplates ;
     erb:key "from-scratch" ;
     effortless-open-worlds:worldTemplateId "from-scratch" ;
-    effortless-open-worlds:label "From scratch" ;
+    effortless-open-worlds:label "Hello World" ;
     effortless-open-worlds:description "An empty world: nobody in it, no classes and no kinds of fact. Add your own and see what follows." ;
     effortless-open-worlds:file "from-scratch.world.json" ;
     effortless-open-worlds:isDefault false ;

@@ -218,7 +218,7 @@
       ${t.description ? `<p class="says template-about">${esc(t.description)}</p>` : ''}
       ${t.startedCount ? `<p class="says template-used" data-started="${t.startedCount}">${esc(t.startedCount === 1 ? T('home-template-started-once') : T('home-template-started', { count: t.startedCount }))}</p>` : ''}
       <div class="template-says">${t.data ? draw.saysLines(t) : `<p class="says">${esc(T('home-template-random'))}</p>`}</div>
-      <input type="text" class="new-world-name" data-name-for="${esc(t.key)}" autocomplete="off" value="${esc(t.name || T('home-world-new-name', { name: HOME.who.name, number: HOME.worlds.length + 1 }))}" aria-label="${esc(T('home-new-world'))}">
+      <input type="text" class="new-world-name" data-name-for="${esc(t.key)}" autocomplete="off" value="${esc(t.startsAs || t.name || T('home-world-new-name', { name: HOME.who.name, number: HOME.worlds.length + 1 }))}" aria-label="${esc(T('home-new-world'))}">
       <div class="house-actions"><button type="button" class="primary small">${esc(T('worlds-model-go'))}</button></div></article>`;
   }
   // A world somebody brought: a world file (.world.json) dropped anywhere on this page, or picked here, becomes a new world (POST /api/worlds/import). What
@@ -260,12 +260,16 @@
   const worldLogo = (t) => { const h = [...t.houses].sort((a, b) => b.number - a.number)[0]; return h?.picture ? `<img class="world-logo" src="${esc(h.picture)}" alt="" draggable="false">` : ''; };
   function render() {
     $('street').className = 'worlds-of-person';
-    $('street').innerHTML = [...HOME.worlds].sort((a, b) => lastSaved(b) - lastSaved(a)).map((t) => `<section class="world" data-world="${esc(t.id)}">
+    // The + is above the worlds, where it is seen without scrolling, and under them too (owner, 2026-12-31: "definitely at the top").
+    const plus = (id) => `<button type="button" class="add-world" id="${id}" aria-expanded="${adding}" aria-controls="models"><span class="plus" aria-hidden="true">+</span><span>${esc(T('home-new-world'))}</span></button>`;
+    $('street').innerHTML = plus('add-world') + [...HOME.worlds].sort((a, b) => lastSaved(b) - lastSaved(a)).map((t) => `<section class="world" data-world="${esc(t.id)}">
         <h2 class="world-name">${esc(t.label)}${worldLogo(t)}<span class="worlds-count">${esc(t.houses.length === 1 ? T('worlds-count-one') : T('worlds-count', { count: t.houses.length }))}</span>
           <button type="button" class="world-delete" data-delete-world="${esc(t.id)}" title="${esc(T('home-world-delete'))}" aria-label="${esc(T('home-world-delete'))} ${esc(t.label)}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10M6 4V2.5h4V4M4.5 4l.7 9.5h5.6l.7-9.5M7 6.5v5M9 6.5v5"/></svg></button></h2>
         <div class="street-of-houses">${[...t.houses].sort((a, b) => b.number - a.number).map(houseCard).join('')}</div></section>`).join('') +
-      `<button type="button" class="add-world" id="add-world" aria-expanded="${adding}" aria-controls="models"><span class="plus" aria-hidden="true">+</span><span>${esc(T('home-new-world'))}</span></button>`;
+      (HOME.worlds.length ? plus('add-world-foot') : '');
     $('models').hidden = !adding;
+    document.body.classList.toggle('picking-template', adding);
+    $('models-close').setAttribute('aria-label', T('bar-close')); $('models-close').title = T('bar-close');
     $('models').querySelector('h2').textContent = T('home-templates-title');
     $('models').querySelector('.hint').hidden = true;
     $('model-list').innerHTML = HOME.templates.map(templateCard).join('') + fileCard();
@@ -433,7 +437,9 @@
       }
       const opened = t.closest('[data-open]');
       if (opened) { const h = find(opened.dataset.open); return await open({ facts: h.key, engine: picked.get(h.key) }, T('worlds-opening', { number: h.number })); }
-      if (t.closest('#add-world')) { adding = !adding; render(); if (adding) $('models').scrollIntoView({ behavior: 'smooth', block: 'start' }); return undefined; }      // (the top of the list, its first template: 'center' landed in the middle of a long list, owner 2026-12-31)
+      // The list of templates is a window over the page, from its top: the + opens it at its first card; its x, a click beside it or Escape closes it.
+      if (t.closest('.add-world')) { adding = !adding; render(); if (adding) { $('models').scrollTop = 0; $('models-close').focus(); } return undefined; }
+      if (t.closest('#models-close') || t.id === 'models') { adding = false; render(); return undefined; }
       // A click anywhere on a template's card starts the world (the name box is for typing in), and goes right into it, not to home (owner, 2026-12-19).
       const start = t.closest('[data-start]');
       if (start && !t.closest('input')) {
@@ -454,6 +460,7 @@
   });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
+    if (adding) { adding = false; render(); }
     if (drop) { drop = null; drawDrop(); }
     if (enginePop) { enginePop = false; drawEngine(); }
     $('account-pop').hidden = true;

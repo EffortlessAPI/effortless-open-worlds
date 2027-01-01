@@ -305780,14 +305780,14 @@
     "data": [
       {
         "WorldTemplateId": "from-scratch",
-        "Label": "From scratch",
+        "Label": "Hello World",
         "Description": "An empty world: nobody in it, no classes and no kinds of fact. Add your own and see what follows.",
         "File": "from-scratch.world.json",
         "IsDefault": false,
         "IsRandom": false,
         "SortOrder": 1,
         "WorldType": "World",
-        "Name": "From scratch"
+        "Name": "Hello World"
       },
       {
         "WorldTemplateId": "hack-q",
