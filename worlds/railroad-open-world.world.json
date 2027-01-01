@@ -173,6 +173,6 @@
     {"label": "People", "picks": ["isDrivenBy", "looksAfter", "carriesChildren", "isOnHold"]}
   ],
   "settings": {"ClockInstant": "2026-12-21T08:41:00Z", "ClockSetAt": "2026-12-21T08:41:00Z", "ClockIsRunning": false, "ClockSpeed": 1},
-  "views": ["Railway", "ControlRoom", "Validator", "Graph", "OntologyEditor", "OwlAndShacl", "Excel", "PostgresTables", "Docs", "Discuss"],
+  "views": ["Railway", "Validator", "ControlRoom", "Graph", "OwlAndShacl", "Excel", "Docs", "Discuss"],
   "picture": {"emoji": "🛤️"}
 }
