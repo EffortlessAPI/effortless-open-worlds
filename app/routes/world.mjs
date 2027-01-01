@@ -358,7 +358,7 @@ async function changeWorld(req, ops) {
         if (t.stored.includes('SortOrder') && values.SortOrder == null) values.SortOrder = Math.max(0, ...ws.rows(table).map((r) => Number(r.SortOrder) || 0)) + 1;
         await rowAdd(engine, table, values, next);
       } else if (op.op === 'change') await rowChange(engine, table, key, { ...(op.values ?? {}), ...mine }, next);
-      else if (table === 'Things') explainer.removeThings([key]);
+      else if (table === 'Things') { if (ws.need(table, key).Kind === 'class') explainer.removeClass(key); else explainer.removeThings([key]); }
       else if (table === 'Statements') ws.patch(table, key, { IsStated: false });            // (a fact is taken back, its candidate row stays)
       else if (table === 'Properties') {
         // A kind of fact goes with the facts stated with it (owner, 2026-12-19: "removing a property and its statements"), and the rows that name it.

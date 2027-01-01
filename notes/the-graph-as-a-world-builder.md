@@ -11,6 +11,20 @@ penscil on a line should open up the predicate editor", and the aim: "we should 
 with customers, and payments, and invoices, and tax returns, and more - all through th graph interface. The graph interface
 should provide the entire model."
 
+> Pieces 4 and 6 are built as one panel (2027-01-01): `app/public/kind-editor.js`, `KindEditor.open`, `kind-of-fact-editor.test.mjs`. A pencil at the end of a line's
+> words, a press on the words, the line's menu and the "+ kind of fact" of the graph's bar open it; a drop's menu opens it to make a new kind between the two. It differs
+> from the sketch below in three ways: one Save sends everything, where the sketch saved each switch as it was pressed; it is drawn in the outermost page, and on the left when
+> the right would cover its line; and which kinds are the platform's comes from `platformKinds` in `GET /api/world` (`ofTheType` in `app/lib/kinds.mjs`), because a kind made
+> while the world runs is not marked `IsCarried`. A chain does not offer the kind itself as one of its links: the OWL rules cannot be built for that yet.
+
+> Piece 5 and the Details of piece 3 are built (2027-01-01). The class editor is `app/public/class-editor.js`, `ClassEditor.open` (`class-editor.test.mjs`): the pencil on a class's
+> circle, a double-click on it, and the pencil on a class's chip on a card open it. What works a class out is made and changed there for the shapes with one kind of link (has one, has
+> one to a class, has at least so many), as a row of `ClassDefinitions` under the class's own id; its stated members are taken back in the same Save, and any other definition is read
+> there. A class that is worked out has no circle in the graph, as before: its chip on a card is the way to it. On a card (`thing-details.test.mjs`) the picture opens the pictures and a
+> press on the name shows that one in the graph; the pencils lie over the end of a chip or a line, so a card keeps its size; a shut Details asks for nothing. State a fact and Add a
+> property are still there. The OWL view follows a class and a line, picked or pointed at (`erb-term`, from graph.js through stops.js to stop-owl.js;
+> `owl-view-reveals-classes.test.mjs`), and an address with `?thing=` opens it there.
+
 ## What there is today, and what is in the way
 
 - The + of the graph bar opens a grid of the portraits nobody wears, then "New" (a name box) and "Other worlds" (the people

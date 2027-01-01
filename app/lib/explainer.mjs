@@ -203,6 +203,27 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
     return removed;
   }
 
+  // A class of the world's own, taken away (the class editor's Remove, 2027-01-01) with what was said with it, as a kind of fact goes with its facts: who is stated to be one (they stay in the
+  // world), what it is never together with, and the class a kind of fact runs from or to. A class that was a kind of it is a kind of what it was a kind of. Its own definition goes with it;
+  // one that another definition or a chain reads is refused, by the names of what reads it. class-removed.test.mjs
+  function removeClass(id) {
+    const cls = ws.need('Things', id), names = (list) => String(list ?? '').split(',').map((x) => x.trim()).filter(Boolean);
+    const READ = ['IntersectionOf', 'UnionOf', 'NotIn', 'OnClass', 'SomeValuesFrom', 'AllValuesFrom'];
+    const readers = [...ws.rows('ClassDefinitions').filter((d) => d.ClassDefinitionId !== id && READ.some((f) => names(d[f]).includes(id))).map((d) => d.Label),
+      ...ws.rows('PropertyAxioms').filter((a) => a.From === id || a.Through === id).map((a) => ws.need('Properties', a.Property).Label)];
+    if (readers.length) throw new Error(`${cls.Label} cannot be removed while the world works something out from it: ${[...new Set(readers)].join(', ')}. Change that first`);
+    for (const r of ws.rows('Statements').filter((x) => x.ObjectThing === id && x.IsStated)) ws.patch('Statements', r.StatementId, { IsStated: false });
+    for (const t of ws.rows('Things').filter((x) => x.Kind === 'class' && x.ThingId !== id)) {
+      if (t.SubClassOf === id) ws.patch('Things', t.ThingId, { SubClassOf: cls.SubClassOf ?? null });
+      if (names(t.DisjointWith).includes(id)) ws.patch('Things', t.ThingId, { DisjointWith: names(t.DisjointWith).filter((x) => x !== id).join(', ') || null });
+    }
+    for (const p of ws.rows('Properties')) for (const f of ['DomainClass', 'RangeClass']) if (p[f] === id) ws.patch('Properties', p.PropertyId, { [f]: null });
+    for (const [name, field] of [['VocabularyLinks', 'Thing'], ['CompetencyQuestions', 'Subject'], ['CompetencyQuestions', 'Object'], ['ClassDefinitions', 'ClassDefinitionId']]) {
+      if (ws.tables[name]) for (const r of ws.rows(name).filter((x) => x[field] === id)) ws.remove(name, r[ws.table(name).key]);
+    }
+    ws.remove('Things', id);
+  }
+
   function integerValue(value) {   // the original page's own input check, unchanged
     if (!/^[+-]?\d+$/.test(value)) return null;
     const negative = value.charAt(0) === '-';
@@ -401,5 +422,5 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
     return { id: thing.ThingId, created };
   }
 
-  return { page, tools, switchFact, switchRule, removeFact, removeThings, runScenario, addFact, addThing, thingNamed, classNamed, classOfName, changeClass, classSaid, bringIn, stateFact, nextNumbers, text };
+  return { page, tools, switchFact, switchRule, removeFact, removeThings, removeClass, runScenario, addFact, addThing, thingNamed, classNamed, classOfName, changeClass, classSaid, bringIn, stateFact, nextNumbers, text };
 }

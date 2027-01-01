@@ -139,6 +139,8 @@
     if (e.origin === location.origin && e.data?.type === 'erb-hover') return tell(e.data, e.source);
     // The links the world's graph asks the page beside it to draw (the street does): a name or a predicate pointed at, lines marked.
     if (e.origin === location.origin && e.data?.type === 'erb-links') return tell(e.data, e.source);
+    // The class or the kind of fact of the line picked there, and whatever the pointer is on (the OWL view brings its block into view).
+    if (e.origin === location.origin && e.data?.type === 'erb-term') return tell(e.data, e.source);
     // The World panel: its button says what the panel tells it (the version, and the unsaved count); it opens over this side and goes with its button, Escape, or a click on
     // anything else; an arrow the graph dropped on nothing opens it at the avatars, and the person who joins is told to the graph, which asks which link it is.
     if (e.origin === location.origin && e.data?.type === 'erb-lit') return tell(e.data, e.source);

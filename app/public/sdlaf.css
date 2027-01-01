@@ -337,6 +337,25 @@ body.owl pre.turtle { max-height: 60vh; overflow: auto; font-size: 0.8rem; backg
 .seg input:checked + span { background: var(--ink); color: var(--panel); }
 .seg input:focus-visible + span { outline: 2px solid var(--fx, var(--ink)); outline-offset: -2px; }
 .person-more .chips .leave { margin-left: auto; }
+/* The pencil of a class on its chip and of a kind of fact at the end of its line (graph.js classPen, kindPen): it lies over the end, so a card is no taller and no wider for it, and shows
+   while the chip or the line is pointed at or it is reached with the keyboard; on a touch screen it is always there. */
+.person .chip, .person .facts li { position: relative; }
+.person .pen { position: absolute; display: grid; place-items: center; width: 18px; height: 18px; padding: 0; border: 1.5px solid #fff; border-radius: 50%; background: #17635a; cursor: pointer; opacity: 0; transition: opacity .12s; }
+.person .pen svg { width: 11px; height: 11px; fill: #fff; }
+.person .chip .pen { top: -9px; right: -5px; z-index: 1; } .person .facts .pen { top: 1px; right: 0; }
+.person .chip:hover .pen, .person .facts li:hover > .pen, .person .pen:focus-visible { opacity: 1; }
+@media (hover: none) { .person .pen { opacity: 1; } }
+/* A card's Details, its last part when open: what the world holds of this one in three columns, and what the OWL file says of it. */
+.person-more .chips .card-details[open] { order: 1; }
+.person-more .chips .kind-new { padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); font-size: 0.78rem; font-weight: 600; line-height: 22px; }
+.person .triples { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+.person .triples td { padding: 2px 8px 2px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent); vertical-align: baseline; overflow-wrap: anywhere; }
+.person .triples button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; } .person .triples button:hover { text-decoration: underline; }
+.person .triples a.to-card { color: inherit; }
+.person .triples .concluded td { color: var(--fx); } .person .triples small { margin-left: 6px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; }
+.person .owl-head { display: flex; align-items: center; gap: 10px; margin: 9px 0 4px; font-size: 0.78rem; } .person .owl-head h5 { flex: 1; margin: 0; font: inherit; font-weight: 600; color: var(--quiet); }
+.person .owl-head button { padding: 1px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); font: inherit; cursor: pointer; } .person .owl-head a { color: #17635a; font-weight: 600; text-underline-offset: 3px; }
+.person .turtle-of { max-height: 220px; margin: 0; padding: 8px 10px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--snow); font: 11.5px/1.45 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* What is stated: a small trash can after each line takes the fact back (graph.js said; the street's list has the same one, WorldTools.TRASH). It shows while
    the line is pointed at, and always on a touch screen. */

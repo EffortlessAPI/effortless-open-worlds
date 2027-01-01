@@ -264,7 +264,8 @@ be able to go to a visualizer, and then be able to easily populate that visualiz
 - **`ViewTerms`** (a table of the rulebook) has a row for every term a view draws: its name and what it is in plain words. Which view draws it is the catalog's say, and what
   it needs is read from its definition (`terms.mjs`), so neither is written there. A term added to the catalog needs a row: `a-view-lists-what-it-draws` names it.
 - **Under every view** (`view-terms.js`, one script line in the view's page; it finds its view by the page's address): things and facts with a + each, what the world works out
-  folded at the foot. The + of a term the world lacks takes it in first. A thing is added by its name, a fact in `fact-pop.js`.
+  folded at the foot. The + of a term the world lacks takes it in first. A thing is added in `add-thing.js`
+  (the dialog of the graph's + and of a ring dropped on empty canvas, with that kind picked), a fact in `fact-pop.js`.
 - **The popup** (`terms-pick.js`) took the place of the pills in the gear and of the list in a card. It is drawn in the outermost page of the site, because a gear lives in a
   frame too small for it. What a ticked term needs is ticked with it, and OK is one `bring`, so one Undo.
 - **Discuss** is sent the view in front (`view`, from the page's address) and has `view_terms` and `bring_terms`. Ask Discuss under a view puts a sentence in its box
@@ -320,3 +321,7 @@ identity", and "The other worlds are additional categories I think - so we need 
 - The rest of the graph as a world builder is designed in [the-graph-as-a-world-builder.md](the-graph-as-a-world-builder.md).
 
 Tests: `testing/app/picture-library.test.mjs` (44950, 44952), `picture-chooser-on-a-card.test.mjs` (44951).
+
+**"In this world" is the pictures worn in it** (owner, 2027-01-01, of Hello World: "it should only show the ACTUAL people in the world ... there are like 25
+'in this world' but there is currently only 1 actual 'thing'"). The chooser is handed the world's answer (`view`) and lists the portraits an individual or a
+class wears; the spare portraits a world began with are not offered there, and with nothing worn the list is not drawn. Tests: `add-a-thing`, `graph-join`.

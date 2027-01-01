@@ -280,6 +280,20 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/class-editor.test.mjs": {
+   "green": true,
+   "seconds": 20,
+   "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/class-removed.test.mjs": {
+   "green": true,
+   "seconds": 22,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/class-says-more.test.mjs": {
    "green": true,
    "seconds": 7,
@@ -1017,7 +1031,7 @@
   },
   "testing/app/graph-any-world.test.mjs": {
    "green": true,
-   "seconds": 3,
+   "seconds": 4,
    "pass": 1,
    "fail": 0,
    "skipped": 0
@@ -1194,6 +1208,13 @@
    "green": true,
    "seconds": 6,
    "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/kind-of-fact-editor.test.mjs": {
+   "green": true,
+   "seconds": 37,
+   "pass": 5,
    "fail": 0,
    "skipped": 0
   },
@@ -1460,6 +1481,13 @@
    "green": true,
    "seconds": 39,
    "pass": 5,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/owl-view-reveals-classes.test.mjs": {
+   "green": true,
+   "seconds": 7,
+   "pass": 1,
    "fail": 0,
    "skipped": 0
   },
@@ -1744,10 +1772,10 @@
    "skipped": 0
   },
   "testing/app/shipped-worlds.test.mjs": {
-   "green": false,
-   "seconds": 9,
-   "pass": 2,
-   "fail": 1,
+   "green": true,
+   "seconds": 6,
+   "pass": 3,
+   "fail": 0,
    "skipped": 0
   },
   "testing/app/shutdown-closes-copies.test.mjs": {
@@ -2013,6 +2041,13 @@
    "green": true,
    "seconds": 1,
    "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/thing-details.test.mjs": {
+   "green": true,
+   "seconds": 8,
+   "pass": 2,
    "fail": 0,
    "skipped": 0
   },

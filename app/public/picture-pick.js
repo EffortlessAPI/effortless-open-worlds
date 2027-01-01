@@ -2,11 +2,11 @@
 // platform's pictures (GET /api/pictures: its library in groups, and a group for each of the other built-in worlds) with a search box over each picture's
 // name and its other words, the groups as filters and every picture with its name under it; under them the pictures this world has already, and "none".
 // One component wherever a picture is picked: a card's picture fold, and the Add a thing dialog (notes/the-graph-as-a-world-builder.md).
-//   PicturePick.html({ key, words, library, portraits, worn })    the chooser as text, for a page that draws itself as text
+//   PicturePick.html({ key, words, library, view, worn })    the chooser as text, for a page that draws itself as text
 //     key: whose chooser it is (what was searched for, the group picked and how far it was scrolled are kept by it, so a page drawn again shows the
 //          chooser as it was left)
 //     library: the answer of GET /api/pictures, null while it is on its way, undefined to leave the library out (a fold that is shut)
-//     portraits: the world's own (its Portraits rows); worn: the id of the one worn, or null
+//     view: the world's answer (GET /api/world): the pictures worn in it are listed under the library; worn: the id of the one worn here, or null
 // It decides nothing and changes nothing: a picture is a button that says which it is (data-picture-pick: the library's, another world's as
 // <world>/<portrait>; data-portrait-pick: the world's own, "" for none), and the page that drew it says the change. Searching and filtering only hide buttons.
 //
@@ -56,7 +56,12 @@
     return out;
   }
 
-  function html({ key, words, library, portraits = [], worn = null }) {
+  function html({ key, words, library, view, worn = null }) {
+    // "In this world" is the pictures somebody or something in the world wears (owner, 2027-01-01: "it should only show the ACTUAL people in the world"),
+    // never the spare portraits a world began with: those are pictures of the library's, under the world they came from.
+    if (!Array.isArray(view?.portraits) || !Array.isArray(view?.individuals)) throw new Error('The picture chooser is handed the world\'s answer (view)');
+    const inUse = new Set([...view.individuals, ...(view.classes ?? [])].map((t) => t.portrait).filter((p) => p !== null && p !== undefined && p !== '').map(String));
+    const portraits = view.portraits.filter((p) => inUse.has(String(p.PortraitId)) || String(p.PortraitId) === String(worn));
     const s = stateOf(key), wornImage = portraits.find((p) => String(p.PortraitId) === String(worn))?.Image ?? null;
     let lib = '';
     if (library === null) lib = '<p class="pp-wait">…</p>';
@@ -75,7 +80,8 @@
       `<button type="button" class="pick none${worn ? '' : ' on'}" data-portrait-pick="" title="${esc(words('portrait-none'))}" aria-pressed="${!worn}">&#8709;</button>` +
       portraits.map((r) => { const id = String(r.PortraitId), on = id === String(worn);
         return `<button type="button" class="pick${on ? ' on' : ''}" data-portrait-pick="${esc(id)}" title="${esc(r.DisplayName)}" aria-pressed="${on}"><img src="${esc(r.Image)}" alt="${esc(r.DisplayName)}" loading="lazy"></button>`; }).join('') + '</div>';
-    return `<div class="pp" data-pp="${esc(key)}">${lib}<h5 class="pp-head">${esc(words('picture-here'))}</h5>${own}</div>`;
+    // (with nothing worn in the world and nothing to take off, the list is not there)
+    return `<div class="pp" data-pp="${esc(key)}">${lib}${portraits.length ? `<h5 class="pp-head">${esc(words('picture-here'))}</h5>${own}` : ''}</div>`;
   }
 
   // What a chooser shows for how it was left: the pictures that fit, the group that is picked, and the line that says nothing was found.

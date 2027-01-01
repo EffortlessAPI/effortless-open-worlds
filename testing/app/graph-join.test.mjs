@@ -3,9 +3,10 @@
 // portraits are rows of the rulebook's Portraits table, and the person is somebody new in the world, stated as the facts they are.
 //
 // Changed 2027-01-01: the + and an arrow dropped on empty canvas open Add a thing (add-thing.js; add-a-thing.test.mjs plays it through) in place of the grid of
-// spare portraits. What is still held here: the portraits nobody wears are offered, one picked is worn by the newcomer, the newcomer is linked from where the
+// spare portraits. What is still held here: one of this world's pictures picked is worn by the newcomer, the newcomer is linked from where the
 // arrow was drawn, the dialog lies inside the frame, and Everyone leaves the world asks first. What is different: a newcomer is named by the reader, and the
-// link is said in the same Save, so no menu follows.
+// link is said in the same Save, so no menu follows. And the same day (owner: "it should only show the ACTUAL people in the world ... there are like 25 'in
+// this world' but there is currently only 1 actual 'thing'"): the pictures offered as this world's are the ones somebody in it wears, never the spare portraits.
 //
 // Run: node --test testing/app/graph-join.test.mjs
 import test from 'node:test';
@@ -32,14 +33,15 @@ test('an arrow dropped on the empty canvas opens Add a thing (not the whole worl
     const view = await worldOf(app);
     const worn = new Set(view.individuals.map((r) => r.portrait).filter(Boolean));
     const unworn = view.portraits.filter((r) => !worn.has(r.PortraitId)).sort((a, b) => a.SortOrder - b.SortOrder).map((r) => r.PortraitId);
-    const first = unworn[0], name = first.replace(/([a-z0-9])([A-Z])/g, '$1 $2');
+    const first = [...worn][0], name = 'Somebody Else';
     const [rx, ry] = await page.run(`(() => { const r = document.querySelector('#graph [data-link-from="Martin"]').getBoundingClientRect(); return [r.left + 1, r.top + r.height / 2]; })()`);
     const [tx, ty] = await page.run(`(() => { const r = document.getElementById('graph').getBoundingClientRect(); return [r.right - 30, r.top + 30]; })()`);
     assert.equal(await page.run(`document.elementFromPoint(${tx}, ${ty}).closest('[data-node]')`), null, 'the place it is dropped on is empty canvas');
     await page.drag(rx, ry, tx, ty);
     await page.until(`document.getElementById('add-thing')?.open`, 'the dialog');
     const offered = await page.run(OFFERED);
-    for (const p of unworn) assert.ok(offered.includes(p), `${p}, a portrait nobody wears, is offered`);
+    assert.ok(unworn.length > 0, 'the world has portraits nobody wears');
+    assert.deepEqual(offered.filter(Boolean).sort(), [...worn].sort(), 'the pictures worn in the world are offered, and no portrait nobody wears');
     const box = await page.run(`(() => { const r = document.getElementById('add-thing').getBoundingClientRect(); return [r.left, r.right, window.innerWidth]; })()`);
     assert.ok(box[0] >= 0 && box[1] <= box[2] + 1, `the dialog lies inside the frame (left ${box[0]}, right ${box[1]}, frame ${box[2]})`);
     await page.run(fill(first, name));
@@ -54,7 +56,7 @@ test('an arrow dropped on the empty canvas opens Add a thing (not the whole worl
 });
 
 // The plus on the graph's bar (owner, 2026-12-13: "a plus in the top right corner that JUST brings up the list of remaining portraits to add someone to the canvas").
-test('the plus on the graph bar offers the portraits nobody wears, and adds somebody wearing the one picked', async () => {
+test('the plus on the graph bar offers the pictures worn in the world, and adds somebody wearing the one picked', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT + 4 });
   const page = await openPage(`http://127.0.0.1:${PORT + 4}/graph.html?frame=graph&backend=typescript`);
   try {
@@ -67,10 +69,11 @@ test('the plus on the graph bar offers the portraits nobody wears, and adds some
     assert.equal(await page.run(`document.querySelector('#graph-bar').lastElementChild.dataset.pop`), 'help');
     await page.run(`document.getElementById('join-open').click()`);
     await page.until(`document.getElementById('add-thing')?.open`, 'the dialog');
-    // (the chooser is the card's: this world's own portraits, the worn ones among them, for two may look alike)
+    // (the chooser is the card's: the pictures worn in this world, for two may look alike)
     const offered = await page.run(OFFERED);
-    for (const p of unworn) assert.ok(offered.includes(p), `${p}, a portrait nobody wears, is offered`);
-    const first = unworn[0], name = 'Somebody New';
+    assert.ok(unworn.length > 0, 'the world has portraits nobody wears');
+    assert.deepEqual(offered.filter(Boolean).sort(), [...worn].sort(), 'the pictures worn in the world are offered, and no portrait nobody wears');
+    const first = [...worn][0], name = 'Somebody New';
     await page.run(fill(first, name));
     await page.run(`document.querySelector('#add-thing [data-at-save]').click()`);
     await page.until(`[...document.querySelectorAll('#graph [data-node]')].some((n) => n.textContent.includes('${name}')) && !document.getElementById('add-thing')`, 'added, and the dialog goes');

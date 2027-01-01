@@ -25,6 +25,10 @@ html.framed-graph .headline dd { font-size: 1.05rem; }
 .graph-bar { margin-left: auto; flex: none; }
 .graph-bar .pop-open { width: 26px; padding: 3px 0; font-size: 0.82rem; font-weight: 600; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--quiet); }
 .graph-bar .pop-open[aria-expanded="true"] { background: var(--ink); border-color: var(--ink); color: var(--panel); }
+.graph-bar .pop-open.kind-new { width: auto; padding: 3px 10px; white-space: nowrap; }
+/* The words of a line open the editor of its kind of fact (kind-editor.js), so a press on them is theirs, not the line's. */
+#graph .edge[data-says] > text { pointer-events: auto; cursor: pointer; } #graph .edge[data-says]:hover > text { text-decoration: underline; }
+#graph .edge .scene-pencil path { fill: #fff !important; stroke: #fff !important; stroke-width: 0.8 !important; stroke-dasharray: none !important; }      /* (a line's own ink is not its pencil's) */
 html.framed-graph .key [data-text="key-help-graph"] { display: none; }
 html.framed-graph body[data-pop-open="help"] .key [data-text="key-help-graph"] { display: block; flex-basis: 100%; }
 /* What follows: plain small text in the colour of a conclusion, the two ends of each in bold; the rule that drew it
@@ -124,6 +128,8 @@ html.framed-graph #graph .node { cursor: grab; }
 #graph .node-values tspan { font-weight: 700; fill: var(--ink); }
 /* A class, as a node of the graph (what somebody is, stated or concluded). */
 #graph .node.class-node .shape { stroke-dasharray: 4 3; fill: var(--panel); }
+#graph .node.class-node.has-picture .shape { fill: transparent; }
+#graph .node.class-node:is(.sel, :focus) .scene-pencil { opacity: 1; }
 #graph .node.class-node text.initial { fill: var(--quiet); }
 #graph .bench line { stroke: var(--line); stroke-dasharray: 3 5; }
 #graph .bench text { font-size: 11px; fill: var(--quiet); stroke: none; }
@@ -148,7 +154,7 @@ dialog.person-pop .pop-close { position: absolute; top: 6px; right: 6px; margin:
 /* ?frame=card: the card is the whole frame (the street's pencil on an avatar puts this frame beside them). */
 /* (the explainer's own layers stay: the card it opens over a marked value, and its full view. They are the explainer's, added to the body, and a
    card whose chips say why would otherwise open them unseen: the owner pointed at "Big school" on camera, 2026-12-18, and nothing came.) */
-html.framed-card body > *:not(dialog.person-pop):not(.dag-hovercard-shell):not(.dag-modal) { display: none !important; }
+html.framed-card body > *:not(dialog.person-pop):not(.dag-hovercard-shell):not(.dag-modal):not(#class-editor):not(#kind-editor) { display: none !important; }
 html.framed-card, html.framed-card body { height: 100%; margin: 0; overflow: hidden; }
 html.framed-card dialog.person-pop { position: fixed; inset: 0; width: 100%; height: 100%; max-height: none; border: 0; border-radius: 0; box-shadow: none; left: 0 !important; top: 0 !important; }
 /* A card in a frame is compact (owner, 2026-12-23, of a turn's card in the Max film at 3:00: "way too big" and "glitching". It stood a hair taller than the

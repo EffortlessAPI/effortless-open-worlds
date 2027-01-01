@@ -48,9 +48,10 @@ test('Rosa\'s Garage stands by what points at what and by type, the classes unde
     assert.ok(y('class:Mechanic') < y('class:Person') && y('class:Car') < y('class:Vehicle'), `a broader class stands under its kinds: ${where}`);
     // Not a grid: a row is not filled six at a time in the order the world was written.
     assert.notEqual(y('Rosa'), y('RosasGarage'), 'not the old grid');
-    // Everything drawn is inside the picture: the lines, their words and the faces.
+    // Everything drawn is inside the picture: the lines, their words and the faces, and the pencil at the end of a line's words (its box is its own, moved to where it stands).
+    await page.until(`document.querySelector('#graph .edge > .scene-pencil')`, 'the pencils of the lines');
     const cut = await page.run(`(() => { const svg = document.querySelector('#graph'), vb = svg.viewBox.baseVal, out = [];
-      for (const el of svg.querySelectorAll('.edge text, .edge path:not(.hit), [data-node] circle.shape')) { const b = el.getBBox(); if (b.y < vb.y - 0.5 || b.x < vb.x - 0.5 || b.x + b.width > vb.x + vb.width + 0.5 || b.y + b.height > vb.y + vb.height + 0.5) out.push((el.textContent || el.getAttribute('d') || '').slice(0, 40)); }
+      for (const el of svg.querySelectorAll('.edge > text, .edge > path:not(.hit), .edge > .scene-pencil, [data-node] circle.shape')) { const b = el.getBBox(), m = el.transform.baseVal.consolidate()?.matrix; if (m) { b.x += m.e; b.y += m.f; } if (b.y < vb.y - 0.5 || b.x < vb.x - 0.5 || b.x + b.width > vb.x + vb.width + 0.5 || b.y + b.height > vb.y + vb.height + 0.5) out.push((el.textContent || el.getAttribute('d') || '').slice(0, 40)); }
       return out; })()`);
     assert.deepEqual(cut, [], 'nothing reaches outside the picture');
   } finally { await page.close(); app.stop(); }

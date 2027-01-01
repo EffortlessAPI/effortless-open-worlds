@@ -160,7 +160,17 @@ test('a name and nothing else is a whole thing; classes there are can be pressed
     let t = await worldSays(app, (w) => everybody(w).includes('Jo'), 'Jo is in the world');
     assert.deepEqual([t.individuals[0].portrait ?? null, t.isA, t.links], [null, [], []], 'nothing else is said');
     await page.until(GONE, 'the dialog goes');
+    // "In this world" is the pictures somebody or something in the world wears, never the spare ones a world began with (owner, 2027-01-01: "it should only
+    // show the ACTUAL people in the world ... there are like 25 'in this world' but there is currently only 1 actual 'thing'"). Nobody wears one yet: no such list.
+    assert.ok(t.portraits.length > 1, 'the world began with spare portraits');
     await plus(page);
+    assert.deepEqual(await page.run(`[document.querySelectorAll('${D} [data-portrait-pick]').length, !!document.querySelector('${D} .pp-head')]`), [0, false]);
+    await escape(page);
+    await page.until(GONE, 'the dialog goes');
+    await change(app, { op: 'portrait', id: 'Jo', portrait: 'Ada' });
+    await page.reload();
+    await plus(page);
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('${D} [data-portrait-pick]')].map((b) => b.dataset.portraitPick).filter(Boolean)`), ['Ada'], 'the one picture worn in the world');
     await page.type('Sam');
     await press(page, '[data-portrait-pick="Ada"]');
     await press(page, '[data-at-class="Person"]'); await press(page, '[data-at-class="Cook"]');

@@ -66,7 +66,7 @@
       for (const b of dlg.querySelectorAll('[data-picture-pick], [data-portrait-pick]')) { const on = isPicked(b); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); }
       el('.at-pic').innerHTML = pic ? `<img src="${esc(pic.image)}" alt="">` : '';
     }
-    const pictures = (lib) => { el('.at-pictures').innerHTML = root.PicturePick.html({ key, words, library: lib, portraits: view.portraits, worn: null }); mark(); };
+    const pictures = (lib) => { el('.at-pictures').innerHTML = root.PicturePick.html({ key, words, library: lib, view, worn: null }); mark(); };
     function leaving(armed) {
       if (!leave) return;
       el('.at-leave').innerHTML = armed

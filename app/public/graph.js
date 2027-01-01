@@ -103,7 +103,7 @@
     setting: () => [...new Set(V.definitions.map((d) => d.MinCountFrom).filter((x) => !isBlank(x)).map((x) => String(x).split('.').pop()))].map((field) => ({ FactPatternId: `setting:${field}`, Kind: 'setting', ObjectField: field })),
   };
   const kind = (k) => { if (!KINDS[k]) throw new Error(`This page draws no kind of thing called ${k}`); return KINDS[k](); };
-  const classText = (p) => (isBlank(p.ObjectClass) ? p.Wording : `${WorldTools.isWording(p.Wording, p.ObjectClass)} ${p.ObjectClass}`);
+  const classText = (p) => (isBlank(p.ObjectClass) ? p.Wording : `${WorldTools.isWording(p.Wording, p.Label ?? p.ObjectClass)} ${p.Label ?? p.ObjectClass}`);
   // A change of the world, said as what it is.
   const stateOp = (subject, property, object) => ({ op: 'state', subject, property, object });
   const unstateOp = (subject, property, object) => ({ op: 'unstate', subject, property, object });
@@ -528,7 +528,7 @@
     if (GRAPH) for (const row of rows.slice()) for (const k of classesOf(row.id)) {
       if (k.state !== 'stated' && k.state !== 'concluded') continue;
       const cid = `class:${k.c.ObjectClass}`;
-      if (!classLabel.has(cid)) { classLabel.set(cid, k.c.ObjectClass); rows.push({ id: cid, label: k.c.ObjectClass, image: null, isClass: true }); }
+      if (!classLabel.has(cid)) { classLabel.set(cid, k.c.Label); rows.push({ id: cid, label: k.c.Label, image: V.classes.find((x) => x.id === k.c.ObjectClass).image, isClass: true }); }
       edges.push({ id: `${row.id}|${k.c.Property}|${k.c.ObjectClass}`, s: row.id, o: cid, p: k.c, state: k.state, rules: k.rules, bad: false });
     }
     const ids = rows.map((r) => r.id);
@@ -611,7 +611,7 @@
           if (!cost) break;
         }
         taken.push(best.box);
-        reach.push(best.box);
+        reach.push(best.box, [best.box[2], best.box[1], best.box[2] + 14, best.box[3]]);       // (and the pencil at the end of the words)
         for (const u of [0.25, 0.5, 0.75]) reach.push([(1 - u) ** 2 * a[0] + 2 * (1 - u) * u * c[0] + u ** 2 * b[0], (1 - u) ** 2 * a[1] + 2 * (1 - u) * u * c[1] + u ** 2 * b[1]]);
         const lx = best.x, ly = best.y;
         const target = classLabel.get(e.o) ?? nameOf(e.o), sentence = `${nameOf(e.s)} ${WorldTools.isWording(e.p.Wording, target)} ${target}`;
@@ -620,7 +620,7 @@
         const cls = ['edge', e.state === 'concluded' ? 'con' : '', e.bad ? 'bad' : '', selected && e.s !== selected && e.o !== selected ? 'dim' : '', selected && (e.s === selected || e.o === selected) ? 'incident' : '', before.has(key) ? '' : 'fresh'].filter(Boolean).join(' ');
         drawn.add(key);
         const d = `M${from[0].toFixed(1)} ${from[1].toFixed(1)}Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${to[0].toFixed(1)} ${to[1].toFixed(1)}`;
-        out += `<g class="${cls}" data-edge="${esc(e.id)}" data-state="${e.state}" data-s="${esc(e.s)}" data-o="${esc(e.o)}" data-rules="${esc(ruleIds(e.rules))}">` +
+        out += `<g class="${cls}" data-edge="${esc(e.id)}" data-state="${e.state}" data-s="${esc(e.s)}" data-o="${esc(e.o)}" data-rules="${esc(ruleIds(e.rules))}"${e.p.Kind === 'link' ? ` data-says="${esc(e.p.Property)}"` : ''}>` +
           `<title>${esc(`${sentence} · ${why}`)}</title><path d="${d}" marker-end="url(#arrow-${e.bad ? 'bad' : e.state})"/><path class="hit" d="${d}"/>` +
           `<text x="${lx.toFixed(1)}" y="${(ly + 3.5).toFixed(1)}" text-anchor="middle">${esc(e.p.Wording)}</text></g>`;
       });
@@ -654,7 +654,7 @@
       const nameY = y + r + 15;
       const under = GRAPH ? classes.filter((c) => c.state === 'defined') : classes;   // beside a stop the other classes are nodes
       const kinds = under.length ? `<text class="kind" x="${x}" y="${nameY + (long ? 27 : 13)}" text-anchor="middle">` +
-        under.map((c, n) => `${n ? '<tspan> · </tspan>' : ''}<tspan class="${c.state}">${esc(c.state === 'defined' ? className(c.c) : c.c.ObjectClass)}</tspan>`).join('') + '</text>' : '';
+        under.map((c, n) => `${n ? '<tspan> · </tspan>' : ''}<tspan class="${c.state}">${esc(c.state === 'defined' ? className(c.c) : c.c.Label)}</tspan>`).join('') + '</text>' : '';
       // Beside a stop each individual wears the street's markers while their class holds (FactPatterns Badge): a cap, a bus, a big
       // school's BIG sign, so every stop shows the same state as the street, and a change shows on it at once.
       const marks = !GRAPH || row.isClass ? '' : classes.filter((c) => !isBlank(c.c.Badge)).map((c) => {
@@ -675,8 +675,43 @@
     svg.setAttribute('preserveAspectRatio', 'xMidYMin meet');       // the picture is at the top of its room, never centred in it
     svg.setAttribute('aria-label', T('aria-graph', { summary: `${things().length} ${T('tab-people')}` }));
     svg.innerHTML = out;
+    linePencils(); classPencils();
     applyLight();
   }
+
+  // A line's pencil, at the end of its words: the one every picture draws (street/scene/pencil.js), opening the editor of the line's kind of fact (owner,
+  // 2027-01-01: "clicking a penscil on a line should open up the predicate editor"). It is there while the line is pointed at, or picked in the lists.
+  let pencil = null;
+  import('/street/scene/pencil.js').then((m) => { pencil = m.pencil; if (G) { linePencils(); classPencils(); } }).catch((e) => { console.error(e); say(e.message, true); });
+  function linePencils() {
+    if (!pencil) return;
+    for (const g of svg.querySelectorAll('.edge[data-says]')) {
+      const b = g.querySelector('text').getBBox(), name = g.querySelector('text').textContent;
+      pencil(g, { x: b.x + b.width + 10, y: b.y + b.height / 2, r: 8, label: name, title: T('kind-edit-pencil', { name }), open: () => editKind(g.dataset.says, [g.dataset.s, g.dataset.o], g) });
+    }
+  }
+  // The editor of a kind of fact (kind-editor.js): of the one a line says, or empty, to make one (between two, when it was asked for from a drop).
+  function editKind(property, between = null, anchor = null) {
+    const menu = document.getElementById('link-menu'); if (menu) menu.hidden = true;
+    return window.KindEditor.open({ view: V, words: T, edit: sendOps, property, between, anchor });
+  }
+
+  // A class's pencil, where an individual's is, opening the editor of the class (class-editor.js; owner, 2027-01-01: "There should be a pencil on the class in the
+  // graph just like the other tripples"). A double-click on the circle opens it too: the two clicks picked the class and let it go, so it is picked again.
+  function classPencils() {
+    if (!pencil) return;
+    for (const g of svg.querySelectorAll('.class-node[data-node]')) {
+      const node = g.getAttribute('data-node'), [x, y] = G.pos[node], r = G.radius[node], id = node.slice('class:'.length), name = V.classes.find((c) => c.id === id).label;
+      pencil(g, { x: x + r * 0.74, y: y - r * 0.74, r: 9, label: name, title: T('class-edit-pencil', { name }), open: () => editClass(id, g) });
+    }
+  }
+  const editClass = (id, anchor = null) => window.ClassEditor.open({ view: V, words: T, edit: sendOps, library: askLibrary, class: id, anchor });
+  svg.addEventListener('dblclick', (e) => {
+    const node = document.elementFromPoint(e.clientX, e.clientY)?.closest('.class-node[data-node]')?.getAttribute('data-node');
+    if (!node) return;
+    if (selected !== node) select(node, 'graph');
+    editClass(node.slice('class:'.length), svg.querySelector(`[data-node="${CSS.escape(node)}"]`));
+  });
 
   // What the pointer is on lights its part of the graph: a rule's conclusions, one conclusion, one person.
   function applyLight() {
@@ -738,6 +773,7 @@
       return k.startsWith('fact:') && (subject === id || object.join('|') === id);
     };
     for (const name of document.querySelectorAll('.follows [data-who]')) name.classList.toggle('picked', who.has(name.dataset.who));
+    for (const g of svg.querySelectorAll('.edge')) g.classList.toggle('picked', facts.has(g.getAttribute('data-edge')));       // (a line picked keeps its pencil)
     for (const ul of document.querySelectorAll('.follows ul.inferred')) {
       for (const li of ul.children) li.hidden = !!follow && !names(li, follow);
       const lines = [...ul.children].filter((li) => !li.hidden), mine = lines.map(isPicked), on = lines.map((li, i) => li.classList.contains('rule-lit') || mine[i]);
@@ -772,7 +808,6 @@
   function markSelected() {
     for (const el of document.querySelectorAll('.person')) {
       el.classList.toggle('sel', el.dataset.id === selected);
-      el.querySelector('[data-select]')?.setAttribute('aria-pressed', String(el.dataset.id === selected));
     }
   }
 
@@ -796,6 +831,7 @@
       // (owner, 2026-12-15: "Move the settings button up to the top right corner next to the add people"); until then it was alone in the bottom right
       // corner of the frame and opened upward. Its pop-up opens under the bar, as the plus's does.
       bar.innerHTML = `<span class="join-wrap"><button type="button" id="join-open" class="pop-open quiet plus" aria-expanded="false" aria-haspopup="dialog" title="${esc(T('add-thing-title'))}" aria-label="${esc(T('add-thing-title'))}">+</button></span>` +
+        (GRAPH ? `<button type="button" id="kind-new" class="pop-open quiet kind-new" aria-haspopup="dialog" title="${esc(T('kind-edit-new'))}">${esc(T('kind-edit-bar'))}</button>` : '') +
         `<span class="join-wrap"><button type="button" id="props-open" class="pop-open quiet gear" aria-expanded="false" aria-controls="props-pop">⚙</button><div id="props-pop" class="join-pop props-pop" hidden></div></span>` +
         `<button type="button" class="pop-open quiet" data-pop="help" aria-expanded="false" title="${esc(T('pop-help'))}" aria-label="${esc(T('pop-help'))}">?</button>`;
       if (BAR) document.body.prepend(bar); else $('headline').after(bar);
@@ -1373,6 +1409,7 @@
     open.setAttribute('aria-expanded', 'true');
   }
   if (BARRED) document.addEventListener('click', (e) => { if (e.target.closest('#join-open')) { if (window.AddThing.isOpen()) window.AddThing.close(); else addThing(); } });
+  if (GRAPH) document.addEventListener('click', (e) => { if (e.target.closest('#kind-new')) editKind(null); });
   function everyoneLeaves() {
     if (!things().length) return null;
     return edit(Tools.leaveOps(V)).then(() => say(T('leave-all-done')));
@@ -1462,13 +1499,83 @@
     if (WORLD) await loadVersions();
   }
   const pickTerms = (done) => window.TermsPick.open({ words: T, page: pageAround(), bring: bringTerms, done }).catch((e) => { console.error(e); say(e.message, true); });
+  // The Details of a card (owner, 2027-01-01: "We shoud be able to see both the traditional tripples, and the owl details"): what the world holds of this one, each as a subject, a predicate and
+  // an object, the concluded ones marked; and under them what the OWL file says of it (GET /api/owl/ontology.ttl?of=), which is the platform's text, read here and changed in the OWL view.
+  // A fold that is shut asks for nothing. The text is asked for once for each state of the world, and so is which view is the OWL's (none, in a world that does not show it).
+  let TURTLE = null, turtleAsked = null;                      // { of, at, text } or { of, at, error }; what is on its way
+  let OWL_VIEW = null, viewsAt = null;
+  function wantTurtle(id) {
+    const at = `${V.boot}/${V.rowsAt}/${H.engine()}`, key = `${id}|${at}`;
+    if (turtleAsked !== key && !(TURTLE?.of === id && TURTLE.at === at)) {
+      turtleAsked = key;
+      const came = (said) => { if (turtleAsked !== key) return; turtleAsked = null; TURTLE = { of: id, at, ...said }; fillPop(); };
+      fetch(`/api/owl/ontology.ttl?view=1&of=${encodeURIComponent(id)}`, { headers: { 'X-ERB-Backend': H.engine() } }).then(async (r) => { const text = await r.text(); if (!r.ok) throw new Error(JSON.parse(text).error); return text; })
+        .then((text) => came({ text }), (e) => { console.error(e); came({ error: e.message }); });
+    }
+    return TURTLE?.of === id ? TURTLE : null;
+  }
+  function wantOwlView() {
+    const at = `${V.boot}/${V.rowsAt}`;
+    if (viewsAt !== at) {
+      viewsAt = at;
+      api('GET', '/api/views').then(({ views }) => { const v = views.find((x) => x.canShow && String(x.page).split('?')[0] === '/stop-owl.html')?.id ?? null; if (v !== OWL_VIEW) { OWL_VIEW = v; fillPop(); } }, (e) => { console.error(e); say(e.message, true); });
+    }
+    return OWL_VIEW;
+  }
+  function detailsHtml(row) {
+    const id = row.id, isA = typeProperty(), lines = [];
+    const line = (s, p, o, state, why, { kind = null, cls = null } = {}) => lines.push(`<tr class="${state}" title="${esc(why)}"><td>${s}</td><td>${cls ? `<button type="button" data-edit-class="${esc(cls)}">${esc(p)}</button>` : window.KindEditor ? `<button type="button" data-edit-kind="${esc(kind)}">${esc(p)}</button>` : esc(p)}</td><td>${o}${state === 'concluded' ? `<small>${esc(T('concluded-tag'))}</small>` : ''}</td></tr>`);
+    const name = esc(row.label), byRules = (rules) => (rules.length ? T('concluded-by', { rule: ruleNames(rules) }) : T('concluded-tag'));
+    for (const { c, state, rules } of classesOf(id)) {
+      if (state === 'off') continue;
+      const label = state === 'defined' ? className(c) : c.Label;
+      line(name, WorldTools.isWording(isA.Label, label), `<button type="button" data-edit-class="${esc(c.ObjectClass)}">${esc(label)}</button>`, state === 'stated' ? 'stated' : 'concluded', state === 'stated' ? T('stated-tag') : state === 'defined' ? defineClass(c) : byRules(rules), { cls: c.ObjectClass });
+    }
+    const link = (f) => line(f.s === id ? name : toCard(f.s), f.p.Wording, f.o === id ? name : toCard(f.o), f.state, f.state === 'stated' ? T('stated-tag') : byRules(f.rules), { kind: f.p.Property });
+    for (const f of F.facts) if (f.s === id) link(f);
+    for (const { p, value } of valuesOf(id)) if (!isBlank(value)) line(name, p.Wording, esc(timeOfDay(p, value)), p.formula ? 'concluded' : 'stated', p.formula ? T('derived-title', { formula: p.formula }) : T('stated-tag'), { kind: p.Property });
+    for (const f of F.facts) if (f.o === id && f.s !== id) link(f);
+    const said = wantTurtle(id), view = wantOwlView();
+    return `<div class="chip-panel"><table class="triples">${lines.join('')}</table>
+      <div class="owl-head"><h5>${esc(T('card-details-turtle'))}</h5>${said?.text ? `<button type="button" data-copy-turtle title="${esc(T('card-details-copy-title'))}">${esc(T('card-details-copy'))}</button>` : ''}${view ? `<a href="/?stop=${encodeURIComponent(view)}&amp;thing=${encodeURIComponent(id)}" data-owl-view>${esc(T('card-details-edit-owl'))}</a>` : ''}</div>
+      ${said?.error ? `<p class="alarm">${esc(said.error)}</p>` : `<pre class="turtle-of" tabindex="0">${said ? esc(said.text.slice(said.text.indexOf('\n\n') + 2).trimEnd()) : '…'}</pre>`}</div>`;
+  }
+  // The pencils of a card, and what is pressed in its Details. (A pencil on a chip is inside the chip's own button, which states or takes back: the press is the pencil's.)
+  function cardPress(e) {
+    const to = e.target.closest?.('#person-pop :is([data-edit-class], [data-edit-kind], [data-new-kind], [data-copy-turtle], [data-owl-view], [data-open-picture])');
+    if (!to || e.target.closest('.why-icon')) return;
+    e.preventDefault(); e.stopPropagation();
+    const d = to.dataset, id = to.closest('.person').dataset.id;
+    if (d.editClass) editClass(d.editClass, to);
+    else if (d.editKind) editKind(d.editKind, null, to);
+    else if (d.newKind !== undefined) editKind(null, null, to);
+    else if (d.copyTurtle !== undefined) navigator.clipboard.writeText(TURTLE.text).then(() => { to.textContent = T('card-details-copied'); setTimeout(() => { to.textContent = T('card-details-copy'); }, 1500); }, (err) => { console.error(err); say(err.message, true); });
+    else if (d.openPicture !== undefined) {
+      const fold = `${id}|portrait`;
+      if (openChips.has(fold)) openChips.delete(fold); else { openChips.add(fold); openMore.add(id); }
+      fillPop();
+      if (openChips.has(fold)) document.querySelector(`#person-pop [data-chip="${CSS.escape(fold)}"]`)?.scrollIntoView({ block: 'nearest' });
+    } else {
+      // (the page of a view this card is somewhere inside goes there, as its line of views would; a card with no such page around it goes itself)
+      let w = window; while (w !== w.parent && !w.document.getElementById('stop-editor')) w = w.parent;
+      (w.document.getElementById('stop-editor') ? w : window).location.assign(to.href);
+    }
+  }
+  document.addEventListener('click', cardPress, true);
+  document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('#person-pop .chip .pen')) cardPress(e); }, true);
+  // A press on the name on a card shows that one in the graph (until 2027-01-01 the picture did; the picture opens the pictures now).
+  document.addEventListener('click', (e) => { const who = e.target.matches?.('.person input.name') ? e.target.closest('.person').dataset.id : null; if (who && selected !== who) select(who, 'card'); });
   // One individual's card: the name, what they are, each fact about them with its x, the values they say, and a form to state one more.
   function card(row) {
-    const id = row.id, isA = typeProperty();
+    const id = row.id, isA = typeProperty(), lineOf = new Map();                                          // (the kind of fact each line is of, by its words)
+    const pen = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 12.8l.7-3 6.5-6.5 2.3 2.3-6.5 6.5z"/></svg>';
+    // (the way from a chip or a line to the editor of its class or its kind of fact: it lies over the end of it, and takes no room)
+    const classPen = (c, name) => `<span class="pen" role="button" tabindex="0" data-edit-class="${esc(c)}" title="${esc(T('class-edit-pencil', { name }))}" aria-label="${esc(T('class-edit-pencil', { name }))}">${pen}</span>`;
+    const kindPen = (property, name) => (window.KindEditor && property ? `<button type="button" class="pen" data-edit-kind="${esc(property)}" title="${esc(T('kind-edit-pencil', { name }))}" aria-label="${esc(T('kind-edit-pencil', { name }))}">${pen}</button>` : '');
     const classChip = ({ c, state, at, rules }) => (state === 'defined'
-      ? `<span class="chip defined" title="${esc(defineClass(c))}" data-defined="${esc(c.ObjectClass)}">${dag(at, at.holds, esc(className(c)))}<small>${esc(T('defined-tag'))}</small>${whyIcon(at, at.holds)}</span>`
+      ? `<span class="chip defined" title="${esc(defineClass(c))}" data-defined="${esc(c.ObjectClass)}">${dag(at, at.holds, esc(className(c)))}<small>${esc(T('defined-tag'))}</small>${whyIcon(at, at.holds)}${classPen(c.ObjectClass, className(c))}</span>`
       : `<button type="button" class="chip ${state}" data-class="${esc(c.ObjectClass)}" data-on="${state === 'stated' ? '0' : '1'}" title="${esc(state === 'concluded' && rules.length ? T('concluded-by', { rule: ruleNames(rules) }) : T(`class-${state}`))}"${state === 'concluded' ? ruleAttr(rules) : ''}>${state === 'concluded' ? dag(at, at.concluded, esc(c.Label)) : esc(c.Label)}` +
-      (state === 'off' ? '' : `<small>${esc(T(state === 'stated' ? 'stated-tag' : 'concluded-tag'))}</small>`) + (state === 'concluded' ? whyIcon(at, at.concluded) : state === 'stated' ? whyIcon(at, at.holds) : '') + '</button>');
+      (state === 'off' ? '' : `<small>${esc(T(state === 'stated' ? 'stated-tag' : 'concluded-tag'))}</small>`) + (state === 'concluded' ? whyIcon(at, at.concluded) : state === 'stated' ? whyIcon(at, at.holds) : '') + (state === 'off' ? '' : classPen(c.ObjectClass, c.Label)) + '</button>');
     // (in a card beside a picture the classes it is not of are folded behind one small chip, the way to state one: owner, 2026-12-23, of a turn's card in the Max
     // film, "way too big": every class of the world was listed on every card)
     const all = classesOf(id), notOf = all.filter((x) => x.state === 'off'), moreKey = `${id}|classes`;
@@ -1480,6 +1587,7 @@
     const groups = new Map();
     const lineIn = (property, wording) => {
       const g = groupLabel(V.properties.find((p) => p.PropertyId === property)?.PickGroup ?? null);
+      lineOf.set(wording, property);
       if (!groups.has(g)) groups.set(g, new Map());
       if (!groups.get(g).has(wording)) groups.get(g).set(wording, []);
       return groups.get(g).get(wording);
@@ -1537,7 +1645,7 @@
       return p?.IsUserAddable === true && (isBlank(p.DomainClass) || theirs.has(p.DomainClass)); }).map((k) => k.Wording));
     const addable = new Set(linkKinds().filter((k) => { const p = V.properties.find((x) => x.PropertyId === k.Property); return p?.IsUserAddable === true && !(!isBlank(p.DomainClass) && theirs.has(p.DomainClass)); }).map((k) => k.Wording));
     const isFar = (said, chips) => workings.has(said) || noes.has(said) || (chips.length === (far.get(said) ?? 0) && (chips.length > 0 || addable.has(said)));
-    const lineHtml = ([said, chips]) => `<li><span class="wording">${esc(said)}</span>${chips.join('')}${linkPlus(id, said, linkPattern.get(said))}</li>`;
+    const lineHtml = ([said, chips]) => `<li><span class="wording">${esc(said)}</span>${chips.join('')}${linkPlus(id, said, linkPattern.get(said))}${kindPen(lineOf.get(said), said)}</li>`;
     const section = (name, lines) => `<section class="group"><h4>${esc(name)}</h4><ul class="facts">${lines.map(lineHtml).join('')}</ul></section>`;
     const listed = [...groups].map(([name, lines]) => [name, [...lines].filter(([said, chips]) => chips.length || open.has(said) || addable.has(said))]).filter(([, lines]) => lines.length);
     const facts = listed.map(([name, lines]) => [name, lines.filter(([said, chips]) => !isFar(said, chips))]).filter(([, lines]) => lines.length).map(([name, lines]) => section(name, lines)).join('');
@@ -1552,9 +1660,9 @@
     const firstIs = !others.length, whom = esc(T('add-fact-placeholder'));
     return `<article class="person card${id === selected ? ' sel' : ''}${clashes ? ' clash' : ''}" data-id="${esc(id)}" data-light="who:${esc(id)}">
       <div class="person-top">
-        <button type="button" class="face" data-select="${esc(id)}" aria-pressed="${id === selected}" title="${esc(T('show-in-graph', { name: row.label }))}" aria-label="${esc(T('show-in-graph', { name: row.label }))}">${avatar(row)}</button>
+        <button type="button" class="face" data-open-picture aria-expanded="${openChips.has(`${id}|portrait`)}" title="${esc(T('portrait-title'))}" aria-label="${esc(T('portrait-title'))}">${avatar(row)}</button>
         <div class="who">
-          <input type="text" class="name" data-name value="${esc(row.label)}" aria-label="${esc(T('name-label'))}">
+          <input type="text" class="name" data-name value="${esc(row.label)}" title="${esc(T('show-in-graph', { name: row.label }))}" aria-label="${esc(T('name-label'))}">
           ${isDefined(isA.PropertyId) ? `<div class="classes"><span class="wording">${esc(isA.Label)}</span>${classes || `<button type="button" class="chip off" data-say-is title="${esc(T('add-fact-class'))}" aria-label="${esc(T('add-fact-class'))}">+</button>`}</div>` : ''}
         </div>
       </div>
@@ -1572,7 +1680,7 @@
           <details class="chip-pop" data-chip="${esc(id)}|portrait"${openChips.has(`${id}|portrait`) ? ' open' : ''}>
             <summary title="${esc(T('portrait-title'))}">${row.image ? `<img src="${esc(row.image)}" alt="">` : '<span class="chip-blank"></span>'}<span>${esc(T('portrait-title'))}</span></summary>
             <div class="chip-panel">
-              ${window.PicturePick.html({ key: id, words: T, library: openChips.has(`${id}|portrait`) ? wantLibrary() : undefined, portraits: V.portraits, worn: row.portrait })}
+              ${window.PicturePick.html({ key: id, words: T, library: openChips.has(`${id}|portrait`) ? wantLibrary() : undefined, view: V, worn: row.portrait })}
               <form class="composer" data-portrait>
                 <input type="text" placeholder="${esc(T('portrait-address'))}" aria-label="${esc(T('portrait-address'))}">
                 <button type="submit" class="go" title="${esc(T('portrait-button'))}" aria-label="${esc(T('portrait-button'))}"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></button>
@@ -1592,6 +1700,11 @@
               </span>
               <button type="submit" class="go" title="${esc(T('add-property-button'))}" aria-label="${esc(T('add-property-button'))}"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></button>
             </form>
+          </details>
+          ${window.KindEditor ? `<button type="button" class="kind-new" data-new-kind title="${esc(T('kind-edit-new'))}">${esc(T('kind-edit-bar'))}</button>` : ''}
+          <details class="chip-pop card-details" data-chip="${esc(id)}|details"${openChips.has(`${id}|details`) ? ' open' : ''}>
+            <summary><span class="plus">≡</span><span>${esc(T('card-details'))}</span></summary>
+            ${openChips.has(`${id}|details`) ? detailsHtml(row) : ''}
           </details>
           <button type="button" class="small danger leave" data-remove-person>${esc(T('remove-person'))}</button>
         </div>
@@ -1771,7 +1884,6 @@
     if (!b || b.closest('#app-header')) return;   // the header's own controls are the header's
     if (e.target.closest('.why-icon')) return;    // the explainer's icon on a chip is the explainer's: it never states or takes back the chip
     const d = b.dataset, personCard = b.closest('.person');
-    if (d.select) return select(d.select, 'card');
     // What somebody is: stated with a click on the class, taken back with a click on it stated.
     if (personCard && d.class && d.on !== undefined) return edit([{ op: d.on === '1' ? 'state' : 'unstate', subject: personCard.dataset.id, property: typeProperty().PropertyId, object: d.class }]);
     if (d.unstate) { const f = F.facts.find((x) => x.id === d.unstate && x.state === 'stated'); return f ? edit([unstateOp(f.s, f.p.Property, f.o)]) : null; }
@@ -1902,6 +2014,8 @@
   // A link clicked: change what it is, or take it away.
   svg.addEventListener('click', (e) => {
     const g = e.target.closest('[data-edge]');
+    // (its words: what the line says, for every line that says it)
+    if (g?.dataset.says && e.target.closest('text')) { editKind(g.dataset.says, [g.dataset.s, g.dataset.o], g); return; }
     if (!g || g.dataset.state !== 'stated') return;
     const fact = F.facts.find((f) => f.id === g.dataset.edge && f.state === 'stated');
     if (fact) linkMenu(fact.s, fact.o, e, fact);
@@ -1931,6 +2045,8 @@
     const bare = !fact && !V.links.some((l) => l.stated && (l.subject === o || l.object === o)) && !V.isA.some((m) => m.stated && String(m.individual) === o) && !V.values.some((v) => !v.derived && String(v.individual) === o);
     const isBtn = bare && (!person(o)?.portrait || !options.length) ? `<button type="button" data-link-is="1" title="${esc(T('link-is-title', { o: nameOf(o) }))}">${esc(`${nameOf(s)} ${WorldTools.isWording(typeProperty().Label, nameOf(o))} ${nameOf(o)}`)}</button>` : '';
     const ownWords = fact || options.length ? '' : `<label class="menu-retarget"><span>${esc(T('link-words', { s: nameOf(s), o: nameOf(o) }))}</span><input type="text" data-link-words autocomplete="off" enterkeyhint="done" placeholder="${esc(T('link-words-like'))}"></label>`;
+    // The kind of fact itself: of a line, its editor; of a drop, a new kind made in the editor and stated of these two (kind-editor.js).
+    const kindBtn = fact ? `<button type="button" class="menu-add" data-link-edit-kind="1">${esc(T('kind-edit-menu'))}</button>` : `<button type="button" class="menu-add" data-link-kind="1">${esc(T('kind-edit-menu-new'))}</button>`;
     // Beside a stop it is a small menu: an x to leave it, a bin to take the link away, and for a link already
     // there, the others it could point at.
     menu.classList.toggle('compact', GRAPH);
@@ -1944,9 +2060,9 @@
       `<button type="button" class="icon" data-link-cancel="1" title="${esc(T('link-cancel'))}" aria-label="${esc(T('link-cancel'))}">${icon('M4 4l8 8M12 4l-8 8')}</button></p>` +
       options.map((p) => `<button type="button" data-link-as="${esc(p.FactPatternId)}">${esc(fact ? p.Wording : `${nameOf(s)} ${p.Wording} ${nameOf(o)}`)}</button>`).join('') + isBtn + addBtn +
       (fact ? '' : options.flatMap((p) => F.facts.filter((f) => f.state === 'stated' && f.p.Property === p.Property && f.s === s && f.o !== o).sort((x, y) => nameOf(x.o).localeCompare(nameOf(y.o))).map((f) =>
-        `<button type="button" data-link-as="${esc(p.FactPatternId)}" data-link-instead="${esc(f.key)}">${esc(T('link-instead', { sentence: `${nameOf(s)} ${p.Wording} ${nameOf(o)}`, old: nameOf(f.o) }))}</button>`)).join('')) + others + ownWords;
+        `<button type="button" data-link-as="${esc(p.FactPatternId)}" data-link-instead="${esc(f.key)}">${esc(T('link-instead', { sentence: `${nameOf(s)} ${p.Wording} ${nameOf(o)}`, old: nameOf(f.o) }))}</button>`)).join('')) + others + ownWords + kindBtn;
     else menu.innerHTML = `<p class="menu-title">${esc(fact ? T('link-change-title', { sentence: `${nameOf(s)} ${fact.p.Wording} ${nameOf(o)}` }) : T('link-menu-title', { s: nameOf(s), o: nameOf(o) }))}</p>` +
-      options.map((p) => `<button type="button" data-link-as="${esc(p.FactPatternId)}">${esc(`${nameOf(s)} ${p.Wording} ${nameOf(o)}`)}</button>`).join('') + isBtn + ownWords + addBtn +
+      options.map((p) => `<button type="button" data-link-as="${esc(p.FactPatternId)}">${esc(`${nameOf(s)} ${p.Wording} ${nameOf(o)}`)}</button>`).join('') + isBtn + ownWords + addBtn + kindBtn +
       // Moving: the same kind of link, taken from where it points now (Milo attends Bremen High, instead of Bremen Elementary).
       (fact ? '' : options.flatMap((p) => F.facts.filter((f) => f.state === 'stated' && f.p.Property === p.Property && f.s === s && f.o !== o).sort((x, y) => nameOf(x.o).localeCompare(nameOf(y.o))).map((f) =>
         `<button type="button" data-link-as="${esc(p.FactPatternId)}" data-link-instead="${esc(f.key)}">${esc(T('link-instead', { sentence: `${nameOf(s)} ${p.Wording} ${nameOf(o)}`, old: nameOf(f.o) }))}</button>`)).join('')) +
@@ -1982,6 +2098,8 @@
       menu.hidden = true;
       if (b.dataset.linkCancel) return null;
       if (b.dataset.linkIs) return edit([isOp(s, nameOf(o))]);
+      if (b.dataset.linkEditKind) return editKind(fact.p.Property, [s, o], svg.querySelector(`[data-edge="${CSS.escape(fact.id)}"]`));
+      if (b.dataset.linkKind) return editKind(null, [s, o]);
       // A property chosen from the ones the world does not have: switched on (with the rules it needs), and used to complete the link, in one change.
       if (b.dataset.linkEnable) {
         const p = absentKinds().find((x) => x.FactPatternId === b.dataset.linkEnable);
@@ -2100,7 +2218,7 @@
   // It goes with its Close, with Escape, or with a click anywhere outside it.
   document.addEventListener('pointerdown', (e) => {
     const pop = document.getElementById('person-pop');
-    if (pop && pop.open && !pop.contains(e.target) && !e.target.closest('[data-edit-person], #link-menu, #detail, .dag-hovercard-shell, #effortless-explainer-modal')) pop.close();   // (the explainer's own card and window are drawn on the page, outside the profile: a press in them is theirs)
+    if (pop && pop.open && !pop.contains(e.target) && !e.target.closest('[data-edit-person], #link-menu, #detail, #class-editor, #kind-editor, .dag-hovercard-shell, #effortless-explainer-modal')) pop.close();   // (the explainer's own card and window are drawn on the page, outside the profile: a press in them is theirs)
   }, true);
   document.addEventListener('keydown', (e) => { const pop = document.getElementById('person-pop'); if (e.key === 'Escape' && pop && pop.open) pop.close(); });
   // Every look at the world (every few seconds) asks for the card again. It is drawn again only when what it says changed, never while a list of
@@ -2179,7 +2297,7 @@
     if (more !== undefined) { if (e.target.open) openMore.add(more); else openMore.delete(more); return; }
     const chip = e.target.dataset?.chip;
     // (a picture fold holds the library only while it is open, so it is drawn again when it opens)
-    if (chip !== undefined) { if (e.target.open) openChips.add(chip); else openChips.delete(chip); if (chip.endsWith('|portrait')) fillPop(); return; }
+    if (chip !== undefined) { if (e.target.open) openChips.add(chip); else openChips.delete(chip); if (/\|(portrait|details)$/.test(chip)) fillPop(); return; }
   }, true);
   document.addEventListener('pointerover', (e) => {
     if (GRAPH) { pointedAt = drag ? null : pointerTarget(e.target); tellBeside(); }
@@ -2222,7 +2340,21 @@
   // is pointed at, that one link; and always the links of what is picked (picks, and the person picked on the graph), as though
   // it were pointed at. Each as the facts here say it: the page on the other side works none of them out, and draws nothing while
   // nothing is pointed at or picked.
-  let pointedAt = null, toldBeside = '';               // { who } or { fact }
+  let pointedAt = null, toldBeside = '', toldTerm = '';               // { who }, { fact } or { class }
+  // A text beside the graph that says the world (the OWL view) brings into view what is picked here or pointed at: somebody, a class, or, of a line, what it says: the class of an "is a", the
+  // kind of fact of any other (owner, 2027-01-01: "If we click on an isA link - it should be able to highlight that class in the same way"). Somebody or a class picked in the graph is told
+  // as it always was (erb-select); this says the line that was pressed, or the last one picked in the lists, and whatever the pointer is on (erb-term).
+  let pickedLine = null;
+  const termOf = (fact) => { const [, p, ...o] = fact.split('|'), c = p === typeProperty().PropertyId ? o.join('|') : null; return c ? { id: c, label: V.classes.find((x) => x.id === c)?.label ?? c } : { id: p, label: V.properties.find((x) => x.PropertyId === p)?.Label ?? p }; };
+  function tellTerm() {
+    const last = [...picks].pop(), line = pickedLine ?? (last?.startsWith('fact:') ? last.slice('fact:'.length) : null);
+    const who = (id) => ({ id, label: nameOf(id) }), at = pointedAt;
+    const said = { pick: line ? termOf(line) : last?.startsWith('who:') ? who(last.slice('who:'.length)) : null, point: !at ? null : at.fact ? termOf(at.fact) : at.class ? { id: at.class, label: V.classes.find((x) => x.id === at.class)?.label ?? at.class } : who(at.who) };
+    if (JSON.stringify(said) === toldTerm) return;
+    toldTerm = JSON.stringify(said);
+    parent.postMessage({ type: 'erb-term', ...said }, location.origin);
+  }
+  if (GRAPH) svg.addEventListener('pointerdown', (e) => { pickedLine = e.target.closest('[data-edge]')?.getAttribute('data-edge') ?? null; tellBeside(); });
   function pointerTarget(el) {
     const name = el.closest?.('[data-who]');
     if (name) return { who: name.dataset.who };
@@ -2231,10 +2363,12 @@
     const edge = el.closest?.('#graph .edge[data-edge]');
     if (edge) return { fact: edge.getAttribute('data-edge') };
     const node = el.closest?.('#graph [data-node]');
-    return node && G && !G.classes.has(node.getAttribute('data-node')) ? { who: node.getAttribute('data-node') } : null;
+    const at = node?.getAttribute('data-node');
+    return !node || !G ? null : G.classes.has(at) ? { class: at.slice('class:'.length) } : { who: at };
   }
   function tellBeside() {
     if (!GRAPH || !F || parent === window) return;
+    tellTerm();
     const { who, facts } = picked();
     if (pointedAt?.who) who.add(pointedAt.who);
     if (pointedAt?.fact) facts.add(pointedAt.fact);

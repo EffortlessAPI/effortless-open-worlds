@@ -20,13 +20,11 @@ test('a card offers "has age" only while it is ticked; a ring at the top of the 
     await graph.reload();
     await new Promise((r) => setTimeout(r, 1200));
     await graph.until(`document.getElementById('join-open') && !document.getElementById('join-open').hidden`, 'the plus');
-    for (const who of ['Martin', 'Donny']) {
-      await graph.run(`document.getElementById('join-open').click()`);
-      // (the + opens Add a thing since 2027-01-01: the portrait is picked and the name typed, where one press on a portrait did both)
-      await graph.until(`document.querySelector('#add-thing [data-portrait-pick="${who}"]')`, `${who}'s portrait in what the plus opens`);
-      await graph.run(`(() => { document.querySelector('#add-thing [data-portrait-pick="${who}"]').click(); document.querySelector('#add-thing [data-at="name"]').value = '${who}'; document.querySelector('#add-thing [data-at-save]').click(); return 1; })()`);
-      await graph.until(`document.querySelector('#graph [data-node="${who}"]') && !document.getElementById('add-thing')`, `${who} on the graph, and the dialog gone`);
-    }
+    // (Martin and Donny join wearing their portraits, said as the change it is: the + offers only the pictures worn in the world since 2027-01-01, and how
+    // the + adds somebody is add-a-thing.test.mjs's to hold)
+    await app.api('POST', '/api/world/edit', { ops: ['Martin', 'Donny'].map((who) => ({ op: 'join', label: who, portrait: who })) });
+    await graph.reload();
+    await graph.until(`document.querySelector('#graph [data-node="Martin"]') && document.querySelector('#graph [data-node="Donny"]')`, 'Martin and Donny on the graph');
     // 3. the ring's top is the ring, not the caption over it
     const hit = await graph.run(`(() => { const r = document.querySelector('#graph [data-node="Martin"] .ring').getBoundingClientRect();
       const el = document.elementFromPoint(r.left + r.width / 2, r.top + 2); return !!(el && el.closest('.ring')); })()`);

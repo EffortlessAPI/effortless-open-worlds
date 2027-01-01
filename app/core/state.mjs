@@ -12,6 +12,7 @@ import { taxonomyOf, typeOfRows } from '../lib/taxonomy.mjs';
 import { contentHash, NAME_KEY, VERSION_KEY } from '../lib/versions.mjs';
 import { layWorld, layWorldInto } from '../lib/layworld.mjs';
 import { closedProperties } from '../lib/worldfile.mjs';
+import { ofTheType } from '../lib/kinds.mjs';
 import { rulebookWithRows, storedRows, layOut, hashOnDisk } from '../lib/hub.mjs';
 import { PROJECT, HUB, CONCEPT_FILE, TABLES_EDITOR_PG_PORT, TABLES_EDITOR_DIR, TABLES_EDITOR_FILE, AS_WORLD } from './env.mjs';
 import { versions, edits, ws, engines, explainer, concepts, tables, tablesEngine, runningEngine, runOn, engineOf, engineIdOf, fill, saidByTables,
@@ -578,6 +579,8 @@ async function worldNow(req) {
     portraits: inOrder(ws.rows('Portraits')),
     world: { ...worldRow() },
     definitions: inOrder(ws.rows('ClassDefinitions').filter((d) => !hidden.definitions.has(d.ClassDefinitionId))), properties: inOrder(ws.rows('Properties').filter((p) => !hidden.properties.has(p.PropertyId))), rules: inOrder(ws.rows('Rules')),
+    // (the kinds of fact the world's type gives it, by id: the same in every world of the type, so a page shows them and does not offer to change them)
+    platformKinds: ws.rows('Properties').filter(ofTheType(ws)).map((p) => p.PropertyId).filter((id) => !hidden.properties.has(id)),
     // (how the kinds of fact relate: inverse, subproperty, chain (through a class, from a class, or neither) and disjoint, each the stored row; none that names a kind the world does not hold)
     axioms: ws.rows('PropertyAxioms').filter((a) => ![a.Property, a.First, a.Second].some((p) => p != null && hidden.properties.has(p)))
       .map((a) => ({ id: a.PropertyAxiomId, kind: a.Kind, property: a.Property, first: a.First, second: a.Second ?? null, through: a.Through ?? null, from: a.From ?? null, carried: a.IsCarried === true })),

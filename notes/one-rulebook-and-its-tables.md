@@ -371,6 +371,9 @@ through the rails, naming the table `Properties` and its columns, and composed a
   `to`, each kind of axiom and `disjointWith`. Taking the axiom back leaves the rule as it is.
 - **`{ op: 'class', label | class, disjointWith }`** takes the whole list, by names or ids; `null` or `[]` clears it. In `GET /api/world` a class says
   `disjointWith` (its own list) and `disjointSaidBy` (the classes that list it), with its `portrait` and `image`.
+- **`{ op: 'remove', table: 'Things', key }`** takes a class of the world's own away (`removeClass` in `explainer.mjs`; the rails refused it until this date), with what was said with it:
+  who is stated to be one (they stay in the world), what it is never together with, and the class a kind of fact runs from or to. A class that was a kind of it is a kind of what it was a
+  kind of. Its own definition goes too. One that another definition or a chain reads is refused, by the names of what reads it. `class-removed.test.mjs`.
 - **`{ op: 'portrait' }` and `{ op: 'picture' }`** take a class of the world's own. Its picture is in the world's file (`classes[].portrait`).
 - **`{ op: 'derive', property, formula?, label? }`** changes a worked-out value. Its class and datatype are changed with `op: 'kind'`.
 - **A kind of fact is named by its id or its words** in `state`, `unstate`, `kind`, `axiom` and `derive`, so one change can make a kind and state a

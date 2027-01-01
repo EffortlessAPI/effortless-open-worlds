@@ -11,6 +11,13 @@ export const DATATYPES = { number: 'xsd:decimal', integer: 'xsd:integer', text: 
 const blank = (v) => v === null || v === undefined || String(v).trim() === '';
 const same = (a, b) => String(a ?? '').trim().toLowerCase() === String(b ?? '').trim().toLowerCase();
 
+// Which kinds of fact the world's type gives it, the same in every world of the type: (row) => true or false. A world's own is one a world file brought (IsCarried), or one
+// that no type has. A page reads the answer as platformKinds of GET /api/world, for it cannot tell from the row alone: one made while the world ran is not marked carried.
+export function ofTheType(ws) {
+  const { properties } = taxonomyIds(typeOfRows(ws));
+  return (p) => p.PropertyKind === 'type' || (p.IsCarried !== true && properties.has(p.PropertyId));
+}
+
 export function createKinds({ ws, explainer }) {
   const properties = () => ws.rows('Properties');
   const isWorkedOut = (p) => !blank(p.ValueFormula);
@@ -25,7 +32,7 @@ export function createKinds({ ws, explainer }) {
   // out as a file, or grows (as with the platform's own classes: explainer.changeClass).
   function own(p) {
     if (p.PropertyKind === 'type') throw new Error(`"${p.Label}" is how the world says what somebody is, the same in every world: it is not a kind of fact to change`);
-    if (p.IsCarried !== true && taxonomyIds(typeOfRows(ws)).properties.has(p.PropertyId)) throw new Error(`${p.Label} is one of the platform's own kinds of fact: it is the same in every world of this type, and a world does not change it`);
+    if (ofTheType(ws)(p)) throw new Error(`${p.Label} is one of the platform's own kinds of fact: it is the same in every world of this type, and a world does not change it`);
     return p;
   }
   function freeLabel(text, mine = null) {
