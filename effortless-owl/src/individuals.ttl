@@ -36992,10 +36992,30 @@ effortless-open-worlds:compare-item-property a effortless-open-worlds:PageTexts 
     effortless-open-worlds:pageTextId "compare-item-property" ;
     effortless-open-worlds:text "{name} says something else of itself ({fields})" .
 
-effortless-open-worlds:compare-item-axiom a effortless-open-worlds:PageTexts ;
-    erb:key "compare-item-axiom" ;
-    effortless-open-worlds:pageTextId "compare-item-axiom" ;
-    effortless-open-worlds:text "An axiom of {name} ({kind})" .
+effortless-open-worlds:compare-item-axiom-subproperty a effortless-open-worlds:PageTexts ;
+    erb:key "compare-item-axiom-subproperty" ;
+    effortless-open-worlds:pageTextId "compare-item-axiom-subproperty" ;
+    effortless-open-worlds:text "“{name}” counts as “{first}”" .
+
+effortless-open-worlds:compare-item-axiom-inverse a effortless-open-worlds:PageTexts ;
+    erb:key "compare-item-axiom-inverse" ;
+    effortless-open-worlds:pageTextId "compare-item-axiom-inverse" ;
+    effortless-open-worlds:text "“{name}” is “{first}”, said the other way round" .
+
+effortless-open-worlds:compare-item-axiom-chain a effortless-open-worlds:PageTexts ;
+    erb:key "compare-item-axiom-chain" ;
+    effortless-open-worlds:pageTextId "compare-item-axiom-chain" ;
+    effortless-open-worlds:text "“{first}” and then “{second}” makes “{name}”" .
+
+effortless-open-worlds:compare-item-axiom-chain-through a effortless-open-worlds:PageTexts ;
+    erb:key "compare-item-axiom-chain-through" ;
+    effortless-open-worlds:pageTextId "compare-item-axiom-chain-through" ;
+    effortless-open-worlds:text "“{first}” and then “{second}” makes “{name}”, by way of {through}" .
+
+effortless-open-worlds:compare-item-axiom-disjoint a effortless-open-worlds:PageTexts ;
+    erb:key "compare-item-axiom-disjoint" ;
+    effortless-open-worlds:pageTextId "compare-item-axiom-disjoint" ;
+    effortless-open-worlds:text "“{name}” and “{first}” are never both so" .
 
 effortless-open-worlds:compare-item-definition a effortless-open-worlds:PageTexts ;
     erb:key "compare-item-definition" ;

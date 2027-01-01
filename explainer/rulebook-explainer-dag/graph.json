@@ -296932,9 +296932,29 @@
         "Name": "compare-item-property"
       },
       {
-        "PageTextId": "compare-item-axiom",
-        "Text": "An axiom of {name} ({kind})",
-        "Name": "compare-item-axiom"
+        "PageTextId": "compare-item-axiom-subproperty",
+        "Text": "“{name}” counts as “{first}”",
+        "Name": "compare-item-axiom-subproperty"
+      },
+      {
+        "PageTextId": "compare-item-axiom-inverse",
+        "Text": "“{name}” is “{first}”, said the other way round",
+        "Name": "compare-item-axiom-inverse"
+      },
+      {
+        "PageTextId": "compare-item-axiom-chain",
+        "Text": "“{first}” and then “{second}” makes “{name}”",
+        "Name": "compare-item-axiom-chain"
+      },
+      {
+        "PageTextId": "compare-item-axiom-chain-through",
+        "Text": "“{first}” and then “{second}” makes “{name}”, by way of {through}",
+        "Name": "compare-item-axiom-chain-through"
+      },
+      {
+        "PageTextId": "compare-item-axiom-disjoint",
+        "Text": "“{name}” and “{first}” are never both so",
+        "Name": "compare-item-axiom-disjoint"
       },
       {
         "PageTextId": "compare-item-definition",
@@ -306296,15 +306316,15 @@
       {
         "StopId": "street",
         "Number": 1,
-        "Label": "Street",
-        "ChipLabel": "Street",
-        "Shows": "The world as a picture, one tab for each visualizer of its type: the Street draws a world (who lives where, who goes to school), the Workflow a process (its steps in order).",
+        "Label": "School",
+        "ChipLabel": "School",
+        "Shows": "The world as a picture, one tab for each visualizer of its type: the School draws a world (who lives where, who goes to school), the Workflow a process (its steps in order).",
         "Adds": "A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself.",
         "EditorPath": "/street/",
         "Form": "tables",
         "FileKind": null,
         "OpensAlone": null,
-        "Name": "Street"
+        "Name": "School"
       },
       {
         "StopId": "graph",

@@ -17605,7 +17605,19 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('compare-item-property', '{name} says something else of itself ({fields})') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('compare-item-axiom', 'An axiom of {name} ({kind})') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('compare-item-axiom-subproperty', '“{name}” counts as “{first}”') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('compare-item-axiom-inverse', '“{name}” is “{first}”, said the other way round') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('compare-item-axiom-chain', '“{first}” and then “{second}” makes “{name}”') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('compare-item-axiom-chain-through', '“{first}” and then “{second}” makes “{name}”, by way of {through}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('compare-item-axiom-disjoint', '“{name}” and “{first}” are never both so') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('compare-item-definition', '{name} is defined differently') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;

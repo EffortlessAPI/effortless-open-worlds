@@ -6439,7 +6439,11 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       { "PageTextId": "compare-item-class-said", "Text": "{name}, a kind of thing, is said differently ({fields})", "Name": "compare-item-class-said" },
       { "PageTextId": "compare-item-kind", "Text": "{name}, a kind of fact", "Name": "compare-item-kind" },
       { "PageTextId": "compare-item-property", "Text": "{name} says something else of itself ({fields})", "Name": "compare-item-property" },
-      { "PageTextId": "compare-item-axiom", "Text": "An axiom of {name} ({kind})", "Name": "compare-item-axiom" },
+      { "PageTextId": "compare-item-axiom-subproperty", "Text": "“{name}” counts as “{first}”", "Name": "compare-item-axiom-subproperty" },
+      { "PageTextId": "compare-item-axiom-inverse", "Text": "“{name}” is “{first}”, said the other way round", "Name": "compare-item-axiom-inverse" },
+      { "PageTextId": "compare-item-axiom-chain", "Text": "“{first}” and then “{second}” makes “{name}”", "Name": "compare-item-axiom-chain" },
+      { "PageTextId": "compare-item-axiom-chain-through", "Text": "“{first}” and then “{second}” makes “{name}”, by way of {through}", "Name": "compare-item-axiom-chain-through" },
+      { "PageTextId": "compare-item-axiom-disjoint", "Text": "“{name}” and “{first}” are never both so", "Name": "compare-item-axiom-disjoint" },
       { "PageTextId": "compare-item-definition", "Text": "{name} is defined differently", "Name": "compare-item-definition" },
       { "PageTextId": "compare-item-definition-only", "Text": "{name}, a class the world works out", "Name": "compare-item-definition-only" },
       { "PageTextId": "compare-item-switch", "Text": "{name} is worked out", "Name": "compare-item-switch" },
@@ -8291,7 +8295,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       { "name": "Name", "datatype": "string", "type": "calculated", "nullable": false, "Description": "Order 1. The stop's name.", "formula": "={{Label}}" }
     ],
     "data": [
-      { "StopId": "street", "Number": 1, "Label": "Street", "ChipLabel": "Street", "Shows": "The world as a picture, one tab for each visualizer of its type: the Street draws a world (who lives where, who goes to school), the Workflow a process (its steps in order).", "Adds": "A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself.", "EditorPath": "/street/", "Form": "tables", "FileKind": null, "OpensAlone": null, "Name": "Street" },
+      { "StopId": "street", "Number": 1, "Label": "School", "ChipLabel": "School", "Shows": "The world as a picture, one tab for each visualizer of its type: the School draws a world (who lives where, who goes to school), the Workflow a process (its steps in order).", "Adds": "A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself.", "EditorPath": "/street/", "Form": "tables", "FileKind": null, "OpensAlone": null, "Name": "School" },
       { "StopId": "graph", "Number": 2, "Label": "Graph", "ChipLabel": "Graph", "Shows": "Talisman's explainer: the cast, the links between them and what follows.", "Adds": "A fact, by the form or by dragging one person onto another; a rule, by its switch.", "EditorPath": "/graph.html?frame=graph", "Form": "ontology", "FileKind": null, "OpensAlone": "left", "Name": "Graph" },
       { "StopId": "owl", "Number": 3, "Label": "OWL and SHACL", "ChipLabel": "OWL and SHACL", "Shows": "The Turtle an ontologist opens, edited on the page, and the SHACL checks beside it, which are only read.", "Adds": "An axiom or a fact, typed into the text, or into the file in a tool such as Protégé.", "EditorPath": "/stop-owl.html?frame=editor", "Form": "ontology", "FileKind": "owl", "OpensAlone": null, "Name": "OWL and SHACL" },
       { "StopId": "linkml", "Number": 4, "Label": "LinkML", "ChipLabel": "LinkML", "Shows": "The same model as a LinkML schema and its data; the data is edited on the page.", "Adds": "An individual or a fact, in the data file.", "EditorPath": "/stop-linkml.html?stop=linkml&frame=editor", "Form": "concept", "FileKind": "linkml", "OpensAlone": null, "Name": "LinkML" },
@@ -98887,4 +98891,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "363b2f812c2c1893" };
+}, stamp: "4b024fbc9bf39be1" };
