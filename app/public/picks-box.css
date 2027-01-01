@@ -32,8 +32,9 @@
 /* What the world's views can draw and the world does not have: a line for each view, its terms as pills with a plus. A press adds one to the world. */
 .ss-picks .pk-more-view { margin: 0 0 6px; }
 .ss-picks .pk-more-view > summary { cursor: pointer; font-size: 12px; color: #33475b; margin: 0 0 5px; }
-.ss-picks .pk-more-term { border-style: dashed; color: #33475b; cursor: pointer; font-family: inherit; }
-.ss-picks .pk-more-term:hover { border-color: #17635a; background: #e3f3ef; color: #0f4f46; }
-.ss-picks .pk-more-term:disabled { opacity: 0.5; cursor: progress; }
-.ss-picks .pk-more-defined { border-color: #c4b3ee; color: #4b32a3; }
-.ss-picks .pk-more-class { border-color: #9fb3c6; }
+.ss-picks .pm { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 10px 0 7px; box-sizing: border-box; border: 1px dashed #c9d3dc; border-radius: 999px; background: #fff; color: #33475b; font: inherit; font-size: 12px; cursor: pointer; }
+.ss-picks .pm i { font-style: normal; font-weight: 700; }
+.ss-picks .pm:hover { border-color: #17635a; background: #e3f3ef; color: #0f4f46; }
+.ss-picks .pm:disabled { opacity: 0.5; cursor: progress; }
+.ss-picks .pm-defined { border-color: #c4b3ee; color: #4b32a3; }
+.ss-picks .pm-class { border-color: #9fb3c6; }

@@ -349,11 +349,10 @@ body.owl pre.turtle { max-height: 60vh; overflow: auto; font-size: 0.8rem; backg
 
 /* A line of links on a card ends with a small + (graph.js linkPlus; its looks and its popup are fact-pop.js). */
 .person .facts .fact-plus { margin-left: 4px; }
-/* What the view a card stands beside can draw: a fold like the one of other kinds of fact; a term the world has is a quiet chip, one it can take in a dashed one with a plus. */
-.view-terms > summary { cursor: pointer; list-style: none; font-size: 0.8rem; color: var(--quiet); }
-.view-terms > summary::-webkit-details-marker { display: none; }
-.view-terms > summary::before { content: "+ "; }
-.view-terms[open] > summary::before { content: "\2212  "; }
+/* What the view a card stands beside can draw: a + at the end of the State a fact row opens the list; a term the world has is a quiet chip, one it can take in a dashed one with a plus. */
+.person-more > summary .vt-open { float: right; width: 20px; height: 20px; padding: 0; border: 1px dashed var(--line, #c9d3dc); border-radius: 50%; background: #fff; color: var(--quiet); font: 700 13px/1 inherit; cursor: pointer; }
+.person-more > summary .vt-open[aria-expanded="true"] { border-style: solid; border-color: #17635a; color: #0f4f46; background: #e3f3ef; }
+.view-terms > b { display: block; margin: 6px 0 0; font-size: 0.78rem; color: var(--quiet); font-weight: 600; }
 .view-terms .vt-list { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 8px; }
 .view-terms h4 { margin: 8px 0 0; font-size: 0.78rem; }
 .view-terms .chip.vt { font-size: 0.74rem; padding: 1px 8px; }

@@ -51,7 +51,7 @@
       const views = more();
       if (!views.length) return '';
       const title = (t) => [t.state === 'absent' ? words('terms-bring-title', { label: t.label, from: t.from }) : words('terms-switch-title', { label: t.label }), t.about, t.brings.length ? words('terms-bring-with', { what: t.brings.map((b) => b.label).join(', ') }) : ''].filter(Boolean).join(' ');
-      const chip = (t) => `<button type="button" class="pk pk-more-term pk-more-${esc(t.kind)}" data-bring="${esc(t.id)}" title="${esc(title(t))}"><i>+</i>${esc(t.label)}</button>`;
+      const chip = (t) => `<button type="button" class="pm pm-${esc(t.kind)}" data-bring="${esc(t.id)}" title="${esc(title(t))}"><i>+</i>${esc(t.label)}</button>`;
       return `<div class="pk-group pk-more"><b class="pk-name" title="${esc(words('terms-more-about'))}">${esc(words('terms-more-title'))}</b>` +
         views.map((v) => `<details class="pk-more-view" data-more-view="${esc(v.id)}"${openViews.has(v.id) || views.length === 1 ? ' open' : ''}><summary>${esc(words('terms-more-view', { view: v.label, count: v.terms.length }))}</summary><div class="pk-row pk-row-more">${v.terms.map(chip).join('')}</div></details>`).join('') + '</div>';
     }

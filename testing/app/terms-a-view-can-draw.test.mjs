@@ -142,12 +142,11 @@ test('the gear lists what the world\'s views can draw and the world lacks, and a
     // a card beside the Street: its + lists the kinds of fact the Street draws, the ones the world has and the ones it can take in
     const card = await openPage(`http://127.0.0.1:${port}/street/?backend=typescript`, { timeoutMs: 60000 });
     try {
-      await card.until(`window.card || document.querySelector('.person, [data-person]')`, 'the street');
-      await card.run(`window.__card = document.createElement('iframe'); __card.src = '/graph.html?frame=card&backend=typescript'; __card.style.cssText = 'position:fixed;left:0;top:0;width:420px;height:700px'; document.body.append(__card)`);
-      await card.until(`__card.contentDocument?.readyState === 'complete' && __card.contentWindow.postMessage`, 'a card\'s frame');
-      await card.run(`__card.contentWindow.postMessage({ type: 'erb-card', id: ${JSON.stringify(ada)} }, location.origin)`);
+      await card.until(`window.card && document.getElementById('street-gear')`, 'the street');
+      await card.run(`window.card.show(${JSON.stringify(ada)}, document.getElementById('street-gear')); window.__card = document.querySelector('#card-pop iframe'); true`);
+      await card.until(`__card.contentDocument?.querySelector('#person-pop')?.open`, 'Ada\'s card');
       await card.until(`__card.contentDocument.querySelector('#person-pop [data-view-terms]')`, 'the card has the + of what its view draws');
-      await card.run(`__card.contentDocument.querySelector('#person-pop [data-view-terms] summary').click()`);
+      await card.run(`(() => { const d = __card.contentDocument; d.querySelector('#person-pop [data-view-terms]').click(); })()`);
       await card.until(`__card.contentDocument.querySelector('#person-pop [data-term="Juggles"].in') && __card.contentDocument.querySelector('#person-pop [data-bring="hasFavoriteColor"]')`, 'it lists the juggler the world has and the favourite colour it can take in');
       await card.run(`__card.contentDocument.querySelector('#person-pop [data-bring="hasFavoriteColor"]').click()`);
       await card.until(`__card.contentDocument.querySelector('#person-pop [data-term="hasFavoriteColor"].in') && __card.contentDocument.querySelector('#person-pop input[data-value="hasFavoriteColor"]')`, 'taken in from the card, it is a box on the card to state');

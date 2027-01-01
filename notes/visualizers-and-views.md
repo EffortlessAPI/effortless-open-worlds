@@ -240,8 +240,11 @@ date holds.
 
 - The gear (`picks-box.js`, every gear): under the picks, "More this world's views can draw", a line for each view, a dashed pill with a plus for each
   term the world lacks or keeps out. The box asks `GET /api/world/terms` itself, once for each state of the world, and the page passes `redraw`.
-- A card (`graph.js` `viewTerms`): a fold "what the Street can draw", asked with the address of the page around the card. A term in the world is a quiet
-  chip; one that is not is a press away, and the fold of other kinds of fact opens on its new line.
+- A card (`graph.js` `viewTerms`): a + on its State a fact line opens "what Street can draw", asked with the address of the page around the
+  card. A term in the world is a quiet chip; one that is not is a press away, and the fold of other kinds of fact opens on its new line. It is a + on an
+  existing line (not in the form, which has no button: `card-states-on-entry`), and its list is drawn only while open, because a fold of its own made a turn's card in the Fair film too tall for its frame
+  (`fair-turn-card-compact`) and put "Empty building" in the words of every card (`empty-building`). The gear's offers are `.pm`, never `.pk`: they are
+  no picks of the world (`big-school-setting` counts the picks).
 - Not done: a term keeps the IRI of the namespace that defines it only in the catalog. Taken into a world of another type it is minted in that world's
   namespace, with no `VocabularyLinks` row back to the term it came from.
 
