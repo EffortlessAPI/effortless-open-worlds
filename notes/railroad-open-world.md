@@ -9,9 +9,13 @@ Built here:
 - **The world**, `worlds/railroad-open-world.world.json`, of a type of its own (`Railways`, namespace `ns/railways`). The whole morning of the script is made on
   it, change by change, on the three engines: `testing/app/railroad-open-world.test.mjs`.
 - **The Railway** draws engines front and back in their own paint and size, the two bridges, the crack, the sign of what a bridge takes, and a signal beside each
-  train. A press on a signal holds a train, and an engine dropped on another train swaps the two: `railway-engines-and-bridges.test.mjs`.
+  train. A press on a signal holds a train, and an engine dropped on another train swaps the two: `railway-engines-and-bridges.test.mjs`. The signal's arm is up
+  while nobody holds the train and level once somebody does; its lamps say whether the train may go. (A barred train was red before anybody held it, so Hold showed nothing.)
 - **The Control room** (`app/public/control-room/`), Imogen's list: a split-flap board with the next train out at the top, the reason a train must not go under its name, a lever
   that holds it, and its bridge to press: `control-room.test.mjs`. It reads through the Railway's `plan.js` and the Manager's `kitchen/desk.js`.
+- **The Handbook** (`app/public/handbook/`), Nell's page and a view of any world: each class the world works out as a sentence, what its words turn on (the limit, the pushing,
+  the bridge built the same way), and whom it holds of now. It is read from the definitions, axioms and formulas as they stand, and changes nothing: `handbook.test.mjs`. It stands
+  where Docs did in this world, because Docs shows the documentation the build wrote, which is of the platform's own world and not of the one that is open.
 
 Built in the videos repository (Effortless Ontologies, series 31, number 12: it is not a small world):
 

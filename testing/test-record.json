@@ -1134,6 +1134,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/handbook.test.mjs": {
+   "green": true,
+   "seconds": 7,
+   "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/height-board-of-zero.test.mjs": {
    "green": true,
    "seconds": 3,
@@ -2055,6 +2062,13 @@
    "green": true,
    "seconds": 1,
    "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/the-ledger.test.mjs": {
+   "green": true,
+   "seconds": 6,
+   "pass": 2,
    "fail": 0,
    "skipped": 0
   },
