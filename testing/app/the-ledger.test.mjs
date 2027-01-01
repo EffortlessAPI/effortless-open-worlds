@@ -50,7 +50,7 @@ test('it opens in the Graph, with its invoices, payments and people drawn and no
   try {
     await page.size(1500, 950);
     await page.until(`document.querySelector('#steps .step.here')?.dataset.view === 'Graph'`, 'the world opens on its Graph');
-    assert.deepEqual(await page.run(`[...document.querySelectorAll('#steps .line-stops .step')].map((s) => s.dataset.view)`), ['Graph', 'Board', 'OntologyEditor', 'Validator', 'Docs']);
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#steps .line-stops .step')].map((s) => s.dataset.view)`), ['Graph', 'Validator', 'Board', 'OntologyEditor', 'Docs']);
     await page.goto(`http://127.0.0.1:${port}/graph.html?frame=graph&backend=typescript`);
     await page.until(`document.querySelector('#graph .edge[data-edge="Payment1|pays|Invoice101"], #graph .edge[data-edge="Invoice101|isPaidBy|Payment1"]')`, 'a payment and the invoice it pays, joined');
     if (process.env.SHOTS_DIR) { await new Promise((r) => setTimeout(r, 1500)); await page.shot(path.join(process.env.SHOTS_DIR, 'the-ledger-graph.png'), { width: 1500, height: 950 }); }
