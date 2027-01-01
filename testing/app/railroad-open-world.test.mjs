@@ -80,24 +80,25 @@ test('headquarters puts in fifty-five tons: the 9:40 must not go, and Tansy weig
 });
 test('four o’clock: walking pace, a look in the last hour, and nothing after Friday at noon', slow, async () => {
   const at = (when) => change(app, { op: 'clock', at: when });
+  const sign = (tons, worlds) => { for (const [engine, w] of Object.entries(worlds)) assert.equal(String(valueOf(w, 'RiverBridge', 'takesEnginesUpTo') ?? ''), tons, `${engine}: what the river bridge takes`); };
   await at(`${DAY}16:00:00Z`);
   // the word is a number now, so the rule that read the word goes, and what the bridge takes follows its checks
   const w = await ask('typescript', '/api/world'), id = (label) => w.classes.find((c) => c.label === label).id;
   await change(app, { op: 'remove', table: 'ClassDefinitions', key: id('Barred from the river bridge') });
   const value = (PropertyId, Label, Datatype, DomainClass) => ({ op: 'add', table: 'Properties', values: { PropertyId, Label, PropertyKind: 'datatype', Datatype, IsUserAddable: true, HasOneCurrentValue: true, IsSymmetric: false, IsTransitive: false, IsOutOfOntology: false, DomainClass, InputName: Label } });
-  await change(app, value('wasCheckedAt', 'was last checked at', 'xsd:dateTime', 'Bridge'), value('takesAtWalkingPace', 'takes at walking pace, when it has been checked (tons)', 'xsd:integer', 'Bridge'),
+  await change(app, value('wasCheckedAt', 'was last checked at', 'xsd:dateTime', 'Bridge'), value('takesUnchecked', 'takes when nobody has checked it (tons)', 'xsd:integer', 'Bridge'), value('takesAtWalkingPace', 'takes at walking pace, when it has been checked (tons)', 'xsd:integer', 'Bridge'),
     value('isGoodForMinutes', 'a check is good for (minutes)', 'xsd:integer', 'Bridge'), value('limitsEndAt', 'its limits end at', 'xsd:dateTime', 'Bridge'),
     { op: 'add', table: 'Properties', values: { PropertyId: 'wasCheckedBy', Label: 'was last checked by', PropertyKind: 'object', IsUserAddable: true, HasOneCurrentValue: false, IsSymmetric: false, IsTransitive: false, IsOutOfOntology: false, DomainClass: 'Bridge', RangeClass: 'Person', InputName: 'was last checked by' } });
-  await change(app, state('RiverBridge', 'wasCheckedAt', `${DAY}16:00:00Z`), state('RiverBridge', 'wasCheckedBy', 'Wren'), state('RiverBridge', 'takesAtWalkingPace', '100'), state('RiverBridge', 'isGoodForMinutes', '60'), state('RiverBridge', 'limitsEndAt', FRIDAY));
-  await change(app, { op: 'derive', id: 'takesNow', label: 'takes engines up to, now (tons)', datatype: 'integer', of: 'Bridge', formula: 'IF(DATETIME_DIFF(NOW(), {{wasCheckedAt}}, "minutes") < {{isGoodForMinutes}}, {{takesAtWalkingPace}}, {{takesEnginesUpTo}})' });
-  await change(app, { op: 'change', table: 'Properties', key: 'bridgeLimit', values: { ValueFormula: '=MIN({{reliesOnBuildOf.takesNow}}, {{reliesOnBuildOf.limitsEndAt}} > NOW())' } });
-  await theLine([]);
+  await change(app, unstate('RiverBridge', 'takesEnginesUpTo', '55'), state('RiverBridge', 'takesUnchecked', '55'), state('RiverBridge', 'wasCheckedAt', `${DAY}16:00:00Z`), state('RiverBridge', 'wasCheckedBy', 'Wren'), state('RiverBridge', 'takesAtWalkingPace', '100'), state('RiverBridge', 'isGoodForMinutes', '60'), state('RiverBridge', 'limitsEndAt', FRIDAY));
+  // (what it takes is the number on the sign beside it: worked out from its last check, and gone when its limits end)
+  await change(app, { op: 'change', table: 'Properties', key: 'takesEnginesUpTo', values: { ValueFormula: '=IF({{limitsEndAt}} > NOW(), IF(DATETIME_DIFF(NOW(), {{wasCheckedAt}}, "minutes") < {{isGoodForMinutes}}, {{takesAtWalkingPace}}, {{takesUnchecked}}), "")' } });
+  sign('100', await theLine([]));
   await at(`${DAY}17:01:00Z`);
-  await theLine(['MilkTrain', 'OldBess', 'ValleyFlyer']);
+  sign('55', await theLine(['MilkTrain', 'OldBess', 'ValleyFlyer']));
   await change(app, unstate('RiverBridge', 'wasCheckedAt', `${DAY}16:00:00Z`), state('RiverBridge', 'wasCheckedAt', `${DAY}17:01:00Z`));
-  await theLine([]);
+  sign('100', await theLine([]));
   await at('2026-12-25T11:59:00Z');
-  await theLine(['MilkTrain', 'OldBess', 'ValleyFlyer']);
+  sign('55', await theLine(['MilkTrain', 'OldBess', 'ValleyFlyer']));
   await at('2026-12-25T12:01:00Z');
-  await theLine([]);
+  sign('', await theLine([]));
 });
