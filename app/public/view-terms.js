@@ -19,14 +19,16 @@ const call = async (method, url, body) => {
 const script = (src, has) => (has() ? Promise.resolve() : new Promise((resolve, reject) => { const s = document.createElement('script'); s.src = src; s.onload = resolve; s.onerror = () => reject(new Error(`${src} did not load`)); document.head.append(s); }));
 
 const CSS = `#view-terms { margin: 12px; padding: 16px 18px 14px; background: #fff; border: 1px solid #d6dde4; border-radius: 12px; font: 14px/1.4 Figtree, system-ui, sans-serif; color: #1c2a3a; text-align: left; }
-#view-terms h2 { margin: 0; font-size: 18px; line-height: 1.25; } #view-terms h3 { margin: 16px 0 8px; font-size: 14px; color: #4b5866; }
+/* (a view's page has headings and bold of its own: the list looks the same under each) */
+#view-terms h2, #view-terms h3, #view-terms b { font-family: inherit; text-transform: none; letter-spacing: normal; }
+#view-terms h2 { margin: 0; font-size: 18px; line-height: 1.25; font-weight: 700; color: inherit; } #view-terms h3 { margin: 16px 0 8px; font-size: 14px; font-weight: 700; color: #4b5866; }
 #view-terms .vt-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px; } #view-terms .vt-head p { margin: 3px 0 0; color: #5a6877; }
 #view-terms .vt-head span { display: inline-flex; flex-wrap: wrap; gap: 8px; }
 #view-terms button { font: inherit; cursor: pointer; } #view-terms button:disabled { opacity: .5; cursor: default; }
 #view-terms .vt-several, #view-terms .vt-ask { padding: 7px 14px; border: 1px solid #3b2fb8; border-radius: 999px; background: #3b2fb8; color: #fff; font-weight: 600; } #view-terms .vt-ask { background: #fff; color: #3b2fb8; }
 #view-terms ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
 #view-terms li { display: flex; align-items: flex-start; gap: 10px; padding: 9px 10px; border: 1px solid #e0e6ec; border-radius: 10px; } #view-terms li.absent { border-style: dashed; }
-#view-terms li > div { flex: 1; min-width: 0; } #view-terms li b { font-weight: 600; } #view-terms li small { color: #5a6877; margin-left: 6px; font-size: 12px; } #view-terms li p { margin: 2px 0 0; color: #44525f; font-size: 13px; }
+#view-terms li > div { flex: 1; min-width: 0; } #view-terms li b { font-weight: 600; font-size: 14px; color: inherit; } #view-terms li small { color: #5a6877; margin-left: 6px; font-size: 12px; } #view-terms li p { margin: 2px 0 0; color: #44525f; font-size: 13px; }
 #view-terms .vt-plus { flex: none; width: 26px; height: 26px; padding: 0; border: 1px solid #3b2fb8; border-radius: 50%; background: #fff; color: #3b2fb8; font-weight: 700; font-size: 16px; line-height: 1; } #view-terms .vt-plus:hover { background: #3b2fb8; color: #fff; }
 #view-terms form { margin: 6px 0 0; } #view-terms input { width: 100%; box-sizing: border-box; padding: 5px 10px; border: 1px solid #b8c2cc; border-radius: 999px; background: #fff; color: inherit; font: inherit; }
 #view-terms details { margin-top: 14px; } #view-terms summary { cursor: pointer; color: #4b5866; } #view-terms details ul { margin-top: 8px; }

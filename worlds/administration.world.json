@@ -5601,6 +5601,11 @@
     [
       "Ballot",
       "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Person"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
       "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isVotedForBy"
     ],
     [
@@ -7957,6 +7962,11 @@
       "OrderStages",
       "supportsTerm",
       "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#wentInAt"
+    ],
+    [
+      "OrderStages",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#Pizza"
     ],
     [
       "OrderStages",

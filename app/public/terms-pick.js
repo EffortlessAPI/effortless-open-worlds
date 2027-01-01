@@ -56,10 +56,11 @@
       const hover = [t.brings.length && !isIn ? words('terms-bring-with', { what: t.brings.map((b) => b.label).join(', ') }) : '', t.from && t.state === 'absent' ? words('terms-from', { from: t.from }) : ''].filter(Boolean).join(' ');
       return `<label class="tp-term${isIn ? ' in' : ''}${on ? ' on' : ''}" title="${esc(hover || t.label)}"><input type="checkbox" data-term="${esc(t.id)}"${on ? ' checked' : ''}${isIn || by !== undefined || busy ? ' disabled' : ''}><span><b>${esc(t.label)}</b>${shape ? `<small>${esc(shape)}</small>` : ''}${t.about ? `<em>${esc(t.about)}</em>` : ''}${note ? `<i>${esc(note)}</i>` : ''}</span></label>`;
     }
+    // (what can still be added stands first, then what the world has)
     function draw() {
       const comes = along(), count = ticked.size + comes.size;
       $('.tp-views').innerHTML = views.length > 1 ? views.map((v) => `<button type="button" role="tab" data-view="${esc(v.id)}" aria-selected="${v === shown}">${esc(words('terms-more-view', { view: v.label, count: v.terms.filter(offered).length }))}</button>`).join('') : '';
-      $('.tp-list').innerHTML = KINDS.map((k) => { const of = shown.terms.filter((t) => t.kind === k && matches(t)); return of.length ? `<section data-kind="${k}"><h3>${esc(words(`terms-kind-${k}`))}</h3><div>${of.map((t) => row(t, comes)).join('')}</div></section>` : ''; }).join('');
+      $('.tp-list').innerHTML = KINDS.map((k) => { const of = shown.terms.filter((t) => t.kind === k && matches(t)).sort((a, b) => offered(b) - offered(a)); return of.length ? `<section data-kind="${k}"><h3>${esc(words(`terms-kind-${k}`))}</h3><div>${of.map((t) => row(t, comes)).join('')}</div></section>` : ''; }).join('');
       $('.tp-ok').textContent = busy ? words('terms-adding') : words('terms-ok', { count });
       $('.tp-ok').disabled = busy || !count;
       for (const b of box.querySelectorAll('.tp-all, .tp-none, .tp-cancel')) b.disabled = busy;

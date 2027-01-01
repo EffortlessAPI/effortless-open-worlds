@@ -253,3 +253,20 @@ Test: `testing/app/terms-a-view-can-draw.test.mjs` (44904-44906).
 Later the same day the owner asked "Why doesn't car ownership show up in the garage world?": the Garage's widgets named the customer and the vehicle and not
 "owns", the line between them. Named now (`WaitingRoom`), with the Fair's "has attraction" and "has customer" (`Midway`), and the test holds every view to it: a kind
 of link that a built-in world states between two classes its view draws is a term of that view.
+
+## Filling a view from under it, a popup of ticks, and Discuss (2027-01-01)
+
+Owner: "the UI is currently pretty clumsy for adding those predicates manually. We should be able to get a popup - and then tick off all/none/select ones etc",
+"those should each have a name and a description - (and potentially dependencies) ... list those things (hopefully presented in a friendly way) underneath any
+visualizers at the bottom", "The discuss tab needs to be able to see all of the predicates that the current visualizer supports", and the aim of it all: "I want to
+be able to go to a visualizer, and then be able to easily populate that visualizer manually, or with the help of discuss."
+
+- **`ViewTerms`** (a table of the rulebook) has a row for every term a view draws: its name and what it is in plain words. Which view draws it is the catalog's say, and what
+  it needs is read from its definition (`terms.mjs`), so neither is written there. A term added to the catalog needs a row: `a-view-lists-what-it-draws` names it.
+- **Under every view** (`view-terms.js`, one script line in the view's page; it finds its view by the page's address): things and facts with a + each, what the world works out
+  folded at the foot. The + of a term the world lacks takes it in first. A thing is added by its name, a fact in `fact-pop.js`.
+- **The popup** (`terms-pick.js`) took the place of the pills in the gear and of the list in a card. It is drawn in the outermost page of the site, because a gear lives in a
+  frame too small for it. What a ticked term needs is ticked with it, and OK is one `bring`, so one Undo.
+- **Discuss** is sent the view in front (`view`, from the page's address) and has `view_terms` and `bring_terms`. Ask Discuss under a view puts a sentence in its box
+  (`erb-chat-open`, `erb-draft`) and sends nothing.
+- "All" for every view is a test: it found a partial set that said a class was disjoint with one that was not coming (Orders).

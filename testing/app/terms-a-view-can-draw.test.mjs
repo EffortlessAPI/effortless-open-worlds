@@ -72,6 +72,19 @@ test('a kind of link a built-in world states between two classes its view draws 
   assert.deepEqual(missing, []);
 });
 
+// (2027-01-01: Orders listed when a pizza went into the oven and no pizza, so an empty world could not be filled from its list)
+test('a view that draws a fact somebody states draws what the fact is about', () => {
+  const ws = new Workspace(committedHub()), sources = termSources(builtInWorlds(ws, WORLDS)), missing = [];
+  for (const v of visualizers(ws, WORLDS)) {
+    const terms = termsOf(v), ids = new Set(terms.map((t) => t.id));
+    for (const t of terms) {
+      const d = definitionOf(t.id, sources, v.id), p = d && !d.workedOut ? d.parts.properties.find((x) => x.id === t.id) : null;
+      for (const c of [p?.domain, p?.range]) if (c && !ids.has(c)) missing.push(`${v.id}: ${t.id} is said of ${c}`);
+    }
+  }
+  assert.deepEqual(missing, []);
+});
+
 test('a world started from scratch takes in a juggler and a big school for its street, and each engine works them out', { timeout: 20 * 60 * 1000 }, async () => {
   const hubPath = scratchHub(), port = 44904;
   const app = await startApp({ port, env: { RULEBOOK_PATH: hubPath } });
