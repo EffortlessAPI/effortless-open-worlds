@@ -212,9 +212,10 @@ app.get('/api/home', route(async (req) => {
   // What a new world can start from: the worlds this build ships with. A world that begins by chance says only what it is (who is in it is not known yet).
   const offered = [];
   for (const t of builtIns()) {
+    const file = t.read();
     const says = t.isRandom ? null : shipped.ofWorld(ws.hub, t) ?? await (async (rows) => saysOf(rows, contentHash(ws.hub, rows)))(builtInRows(t));      // (written down by the build: lib/shipped.mjs)
-    offered.push({ key: WORLD_KEY + t.id, name: t.label, description: t.description, builtIn: true, isDefault: t.isDefault, isRandom: t.isRandom, fromScratch: t.worldType === 'World', startsAs: t.read().name ?? t.label, engine: engines.defaultId(),
-      picture: await pictureOf(t.read().picture, t.worldType, t.id), ...(says ?? {}) });
+    offered.push({ key: WORLD_KEY + t.id, name: t.label, description: t.description, builtIn: true, isDefault: t.isDefault, isRandom: t.isRandom, fromScratch: t.worldType === 'World' && !file.individuals?.length, startsAs: file.name ?? t.label, engine: engines.defaultId(),
+      picture: await pictureOf(file.picture, t.worldType, t.id), ...(says ?? {}) });
   }
   // The templates are the worlds the build ships with, and only those (owner, 2026-12-31: "don't add my templates to the list of templates. Those are all (at this
   // point) being set/designed ... in vscode ... it should not just use every one"; from 2026-12-15 every world of an admin was offered after them). Marking one
@@ -225,7 +226,7 @@ app.get('/api/home', route(async (req) => {
   // template's name), the most worlds first, then the one started from last; the rest keep their order.
   const use = await people.templateUse();
   const order = new Map(offered.map((t, i) => [t, i]));
-  // (a world started from scratch, the type that stands on nothing, is the first card whatever was used: owner, 2026-12-31, "the first card should be a start
+  // (the world to start from scratch, of the type that stands on nothing and with nobody in it (The Ledger is of that type too, and is a world made), is the first card whatever was used: owner, 2026-12-31, "the first card should be a start
   // from scratch that has no world defined")
   offered.sort((a, b) => Number(b.fromScratch) - Number(a.fromScratch) || (use.get(b.name)?.count ?? 0) - (use.get(a.name)?.count ?? 0) || (use.get(b.name)?.lastUsed ?? '').localeCompare(use.get(a.name)?.lastUsed ?? '') || order.get(a) - order.get(b));
   for (const t of offered) { t.startedCount = use.get(t.name)?.count ?? 0; if (use.has(t.name)) t.lastUsed = use.get(t.name).lastUsed; }
