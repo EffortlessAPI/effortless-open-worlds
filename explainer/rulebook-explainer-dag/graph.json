@@ -299596,6 +299596,11 @@
         "Name": "add-fact-placeholder"
       },
       {
+        "WorldTextId": "add-fact-class",
+        "Text": "what they are, like accountant",
+        "Name": "add-fact-class"
+      },
+      {
         "WorldTextId": "link-plus-title",
         "Text": "State one more: {wording} …",
         "Name": "link-plus-title"
@@ -299804,6 +299809,11 @@
         "WorldTextId": "add-property-button",
         "Text": "Add property",
         "Name": "add-property-button"
+      },
+      {
+        "WorldTextId": "add-property-there",
+        "Text": "“{name}” is here already: say it under State a fact",
+        "Name": "add-property-there"
       },
       {
         "WorldTextId": "add-property-done",
@@ -300069,6 +300079,21 @@
         "WorldTextId": "link-menu-title",
         "Text": "What is {s} to {o}?",
         "Name": "link-menu-title"
+      },
+      {
+        "WorldTextId": "link-is-title",
+        "Text": "{o} becomes a kind of thing, for anybody here to be",
+        "Name": "link-is-title"
+      },
+      {
+        "WorldTextId": "link-words",
+        "Text": "Or in your own words: {s} … {o}",
+        "Name": "link-words"
+      },
+      {
+        "WorldTextId": "link-words-like",
+        "Text": "like works with",
+        "Name": "link-words-like"
       },
       {
         "WorldTextId": "link-change-title",

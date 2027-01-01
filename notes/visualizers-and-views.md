@@ -270,3 +270,19 @@ be able to go to a visualizer, and then be able to easily populate that visualiz
 - **Discuss** is sent the view in front (`view`, from the page's address) and has `view_terms` and `bring_terms`. Ask Discuss under a view puts a sentence in its box
   (`erb-chat-open`, `erb-draft`) and sends nothing.
 - "All" for every view is a test: it found a partial set that said a class was disjoint with one that was not coming (Orders).
+
+## Saying what somebody is (2027-01-01)
+
+The owner, in Hello World, with Jo and "accountant" added: the ring between them opened an empty menu, State a fact had an empty list, and "is a" typed under Add a
+property was refused ("There already is a property isA"). "Is a" is the property of kind `type`, and the pages offered only links and values. Now:
+
+- `{ op: 'state', property: <the type property>, objectNamed, newClass: true }` (`explainer.classOfName`): a class by that name, or a new one. A thing of that name with
+  nothing said of it leaves as a thing and is the class; one with facts of its own is refused by name. Without `newClass` a name that is no class is refused, as before.
+- A card's State a fact lists "is a" first and has it picked only where the world has no other kind of fact; its box then offers the classes. A card with no class has a + after "is a".
+  A name typed under Add a property that the world has already opens State a fact on it.
+- `fact-pop.js` (the small popup beside a list of facts) has it last in its list.
+- The graph's ring: onto something bare, "Jo is an accountant"; onto a class's circle it is stated at once; and where the world has no kind of link yet, a box for one in
+  the reader's own words.
+- The OWL file is headed with the world's name, and a picture's key (`world:<id>`) is no longer written as `rdfs:seeAlso` (`owl.mjs` `saidOfThisWorld`).
+
+Test: `testing/app/say-what-somebody-is.test.mjs` (44920-44922).

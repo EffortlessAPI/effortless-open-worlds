@@ -19189,6 +19189,9 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('add-fact-placeholder', 'who, or what value') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
+VALUES ('add-fact-class', 'what they are, like accountant') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
 VALUES ('link-plus-title', 'State one more: {wording} …') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
@@ -19313,6 +19316,9 @@ VALUES ('add-property-person', 'another person or place') ON CONFLICT (world_tex
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('add-property-button', 'Add property') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('add-property-there', '“{name}” is here already: say it under State a fact') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('add-property-done', '{name} is a property of the world now: every card can state it') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -19472,6 +19478,15 @@ VALUES ('case-nothing', 'Nothing.') ON CONFLICT (world_text_id) DO UPDATE SET te
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('link-menu-title', 'What is {s} to {o}?') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('link-is-title', '{o} becomes a kind of thing, for anybody here to be') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('link-words', 'Or in your own words: {s} … {o}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('link-words-like', 'like works with') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('link-change-title', '{sentence}: change it to') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;

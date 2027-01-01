@@ -43,6 +43,16 @@ function keepPlatformKinds(back, whole, ws) {
   return out;
 }
 
+// The file is about the world it was asked of: headed with that world's name (the platform's own title headed each of them), with the article the Town's model began
+// from as the source of a Town alone; and a picture brought from another world, or a built-in world's own, has no page on the web to see (Portraits.Page
+// `world:<id>` is this app's key for where it came from, never an address). Found in the file of a Hello World, 2027-01-01. say-what-somebody-is.test.mjs
+export function saidOfThisWorld(doc, ws) {
+  const name = ws.rows('Graphs')[0]?.Label, isTown = typeOfRows(ws) === 'Town';
+  const meta = doc.__meta__.data.filter((m) => m.MetaKey !== 'source_article' || isTown).map((m) => (m.MetaKey === 'title' && name ? { ...m, StringValue: name } : m));
+  const portraits = doc.Portraits?.data.map((p) => (String(p.Page ?? '').startsWith('world:') ? { ...p, Page: null } : p));
+  return { ...doc, __meta__: { ...doc.__meta__, data: meta }, ...(portraits ? { Portraits: { ...doc.Portraits, data: portraits } } : {}) };
+}
+
 export function createOwl({ ws, concepts, worldFacts }) {
   // Whether what this app concludes of a world is what its tables hold: a world past the step-by-step size, or one that brings a kind of fact of its own.
   // (a kind of link a world brought that the platform does not model has no candidate rows, so the stored rulebook's own engine concludes nothing of it
@@ -147,7 +157,7 @@ export function createOwl({ ws, concepts, worldFacts }) {
     turtle: (engine, { switched = false } = {}) => concepts.inTemp(async (dir) => {
       const out = path.join(dir, 'ontology.ttl');
       await ensurePythonPackages();   // the tool reads its own Turtle with rdflib, to give the file its version
-      const { doc } = withoutHidden((await live(engine)).doc, hiddenFromOwl(ws));
+      const doc = saidOfThisWorld(withoutHidden((await live(engine)).doc, hiddenFromOwl(ws)).doc, ws);
       if (switched) await concepts.platform('owl_reasoner.py', ['file', concepts.put(dir, 'ontology.json', doc), out], { packages: true });
       else await concepts.platform('ontology_owl.py', ['export', concepts.put(dir, 'ontology.json', doc), out], { packages: true });
       return fs.readFileSync(out, 'utf8');

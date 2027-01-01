@@ -1,4 +1,4 @@
-# Effortless Open Worlds, with a rulebook underneath
+# A Brake Job
 # Generated from the rulebook by rulebook-to-ontology.
 # Change the rulebook, not this file.
 
@@ -10,17 +10,15 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
 <https://effortlessapi.github.io/effortless-open-worlds/ns/process> a owl:Ontology ;
-    rdfs:label "Effortless Open Worlds, with a rulebook underneath" ;
+    rdfs:label "A Brake Job" ;
     rdfs:comment "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
-    dcterms:title "Effortless Open Worlds, with a rulebook underneath" ;
+    dcterms:title "A Brake Job" ;
     dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
-    dcterms:source <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/process/version/a42ce5e2b48d131d> ;
-    owl:versionInfo "a42ce5e2b48d131d" .
+    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/process/version/d4d714fbf120716e> ;
+    owl:versionInfo "d4d714fbf120716e" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
-dcterms:source a owl:AnnotationProperty .
 
 # Classes
 
@@ -70,7 +68,6 @@ process:DoneStep rdfs:comment "DoneStep is defined: a member is exactly somethin
 
 process:CarComesIn a owl:NamedIndividual ;
     rdfs:label "Car comes in" ;
-    rdfs:seeAlso <world:brake-job> ;
     process:leadsTo process:Inspect, process:OrderPads ;
     process:needsSkill process:Paperwork ;
     process:takesMinutes "10"^^xsd:integer ;
@@ -78,7 +75,6 @@ process:CarComesIn a owl:NamedIndividual ;
 
 process:Inspect a owl:NamedIndividual ;
     rdfs:label "Inspect" ;
-    rdfs:seeAlso <world:brake-job> ;
     process:leadsTo process:ReplacePads ;
     process:needsSkill process:Diagnosis, process:Mechanics ;
     process:takesMinutes "20"^^xsd:integer ;
@@ -86,43 +82,35 @@ process:Inspect a owl:NamedIndividual ;
 
 process:OrderPads a owl:NamedIndividual ;
     rdfs:label "Order pads" ;
-    rdfs:seeAlso <world:brake-job> ;
     process:leadsTo process:ReplacePads ;
     process:needsSkill process:Paperwork ;
     process:takesMinutes "15"^^xsd:integer .
 
 process:ReplacePads a owl:NamedIndividual ;
     rdfs:label "Replace pads" ;
-    rdfs:seeAlso <world:brake-job> ;
     process:leadsTo process:TestDrive ;
     process:needsSkill process:Mechanics ;
     process:takesMinutes "60"^^xsd:integer .
 
 process:TestDrive a owl:NamedIndividual ;
     rdfs:label "Test drive" ;
-    rdfs:seeAlso <world:brake-job> ;
     process:leadsTo process:Invoice ;
     process:needsSkill process:Driving, process:Diagnosis ;
     process:takesMinutes "15"^^xsd:integer .
 
 process:Invoice a owl:NamedIndividual ;
     rdfs:label "Invoice" ;
-    rdfs:seeAlso <world:brake-job> ;
     process:needsSkill process:Paperwork ;
     process:takesMinutes "10"^^xsd:integer .
 
 process:Diagnosis a owl:NamedIndividual ;
-    rdfs:label "Diagnosis" ;
-    rdfs:seeAlso <world:brake-job> .
+    rdfs:label "Diagnosis" .
 
 process:Mechanics a owl:NamedIndividual ;
-    rdfs:label "Mechanics" ;
-    rdfs:seeAlso <world:brake-job> .
+    rdfs:label "Mechanics" .
 
 process:Driving a owl:NamedIndividual ;
-    rdfs:label "Driving" ;
-    rdfs:seeAlso <world:brake-job> .
+    rdfs:label "Driving" .
 
 process:Paperwork a owl:NamedIndividual ;
-    rdfs:label "Paperwork" ;
-    rdfs:seeAlso <world:brake-job> .
+    rdfs:label "Paperwork" .

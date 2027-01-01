@@ -1,4 +1,4 @@
-# Effortless Open Worlds, with a rulebook underneath
+# Hello World
 # Generated from the rulebook by rulebook-to-ontology.
 # Change the rulebook, not this file.
 
@@ -10,17 +10,15 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
 <https://effortlessapi.github.io/effortless-open-worlds/ns/world> a owl:Ontology ;
-    rdfs:label "Effortless Open Worlds, with a rulebook underneath" ;
+    rdfs:label "Hello World" ;
     rdfs:comment "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
-    dcterms:title "Effortless Open Worlds, with a rulebook underneath" ;
+    dcterms:title "Hello World" ;
     dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
-    dcterms:source <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/world/version/582c5ae41932d6ce> ;
-    owl:versionInfo "582c5ae41932d6ce" .
+    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/world/version/12807859edcae264> ;
+    owl:versionInfo "12807859edcae264" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
-dcterms:source a owl:AnnotationProperty .
 
 # Classes
 

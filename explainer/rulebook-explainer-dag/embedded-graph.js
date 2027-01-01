@@ -6976,6 +6976,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       { "WorldTextId": "name-label", "Text": "Name", "Name": "name-label" },
       { "WorldTextId": "add-fact-what", "Text": "What to state", "Name": "add-fact-what" },
       { "WorldTextId": "add-fact-placeholder", "Text": "who, or what value", "Name": "add-fact-placeholder" },
+      { "WorldTextId": "add-fact-class", "Text": "what they are, like accountant", "Name": "add-fact-class" },
       { "WorldTextId": "link-plus-title", "Text": "State one more: {wording} …", "Name": "link-plus-title" },
       { "WorldTextId": "fact-pop-title", "Text": "State a fact", "Name": "fact-pop-title" },
       { "WorldTextId": "notes-unknown", "Text": "Not known yet", "Name": "notes-unknown" },
@@ -7018,6 +7019,7 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       { "WorldTextId": "add-property-yesno", "Text": "yes / no", "Name": "add-property-yesno" },
       { "WorldTextId": "add-property-person", "Text": "another person or place", "Name": "add-property-person" },
       { "WorldTextId": "add-property-button", "Text": "Add property", "Name": "add-property-button" },
+      { "WorldTextId": "add-property-there", "Text": "“{name}” is here already: say it under State a fact", "Name": "add-property-there" },
       { "WorldTextId": "add-property-done", "Text": "{name} is a property of the world now: every card can state it", "Name": "add-property-done" },
       { "WorldTextId": "add-property-home-chosen", "Text": "{name} is a property of {home} now: this one is stated to be several kinds of thing ({classes}), and the first of them is its home. Every card can state it", "Name": "add-property-home-chosen" },
       { "WorldTextId": "add-property-formula", "Text": "worked out by a formula", "Name": "add-property-formula" },
@@ -7071,6 +7073,9 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       { "WorldTextId": "onto-edit-hint", "Text": "To change what a table or a field means in the ontology, edit its row under The whole model.", "Name": "onto-edit-hint" },
       { "WorldTextId": "case-nothing", "Text": "Nothing.", "Name": "case-nothing" },
       { "WorldTextId": "link-menu-title", "Text": "What is {s} to {o}?", "Name": "link-menu-title" },
+      { "WorldTextId": "link-is-title", "Text": "{o} becomes a kind of thing, for anybody here to be", "Name": "link-is-title" },
+      { "WorldTextId": "link-words", "Text": "Or in your own words: {s} … {o}", "Name": "link-words" },
+      { "WorldTextId": "link-words-like", "Text": "like works with", "Name": "link-words-like" },
       { "WorldTextId": "link-change-title", "Text": "{sentence}: change it to", "Name": "link-change-title" },
       { "WorldTextId": "link-remove", "Text": "Remove this link", "Name": "link-remove" },
       { "WorldTextId": "link-cancel", "Text": "Cancel", "Name": "link-cancel" },
@@ -97237,4 +97242,4 @@ window.__EFFORTLESS_EXPLAINER__ = { rulebook: {
       "Worlds": "world"
     }
   }
-}, stamp: "0bc7d7c54caea822" };
+}, stamp: "8b6eb045cc3634ef" };

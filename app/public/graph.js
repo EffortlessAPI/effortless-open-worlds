@@ -1849,12 +1849,14 @@
   }
   // Beside a stop: the link about to be stated, an arrow from the edge of the one it starts at to the pointer; at
   // the edge of somebody else it ends on their edge, and they are the one it would name.
+  // (a ring drawn onto a class says they are one: the class a circle of the graph is, when somebody can be stated to be one; one the world works out is not)
+  const statedClass = (node) => { const id = node.slice('class:'.length); return G.classes.has(node) && kind('class').some((c) => c.ObjectClass === id) ? id : null; };
   function rubber(to) {
     let line = svg.querySelector('#rubber');
     for (const g of svg.querySelectorAll('.node.target')) g.classList.remove('target');
     if (!to) { if (line) line.remove(); return null; }
     if (!line) { line = document.createElementNS('http://www.w3.org/2000/svg', 'line'); line.id = 'rubber'; line.setAttribute('marker-end', 'url(#arrow-rubber)'); svg.appendChild(line); }
-    const onto = Object.keys(G.pos).find((other) => other !== drag.id && !G.classes.has(other) && Math.hypot(G.pos[other][0] - to[0], G.pos[other][1] - to[1]) <= G.radius[other] + 10);
+    const onto = Object.keys(G.pos).find((other) => other !== drag.id && (!G.classes.has(other) || statedClass(other)) && Math.hypot(G.pos[other][0] - to[0], G.pos[other][1] - to[1]) <= G.radius[other] + 10);
     const end = onto ? edgePoint(G.pos[onto], G.radius[onto] + 3, G.pos[drag.id]) : to;
     const start = edgePoint(G.pos[drag.id], G.radius[drag.id], end);
     for (const [k, v] of Object.entries({ x1: start[0], y1: start[1], x2: end[0], y2: end[1] })) line.setAttribute(k, v);
@@ -1933,6 +1935,8 @@
       const onto = rubber(svgPoint(e));
       rubber(null);
       drag = null;
+      const cls = onto && statedClass(onto);
+      if (cls) return V.isA.some((m) => m.stated && String(m.individual) === id && m.class === cls) ? null : edit([stateOp(id, typeProperty().PropertyId, cls)]);
       return onto ? linkMenu(id, onto, e) : (GRAPH ? offerJoin(id, e) : null);
     }
     drag = null;

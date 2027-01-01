@@ -66257,6 +66257,11 @@ effortless-open-worlds:add-fact-placeholder a owl:NamedIndividual , effortless-o
     effortless-open-worlds:worldTextId "add-fact-placeholder" ;
     effortless-open-worlds:text "who, or what value" .
 
+effortless-open-worlds:add-fact-class a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "add-fact-class" ;
+    effortless-open-worlds:worldTextId "add-fact-class" ;
+    effortless-open-worlds:text "what they are, like accountant" .
+
 effortless-open-worlds:link-plus-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "link-plus-title" ;
     effortless-open-worlds:worldTextId "link-plus-title" ;
@@ -66466,6 +66471,11 @@ effortless-open-worlds:add-property-button a owl:NamedIndividual , effortless-op
     erb:key "add-property-button" ;
     effortless-open-worlds:worldTextId "add-property-button" ;
     effortless-open-worlds:text "Add property" .
+
+effortless-open-worlds:add-property-there a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "add-property-there" ;
+    effortless-open-worlds:worldTextId "add-property-there" ;
+    effortless-open-worlds:text "“{name}” is here already: say it under State a fact" .
 
 effortless-open-worlds:add-property-done a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "add-property-done" ;
@@ -66731,6 +66741,21 @@ effortless-open-worlds:link-menu-title a owl:NamedIndividual , effortless-open-w
     erb:key "link-menu-title" ;
     effortless-open-worlds:worldTextId "link-menu-title" ;
     effortless-open-worlds:text "What is {s} to {o}?" .
+
+effortless-open-worlds:link-is-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "link-is-title" ;
+    effortless-open-worlds:worldTextId "link-is-title" ;
+    effortless-open-worlds:text "{o} becomes a kind of thing, for anybody here to be" .
+
+effortless-open-worlds:link-words a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "link-words" ;
+    effortless-open-worlds:worldTextId "link-words" ;
+    effortless-open-worlds:text "Or in your own words: {s} … {o}" .
+
+effortless-open-worlds:link-words-like a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
+    erb:key "link-words-like" ;
+    effortless-open-worlds:worldTextId "link-words-like" ;
+    effortless-open-worlds:text "like works with" .
 
 effortless-open-worlds:link-change-title a owl:NamedIndividual , effortless-open-worlds:WorldTexts ;
     erb:key "link-change-title" ;

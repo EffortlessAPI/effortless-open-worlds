@@ -51,9 +51,13 @@ test('the world takes in what somebody is said to be: a class it has, a new one,
       assert.deepEqual([are(on, 'accountant'), on.error ?? null], [['Jo', 'Sam'], null], engine);
     }
     // and the ontology's own file says it: a class, and Jo is one ("is a" is OWL's own word for it, never a property of the world)
-    const owl = await fetch('http://127.0.0.1:44920/api/owl').then((r) => r.text());
+    await change(app, { op: 'portrait', id: 'Jo', portrait: 'Ada' });
+    const owl = await fetch('http://127.0.0.1:44920/api/owl/ontology.ttl').then((r) => r.text());
     assert.match(owl, /world:accountant a owl:Class/);
-    assert.match(owl, /world:Jo a owl:NamedIndividual ?, ?world:accountant|world:Jo a world:accountant/);
+    assert.match(owl, /world:Jo a owl:NamedIndividual ?, ?world:accountant/);
+    // (the file he pasted was headed with the platform's title and a source that is a town's, and said of Jo, by the picture Jo wore, seeAlso <world:hack-q>)
+    assert.match(owl, /rdfs:label "Hello World"/);
+    assert.doesNotMatch(owl, /seeAlso <world:|dcterms:source <|rulebook underneath/);
   } finally { app.stop(); }
 });
 
@@ -110,6 +114,13 @@ test('the ring drawn to something nothing is said of offers "Jo is an accountant
     await page.run('(() => { document.querySelector("#link-menu [data-link-is]").click(); return 1; })()');
     const t = await worldSays(app, (w) => are(w, 'accountant').includes('Jo'), 'Jo is an accountant');
     assert.deepEqual(everybody(t), ['Jo', 'Sam'], 'the thing is the class now');
+    // The next one: the ring drawn onto the class's own circle says it, with no menu.
+    await page.until(`document.querySelector('[data-node="class:accountant"]')`, 'the class in the graph');
+    await new Promise((r) => setTimeout(r, 400));
+    const [x, y, r] = await page.run(`(() => { const b = document.querySelector('[data-link-from="Sam"]').getBoundingClientRect(); return [b.x + b.width / 2, b.y + b.height / 2, b.width / 2]; })()`);
+    const to = await page.run(centre('[data-node="class:accountant"] circle'));
+    await page.drag(x - r * 0.7, y - r * 0.7, to[0], to[1], { steps: 12 });
+    await worldSays(app, (w) => are(w, 'accountant').includes('Sam'), 'Sam is an accountant too');
     assert.deepEqual(await page.errors(), []);
   } finally { await page.close(); app.stop(); }
 });
