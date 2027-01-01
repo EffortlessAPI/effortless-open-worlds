@@ -57,7 +57,7 @@
       if (!text || busy) return;
       const who = subject ?? pop.querySelector('[data-fp="who"]').value;
       const k = chosen();
-      const op = k.is ? { op: 'state', subject: who, property: k.id, objectNamed: text, newClass: true } : k.link ? { op: 'state', subject: who, property: k.id, objectNamed: text } : { op: 'state', subject: who, property: k.id, value: text };
+      const op = k.is ? { op: 'state', subject: who, property: k.id, objectNamed: text } : k.link ? { op: 'state', subject: who, property: k.id, objectNamed: text } : { op: 'state', subject: who, property: k.id, value: text };
       busy = true;
       const done = await edit([op]).catch((e) => { const said = pop?.querySelector('.fp-said'); if (said) { said.hidden = false; said.textContent = e.message; } return false; });
       busy = false;

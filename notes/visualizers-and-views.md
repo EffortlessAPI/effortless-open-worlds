@@ -276,8 +276,9 @@ be able to go to a visualizer, and then be able to easily populate that visualiz
 The owner, in Hello World, with Jo and "accountant" added: the ring between them opened an empty menu, State a fact had an empty list, and "is a" typed under Add a
 property was refused ("There already is a property isA"). "Is a" is the property of kind `type`, and the pages offered only links and values. Now:
 
-- `{ op: 'state', property: <the type property>, objectNamed, newClass: true }` (`explainer.classOfName`): a class by that name, or a new one. A thing of that name with
-  nothing said of it leaves as a thing and is the class; one with facts of its own is refused by name. Without `newClass` a name that is no class is refused, as before.
+- `{ op: 'state', property: <the type property>, objectNamed }` (`explainer.classOfName`): a class by that name, or a new one. A thing of that name with
+  nothing said of it leaves as a thing and is the class; one with facts of its own is refused by name. (Until this date a name that was no class was refused:
+  "This should make it a class.")
 - A card's State a fact lists "is a" first and has it picked only where the world has no other kind of fact; its box then offers the classes. A card with no class has a + after "is a".
   A name typed under Add a property that the world has already opens State a fact on it.
 - `fact-pop.js` (the small popup beside a list of facts) has it last in its list.

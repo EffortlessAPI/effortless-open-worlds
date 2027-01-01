@@ -1,7 +1,7 @@
 name: The test machine
 description: >-
   Sets a runner up as README.md "Run it" and docs/building.md say: ports, Node 20, Python 3.12 and its packages, the project's
-  npm packages, the database, the hosted CLI's tool index. Used by tests.yml (every push) and nightly.yml (the slow tests).
+  npm packages, the database, the hosted CLI's tool index. Used by tests.yml (the quick tests) and nightly.yml (the slow tests).
   It needs the job to have checked the repository out, and to carry the Postgres service and its PGHOST / PGUSER (a composite
   action cannot hold a service).
 runs:

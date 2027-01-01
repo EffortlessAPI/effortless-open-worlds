@@ -12,6 +12,7 @@
 //   node testing/run-all.mjs --over 30            only files that took more than 30 s, and files in no record (the complement of --under: the nightly run)
 //   node testing/run-all.mjs --red                only files that were red in the last record
 //   node testing/run-all.mjs --unrecorded         only files that are in no record yet (a test written since the last recording)
+//   node testing/run-all.mjs --under 30 --shard 2/4   the second of four parts of them, for machines that run the parts at the same time (shard.mjs)
 //   node testing/run-all.mjs --record             also write testing/test-record.json (committed: what is green, and each file's time)
 //
 // A file is red when `node --test` exits non-zero, runs past its limit (TEST_LIMIT_SECONDS, 20 minutes unless said), or when all
@@ -22,6 +23,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { verdict } from './run-verdict.mjs';
+import { shard } from './shard.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.dirname(HERE);
@@ -32,7 +34,7 @@ const LIMIT = Number(process.env.TEST_LIMIT_SECONDS || 1200) * 1000;
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
 const valueOf = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
-const words = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--under' && args[i - 1] !== '--over');
+const words = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--under' && args[i - 1] !== '--over' && args[i - 1] !== '--shard');
 
 function testFiles(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -56,6 +58,7 @@ if (flag('--over')) {
 }
 if (flag('--red')) files = files.filter((f) => record.files[f] && !record.files[f].green);
 if (flag('--unrecorded')) files = files.filter((f) => !record.files[f]);
+if (flag('--shard')) files = shard(files, (f) => record.files[f]?.seconds, valueOf('--shard'));
 if (!files.length) { console.error('No test file matches.'); process.exit(1); }
 
 // The tests' own needs (CLAUDE.md): the python3 of /usr/local/bin has psycopg2, rdflib and owlrl; the effortless command is a .NET program.

@@ -220,12 +220,16 @@ async function changeWorld(req, ops) {
       return thing.ThingId;
     };
     if (!literal && op.object == null && op.objectNamed == null) throw new Error(`${prop.Label} is said of somebody or something in the world: send object`);
-    // (the object of is a is a class: one there is, by its id, or by its name when a reader typed it; never a newcomer. stateFact holds both ends.)
+    // (the object of is a is a class: one there is, by its id, or by its name when a reader typed it; a name the world has no class by is made one. Owner,
+    // 2027-01-01, of the refusal this was until then: "This should make it a class." say-what-somebody-is.test.mjs)
     const isClass = prop.PropertyKind === 'type';
-    // (newClass: what somebody is said to be is made a class when the world has none by that name, as the card's and the graph's "is a" ask; without it a
-    // name that is no class is refused. Owner, 2027-01-01: "imtrying to make jo an accountant". say-what-somebody-is.test.mjs)
-    const madeClass = () => { const c = explainer.classOfName(op.objectNamed, op.subject == null ? null : String(op.subject)); next.candidate = syncCandidates(ws, next.candidate).nextSortOrder; return c; };
-    const typed = () => { const c = explainer.classSaid(op.objectNamed) ?? (op.newClass === true ? madeClass() : null); if (!c) throw new Error(`"${String(op.objectNamed ?? '').trim()}" is not a class of this world: add the class first ({ op: 'class', label })`); return c.ThingId; };
+    const typed = () => {
+      const there = explainer.classSaid(op.objectNamed);
+      if (there) return there.ThingId;
+      const made = explainer.classOfName(op.objectNamed, op.subject == null ? null : String(op.subject));
+      next.candidate = syncCandidates(ws, next.candidate).nextSortOrder;
+      return made.ThingId;
+    };
     // (the subject may be said by its name too, subjectNamed: somebody in the world by that name, an earlier op of the same change included, as
     // when the Fair's drop makes a turn and says whose it is and on which ride in one change; never a newcomer)
     const subjectNamed = () => { const t = ws.rows('Things').find((x) => x.Label === String(op.subjectNamed ?? '').trim()); if (!t) throw new Error(`Nobody in the world is named "${op.subjectNamed}"`); return individual(t.ThingId); };

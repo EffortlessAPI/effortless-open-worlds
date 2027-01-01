@@ -154,13 +154,12 @@ test('what somebody is, is a class: a name that is no class is refused in words 
     assert.ok(world.isA.some((m) => m.individual === 'MrCarter' && m.class === 'Person' && m.concluded && !m.stated), 'and conclude that he is a Person, because a Mechanic is a kind of Person');
     // The pages' own way says the same: the object of "is a" is a class, of a link somebody in the world; a class is a change of its own.
     const edit = (...ops) => app.api('POST', '/api/world/edit', { ops });
-    await assert.rejects(() => edit({ op: 'state', subject: 'Dax', property: 'isA', objectNamed: 'Plumber' }), /Plumber.*not a class/s);
     await assert.rejects(() => edit({ op: 'state', subject: 'Dax', property: 'isA', object: 'Donny' }), /Donny.*not a class/s);
     await assert.rejects(() => edit({ op: 'state', subject: 'Dax', property: 'isParentOf', object: 'Mechanic' }), /Mechanic is a class/);
     await assert.rejects(() => edit({ op: 'class', label: 'Mechanic' }), /already/);
     await assert.rejects(() => edit({ op: 'class', label: 'Donny' }), /Donny/);
-    const after = (await edit({ op: 'class', label: 'Plumber' }, { op: 'state', subject: 'Dax', property: 'isA', object: 'Plumber' })).view;
-    assert.ok(after.classes.some((c) => c.id === 'Plumber' && c.carried === true) && after.isA.some((m) => m.individual === 'Dax' && m.class === 'Plumber' && m.stated), 'a class added from a page, and somebody stated to be one');
+    const after = (await edit({ op: 'state', subject: 'Dax', property: 'isA', objectNamed: 'Plumber' })).view;
+    assert.ok(after.classes.some((c) => c.id === 'Plumber' && c.carried === true) && after.isA.some((m) => m.individual === 'Dax' && m.class === 'Plumber' && m.stated), 'a name the world has no class by is made one from a page (owner, 2027-01-01: "This should make it a class."), and somebody stated to be one');
     assert.equal(after.classes.find((c) => c.id === 'Plumber').subClassOf, 'Person', 'a class that is said to be a kind of nothing is a kind of Person (the rulebook says which: __meta__ new-class-kind-of)');
     // A class there is already is CHANGED, not added again under another name (owner, 2026-12-19: "I want to make Library a subclass of
     // Building ... Why can't we do this?"): from a page, and by the conversation, whose add_class with a kind named does the same.

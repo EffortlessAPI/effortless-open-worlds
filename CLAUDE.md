@@ -72,11 +72,12 @@ seconds of a change on each of the three engines, and they agree cell for cell.
   what is green and how long each takes). A new test file is recorded when it is written (`--unrecorded --record`; `test-record.test.mjs`
   fails while one is in no record). A test of behaviour starts from the tests' own world (`worldHub()`, `startApp` in
   `testing/her-app/lib.mjs`), never from version 1; a temporary folder is `tempDir(prefix)`.
-- **The quick tests run on every push** and on a pull request into main (`.github/workflows/tests.yml`: `--under 30` on a clean Linux
-  runner, the run on the pull request's Checks tab, each file's log in its `test-logs` artifact). A wall-clock limit in a test is times
+- **No push starts the tests** (owner, 2027-01-01). They run when a pull request into main is opened and once a night, in parts on machines of their
+  own (`run-all.mjs --shard 2/4`): the quick ones by `.github/workflows/tests.yml` (`--under 30`, logs in its `test-logs-<part>` artifacts). Here, run
+  what covers the change, not the suite. A wall-clock limit in a test is times
   `SPEED_FACTOR` (1 here, 2 there); never raise a limit for this machine.
-- **The slow tests run every night** (`.github/workflows/nightly.yml`: `run-all.mjs --over 30`, the files the quick run leaves out, then
-  `session-tests/run_all.py`, with Docker's ROBOT image, Java and the global CLI; about an hour). A red there is a file to fix, never to skip.
+- **The slow ones** are `.github/workflows/nightly.yml` (`--over 30`, then `session-tests/run_all.py`, with Docker's ROBOT image, Java and the
+  global CLI). A red there is a file to fix, never to skip.
 - **On this machine you may always stop, build, test and start the app** (`./start.sh`, in the foreground, port 43210). An app a
   session starts has no chat (no `ANTHROPIC_API_KEY`: never read or set it): say so, and let the owner restart his own.
 - A published stage's database is production: nothing in it (schema, rows, restart) without the owner's yes. Publishing the site itself is approved

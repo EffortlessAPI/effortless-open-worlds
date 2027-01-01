@@ -2,15 +2,17 @@
 # These carry the project's central evidence (HermiT against the rulebook, the world's tables against owlrl and HermiT, the OWL / LinkML /
 # Excel round trips), and need what the quick run does not: Docker and the obolibrary/robot image, Java, owlready2 and the hosted CLI
 # installed globally. A red here is red for what the log says: nothing is skipped or filtered (docs/checks.md).
-# A scheduled workflow only runs from the default branch; the push trigger tries a change to this file at once.
+# A scheduled workflow is read from the default branch; `gh workflow run nightly.yml --ref <branch>` tries a change to this file.
 name: nightly
 
 on:
   schedule:
     - cron: '17 2 * * *'
   workflow_dispatch:
-  push:
-    paths: ['.github/workflows/nightly.yml', '.github/actions/setup/action.yml']
+  # (when it is opened, not again at each push to it: owner, 2027-01-01. testing/app/tests-run-with-a-pull-request.test.mjs)
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, ready_for_review]
 
 concurrency:
   group: nightly-${{ github.ref_name }}
@@ -19,7 +21,11 @@ concurrency:
 jobs:
   slow-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    timeout-minutes: 90
     services:
       # same as tests.yml (a service cannot be shared by a composite action)
       postgres:
@@ -38,7 +44,10 @@ jobs:
       PGUSER: postgres
       SPEED_FACTOR: 2   # as in tests.yml
     steps:
+      # (the night's run is of the line the work is on, which main has once its pull request is squashed)
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'schedule' && 'effortless-loops-talismans-towns' || '' }}
 
       # The machine as tests.yml has it (one composite action for both)
       - uses: ./.github/actions/setup
@@ -77,17 +86,17 @@ jobs:
           ls -la app/public/rulespeak/documentation.html app/public/world-docs/documentation.html
 
       - name: The slow tests (every file the quick run leaves out)
-        run: node testing/run-all.mjs --over 30
+        run: node testing/run-all.mjs --over 30 --shard ${{ matrix.shard }}/3
 
       - name: The session tests
-        if: always()
+        if: always() && matrix.shard == 1
         run: python3 session-tests/run_all.py
 
       - name: Logs of the test files
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: nightly-logs
+          name: nightly-logs-${{ matrix.shard }}
           path: |
             testing/.run-all/
             session-tests/*/results.json

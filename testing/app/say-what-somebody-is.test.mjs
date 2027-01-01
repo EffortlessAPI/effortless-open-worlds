@@ -1,7 +1,7 @@
 // Owner, 2027-01-01, in Hello World: "its saying that is a is aleady a thing. imtrying to make jo an accountant." He had added Jo and accountant, drawn the ring
 // from one to the other (an empty menu), found nothing to pick under State a fact (an empty list), and typed "is a" under Add a property ("There already is a
 // property isA"). What somebody is can now be said in each of those places: "is a" is a kind of fact a card states, in words, and the class it names is made
-// when the world has none by that name ({ op: 'state', property: isA, objectNamed, newClass: true }). Something added to the world by that name, with nothing
+// when the world has none by that name ({ op: 'state', property: isA, objectNamed }). Something added to the world by that name, with nothing
 // said of it, is what was meant: it becomes the class.
 // Run: node --test testing/app/say-what-somebody-is.test.mjs        (ports 44920-44922)
 import test from 'node:test';
@@ -22,7 +22,7 @@ const scratchHub = () => {
   return hubPath;
 };
 const classesOf = (t) => t.classes.map((c) => c.label).sort();
-const isA = (who, what, extra = {}) => ({ op: 'state', subject: who, property: 'isA', objectNamed: what, newClass: true, ...extra });
+const isA = (who, what) => ({ op: 'state', subject: who, property: 'isA', objectNamed: what });
 const centre = (sel) => `(() => { const r = document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()`;
 const FORM = (id) => `#person-pop .person[data-id="${id}"] form[data-add]`;
 const ENTER = (sel) => `(() => { document.querySelector(${JSON.stringify(sel)}).requestSubmit(); return 1; })()`;
@@ -31,8 +31,6 @@ test('the world takes in what somebody is said to be: a class it has, a new one,
   const app = await startApp({ port: 44920, env: { RULEBOOK_PATH: scratchHub() } });
   try {
     await change(app, { op: 'join', label: 'Jo' }, { op: 'join', label: 'accountant' }, { op: 'join', label: 'Sam' });
-    // (a page that does not ask for a new class is refused as before)
-    await assert.rejects(change(app, { op: 'state', subject: 'Jo', property: 'isA', objectNamed: 'plumber' }), /not a class/);
     await change(app, isA('Jo', 'Accountant'));
     let t = await worldOf(app);
     assert.deepEqual([everybody(t), classesOf(t), are(t, 'accountant')], [['Jo', 'Sam'], ['accountant'], ['Jo']], 'the thing named accountant is the class now, spelled as it was added');

@@ -108,7 +108,7 @@
   const stateOp = (subject, property, object) => ({ op: 'state', subject, property, object });
   const unstateOp = (subject, property, object) => ({ op: 'unstate', subject, property, object });
   const saidOps = new Map();          // the change that takes back each line of What is stated (its trash can), by the line's key
-  const isOp = (subject, words) => ({ op: 'state', subject, property: typeProperty().PropertyId, objectNamed: words, newClass: true });     // (what somebody is, in words)
+  const isOp = (subject, words) => ({ op: 'state', subject, property: typeProperty().PropertyId, objectNamed: words });     // (what somebody is, in words)
   const setWorld = (values) => ({ op: 'set', values });
 
   // An answer of the world that is older than the one drawn (it was asked before a change, and came back after the answer that followed it) is not drawn:
@@ -309,7 +309,7 @@
   const definitions = () => V.properties.map((r) => ({ id: r.PropertyId, label: r.Label, on: r.IsOutOfOntology !== true, sort: Number(r.SortOrder) || 0, group: r.IsCarried === true ? CARRIED : r.PickGroup ?? null, carried: r.IsCarried === true, kind: r.PropertyKind }));
   const isDefined = (property) => definitions().find((d) => d.id === property)?.on !== false;
   const linkKinds = () => kind('link').filter((p) => isDefined(p.Property));
-  // What somebody is ("is a") is stated like any other fact: what is typed is a class the world has, or a new one it gets (op newClass).
+  // What somebody is ("is a") is stated like any other fact: what is typed is a class the world has, or a new one it gets.
   const isKind = () => { const p = typeProperty(); return { FactPatternId: p.PropertyId, Kind: 'is', Property: p.PropertyId, Wording: p.Label }; };
   const patternById = (id) => [...kind('link'), ...kind('value'), isKind()].find((p) => p.FactPatternId === id);
   // The kinds of link the world can have but does not yet (the property is out of its ontology in this version).
