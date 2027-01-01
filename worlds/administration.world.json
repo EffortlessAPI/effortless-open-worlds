@@ -273,8 +273,8 @@
     },
     {
       "id": "Street",
-      "label": "Street",
-      "name": "Street",
+      "label": "School",
+      "name": "School",
       "portrait": {
         "emoji": "🛤️"
       }
