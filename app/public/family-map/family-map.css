@@ -94,7 +94,7 @@ body.lineage-on #layer-link-words text { display: none; }
 .link-menu button.cancel { color: var(--quiet); font-size: 12px; }
 
 /* Who is picked, their ancestors and the year the oldest of them was born: a line under the map. */
-.lineage { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--line); max-width: 120ch; }
+.lineage { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--line); white-space: nowrap; overflow-x: auto; scrollbar-width: thin; }      /* (one line, whoever is picked: the picture over it keeps its size) */
 .lineage b { color: #6b3d14; }
 .lineage .chip { display: inline-block; margin: 0 2px; padding: 0 7px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: #fff; background: #c98a06; }
 .lineage .oldest { display: inline-block; padding: 0 9px; border-radius: 999px; background: #0d7d6c; color: #fff; font-weight: 900; }

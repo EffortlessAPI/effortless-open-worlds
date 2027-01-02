@@ -164,7 +164,7 @@
     if (!f) throw new Error(`There is no rulebook file for the form ${JSON.stringify(form)}`);
     const src = live ? f.live : f.file;
     document.body.classList.toggle('concepts', form === 'concept');
-    document.title = $('heading').textContent = T(`jsonfile-heading-${form}${live ? '-live' : ''}`);
+    H.title($('heading').textContent = T(`jsonfile-heading-${form}${live ? '-live' : ''}`));
     const other = new URLSearchParams(location.search);
     if (live) other.set('saved', ''); else other.delete('saved');
     $('other').href = `${location.pathname}?${other.toString().replace(/saved=(&|$)/, 'saved$1')}`;

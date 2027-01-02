@@ -27,8 +27,9 @@ test('the file is read with its type, and a type that is no type is refused', ()
   // the HermiT validator, its six widgets and the story that uses them (Points of view: any world, seen from one thing; 2026-12-24): 104; then the Step schedule (the Workflow's widget for the times the world concludes of each step; 2026-12-24): 105; then the world type Garages (2026-12-25, the garage worlds' own namespace): 106;
   // then the world type Pizza, the Pizzeria, its eleven widgets and the story that uses them (2026-12-25): 120; then the Class tree and its two widgets (any world's classes as their tree): 123;
   // then four more widgets of the Pizzeria (the rope crust, the guests at the table, the promised time, the oven's room; 2026-12-26): 127
-  // The Help desk, Mentor queue and Hackathon support story bring the count to 130; then the Orders board and its widget OrderStages (the pizza's stages, 2026-12-28): 132.
-  assert.equal(file.individuals.length, 132);
+  // The Help desk, Mentor queue and Hackathon support story bring the count to 130; then the Orders board and its widget OrderStages (the pizza's stages, 2026-12-28): 132; then World, the type of a world started from scratch (2026-12-31): 133; then Tables, the widget of a restaurant's tables: 134; then Railways, the type of a railroad's world, and the four widgets that draw its engines, bridges, signals and who is on board (2027-01-01): 139.
+  // The railway's Control room (2027-01-01): 140. The Handbook (2027-01-01): 141. The four groups the view picker files the visualizers under (ViewGroup, 2027-01-01): 145.
+  assert.equal(file.individuals.length, 145);
   assert.throws(() => readWorldFile({ ...file, type: 'Planet' }), /type is "Planet"/);
   assert.equal(readWorldFile({ ...file, type: undefined }).type, undefined, 'a file that says no type is a Town');
 });
@@ -62,6 +63,6 @@ test('laid into an app, the catalog says what it states and the rules conclude t
     assert.deepEqual(value('Dwelling', 'supportsTerm'), [NS + 'Student', NS + 'House', NS + 'livesAt', NS + 'hasHome', NS + 'houseNumber', NS + 'onStreet', NS + 'keepsHouseAt', NS + 'spouseHome', NS + 'parentHome', NS + 'isParentOf', NS + 'isSpouseOf'].sort());
     // A defined class, closed world: the one widget no story uses (the street's hover on links is drawn by every story's lines, and by none of them as a part)
     assert.deepEqual(world.isA.filter((m) => m.class === 'UnusedWidget').map((m) => m.individual), ['LinksOnHover']);
-    assert.equal(world.individuals.length, 132);
+    assert.equal(world.individuals.length, 145);
   } finally { app.stop(); }
 });

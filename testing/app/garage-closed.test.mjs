@@ -27,8 +27,10 @@ test('every built-in world that says nothing of school has school out of its ont
     if (given.random) continue;                                                     // (drawn by chance: what it holds is decided when it is drawn)
     if ((given.facts || []).some((f) => f[1] === 'attends')) continue;              // a world with a school keeps it
     const rows = worldRows(file(name), hub);
-    for (const k of SCHOOL_KINDS) assert.equal(rows.Properties.find((p) => p.PropertyId === k).IsOutOfOntology, true, `${name}: ${k} is out of its ontology`);
-    for (const s of SCHOOL_CLASSES) assert.equal(rows.Graphs[0][s], false, `${name}: ${s} is off`);
+    // (a world of a type that is no Town has no school to switch out: the kinds are not in its rows at all, lib/taxonomy.mjs)
+    for (const k of SCHOOL_KINDS) { const kind = rows.Properties.find((p) => p.PropertyId === k); assert.ok(!kind || kind.IsOutOfOntology === true, `${name}: ${k} is out of its ontology`); }
+    // (the switch of a class the world works out is read where the world has the class: a pizzeria has no Big school to switch)
+    if (rows.ClassDefinitions.some((d) => d.ClassDefinitionId === 'BigSchool')) for (const s of SCHOOL_CLASSES) assert.equal(rows.Graphs[0][s], false, `${name}: ${s} is off`);
     // and no platform kind it never uses is in its ontology (its own kinds and what it states are)
     const stated = new Set((given.facts || []).map((f) => f[1]));
     for (const p of rows.Properties.filter((x) => x.IsCarried !== true && x.PropertyId !== 'isA' && x.IsOutOfOntology !== true)) {

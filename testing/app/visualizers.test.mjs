@@ -20,11 +20,11 @@ test('the default world: Street and Board can show it, each with its page, hosti
   try {
     const { type, visualizers } = await app.api('GET', '/api/visualizers');
     assert.equal(type, 'Town');
-    assert.deepEqual(visualizers.map((v) => v.id), ['Street', 'Board', 'Garage', 'Workflow', 'Fair', 'Railway', 'Kitchen', 'Deliveries', 'Manager', 'FamilyTree', 'FamilyMap', ...FORMS, 'Discuss', 'TownHall', 'Validator', 'ClassTree', 'HelpDesk'], 'the Street first, then the catalog\'s order; the hosted app shows no type of world, so it is suggested for none');
+    assert.deepEqual(visualizers.map((v) => v.id), ['Street', 'Board', 'Garage', 'Workflow', 'Fair', 'Railway', 'Kitchen', 'Deliveries', 'Manager', 'FamilyTree', 'FamilyMap', ...FORMS, 'Handbook', 'Discuss', 'TownHall', 'Validator', 'ClassTree', 'HelpDesk'], 'the Street first, then the catalog\'s order; the hosted app shows no type of world, so it is suggested for none');
     const by = Object.fromEntries(visualizers.map((v) => [v.id, v]));
     assert.deepEqual([by.Street.page, by.Street.hosting, by.Street.canShow], ['/street/', 'in-page', true]);
     assert.deepEqual([by.Board.page, by.Board.hosting, by.Board.canShow], ['/board/', 'in-page', true]);
-    assert.deepEqual(by.Board.shows, ['Town', 'Garages', 'Administration', 'Process', 'Pizza']);
+    assert.deepEqual(by.Board.shows, ['Town', 'Garages', 'Administration', 'Process', 'Pizza', 'Railways', 'World']);
     assert.ok(by.Street.implements.includes('Dwelling') && by.Board.implements.includes('BoxesAndArrows'));
   } finally { app.stop(); }
 });
@@ -40,8 +40,8 @@ test('the line has a tab for each view: the Board is one + away, its tab shows t
     assert.equal(await page.run(`document.querySelector('#steps .step.here').dataset.view`), 'Street', 'the first is shown');
     assert.match(await page.run(`document.getElementById('stop-editor').src`), /\/street\//);
     await page.run(`document.querySelector('#steps .line-add').click()`);
-    await page.until(`document.querySelector('.line-pop [data-add=Board]')`, 'the + offers the Board');
-    await page.run(`document.querySelector('.line-pop [data-add=Board]').click()`);
+    await page.until(`document.querySelector('#view-pick [data-view-pick=Board]')`, 'the + offers the Board');
+    await page.run(`document.querySelector('#view-pick [data-view-pick=Board]').click()`);
     await page.until(left('d.querySelectorAll(".box").length > 0'), 'the board in the left frame');
     assert.match(await page.run(`document.getElementById('stop-editor').src`), /\/board\//);
     assert.match(await page.run(left('d.getElementById("world-type").textContent')), /a world of type Town$/);
@@ -67,7 +67,7 @@ test('a world of type Administration is shown only by the visualizers that show 
   try {
     const { type, visualizers } = await app.api('GET', '/api/visualizers');
     assert.equal(type, 'Administration');
-    assert.deepEqual(visualizers.map((v) => v.id), ['Board', ...FORMS, 'Discuss', 'Validator', 'ClassTree'], 'of the pictures, only the board shows an Administration world; the street does not (the HermiT validator and the Class tree, which name no class and no property, show every type)');
+    assert.deepEqual(visualizers.map((v) => v.id), ['Board', ...FORMS, 'Handbook', 'Discuss', 'Validator', 'ClassTree'], 'of the pictures, only the board shows an Administration world; the street does not (the HermiT validator, the Class tree and the Handbook, which name no class and no property, show every type)');
     const views = await app.api('GET', '/api/views');
     assert.deepEqual([views.named, views.views.map((v) => v.id)], [true, ['Board', 'Graph', 'OntologyEditor', 'RulebookEditor', 'Docs']], 'The Platform names its views: the Board, the Graph, the Ontology, the Rulebook editor and Docs');
   } finally { app.stop(); }

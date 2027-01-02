@@ -94,9 +94,6 @@ html.in-frame body { padding: 0; background: #fff; }
 html.in-frame header { padding: 4px 12px; }
 html.in-frame header h1, html.in-frame .lede { display: none; }
 html.in-frame #railway { border: 0; border-radius: 0; }
-/* In a stop's frame the picture is never taller than the frame (owner, 2026-12-22: the picture given the whole page, for most of a film): sized by its width it ran
-   past the frame's foot on a wide screen, cutting off the trains' tags and the depot. Capped, the drawing keeps its proportions in the middle of the sky's colour. */
-html.in-frame #railway { max-height: calc(100vh - 12px); }    /* (less the frame's header band, 8 px with nothing to say) */
 html.in-frame .railway-carried { right: 54px; }
 html.in-frame #message:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { .ripple, .sun, .pick-ring, .train.stuck, .graze { animation: none !important; } }
@@ -119,3 +116,32 @@ html.in-frame #message:empty { display: none; }
 .track[data-closed="yes"] .rail { stroke: #9aa3ad; }
 .track[data-closed="yes"] .rail-shine { display: none; }
 .out-of-service text { font: 800 11px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; letter-spacing: 1px; }
+/* A bridge the world names (railway.js drawGirder): its name, and the sign that says what it takes. */
+.bridge.iron, .bridge-signs { cursor: pointer; }
+.bridge-name rect { fill: #24313d; stroke: #0f1820; stroke-width: 1; }
+.bridge-name text { font: 800 11.5px Figtree, system-ui, sans-serif; fill: #f2ead6; text-anchor: middle; letter-spacing: 0.3px; }
+.bridge-takes text { font: 900 12.5px Figtree, system-ui, sans-serif; fill: #1c2430; text-anchor: middle; }
+/* The signal where a train waits: the light that is on is the world's answer. */
+.signal { cursor: pointer; }
+.signal .light { stroke: #0a0f14; stroke-width: 1; transition: fill 0.35s; }
+.signal .light.red { fill: #4b1d1b; }
+.signal .light.green { fill: #17402a; }
+.signal.stop .light.red { fill: #ff4a3a; filter: url(#rw-glow); }
+.signal.go .light.green { fill: #3ddc7f; filter: url(#rw-glow); }
+.signal:hover rect { stroke: var(--lit); }
+/* A train that must not go: a red light under it, its tag red; the ring as the world's answer turns. */
+.train-halo { pointer-events: none; }
+.train-halo .under { fill: none; stroke: #ff4a3a; stroke-width: 34; stroke-linecap: round; opacity: 0.34; animation: warn 1.8s ease-in-out infinite; }
+@keyframes warn { 50% { opacity: 0.16; } }
+.train-halo .ring { fill: none; stroke: #27ae60; stroke-width: 7; }
+.train-halo.red .ring { stroke: #e0392b; }
+.train-tag.barred .tag-box { fill: #9b231a; stroke: #f08a7c; stroke-width: 1.2; }
+.train-tag.barred .tag-tip { fill: #9b231a; }
+.train-tag.barred .tag-where { fill: #ffe1db; font-weight: 800; }
+.train-tag.held .tag-box { fill: #7a4a06; stroke: #f2c06b; stroke-width: 1.2; }
+.train-tag.held .tag-tip { fill: #7a4a06; }
+.train-tag.held .tag-where { fill: #ffe7bd; font-weight: 800; }
+.train.drop .engine { filter: drop-shadow(0 0 5px #4b32c3); }
+@media (prefers-reduced-motion: reduce) { .train-halo .under { animation: none; } }
+/* The night over the land, and over nothing a person presses (railway.js paintSky). */
+#layer-night { pointer-events: none; mix-blend-mode: multiply; }

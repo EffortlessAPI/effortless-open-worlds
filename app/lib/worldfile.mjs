@@ -20,6 +20,7 @@ import { layWorldInto, worldTables } from './layworld.mjs';
 import { portraitImage, portraitSpec } from './portraits.mjs';
 import { inWorld, modelOfRows } from './world-kinds.mjs';
 import { upgradedFile } from './upgrades.mjs';
+import { taxonomyOf, taxonomyIds, TYPE_OF_BEFORE } from './taxonomy.mjs';
 
 export const FORMAT = 'effortless-world/1';
 const ID = /^[A-Za-z][A-Za-z0-9]*$/, WORLD_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -29,7 +30,8 @@ const fromXsd = Object.fromEntries(Object.entries(XSD).map(([k, v]) => [v, k]));
 // world's name and file: every other stored field of it is a setting a world may say.
 const NOT_SETTINGS = ['Label', 'WorldId', 'WorldDescription', 'WorldSource', 'WorldType', 'LiteralQuote', 'LiteralTypeMarker', 'BuiltInSourceText', 'UserSourceText', 'NoConclusionsText', 'Rounds'];
 // The types of world (the rulebook's __meta__ type-namespaces gives each its namespace, and the catalog states each a WorldType: namespaces.test.mjs holds the three level).
-export const WORLD_TYPES = ['Town', 'Administration', 'Process', 'Garages', 'Pizza'];
+// World is a world started from scratch: of no domain, standing on no taxonomy but its own terms (2026-12-31).
+export const WORLD_TYPES = ['Town', 'Administration', 'Process', 'Garages', 'Pizza', 'Railways', 'World'];
 const KNOWN = ['format', 'type', 'id', 'name', 'description', 'source', 'classes', 'properties', 'axioms', 'definitions', 'individuals', 'portraits', 'facts', 'closed', 'rules', 'uses', 'settings', 'questions', 'random', 'views', 'picture', 'groups', 'growsInto'];
 
 const fail = (what) => { throw new Error(`The world file ${what}`); };
@@ -47,7 +49,7 @@ export function readWorldFile(given) {
   file = upgradedFile(file);
   const extra = Object.keys(file).filter((k) => !KNOWN.includes(k));
   if (extra.length) fail(`has ${extra.map((k) => JSON.stringify(k)).join(', ')}, which a world file does not have (it has ${KNOWN.join(', ')})`);
-  if (file.type !== undefined && !WORLD_TYPES.includes(file.type)) fail(`says its type is ${JSON.stringify(file.type)}: a world is of type ${WORLD_TYPES.slice(0, -1).join(', ')} or ${WORLD_TYPES.at(-1)} (none says World)`);
+  if (file.type !== undefined && !WORLD_TYPES.includes(file.type)) fail(`says its type is ${JSON.stringify(file.type)}: a world is of type ${WORLD_TYPES.slice(0, -1).join(', ')} or ${WORLD_TYPES.at(-1)}`);
   if (!WORLD_ID.test(String(file.id ?? ''))) fail(`needs an "id" of lower case words joined by hyphens, not ${JSON.stringify(file.id)}`);
   if (typeof file.name !== 'string' || !file.name.trim()) fail('needs a "name"');
   const seen = new Set();
@@ -136,16 +138,24 @@ export function drawWorld(file, random = Math.random) {
 }
 
 // The file, laid over this build's rulebook file (hubPath): a whole version's rows { Table: rows }.
+export const AXIOM_KINDS = ['inverse', 'subproperty', 'chain', 'disjoint'];
+// The id an axiom has, by what it says ({ kind, property, first }): the ontology form's own (any other is refused when the world's tables are written).
+export const axiomId = (a) => (['inverse', 'chain'].includes(a.kind) ? `${a.kind}:${a.property}` : `${a.kind}:${a.property}~${a.first}`);
 export function worldRows(given, hubPath, { random = Math.random } = {}) {
   const file = drawWorld(readWorldFile(given), random);
   const ws = new Workspace(hubPath);
   const worldRow = ws.rows('Graphs')[0], graph = worldRow.GraphId;
   const their = { classes: list(file.classes), properties: list(file.properties), individuals: list(file.individuals) };
-  if (!their.individuals.length) fail('has nobody and nothing in it: a world has at least one individual');
+  // (a world may have nobody in it yet: one started from scratch begins so, 2026-12-31)
 
-  // The platform's own classes and kinds of fact are this build's rows that no world brought.
-  const platformClasses = ws.rows('Things').filter((t) => t.Kind === 'class' && t.IsCarried !== true);
-  const platformProperties = ws.rows('Properties').filter((p) => p.IsCarried !== true);
+  // What the world stands on before it says a word: the taxonomy of its type (lib/taxonomy.mjs: a town's people, schools and homes; nothing but the kind of
+  // fact that states a class for a pizzeria, a process or a world started from scratch). "The platform's" below is that: the type's, never another type's.
+  const taxonomy = taxonomyOf(file.type ?? TYPE_OF_BEFORE);
+  const rowOf = (name, row) => Object.fromEntries(ws.table(name).stored.map((f) => [f, row[f] ?? null]));
+  const platformClasses = taxonomy.Things.map((t) => rowOf('Things', t));
+  const platformProperties = taxonomy.Properties.map((p) => rowOf('Properties', p));
+  const platformAxioms = taxonomy.PropertyAxioms.map((a) => rowOf('PropertyAxioms', a));
+  const platformDefinitions = ws.tables.ClassDefinitions ? taxonomy.ClassDefinitions.map((d) => rowOf('ClassDefinitions', d)) : [];
   for (const c of their.classes) if (platformClasses.some((t) => t.ThingId === c.id)) fail(`brings the class ${c.id}, which the platform has: say only the classes it does not have`);
   for (const p of their.properties) if (platformProperties.some((x) => x.PropertyId === p.id)) fail(`brings the property ${p.id}, which the platform has: say only the kinds of fact it does not have`);
   const classIds = new Set([...platformClasses.map((t) => t.ThingId), ...their.classes.map((c) => c.id)]);
@@ -166,8 +176,9 @@ export function worldRows(given, hubPath, { random = Math.random } = {}) {
 
   const world = {};
   const people = new Set(their.individuals.map((i) => i.id));
-  const pictured = [...their.individuals.filter((i) => i.portrait), ...list(file.portraits)];
-  world.Portraits = pictured.map((p, i) => portraitRow(p, file.id, i + 1));
+  const pictured = [...their.individuals.filter((i) => i.portrait), ...list(file.portraits)], classPictures = their.classes.filter((c) => c.portrait);
+  // (a class of the world's own may wear a picture too, as an individual does: a portrait by the class's id)
+  world.Portraits = [...pictured, ...classPictures].map((p, i) => portraitRow(p, file.id, i + 1));
   // A name typed where a person is added finds their picture (PortraitAliases): the label and the full name, in lower case.
   const aliases = new Map();
   for (const p of pictured) for (const words of [p.label, p.name, p.id]) if (words && !aliases.has(String(words).toLowerCase())) aliases.set(String(words).toLowerCase(), p.id);
@@ -183,8 +194,8 @@ export function worldRows(given, hubPath, { random = Math.random } = {}) {
     properties: [...platformProperties.map((p) => ({ id: p.PropertyId, kind: p.PropertyKind, group: p.PickGroup ?? null, domain: p.DomainClass ?? null, range: p.RangeClass ?? null, formula: p.ValueFormula ?? null, platform: true })),
       ...their.properties.map((p) => ({ id: p.id, kind: p.kind === 'link' ? 'object' : 'datatype', group: null, domain: p.domain ?? null, range: p.range ?? null, formula: p.formula ?? null, platform: false }))],
     classes: [...platformClasses.map((t) => ({ id: t.ThingId, subClassOf: t.SubClassOf ?? null, platform: true })), ...their.classes.map((c) => ({ id: c.id, subClassOf: c.subClassOf ?? null, platform: false }))],
-    axioms: [...ws.rows('PropertyAxioms').filter((x) => x.IsCarried !== true), ...list(file.axioms).map((a) => ({ Kind: a.kind, Property: a.property, First: a.first, Second: a.second, Through: a.through, From: a.from }))].map((a) => ({ kind: a.Kind, property: a.Property, first: a.First, second: a.Second, through: a.Through ?? null, from: a.From ?? null })),
-    definitions: [...(ws.tables.ClassDefinitions ? ws.rows('ClassDefinitions').filter((d) => d.IsCarried !== true) : []).map((d) => ({ id: d.ClassDefinitionId, onProperty: d.OnProperty, intersectionOf: d.IntersectionOf, onClass: d.OnClass, someValuesFrom: d.SomeValuesFrom, unionOf: d.UnionOf, allValuesFrom: d.AllValuesFrom, notIn: d.NotIn, own: false })),
+    axioms: [...platformAxioms, ...list(file.axioms).map((a) => ({ Kind: a.kind, Property: a.property, First: a.first, Second: a.second, Through: a.through, From: a.from }))].map((a) => ({ kind: a.Kind, property: a.Property, first: a.First, second: a.Second, through: a.Through ?? null, from: a.From ?? null })),
+    definitions: [...platformDefinitions.map((d) => ({ id: d.ClassDefinitionId, onProperty: d.OnProperty, intersectionOf: d.IntersectionOf, onClass: d.OnClass, someValuesFrom: d.SomeValuesFrom, unionOf: d.UnionOf, allValuesFrom: d.AllValuesFrom, notIn: d.NotIn, own: false })),
       ...list(file.definitions).map((d) => ({ id: d.ClassDefinitionId, onProperty: d.OnProperty, intersectionOf: d.IntersectionOf, onClass: d.OnClass, someValuesFrom: d.SomeValuesFrom, unionOf: d.UnionOf, allValuesFrom: d.AllValuesFrom, notIn: d.NotIn, own: true }))],
     groups: new Set(ws.rows('PickGroups').map((g) => g.PickGroupId)),
   }, Object.fromEntries(Object.entries(uses).filter(([, v]) => v === true || v === false)), {
@@ -206,7 +217,7 @@ export function worldRows(given, hubPath, { random = Math.random } = {}) {
   world.Things = [
     ...their.individuals.map((i, n) => ({ ThingId: i.id, Label: i.label, Kind: 'individual', SortOrder: n + 1, Portrait: i.portrait ? i.id : null, SubClassOf: null, IsCarried: false, ...closedOf(i.id) })),
     ...platformClasses.map((t) => ({ ...t, IsOutOfOntology: null, ...classIn(t.ThingId) })),
-    ...their.classes.map((c, n) => ({ ThingId: c.id, Label: c.label ?? c.id, Kind: 'class', SortOrder: order + their.individuals.length + n + 1, Portrait: null, SubClassOf: c.subClassOf ?? null, ...(ws.table('Things').byName.DisjointWith ? { DisjointWith: disjointCells.get(c.id) } : {}), IsCarried: true, ...(uses[c.id] === false ? { IsOutOfOntology: true } : {}) })),
+    ...their.classes.map((c, n) => ({ ThingId: c.id, Label: c.label ?? c.id, Kind: 'class', SortOrder: order + their.individuals.length + n + 1, Portrait: c.portrait ? c.id : null, SubClassOf: c.subClassOf ?? null, ...(ws.table('Things').byName.DisjointWith ? { DisjointWith: disjointCells.get(c.id) } : {}), IsCarried: true, ...(uses[c.id] === false ? { IsOutOfOntology: true } : {}) })),
   ];
   if (world.Things.some((t) => t.IsOutOfOntology === true) && !ws.table('Things').byName.IsOutOfOntology) fail("says a class is out of its ontology, and this build's Things has no IsOutOfOntology to hold it");
 
@@ -231,12 +242,14 @@ export function worldRows(given, hubPath, { random = Math.random } = {}) {
   // The axioms: the platform's own (this build's rows no world wrote) between kinds of fact the world has, and the world's own, each a row marked so. An
   // axiom the file gives no id has the id the ontology form gives it (inverse:P, chain:P, subproperty:P~Q, disjoint:P~Q): any other is refused when the
   // world's tables are written ("would come back as chain:P").
-  const axiomKinds = new Set(ws.rows('PropertyAxioms').map((x) => x.Kind));
+  // (the kinds are the form's own four, PropertyAxioms.Kind's description: never the kinds the running world's rows happen to have, which for a world with
+  // inverses alone refused the file of a bigger world it grows into, 2026-12-31)
+  const axiomKinds = new Set(AXIOM_KINDS);
   const axiomRow = Object.fromEntries(ws.table('PropertyAxioms').stored.map((f) => [f, null]));
   // (the class a chain goes through: a class of the platform's or of the world's, or one a definition of either works out)
-  const definedIds = new Set([...(ws.tables.ClassDefinitions ? ws.rows('ClassDefinitions').map((d) => d.ClassDefinitionId) : []), ...list(file.definitions).map((d) => d.ClassDefinitionId)]);
+  const definedIds = new Set([...platformDefinitions.map((d) => d.ClassDefinitionId), ...list(file.definitions).map((d) => d.ClassDefinitionId)]);
   world.PropertyAxioms = [
-    ...ws.rows('PropertyAxioms').filter((x) => x.IsCarried !== true && [x.Property, x.First, x.Second].every((id) => id == null || property.has(id))),
+    ...platformAxioms.filter((x) => [x.Property, x.First, x.Second].every((id) => id == null || property.has(id))),
     ...list(file.axioms).map((a) => {
       if (!axiomKinds.has(a.kind)) fail(`has an axiom of kind ${JSON.stringify(a.kind)}: an axiom is ${[...axiomKinds].join(', ')}`);
       for (const id of [a.property, a.first, a.second]) if (id != null && !property.has(id)) fail(`has an axiom about ${id}, which is no kind of fact of the platform's or of the world's`);
@@ -248,7 +261,7 @@ export function worldRows(given, hubPath, { random = Math.random } = {}) {
         if (!('From' in axiomRow)) fail(`has a chain of ${a.property} from ${a.from}, and this build's PropertyAxioms has no From to hold it`);
         if (!classIds.has(a.from) && !definedIds.has(a.from)) fail(`has a chain of ${a.property} from ${a.from}, which is no class of the platform's or of the world's, and no class either works out`);
       }
-      return { ...axiomRow, PropertyAxiomId: a.id ?? (['inverse', 'chain'].includes(a.kind) ? `${a.kind}:${a.property}` : `${a.kind}:${a.property}~${a.first}`), Kind: a.kind, Property: a.property, First: a.first, Second: a.second ?? null,
+      return { ...axiomRow, PropertyAxiomId: a.id ?? axiomId(a), Kind: a.kind, Property: a.property, First: a.first, Second: a.second ?? null,
         ...(a.through !== undefined ? { Through: a.through } : {}), ...(a.from !== undefined ? { From: a.from } : {}), IsCarried: true };
     }),
   ];
@@ -260,11 +273,14 @@ export function worldRows(given, hubPath, { random = Math.random } = {}) {
     return { ...Object.fromEntries(definitionFields.map((f) => [f, d[f] ?? null])), IsCarried: true };
   });
   world.Vocabularies = ws.rows('Vocabularies');
-  world.VocabularyLinks = ws.rows('VocabularyLinks').filter((l) => (l.Thing == null || classIds.has(l.Thing)) && (l.Property == null || platformProperties.some((p) => p.PropertyId === l.Property)));
+  world.VocabularyLinks = taxonomy.VocabularyLinks.map((l) => rowOf('VocabularyLinks', l)).filter((l) => (l.Thing == null || classIds.has(l.Thing)) && (l.Property == null || platformProperties.some((p) => p.PropertyId === l.Property)));
 
   const rules = map(file.rules, 'rules');
   for (const id of Object.keys(rules)) if (!ws.get('Rules', id)) fail(`switches the rule ${id}, which the platform does not have (it has ${ws.rows('Rules').map((r) => r.RuleId).join(', ')})`);
-  world.Rules = ws.rows('Rules').map((r) => ({ ...r, IsEnabled: rules[r.RuleId] === true }));
+  // (each rule in the words of the world's type: the taxonomy's Rules row laid over the build's, lib/taxonomy.mjs)
+  const ruleWords = new Map(taxonomy.Rules.map((r) => [r.RuleId, r]));
+  for (const id of ruleWords.keys()) if (!ws.get('Rules', id)) fail(`is of type ${taxonomy.type}, whose taxonomy words the rule ${id}, which the platform does not have`);
+  world.Rules = ws.rows('Rules').map((r) => ({ ...r, ...(ruleWords.get(r.RuleId) ?? {}), IsEnabled: rules[r.RuleId] === true }));
   // groups: the world's own headings for its gear (owner, 2026-12-21: a world's gear is grouped in its own words, never another world's Family and
   // School). Each is { label, picks }: its kinds of fact (a property's id) and rules ("rule:<RuleId>"), in order; laid as their PickGroup, the label
   // itself (a label of the platform's PickGroups rows is the platform's group, not the world's).
@@ -290,7 +306,7 @@ export function worldRows(given, hubPath, { random = Math.random } = {}) {
   // (the day the file was written), and a clock that runs from then reads the wall clock's day, not the world's (Small Worlds films, 2026-12-21: the Fair's
   // band said 20:06 where the world began at 14:00). The instant of laying is when a running clock starts.
   if (settings.ClockIsRunning === true && settings.ClockInstant) settings.ClockSetAt = new Date(Math.floor(Date.now() / 1000) * 1000).toISOString();
-  world.Graphs = [{ ...worldRow, ...settings, Label: file.name, WorldId: file.id, WorldDescription: file.description ?? null, WorldSource: file.source ?? null, WorldType: file.type ?? 'Town' }];
+  world.Graphs = [{ ...worldRow, ...settings, Label: file.name, WorldId: file.id, WorldDescription: file.description ?? null, WorldSource: file.source ?? null, WorldType: file.type ?? TYPE_OF_BEFORE }];
 
   // The facts, each stated in the order the file says them.
   const typeProperty = world.Properties.find((p) => p.PropertyKind === 'type').PropertyId;
@@ -337,6 +353,15 @@ export function worldRows(given, hubPath, { random = Math.random } = {}) {
 export const closedProperties = (thing) => String(thing?.ClosedProperties ?? '').split(',').map((x) => x.trim()).filter(Boolean);
 
 // The world a workspace holds, as its file. `as`: a type (a world of type Town says none), an id, name, description or source to say in place of the world's own.
+// A row of the rulebook as a world file says it: a class, a kind of fact, an axiom, a class the world works out. The ONE mapping of a term from rows to a
+// file: worldFile below (a world's own terms) and terms.mjs (a term of a type's taxonomy, brought into a world of another type) both say a term with these.
+export const classOfRow = (t) => ({ id: t.ThingId, label: t.Label, ...(t.SubClassOf ? { subClassOf: t.SubClassOf } : {}), ...(t.DisjointWith ? { disjointWith: String(t.DisjointWith).split(',').map((x) => x.trim()).filter(Boolean) } : {}) });
+export const propertyOfRow = (p) => ({ ...(p.PropertyKind === 'object'
+  ? { id: p.PropertyId, label: p.Label, kind: 'link', ...(p.HasOneCurrentValue ? { single: true } : {}), ...(p.IsSymmetric ? { symmetric: true } : {}), ...(p.IsTransitive ? { transitive: true } : {}) }      // (single: a link with one current value, a pizza's base: said of a link as of a value)
+  : { id: p.PropertyId, label: p.Label, kind: 'value', datatype: fromXsd[p.Datatype] ?? 'string', ...(p.HasOneCurrentValue ? { single: true } : {}), ...(p.ValueFormula ? { formula: p.ValueFormula } : {}), ...(p.IsAWorking ? { working: true } : {}) }),
+  ...(p.DomainClass ? { domain: p.DomainClass } : {}), ...(p.RangeClass ? { range: p.RangeClass } : {}) });
+export const axiomOfRow = (x) => ({ id: x.PropertyAxiomId, kind: x.Kind, property: x.Property, first: x.First, ...(x.Second != null ? { second: x.Second } : {}), ...(x.Through ? { through: x.Through } : {}), ...(x.From ? { from: x.From } : {}) });
+export const definitionOfRow = (d, fields) => Object.fromEntries(fields.filter((f) => f !== 'IsCarried' && d[f] !== null && d[f] !== undefined).map((f) => [f, d[f]]));
 export function worldFile(ws, as = {}) {
   const world = ws.rows('Graphs')[0], things = ws.rows('Things'), properties = ws.rows('Properties');
   const bySort = (a, b) => (a.SortOrder ?? 0) - (b.SortOrder ?? 0);
@@ -344,7 +369,12 @@ export function worldFile(ws, as = {}) {
   const portraits = new Map(ws.rows('Portraits').map((p) => [p.PortraitId, p]));
   const pictureOf = (p) => { const spec = portraitSpec(p.Image); if (spec?.url && p.Page && p.Page !== spec.url && !String(p.Page).startsWith('world:')) spec.page = p.Page; return spec; };
   const individuals = things.filter((t) => t.Kind === 'individual').sort(bySort);
-  const worn = new Set(individuals.map((t) => t.Portrait).filter(Boolean));
+  const typeTaxonomy = taxonomyIds(world.WorldType || TYPE_OF_BEFORE), platforms = typeTaxonomy.properties;
+  const ownClass = (t) => t.IsCarried === true || !typeTaxonomy.classes.has(t.ThingId);
+  const ownClasses = things.filter((t) => t.Kind === 'class' && ownClass(t)).sort(bySort);
+  const worn = new Set([...individuals, ...ownClasses].map((t) => t.Portrait).filter(Boolean));
+  // The picture an individual or a class wears, as the file says it, with the portrait's own name where that is another.
+  const wears = (t) => { const p = t.Portrait ? portraits.get(t.Portrait) : null; return { ...(p && p.DisplayName !== t.Label ? { name: p.DisplayName } : {}), ...(p ? { portrait: pictureOf(p) } : {}) }; };
   const property = new Map(properties.map((p) => [p.PropertyId, p]));
   const valueOf = (row) => {
     if (row.ObjectThing != null) return row.ObjectThing;
@@ -356,8 +386,13 @@ export function worldFile(ws, as = {}) {
   // A kind of fact is the world's own when a world file brought it (IsCarried) or somebody added it while the world ran (a row the platform's
   // own, marked IsCarried false in every build, is not): both go out in the file, so a property the conversation added is not lost with it.
   // (a world saved before kinds of fact were marked has no mark on the platform's own: those are known by the build's file)
-  const platforms = new Set((ws.hub.doc.Properties?.data || []).filter((p) => p.IsCarried === false).map((p) => p.PropertyId));
-  const own = (p) => p.IsCarried === true || (p.IsCarried !== false && !platforms.has(p.PropertyId) && p.PropertyKind !== 'type');
+  // (the platform's own are the taxonomy of the world's type, lib/taxonomy.mjs: a class or a kind of fact that is not in it is the world's, whatever it is called)
+  const own = (p) => p.IsCarried === true || (!platforms.has(p.PropertyId) && p.PropertyKind !== 'type');
+  // A spare portrait's id in the file: its own, or the next free one where an individual, a class or a kind of fact of the world's own has that id (a class named Library
+  // beside the spare portrait Library). A file names each id once (readWorldFile), and until 2027-01-01 such a world's own file was refused when it came back.
+  const spare = [...portraits.values()].filter((p) => !worn.has(p.PortraitId)).sort(bySort);
+  const named = new Set([...individuals, ...ownClasses].map((t) => t.ThingId).concat(properties.filter(own).map((p) => p.PropertyId))), held = new Set([...named, ...portraits.keys()]);
+  const spareId = (p) => { let id = p.PortraitId; if (named.has(id)) for (let n = 2; held.has(id); n++) id = `${p.PortraitId}${n}`; held.add(id); return id; };
   const file = {
     format: FORMAT,
     ...((as.type ?? world.WorldType) && (as.type ?? world.WorldType) !== 'Town' ? { type: as.type ?? world.WorldType } : {}),
@@ -365,19 +400,12 @@ export function worldFile(ws, as = {}) {
     name,
     description: as.description ?? world.WorldDescription ?? undefined,
     source: as.source ?? world.WorldSource ?? undefined,
-    classes: things.filter((t) => t.Kind === 'class' && t.IsCarried === true).sort(bySort).map((t) => ({ id: t.ThingId, label: t.Label, ...(t.SubClassOf ? { subClassOf: t.SubClassOf } : {}), ...(t.DisjointWith ? { disjointWith: String(t.DisjointWith).split(',').map((x) => x.trim()).filter(Boolean) } : {}) })),
-    properties: properties.filter(own).sort(bySort).map((p) => ({ ...(p.PropertyKind === 'object'
-      ? { id: p.PropertyId, label: p.Label, kind: 'link', ...(p.HasOneCurrentValue ? { single: true } : {}), ...(p.IsSymmetric ? { symmetric: true } : {}), ...(p.IsTransitive ? { transitive: true } : {}) }      // (single: a link with one current value, a pizza's base: said of a link as of a value)
-      : { id: p.PropertyId, label: p.Label, kind: 'value', datatype: fromXsd[p.Datatype] ?? 'string', ...(p.HasOneCurrentValue ? { single: true } : {}), ...(p.ValueFormula ? { formula: p.ValueFormula } : {}), ...(p.IsAWorking ? { working: true } : {}) }),
-      ...(p.DomainClass ? { domain: p.DomainClass } : {}), ...(p.RangeClass ? { range: p.RangeClass } : {}) })),
-    axioms: ws.rows('PropertyAxioms').filter((x) => x.IsCarried === true).map((x) => ({ id: x.PropertyAxiomId, kind: x.Kind, property: x.Property, first: x.First, ...(x.Second != null ? { second: x.Second } : {}), ...(x.Through ? { through: x.Through } : {}), ...(x.From ? { from: x.From } : {}) })),
-    definitions: (ws.tables.ClassDefinitions ? ws.rows('ClassDefinitions') : []).filter((d) => d.IsCarried === true).sort(bySort)
-      .map((d) => Object.fromEntries(ws.table('ClassDefinitions').stored.filter((f) => f !== 'IsCarried' && d[f] !== null && d[f] !== undefined).map((f) => [f, d[f]]))),
-    individuals: individuals.map((t) => {
-      const p = t.Portrait ? portraits.get(t.Portrait) : null;
-      return { id: t.ThingId, label: t.Label, ...(p && p.DisplayName !== t.Label ? { name: p.DisplayName } : {}), ...(p ? { portrait: pictureOf(p) } : {}) };
-    }),
-    portraits: [...portraits.values()].filter((p) => !worn.has(p.PortraitId)).sort(bySort).map((p) => ({ id: p.PortraitId, name: p.DisplayName, portrait: pictureOf(p) })),
+    classes: ownClasses.map((t) => ({ ...classOfRow(t), ...wears(t) })),
+    properties: properties.filter(own).sort(bySort).map(propertyOfRow),
+    axioms: ws.rows('PropertyAxioms').filter((x) => x.IsCarried === true).map(axiomOfRow),
+    definitions: (ws.tables.ClassDefinitions ? ws.rows('ClassDefinitions') : []).filter((d) => d.IsCarried === true).sort(bySort).map((d) => definitionOfRow(d, ws.table('ClassDefinitions').stored)),
+    individuals: individuals.map((t) => ({ id: t.ThingId, label: t.Label, ...wears(t) })),
+    portraits: spare.map((p) => ({ id: spareId(p), name: p.DisplayName, portrait: pictureOf(p) })),
     facts: ws.rows('Statements').filter((r) => r.IsStated).sort((a, b) => (a.ActivationSeq - b.ActivationSeq) || bySort(a, b)).map((r) => [r.Subject, r.Property, valueOf(r)]),
     closed: individuals.flatMap((t) => closedProperties(t).map((kind) => [t.ThingId, kind])),
     rules: Object.fromEntries(ws.rows('Rules').sort(bySort).map((r) => [r.RuleId, !!r.IsEnabled])),
@@ -392,10 +420,10 @@ export function worldFile(ws, as = {}) {
         if (own(p)) { if (here) out[p.PropertyId] = true; }
         else if (p.PropertyKind !== 'type' && here !== byDefault.properties.has(p.PropertyId)) out[p.PropertyId] = here;
       }
-      const platformClass = new Set((ws.hub.doc.Things?.data || []).filter((t) => t.Kind === 'class' && t.IsCarried !== true).map((t) => t.ThingId));
+      const platformClass = typeTaxonomy.classes;
       for (const t of things.filter((x) => x.Kind === 'class').sort(bySort)) {
         const here = t.IsOutOfOntology !== true;
-        if (platformClass.has(t.ThingId) ? here !== byDefault.classes.has(t.ThingId) : !here) out[t.ThingId] = here;
+        if (!ownClass(t) ? here !== byDefault.classes.has(t.ThingId) : !here) out[t.ThingId] = here;
       }
       return out;
     })(),

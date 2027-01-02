@@ -61,10 +61,14 @@
   </header>
   <p id="locked" class="hint worlds-locked" hidden></p>
   <main id="street" class="street-of-houses" aria-live="polite"></main>
-  <section class="models" id="models" hidden>
-    <h2 data-text="worlds-models-title"></h2>
-    <p class="hint" data-text="worlds-models-hint"></p>
-    <div id="model-list" class="model-list"></div>
+  <!-- What a new world starts from: a window over the page, from its top (owner, 2026-12-31), opened by the + above the worlds or the one under them. -->
+  <section class="models" id="models" hidden role="dialog" aria-modal="true" aria-labelledby="models-title">
+    <div class="models-box">
+      <button type="button" id="models-close" class="models-close" aria-label="">&times;</button>
+      <h2 id="models-title" data-text="worlds-models-title"></h2>
+      <p class="hint" data-text="worlds-models-hint"></p>
+      <div id="model-list" class="model-list"></div>
+    </div>
   </section>
 </div>
 <!-- The mix: the rules of one house and the facts of another. It is there once either is picked. -->

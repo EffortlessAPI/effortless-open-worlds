@@ -18,6 +18,7 @@ import { PROJECT, startApp, committedHub, committedWorld, tempDir } from '../her
 import { pizzaHub } from './pizza-world.mjs';
 import { Workspace } from '../../app/lib/workspace.mjs';
 import { hiddenFromOwl, withoutHidden } from '../../app/lib/world-kinds.mjs';
+import { saidOfThisWorld } from '../../app/lib/owl.mjs';
 
 const PORT = 43292;
 const OWL = path.join(PROJECT, 'app/platform/orchestration/ontology_owl.py');
@@ -45,7 +46,9 @@ test('the download is the platform tool\'s own writing of the rows the world hol
     // The file the tool writes from the committed rulebook, with what the world does not hold left out by the one rule of it (world-kinds.mjs): one writer, the platform's.
     const dir = tempDir('worlds-owl-');
     const held = path.join(dir, 'held.json'), out = path.join(dir, 'file.ttl');
-    fs.writeFileSync(held, JSON.stringify(withoutHidden(JSON.parse(fs.readFileSync(committedHub(), 'utf8')), hiddenFromOwl(new Workspace(committedHub()))).doc));
+    const hub = new Workspace(committedHub());
+    // (headed with the world's own name, and a picture's key is no page of anybody's: owl.mjs saidOfThisWorld)
+    fs.writeFileSync(held, JSON.stringify(saidOfThisWorld(withoutHidden(JSON.parse(fs.readFileSync(committedHub(), 'utf8')), hiddenFromOwl(hub)).doc, hub)));
     execFileSync('python3', [OWL, 'export', held, out], { env: { ...process.env, ONTOLOGY_FORM_TEMPLATE: committedHub() } });
     assert.equal(text, fs.readFileSync(out, 'utf8'));
     // Every term is in this ontology's own namespace.

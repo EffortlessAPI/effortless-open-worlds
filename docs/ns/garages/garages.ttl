@@ -1,4 +1,4 @@
-# Effortless Open Worlds, with a rulebook underneath
+# Ann's Brakes
 # Generated from the rulebook by rulebook-to-ontology.
 # Change the rulebook, not this file.
 
@@ -13,17 +13,15 @@
 @prefix erb: <https://effortlessapi.com/ns/erb#> .
 
 <https://effortlessapi.github.io/effortless-open-worlds/ns/garages> a owl:Ontology ;
-    rdfs:label "Effortless Open Worlds, with a rulebook underneath" ;
+    rdfs:label "Ann's Brakes" ;
     rdfs:comment "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
-    dcterms:title "Effortless Open Worlds, with a rulebook underneath" ;
+    dcterms:title "Ann's Brakes" ;
     dcterms:description "Generated from a rulebook in the ontology form by the Effortless tool rulebook-to-ontology: every class, property, axiom and fact here is a row of that rulebook." ;
-    dcterms:source <https://jessicatalisman.substack.com/p/what-is-an-ontology> ;
-    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/garages/version/968feb3bf7c874a9> ;
-    owl:versionInfo "968feb3bf7c874a9" .
+    owl:versionIRI <https://effortlessapi.github.io/effortless-open-worlds/ns/garages/version/8764a66523c1fd85> ;
+    owl:versionInfo "8764a66523c1fd85" .
 
 dcterms:title a owl:AnnotationProperty .
 dcterms:description a owl:AnnotationProperty .
-dcterms:source a owl:AnnotationProperty .
 
 # Classes
 
@@ -308,36 +306,29 @@ schema:Person a owl:Class .
 
 garages:RosasGarage a owl:NamedIndividual, garages:Garage ;
     rdfs:label "Rosa's Garage" ;
-    rdfs:seeAlso <world:anns-brakes> ;
     garages:hasBay garages:Bay1, garages:Bay2 .
 
 garages:BrakeSupply a owl:NamedIndividual, garages:Vendor ;
-    rdfs:label "Brake Supply" ;
-    rdfs:seeAlso <world:anns-brakes> .
+    rdfs:label "Brake Supply" .
 
 garages:Bay1 a owl:NamedIndividual, garages:Bay ;
-    rdfs:label "Bay 1" ;
-    rdfs:seeAlso <world:anns-brakes> .
+    rdfs:label "Bay 1" .
 
 garages:Bay2 a owl:NamedIndividual, garages:Bay ;
     rdfs:label "Bay 2" ;
-    rdfs:seeAlso <world:anns-brakes> ;
     garages:hasLift garages:Lift .
 
 garages:Rosa a owl:NamedIndividual, garages:Mechanic ;
     rdfs:label "Rosa" ;
-    rdfs:seeAlso <world:anns-brakes> ;
     garages:isFetchingFrom garages:BrakeSupply ;
     garages:usesTool garages:Lift .
 
 garages:Ann a owl:NamedIndividual, garages:Customer ;
     rdfs:label "Ann" ;
-    rdfs:seeAlso <world:anns-brakes> ;
     garages:owns garages:AnnsCar .
 
 garages:AnnsCar a owl:NamedIndividual, garages:Car ;
     rdfs:label "Ann's car" ;
-    rdfs:seeAlso <world:anns-brakes> ;
     garages:hasProblem "Squealing brakes"^^xsd:string ;
     garages:quotedMinutes "45"^^xsd:integer ;
     garages:droppedOffAt "2026-12-21T11:00:00Z"^^xsd:dateTime ;
@@ -345,12 +336,10 @@ garages:AnnsCar a owl:NamedIndividual, garages:Car ;
     garages:hasStep garages:Estimate, garages:SourceParts, garages:PerformRepairs, garages:Pay .
 
 garages:Lift a owl:NamedIndividual, garages:CarLift ;
-    rdfs:label "Lift" ;
-    rdfs:seeAlso <world:anns-brakes> .
+    rdfs:label "Lift" .
 
 garages:Estimate a owl:NamedIndividual, garages:Step ;
     rdfs:label "Estimate" ;
-    rdfs:seeAlso <world:anns-brakes> ;
     garages:leadsTo garages:SourceParts ;
     garages:scheduledFrom "2026-12-21T11:00:00Z"^^xsd:dateTime ;
     garages:isDone "true"^^xsd:boolean ;
@@ -360,7 +349,6 @@ garages:Estimate a owl:NamedIndividual, garages:Step ;
 
 garages:SourceParts a owl:NamedIndividual, garages:Step ;
     rdfs:label "Source parts" ;
-    rdfs:seeAlso <world:anns-brakes> ;
     garages:leadsTo garages:PerformRepairs ;
     garages:takesMinutes "5"^^xsd:integer ;
     garages:scheduledFrom "2026-12-21T11:00:00Z"^^xsd:dateTime ;
@@ -370,7 +358,6 @@ garages:SourceParts a owl:NamedIndividual, garages:Step ;
 
 garages:PerformRepairs a owl:NamedIndividual, garages:Step ;
     rdfs:label "Perform repairs" ;
-    rdfs:seeAlso <world:anns-brakes> ;
     garages:leadsTo garages:Pay ;
     garages:takesMinutes "35"^^xsd:integer ;
     garages:scheduledFrom "2026-12-21T11:00:00Z"^^xsd:dateTime ;
@@ -378,7 +365,6 @@ garages:PerformRepairs a owl:NamedIndividual, garages:Step ;
 
 garages:Pay a owl:NamedIndividual, garages:BillingStep ;
     rdfs:label "Pay" ;
-    rdfs:seeAlso <world:anns-brakes> ;
     garages:takesMinutes "5"^^xsd:integer ;
     garages:scheduledFrom "2026-12-21T11:00:00Z"^^xsd:dateTime ;
     garages:isDone "false"^^xsd:boolean .

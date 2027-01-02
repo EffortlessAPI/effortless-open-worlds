@@ -74,7 +74,8 @@ test('two counts of one election and one job card under two sets of rules: compa
     await page.until(`location.pathname === '/compare/harbor-hall/v2/harbor-hall/v3' && ${shownAnswer}`, 'the comparison, at its address');
 
     // the page: the ballot decides the race, the rule decides who represents whom
-    assert.deepEqual(await page.run(lines('.cmp-version')), ['v2 The clerk\'s count Town Hall', 'v3 The campaign\'s copy Town Hall']);
+    // (a world has one name since 2027-01-01, the one it goes by at Home: a house opens under it, whatever the file it began from was called)
+    assert.deepEqual(await page.run(lines('.cmp-version')), ['v2 The clerk\'s count Harbor Hall', 'v3 The campaign\'s copy Harbor Hall']);
     assert.deepEqual(await page.run(lines('#headline .cmp-why')), ['because of the facts Decided by Tomas votes for June']);
     const heads = await page.run(lines('#headline .cmp-line.head'));
     for (const line of ['June: Leading in v2 only', 'June: Elected in v2 only', 'Odile: Lost in v2 only', 'June: Tied in v3 only', 'Odile: Tied in v3 only']) assert.ok(heads.includes(line), `${line}: ${heads}`);

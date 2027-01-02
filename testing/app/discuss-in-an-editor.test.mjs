@@ -8,7 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import path from 'node:path';
-import { PROJECT, startApp } from '../her-app/lib.mjs';
+import { PROJECT, startApp, discussed } from '../her-app/lib.mjs';
 
 const PORT = 44781, FAKE = 44782, SITE_KEY = 'the-sites-key-not-real';
 
@@ -53,9 +53,8 @@ test('Discuss in a person\'s editor asks the model through the site, with the si
     const u = new URL(opened.url), editor = visitor(u.origin);
     assert.equal((await editor.ask('GET', u.pathname + u.search)).status, 200, 'the editor takes the ticket');
 
-    const r = await editor.ask('POST', '/api/discuss', { messages: [{ role: 'user', content: 'Hello' }] });
-    assert.equal(r.status, 200, `Discuss answers in the editor: ${r.body?.error}`);
-    assert.equal(r.body.reply, 'Hello from the model.');
+    const r = await discussed(editor.ok, { messages: [{ role: 'user', content: 'Hello' }] });        // (it throws what the editor answered, when it is no answer)
+    assert.equal(r.reply, 'Hello from the model.');
     assert.equal(model.seen.length, 1);
     assert.equal(model.seen[0].key, SITE_KEY, 'the model is asked with the site\'s key');
     assert.ok(model.seen[0].tools.includes('describe_world'), 'with the editor\'s tools');

@@ -108,3 +108,21 @@ Town Hall's file now says the class of each of its fourteen formulas, as the Fam
 candidate's standing the candidate's (`Candidate`), a regulation's time the regulation's (`Regulation`). What the world concludes from them (Leading,
 Elected, Lost, Tied, In a runoff, Passed, In force) is as it was, on the three engines. Test: `town-hall-values-name-their-class`; every test that reads
 the Town Hall was run after it.
+
+## The Ledger, a world of invoices and payments (2027-01-01)
+
+Owner, 2027-01-01: "effectively we should be able to design a new accounting world, with customers, and payments, and invoices, and tax returns, and more - all
+through th graph interface." `worlds/the-ledger.world.json` is a start on one, to open from home and go on building in the graph.
+
+- It is of type `World`, like Hello World: no domain's taxonomy under it, every term its own, in `ns/world#`. The published page of that namespace is made from
+  Hello World, so it does not list these terms. If accounting becomes a domain with a type of its own, the terms move to its namespace then.
+- 23 individuals, 87 stated facts. It is past the 12 a world reasons step by step, so it is reasoned from its tables.
+- Six kinds of link, each with its inverse, because a formula reads a link from the end it starts at: an invoice's payments are `isPaidBy`, a customer's invoices
+  `isBilled`. The chain needs one too: a customer `isServedBy` a firm is `isLookedAfterBy`, then `worksAt`. Nobody looks after Felix, so no firm serves Felix.
+- What an invoice owes is `{{amount}} - {{amountPaidSoFar}}` with no `IF` around it: an invoice whose amount nobody has said has a blank there on the three engines,
+  and is neither paid nor overdue. A guard that gave 0 would call it paid in full.
+- The clock stands at 2027-01-15 09:00 UTC. Invoice 105 is overdue then; set the clock to 1 February and invoices 103 and 106 are too.
+- A file cannot name a picture of the library (the `Pictures` table), so each portrait is that row's description, copied, as choosing a picture on a page does.
+- Its `WorldTemplates` row comes before the older worlds at home, and so does the railroad's now: that row had gone in last, and `home-templates-order` was red for it.
+
+Test: `testing/app/the-ledger.test.mjs`.

@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Graph as a world builder: a mock</title>
+<style>
+:root { --snow:#f1f5f8; --panel:#fff; --ink:#16263a; --quiet:#586a80; --line:#c9d4de; --pine:#1f6b4f; --flare:#d2541c; --flare-soft:#fbe6da; --alarm:#a8201a; --fx:#5746d8; --fx-soft:#eeecfc; --owl:#b5651d; --owl-soft:#fbeedd; }
+@media (prefers-color-scheme: dark) { :root { --snow:#0f1823; --panel:#18232f; --ink:#e8eef4; --quiet:#9fb0c2; --line:#34465a; --pine:#5fc49b; --flare:#ff8a4c; --flare-soft:#3a2418; --alarm:#ff8f88; --fx:#aea3ff; --fx-soft:#25214a; --owl:#f0a868; --owl-soft:#3a2a18; } }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--snow); color: var(--ink); font: 15px/1.45 "Figtree","Segoe UI",system-ui,sans-serif; display: flex; flex-direction: column; }
+.banner { background: var(--owl-soft); color: var(--ink); border-bottom: 1px solid var(--line); padding: 5px 14px; font-size: .85rem; }
+.main { flex: 1; min-height: 0; display: flex; }
+.steps { width: 270px; flex: none; border-right: 1px solid var(--line); background: var(--panel); padding: 10px 12px; overflow: auto; }
+.steps h2, .panel h2, .dlg h2 { font: 700 1rem/1.2 "Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif; margin: 0 0 8px; }
+.steps ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.steps li { display: flex; gap: 8px; font-size: .86rem; padding: 6px 8px; border: 1px solid var(--line); border-radius: 10px; }
+.steps li.done { border-color: var(--pine); background: color-mix(in srgb, var(--pine) 9%, var(--panel)); }
+.steps li i { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--quiet); font-style: normal; font-size: .7rem; display: grid; place-items: center; }
+.steps li.done i { background: var(--pine); border-color: var(--pine); color: #fff; }
+.stage { flex: 1; min-width: 0; position: relative; display: flex; flex-direction: column; }
+.graph-bar { display: flex; justify-content: flex-end; align-items: center; gap: 6px; padding: 8px 10px; }
+.graph-bar .say { margin-right: auto; color: var(--quiet); font-size: .85rem; }
+svg#graph { flex: 1; min-height: 0; width: 100%; display: block; user-select: none; -webkit-user-select: none; touch-action: none; }
+button { font: inherit; font-weight: 600; padding: 6px 12px; border-radius: 10px; border: 1px solid var(--ink); background: var(--panel); color: var(--ink); cursor: pointer; }
+button.primary { background: var(--pine); border-color: var(--pine); color: #fff; }
+button.small { padding: 3px 10px; font-size: .8rem; border-radius: 999px; }
+button.round { width: 30px; height: 30px; padding: 0; border-radius: 50%; font-size: 1.1rem; line-height: 1; border-color: var(--fx); color: var(--fx); }
+button.x { border: 0; background: transparent; color: var(--quiet); font-size: 1.2rem; padding: 0 6px; }
+button.danger { border-color: var(--alarm); color: var(--alarm); }
+button.link { border: 0; background: none; padding: 0; color: var(--pine); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+input[type=text], input[type=number], select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); min-width: 0; }
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border: 1px solid var(--line); border-radius: 999px; font-size: .84rem; background: var(--panel); color: var(--ink); cursor: pointer; font-weight: 500; }
+.chip.on { background: var(--fx); border-color: var(--fx); color: #fff; }
+.chip.stated { border-color: var(--ink); }
+.chip.concluded { border-style: dashed; color: var(--quiet); cursor: default; }
+.chip small { color: var(--quiet); font-size: .7rem; }
+.chip .rm { color: var(--quiet); cursor: pointer; }
+.pencil { width: 22px; height: 22px; padding: 0; border-radius: 50%; border: 0; background: #17635a; color: #fff; font-size: .72rem; line-height: 1; flex: none; }
+/* the graph */
+.node { cursor: grab; }
+.node .shape { fill: var(--panel); stroke: var(--ink); stroke-width: 1.5; }
+.node.class .shape { stroke-dasharray: 4 3; stroke: var(--fx); }
+.node.sel .shape { stroke: var(--flare); stroke-width: 2.5; }
+.node text.pic { font-size: 26px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.node text.name { font-size: 12px; font-weight: 600; text-anchor: middle; fill: var(--ink); pointer-events: none; paint-order: stroke; stroke: var(--snow); stroke-width: 4px; }
+.node .ring { fill: var(--fx); stroke: #fff; stroke-width: 1.5; cursor: crosshair; opacity: 0; }
+.node:hover .ring, .node:hover .np { opacity: 1; }
+.np { opacity: 0; cursor: pointer; }
+.edge line { stroke: var(--ink); stroke-width: 1.4; }
+.edge.concluded line { stroke: var(--quiet); stroke-dasharray: 5 4; }
+.edge.isa line { stroke: var(--fx); }
+.edge text { font-size: 11px; text-anchor: middle; fill: var(--ink); paint-order: stroke; stroke: var(--snow); stroke-width: 4px; cursor: pointer; }
+.edge.concluded text { fill: var(--quiet); }
+.edge .ep { cursor: pointer; opacity: 0; }
+.edge:hover .ep { opacity: 1; }
+@media (hover: none) { .edge .ep, .np, .node .ring { opacity: 1; } }
+#rubber { stroke: var(--fx); stroke-width: 2; stroke-dasharray: 4 4; pointer-events: none; }
+.hint { fill: var(--quiet); font-size: 14px; text-anchor: middle; }
+/* the right panel, the dialog, the card */
+.panel { width: 380px; flex: none; border-left: 1px solid var(--line); background: var(--panel); padding: 12px 14px; overflow: auto; }
+.panel[hidden], .dlg-back[hidden], .card[hidden], .menu[hidden] { display: none; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.row { display: flex; align-items: center; gap: 8px; margin: 7px 0; flex-wrap: wrap; }
+.row > label.l, .row > span.l { width: 104px; flex: none; color: var(--quiet); font-size: .84rem; }
+.row input[type=text] { flex: 1; }
+.switch { display: grid; grid-template-columns: 22px 1fr; gap: 2px 6px; padding: 7px 8px; border: 1px solid var(--line); border-radius: 10px; margin: 6px 0; }
+.switch.on { border-color: var(--fx); background: var(--fx-soft); }
+.switch b { font-size: .9rem; }
+.switch .eg { grid-column: 2; color: var(--quiet); font-size: .8rem; }
+.switch .with { grid-column: 2; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: .84rem; }
+.foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; color: var(--quiet); font-size: .82rem; }
+.dlg-back { position: fixed; inset: 0; background: rgba(15,24,35,.35); display: grid; place-items: center; z-index: 30; }
+.dlg { width: min(620px, calc(100vw - 24px)); max-height: calc(100vh - 40px); overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+.sentence { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 8px 10px; border-radius: 10px; background: var(--fx-soft); margin: 4px 0 10px; font-weight: 600; }
+.sentence .new { padding: 1px 9px; border: 1.5px dashed var(--fx); border-radius: 999px; color: var(--fx); }
+.who { display: flex; gap: 12px; align-items: flex-start; }
+.bigpic { width: 64px; height: 64px; flex: none; border-radius: 50%; border: 1.5px solid var(--ink); display: grid; place-items: center; font-size: 34px; background: var(--snow); padding: 0; }
+.pp { border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; margin-top: 10px; }
+.pp .filters { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 6px; max-height: 210px; overflow: auto; }
+.pgrid button { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 5px 2px; border: 1.5px solid transparent; border-radius: 10px; background: var(--snow); font-size: .72rem; font-weight: 500; }
+.pgrid button span { font-size: 26px; line-height: 1.15; }
+.pgrid button.on { border-color: var(--flare); background: var(--flare-soft); }
+.pp .under { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 7px; font-size: .82rem; }
+.card { position: fixed; z-index: 20; width: 370px; max-height: calc(100vh - 30px); overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+.card ul { list-style: none; margin: 8px 0; padding: 0; }
+.card li { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 4px 0; border-top: 1px solid var(--line); }
+.card li .w { width: 96px; flex: none; color: var(--quiet); font-size: .84rem; }
+.card li .sp { flex: 1; }
+.card input.name { font-weight: 700; font-size: 1.05rem; border-color: transparent; padding: 2px 4px; width: 100%; }
+.card input.name:hover, .card input.name:focus { border-color: var(--line); }
+details.more summary { cursor: pointer; color: var(--quiet); font-size: .85rem; }
+table.tri { border-collapse: collapse; font-size: .82rem; margin: 6px 0; width: 100%; }
+table.tri td { padding: 2px 8px 2px 0; }
+table.tri tr.c td { color: var(--quiet); font-style: italic; }
+pre.ttl { background: var(--snow); border: 1px solid var(--line); border-radius: 8px; padding: 8px; font: 12px/1.45 ui-monospace,Menlo,monospace; white-space: pre-wrap; margin: 4px 0; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; padding: 4px 10px; font-size: .8rem; font-weight: 500; }
+.seg button.on { background: var(--fx); color: #fff; }
+.formula { width: 100%; font: 13px ui-monospace,Menlo,monospace !important; }
+.refused { color: var(--alarm); font-size: .84rem; margin: 4px 0; }
+.offer { display: flex; flex-wrap: wrap; gap: 4px; margin: 5px 0; }
+.offer .chip { font-family: ui-monospace,Menlo,monospace; font-size: .75rem; }
+.menu { position: fixed; z-index: 25; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 4px; width: 250px; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+.menu button { text-align: left; font-weight: 500; border-color: var(--line); }
+@media (max-width: 1100px) { .steps { display: none; } }
+</style>
+</head>
+<body>
+<div class="banner">A mock of the design, with its own data. Nothing here is saved.</div>
+<div class="main">
+  <aside class="steps"><h2>Play the scenario</h2><ol id="steps"></ol></aside>
+  <div class="stage">
+    <div class="graph-bar"><span class="say" id="say"></span><button class="small" id="undo" disabled>Undo</button><button class="small" id="new-value">+ value</button><button class="round" id="plus" title="Add a thing" aria-label="Add a thing">+</button></div>
+    <svg id="graph"></svg>
+  </div>
+  <aside class="panel" id="panel" hidden></aside>
+</div>
+<div class="dlg-back" id="dlg-back" hidden><div class="dlg" id="dlg"></div></div>
+<div class="card" id="card" hidden></div>
+<div class="menu" id="menu" hidden></div>
+<script>
+'use strict';
+// ---------------------------------------------------------------- the mock's own data (in the app: GET /api/world and the Pictures table)
+const PICTURES = [
+  ['👨‍💼','Office worker','job','man suit business clerk accountant'], ['👩‍💼','Manager','job','woman suit business boss'], ['🧑‍⚕️','Doctor','job','health medicine nurse'],
+  ['👩‍🏫','Teacher','job','school class'], ['👨‍🍳','Cook','job','chef kitchen food'], ['👩‍🔧','Mechanic','job','garage repair wrench'], ['👨‍🌾','Farmer','job','farm field'],
+  ['👩‍⚖️','Judge','job','law court lawyer'], ['🧑‍🚒','Firefighter','job','fire rescue'], ['👮','Police officer','job','law guard'], ['👷','Builder','job','construction hard hat'],
+  ['🧑‍💻','Programmer','job','computer developer laptop'], ['🧑','Person','person','adult somebody'], ['👩','Woman','person','adult'], ['👨','Man','person','adult'],
+  ['🧒','Child','person','kid young'], ['👵','Grandmother','person','elder old'], ['👴','Grandfather','person','elder old'],
+  ['🏦','Bank','building','money finance financial office'], ['🏢','Office building','building','company work tower'], ['🏭','Factory','building','plant industry'],
+  ['🏫','School','building','class education'], ['🏥','Hospital','building','health clinic'], ['🏪','Shop','building','store retail'], ['🏠','House','building','home'],
+  ['🏛️','Town hall','building','government court tax office'], ['🏨','Hotel','building','stay rooms'],
+  ['🧾','Invoice','document','bill receipt'], ['📄','Document','document','paper page'], ['📑','Tax return','document','tax filing form'], ['📋','Order','document','clipboard list'],
+  ['📜','Contract','document','agreement scroll'], ['💳','Payment','object','card pay money'], ['💵','Cash','object','money dollars'], ['📦','Parcel','object','box delivery product'],
+  ['🔑','Key','object','lock'], ['💻','Laptop','object','computer'], ['📱','Phone','object','mobile'], ['🚗','Car','vehicle','auto drive'], ['🚚','Van','vehicle','truck delivery'],
+  ['🚲','Bicycle','vehicle','bike'], ['🐕','Dog','animal','pet'], ['🐈','Cat','animal','pet'], ['🍕','Pizza','food','meal'],
+].map(([emoji, label, kind, keys]) => ({ emoji, label, kind, keys }));
+const KINDS = ['all', 'person', 'job', 'building', 'document', 'object', 'vehicle', 'animal', 'food'];
+const S = { things: [], props: [], facts: [], vals: {}, history: [] };        // things: { id, label, pic, kind: 'thing' | 'class', x, y, subOf, disjoint: [] }
+// props: { id, label, inverse, from, to, single, symmetric, transitive, inverseOf, subOf, disjointWith, chain: [a, b], value: null | 'text' | 'number' | 'yesno' | 'moment' | 'formula', formula, of }
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const camel = (w) => String(w).trim().replace(/[^A-Za-z0-9]+(.)?/g, (_, c) => (c ? c.toUpperCase() : '')).replace(/^./, (c) => c.toLowerCase());
+const Camel = (w) => camel(w).replace(/^./, (c) => c.toUpperCase());
+const thing = (id) => S.things.find((t) => t.id === id);
+const prop = (id) => S.props.find((p) => p.id === id);
+const nameOf = (id) => thing(id)?.label ?? id;
+const classes = () => S.things.filter((t) => t.kind === 'class');
+const links = () => S.props.filter((p) => !p.value);
+const values = () => S.props.filter((p) => p.value);
+const say = (t) => { $('say').textContent = t; };
+const snap = () => { S.history.push(JSON.stringify({ things: S.things, props: S.props, facts: S.facts, vals: S.vals })); $('undo').disabled = false; };
+$('undo').onclick = () => { const was = S.history.pop(); if (!was) return; Object.assign(S, JSON.parse(was)); $('undo').disabled = !S.history.length; closeAll(); draw(); say('Undone: one change, one Undo'); };
+function place() { const r = $('graph').getBoundingClientRect(), n = S.things.length; return { x: 120 + (n * 167) % Math.max(200, r.width - 240), y: 110 + (n * 113) % Math.max(160, r.height - 220) }; }
+// (a place no other thing stands on: moved round in a widening circle until it is clear)
+function free(at) { let p = { ...at }; for (let n = 1; n < 40 && S.things.some((t) => Math.hypot(t.x - p.x, t.y - p.y) < 96); n++) p = { x: Math.max(60, at.x + Math.cos(n * 1.3) * 34 * n), y: Math.max(60, at.y + Math.sin(n * 1.3) * 26 * n) }; return p; }
+function addThing(label, pic, kind = 'thing', at = null) {
+  const there = S.things.find((t) => t.label.toLowerCase() === label.toLowerCase());
+  if (there) return there;
+  const t = { id: Camel(label) || `T${S.things.length}`, label, pic: pic ?? null, kind, subOf: null, disjoint: [], ...free(at ?? place()) };
+  S.things.push(t); return t;
+}
+const classNamed = (label, near) => { const c = addThing(label, null, 'class', near ? { x: near.x + 40, y: Math.max(60, near.y - 130) } : null); c.kind = 'class'; return c; };
+const state = (s, p, o) => { if (!S.facts.some((f) => f.s === s && f.p === p && f.o === o)) S.facts.push({ s, p, o }); };
+function addProp(label, more = {}) {
+  const id = camel(label), there = prop(id);
+  if (there) return there;
+  const p = { id, label, inverse: '', from: null, to: null, single: false, symmetric: false, transitive: false, inverseOf: null, subOf: null, disjointWith: null, chain: null, value: null, formula: null, of: null, ...more };
+  S.props.push(p); return p;
+}
+// What follows (in the app: the world's answer, computed by the engine the request names; here a small loop so the dashed lines can be seen)
+function concluded() {
+  const has = new Set(S.facts.map((f) => `${f.s}|${f.p}|${f.o}`)), out = [];
+  const add = (s, p, o, why) => { const k = `${s}|${p}|${o}`; if (s === o || has.has(k)) return false; has.add(k); out.push({ s, p, o, why }); return true; };
+  for (let again = true, n = 0; again && n < 30; n++) {
+    again = false;
+    const all = [...S.facts, ...out];
+    for (const p of links()) {
+      const mine = all.filter((f) => f.p === p.id);
+      if (p.symmetric) for (const f of mine) again = add(f.o, p.id, f.s, 'Both ways') || again;
+      if (p.inverseOf && prop(p.inverseOf)) { for (const f of mine) again = add(f.o, p.inverseOf, f.s, 'Inverse') || again; for (const f of all.filter((x) => x.p === p.inverseOf)) again = add(f.o, p.id, f.s, 'Inverse') || again; }
+      if (p.subOf && prop(p.subOf)) for (const f of mine) again = add(f.s, p.subOf, f.o, 'A kind of') || again;
+      if (p.transitive) for (const a of mine) for (const b of mine) if (a.o === b.s) again = add(a.s, p.id, b.o, 'Carries on') || again;
+      if (p.chain && p.chain[0] && p.chain[1]) for (const a of all.filter((f) => f.p === p.chain[0])) for (const b of all.filter((f) => f.p === p.chain[1])) if (a.o === b.s) again = add(a.s, p.id, b.o, 'Follows from') || again;
+    }
+    for (const f of all.filter((x) => x.p === 'isA')) { const up = thing(f.o)?.subOf; if (up) again = add(f.s, 'isA', up, 'A kind of') || again; }
+  }
+  return out;
+}
+const wording = (pid) => (pid === 'isA' ? 'is a' : pid === 'kindOf' ? 'is a kind of' : prop(pid)?.label ?? pid);
+// ---------------------------------------------------------------- the graph
+const NS = 'http://www.w3.org/2000/svg';
+const mk = (tag, attrs, parent) => { const el = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, v); if (parent) parent.appendChild(el); return el; };
+let selected = null;
+function pencilAt(parent, x, y, cls, title) { const g = mk('g', { class: cls, transform: `translate(${x} ${y})`, role: 'button' }, parent); mk('circle', { r: 9, fill: '#17635a', stroke: '#fff', 'stroke-width': 1.5 }, g); mk('path', { d: 'M-4 4 L-3 1 L2 -4 L4 -2 L-1 3 Z', fill: '#fff' }, g); mk('title', {}, g).textContent = title; return g; }
+function draw() {
+  const svg = $('graph'); svg.textContent = '';
+  if (!S.things.length) mk('text', { class: 'hint', x: '50%', y: '45%' }, svg).textContent = 'An empty world. Press + to add the first thing.';
+  const R = 28, all = [...S.facts.map((f) => ({ ...f, stated: true })), ...classes().filter((c) => c.subOf).map((c) => ({ s: c.id, p: 'kindOf', o: c.subOf, stated: true })), ...concluded()];
+  const pairCount = new Map();
+  for (const f of all) {
+    const a = thing(f.s), b = thing(f.o); if (!a || !b) continue;
+    const key = [f.s, f.o].sort().join('|'), n = pairCount.get(key) ?? 0; pairCount.set(key, n + 1);
+    const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d, off = (n - 0) * 16 * (f.s < f.o ? 1 : -1);
+    const x1 = a.x + ux * R - uy * off, y1 = a.y + uy * R + ux * off, x2 = b.x - ux * (R + 6) - uy * off, y2 = b.y - uy * (R + 6) + ux * off;
+    const g = mk('g', { class: `edge${f.stated ? '' : ' concluded'}${f.p === 'isA' || f.p === 'kindOf' ? ' isa' : ''}` }, svg);
+    mk('line', { x1, y1, x2, y2, 'marker-end': 'url(#arrow)' }, g);
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, t = mk('text', { x: mx, y: my - 4 }, g);
+    t.textContent = wording(f.p) + (f.stated ? '' : ` (${f.why})`);
+    if (f.p !== 'isA' && f.p !== 'kindOf') { t.onclick = () => openPredicate(f.p, f); pencilAt(g, mx + Math.max(34, wording(f.p).length * 3.4 + 16), my - 8, 'ep', `Edit "${wording(f.p)}"`).onclick = () => openPredicate(f.p, f); }
+  }
+  const defs = mk('defs', {}, svg), m = mk('marker', { id: 'arrow', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
+  mk('path', { d: 'M0 0L10 5L0 10z', fill: 'currentColor' }, m);
+  for (const t of S.things) {
+    const g = mk('g', { class: `node${t.kind === 'class' ? ' class' : ''}${t.id === selected ? ' sel' : ''}`, transform: `translate(${t.x} ${t.y})`, 'data-id': t.id }, svg);
+    mk('circle', { class: 'shape', r: R }, g);
+    mk('text', { class: 'pic', y: 1 }, g).textContent = t.pic ?? (t.kind === 'class' ? '◌' : '·');
+    mk('text', { class: 'name', y: R + 15 }, g).textContent = t.label;
+    if (t.kind === 'class') pencilAt(g, R - 4, -R + 4, 'np', `Edit the class ${t.label}`).addEventListener('pointerdown', (e) => { e.stopPropagation(); openClass(t.id); });
+    else mk('circle', { class: 'ring', r: 8, cx: R + 2, cy: 0 }, g).addEventListener('pointerdown', (e) => startRubber(e, t));
+    g.addEventListener('pointerdown', (e) => startMove(e, t));
+  }
+  mk('line', { id: 'rubber', x1: 0, y1: 0, x2: 0, y2: 0, visibility: 'hidden' }, svg);
+  steps();
+}
+const svgPoint = (e) => { const r = $('graph').getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+function startMove(e, t) {
+  if (e.target.classList.contains('ring')) return;
+  const from = svgPoint(e), was = { x: t.x, y: t.y }; let moved = false;
+  const move = (ev) => { const p = svgPoint(ev); if (Math.hypot(p.x - from.x, p.y - from.y) > 4) moved = true; if (moved) { t.x = was.x + p.x - from.x; t.y = was.y + p.y - from.y; draw(); } };
+  const up = (ev) => { removeEventListener('pointermove', move); removeEventListener('pointerup', up); if (!moved) (t.kind === 'class' ? openClass(t.id) : openCard(t.id, ev)); };
+  addEventListener('pointermove', move); addEventListener('pointerup', up);
+}
+function startRubber(e, t) {
+  e.stopPropagation(); e.preventDefault();
+  const move = (ev) => { const p = svgPoint(ev), r = $('rubber'); r.setAttribute('x1', t.x); r.setAttribute('y1', t.y); r.setAttribute('x2', p.x); r.setAttribute('y2', p.y); r.setAttribute('visibility', 'visible'); };
+  const up = (ev) => {
+    removeEventListener('pointermove', move); removeEventListener('pointerup', up); $('rubber').setAttribute('visibility', 'hidden');
+    const p = svgPoint(ev), onto = S.things.find((x) => x.id !== t.id && Math.hypot(x.x - p.x, x.y - p.y) < 34);
+    if (Math.hypot(p.x - t.x, p.y - t.y) < 40) return;
+    if (onto) linkMenu(t, onto, ev); else openAdd({ from: t.id, at: p });
+  };
+  addEventListener('pointermove', move); addEventListener('pointerup', up);
+}
+// A ring dropped on another thing: which kind of fact joins them, or new words, or "is a" onto a class.
+function linkMenu(a, b, e) {
+  const menu = $('menu');
+  menu.innerHTML = `<b>${esc(a.label)} … ${esc(b.label)}</b>` + (b.kind === 'class' ? `<button data-is="1">${esc(a.label)} is a ${esc(b.label)}</button>` : links().map((p) => `<button data-p="${esc(p.id)}">${esc(`${a.label} ${p.label} ${b.label}`)}</button>`).join('') +
+    `<input type="text" id="menu-words" placeholder="new words, like: works at">`) + '<button data-cancel="1">Cancel</button>';
+  menu.style.left = `${Math.min(innerWidth - 270, e.clientX + 8)}px`; menu.style.top = `${Math.min(innerHeight - 220, e.clientY)}px`; menu.hidden = false;
+  menu.onclick = (ev) => { const btn = ev.target.closest('button'); if (!btn) return; menu.hidden = true; if (btn.dataset.cancel) return; snap(); state(a.id, btn.dataset.is ? 'isA' : btn.dataset.p, b.id); draw(); };
+  const w = $('menu-words'); if (w) w.onchange = () => { if (!w.value.trim()) return; menu.hidden = true; snap(); const p = addProp(w.value.trim()); state(a.id, p.id, b.id); draw(); say(`A new kind of fact: ${p.label}`); };
+}
+// ---------------------------------------------------------------- the picture chooser: one component (Add a thing, a card's picture, the class editor)
+function pictureChooser(host, picked, onPick) {
+  let q = '', kind = 'all';
+  host.innerHTML = `<div class="head"><b>Picture</b><input type="text" data-q placeholder="Search: bank, nurse, invoice…" style="flex:1"></div><div class="filters"></div><div class="pgrid"></div>` +
+    `<div class="under"><button class="link" data-own>In this world (${new Set(S.things.map((t) => t.pic).filter(Boolean)).size})</button><button class="link" data-address>From an address</button><button class="link" data-none>No picture</button></div>`;
+  const fill = () => {
+    host.querySelector('.filters').innerHTML = KINDS.map((k) => `<button class="chip${k === kind ? ' on' : ''}" data-kind="${k}">${k === 'all' ? 'All' : k[0].toUpperCase() + k.slice(1) + 's'}</button>`).join('');
+    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const found = PICTURES.filter((p) => (kind === 'all' || p.kind === kind) && words.every((w) => `${p.label} ${p.keys} ${p.kind}`.toLowerCase().includes(w)));
+    host.querySelector('.pgrid').innerHTML = found.map((p) => `<button data-pic="${p.emoji}" class="${p.emoji === picked ? 'on' : ''}" title="${esc(p.label)}"><span>${p.emoji}</span>${esc(p.label)}</button>`).join('') || '<p style="color:var(--quiet)">No picture by those words.</p>';
+  };
+  host.oninput = (e) => { if (e.target.matches('[data-q]')) { q = e.target.value; fill(); } };
+  host.onclick = (e) => {
+    const k = e.target.closest('[data-kind]'), p = e.target.closest('[data-pic]');
+    if (k) { kind = k.dataset.kind; fill(); }
+    else if (p) { picked = p.dataset.pic; fill(); onPick(picked); }
+    else if (e.target.closest('[data-none]')) { picked = null; fill(); onPick(null); }
+    else if (e.target.closest('[data-own]')) { q = ''; kind = 'all'; fill(); say('In the app: the pictures this world already holds'); }
+    else if (e.target.closest('[data-address]')) say('In the app: a box for the address of an image (https://…)');
+  };
+  fill();
+}
+// ---------------------------------------------------------------- Add a thing: the + , a ring dropped on empty canvas, the + under a view
+function openAdd({ from = null, at = null, name = '', pic = null } = {}) {
+  closeAll();
+  const A = { name, pic, is: new Set(), newClass: '', from, flipped: false, prop: links()[0]?.id ?? '', words: '' };
+  const dlg = $('dlg'), fromT = from ? thing(from) : null;
+  const paint = () => {
+    const newName = A.name.trim() || 'new thing', ends = A.flipped ? [`<span class="new">${esc(newName)}</span>`, esc(fromT?.label)] : [esc(fromT?.label), `<span class="new">${esc(newName)}</span>`];
+    const sentence = !fromT ? '' : `<div class="sentence">${ends[0]} <select data-prop>${links().map((p) => `<option value="${esc(p.id)}"${p.id === A.prop ? ' selected' : ''}>${esc(p.label)}</option>`).join('')}<option value=""${A.prop === '' ? ' selected' : ''}>new words…</option></select>` +
+      (A.prop === '' ? `<input type="text" data-words placeholder="works at" value="${esc(A.words)}" style="width:130px">` : '') + ` ${ends[1]} <button class="small" data-flip title="Say it the other way round">⇄ Flip</button></div>`;
+    dlg.innerHTML = `<div class="head"><h2>Add a thing</h2><button class="x" data-close aria-label="Close">×</button></div>${sentence}
+      <div class="who"><div class="bigpic">${A.pic ?? ''}</div><div style="flex:1">
+        <div class="row"><label class="l" for="add-name">Name</label><input type="text" id="add-name" value="${esc(A.name)}" placeholder="Bob" autocomplete="off"></div>
+        <div class="row"><span class="l">is a</span>${classes().map((c) => `<button class="chip${A.is.has(c.id) ? ' on' : ''}" data-class="${esc(c.id)}">${esc(c.label)}</button>`).join('')}<input type="text" data-new-class placeholder="+ a new kind, like Accountant" value="${esc(A.newClass)}" style="flex:1;min-width:150px"></div>
+      </div></div><div class="pp" id="add-pp"></div>
+      <div class="foot"><button class="link" data-elsewhere>Somebody from another world…</button><span><button data-close>Cancel</button> <button class="primary" data-add>Add</button></span></div>`;
+    pictureChooser($('add-pp'), A.pic, (p) => { A.pic = p; dlg.querySelector('.bigpic').textContent = p ?? ''; });
+  };
+  const keep = () => { A.name = $('add-name').value; A.newClass = dlg.querySelector('[data-new-class]').value; const w = dlg.querySelector('[data-words]'); if (w) A.words = w.value; };
+  const save = () => {
+    keep();
+    const name = A.name.trim(); if (!name) { $('add-name').focus(); return; }
+    if (fromT && A.prop === '' && !A.words.trim()) { dlg.querySelector('[data-words]').focus(); return; }
+    snap();
+    const t = addThing(name, A.pic, 'thing', at);
+    for (const c of A.is) state(t.id, 'isA', c);
+    if (A.newClass.trim()) state(t.id, 'isA', classNamed(A.newClass.trim(), t).id);
+    if (fromT) { const p = A.prop === '' ? addProp(A.words.trim()) : prop(A.prop); state(A.flipped ? t.id : fromT.id, p.id, A.flipped ? fromT.id : t.id); }
+    $('dlg-back').hidden = true; draw(); say(`${name} is in the world. One change, one Undo.`);
+  };
+  dlg.onclick = (e) => {
+    const c = e.target.closest('[data-class]');
+    if (e.target.closest('[data-close]')) $('dlg-back').hidden = true;
+    else if (c) { keep(); A.is.has(c.dataset.class) ? A.is.delete(c.dataset.class) : A.is.add(c.dataset.class); paint(); }
+    else if (e.target.closest('[data-flip]')) { keep(); A.flipped = !A.flipped; paint(); }
+    else if (e.target.closest('[data-add]')) save();
+    else if (e.target.closest('[data-elsewhere]')) say('In the app: the people of the built-in worlds, inside this dialog');
+  };
+  dlg.onchange = (e) => { if (e.target.matches('[data-prop]')) { keep(); A.prop = e.target.value; paint(); dlg.querySelector('[data-words]')?.focus(); } };
+  dlg.oninput = (e) => { if (e.target.id === 'add-name' && fromT) { const n = dlg.querySelector('.sentence .new'); if (n) n.textContent = e.target.value.trim() || 'new thing'; } };
+  dlg.onkeydown = (e) => { if (e.key === 'Enter' && e.target.matches('input[type=text]:not([data-q])')) save(); };
+  paint(); $('dlg-back').hidden = false; $('add-name').focus();
+}
+$('plus').onclick = () => openAdd();
+// ---------------------------------------------------------------- a thing's card
+const turtleOf = (id) => {
+  const t = thing(id), lines = [`    rdfs:label "${t.label}"`];
+  for (const f of S.facts.filter((x) => x.s === id && x.p !== 'isA').reverse()) lines.unshift(`    :${f.p} :${f.o}`);
+  for (const f of S.facts.filter((x) => x.s === id && x.p === 'isA').reverse()) lines.unshift(`    a :${f.o}`);
+  for (const [p, v] of Object.entries(S.vals[id] ?? {})) if (v !== '' && v != null) lines.push(`    :${p} ${prop(p)?.value === 'number' ? v : `"${v}"`}`);
+  return `:${id}\n${lines.join(' ;\n')} .`;
+};
+function valueOf(id, p) {
+  if (p.value !== 'formula') return S.vals[id]?.[p.id] ?? '';
+  const facts = [...S.facts, ...concluded()];
+  const one = (tid, name) => { const q = prop(name); if (!q || !q.value) throw new Error(`Unknown name {{${name}}}`); return Number(valueOf(tid, q)) || 0; };
+  let src = String(p.formula).replace(/^=/, '');
+  src = src.replace(/(SUM|MIN|MAX|COUNT)\(\s*\{\{([A-Za-z0-9]+)(?:\.([A-Za-z0-9]+))?\}\}\s*\)/g, (_, fn, link, val) => {
+    if (!prop(link) || prop(link).value) throw new Error(`Unknown link {{${link}}}`);
+    const to = facts.filter((f) => f.s === id && f.p === link).map((f) => f.o), ns = val ? to.map((o) => one(o, val)) : to.map(() => 1);
+    return String(fn === 'COUNT' ? to.length : fn === 'SUM' ? ns.reduce((a, b) => a + b, 0) : !ns.length ? 0 : fn === 'MIN' ? Math.min(...ns) : Math.max(...ns));
+  }).replace(/\{\{([A-Za-z0-9]+)\}\}/g, (_, n) => String(one(id, n)));
+  if (!/^[\d\s.+\-*/()]+$/.test(src)) throw new Error(`The formula could not be computed: ${src}`);
+  return Math.round(Function(`"use strict"; return (${src});`)() * 100) / 100;
+}
+let carded = null;
+function openCard(id, e) {
+  closeAll(true); carded = id; selected = id; draw();
+  const card = $('card'); card.hidden = false;
+  if (e) { card.style.left = `${Math.min(innerWidth - 390, e.clientX + 34)}px`; card.style.top = `${Math.max(34, Math.min(innerHeight - 420, e.clientY - 60))}px`; }
+  fillCard();
+}
+function fillCard() {
+  const t = thing(carded), card = $('card'); if (!t) { card.hidden = true; return; }
+  const con = concluded(), all = [...S.facts.map((f) => ({ ...f, stated: true })), ...con];
+  const isA = all.filter((f) => f.s === t.id && f.p === 'isA').map((f) => `<span class="chip ${f.stated ? 'stated' : 'concluded'}">${esc(nameOf(f.o))}${f.stated ? ` <span class="rm" data-unstate="${esc(`${f.s}|${f.p}|${f.o}`)}">×</span>` : ' <small>concluded</small>'}</span>`).join('');
+  const lines = links().map((p) => { const mine = all.filter((f) => f.s === t.id && f.p === p.id); const fits = !p.from || all.some((f) => f.s === t.id && f.p === 'isA' && f.o === p.from);
+    return !mine.length && !fits ? '' : `<li><span class="w">${esc(p.label)}</span>${mine.map((f) => `<span class="chip ${f.stated ? 'stated' : 'concluded'}">${thing(f.o)?.pic ?? ''} ${esc(nameOf(f.o))}${f.stated ? ` <span class="rm" data-unstate="${esc(`${f.s}|${f.p}|${f.o}`)}">×</span>` : ' <small>concluded</small>'}</span>`).join('')}<span class="sp"></span><button class="pencil" data-edit-prop="${esc(p.id)}" title="Edit “${esc(p.label)}”">✎</button></li>`; }).join('');
+  const vals = values().filter((p) => !p.of || all.some((f) => f.s === t.id && f.p === 'isA' && f.o === p.of)).map((p) => { let shown;
+    if (p.value === 'formula') { try { shown = `<span class="chip concluded">${esc(valueOf(t.id, p))} <small>worked out</small></span>`; } catch (err) { shown = `<span class="refused">${esc(err.message)}</span>`; } }
+    else shown = `<input type="${p.value === 'number' ? 'number' : 'text'}" data-val="${esc(p.id)}" value="${esc(S.vals[t.id]?.[p.id] ?? '')}" style="width:120px">`;
+    return `<li><span class="w">${esc(p.label)}</span>${shown}<span class="sp"></span><button class="pencil" data-edit-val="${esc(p.id)}" title="Edit “${esc(p.label)}”">✎</button></li>`; }).join('');
+  const tri = all.filter((f) => f.s === t.id).map((f) => `<tr class="${f.stated ? '' : 'c'}"><td>${esc(t.label)}</td><td>${esc(wording(f.p))}</td><td>${esc(nameOf(f.o))}${f.stated ? '' : ` (${f.why})`}</td></tr>`).join('');
+  const wasOpen = card.querySelector('details.more')?.open;
+  card.innerHTML = `<div class="head"><div class="who" style="flex:1"><button class="bigpic" data-pic title="Change the picture" style="width:52px;height:52px;font-size:28px">${t.pic ?? ''}</button><div style="flex:1"><input type="text" class="name" data-name value="${esc(t.label)}" aria-label="Name">
+    <div class="row" style="margin:2px 0"><span style="color:var(--quiet);font-size:.84rem">is a</span>${isA}<button class="chip" data-add-is title="Say what ${esc(t.label)} is">+</button></div></div></div><button class="x" data-close aria-label="Close">×</button></div>
+    <div id="card-pp" hidden class="pp"></div>
+    <ul>${lines}${vals}</ul>
+    <div class="foot"><span><button class="small" data-fact>+ fact</button> <button class="small" data-value>+ value</button></span><button class="small danger" data-leave>Remove ${esc(t.label)}</button></div>
+    <details class="more"${wasOpen ? ' open' : ''}><summary>Details: the triples and the OWL</summary><table class="tri">${tri || '<tr><td>Nothing is said of it yet.</td></tr>'}</table><pre class="ttl">${esc(turtleOf(t.id))}</pre></details>`;
+}
+$('card').onclick = (e) => {
+  const t = thing(carded), b = (s) => e.target.closest(s);
+  if (b('[data-close]')) { $('card').hidden = true; selected = null; draw(); }
+  else if (b('[data-pic]')) { const pp = $('card-pp'); pp.hidden = !pp.hidden; if (!pp.hidden) pictureChooser(pp, t.pic, (p) => { snap(); t.pic = p; draw(); fillCard(); }); }
+  else if (b('[data-unstate]')) { const [s, p, o] = b('[data-unstate]').dataset.unstate.split('|'); snap(); S.facts = S.facts.filter((f) => !(f.s === s && f.p === p && f.o === o)); draw(); fillCard(); }
+  else if (b('[data-edit-prop]')) openPredicate(b('[data-edit-prop]').dataset.editProp);
+  else if (b('[data-edit-val]')) openValue(b('[data-edit-val]').dataset.editVal);
+  else if (b('[data-value]')) openValue(null, S.facts.find((f) => f.s === t.id && f.p === 'isA')?.o ?? null);
+  else if (b('[data-leave]')) { snap(); S.things = S.things.filter((x) => x.id !== t.id); S.facts = S.facts.filter((f) => f.s !== t.id && f.o !== t.id); $('card').hidden = true; draw(); }
+  else if (b('[data-add-is]') || b('[data-fact]')) {
+    const isIs = !!b('[data-add-is]'), menu = $('menu'), r = e.target.getBoundingClientRect();
+    menu.innerHTML = isIs ? `<b>${esc(t.label)} is a…</b>${classes().map((c) => `<button data-o="${esc(c.id)}">${esc(c.label)}</button>`).join('')}<input type="text" id="menu-words" placeholder="a new kind">`
+      : `<b>${esc(t.label)}…</b><select id="menu-p">${links().map((p) => `<option value="${esc(p.id)}">${esc(p.label)}</option>`).join('')}</select>${S.things.filter((x) => x.kind !== 'class' && x.id !== t.id).map((x) => `<button data-o="${esc(x.id)}">${x.pic ?? ''} ${esc(x.label)}</button>`).join('')}<button data-newkind="1">a new kind of fact…</button>`;
+    menu.style.left = `${Math.min(innerWidth - 270, r.left)}px`; menu.style.top = `${Math.min(innerHeight - 260, r.bottom + 4)}px`; menu.hidden = false;
+    menu.onclick = (ev) => { const o = ev.target.closest('[data-o]'); if (ev.target.closest('[data-newkind]')) { menu.hidden = true; return openPredicate(null); } if (!o) return; const p = isIs ? 'isA' : $('menu-p')?.value; if (!p) return; menu.hidden = true; snap(); state(t.id, p, o.dataset.o); draw(); fillCard(); };
+    const w = $('menu-words'); if (w) w.onchange = () => { if (!w.value.trim()) return; menu.hidden = true; snap(); state(t.id, 'isA', classNamed(w.value.trim(), t).id); draw(); fillCard(); };
+  }
+};
+$('card').onchange = (e) => {
+  const t = thing(carded);
+  if (e.target.matches('[data-name]') && e.target.value.trim()) { snap(); t.label = e.target.value.trim(); draw(); fillCard(); }
+  if (e.target.matches('[data-val]')) { snap(); (S.vals[t.id] ??= {})[e.target.dataset.val] = e.target.value; fillCard(); steps(); }
+};
+// ---------------------------------------------------------------- the predicate editor (a line's pencil, a press on its label, a card line's pencil)
+let panelOf = null;
+function openPredicate(id, fact = null) {
+  $('menu').hidden = true;
+  let p = id ? prop(id) : null;
+  if (!p) { const words = prompt('The new kind of fact, in words (in the app: a box in this panel)', 'is friend of'); if (!words || !words.trim()) return; snap(); p = addProp(words.trim()); }
+  panelOf = { kind: 'prop', id: p.id, fact }; fillPanel(); steps();
+}
+function fillPanel() {
+  const panel = $('panel'); if (!panelOf) { panel.hidden = true; return; }
+  panel.hidden = false;
+  if (panelOf.kind === 'class') return fillClass();
+  if (panelOf.kind === 'value') return fillValue();
+  const p = prop(panelOf.id), eg = panelOf.fact ?? S.facts.find((f) => f.p === p.id), a = eg ? nameOf(eg.s) : 'A', b = eg ? nameOf(eg.o) : 'B';
+  const others = links().filter((x) => x.id !== p.id), opts = (sel) => `<option value="">choose…</option>${others.map((x) => `<option value="${esc(x.id)}"${x.id === sel ? ' selected' : ''}>${esc(x.label)}</option>`).join('')}<option value="+">new words…</option>`;
+  const cls = (sel, key) => `<select data-set="${key}"><option value="">anything</option>${classes().map((c) => `<option value="${esc(c.id)}"${c.id === sel ? ' selected' : ''}>${esc(c.label)}</option>`).join('')}<option value="+">a new kind…</option></select>`;
+  const sw = (key, on, title, example, extra = '') => `<label class="switch${on ? ' on' : ''}"><input type="checkbox" data-sw="${key}"${on ? ' checked' : ''}><b>${title}</b><span class="eg">${example}</span>${extra ? `<span class="with">${extra}</span>` : ''}</label>`;
+  const n = S.facts.filter((f) => f.p === p.id).length, follows = concluded().filter((f) => f.p === p.id).length;
+  panel.innerHTML = `<div class="head"><h2>${esc(p.label)}</h2><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="row"><label class="l">Words</label><input type="text" data-set="label" value="${esc(p.label)}"></div>
+    <div class="row"><label class="l">Read the other way round</label><input type="text" data-set="inverse" value="${esc(p.inverse)}" placeholder="employs"></div>
+    ${p.inverse ? `<div class="row"><span class="l"></span><span style="color:var(--quiet);font-size:.82rem">${esc(`${b} ${p.inverse} ${a}`)}</span></div>` : ''}
+    <div class="row"><span class="l">From</span>${cls(p.from, 'from')}<span style="color:var(--quiet)">to</span>${cls(p.to, 'to')}</div>
+    <div class="row"><span class="l">How many</span><span class="seg"><button data-single="0" class="${p.single ? '' : 'on'}">many</button><button data-single="1" class="${p.single ? 'on' : ''}">one at a time</button></span></div>
+    ${sw('symmetric', p.symmetric, 'Both ways', esc(`${a} ${p.label} ${b}, so ${b} ${p.label} ${a}`))}
+    ${sw('transitive', p.transitive, 'Carries on', esc(`${a} ${p.label} ${b} and ${b} ${p.label} C, so ${a} ${p.label} C`))}
+    ${sw('inverseOf', !!p.inverseOf, 'Inverse of', esc(`${a} ${p.label} ${b}, so ${b} ${prop(p.inverseOf)?.label ?? '…'} ${a}`), `<select data-set="inverseOf">${opts(p.inverseOf)}</select>`)}
+    ${sw('subOf', !!p.subOf, 'A kind of', esc(`${a} ${p.label} ${b}, so ${a} ${prop(p.subOf)?.label ?? '…'} ${b}`), `<select data-set="subOf">${opts(p.subOf)}</select>`)}
+    ${sw('disjointWith', !!p.disjointWith, 'Never with', esc(`${a} ${p.label} ${b} and ${a} ${prop(p.disjointWith)?.label ?? '…'} ${b} is a contradiction`), `<select data-set="disjointWith">${opts(p.disjointWith)}</select>`)}
+    ${sw('chain', !!p.chain, 'Follows from', 'one kind of fact, then another, gives this one', `<select data-chain="0">${opts(p.chain?.[0])}</select> then <select data-chain="1">${opts(p.chain?.[1])}</select>`)}
+    <div class="foot"><span>${n} stated${follows ? `, ${follows} more follow` : ''}</span><button class="small danger" data-remove>Remove this kind of fact</button></div>
+    <details class="more"><summary>The OWL of it</summary><pre class="ttl">${esc(propTurtle(p))}</pre></details>`;
+}
+const propTurtle = (p) => [`:${p.id} a owl:ObjectProperty${p.symmetric ? ', owl:SymmetricProperty' : ''}${p.transitive ? ', owl:TransitiveProperty' : ''}${p.single ? ', owl:FunctionalProperty' : ''}`, `    rdfs:label "${p.label}"`,
+  p.from && `    rdfs:domain :${p.from}`, p.to && `    rdfs:range :${p.to}`, p.inverseOf && `    owl:inverseOf :${p.inverseOf}`, p.subOf && `    rdfs:subPropertyOf :${p.subOf}`, p.disjointWith && `    owl:propertyDisjointWith :${p.disjointWith}`,
+  p.chain?.[0] && p.chain?.[1] && `    owl:propertyChainAxiom ( :${p.chain[0]} :${p.chain[1]} )`].filter(Boolean).join(' ;\n') + ' .';
+const newWords = (ask, fallback) => { const w = prompt(ask, fallback); return w && w.trim() ? w.trim() : null; };
+$('panel').onchange = (e) => {
+  if (!panelOf) return;
+  if (panelOf.kind === 'class') return classChange(e);
+  if (panelOf.kind === 'value') return valueChange(e);
+  const p = prop(panelOf.id), t = e.target;
+  snap();
+  if (t.dataset.sw) { const k = t.dataset.sw; if (['symmetric', 'transitive'].includes(k)) p[k] = t.checked; else if (k === 'chain') p.chain = t.checked ? [null, null] : null; else if (!t.checked) p[k] = null; else say('Choose which kind of fact in the list beside it'); }
+  else if (t.dataset.set) {
+    const k = t.dataset.set; let v = t.value;
+    if (v === '+') v = ['from', 'to'].includes(k) ? (newWords('The new kind of thing', 'Person') ? classNamed(prompt.last).id : '') : (newWords('The new kind of fact, in words', 'employs') ? addProp(prompt.last).id : '');
+    if (k === 'label' && !v.trim()) v = p.label;
+    p[k] = v === '' && k !== 'inverse' ? null : v;
+    if (k === 'inverseOf' && v && !p.inverse) p.inverse = prop(v).label;
+  } else if (t.dataset.chain) { let v = t.value; if (v === '+') v = newWords('The new kind of fact, in words', 'is part of') ? addProp(prompt.last).id : ''; p.chain ??= [null, null]; p.chain[Number(t.dataset.chain)] = v || null; }
+  draw(); fillPanel(); if ($('card').hidden === false) fillCard();
+};
+// (the mock asks for new words with the browser's own prompt; its last answer is kept for the line that uses it)
+{ const real = window.prompt.bind(window); window.prompt = (...a) => { const r = real(...a); window.prompt.last = r ? r.trim() : ''; return r; }; window.prompt.last = ''; }
+$('panel').onclick = (e) => {
+  if (!panelOf) return;
+  if (e.target.closest('[data-close]')) { panelOf = null; fillPanel(); return; }
+  if (panelOf.kind === 'class') return classClick(e);
+  if (panelOf.kind === 'value') return valueClick(e);
+  const p = prop(panelOf.id), s = e.target.closest('[data-single]');
+  if (s) { snap(); p.single = s.dataset.single === '1'; fillPanel(); }
+  if (e.target.closest('[data-remove]')) { snap(); S.props = S.props.filter((x) => x.id !== p.id); S.facts = S.facts.filter((f) => f.p !== p.id); panelOf = null; fillPanel(); draw(); }
+};
+// ---------------------------------------------------------------- the class editor (the pencil on a class's circle)
+function openClass(id) { $('menu').hidden = true; panelOf = { kind: 'class', id }; selected = id; draw(); fillPanel(); }
+function fillClass() {
+  const c = thing(panelOf.id), others = classes().filter((x) => x.id !== c.id), members = [...S.facts, ...concluded()].filter((f) => f.p === 'isA' && f.o === c.id);
+  $('panel').innerHTML = `<div class="head"><h2>${esc(c.label)} <small style="color:var(--quiet);font-weight:500">a kind of thing</small></h2><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="who"><button class="bigpic" data-pic style="width:52px;height:52px;font-size:28px" title="Change the picture">${c.pic ?? ''}</button><div style="flex:1"><div class="row"><label class="l">Name</label><input type="text" data-cset="label" value="${esc(c.label)}"></div></div></div>
+    <div id="class-pp" class="pp" hidden></div>
+    <div class="row"><span class="l">A kind of</span><select data-cset="subOf"><option value="">nothing broader</option>${others.map((x) => `<option value="${esc(x.id)}"${x.id === c.subOf ? ' selected' : ''}>${esc(x.label)}</option>`).join('')}<option value="+">a new kind…</option></select></div>
+    <div class="row"><span class="l">Never also</span>${c.disjoint.map((d) => `<span class="chip stated">${esc(nameOf(d))} <span class="rm" data-undisjoint="${esc(d)}">×</span></span>`).join('')}<select data-cset="disjoint"><option value="">+</option>${others.filter((x) => !c.disjoint.includes(x.id)).map((x) => `<option value="${esc(x.id)}">${esc(x.label)}</option>`).join('')}</select></div>
+    <div class="row"><span class="l">Members (${members.length})</span>${members.map((f) => `<span class="chip ${S.facts.includes(f) ? 'stated' : 'concluded'}">${thing(f.s)?.pic ?? ''} ${esc(nameOf(f.s))}</span>`).join('') || '<span style="color:var(--quiet)">none yet</span>'}</div>
+    <label class="switch"><input type="checkbox" data-defined><b>Worked out from facts</b><span class="eg">has at least 2 Person that works at it. In the app: the shapes a definition can take.</span></label>
+    <div class="foot"><span></span><button class="small danger" data-remove>Remove this kind</button></div>
+    <details class="more"><summary>The OWL of it</summary><pre class="ttl">${esc([`:${c.id} a owl:Class`, `    rdfs:label "${c.label}"`, c.subOf && `    rdfs:subClassOf :${c.subOf}`, ...c.disjoint.map((d) => `    owl:disjointWith :${d}`)].filter(Boolean).join(' ;\n') + ' .')}</pre></details>`;
+}
+function classChange(e) {
+  const c = thing(panelOf.id), k = e.target.dataset.cset; if (!k) return;
+  snap(); let v = e.target.value;
+  if (k === 'label') { if (v.trim()) c.label = v.trim(); }
+  else if (k === 'subOf') { if (v === '+') v = newWords('The broader kind of thing', 'Place') ? classNamed(prompt.last, c).id : ''; c.subOf = v || null; }
+  else if (k === 'disjoint' && v) c.disjoint.push(v);
+  draw(); fillPanel();
+}
+function classClick(e) {
+  const c = thing(panelOf.id), u = e.target.closest('[data-undisjoint]');
+  if (u) { snap(); c.disjoint = c.disjoint.filter((d) => d !== u.dataset.undisjoint); fillPanel(); }
+  else if (e.target.closest('[data-pic]')) { const pp = $('class-pp'); pp.hidden = !pp.hidden; if (!pp.hidden) pictureChooser(pp, c.pic, (p) => { snap(); c.pic = p; draw(); $('panel').querySelector('[data-pic]').textContent = p ?? ''; }); }
+  else if (e.target.closest('[data-remove]')) { snap(); S.things = S.things.filter((x) => x.id !== c.id); S.facts = S.facts.filter((f) => f.o !== c.id && f.s !== c.id); panelOf = null; fillPanel(); draw(); }
+}
+// ---------------------------------------------------------------- the value and formula editor
+function openValue(id, of = null) { $('menu').hidden = true; panelOf = { kind: 'value', id, draft: id ? { ...prop(id) } : { label: '', value: 'number', formula: '', of }, refused: '' }; fillPanel(); }
+$('new-value').onclick = () => openValue(null);
+function fillValue() {
+  const d = panelOf.draft, kinds = [['text', 'Text'], ['number', 'Number'], ['yesno', 'Yes/no'], ['moment', 'Moment'], ['formula', 'Worked out']];
+  const offers = [...values().filter((v) => v.id !== panelOf.id).map((v) => `{{${v.id}}}`), ...links().flatMap((l) => [`COUNT({{${l.id}}})`, ...values().filter((v) => v.value !== 'formula').map((v) => `SUM({{${l.id}.${v.id}}})`)])].slice(0, 14);
+  $('panel').innerHTML = `<div class="head"><h2>${panelOf.id ? esc(d.label) : 'A value'}</h2><button class="x" data-close aria-label="Close">×</button></div>
+    <div class="row"><label class="l">Name</label><input type="text" data-v="label" value="${esc(d.label)}" placeholder="amount owed"></div>
+    <div class="row"><span class="l">Said of</span><select data-v="of"><option value="">anything</option>${classes().map((c) => `<option value="${esc(c.id)}"${c.id === d.of ? ' selected' : ''}>${esc(c.label)}</option>`).join('')}</select></div>
+    <div class="row"><span class="seg">${kinds.map(([k, w]) => `<button data-vkind="${k}" class="${d.value === k ? 'on' : ''}">${w}</button>`).join('')}</span></div>
+    ${d.value !== 'formula' ? '' : `<div class="row"><input type="text" class="formula" data-v="formula" value="${esc(d.formula ?? '')}" placeholder="=SUM({{hasInvoice.total}}) - SUM({{hasPayment.amount}})" spellcheck="false"></div>
+      <div class="offer">${offers.map((o) => `<button class="chip" data-insert="${esc(o)}">${esc(o)}</button>`).join('') || '<span style="color:var(--quiet);font-size:.82rem">Names are offered here once the world has values and links: {{total}}, SUM({{hasInvoice.total}}), NOW()</span>'}</div>`}
+    ${panelOf.refused ? `<p class="refused">The world refused it: ${esc(panelOf.refused)}</p>` : ''}
+    <div class="foot"><span>${panelOf.id ? '' : 'Save adds it to the world'}</span><button class="primary" data-save>Save</button></div>`;
+}
+function valueChange(e) { const k = e.target.dataset.v; if (k) panelOf.draft[k] = e.target.value || (k === 'of' ? null : ''); }
+function valueClick(e) {
+  const d = panelOf.draft, k = e.target.closest('[data-vkind]'), ins = e.target.closest('[data-insert]');
+  for (const el of $('panel').querySelectorAll('[data-v]')) d[el.dataset.v] = el.value || (el.dataset.v === 'of' ? null : '');
+  if (k) { d.value = k.dataset.vkind; fillPanel(); }
+  else if (ins) { d.formula = `${d.formula || '='}${d.formula && !/[=(+\-*/ ]$/.test(d.formula) ? ' ' : ''}${ins.dataset.insert}`; fillPanel(); }
+  else if (e.target.closest('[data-save]')) {
+    if (!d.label.trim()) { panelOf.refused = 'A value needs a name'; return fillPanel(); }
+    const made = { ...addPropShape(), ...d, id: panelOf.id ?? camel(d.label), label: d.label.trim() };
+    if (d.value === 'formula') { try { if (!String(d.formula).trim()) throw new Error('A worked-out value needs a formula'); const on = S.things.find((t) => t.kind !== 'class' && (!d.of || S.facts.some((f) => f.s === t.id && f.p === 'isA' && f.o === d.of))); if (on) valueOf(on.id, made); } catch (err) { panelOf.refused = err.message; return fillPanel(); } }
+    snap();
+    if (panelOf.id) Object.assign(prop(panelOf.id), made); else S.props.push(made);
+    panelOf = null; fillPanel(); draw(); if (!$('card').hidden) fillCard(); say(`${made.label}: open a card to see it`);
+  }
+}
+const addPropShape = () => ({ inverse: '', from: null, to: null, single: true, symmetric: false, transitive: false, inverseOf: null, subOf: null, disjointWith: null, chain: null, formula: null, of: null });
+// ---------------------------------------------------------------- the scenario's checklist
+const STEPS = [
+  ['Add Bob: pick a picture, and after "is a" type Accountant, a kind the world does not have yet. Press Add.', () => S.things.some((t) => t.label === 'Bob') && S.facts.some((f) => f.p === 'isA')],
+  ['Point at the Accountant circle and press its pencil: the class editor. Make it a kind of Person (a new kind).', () => classes().some((c) => c.subOf)],
+  ['Drag the dot on Bob\'s right out onto empty canvas. Pick a bank, name it Bingham Financial, choose "new words" and type works at, and make it a Building.', () => links().length > 0 && S.facts.some((f) => f.p !== 'isA')],
+  ['Drag out from Bingham Financial and add Linda. Press Flip, so it says Linda works at Bingham Financial.', () => links().some((p) => S.facts.filter((f) => f.p === p.id).length >= 2 && new Set(S.facts.filter((f) => f.p === p.id).map((f) => f.o)).size === 1)],
+  ['Point at a "works at" line and press its pencil (or press the words): the predicate editor. Set From and To, and the words the other way round.', () => links().some((p) => p.inverse || p.from || p.to)],
+  ['Drag Bob\'s dot onto Linda and type new words: is friend of. Open its editor and switch on Both ways. The dashed line is what follows.', () => links().some((p) => p.symmetric || p.transitive || p.inverseOf || p.chain)],
+  ['Press + value: add a number "salary", then a Worked out value with a formula. Open Bob\'s card, type his salary, and open Details for the triples and the OWL.', () => values().some((p) => p.value === 'formula')],
+];
+function steps() { $('steps').innerHTML = STEPS.map(([text, done], n) => { const ok = done(); return `<li class="${ok ? 'done' : ''}"><i>${ok ? '✓' : n + 1}</i><span>${esc(text)}</span></li>`; }).join(''); }
+function closeAll(keepPanel = false) { $('dlg-back').hidden = true; $('card').hidden = true; $('menu').hidden = true; if (!keepPanel) { panelOf = null; $('panel').hidden = true; } }
+addEventListener('keydown', (e) => { if (e.key === 'Escape') { $('menu').hidden = true; $('dlg-back').hidden = true; $('card').hidden = true; } });
+addEventListener('resize', draw);
+// The first screen: Bob half-added (his name and a picture are in; what he is, is still to say).
+draw();
+openAdd({ name: 'Bob', pic: '👨‍💼' });
+window.__mock = { S, openAdd, openPredicate, openClass, openCard, openValue, concluded, valueOf, addThing, addProp, state, classNamed, draw };
+</script>
+</body>
+</html>

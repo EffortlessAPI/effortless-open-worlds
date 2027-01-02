@@ -1,26 +1,18 @@
-// The world's clock box offers speeds in small steps: 1, 2, 5 and 10 times (owner, 2026-12-21, of the Family Fair film: "2x to 10x is too big. It should go
-// 2x, 5x, and then maybe 10x as well"); 60 stays for the worlds whose day is hours (The Valley Line, Town Hall). Each is the clock op's speed.
+// A speed the world's clock is given: any number up to 19200 either way (backwards below 0; the box's slider: world-clock-panel.test.mjs), never 0 or more than
+// that; and an odd one is printed as a person reads it.
 // Run: node --test testing/app/world-clock-speeds.test.mjs        (port 44037)
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { startApp } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
-test('the clock box offers 1, 2, 5, 10 (and 60), each setting the world\'s speed', { timeout: 120000 }, async () => {
+test('the clock takes a speed up to 19200 either way, and refuses 0 and more', { timeout: 120000 }, async () => {
   const app = await startApp({ port: 44037 });
-  const page = await openPage('http://127.0.0.1:44037/?stop=street');
   try {
-    await page.size(1500, 800);
-    await page.until(`!!window.worldClock && !!document.querySelector('.world-clock .clock-open')`, 'the band\'s clock');
-    await page.run(`document.querySelector('.world-clock .clock-open').click()`);
-    // (since 2026-12-27 the speeds are the stops of a slider: world-clock-panel.test.mjs)
-    const SLIDER = `document.querySelector('.world-clock input.clock-speed')`;
-    assert.deepEqual(await page.run(`${SLIDER}.dataset.speeds.split(',')`), ['1', '2', '5', '10', '60']);
-    await page.until(`!${SLIDER}.disabled`, 'the slider ready');
-    await page.run(`(() => { const s = ${SLIDER}; s.value = '2'; s.dispatchEvent(new Event('input', { bubbles: true })); s.dispatchEvent(new Event('change', { bubbles: true })); return true; })()`);
-    await page.until(`document.querySelector('.world-clock .clock-speed-now').textContent === '5×' && !${SLIDER}.disabled`, '5 times on');
-    assert.equal(Number((await app.api('GET', '/api/world')).clock.speed), 5);
-  } finally { await page.close(); app.stop(); }
+    const speed = (n) => app.api('POST', '/api/world/edit', { ops: [{ op: 'clock', running: true, speed: n }] });
+    for (const n of [19200, -19200, -1]) { await speed(n); assert.equal(Number((await app.api('GET', '/api/world')).clock.speed), n); }
+    for (const n of [0, 19201, -19201]) await assert.rejects(speed(n), /speed/, String(n));
+  } finally { app.stop(); }
 });
 
 // A speed a caller sets is printed as a person reads it (owner's film, 2026-12-24: the header read "5:40:26 PM 3.1882671767894153×"): at most one decimal.

@@ -76,13 +76,16 @@ speed should be a slider rather than a series of buttons. And all of the wrappin
 it's a date - but has no date helper capabilities."
 
 - **The box of the world's clock** (`app/public/world-clock.js`, looks in `stops.css`): the time and its day are text a person can select, beside Copy,
-  which copies the shown instant as ISO-8601 to the second (`2026-12-25T18:05:18Z`). Speed is a slider whose stops are the speeds offered (1, 2, 5, 10 and
-  60, the `SPEEDS` the buttons had), said as it moves and set when it is let go (the clock op's `speed`, running, as the buttons did); a speed set elsewhere
-  stands at the nearest stop by ratio and is said with one decimal. Stop and Run is a button beside it. The six wind steps are one line. "Set to" is a field
+  which copies the shown instant as ISO-8601 to the second (`2026-12-25T18:05:18Z`). **How time goes is one slider** (owner, 2027-01-01: "The timeUI
+  should just have 1 slider"): the middle is paused, seven clicks right are 1, 10, 60, 300, 1200, 4800 and 19200 times (`SPEEDS`), seven left the same
+  backwards (a speed below 0; the clock op takes up to 19200 either way), said as it moves and set when let go; Pause puts it in the middle (stopped).
+  The speed and wind buttons are gone (the op's `by` stays, for Discuss). A speed set elsewhere stands at the nearest click by ratio and is said with one
+  decimal. "Set to" is a field
   a time is pasted or typed into, read by `readInstant` of `time-words.js` (ISO, or "6:05:18 PM 2026-12-25" as the box shows it and a person selects it),
   set on Enter or Set; what cannot be read is said (`clock-unreadable`) and nothing is set. The browser's date and time chooser is behind a calendar beside
-  the field and writes what it chooses into it. Nothing wraps at the band's width or 360 px wide. Words: PageTexts `clock-copy`, `clock-copied`,
-  `clock-paste`, `clock-pick`, `clock-unreadable` and their titles. Test: `world-clock-panel.test.mjs` (`world-clock-speeds.test.mjs` now moves the slider).
+  the field and writes what it chooses into it. Nothing wraps at the band's width or 360 px wide. Words: PageTexts
+  `clock-pause`, `clock-runs-back`, `clock-copy`, `clock-copied`,
+  `clock-paste`, `clock-pick`, `clock-unreadable` and their titles. Test: `world-clock-panel.test.mjs` (`world-clock-speeds.test.mjs`: the speeds the op takes).
 - **A moment on a card has a calendar** (`graph.js`, the card's box of a kind of fact whose Datatype is `xsd:dateTime`), under the box before the time as a
   person reads it (beside it, it took the width a whole date and time needs: `card-values-readable.test.mjs`). It opens the browser's chooser at the box's
   time (UTC); what is chosen is written in the box at once in the shape the box held (`fromPicker`: the zone it had when it was UTC's, none when it

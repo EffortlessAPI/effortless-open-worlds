@@ -8,7 +8,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { startApp } from '../her-app/lib.mjs';
+import { startApp, discussed } from '../her-app/lib.mjs';
 import { openPage } from './browser.mjs';
 
 const PORT = 43269, FAKE = 43270;
@@ -55,13 +55,13 @@ test('the conversation changes the world with the pages\' own operations, says w
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   try {
     const before = await app.api('GET', '/api/world-admin/changes');
-    const r = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'Dax has a little brother, Maya. Turn on the inverse rule, make big schools bigger and give schools a mascot.' }] });
+    const r = await discussed(app.api, { messages: [{ role: 'user', content: 'Dax has a little brother, Maya. Turn on the inverse rule, make big schools bigger and give schools a mascot.' }] });
     assert.match(r.reply, /Maya is Dax's child/);
     assert.deepEqual(r.actions.map((a) => [a.tool, a.error]), [['add_person', false], ['state_fact', false], ['switch_rule', false], ['set_setting', false], ['add_property', false], ['state_fact', false], ['state_fact', true]],
       'what was done is listed, the one that failed as a failure, and the reading of the world is not');
     assert.match(r.actions.at(-1).result, /Not a property|nonsense/, 'a failed tool says why, to the model and to the reader');
     assert.ok(model.seen.every((s) => s.key === 'test-key-not-real'), 'the key in the app\'s environment is the one sent, and only to the address named');
-    assert.ok(model.seen[0].body.tools.length === 16 && model.seen[0].body.tools.some((t) => t.name === 'include') && /one world/.test(model.seen[0].body.system), 'the tools, a derived value, the world\'s clock and what the world includes among them');
+    assert.ok(model.seen[0].body.tools.length === 18 && model.seen[0].body.tools.some((t) => t.name === 'include') && /one world/.test(model.seen[0].body.system), 'the tools, a derived value, the world\'s clock and what the world includes among them');
 
     const page = await app.api('GET', '/api/page');
     const facts = page.facts.filter((f) => f.is_in_effect).map((f) => f.statement_id);
@@ -93,7 +93,7 @@ test('a link the conversation adds can be symmetric: the symmetric rule conclude
   });
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   try {
-    const r = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'Donny and Tessa are cousins, and cousins are symmetric.' }] });
+    const r = await discussed(app.api, { messages: [{ role: 'user', content: 'Donny and Tessa are cousins, and cousins are symmetric.' }] });
     assert.deepEqual(r.actions.map((a) => [a.tool, a.error]), [['add_property', false], ['state_fact', false], ['switch_rule', false]], JSON.stringify(r.actions));
     const page = await app.api('GET', '/api/page');
     const prop = (await app.api('GET', '/api/world-admin/tables/Properties')).rows.find((x) => x.PropertyId === 'isCousinOf');
@@ -132,7 +132,7 @@ test('what somebody is, is a class: a name that is no class is refused in words 
   try {
     const before = await app.api('GET', '/api/world');
     // The name is no class: nothing is stated, nobody is made, and the world still answers.
-    const no = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'Mr. Carter is a mechanic' }] });
+    const no = await discussed(app.api, { messages: [{ role: 'user', content: 'Mr. Carter is a mechanic' }] });
     assert.deepEqual(no.actions.map((a) => [a.tool, a.error]), [['state_fact', true]], JSON.stringify(no.actions));
     assert.match(no.actions[0].result, /Mechanic/, 'the refusal names what was typed');
     assert.match(no.actions[0].result, /not a class/, 'says it is no class');
@@ -142,7 +142,7 @@ test('what somebody is, is a class: a name that is no class is refused in words 
     assert.deepEqual(still.individuals.map((i) => i.id), before.individuals.map((i) => i.id), 'nobody was made: not Mr. Carter, and no individual named Mechanic');
     assert.deepEqual(still.classes.map((c) => c.id), before.classes.map((c) => c.id), 'and no class');
     // The class is added, as a kind of Person, and then somebody is one.
-    const yes = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'Add a class Mechanic, a kind of Person, and say Mr. Carter is one.' }] });
+    const yes = await discussed(app.api, { messages: [{ role: 'user', content: 'Add a class Mechanic, a kind of Person, and say Mr. Carter is one.' }] });
     assert.deepEqual(yes.actions.map((a) => [a.tool, a.error]), [['add_class', false], ['state_fact', false], ['switch_rule', false]], JSON.stringify(yes.actions));
     assert.match(yes.actions[0].result, /Mechanic/, 'what was added is said');
     assert.ok(described.classes.some((c) => c.id === 'Mechanic' && c.kind_of === 'Person'), 'the model is told the classes there are: ' + JSON.stringify(described.classes));
@@ -154,13 +154,12 @@ test('what somebody is, is a class: a name that is no class is refused in words 
     assert.ok(world.isA.some((m) => m.individual === 'MrCarter' && m.class === 'Person' && m.concluded && !m.stated), 'and conclude that he is a Person, because a Mechanic is a kind of Person');
     // The pages' own way says the same: the object of "is a" is a class, of a link somebody in the world; a class is a change of its own.
     const edit = (...ops) => app.api('POST', '/api/world/edit', { ops });
-    await assert.rejects(() => edit({ op: 'state', subject: 'Dax', property: 'isA', objectNamed: 'Plumber' }), /Plumber.*not a class/s);
     await assert.rejects(() => edit({ op: 'state', subject: 'Dax', property: 'isA', object: 'Donny' }), /Donny.*not a class/s);
     await assert.rejects(() => edit({ op: 'state', subject: 'Dax', property: 'isParentOf', object: 'Mechanic' }), /Mechanic is a class/);
     await assert.rejects(() => edit({ op: 'class', label: 'Mechanic' }), /already/);
     await assert.rejects(() => edit({ op: 'class', label: 'Donny' }), /Donny/);
-    const after = (await edit({ op: 'class', label: 'Plumber' }, { op: 'state', subject: 'Dax', property: 'isA', object: 'Plumber' })).view;
-    assert.ok(after.classes.some((c) => c.id === 'Plumber' && c.carried === true) && after.isA.some((m) => m.individual === 'Dax' && m.class === 'Plumber' && m.stated), 'a class added from a page, and somebody stated to be one');
+    const after = (await edit({ op: 'state', subject: 'Dax', property: 'isA', objectNamed: 'Plumber' })).view;
+    assert.ok(after.classes.some((c) => c.id === 'Plumber' && c.carried === true) && after.isA.some((m) => m.individual === 'Dax' && m.class === 'Plumber' && m.stated), 'a name the world has no class by is made one from a page (owner, 2027-01-01: "This should make it a class."), and somebody stated to be one');
     assert.equal(after.classes.find((c) => c.id === 'Plumber').subClassOf, 'Person', 'a class that is said to be a kind of nothing is a kind of Person (the rulebook says which: __meta__ new-class-kind-of)');
     // A class there is already is CHANGED, not added again under another name (owner, 2026-12-19: "I want to make Library a subclass of
     // Building ... Why can't we do this?"): from a page, and by the conversation, whose add_class with a kind named does the same.
@@ -172,7 +171,7 @@ test('what somebody is, is a class: a name that is no class is refused in words 
     await assert.rejects(() => edit({ op: 'class', class: 'School', subClassOf: 'Person' }), /platform's own/);
     await assert.rejects(() => edit({ op: 'class', class: 'Gardener', subClassOf: 'Person' }), /Gardener.*not a class/s);
     await edit({ op: 'class', class: 'Plumber', subClassOf: 'Person' });
-    const again = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'CHANGE: make Plumber a kind of Building, then of nothing' }] });
+    const again = await discussed(app.api, { messages: [{ role: 'user', content: 'CHANGE: make Plumber a kind of Building, then of nothing' }] });
     assert.deepEqual(again.actions.map((a) => [a.tool, a.error]), [['add_class', false], ['change_class', false]], JSON.stringify(again.actions));
     assert.match(again.actions[0].result, /Plumber is a kind of Building now/);
     assert.match(again.actions[1].result, /Plumber is a kind of nothing now/);
@@ -191,10 +190,13 @@ test('what somebody is, is a class: a name that is no class is refused in words 
 // count as use (attends, works at) are each a subproperty of one kind of fact, and Empty building counts that one. A change the world cannot be
 // computed with is refused in words and nothing changes.
 test('the rails: the conversation reads and writes the ontology\'s own tables, a rule is a row it can rewrite, and a change that cannot work is refused and undone', { timeout: 15 * 60 * 1000 }, async () => {
-  let definitions = null, refused = null;
+  let definitions = null, refused = null, toldLater = '';
   const model = await fakeModel((req) => {
     const results = lastResults(req), ids = results.map((r) => r.tool_use_id), said = req.messages[0].content;
     if (/^BREAK/.test(said)) {
+      // (the world is computed once the model is done, 2026-12-31: a change refused only then is taken back, and the model is told in words)
+      const last = req.messages.at(-1), note = Array.isArray(last.content) ? last.content.find((b) => b.type === 'text') : null;
+      if (note) { toldLater = note.text; return says('None of those could be done.'); }
       if (!results.length) return calls(use('b1', 'change_row', { table: 'ClassDefinitions', key: 'EmptyBuilding', values: { IntersectionOf: 'Nonsense' } }), use('b2', 'change_row', { table: 'Things', key: 'School', values: { SubClassOf: 'Person' } }),
         use('b3', 'add_row', { table: 'PageTexts', values: { PageTextId: 'x', Text: 'y' } }), use('b4', 'remove_row', { table: 'Properties', key: 'attends' }));
       refused = results;
@@ -219,7 +221,7 @@ test('the rails: the conversation reads and writes the ontology\'s own tables, a
     await app.api('POST', '/api/world/edit', { ops: [{ op: 'rule', rule: 'subclass', on: true }, { op: 'rule', rule: 'domain', on: true }] });
     const before = await app.api('GET', '/api/world');
     assert.deepEqual(empty(before), ['BremenHigh'], 'to begin with, the school nobody attends is the empty building');
-    const r = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'A building is not empty if it has any employees. Dax works at Bremen High.' }] });
+    const r = await discussed(app.api, { messages: [{ role: 'user', content: 'A building is not empty if it has any employees. Dax works at Bremen High.' }] });
     assert.deepEqual(r.actions.filter((a) => a.error), [], 'every change was kept: ' + JSON.stringify(r.actions.filter((a) => a.error)));
     assert.deepEqual(r.actions.map((a) => a.tool), ['add_property', 'add_property', 'add_row', 'add_row', 'change_row', 'switch_rule', 'switch_rule', 'state_fact'], 'reading a table is no change');
     // What the conversation was told of the table: what it is, each field with what it means, and the rows.
@@ -238,13 +240,14 @@ test('the rails: the conversation reads and writes the ontology\'s own tables, a
     // What cannot work is refused in words, and nothing changes: a definition that names no class, one of the platform's own classes, a
     // table that is no part of the ontology, a kind of fact that stated facts stand on.
     const was = JSON.stringify((await app.api('GET', '/api/world-admin/tables/ClassDefinitions')).rows);
-    const no = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'BREAK things' }] });
+    const no = await discussed(app.api, { messages: [{ role: 'user', content: 'BREAK things' }] });
     assert.deepEqual(no.actions.map((a) => [a.tool, a.error]), [['change_row', true], ['change_row', true], ['add_row', true], ['remove_row', true]], JSON.stringify(no.actions));
     assert.match(no.actions[0].result, /Nonsense/, 'the platform says what is wrong with the definition');
     assert.match(no.actions[1].result, /platform's own/);
     assert.match(no.actions[2].result, /not one of the ontology's tables/);
     assert.match(no.actions[3].result, /attends/);
-    assert.ok(refused.every((x) => x.is_error), 'and the model is told each failed');
+    const kinds = ['change_row {"table":"ClassDefinitions"', 'change_row {"table":"Things"', 'add_row', 'remove_row'];
+    refused.forEach((x, i) => assert.ok(x.is_error || toldLater.includes(kinds[i]), `the model is told change ${i + 1} failed, as it was made or when the world was computed: ${toldLater}`));
     assert.equal(JSON.stringify((await app.api('GET', '/api/world-admin/tables/ClassDefinitions')).rows), was, 'the definitions are as they were');
     assert.deepEqual(empty(await app.api('GET', '/api/world')), ['BremenHigh'], 'and the world still answers');
     // A page says the same change as a row (POST /api/world/edit), and it is computed before it is kept there too.
@@ -266,7 +269,7 @@ test('a property is said of any class, or of none: the limit to person and schoo
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   try {
     await app.api('POST', '/api/world/edit', { ops: [{ op: 'rule', rule: 'domain', on: true }, { op: 'rule', rule: 'subclass', on: true }] });
-    const r = await app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'x' }] });
+    const r = await discussed(app.api, { messages: [{ role: 'user', content: 'x' }] });
     assert.deepEqual(r.actions.map((a) => [a.tool, a.error]), [['add_class', false], ['add_property', false], ['add_property', false], ['add_property', false], ['add_property', true], ['state_fact', false], ['state_fact', false]], JSON.stringify(r.actions));
     assert.match(r.actions[4].result, /Nowhere.*not a class/s);
     const t = await app.api('GET', '/api/world');
@@ -284,13 +287,13 @@ test('without ANTHROPIC_API_KEY there is no conversation, and the error says why
   const model = await fakeModel(() => ({ status: 401, body: { error: { message: 'invalid x-api-key' } } }));
   let app = await startApp({ engine: 'typescript', port: PORT, env: env({ ANTHROPIC_API_KEY: '' }) });
   try {
-    await assert.rejects(() => app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'hello' }] }), /ANTHROPIC_API_KEY is not set/);
+    await assert.rejects(() => discussed(app.api, { messages: [{ role: 'user', content: 'hello' }] }), /ANTHROPIC_API_KEY is not set/);
     assert.equal(model.seen.length, 0, 'nothing was sent anywhere');
   } finally { app.stop(); }
   app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   try {
-    await assert.rejects(() => app.api('POST', '/api/discuss', { messages: [{ role: 'user', content: 'hello' }] }), /answered 401: invalid x-api-key/);
-    await assert.rejects(() => app.api('POST', '/api/discuss', { messages: [] }), /conversation so far/);
+    await assert.rejects(() => discussed(app.api, { messages: [{ role: 'user', content: 'hello' }] }), /answered 401: invalid x-api-key/);
+    await assert.rejects(() => discussed(app.api, { messages: [] }), /conversation so far/);
   } finally { app.stop(); model.stop(); }
 });
 
@@ -306,7 +309,7 @@ test('the chat button ends the line of stops: its window floats over the page, c
     await page.size(1400, 800);
     const stops = (await app.api('GET', '/api/stops')).stops;
     assert.equal(stops.length, 10, 'the line is ten stops: Discuss is a button, not a stop');
-    assert.ok(!stops.some((s) => s.StopId === 'discuss') && stops.some((s) => s.Label === 'Street' && s.Number === 1), 'stop 1 is the street');
+    assert.ok(!stops.some((s) => s.StopId === 'discuss') && stops.some((s) => s.StopId === 'street' && s.Label === 'School' && s.Number === 1), 'stop 1 is the street, named School since 2027-01-01');
     await page.until(`document.querySelectorAll('#steps.line .step').length === 10 && document.querySelector('#steps .chat-open') && document.querySelector('#steps .world-clock')`, 'the line, with the world clock and the chat button');
     // (the world's own clock stands before it: world-clock.js, a script the line loads once it is drawn: waited for like the button)
     assert.equal(await page.run(`[...document.querySelectorAll('#steps > *')].map((e) => e.className.split(' ')[0]).join()`), 'line-stops,world-clock,chat-wrap', 'the button is the last thing on the row');
@@ -359,17 +362,33 @@ test('the chat button ends the line of stops: its window floats over the page, c
   } finally { await page.close(); app.stop(); model.stop(); }
 });
 
-test('when the line narrows its stops are numbers, and each says its whole name on hover', async () => {
+// Owner, 2027-01-01, of a header whose tabs read 1 Graph, 2, 3, 4, 5: "they should probably always be expanded and then scroll ... we don't want anyone to
+// have to click through 5 tabs to find what they want." Until then a narrow band showed a tab as its number alone (all but the first and the one shown).
+test('when the line narrows every tab keeps its name: the row of tabs is one row that scrolls, with the tab shown in sight and the + at its end', async () => {
   const app = await startApp({ engine: 'typescript', port: PORT, env: env() });
   const page = await openPage(`http://127.0.0.1:${PORT}/?stop=graph`);
   try {
     await page.size(1000, 800);
     await page.until(`document.querySelectorAll('#steps.line .step').length === 10`, 'the line');
-    assert.equal(await page.run(`getComputedStyle(document.querySelectorAll('#steps .step .long')[2]).display`), 'none', 'a stop is only its number now (the one shown keeps its name)');
-    assert.equal(await page.run(`getComputedStyle(document.querySelectorAll('#steps .step .long')[0]).display`), 'block', 'except the street, which is always its name');
+    const TABS = `[...document.querySelectorAll('#steps .step')]`, ROW = `document.querySelector('#steps .line-stops')`;
+    assert.deepEqual(await page.run(`${TABS}.map((s) => getComputedStyle(s.querySelector('.long')).display !== 'none' && s.querySelector('.long').getBoundingClientRect().width > 10)`), Array(10).fill(true), 'every tab shows its name');
+    assert.equal(await page.run(`new Set(${TABS}.map((s) => Math.round(s.getBoundingClientRect().top))).size`), 1, 'in one row');
+    assert.ok(await page.run(`${ROW}.scrollWidth > ${ROW}.clientWidth + 50`), 'which is wider than its place, so it scrolls');
+    const inSight = (sel) => page.run(`(() => { const r = ${ROW}.getBoundingClientRect(), t = document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect(); return t.left >= r.left - 1 && t.right <= r.right + 1; })()`);
+    assert.equal(await inSight('#steps .step.here'), true, 'the tab shown is in sight');
+    assert.equal(await inSight('#steps .line-add'), true, 'and so is the +, at the end of what is in sight');
+    await page.run(`(() => { ${ROW}.scrollLeft = ${ROW}.scrollWidth; return 1; })()`);
+    assert.equal(await inSight('#steps .step[data-view="Docs"]'), true, 'scrolled to its end, the last tab is in sight');
+    assert.equal(await inSight('#steps .line-add'), true, 'with the + still there');
+    // a tab far along the row is in sight when its page opens
+    await page.run(`location.href = '/?stop=docs'`);
+    await page.until(`document.body.dataset.stop === 'docs' && document.querySelector('#steps .step.here[data-view="Docs"]')`, 'the Docs stop');
+    assert.equal(await inSight('#steps .step.here'), true, 'Docs, the tab shown, is in sight');
+    await page.run(`location.href = '/?stop=graph'`);
+    await page.until(`document.body.dataset.stop === 'graph' && document.querySelectorAll('#steps.line .step').length === 10`, 'the Graph again');
     assert.equal(await page.run(`getComputedStyle(document.querySelector('.chat-open .long')).display`), 'none', 'and the chat button an icon');
     const names = await page.run(`[...document.querySelectorAll('#steps .step')].map((s) => [s.title.split(':')[0], s.getAttribute('aria-label') || s.textContent.trim()])`);
-    assert.deepEqual(names.map((n) => n[0]), ['Street', 'Graph', 'OWL and SHACL', 'LinkML', 'Ontology editor', 'Concept editor', 'Postgres database', 'Rulebook editor', 'Excel', 'Docs'], 'the hover is the stop\'s whole name');
+    assert.deepEqual(names.map((n) => n[0]), ['School', 'Graph', 'OWL and SHACL', 'LinkML', 'Ontology editor', 'Concept editor', 'Postgres database', 'Rulebook editor', 'Excel', 'Docs'], 'the hover is the stop\'s whole name');
     assert.ok(await page.run(`document.querySelector('.chat-open').title.length > 30 && document.querySelector('.chat-open').getAttribute('aria-label') === 'Discuss'`), 'the button says what it is');
   } finally { await page.close(); app.stop(); }
 });

@@ -3,7 +3,8 @@
 //   CodeView.read(pre, lang)       -> { set(text), text(), reveal(words) }     a text that is only read
 //   CodeView.edit(textarea, lang)  -> { set(text), reveal(words) }             a text that is typed in: the
 //       textarea keeps its id and its value; the colours are drawn on a sheet under it, kept in step.
-// reveal(words): the first line that names one of the words is brought into view and marked; none: the mark goes.
+// reveal(words): the first line that names one of the words is brought into view and marked; none: the mark goes. In Turtle that is the block of the term, whole: the statement whose
+// subject it is, with its further lines (owl-view-reveals-classes.test.mjs); a line that names it stands in where the text has no such block.
 // (A text that is read can ask for a line that is about the word only: reveal(words, true).)
 window.CodeView = (function () {
   const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
@@ -38,7 +39,7 @@ window.CodeView = (function () {
     if (!colour) throw new Error(`No colours for the language "${lang}"`);
     // A text that ends with a new line has a last, empty line the box scrolls to: the sheet draws it too, or the two
     // end at different heights and the colours drift off the text near the bottom.
-    sheet.innerHTML = (sheet.classList.contains('code-sheet') ? text + '\n' : text).split('\n').map((line, i) => `<span class="ln${i === found ? ' found' : ''}">${colour(line)}</span>`).join('\n');
+    sheet.innerHTML = (sheet.classList.contains('code-sheet') ? text + '\n' : text).split('\n').map((line, i) => `<span class="ln${found && i >= found[0] && i <= found[1] ? ' found' : ''}">${colour(line)}</span>`).join('\n');
   }
   // The line that names a word: one that starts with it (it is what the line is about) before one that mentions it.
   function lineOf(text, words, aboutOnly = false) {
@@ -53,17 +54,33 @@ window.CodeView = (function () {
     }
     return -1;
   }
+  // The lines to mark, [first, last], or null.
+  function linesOf(text, words, lang, aboutOnly) {
+    if (!words || !words.some(Boolean)) return null;
+    if (lang === 'turtle') {
+      const lines = text.split('\n');
+      for (const word of words.filter(Boolean)) {
+        const subject = new RegExp(`^(?:[A-Za-z][\\w-]*:|<[^>\\s]*[#/])${String(word).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}>?\\s`), from = lines.findIndex((l) => subject.test(l));
+        if (from < 0) continue;
+        let to = from;
+        while (/^\s+\S/.test(lines[to + 1] ?? '')) to++;
+        return [from, to];
+      }
+    }
+    const line = lineOf(text, words, aboutOnly);
+    return line < 0 ? null : [line, line];
+  }
   const bring = (scroller, sheet, line) => {
     const row = sheet.querySelectorAll('.ln')[line];
     if (row) scroller.scrollTop = Math.max(0, row.offsetTop - scroller.clientHeight / 3);
   };
   function read(pre, lang) {
-    let shown = '', found = -1;
+    let shown = '', found = null;
     pre.classList.add('code');
     return {
-      set(text) { shown = text; found = -1; paint(pre, shown, lang, found); },
+      set(text) { shown = text; found = null; paint(pre, shown, lang, found); },
       text: () => shown,
-      reveal(words, aboutOnly) { found = words && words.some(Boolean) ? lineOf(shown, words, aboutOnly) : -1; paint(pre, shown, lang, found); if (found >= 0) bring(pre, pre, found); return found; },
+      reveal(words, aboutOnly) { found = linesOf(shown, words, lang, aboutOnly); paint(pre, shown, lang, found); if (found) bring(pre, pre, found[0]); return found?.[0] ?? -1; },
     };
   }
   function edit(area, lang) {
@@ -74,20 +91,20 @@ window.CodeView = (function () {
     sheet.setAttribute('aria-hidden', 'true');
     area.before(box);
     box.append(sheet, area);
-    let found = -1, due = 0;
+    let found = null, due = 0;
     const draw = () => { due = 0; paint(sheet, area.value, lang, found); sheet.scrollTop = area.scrollTop; sheet.scrollLeft = area.scrollLeft; };
     const soon = () => { if (!due) due = requestAnimationFrame(draw); };
-    area.addEventListener('input', () => { found = -1; soon(); });
+    area.addEventListener('input', () => { found = null; soon(); });
     area.addEventListener('scroll', () => { sheet.scrollTop = area.scrollTop; sheet.scrollLeft = area.scrollLeft; });
     return {
       // The same text again changes nothing: a box being typed in keeps its caret and its scroll when the page reads the
       // text it already has (a look at how things stand does that), and does not flicker.
-      set(text) { if (area.value === text) { if (found !== -1) { found = -1; draw(); } return; } area.value = text; found = -1; draw(); },
+      set(text) { if (area.value === text) { if (found) { found = null; draw(); } return; } area.value = text; found = null; draw(); },
       reveal(words) {
-        found = words && words.some(Boolean) ? lineOf(area.value, words) : -1;
+        found = linesOf(area.value, words, lang);
         draw();
-        if (found >= 0) { bring(area, sheet, found); sheet.scrollTop = area.scrollTop; }
-        return found;
+        if (found) { bring(area, sheet, found[0]); sheet.scrollTop = area.scrollTop; }
+        return found?.[0] ?? -1;
       },
     };
   }

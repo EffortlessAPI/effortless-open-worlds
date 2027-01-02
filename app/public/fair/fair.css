@@ -10,15 +10,24 @@ h1 { margin: 0; font-size: 1.35rem; }
 .note[hidden] { display: none; }
 #message { min-height: 1.3em; margin: 0; color: #a8201a; }
 .scene { position: relative; }
-#fair { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); background: #bfe6ff; user-select: none; touch-action: none; }
+#fair { width: 100%; height: auto; display: block; margin-inline: auto; border-radius: 14px; border: 1px solid var(--line); background: #bfe6ff; user-select: none; touch-action: none; }
 
-/* One ride alone: a square that fits the window, with its way back to the whole fair. */
-#fair.zoomed { margin: 0 auto; aspect-ratio: 1; }
+/* One ride alone: a square that fits the page's room (street/scene/room.js), with its way back to the whole fair. */
 .unzoom { position: absolute; top: 10px; left: 10px; z-index: 3; height: 34px; padding: 0 14px; border: 1px solid var(--line); border-radius: 17px; background: var(--panel); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; }
 .unzoom[hidden] { display: none; }
+@media (max-width: 700px) { .unzoom { top: 6px; height: 28px; padding: 0 10px; font-size: 12px; } }      /* (a smaller picture: clear of the ride's own things) */
 
-/* What is not drawn: the Unknowns widget's list, a little wider here for the kinds of fact. */
-.fair-carried { top: 10px; width: 150px; }
+/* The page's own controls: one row over the picture, left of the world's bar (worldbar.css keeps its corner), wrapped where the page is narrow. Until 2027-01-01 the counts
+   were fixed over the row, and covered the Dashboard's tab at 560 px, and the button of what is not drawn lay over the picture. */
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 2px 0 8px; }
+.tools .world-facts { margin-left: auto; }
+html.in-frame .tools { min-height: 44px; margin: 0; padding: 6px 0; }
+html.face-board .not-drawn-here { display: none; }
+/* What is not drawn: the Unknowns widget's list, a little wider here for the kinds of fact. Open, it hangs from its button over the picture. */
+.not-drawn-here { position: relative; }
+.not-drawn-here:has(.open) { width: 150px; height: 27px; }
+.fair-carried:not(.open) { position: static; }
+.fair-carried.open { top: 0; left: 0; right: auto; width: 150px; max-height: min(420px, 70vh); z-index: 6; background: #fff; }
 .fair-carried .carried-kind { display: flex; justify-content: space-between; gap: 6px; padding: 2px 4px; font-size: 11.5px; color: #3c4a58; }
 .fair-carried .carried-kind b { color: #8a96a3; font-weight: 600; }
 .fair-carried #carried-things[hidden] + #carried-kinds h3 { margin-top: 0; padding-top: 0; border-top: 0; }
@@ -60,8 +69,8 @@ h1 { margin: 0; font-size: 1.35rem; }
 .height-board .step text { font: 900 14px Figtree, system-ui, sans-serif; fill: #1c2a3a; text-anchor: middle; pointer-events: none; }
 .turned-sign rect { fill: #b3261e; stroke: #5a0f0b; stroke-width: 2; }
 .turned-sign.tall rect { fill: #7a3fb0; stroke: #3b1460; }
-.turned-sign.no-start rect { fill: #c76a00; stroke: #6b3900; }
 .turned-sign text { font: 900 12px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; letter-spacing: 0.3px; }
+.turned-sign .rule { font-size: 10px; font-weight: 700; letter-spacing: 0; }
 
 /* The timed ride: how long a ride lasts, on the ride (− and + change it), the countdown over a rider, and the moment they step off. */
 .ride-timer rect { fill: #1c2a3a; }
@@ -78,7 +87,7 @@ h1 { margin: 0; font-size: 1.35rem; }
 .countdown .left { font: 900 15px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: #ff3d6e; stroke-width: 3.5px; stroke-linejoin: round; }
 .moment { pointer-events: none; }
 .moment text { font: 900 15px Figtree, system-ui, sans-serif; fill: #2a7a3a; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
-.ridden { margin: 8px 0 0; font-size: 13px; color: var(--quiet); }
+.ridden { margin: 10px 14px 0; font-size: 13px; color: var(--quiet); }
 .ridden[hidden] { display: none; }
 .ridden b { color: var(--ink); margin-right: 4px; }
 
@@ -109,7 +118,6 @@ html.in-frame body { padding: 0; background: #fff; }
 html.in-frame header { padding: 4px 12px; }
 html.in-frame header h1, html.in-frame .lede { display: none; }
 html.in-frame #fair { border: 0; border-radius: 0; }
-html.in-frame .fair-carried { right: 54px; }
 html.in-frame #message:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { .bulb, .chase, .busy-sign text, .steam path, .flag, .balloon { animation: none; } }
 /* The parts of a ride that move are drawn over it, and a press on them is a press on the ride. */
@@ -143,7 +151,7 @@ html.in-frame #message:empty { display: none; }
 .exit-sign text { font: 900 12px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; letter-spacing: 0.6px; }
 
 /* The two faces, and the Dashboard (board.js): laid out for a film at 1920 x 1080, the park, the rides and the one picked in its first screen. */
-.faces { display: inline-flex; gap: 0; margin: 2px 0 8px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
+.faces { display: inline-flex; gap: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #fff; }
 .faces button { font: 700 14px Figtree, system-ui, sans-serif; padding: 6px 16px; border: 0; background: transparent; color: var(--quiet); cursor: pointer; }
 .faces button[aria-selected="true"] { background: var(--accent); color: #fff; }
 
@@ -162,9 +170,9 @@ html.in-frame #message:empty { display: none; }
 .board .marked { display: inline-flex; align-items: center; white-space: nowrap; }
 .board .why-icon { width: 14px; height: 14px; margin-left: 4px; font-size: 9.5px; opacity: 0.7; }
 .board .why-icon:hover { opacity: 1; }
-/* On the Dashboard the page scrolls, and the world's counts (fixed at the top right over a picture that does not) would lie over its values: they stand at
-   the top of the page and scroll away with its head. */
-html.face-board #world-bar, html.face-board .world-facts.fixed { position: absolute; }
+/* On the Dashboard the page scrolls, and the world's bar (fixed at the top right over a picture that does not) would lie over its values: it stands at
+   the top of the page and scrolls away with its head, as the counts beside it do. */
+html.face-board #world-bar { position: absolute; }
 .board .v.big, .board b.big { font-size: 30px; font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; }
 .board .pick { color: var(--accent); font-weight: 700; text-decoration: none; border-radius: 6px; }
 .board .pick:hover { text-decoration: underline; }
@@ -341,6 +349,17 @@ html.face-board #world-bar, html.face-board .world-facts.fixed { position: absol
 .board .axiom { display: inline-block; margin: 0 4px 2px 0; padding: 0 6px; border-radius: 6px; background: #fff; border: 1px solid var(--hair); font-size: 12.5px; }
 /* Inside a stop's frame the Dashboard sits on a quiet ground of its own, its panels white on it. */
 html.in-frame .board { background: #f3f5f9; padding: 12px 14px 24px; }
+/* A narrower page (a stop beside its graph, a laptop, a phone): its panels one under the other, so no value or word runs out of its panel. A film's 1,400 px is above both. */
+@media (max-width: 1150px) {
+  .board .tiles { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+  .board .pair, .board .machinery .cols { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .board .middle, .board .facts, .board .board-line { grid-template-columns: minmax(0, 1fr); }
+  .board .park-head, .board .machinery-head, .board .segments { flex-wrap: wrap; }
+  .board .ride-cards { grid-template-columns: minmax(0, 1fr); }
+}
 
+#fair .next-door { display: none; }
 /* Alone with their ride, the ones waiting along the bottom are shown in full. */
 #fair.zoomed .thing.person.stepback { opacity: 1; }

@@ -103,7 +103,7 @@ test('The Linden Family on the map: who lives where, Maple Court open by the wor
     // A slip: Ada stated married to her mother. The Disjoint rule's check fails, and the map draws it between them until it is taken back.
     await edit(app, { op: 'state', subject: 'Ada', property: 'isSpouseOf', objectNamed: 'Lena' });
     await page.until('window.familyMap.clashes().length === 1', 'the clash drawn');
-    assert.match(await page.run('document.querySelector(".clash-line text").textContent'), /Lena is parent of Ada and is spouse of Ada/);
+    assert.match(await page.run('document.querySelector(".clash-line text").textContent'), /Lena is parent of Aida and is spouse of Aida/);
     await edit(app, { op: 'unstate', subject: 'Ada', property: 'isSpouseOf', object: (await app.api('GET', '/api/world')).individuals.find((i) => i.label === 'Lena').id });
     await page.until('window.familyMap.clashes().length === 0', 'gone');
 
@@ -176,7 +176,7 @@ test('the map is the editor: dragged from the list, a parent; a year typed under
     const lena = await centre(page, '#carried-things [data-unknown=Lena]'), ada = await centre(page, '.person[data-person=Ada] .ring');
     await page.drag(lena[0], lena[1], ada[0], ada[1], { steps: 16 });
     await page.until('!document.getElementById("link-menu").hidden', 'the menu');
-    assert.match(await page.run('document.getElementById("link-menu").textContent'), /Lena is a parent of Ada/);
+    assert.match(await page.run('document.getElementById("link-menu").textContent'), /Lena is a parent of Aida/);
     await page.run('document.querySelector("#link-menu [data-choice=parent]").click()');
     await page.until('window.familyMap.plan().cloud.join() === "Lena"', 'Lena on the cloud');
     assert.ok((await app.api('GET', '/api/world')).links.some((l) => l.subject === 'Lena' && l.property === 'isParentOf' && l.object === 'Ada' && l.stated));
@@ -195,7 +195,7 @@ test('the map is the editor: dragged from the list, a parent; a year typed under
     const a2 = await centre(page, '.person[data-person=Ada] .ring'), l2 = await centre(page, '.person[data-person=Lena] .ring');
     await page.drag(a2[0], a2[1], l2[0], l2[1], { steps: 16 });
     await page.until('!document.getElementById("link-menu").hidden', 'the menu');
-    assert.match(await page.run('document.getElementById("link-menu").textContent'), /Ada is married to Lena/);
+    assert.match(await page.run('document.getElementById("link-menu").textContent'), /Aida is married to Lena/);
     await page.run('document.querySelector("#link-menu [data-choice=spouse]").click()');
     await page.until('window.familyMap.clashes().length === 1', 'the clash');
     // The red line pressed: the facts stated between them that clash, each one press from being taken back. The marriage goes, and the red with it.
@@ -203,7 +203,7 @@ test('the map is the editor: dragged from the list, a parent; a year typed under
     const pill = await centre(page, '.clash-line rect');
     await page.click(pill[0], pill[1]);
     await page.until('!document.getElementById("link-menu").hidden', 'the clash menu');
-    assert.match(await page.run('document.getElementById("link-menu").textContent'), /Take back: Ada is spouse of Lena/);
+    assert.match(await page.run('document.getElementById("link-menu").textContent'), /Take back: Aida is spouse of Lena/);
     await page.run('[...document.querySelectorAll("#link-menu [data-choice]")].find((b) => /spouse/.test(b.textContent)).click()');
     await page.until('window.familyMap.clashes().length === 0', 'taken back');
     assert.ok(!(await app.api('GET', '/api/world')).links.some((l) => l.property === 'isSpouseOf' && l.subject === 'Ada' && l.object === 'Lena' && l.stated));

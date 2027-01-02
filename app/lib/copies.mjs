@@ -227,13 +227,15 @@ export function createCopies({ start, stop, sweep = null, ports = [43700, 43799]
     // Hands the copy a world, in place of the one it has. world: a rulebook; changes: tables laid over it as unsaved changes (a mix, or the world as it was
     // left); engine: the engine it runs on; of: what the front remembers about it ({ world, numbers }).
     // Called inside inTurn(copy, ...), with whatever else must happen in the same turn (keeping and parking the world it replaces).
-    async lay(copy, { world, changes = null, engine = null, of, number = 1, after = 0, catalog = null }) {
-      await call(copy, 'POST', '/api/world', { world, changes, engine, number, after, catalog }, START_LIMIT_MS);
+    async lay(copy, { world, changes = null, engine = null, of, number = 1, after = 0, catalog = null, pictureUses = [], viewUses = [] }) {
+      await call(copy, 'POST', '/api/world', { world, changes, engine, number, after, catalog, pictureUses, viewUses }, START_LIMIT_MS);
       copy.of = of; copy.pulled = 1; copy.seen = Date.now();
       return copy;
     },
     // The copy's rows as they are, when they are not all saved: { current, unsaved, rulebook } (rulebook only when unsaved > 0).
     now: (copy) => call(copy, 'GET', '/api/world/now'),
+    // A change to the copy's world, as a page of it makes one (POST /api/world/edit).
+    edit: (copy, ops) => call(copy, 'POST', '/api/world/edit', { ops }),
     inTurn,
     touch(id) { const copy = copies.get(id); if (copy) copy.seen = Date.now(); return !!copy; },
     pull,

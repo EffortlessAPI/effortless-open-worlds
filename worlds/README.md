@@ -50,8 +50,8 @@ a courthouse, who teaches whom).
 }
 ```
 
-- **`type`**: the type of the open world the file holds, `"Town"`, `"Administration"`, `"Process"`, `"Garages"` or `"Pizza"`; a file that says
-  none is a Town. A Garages world (Rosa's Garage, Ann's Brakes; 2026-12-25) has every term in the `garages` namespace (`ns/garages#`). A Pizza world (The Open Crust and its whole menu; 2026-12-25) has every term in the `pizza` namespace (`ns/pizza#`) and opens in the Pizzeria: pizzas, bases, toppings in a tree of classes, and the classes a pizza is worked out to be in (`notes/the-pizzeria.md`). A world is a world of people and places. A Process world has no street, houses or people as such: steps,
+- **`type`**: the type of the open world the file holds, `"Town"`, `"Administration"`, `"Process"`, `"Garages"`, `"Pizza"`, `"Railways"` or `"World"`; a file that says
+  none is a Town. `"World"` is a world of no domain, as one started from scratch is (Hello World, which is empty, and The Ledger; 2027-01-01): every term is its own, in the `world` namespace (`ns/world#`), and it opens in the Graph. A Garages world (Rosa's Garage, Ann's Brakes; 2026-12-25) has every term in the `garages` namespace (`ns/garages#`). A Pizza world (The Open Crust and its whole menu; 2026-12-25) has every term in the `pizza` namespace (`ns/pizza#`) and opens in the Pizzeria: pizzas, bases, toppings in a tree of classes, and the classes a pizza is worked out to be in (`notes/the-pizzeria.md`). A Railways world (The Railroad Open World; 2027-01-01) has every term in the `railways` namespace (`ns/railways#`) and opens in the Railway: engines and what they weigh, bridges and what they take, and which trains may go. A world is a world of people and places. A Process world has no street, houses or people as such: steps,
   the skills they need and what leads to what (`brake-job.world.json`); it opens in the Workflow. An Administration world holds the platform's own catalog (which
   visualizers show which kinds of world, which widgets each implements, which stories plug words into which widgets,
   which engines compute them: `administration.world.json`) as facts like any other, reasoned over by the same rules and
@@ -76,6 +76,7 @@ a courthouse, who teaches whom).
   is kept as a statement about the kind: no rule concludes anything for a kind the platform does not model) or
   `"kind": "value"` with `"datatype": "string" | "integer" | "number" | "boolean" | "datetime"` (a datetime is an
   ISO-8601 instant, `"2026-12-20T14:00:00Z"`). A value may be **worked out by a formula** instead of stated (below).
+  A class may have a `portrait`, as an individual may (and a `name`, when the picture's name is not the class's).
 - **`rules`**: which of the platform's rules are on. Leave one out and it is off.
 - **`uses`**: which of the platform's kinds are part of this world (`app/lib/world-kinds.mjs`, the one place that decides). A world that
   brings no kinds of its own (no `properties`) has the platform's: every one is in unless it says `false`. A world that brings its own
@@ -126,7 +127,7 @@ the clock: the Family Fair's turn works out when it reaches the front of its lin
 its way out end, the stage it is in now and the seconds left in it, and concludes a class for each stage. A ride's limits are its
 height boards, each in force from a moment (and until the next went up), and a turn's limits are the board in force at
 its own check: `SUM({{hasRideBoard.minHeight}}, {{hasRideBoard.inForceFrom}} <= {{checkDoneAt}}) - SUM({{hasRideBoard.minHeight}},
-{{hasRideBoard.inForceUntil}} <= {{checkDoneAt}})`, so a board put up later never changes a turn already checked. Stop the clock
+{{hasRideBoard.inForceFrom}} <= {{checkDoneAt}}, {{hasRideBoard.inForceUntil}} <= {{checkDoneAt}})` (the boards begun by then, less those of them over by then), so a board put up later never changes a turn already checked. Stop the clock
 and every turn stands in its stage, speed it up and they move faster, wind it back and a rider is on the ride again.
 
 ### Classes the world works out (`definitions`), and closing what is said (`closed`)
@@ -199,6 +200,27 @@ In OWL (the world's Turtle file) a union is `owl:unionOf`, "only" `owl:allValues
 `owl:oneOf` of the values stated; `owl:Nothing` when none is), with the individuals declared distinct. HermiT, asked
 about that file, concludes what the world's tables conclude (`testing/tables/class-expressions.test.mjs`, on
 `testing/fixtures/pizza-lesson.world.json`).
+
+### Terms a view can draw, and taking one into a world
+
+A visualizer says which terms it draws in the platform's catalog (`worlds/administration.world.json`): each widget it implements states the terms it
+cannot draw without (`requiresTerm`) and the ones it can use (`supportsTerm`). The Street's are the person, the house, the school, the student, who
+attends, the big school, the empty building, the juggler and the rest.
+
+What a term is, is said where the platform ships it: in the taxonomy of a type (`worlds/types/`) or in a built-in world's own file. `app/lib/terms.mjs`
+finds it there, looking first in the built-in worlds shown in that visualizer, then in the taxonomies, then in the other built-in worlds, and cuts it out
+with what it needs: a kind of fact's domain and range, the other end of its inverse, a chain's parts, what a formula reads, a class's broader classes,
+what a definition reads.
+
+- `GET /api/world/terms` lists, for each view of the world, its terms and how each stands: `in`, `off` (the world has it, switched out), `absent` (the
+  world has no such term and a definition is shipped) or `undefined` (nothing shipped defines it). `brings` is what comes with it.
+- `{ "op": "bring", "terms": ["Juggles"] }` takes terms in, a change of its own. What the world has already is switched on. What it lacks is added as
+  the world's own terms, the way a world grows (below): a term the world says differently refuses the whole change, by name. The rules the terms read
+  are switched on. Undo takes it back.
+
+So a world of any type can have a juggler on its street: one started from scratch, which stands on no taxonomy, gets the class Juggler, the kind of fact
+"is juggler" and the class Person, and they go out in its file as its own. The gear lists what the world's views can draw and the world lacks, under each
+view's name; a card lists what the view it stands beside can draw.
 
 ### Growing a world (`growsInto`)
 
@@ -286,8 +308,25 @@ One of:
 - `{ "ascii": ["(\\_/)", "(o.o)"] }` up to 5 lines of up to 9 characters, drawn in a fixed-width font. Optional `"color"` (the ink) and `"background"`: `#rgb`, `#rrggbb` or a colour name, so that characters are told apart by colour (the default is terminal green on dark).
 - `{ "face": { ... } }` a drawn face. Every part is optional:
   `age` `"child" | "adult" | "elder"`, `skin` and `hairColor` and `shirt` and `background` (CSS colors),
-  `hair` `"short" | "long" | "bun" | "curly" | "braids" | "spiky" | "bald" | "cap"`,
-  `glasses` `true`, `beard` `true`, `ears` `"donkey" | "dog" | "cat" | "rooster"` (a costume hood).
+  `hair` `"short" | "long" | "bun" | "curly" | "braids" | "spiky" | "bald" | "cap"` or one of `"bob" | "fringe" | "ponytail" | "pigtails" | "wavy" |
+  "afro" | "locs" | "swept" | "sidepart" | "quiff" | "flattop" | "buzz" | "receding" | "mohawk"`,
+  `glasses` `true`, `beard` `true` or `"stubble" | "full" | "long"`, `ears` `"donkey" | "dog" | "cat" | "rooster"` (a costume hood),
+  `moustache` `true`, `freckles` `true`, `lashes` `true`, `lips` (a colour), `earrings` (`true` for gold, or a colour).
+  - `wears`: what is on the head, the face or the shoulders: a name, or a list of names, each of which may be `[name, colour]`:
+    `"wears": ["suit", ["tie", "#b6423b"]]`. Hats: `hardhat`, `firehelmet`, `chefhat`, `nursecap`, `policecap`, `pilotcap`, `drivercap`, `gradcap`,
+    `strawhat`, `sunhat`, `widehat`, `bucket`, `beanie`, `beret`, `flatcap`, `pillbox`, `tophat`, `crown`, `partyhat`, `surgeoncap`, `cyclehelmet`,
+    `bandana`, `wig`, `turban`, `headscarf`, `spacehelmet`. Also on the head: `headset`, `headphones`, `headband`, `headlamp`, `visor`. On the face:
+    `sunglasses`, `goggles`, `mask`, `weldmask`, `clownnose`, `facepaint`. On the shoulders: `labcoat`, `suit`, `collar`, `tie`, `bowtie`, `scrubs`,
+    `stethoscope`, `apron`, `overalls`, `vest`, `stripes`, `neckerchief`, `scarf`, `clerical`, `robe`, `hoodie`, `chefjacket`, `chain`, `medal`,
+    `pearls`, `badge`, `lanyard`, `whistle`, `tapemeasure`.
+  - `holds`: one thing, in a hand at the front: `calculator`, `book`, `books`, `ledger`, `paper`, `plans`, `wrench`, `hammer`, `brush`, `roller`, `palette`,
+    `scissors`, `flowers`, `plant`, `parcel`, `letter`, `tray`, `cup`, `microphone`, `magnifier`, `scales`, `key`, `laptop`, `spray`, `fish`, `loaf`,
+    `pills`, `tooth`, `kitten`, `bolt`, `tap`, `coins`, `pricetag`, `bell`, `camera`, `guitar`, `apple`, `syringe`, `flask`, `suitcase`, `cleaver`,
+    `wheel`, `ball`, `basket`, `wand`, `balls`, `phone`.
+  - `mood`: the eyes, brows and mouth of a feeling, in place of the plain ones: `happy`, `laughing`, `angry`, `shouting`, `worried`, `scared`, `surprised`,
+    `sad`, `crying`, `tired`, `sleeping`, `sick`, `confused`, `thinking`, `loving`, `winking`, `bored`, `shy`, `calm`.
+
+  (The drawings of these are `app/lib/face-parts.mjs`. A name that is not one of them is refused, with the ones there are.)
 - `{ "building": "school" | "hall" | "plain", "color": "#b5651d" }` for a place.
 - `{ "svg": "<svg viewBox=\"0 0 64 64\">...</svg>" }` your own drawing.
 - `{ "url": "https://..." }` a picture somewhere else. Never in a world of this folder.
@@ -306,7 +345,7 @@ One of:
   Street, the Board, the Garage, the Workflow, the Fair, the Railway and the Kitchen. Every world opens in every one of them; what a visualizer cannot draw is listed
   beside it as carried. Rosa's Garage (`rosas-garage.world.json`) is made for the Garage, A Brake Job (`brake-job.world.json`) for the
   Workflow, Family Fair (`family-fair.world.json`) for the Fair, The Valley Line (`valley-line.world.json`) for the Railway and The Corner
-  Kitchen (`corner-kitchen.world.json`) for the Kitchen, and The Open Crust (`open-crust.world.json`), Pizza Bites (`pizza-bites.world.json`) and Rocco's Rope Crust (`roccos-rope-crust.world.json`) for the Pizzeria: open any of them on the Street too, and see the same facts carried there.
+  Kitchen (`corner-kitchen.world.json`) for the Kitchen, and The Open Crust (`open-crust.world.json`), Pizza Bites (`pizza-bites.world.json`) and Rocco's Rope Crust (`roccos-rope-crust.world.json`) for the Pizzeria; The Railroad Open World (`railroad-open-world.world.json`) is for the Railway too; The Ledger (`the-ledger.world.json`) opens in the Graph: open any of them on the Street too, and see the same facts carried there.
 
 ## What makes a good world
 

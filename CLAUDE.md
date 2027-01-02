@@ -33,6 +33,8 @@ it linked from the README. `notes/` is working notes for whoever changes the cod
   which is behaviour; what the areas share (the rows, the engines, the write queue, the files) is `app/core/` (`server-is-wiring.test.mjs`).
 - **Every view is a visualizer of the catalog** (`worlds/administration.world.json`, read by `app/lib/catalog.mjs`); a world names
   its views (`__meta__` `world-views`). A visualizer is an editor: a gesture on the picture is one change of the world.
+- **A view's terms can be taken into a world of any type** (`GET /api/world/terms`, `{ op: 'bring', terms }`, `app/lib/terms.mjs`): which terms a view draws is
+  the catalog's say, what a term is, is said by a type's taxonomy or a built-in world's file, and it is laid through `grow.mjs`. Never define a term a second time.
 - **A saved world is read in today's words**: when the platform renames something a saved version's rows say (a page's address,
   a table), an entry of `app/lib/upgrades.mjs` brings those rows level as they are read; nothing is written back. A page, a route
   or a file of before gets no alias anywhere (`one-app.test.mjs`).
@@ -70,14 +72,16 @@ seconds of a change on each of the three engines, and they agree cell for cell.
   what is green and how long each takes). A new test file is recorded when it is written (`--unrecorded --record`; `test-record.test.mjs`
   fails while one is in no record). A test of behaviour starts from the tests' own world (`worldHub()`, `startApp` in
   `testing/her-app/lib.mjs`), never from version 1; a temporary folder is `tempDir(prefix)`.
-- **The quick tests run on every push** and on a pull request into main (`.github/workflows/tests.yml`: `--under 30` on a clean Linux
-  runner, the run on the pull request's Checks tab, each file's log in its `test-logs` artifact). A wall-clock limit in a test is times
+- **No push starts the tests** (owner, 2027-01-01). They run when a pull request into main is opened and once a night, in parts on machines of their
+  own (`run-all.mjs --shard 2/4`): the quick ones by `.github/workflows/tests.yml` (`--under 30`, logs in its `test-logs-<part>` artifacts). Here, run
+  what covers the change, not the suite. A wall-clock limit in a test is times
   `SPEED_FACTOR` (1 here, 2 there); never raise a limit for this machine.
-- **The slow tests run every night** (`.github/workflows/nightly.yml`: `run-all.mjs --over 30`, the files the quick run leaves out, then
-  `session-tests/run_all.py`, with Docker's ROBOT image, Java and the global CLI; about an hour). A red there is a file to fix, never to skip.
+- **The slow ones** are `.github/workflows/nightly.yml` (`--over 30`, then `session-tests/run_all.py`, with Docker's ROBOT image, Java and the
+  global CLI). A red there is a file to fix, never to skip.
 - **On this machine you may always stop, build, test and start the app** (`./start.sh`, in the foreground, port 43210). An app a
   session starts has no chat (no `ANTHROPIC_API_KEY`: never read or set it): say so, and let the owner restart his own.
-- A published stage is production: nothing there without the owner's yes.
+- A published stage's database is production: nothing in it (schema, rows, restart) without the owner's yes. Publishing the site itself is approved
+  (owner, 2026-12-31).
 - **The films are made from this checkout's commits, and borrow its installed packages.** The videos repository serves each film from a
   pinned commit of this one (so a rename here never changes a finished film), and starts that pinned app with the `node_modules`
   folders of this working tree: do not delete or reinstall them while films are being made.
@@ -86,8 +90,15 @@ seconds of a change on each of the three engines, and they agree cell for cell.
 
 - The checkout is on the Loops line, `effortless-loops-talismans-towns`. Commit only your own files, by name; several sessions
   and Loops write here. Push with `tools/push-with-loops.sh`; main takes the branch only by "Squash and merge" of its pull request.
-- After a change to the app or a build that a published house must see, the copy's image is published and its tag named in
-  `effortless-app.json` (the owner's yes).
+- After a change to the app or a build that a published house must see, the copy's image is published (`world-copy/publish-image.sh <tag>`, no need to ask; it
+  tags the commit `image/<tag>`, which is how an earlier one is published again) and its tag named in `effortless-app.json`.
+
+## Say "not known isn't no" sparingly (owner, 2026-12-31)
+
+In narration, pages, docs and replies, do not present the open-world assumption ("that isn't a no", "it's not known until somebody
+says") as a revelation. To people who work in open worlds it is as trivial as the sun coming up; to anybody else it is an abstract
+sentence. Say it only where something on screen turns on it, in that example's own terms (Tomas hasn't voted yet), and never as a
+film's payoff or closing line.
 
 ## Nothing borrowed
 
@@ -139,9 +150,11 @@ description of itself, and the names outside the repository listed above. A new 
 | Administration, the catalog | [notes/administration-and-the-catalog.md](notes/administration-and-the-catalog.md) |
 | sign-in, a person's engine, the copy's image, the database reset | [notes/the-front-and-engines-of-ones-own.md](notes/the-front-and-engines-of-ones-own.md) |
 | the street, the graph beside a view, the pages of a view | [notes/the-street-and-the-stops.md](notes/the-street-and-the-stops.md) |
-| the Fair's turns (queue, check, ride, exit) and its board (a design, 2026-12-22) | [notes/the-fair-turns-and-its-board.md](notes/the-fair-turns-and-its-board.md) |
-| the HermiT validator, who vouches for a line, Ask HermiT (2026-12-24) | [notes/the-validator.md](notes/the-validator.md) |
-| a Pizza world, the Pizzeria, the Class tree (2026-12-25), a pizza's stages and the Orders board (2026-12-27) | [notes/the-pizzeria.md](notes/the-pizzeria.md) |
+| the Fair's turns and its board (a design, 2026-12-22) | [notes/the-fair-turns-and-its-board.md](notes/the-fair-turns-and-its-board.md) |
+| the HermiT validator, who vouches for a line, Ask HermiT | [notes/the-validator.md](notes/the-validator.md) |
+| a Pizza world, the Pizzeria, the Class tree, a pizza's stages and the Orders board | [notes/the-pizzeria.md](notes/the-pizzeria.md) |
+| a railway with engines and bridges, its Control room, its film | [notes/railroad-open-world.md](notes/railroad-open-world.md) |
+| the graph as a world builder (a design) | [notes/the-graph-as-a-world-builder.md](notes/the-graph-as-a-world-builder.md) |
 | the header, Save and Undo, the editors, files taken in | [notes/project-rules.md](notes/project-rules.md) |
 | names, the namespace, standing alone | [notes/names-and-standing-alone.md](notes/names-and-standing-alone.md) |
 | (what is gone: the hand-written model, the four tabs) | [notes/history.md](notes/history.md) |
@@ -152,3 +165,16 @@ description of itself, and the names outside the repository listed above. A new 
 ## Effortless Loops
 
 This project is also worked on in Effortless Loops: @LOOPS.md
+
+## Prose about the product: two numbers go loose, and nothing hedges (owner, 2026-12-31)
+
+This covers page copy, READMEs, FAQ answers, film narration, and a session's own replies and reviews.
+
+- A count of example and toy projects becomes "dozens of examples". A count of execution substrates becomes "over a
+  dozen substrates". Those two and no others: other measured figures (values graded, scores, dates) stay.
+- No sentence says what a result does not show, prove, claim or certify, and none grades our own product ("kept as a
+  demonstration", "this narrow comparison", "the build runs, and nothing more is claimed"). A result is a row in a
+  results table, with its date.
+- The six large examples are the ones that go deep. ACME is there for breadth: a toy on purpose, built to each engine.
+- No selling language either. In a review or a reply, do not report the difference between a loose count and an exact
+  one as a finding, and do not praise candour.

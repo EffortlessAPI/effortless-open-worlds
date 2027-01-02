@@ -16,8 +16,8 @@ test('a stated fact hovered lights its link and both its people; the rest steps 
     const li = await page.run(`(() => { const l = [...document.querySelectorAll('#stated li[data-light]')].find((x) => x.dataset.light === 'fact:Martin|isParentOf|Donny'); return l ? l.dataset.light : null; })()`);
     assert.equal(li, 'fact:Martin|isParentOf|Donny', 'Martin is parent of Donny is stated');
     await page.run(`document.querySelector('#stated li[data-light="fact:Martin|isParentOf|Donny"]').dispatchEvent(new PointerEvent('pointerover', { bubbles: true }))`);
-    const lit = await page.run(`({ lighting: document.getElementById('graph').classList.contains('lighting'), edges: [...document.querySelectorAll('#graph .edge.lit')].map((e) => e.getAttribute('data-edge')), nodes: [...document.querySelectorAll('#graph .node.lit')].map((n) => n.getAttribute('data-node')).sort() })`);
-    assert.deepEqual(lit.edges, ['Martin|isParentOf|Donny'], 'the link is lit');
+    const lit = await page.run(`({ lighting: document.getElementById('graph').classList.contains('lighting'), edges: [...document.querySelectorAll('#graph .edge.lit:not(.line-words)')].map((e) => e.getAttribute('data-edge')), words: [...document.querySelectorAll('#graph .line-words.lit')].map((e) => e.getAttribute('data-edge')), nodes: [...document.querySelectorAll('#graph .node.lit')].map((n) => n.getAttribute('data-node')).sort() })`);
+    assert.deepEqual([lit.edges, lit.words], [['Martin|isParentOf|Donny'], ['Martin|isParentOf|Donny']], 'the link is lit, and its words with it');
     assert.deepEqual(lit.nodes.slice().sort(), ['Donny', 'Martin'], 'and the two people');
     assert.ok(lit.lighting, 'the rest steps back');
   } finally { await page.close(); app.stop(); }

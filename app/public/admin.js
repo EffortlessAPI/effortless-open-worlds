@@ -44,7 +44,7 @@
     texts = Object.fromEntries(live.PageTexts.map((x) => [x.PageTextId, x.Text]));
     for (const el of document.querySelectorAll('[data-text]')) el.textContent = T(el.dataset.text);
     nameKinds(T, texts);
-    document.title = T('form-switch-ontology');
+    H.title(T('form-switch-ontology'));
     $('filter').placeholder = T('admin-filter');
     // The ontology's own tables come first. Which ones they are is a row of the rulebook (__meta__, ontology-tables);
     // the tables that run the page and its reasoning are in a section that opens when it is asked for, and the

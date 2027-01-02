@@ -31,15 +31,18 @@ test('the Garage has the world\'s bar: the plus adds somebody, the gear shows wh
     await page.until('window.garage?.plan() && document.querySelector("#world-bar iframe")', 'the garage and its bar');
     await page.until(inBar((d) => d && d.querySelectorAll('#graph-bar > button, #graph-bar > .join-wrap > button').length === 3 && d.getElementById('join-open')), 'the bar: + ⚙ ?');
     assert.ok(await page.run(`${hostWidth} < 200`), 'closed, the frame is the bar alone');
-    // The plus: the box opens, the frame is as wide as the box, and somebody new joins by name.
+    // The plus: the box opens, the frame is as wide as the box, and somebody new joins by name. (Since 2027-01-01 the box is Add a thing, its name box there at
+    // once; until then it was the grid of spare portraits, with a + for a name.)
     const plus = await page.run(at('#join-open'));
     await page.click(plus[0], plus[1]);
-    await page.until(inBar((d) => !d.getElementById('join-pop').hidden), 'the plus\'s box');
+    await page.until(inBar((d) => !!d.getElementById('add-thing')?.open), 'the plus\'s box');
     await page.until(`${hostWidth} > 400`, 'the frame grows to the box');
     const before = (await app.api('GET', '/api/world')).individuals.length;
-    await page.run(inBar((d) => { d.querySelector('#join-pop [data-join-new]').click(); return 1; }));
-    await page.until(inBar((d) => !!d.getElementById('join-new-name')), 'the name box');
-    await page.run(inBar((d) => { const i = d.getElementById('join-new-name'); i.value = 'Gus'; i.form.requestSubmit(); return 1; }));
+    await page.until(inBar((d) => !!d.querySelector('#add-thing [data-picture-pick]')), 'the library in it');
+    await page.until(`(() => { const r = document.getElementById('world-bar').getBoundingClientRect(), d = document.querySelector('#world-bar iframe').contentDocument, s = d.querySelector('#add-thing [data-at-save]').getBoundingClientRect(); return r.bottom <= innerHeight && s.bottom <= d.documentElement.clientHeight && s.bottom > 300; })()`, 'the frame is tall enough for it, inside the window, with Add in sight');
+    assert.equal(await page.run(inBar((d) => { const a = d.getElementById('add-thing'), b = getComputedStyle(d.getElementById('join-open')); return [a.scrollTop, a.scrollHeight - a.clientHeight, b.color !== b.backgroundColor].join(' '); })), '0 0 true', 'nothing of it is scrolled away, and the + that is open can be read');
+    if (process.env.SHOTS_DIR) await page.shot(path.join(process.env.SHOTS_DIR, 'add-thing-in-the-bar.png'), { width: 1500, height: 900 });
+    await page.run(inBar((d) => { const i = d.querySelector('#add-thing [data-at="name"]'); i.value = 'Gus'; i.form.requestSubmit(); return 1; }));
     for (let i = 0; i < 40 && (await app.api('GET', '/api/world')).individuals.length === before; i++) await new Promise((r) => setTimeout(r, 250));
     assert.ok((await app.api('GET', '/api/world')).individuals.some((x) => x.label === 'Gus'), 'Gus joined the world');
     await page.until(`window.garage.plan().carried.some((c) => c.label === 'Gus') || !!document.querySelector('[data-thing="Gus"]') || [...document.querySelectorAll('.unknown')].some((u) => u.textContent.includes('Gus'))`, 'and the garage has him at once');

@@ -168,17 +168,54 @@
     if (Object.keys(values).length) ops.push({ op: 'set', values });
     return { ops, also };
   }
+  // Which of some terms a view can draw (`terms`: that view's, from GET /api/world/terms) have to be taken into the world before a fact is said with them, as ids for
+  // { op: 'bring' }: those this world does not have or keeps out, and those it has without something they need (a world that took in the height board before the limit
+  // came with it). A term the view does not draw is not this list's to bring.
+  const toBring = (terms, ids) => [...new Set(ids)].filter((id) => { const t = terms.find((x) => x.id === id); return !!t && (t.state !== 'in' || t.brings.length > 0); });
   // The links one individual can be stated to have to another: the kinds of link the world keeps that a reader may state.
   const linkable = (view) => need(view, 'properties').filter((p) => p.PropertyKind === 'object' && p.IsOutOfOntology !== true && p.IsUserAddable === true).map((p) => ({ id: p.PropertyId, label: p.Label }));
+  // Which kind of link words mean: one the world has, whatever the case (switched on when the world keeps it out), or a new one, made by the same change.
+  // { property, ops }, a kind being said by its words as well as by its id; { taken: label } when the words are another kind of fact's (a value's, is a's, one
+  // nobody states); null for no words. What cannot be a name is the world's to refuse.
+  function linkInWords(view, text) {
+    const words = String(text ?? '').trim();
+    if (!words) return null;
+    const there = need(view, 'properties').find((p) => String(p.Label ?? '').trim().toLowerCase() === words.toLowerCase());
+    if (!there) return { property: words, ops: [{ op: 'kind', label: words }] };
+    if (there.PropertyKind !== 'object' || there.IsUserAddable !== true) return { taken: there.Label };
+    return { property: there.PropertyId, ops: there.IsOutOfOntology === true ? [{ op: 'uses', property: there.PropertyId, on: true }] : [] };
+  }
   // The kinds of fact a reader may state between two things, with the classes their domain and range name (null: said of anything), less the ones the
-  // world works out from others (a chain's, a subproperty's or a transitive property's), the one place every visualizer's drop menu reads them.
+  // world works out from others (a chain's, or a broader kind's from a narrower one), the one place every drop menu reads them, the graph's and the Street's too.
+  // (A transitive kind that nothing else feeds, somebody's own "is part of", has only the facts somebody states: it is one of them.)
   const statable = (view) => {
-    const worked = new Set((view.kinds ?? []).filter((k) => k.kind === 'link' && k.rules.some((r) => ['chain', 'subproperty', 'transitive'].includes(r))).map((k) => k.term));
+    const worked = new Set((view.kinds ?? []).filter((k) => k.kind === 'link' && k.rules.some((r) => ['chain', 'subproperty'].includes(r))).map((k) => k.term));
     const rows = new Map(need(view, 'properties').map((p) => [p.PropertyId, p]));
     return linkable(view).filter((k) => !worked.has(k.id)).map((k) => ({ ...k, domain: rows.get(k.id)?.DomainClass ?? null, range: rows.get(k.id)?.RangeClass ?? null }));
   };
+  // The classes an individual is of, stated or concluded, with the classes those are kinds of.
+  const broader = (view, cls) => { const out = []; for (let c = view.classes.find((x) => x.id === cls)?.subClassOf; c && !out.includes(c); c = view.classes.find((x) => x.id === c)?.subClassOf) out.push(c); return out; };
+  function classesOf(view, id) {
+    const out = new Set();
+    for (const m of need(view, 'isA')) if (m.individual === id) for (const c of [m.class, ...broader(view, m.class)]) out.add(c);
+    return out;
+  }
+  // Whether a kind of fact ({ domain, range }, as statable gives it) can be said of two individuals, by the classes each is stated or concluded to be: its domain
+  // fits the first and its range the second. One of no class fits anything (stating the fact is how the world learns what it is), and a kind with no domain
+  // or range is said of anything. A class fits whoever is of it, and whoever is known only as what it is a kind of (a Person may attend a school, and is then a
+  // Student), never somebody of another kind of thing (a Person is no House).
+  function fitting(view, subject, object) {
+    const defined = new Set((view.definitions || []).map((d) => d.ClassDefinitionId));
+    const end = (id) => {
+      const of = classesOf(view, id), known = [...of].filter((c) => !defined.has(c));
+      const narrowest = new Set(known.filter((c) => !known.some((x) => broader(view, x).includes(c))));
+      return (cls) => blank(cls) || !of.size || of.has(cls) || broader(view, cls).some((c) => narrowest.has(c));
+    };
+    const first = end(subject), second = end(object);
+    return (kind) => first(kind.domain) && second(kind.range);
+  }
 
   // The small trash can beside a stated fact, on the street's lists and the graph's (its only drawing: one icon, so both draw the same one).
   const TRASH = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.2c0 .4.4.8.8.8h4.2c.4 0 .8-.4.8-.8l.6-8.2M7 7v4M9 7v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  return { isWording, articled, needsAn, waiting, joinOp, newOp, fromOp, otherWorldsHtml, leaveOps, facts, unstateOp, picks, pickOps, linkable, statable, spaced, TRASH };
+  return { isWording, articled, needsAn, waiting, joinOp, newOp, fromOp, otherWorldsHtml, leaveOps, facts, unstateOp, picks, pickOps, toBring, linkable, statable, classesOf, fitting, linkInWords, spaced, TRASH };
 });

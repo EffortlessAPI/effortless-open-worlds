@@ -12,7 +12,8 @@ body.worlds { --fx: var(--fx-base); --fx-soft: var(--fx-base-soft); --roof: #8a4
 .street-of-houses .house-card { flex: 0 1 264px; min-width: 216px; }
 .with-sign { display: flex; gap: 16px; align-items: stretch; flex: 0 1 auto; }
 .with-sign .house-card { flex: 0 0 264px; }
-.model-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(216px, 248px)); gap: 16px; align-items: start; }
+.model-list { display: grid; grid-template-columns: repeat(3, minmax(0, 420px)); gap: 16px; align-items: start; }
+@media (max-width: 800px) { .model-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .day-sign { flex: 0 0 auto; margin: 0; display: flex; flex-direction: column; align-items: center; width: 92px; padding-top: 22px; }
 .day-sign .plate { font-family: var(--display); font-size: 0.82rem; line-height: 1.15; text-align: center; color: #fff; background: #1f6b4f; border: 2px solid #fff; outline: 2px solid #1f6b4f; border-radius: 6px; padding: 5px 8px; max-width: 92px; overflow-wrap: anywhere; }
 .day-sign .pole { flex: 1; width: 5px; min-height: 60px; margin-top: 2px; border-radius: 3px; background: linear-gradient(90deg, #8d99a6, #c4ccd4 45%, #8d99a6); }
@@ -82,6 +83,8 @@ svg.house .scaffold line { stroke: #b07a2a; stroke-width: 3; stroke-linecap: rou
 .house-body .says[title] { cursor: help; }
 .house-body .since { margin: 2px 0 0; padding: 5px 8px; border-radius: 8px; background: var(--snow); font-size: 0.8rem; color: var(--ink); }
 .house-body .since b { font-weight: 600; color: var(--quiet); }
+/* What changed since the version before can be very long: it scrolls inside its card, four and a half lines showing (owner, 2026-12-31). */
+.house-body .since { line-height: 1.35; max-height: calc(6.1em + 5px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; overflow-wrap: anywhere; }
 .house-body input[type="text"] { width: 100%; margin-top: 4px; }
 .house-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: auto; padding-top: 8px; }
 .house-body .mixed { margin: 0; display: flex; align-items: center; gap: 4px; padding: 5px 8px; border-radius: 8px; background: var(--flare-soft); font-size: 0.8rem; font-weight: 600; color: var(--ink); }
@@ -117,7 +120,7 @@ body.mix-wants-facts .take[data-take="facts"]:not(.on):not(:disabled), body.mix-
 .mix-plus { font-weight: 700; color: var(--quiet); }
 .mix-actions { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; }
 .mix-hint { flex-basis: 100%; margin: 0; font-size: 0.8rem; color: var(--quiet); }
-@media (max-width: 560px) { .street-of-houses { gap: 10px; } .street-of-houses .house-card { flex: 1 1 160px; min-width: 150px; } .day-sign { width: 100%; flex-direction: row; padding-top: 6px; } .day-sign .plate { max-width: none; } .day-sign .pole { display: none; } .with-sign { flex-direction: column; gap: 6px; flex: 1 1 100%; } .with-sign .house-card { flex: 0 1 auto; max-width: 62%; } .house-body { padding: 6px 10px 10px; } .mix-actions { margin-left: 0; } .mix-hint, .mix-slot .when { display: none; } .mix-bar { padding: 10px 12px; gap: 6px; } .model-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .street-of-houses { gap: 10px; } .street-of-houses .house-card { flex: 1 1 160px; min-width: 150px; } .day-sign { width: 100%; flex-direction: row; padding-top: 6px; } .day-sign .plate { max-width: none; } .day-sign .pole { display: none; } .with-sign { flex-direction: column; gap: 6px; flex: 1 1 100%; } .with-sign .house-card { flex: 0 1 auto; max-width: 62%; } .house-body { padding: 6px 10px 10px; } .mix-actions { margin-left: 0; } .mix-hint, .mix-slot .when { display: none; } .mix-bar { padding: 10px 12px; gap: 6px; } }
 
 /* The last card on the street: a new world from a template. An empty lot, with a plus. */
 .add-world { flex: 0 1 264px; min-width: 216px; min-height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 18px; border: 2px dashed var(--line); border-radius: 16px; background: none; color: var(--quiet); font: 600 0.95rem var(--body); text-align: center; cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease; }
@@ -162,6 +165,10 @@ header.front-band a.front-brand, header.front-band a.front-brand b, header.front
 .join span { color: var(--quiet); font-size: 0.9rem; }
 .join input { flex: 1 1 200px; }
 .worlds-of-person { display: flex; flex-direction: column; gap: 22px; }
+/* A person's worlds: three to a row (owner, 2026-12-31), two on a narrow window. */
+.worlds-of-person .street-of-houses { display: grid; grid-template-columns: repeat(3, minmax(0, 420px)); }
+.worlds-of-person .street-of-houses .house-card { min-width: 0; }
+@media (max-width: 800px) { .worlds-of-person .street-of-houses { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .world-name { font-family: var(--display); font-size: 1.25rem; margin: 0 0 10px; display: flex; align-items: baseline; gap: 12px; }
 .world-name .worlds-count { margin: 0; font: 600 0.85rem var(--body); }
 .worlds-of-person > .add-world { flex: none; min-height: 110px; width: min(100%, 420px); flex-direction: row; }
@@ -308,6 +315,8 @@ body.front.signed-in ml-gate::part(badge) { display: none; }
 
 /* A world as a file (2026-12-17): the built-in worlds say what they are, a house goes out as a world file, and a world file dropped on the page is a new world. */
 .model-card .template-about { margin: 2px 14px 6px; line-height: 1.35; }
+/* A long description scrolls inside its card, four and a half lines showing (the half line says there is more, where scrollbars are hidden), so no card grows very tall (owner, 2026-12-31). */
+.template-card .template-about { max-height: 6.1em; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .template-mark { margin-left: 6px; font-size: 0.85em; color: var(--quiet); cursor: help; }
 .house-file { position: absolute; right: 28px; top: 0; width: 26px; height: 26px; padding: 4px; border: 1px solid transparent; border-radius: 8px; color: var(--quiet); }
 .house-file:hover { border-color: var(--line); color: var(--ink, inherit); }
@@ -346,3 +355,12 @@ body.file-over::after { content: ''; position: fixed; inset: 10px; z-index: 90; 
 /* The line that says what a house changed since the one it was saved from is the way to the comparison of the two. */
 .house-body .since a.since-compare { color: inherit; text-decoration: underline dotted; text-underline-offset: 3px; }
 .house-body .since a.since-compare:hover b { color: var(--fx); }
+.model-card .template-used { margin: 0 14px 6px; font-size: 12px; font-weight: 700; color: #6a5acd; }
+
+/* What a new world starts from: a window over the page, from its top, with the list scrolling inside it. */
+body.picking-template { overflow: hidden; }
+.models:not([hidden]) { position: fixed; inset: 0; z-index: 60; overflow-y: auto; padding: 18px 18px 40px; background: color-mix(in srgb, #10162a 45%, transparent); }
+.models-box { position: relative; max-width: 1340px; margin: 0 auto; padding: 6px 24px 24px; background: var(--snow); border-radius: 18px; box-shadow: 0 24px 60px rgba(16, 22, 42, 0.35); }
+.models-close { position: absolute; top: 12px; right: 14px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); font: 400 1.5rem/1 var(--display); cursor: pointer; }
+.models-close:hover { border-color: var(--fx); color: var(--fx); }
+.models-box .model-list { justify-content: center; }

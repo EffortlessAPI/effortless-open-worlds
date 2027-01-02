@@ -79,7 +79,7 @@
     return `<tr class="new" data-property="${esc(said.OntologyLabel)}">${t.fields.map((f) => (f.name === said.SubjectField ? `<td>${pick('subject')}</td>` : f.name === said.ObjectField ? `<td>${pick('object')} ${add}</td>` : '<td></td>')).join('')}</tr>`;
   }
   function render() {
-    document.title = T('title');
+    H.title(T('title'));
     H.timing(V.ms);
     const names = V.tables.map((t) => t.name);
     const own = schemaRows().map((r) => r.TableName).filter((n) => names.includes(n)), rest = names.filter((n) => !own.includes(n));

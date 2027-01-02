@@ -16,6 +16,7 @@ import { isStepByStep, syncCandidates } from './candidates.mjs';
 import { Workspace } from './workspace.mjs';
 import { createConcepts } from './concepts.mjs';
 import { hiddenInRows, hiddenFromOwl, withoutHidden, withHidden } from './world-kinds.mjs';
+import { taxonomyIds, typeOfRows } from './taxonomy.mjs';
 
 const CHECK_LIMIT_MS = 6 * 60 * 1000;   // the reasoner's own limit is 5 minutes (owl_reasoner.TIMEOUT)
 const SETTLE_MARK = '@@owl-settle ';     // owl_reasoner.SETTLE_MARK: the start of each line settle writes for its caller
@@ -26,7 +27,55 @@ const SETTLE_MARK = '@@owl-settle ';     // owl_reasoner.SETTLE_MARK: the start 
 // not held). Until 2026-12-28 the file carried no definition, and the memberships were left out here.
 const definedClasses = (w) => { const hidden = hiddenInRows(w).definitions; return new Set(w.rows('ClassDefinitions').map((d) => d.ClassDefinitionId).filter((c) => !hidden.has(c))); };
 
+// A kind of fact or a class of the platform's that a file taken in leaves out is taken out of the world's ontology, never deleted (owner, 2026-12-30: an OWL file
+// without `attends` failed the whole world with "the definition of EmptyBuilding names the property attends, which the ontology does not have"): the definitions the
+// platform keeps over it (an empty building, a big school) stay valid, and the world is as one that does not hold it, with the row there and switched out.
+function keepPlatformKinds(back, whole, ws) {
+  const ids = taxonomyIds(typeOfRows(ws));          // (the platform's own: the taxonomy of the world's type)
+  const kinds = [['Properties', 'PropertyId', ids.properties], ['Things', 'ThingId', ids.classes]];
+  const out = { ...back };
+  for (const [table, key, platform] of kinds) {
+    if (!Array.isArray(back[table]?.data) || !Array.isArray(whole[table]?.data)) continue;
+    const there = new Set(back[table].data.map((r) => r[key]));
+    const gone = whole[table].data.filter((r) => platform.has(r[key]) && !there.has(r[key]) && (table !== 'Things' || r.Kind === 'class'));
+    if (gone.length) out[table] = { ...back[table], data: [...back[table].data, ...gone.map((r) => ({ ...r, IsOutOfOntology: true }))] };
+  }
+  return out;
+}
+
+// The file is about the world it was asked of: headed with that world's name (the platform's own title headed each of them), with the article the Town's model began
+// from as the source of a Town alone; and a picture brought from another world, or a built-in world's own, has no page on the web to see (Portraits.Page
+// `world:<id>` is this app's key for where it came from, never an address). Found in the file of a Hello World, 2027-01-01. say-what-somebody-is.test.mjs
+export function saidOfThisWorld(doc, ws) {
+  const name = ws.rows('Graphs')[0]?.Label, isTown = typeOfRows(ws) === 'Town';
+  const meta = doc.__meta__.data.filter((m) => m.MetaKey !== 'source_article' || isTown).map((m) => (m.MetaKey === 'title' && name ? { ...m, StringValue: name } : m));
+  const portraits = doc.Portraits?.data.map((p) => (String(p.Page ?? '').startsWith('world:') ? { ...p, Page: null } : p));
+  return { ...doc, __meta__: { ...doc.__meta__, data: meta }, ...(portraits ? { Portraits: { ...doc.Portraits, data: portraits } } : {}) };
+}
+
+// The statements of a Turtle file the writer wrote whose subject is one term (its IRI), under the file's prefixes: what the whole file says of that term, cut out of it and
+// written nowhere else (GET /api/owl/ontology.ttl?of=). The writer's form is a statement to a block: it starts at the margin with its subject, its further lines are indented,
+// and a text in it has no line break of its own (ontology_owl.py `block`, `_string`). null: the file says nothing of the term.
+export function turtleOf(text, iri) {
+  const lines = text.split('\n'), prefixes = lines.filter((l) => l.startsWith('@prefix '));
+  const names = new Map(prefixes.map((l) => { const m = /^@prefix ([^:]*): <([^>]*)> \.$/.exec(l); if (!m) throw new Error(`The ontology's file has a prefix line this cannot read: ${l}`); return [m[1], m[2]]; }));
+  const iriOf = (subject) => { if (subject.startsWith('<')) return subject.slice(1, -1); const at = subject.indexOf(':'); return at >= 0 && names.has(subject.slice(0, at)) ? names.get(subject.slice(0, at)) + subject.slice(at + 1) : null; };
+  const out = [];
+  let mine = false;
+  for (const line of lines) {
+    if (!/^\s/.test(line)) mine = line !== '' && !line.startsWith('#') && !line.startsWith('@') && iriOf(line.split(' ')[0]) === iri;
+    if (mine) out.push(line);
+  }
+  return out.length ? `${prefixes.join('\n')}\n\n${out.join('\n')}\n` : null;
+}
+
 export function createOwl({ ws, concepts, worldFacts }) {
+  // The IRI of a term of the world by its id, as the writer gives it (ontology_owl.py `_Ontology`): the outside term it IS (VocabularyLinks), or its id in the world's own namespace.
+  const iriOfTerm = (id) => {
+    const is = ws.tables.VocabularyLinks ? ws.rows('VocabularyLinks').find((l) => l.Relation === 'is' && (l.Thing === id || l.Property === id)) : null;
+    return is ? `${ws.need('Vocabularies', is.Vocabulary).Namespace}${is.LocalName}` : `${ws.need('__meta__', 'model_namespace').StringValue}${encodeURIComponent(id)}`;
+  };
+
   // Whether what this app concludes of a world is what its tables hold: a world past the step-by-step size, or one that brings a kind of fact of its own.
   // (a kind of link a world brought that the platform does not model has no candidate rows, so the stored rulebook's own engine concludes nothing of it
   // (candidates.mjs, Properties.IsCarried): a small world that brings one is read from its tables too, which is what its pages show. Until 2026-12-24
@@ -123,6 +172,17 @@ export function createOwl({ ws, concepts, worldFacts }) {
   return {
     available: concepts.available,
 
+    // The Turtle of one term (an individual, a class or a kind of fact, by its id), cut from the text of the whole file (turtle, below, with the same switches).
+    of: (id, text) => {
+      const missing = (why) => Object.assign(new Error(why), { status: 404 });
+      const property = ws.get('Properties', id), defined = ws.tables.ClassDefinitions ? ws.get('ClassDefinitions', id) : null;
+      if (!ws.get('Things', id) && !property && !defined) throw missing(`This world has no individual, class or kind of fact ${id}`);
+      if (property?.PropertyKind === 'type') throw missing(`"${property.Label}" is rdf:type, RDF's own word: the ontology's file says it of each individual, and nothing of the word itself`);
+      const said = turtleOf(text, iriOfTerm(id));
+      if (said === null) throw missing(`The ontology's file says nothing of ${id}: this world keeps it out`);
+      return said;
+    },
+
     // The ontology as Turtle. switched: the file HermiT reads (Ask HermiT, the validator): only the axioms of the rules that are switched on, with the
     // definitions OWL 2 DL can state and the closures (owl_reasoner.py file, the one writer of that file).
     // (its type's taxonomy: a world of another type than the Town leaves out the platform's kinds and classes it does not hold, and the outside terms only
@@ -130,7 +190,7 @@ export function createOwl({ ws, concepts, worldFacts }) {
     turtle: (engine, { switched = false } = {}) => concepts.inTemp(async (dir) => {
       const out = path.join(dir, 'ontology.ttl');
       await ensurePythonPackages();   // the tool reads its own Turtle with rdflib, to give the file its version
-      const { doc } = withoutHidden((await live(engine)).doc, hiddenFromOwl(ws));
+      const doc = saidOfThisWorld(withoutHidden((await live(engine)).doc, hiddenFromOwl(ws)).doc, ws);
       if (switched) await concepts.platform('owl_reasoner.py', ['file', concepts.put(dir, 'ontology.json', doc), out], { packages: true });
       else await concepts.platform('ontology_owl.py', ['export', concepts.put(dir, 'ontology.json', doc), out], { packages: true });
       return fs.readFileSync(out, 'utf8');
@@ -152,7 +212,7 @@ export function createOwl({ ws, concepts, worldFacts }) {
       const file = path.join(dir, 'upload.ttl'), back = path.join(dir, 'back.json');
       fs.writeFileSync(file, turtle, 'utf8');
       const changes = JSON.parse(await concepts.platform('ontology_owl.py', ['import', file, concepts.put(dir, 'ontology.json', doc), back], { packages: true }));
-      return { ...concepts.load(withHidden(JSON.parse(fs.readFileSync(back, 'utf8')), left), nextCandidate), imported: changes };
+      return { ...concepts.load(keepPlatformKinds(withHidden(JSON.parse(fs.readFileSync(back, 'utf8')), left), whole, ws), nextCandidate), imported: changes };
     }),
 
     // The rulebook's competency questions (CompetencyQuestions rows), asked of the ontology as it is now: by this

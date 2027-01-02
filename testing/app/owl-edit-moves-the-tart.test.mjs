@@ -30,13 +30,14 @@ test('Apply the text is on the screen at the top of the page, and the tart moved
     const room = await page.run(`(() => { const f = document.getElementById('stop-editor'); const d = f.contentDocument; const a = d.getElementById('apply').getBoundingClientRect(); const t = d.getElementById('owl-text').getBoundingClientRect(); return { above: a.bottom <= t.top, onScreen: f.getBoundingClientRect().top + a.bottom < innerHeight }; })()`);
     assert.deepEqual(room, { above: true, onScreen: true }, 'Apply the text is above the text and on the screen');
     await inside(`(() => { const t = d.getElementById('owl-text'); assert; })()`).catch(() => {});
-    await inside(`(() => { const t = d.getElementById('owl-text'); if (!t.value.includes('towns:isForTable "Table 4"')) throw new Error('no table four in the text'); t.value = t.value.replace('towns:isForTable "Table 4"', 'towns:isForTable "Table 5"'); t.dispatchEvent(new Event('input', { bubbles: true })); d.getElementById('apply').click(); })()`);
+    await inside(`(() => { const t = d.getElementById('owl-text'); if (!t.value.includes('towns:isServedAt towns:Table4')) throw new Error('no table four in the text'); t.value = t.value.replace('towns:isServedAt towns:Table4', 'towns:isServedAt towns:Table1'); t.dispatchEvent(new Event('input', { bubbles: true })); d.getElementById('apply').click(); })()`);
     await new Promise((r) => setTimeout(r, 4000));
     const tables = async (url, selector) => {
       const p = await openPage(`http://127.0.0.1:44072${url}`);
       try { await new Promise((r) => setTimeout(r, 4500)); return await p.run(`[...document.querySelectorAll(${JSON.stringify(selector)})].map((e) => e.textContent.replace(/\\s+/g, ' ').trim())`); } finally { await p.close(); }
     };
-    assert.deepEqual(await tables('/kitchen/', '.ticket-table'), ['Table 2', 'Table 1', 'Table 5']);
-    assert.ok((await tables('/manager/', '#tickets tr')).some((t) => /^Table 5Plum tart/.test(t)), 'table five on the board');
+    // (a table is a thing of the world since 2026-12-31, and the tart is for one by a link: the text moves it to a table there is, Table 1)
+    assert.deepEqual(await tables('/kitchen/', '.ticket-table'), ['Table 2', 'Table 1', 'Table 1']);
+    assert.deepEqual(await tables('/manager/', '[data-table-of="PlumTart"] option:checked'), ['Table 1'], 'table one on the board');
   } finally { await page.close(); app.stop(); }
 });

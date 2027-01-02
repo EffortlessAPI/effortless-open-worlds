@@ -37,16 +37,16 @@ spec:
         - //gvc/pw-prod-oci-9ebf8dfe-1989-4544-b127-e3433af9750a-d13da1/workload/st-823670f09fba-production
   containers:
     - name: app
-      image: //image/effortless-app-runtime:bcdb1e1
+      image: //image/effortless-app-runtime:e70e23b
       cpu: 250m
       memory: 500Mi
       env:
         - name: PORT
           value: "8080"
         - name: BUNDLE_URL
-          value: https://www-rulebook-server-ahrnz660db6k4.cpln.app/api/stages/bundles/620f6b8625559f0b3ee2b9b0d263742e383758d3091e4b16a85c4276ebaad9d8
+          value: https://www-rulebook-server-ahrnz660db6k4.cpln.app/api/stages/bundles/fe2f9824b1e9c12ebe0c1524b12a9f173ad3b4250e28f39ee34837c06df21870
         - name: BUNDLE_SHA256
-          value: 620f6b8625559f0b3ee2b9b0d263742e383758d3091e4b16a85c4276ebaad9d8
+          value: fe2f9824b1e9c12ebe0c1524b12a9f173ad3b4250e28f39ee34837c06df21870
         - name: DATABASE_URL
           value: cpln://secret/pw-stage-823670f09fba-production.DATABASE_URL
         - name: STAGE

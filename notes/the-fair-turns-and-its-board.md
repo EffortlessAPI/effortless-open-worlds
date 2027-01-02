@@ -438,7 +438,7 @@ board in force at its check is the boards begun by then less the boards over by 
 
 | Value | Formula |
 |---|---|
-| `rideMinCm` (Turn) | `=SUM({{hasRideBoard.minHeight}}, {{hasRideBoard.inForceFrom}} <= {{checkDoneAt}}) - SUM({{hasRideBoard.minHeight}}, {{hasRideBoard.inForceUntil}} <= {{checkDoneAt}})` |
+| `rideMinCm` (Turn; since 2027-01-01 the boards over are of those begun: the last section) | `=SUM({{hasRideBoard.minHeight}}, {{hasRideBoard.inForceFrom}} <= {{checkDoneAt}}) - SUM({{hasRideBoard.minHeight}}, {{hasRideBoard.inForceUntil}} <= {{checkDoneAt}})` |
 | `rideMaxCm` (Turn) | the same over `maxHeight` |
 | `minHeightNow`, `maxHeightNow` (Ride) | the same over `hasBoard`, against `NOW()`: what the height post draws |
 | `heightBoards` (Ride) | `=COUNT({{hasBoard}})` |
@@ -533,7 +533,7 @@ another ride, even checked at the same moments, does not count. Rows of the worl
 | `isTurnOfAChildOf` (Turn to Person) | chain `isTurnOf` then `isChildOf` (the platform's inverse of `isParentOf`) |
 | `parentHasTurn` (Turn to Turn) | chain `isTurnOfAChildOf` then `hasTurn`: every turn of a parent of the rider, on any ride |
 | `rideNumber` (stated of each ride, a working) | the ride's number on the fair's map: 1, 2, 3. No domain: like a height board's links it says nothing of what the ride is (Subclass off still leaves the Big Wheel unknown) |
-| `turnRideNumber` (working) | `={{isTurnOn.rideNumber}}` |
+| `turnRideNumber` (working; both this and `ridesWithAParent` since 2027-01-01: the last section) | `={{isTurnOn.rideNumber}}` |
 | `ridesWithAParent` | `=COUNT({{parentHasTurn}}, {{parentHasTurn.turnRideNumber}} = {{turnRideNumber}}, {{parentHasTurn.checkDoneAt}} >= {{reachesFrontAt}}, {{parentHasTurn.reachesFrontAt}} <= {{checkDoneAt}}) > 0` |
 | `tooShortAlone` | `=AND({{isTooShort}}, NOT({{ridesWithAParent}}))` |
 | `fitsTheRide` | `=NOT(OR({{tooShortAlone}}, {{isTooTall}}))` (was `{{isTooShort}}`) |
@@ -551,3 +551,58 @@ once; a newly drawn person comes in from the right of the green; a ride that end
 the carousel's front by the exit, within 2 world seconds) before its riders step off, and rests there up to 5 world seconds for a rider
 beside them whose own ride ends next (Max, a check after his mother, steps off the same car). A stopped clock stops that too. Tests: `fair-with-a-parent` (three engines),
 `fair-ride-brings-riders-home` (browser), `fair-purchase-is-seen` (Gran).
+
+## The turn that is drawn is the one that has begun (2026-12-31)
+
+Owner, of a fair he built in a Hello World, saved as v2 and opened again: "Why can't I see the time left on the ferris wheel?", "Why is ben not on the ride
+either?" The world said Ben was riding Ferry with six seconds left, and the picture had him on the green. He had two turns: one that joined at 12:03:12, and,
+made after the save, one that joined at 12:00:09, since a world that is opened starts its clock again at the world's own time. The Fair draws one turn of a
+person and took the last by its joining time, which was three minutes ahead of the clock. It now takes the last that has joined by the world's now
+(`plan.js`). The older turn still begins when the clock reaches it. Test: `fair-draws-the-turn-under-way`.
+
+## A fair filled by hand: the sign says 110, or that there is no limit (2027-01-01)
+
+Owner, of a picture of a world started from scratch with the Fair's terms taken in by hand: "this shows a NUMBER of problems. Why is the height board not showing
+110?" The sign read "max null cm", and later "0 cm". What was wrong, and how it is now:
+
+- **A fact somebody states brings the value its widget works out from it** (`besideOf` and the fourth argument of `definitionOf`, `app/lib/terms.mjs`). The + of "has
+  the height board" brought that kind alone, and the sign reads `minHeightNow`, which was not in the world. Bringing any of `hasBoard`, `minHeight`, `maxHeight`,
+  `inForceFrom`, `inForceUntil` now brings the limit they are read by. The rule is for every view: a value with a formula that reads the term, drawn by a widget
+  that draws the term. A + of the list under a view does it too for a kind the world has without what it needs (`view-terms.js` `have`).
+- **The limits count the boards that have begun and not ended.** `minHeightNow`, `maxHeightNow`, `rideMinCm`, `rideMaxLimit` took off every board that had ended,
+  begun or not: a board from January 1, 2027 ended on December 20, 2026 (the day an empty world's clock starts on) counted -110. With no minimum in force
+  `minHeightNow` is blank (it was 0); a minimum below 0 is none. `rideMinCm` is still 0 when no board is in force at the check. A saved fair's formulas are brought
+  level as its rows are read (`BOARD_FORMULAS`, `app/lib/upgrades.mjs`).
+- **The sign** says `fair-board-none-now` with no limit in force and, on hover, each board with its moments; `fair-board-unread` where the world has no kind of fact
+  that reads the limit.
+- **The sign's − and +** (`stepBoard`, `newBoard`) start from the minimum in force, else from the newest board's own; never below 0; with nothing to start from they say
+  so. They end the board in force at the world's now and no other, and the new board is in force until the next one begins, so a clock set back or running
+  backwards makes no board that ends before it begins. A term the change states that the world lacks or keeps out is taken in first (`takeIn`): with `inForceUntil`
+  kept out, each press ended every board again and the world showed none of it. One press waits for the one before it.
+- **The ride's time** with nothing stated reads "no timer" whole (the + covered its last letter), and its hover says what that means: the ride ends as it begins.
+- The page compares a board's moments with the world's now to know which to end, as `fairPlan` does for the turn under way. A value of `HeightBoard` that says it is in
+  force would be the rulebook's own way to say it; there is none yet.
+
+Test: `testing/app/fair-board-by-hand.test.mjs` (45010-45014).
+
+## Five faults met filming a fair built by hand (2027-01-01)
+
+Each has a test that failed on the code before it. The tests build the same world, `testing/app/fair-by-hand.mjs`: the empty world with the Fair's terms taken in.
+
+- **A ride with no number turned a child away with their parent in line.** `turnRideNumber` was blank on such a ride, a blank meets no condition, and `ridesWithAParent` was false. It is now
+  `=SUM({{isTurnOn.rideNumber}})` (0 where the ride states none), and at 0 the rule asks for the same check, ride and way-out seconds and the same minimum at the check, in place of the same
+  number. All four are values of the turn, so two turns on one ride agree in them unless its board was changed between their two checks. Two rides with no number that agree in all four are
+  taken for one ride; a number on either tells them apart. The cure for that is in "Why a ride number", above: a condition in rulebook-to-ontology that compares two links. Saved worlds get both
+  formulas as they are read (`PARENT_FORMULAS`, `app/lib/upgrades.mjs`). Test: `fair-parent-without-a-ride-number`, on the three engines.
+- **The red sign says the rule**: the class, and under it the limit of that turn's own check (`fair-too-short-rule`, `fair-too-tall-rule`; `rideMinCm` and `rideMaxCm` of the turn). A drop on a
+  ride takes in the classes and limits that say why, where the world lacks them (`sayWhy`). In a world with neither class the sign reads "Turned away", the class's own label, with its meaning on
+  hover. It used to say "too short" there whatever the reason was.
+- **Signs are whole.** A turned-away line is as wide as its sign, and `signsOf` says how far a ride's signs reach: the height board with its − and +, the name, the turned-away signs and BUSY. The
+  square of one ride and the width of the fair hold all of it, and the square leaves out the signs of the ride or the stand next door (`next-door`). Test: `fair-signs-are-whole`.
+- **The page's controls are one row over the picture** (`.tools`): the faces, "Not drawn here" and the three counts, left of the world's bar, on a second line where the page is narrow. The
+  counts are the shared facts bar drawn into that row (`factsBar({ bar })`). Below 1,150 and 760 px the Dashboard's panels stand one under the other. "Back to the fair" stays at the top left of
+  the square, smaller on a narrow page. Test: `fair-controls-overlap-nothing`, at 560, 940 and 1,400 px.
+- **Whoever is let go walks from there.** They come down onto the ground under that place in at most a fifth of a second, before the world is told, wait there for its answer, and walk (`land`).
+  So the ruling of 2026-12-23 holds as well: nobody floats down through the ride. With the clock stopped they are put in their place, as before. Test: `fair-dropped-walks-from-there`.
+- **A pencil keeps its size, and a drop opens no card.** `countdownRing` set the radius of every circle inside the ring, and the ring's pencil is one. `pencil.js` counts a pointer that has just
+  let go of a drag as resting until it has moved 24 px on. Test: `fair-pencil-keeps-its-size`.

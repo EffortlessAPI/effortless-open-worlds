@@ -27,7 +27,7 @@
   if (mode === 'versions') { H = window.RulebookAdmin.header({ el: $('app-header'), form: 'ontology', reload: () => load() }); await H.ready; }
   texts = (await api('GET', '/api/frame?form=ontology')).texts;
   if (mode === 'houses') { $('app-header').hidden = true; $('band').hidden = false; $('front-name').textContent = T('brand'); $('front-sub').textContent = T('brand-tagline'); document.body.classList.add('front', 'signed-in'); }
-  document.title = T('compare-title');
+  if (H) H.title(T('compare-title')); else document.title = T('compare-title');
   $('title').textContent = T('compare-title'); $('lede').textContent = T('compare-lede');
   $('back').textContent = T(mode === 'houses' ? 'compare-home' : 'compare-back'); $('back').href = mode === 'houses' ? '/worlds' : '/versions.html';
   $('swap').title = T('compare-swap'); $('swap').setAttribute('aria-label', T('compare-swap'));
@@ -68,7 +68,7 @@
       case 'rule': return [esc(i.label), two(state('rule', i.a), state('rule', i.b))];
       case 'kind': return [named('compare-item-kind'), two(state('kind', i.a), state('kind', i.b))];
       case 'property': return [named('compare-item-property', { fields }), ''];
-      case 'axiom': return [named('compare-item-axiom', { kind: i.axiom }), there ?? ''];
+      case 'axiom': return [named(`compare-item-axiom-${i.axiom}${i.through ? '-through' : ''}`, { first: i.first, second: i.second, through: i.through }), there ?? ''];
       case 'definition': return [named(i.in === 'both' ? 'compare-item-definition' : 'compare-item-definition-only'), there ?? ''];
       case 'switch': return [named('compare-item-switch'), two(state('switch', i.a), state('switch', i.b))];
       case 'setting': return [named('compare-item-setting'), two(shown(i.a), shown(i.b))];
@@ -80,8 +80,8 @@
   const itemLine = (i) => { const [what, where, note = ''] = item(i); return `<li class="cmp-line" data-item="${esc(i.kind)}" data-key="${esc(i.key)}"><span class="cmp-what">${what}</span>${where}${note}</li>`; };
   // A difference named in a sentence (what decides a headline line): the fact itself, or the rule or setting by its name.
   const itemName = (i) => (i.kind === 'fact' ? fact(i) : i.kind === 'value' ? `${i.subject.label} ${i.words}` : i.kind === 'clock' ? T('compare-item-clock') : i.kind === 'setting' ? T('compare-item-setting', { name: i.label }) + ` ${shown(i.a)} / ${shown(i.b)}` : i.label);
-  // A list that does not become a wall: the first few, and the rest behind "N more".
-  const some = (lines, most) => (lines.length <= most + 1 ? lines.join('') : `${lines.slice(0, most).join('')}<li class="cmp-rest"><details><summary>${esc(T('compare-more', { count: lines.length - most }))}</summary><ul class="cmp-lines">${lines.slice(most).join('')}</ul></details></li>`);
+  // A list that does not become a wall: the first few, and the rest behind "N more" (a rest of four lines or fewer is shown: the line that hides it would save too little).
+  const some = (lines, most) => (lines.length <= most + 4 ? lines.join('') : `${lines.slice(0, most).join('')}<li class="cmp-rest"><details><summary>${esc(T('compare-more', { count: lines.length - most }))}</summary><ul class="cmp-lines">${lines.slice(most).join('')}</ul></details></li>`);
   // A conclusion that differs: its sentence, and where it holds (a value: what it is in each).
   const concluded = (l) => `<li class="cmp-line${l.defined ? ' defined' : ''}" data-line="${esc(l.key)}" data-cause="${esc(l.cause ?? 'unknown')}"><span class="cmp-what">${esc(sentence(l))}</span>${l.holds ? chip(l.holds) : two(shown(l.a), shown(l.b))}${l.onRecord ? `<span class="cmp-note">${esc(T('compare-on-record-both'))}</span>` : ''}</li>`;
   const causeChip = (cause) => `<span class="cmp-cause ${esc(cause ?? 'unknown')}">${esc(T(`compare-cause-${cause ?? 'unknown'}`))}</span>`;

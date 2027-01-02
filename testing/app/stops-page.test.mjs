@@ -95,7 +95,7 @@ test('the header scrolls off the top with the page, and the street fills the who
     await page.until(inFrame('stop-editor', `d.querySelector('.stop-words-text b')`), 'the note, opened');
     // (since 2026-12-20 what a view shows is the catalog's hasDescription of its visualizer, GET /api/views)
     const streetSays = (await app.api('GET', '/api/views')).views.find((v) => v.id === 'Street').description;
-    assert.ok(await page.run(inFrame('stop-editor', `d.querySelector('.stop-words-text b').textContent === '1 Street' && d.querySelector('.stop-words-text span').textContent === ${JSON.stringify(streetSays)}`)), 'the view\'s words (the catalog\'s description of the Street) are in the street');
+    assert.ok(await page.run(inFrame('stop-editor', `d.querySelector('.stop-words-text b').textContent === '1 School' && d.querySelector('.stop-words-text span').textContent === ${JSON.stringify(streetSays)}`)), 'the view\'s words (the catalog\'s description of the Street) are in the street');
     const covers = await page.run(inFrame('stop-editor', `(() => { const w = d.querySelector('.stop-words').getBoundingClientRect(); return [...d.querySelectorAll('.house')].filter((h) => { const r = h.getBoundingClientRect(); return r.left < w.right && r.right > w.left; }).length; })()`));
     assert.equal(covers, 0, 'and cover no house');
     assert.equal(await page.run(`getComputedStyle(document.getElementById('intro-left')).display`), 'none', 'and are not in a line above it');
@@ -128,7 +128,7 @@ test('the street\'s note about the stop is yellow with an x; closed, it is a que
     assert.ok(await page.run(inFrame('stop-editor', `(() => { const q = d.getElementById('words-open').getBoundingClientRect(), m = d.getElementById('street-music'), c = (m && !m.hidden ? m : d.getElementById('wall-clock')).getBoundingClientRect(), w = d.documentElement.clientWidth; return q.right <= c.left + 2 && c.left - q.right < 20 && Math.abs(q.top - c.top) < 16 && q.right > w - 160; })()`)), 'beside the clock, in the top right corner');
     assert.ok(width > 0);
     await page.run(inFrame('stop-editor', `d.getElementById('words-open').click()`));
-    await page.until(inFrame('stop-editor', `d.querySelector('.stop-words-text b')?.textContent === '1 Street'`), 'the note comes back');
+    await page.until(inFrame('stop-editor', `d.querySelector('.stop-words-text b')?.textContent === '1 School'`), 'the note comes back');
   } finally { await page.close(); app.stop(); }
 });
 
@@ -326,7 +326,7 @@ test('the graph beside a stop: from blank, an arrow drawn from a ring states a l
     await page.run(fire('pointerup', martin, '#graph'));
     await page.until(menu('true'), 'the menu a third time');
     await page.run(menu(`[...m.querySelectorAll('[data-link-as]')].find((b) => b.textContent === 'Otto is parent of Martin').click() || true`));
-    await page.until(world(`d.querySelectorAll('#graph .node.waiting').length === 9 && d.querySelectorAll('#graph .edge').length === 1`), 'two people and one link in the picture; nine still wait');
+    await page.until(world(`d.querySelectorAll('#graph .node.waiting').length === 9 && d.querySelectorAll('#graph .edge:not(.line-words)').length === 1`), 'two people and one link in the picture; nine still wait');
     assert.deepEqual(await stated(), ['Otto isParentOf Martin']);
     // The left side follows: the Graph view (the world's graph itself, since 2026-12-20) draws the one link too.
     await page.until(inFrame('stop-editor', `[...d.querySelectorAll('select')].some((x) => x.value === 'Martin') && [...d.querySelectorAll('select')].some((x) => x.value === 'isParentOf')`), 'the Ontology view, on the left, has the statement');

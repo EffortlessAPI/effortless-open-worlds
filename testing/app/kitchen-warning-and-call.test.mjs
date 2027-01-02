@@ -28,7 +28,7 @@ test('at risk is yellow inside the warning window and late is red after it; tick
   try {
     await page.until('window.kitchen?.plan() && document.querySelectorAll(".dish").length === 3', 'the dishes');
     await at('17:20');   // Green Acre is due at 5:30 and its window is 15 minutes: inside it, not late
-    assert.deepEqual(await ticket('PlumTart'), { cls: 'warned', stamp: 'AT RISK', left: '100 min left', over: false });
+    assert.deepEqual(await ticket('PlumTart'), { cls: 'warned', stamp: 'AT RISK', left: '100 left, needs 60', over: false });
     assert.ok(!(await app.api('GET', '/api/world')).values.some((v) => v.property === 'minutesPastServe' && v.individual === 'PlumTart' && v.value !== -100) || true);
     assert.equal((await ticket('TomatoSoup')).cls, 'warned');
     assert.equal((await ticket('RoastChicken')).cls, '', 'the chicken depends on nothing late or near');

@@ -16,6 +16,8 @@ import { pencil } from './pencil.js';
 // the pick; changed(shown, picked): draw again (shown is what the pointer is on, else the one picked).
 export function picking({ root = document, selector = '[data-thing]', idOf = (el) => el.dataset.thing, label = (id) => id, changed = () => {} } = {}) {
   let picked = null, hovered = null;
+  // (whether the one picked was picked by the page around this one: the graph beside the stop, or the stop's address)
+  let fromAround = false;
   const draw = () => changed(hovered ?? picked, picked);
   const mark = () => { for (const el of root.querySelectorAll(selector)) el.classList.toggle('picked', idOf(el) === picked); };
   const tell = () => { if (window.parent !== window) window.parent.postMessage({ type: 'erb-select', id: picked, label: picked ? label(picked) : null }, location.origin); };
@@ -27,7 +29,7 @@ export function picking({ root = document, selector = '[data-thing]', idOf = (el
   };
   window.addEventListener('message', (e) => {
     if (e.origin !== location.origin || window.parent === window || e.source !== window.parent || e.data?.type !== 'erb-select') return;
-    picked = e.data.id ? String(e.data.id) : null;
+    picked = e.data.id ? String(e.data.id) : null; fromAround = picked != null;
     mark(); draw();
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && picked) { picked = null; mark(); draw(); tell(); } });
@@ -43,13 +45,15 @@ export function picking({ root = document, selector = '[data-thing]', idOf = (el
   }, { capture: true, passive: true });
   return {
     // a click on a thing: picked, or let go when it was the one picked; pick(null) lets go
-    pick(id) { picked = id != null && String(id) !== picked ? String(id) : null; mark(); draw(); tell(); },
+    pick(id) { picked = id != null && String(id) !== picked ? String(id) : null; fromAround = false; mark(); draw(); tell(); },
     // the pointer is on a thing (null: on none)
     point(id) { hovered = id ?? null; redrawn = false; draw(); tellHover(); },
-    // after the things are drawn again: one gone from the world is let go (has(id) says whether it is still drawn), the one pointed at until the pointer
-    // moves off it; the rest wear .picked again
+    // after the things are drawn again: one picked HERE that is drawn no more is let go (has(id) says whether it is still drawn), the one pointed at until
+    // the pointer moves off it; the rest wear .picked again. One the page around picked is kept whether or not this view draws it: the graph beside a
+    // fair picks a height board, a turn, a class, none of which the fair draws, and until 2026-12-31 the fair's next drawing let it go and told the
+    // graph, which let go too, a second or two after the click. The graph is the one that says when such a pick ends.
     sync(has = null) {
-      if (picked && has && !has(picked)) { picked = null; tell(); }
+      if (picked && !fromAround && has && !has(picked)) { picked = null; tell(); }
       if (hovered && has && !has(hovered)) hovered = null;
       redrawn = hovered != null;
       mark(); draw(); tellHover();

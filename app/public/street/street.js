@@ -10,7 +10,7 @@ import { polyLength, along, route, rounded, uTurn } from './scene/geometry.js';
 import * as World from './scene/world.js';
 import { Music } from './scene/music.js';
 import { cardPopup } from './scene/card.js';
-import { pencil } from './scene/pencil.js';
+import { pencil, lastMove } from './scene/pencil.js';
 import { bodyOf } from './scene/person.js';
 import { WIDGETS, byId } from './widgets/index.js';
 import { notesInto } from './widgets/notes.js';
@@ -104,7 +104,7 @@ const termOf = (widget, role) => {
   // ---------------------------------------------------------------------------------------------- drawing
   const svg = $('street');
   const layers = {};
-  for (const name of ['back', 'ground', 'places', 'row2', 'buses', 'links', 'people', 'fx', 'link-words']) layers[name] = mk('g', { id: `layer-${name}` }, svg);
+  for (const name of ['back', 'ground', 'places', 'row2', 'buses', 'links', 'people', 'fx', 'link-words', 'held']) layers[name] = mk('g', { id: `layer-${name}` }, svg);
   layers.row2.setAttribute('transform', `translate(0 ${DY})`);     // the second row of buildings: the first moved down
   const defs = mk('defs', {}, svg);
   const clip = mk('clipPath', { id: 'face' }, defs); mk('circle', { r: 16 }, clip);
@@ -141,7 +141,7 @@ const termOf = (widget, role) => {
     pill.style.left = `${m.a * (L.RX - 26 - 14) + m.e - box.left}px`;
     pill.style.top = `${m.d * 358 + m.f - box.top}px`;
   }
-  new ResizeObserver(() => placeSetting()).observe(svg);
+  new ResizeObserver(() => { placeSetting(); whyPlace(); }).observe(svg);
 
   function drawStatic() {
     for (const n of ['back', 'ground', 'places', 'row2', 'buses']) clear(layers[n]);
@@ -222,10 +222,11 @@ const termOf = (widget, role) => {
     e.preventDefault();
     drag = { id, from: plan.attends[id] ?? null, home: L.home.get(id).i, mode: where(id, u).mode, pointer: e.pointerId, pos: toSvg(e), start: toSvg(e) };
     p.g.classList.add('dragging');
-    layers.people.append(p.wrap);
+    layers.held.append(p.wrap);            // above everything the street draws, until they are let go (letGo)
     svg.setPointerCapture(e.pointerId);
     svg.classList.add('dragging');
   }
+  const letGo = (p) => { if (!p) return; p.g.classList.remove('dragging'); layers.people.append(p.wrap); };
   svg.addEventListener('pointermove', (e) => {
     if (!drag || e.pointerId !== drag.pointer) return;
     drag.pos = toSvg(e);
@@ -243,7 +244,7 @@ const termOf = (widget, role) => {
       for (const el of svg.querySelectorAll('.drop')) el.classList.remove('drop');
       svg.classList.remove('dragging');
       try { svg.releasePointerCapture(e.pointerId); } catch { /* already let go */ }
-      drag = null; p?.g.classList.remove('dragging');
+      drag = null; letGo(p);
       return pick(id);
     }
     // Dropped on somebody else: what links the two is asked there and then (a kind of link the world keeps), and they go back to where they were.
@@ -252,15 +253,15 @@ const termOf = (widget, role) => {
       for (const el of svg.querySelectorAll('.drop')) el.classList.remove('drop');
       svg.classList.remove('dragging');
       try { svg.releasePointerCapture(e.pointerId); } catch { /* already let go */ }
-      drag = null; p?.g.classList.remove('dragging');
+      drag = null; letGo(p);
       return linkMenu(id, onto, e);
     }
     const place = dropped ? placeAt(e) : null, house = dropped ? houseAt(e) : null, lot = dropped && !place && lotAt(e);
     for (const el of svg.querySelectorAll('.drop')) el.classList.remove('drop');
     svg.classList.remove('dragging');
     try { svg.releasePointerCapture(e.pointerId); } catch { /* already let go */ }
-    const done = () => { drag = null; p.hold = false; p.g.classList.remove('dragging'); };
-    const putBack = () => { drag = null; p?.g.classList.remove('dragging'); };
+    const done = () => { drag = null; p.hold = false; letGo(p); };
+    const putBack = () => { drag = null; letGo(p); };
     if (place) {                           // onto a school or a building: they attend it
       if (place === from) return putBack();
       p.hold = true;                       // stays where it was dropped until the world has answered
@@ -293,7 +294,8 @@ const termOf = (widget, role) => {
   // ---- the popup that says WHY (hover on an indicator). It is a small card of the scene's own with an arrow pointing at the indicator; it stays while the pointer is on the
   // indicator or in it, so what it holds can be used: a school's carries the size that makes a school big, and changing that makes the school big or small there and then.
   const pop = $('why-pop');
-  let whyKey = null, whyEl = null, whyTimer = null;
+  let whyKey = null, whyEl = null, whyTimer = null, whyNext = null, whyMove = null;
+  let pressed = null;             // the control of the popup that was pressed, and where it was: { step, x, y }. It stays there until the popup goes.
   const keyOf = (el) => (el.dataset.whySchool ? `school:${el.dataset.whySchool}` : `el:${el.dataset.why}`);
   function whyContent() {
     if (whyKey?.startsWith('school:')) {
@@ -320,8 +322,15 @@ const termOf = (widget, role) => {
     const scene = pop.parentElement.getBoundingClientRect(), a = whyEl.getBoundingClientRect();
     if (!a.width && !a.height) return;
     const w = pop.offsetWidth, h = pop.offsetHeight, cx = a.left + a.width / 2 - scene.left;
-    const above = a.top - scene.top > h + 14, left = Math.max(6, Math.min(scene.width - w - 6, cx - w / 2));
-    pop.style.left = `${left}px`; pop.style.top = `${above ? a.top - scene.top - h - 12 : a.bottom - scene.top + 12}px`;
+    const above = a.top - scene.top > h + 14;
+    let left = Math.max(6, Math.min(scene.width - w - 6, cx - w / 2)), top = above ? a.top - scene.top - h - 12 : a.bottom - scene.top + 12;
+    pop.style.left = `${left}px`; pop.style.top = `${top}px`;
+    // A press in the popup changes what it is about (a school that is big now is drawn taller, and its count elsewhere): the popup does not follow it. The control
+    // that was pressed stays under the pointer, so it can be pressed again.
+    const control = pressed && pop.querySelector(`[data-why-step="${pressed.step}"]`)?.getBoundingClientRect();
+    const dx = control ? pressed.x - control.left - control.width / 2 : 0, dy = control ? pressed.y - control.top - control.height / 2 : 0;
+    if (control) { left += dx; top += dy; pop.style.left = `${left}px`; pop.style.top = `${top}px`; }
+    pop.classList.toggle('apart', Math.abs(dy) > 6 || cx < left || cx > left + w);
     pop.classList.toggle('below', !above);
     pop.style.setProperty('--arrow-x', `${Math.max(14, Math.min(w - 14, cx - left))}px`);
   }
@@ -343,17 +352,30 @@ const termOf = (widget, role) => {
   function whyShow(el) {
     clearTimeout(whyTimer);
     const key = keyOf(el);
+    pressed = null;
     if (!pop.hidden && key === whyKey) { whyEl = el; return whyPlace(); }
     whyKey = key; whyEl = el; pop.hidden = false; whyRefresh();
   }
   function whyHide(now) {
     clearTimeout(whyTimer);
-    const go = () => { pop.hidden = true; whyKey = null; whyEl = null; };
+    const go = () => { pop.hidden = true; whyKey = null; whyEl = null; pressed = null; };
     if (now) go(); else whyTimer = setTimeout(go, 280);
   }
-  svg.addEventListener('pointerover', (e) => { if (drag) return; const el = e.target.closest?.('.why-target'); if (el) { clearTimeout(whyTimer); whyTimer = setTimeout(() => whyShow(el), 120); } });
+  // It opens when the pointer moved onto the indicator and rested a moment: the browser says `pointerover` too when the indicator is drawn under a pointer that
+  // lies still (the page opens, the world is drawn again), and that opens nothing. A finger has no pointer to move: its press is the pointing.
+  const whyPoint = (e) => {
+    const el = drag ? null : e.target.closest?.('.why-target') ?? null;
+    if (!el || el === whyNext) return;
+    whyNext = el; clearTimeout(whyTimer);
+    whyTimer = setTimeout(() => { if (!drag) whyShow(el); }, 120);
+  };
+  svg.addEventListener('pointermove', (e) => { if (lastMove() === whyMove) return; whyMove = lastMove(); whyPoint(e); });
+  svg.addEventListener('pointerover', (e) => { if (e.pointerType === 'touch') whyPoint(e); });
   // It closes when the pointer is more than about half an inch (48 px) from both the popup and the indicator, so there is room to get from one to the other, and it works like a tooltip.
-  svg.addEventListener('pointerout', (e) => { if (pop.hidden && e.target.closest?.('.why-target')) clearTimeout(whyTimer); });
+  svg.addEventListener('pointerout', (e) => { if (!e.target.closest?.('.why-target')) return; whyNext = null; if (pop.hidden) clearTimeout(whyTimer); });
+  // (out of the page altogether, a frame's edge or the window's, the pointer says nothing more here: it has left, whatever was near)
+  document.documentElement.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') { whyNext = null; whyHide(true); } });
+  pop.addEventListener('pointerdown', (e) => { const b = e.target.closest('[data-why-step]'); if (!b) return; const r = b.getBoundingClientRect(); pressed = { step: b.dataset.whyStep, x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
   document.addEventListener('pointermove', (e) => {
     if (pop.hidden || !whyEl) return;
     const near = (r) => e.clientX > r.left - 48 && e.clientX < r.right + 48 && e.clientY > r.top - 48 && e.clientY < r.bottom + 48;
@@ -386,6 +408,20 @@ const termOf = (widget, role) => {
     if (!res.ok) throw new Error(body.error || `/api/world/edit answered ${res.status}`);
     await refresh();
     worldChanged();       // the world's graph beside this page draws again at once
+  }
+  // A drop, and what a menu of the street answers, is said in the street's own terms, and a world built by hand may not have them yet: the ones it lacks are taken in first, with what they need, as the + under
+  // the picture does (view-terms.js). That is a change of its own (the server takes `bring` alone), sent only when something is lacking; then what the drop says.
+  async function dropEdits(ops) {
+    say('');
+    const ids = ops.flatMap((o) => (o.op === 'home' ? Dwelling.newHomeTerms() : o.op === 'state' ? [o.property] : []));
+    if (ids.length) {
+      const res = await fetch(`/api/world/terms?page=${encodeURIComponent(location.pathname)}`), said = await res.json();
+      if (!res.ok) throw new Error(said.error || `/api/world/terms answered ${res.status}`);
+      // (a street opened by its address in a world that does not list it among its views has no terms to take in: the world answers the drop as it is)
+      const terms = Tools.toBring(said.views.find((v) => v.id === said.here)?.terms ?? [], ids);
+      if (terms.length) await postEdits([{ op: 'bring', terms }]);
+    }
+    await postEdits(ops);
   }
   // A link is a fact of the world: taking it away is the fact stated from either end taken back, and making one is the fact stated.
   const statedLinks = (property) => lastView.links.filter((l) => l.property === property && l.stated);
@@ -428,7 +464,7 @@ const termOf = (widget, role) => {
   // owner, 2026-12-19, the main road is "the main street name"), and no longer the home they state.
   async function newHome(id) {
     const street = plan.households.find((h) => h.street)?.street || words('street-main-default');
-    await postEdits([...statedHomes(id).map(unstateOf), { op: 'home', of: id, street }]);
+    await dropEdits([...statedHomes(id).map(unstateOf), { op: 'home', of: id, street }]);
   }
   async function moveStudent(id, from, to) {
     // They attend the place they were dropped on, and no other: every other place of theirs goes (a place that is no school yet counts too,
@@ -437,7 +473,7 @@ const termOf = (widget, role) => {
     const ops = mine.filter((l) => l.object !== to).map((l) => ({ op: 'unstate', subject: id, property: termOf('DailyTrip', 'goesTo'), object: l.object }));
     if (!mine.some((l) => l.object === to)) ops.push({ op: 'state', subject: id, property: termOf('DailyTrip', 'goesTo'), object: to });
     if (!ops.length) return;
-    await postEdits(ops);
+    await dropEdits(ops);
   }
   // One individual's card, beside the avatar it is of: the world page in a frame (scene/card.js, shared with every visualizer that opens one). A change
   // made in it is the street's to look at (and the stop's graph's).
@@ -516,8 +552,8 @@ const termOf = (widget, role) => {
     const busOf = Ride.drive(dt);
     const fights = Quarrel.find(night), fighting = new Set(fights.flat()), now = performance.now();
     for (const [id, p] of people) {
-      const t = where(id, u);
-      if (Ride.carry(p, t, busOf, dt, alpha)) continue;
+      const t = where(id, u), held = drag?.id === id || p.hold;            // held: in the hand, or where they were dropped until the world has answered
+      if (!held && Ride.carry(p, t, busOf, dt, alpha)) continue;
       p.ride = null;
       if (t.mode === 'home') home.add(L.home.get(id).i);
       // At home they live in the house, small: a little version of themselves behind the wall. To go out they come to the front door and
@@ -554,7 +590,7 @@ const termOf = (widget, role) => {
       const grown = drag?.id === id || sch || house.lot || t.mode === 'park' || t.mode === 'juggle' ? 1 : Math.max(0, Math.min(1, (p.cur.y - nest.y) / (LAWN_Y - nest.y)));
       // Behind a school's wall (in it, and not yet out at the side) they show only at its windows and door.
       let clipId = null;
-      for (const s2 of [...L.schools, ...L.buildings]) if (p.cur.x >= s2.x && p.cur.x <= s2.x + s2.w && p.cur.y < 246 + DY && p.cur.y > (s2.kind === 'building' ? 196 : s2.big ? 122 : 186) + DY) { clipId = s2.clipId; break; }
+      if (!held) for (const s2 of [...L.schools, ...L.buildings]) if (p.cur.x >= s2.x && p.cur.x <= s2.x + s2.w && p.cur.y < 246 + DY && p.cur.y > (s2.kind === 'building' ? 196 : s2.big ? 122 : 186) + DY) { clipId = s2.clipId; break; }
       if (clipId) p.wrap.setAttribute('clip-path', `url(#${clipId})`); else p.wrap.removeAttribute('clip-path');
       const yard = sch?.play && p.cur.x > sch.x + sch.w;
       // (the play spot's own size only for somebody who is at one: a child still inside the house when the day is moved into
@@ -710,7 +746,7 @@ const termOf = (widget, role) => {
   const wordsOr = (key, fallback) => lastView?.texts?.[key] ?? fallback;
   // The picks (the kinds of fact the world keeps, the rules that are on, the classes it works out, with Simple and Advanced) are the shared box's, the same
   // box the world bar's gear draws on every other visualizer (../picks-box.js): never a second one here.
-  const Picks = window.PicksBox.make({ tools: Tools, words, wordsOr });
+  const Picks = window.PicksBox.make({ tools: Tools, words, wordsOr, redraw: () => renderSettings() });
   const picksHtml = () => Picks.html(lastView);
   const togglePicks = (ids, on) => {
     const { ops } = Tools.pickOps(lastView, ids, on);
@@ -742,7 +778,7 @@ const termOf = (widget, role) => {
     if (t.closest('[data-gleave-all]')) { gearLeaveArmed = true; return renderSettings(); }
     if (t.closest('[data-gleave-no]')) { gearLeaveArmed = false; return renderSettings(); }
     if (t.closest('[data-gleave-yes]')) { gearLeaveArmed = false; settingsOpen = false; renderSettings(); return everyoneLeaves(); }
-    const asked = Picks.click(lastView, t); if (asked) return asked.redraw ? renderSettings() : togglePicks(asked.ids, asked.on);
+    const asked = Picks.click(lastView, t); if (asked) return asked.redraw ? renderSettings() : asked.terms ? window.TermsPick.open({ words, page: location.pathname, bring: (ids) => postEdits([{ op: 'bring', terms: ids }]) }).catch((e2) => { console.error(e2); say(e2.message); }) : togglePicks(asked.ids, asked.on);
     if (t.closest('[data-saved]')) { fromAddress = false; off = worldOff(); seen = ''; const u = new URL(location.href); u.searchParams.delete('features'); history.replaceState(null, '', u); apply(lastView); renderSettings(); return; }
     if (fromAddress) return;
     if (t.closest('[data-all]')) return setOff([]);
@@ -755,7 +791,7 @@ const termOf = (widget, role) => {
     return undefined;
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && settingsOpen) openSettings(false); });
-  document.addEventListener('pointerdown', (e) => { if (settingsOpen && !e.target.closest('#street-settings, #street-gear')) { settingsOpen = false; renderSettings(); } });
+  document.addEventListener('pointerdown', (e) => { if (settingsOpen && !e.target.closest('#street-settings, #street-gear, #terms-pick')) { settingsOpen = false; renderSettings(); } });
   // ---------------------------------------------------------------------------------------------- the world, from the street
   // Everything a world is made with is here on the street (owner, 2026-12-18: "a settings and a plus button here where we can fully do everything we want to with
   // the world right from here without leaving"): the plus (who could still join, and everyone leaves the world), the gear (above: what the street draws and what the
@@ -777,7 +813,7 @@ const termOf = (widget, role) => {
       ...(at?.by ?? []).map(kindWords),
       ...f.at.filter((a) => a.house !== house).map((a) => words('street-home-also', { address: name(a.house) }))];
   };
-  const act = (ops) => (ops.length ? postEdits(ops).catch((e) => { console.error(e); say(e.message); }) : Promise.resolve());
+  const act = (ops) => (ops.length ? dropEdits(ops).catch((e) => { console.error(e); say(e.message); }) : Promise.resolve());
   // -- the plus: the portraits nobody wears yet. A click adds that one to the world and the list goes; with nothing known about them yet they wait in the list of
   // unknowns. Its foot: everyone leaves the world, asked twice (Undo brings them back).
   // After the portraits, a + adds somebody (something) new by a name typed there (Tools.newOp).
@@ -849,15 +885,15 @@ const termOf = (widget, role) => {
     },
     edit: {
       unstate: (f) => act([Tools.unstateOp(f)]),
-      plus: (anchor) => window.FactPop.open({ anchor, view: lastView, words, edit: (ops) => postEdits(ops).then(() => true), subject: picked && lastView.individuals.some((i) => i.id === picked) ? picked : null }),
+      plus: (anchor) => window.FactPop.open({ anchor, view: lastView, words, edit: (ops) => dropEdits(ops).then(() => true), subject: picked && lastView.individuals.some((i) => i.id === picked) ? picked : null }),
     },
   });
   const renderFacts = () => Facts.render();
-  // -- one person dropped on another (on the street or in the list of unknowns): what is the first to the second? The kinds of link the world keeps are
+  // -- one person dropped on another (on the street or in the list of unknowns): what is the first to the second? The kinds of link the world keeps that fit the two are
   // offered where they were dropped, and the one picked is stated, the way the graph beside a stop asks when an arrow is drawn from one to another.
   let linking = null;
   function linkMenu(s, o, at) {
-    const box = $('link-menu'), kinds = Tools.linkable(lastView), scene = box.parentElement.getBoundingClientRect();
+    const box = $('link-menu'), kinds = Tools.statable(lastView).filter(Tools.fitting(lastView, s, o)), scene = box.parentElement.getBoundingClientRect();
     linking = { s, o };
     box.innerHTML = `<b>${esc(words('link-menu-title', { s: labelOf(s), o: labelOf(o) }))}</b>${kinds.map((k) => `<button type="button" data-link="${esc(k.id)}">${esc(labelOf(s))} <i>${esc(k.label)}</i> ${esc(labelOf(o))}</button>`).join('')}<button type="button" class="linkish" data-link-cancel>${esc(words('link-cancel'))}</button>`;
     box.hidden = false;

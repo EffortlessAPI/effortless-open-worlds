@@ -15,6 +15,8 @@ A line leaves this file when it is committed, pushed and green in `testing/test-
 
 ## Open, no yes needed
 
+- **The Railroad Open World, the film**: rendered, with its sounds and its thumbnail, in the Mac's voices. Real voices are open (`notes/railroad-open-world.md`).
+- **The Valley Line's worlds still say `towns#`**: their terms move to `railways`, where the Railroad Open World's are.
 - **A film of Four Generations** (54 individuals): ancestor and grandparent brought in on camera, 477 conclusions from 123 facts.
 - **The rulebook editors for an admin's world in the site itself** do not run: the front answers `/editor/...` before it knows who asks.
 - **Sign-in on a stage**: the Sign in button's link (`login_url`) once the site has its address.
@@ -113,10 +115,6 @@ From `series/29-open-world-shorts/REVIEW-second-cuts.md` in the videos repositor
   publish and a build here. Right for a build's output, wrong for a world's text, which the platform takes back in.
 - **A world's Turtle carries another world's classes** (the kitchen's file has `towns:BigSchool`): the export writes every row of the rulebook, and
   it goes with moving each domain's terms into its own namespace (the Pizza section above says the same).
-- **Every world's Turtle has a `dcterms:source` naming the article the platform began from.** The writer reads the stored rulebook's `__meta__`
-  `source_article`, the platform's credit (`notes/names-and-standing-alone.md`), and writes it into the file of every world, the Corner Kitchen's
-  among them, whose own `source` says nothing is taken from any other work. `app/lib/owl.mjs` hands the writer the rows: a world's file should say
-  the world's own source. Not decided: what the file of a world that states no source says, and whether a world of the first model keeps the credit.
 - **The Kitchen: what the driver said is not a fact of its own.** Since 2026-12-25 the van's phone says what the world holds of a call (the manager has
   been asked, the driver has been called) and the sign under it the delivery's facts, so the answer is the due time somebody then states
   (`kitchen-call-says-facts`). A kind of fact for the driver's words ("the driver said ...") is a new term, and a new term of the kitchen waits for the
@@ -140,3 +138,20 @@ From `series/29-open-world-shorts/REVIEW-second-cuts.md` in the videos repositor
 ## Not decided
 
 - Billing: nobody has asked for it, nothing is built for it.
+
+## Left open by the session that took Town out of the other worlds (2027-01-01)
+
+- **Worlds that are not towns and still have the type Town** move to a type of their own, one at a time: the Corner Kitchen first (`Kitchens`), then the
+  railways, fairs (the landing page names them: change both together), town halls and help desks. Each move takes the domain's terms out of `towns`
+  (`CLAUDE.md`, "A domain's terms live in a namespace of the domain"). A Corner Kitchen somebody saved before keeps its old table shape.
+- **A picture of its own for each template**, so that no two cards in the list look alike.
+- **Ownership in the Garage's picture** shows when a car or its owner is pointed at. Showing it without pointing was offered to the owner, not decided.
+- **The tests on GitHub.** They run when a pull request into main is opened and once a night; the night's run is read from main, so it starts once pull
+  request 25 is merged. The slow parts 2 and 3 failed on 2027-01-01 because each asked the hosted tool for the same pages; the `pages` job of
+  `nightly.yml` is the fix and has not run yet (`gh workflow run nightly.yml --ref effortless-loops-talismans-towns`). The same day `witness-clock` and
+  `witness-survives-a-look` failed there ("The page never showed: the explainer, set up by the page") and pass on the owner's machine: cause not found.
+- **`readme.test.mjs` is red**: the README is over its 12,000 characters. What to cut is the owner's to say.
+- **Publishes since 2026-12-29 have not merged the pull request into main**, though `effortless-app.json` says `publishToMain`. Not looked into.
+- **Asked of the owner, not answered**: is the Ferry meant to be a Ferris wheel (it is drawn as a roller coaster); should opening a saved world leave old
+  turns waiting in its future; on the graph, which popup covers the node (the small box of values, or the card the pencil opens); is "add more" still
+  wanted on the Ontology tab.

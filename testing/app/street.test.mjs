@@ -444,6 +444,8 @@ test('children at school are dragged from one school to another: the world chang
     const [bx2, by2] = await centre(`.building[data-building="${SPE}"] > rect`);
     await page.drag(m2x, m2y, bx2, by2);
     await page.until(`street.plan().unknown.length === 1`, 'the street looks again');
+    // (the first school was among the unknown places before the drop too, so the drop itself is waited for: it asks the world which terms it lacks before it says anything)
+    for (let i = 0; i < 40 && (await attends()).includes(`Otto>${NORTH}`); i++) await new Promise((r) => setTimeout(r, 100));
     const after2 = await attends();
     assert.ok(after2.includes(`Otto>${SPE}`) && !after2.includes(`Otto>${NORTH}`), `Otto moved to the building: ${after2}`);
     // Dropped on the place they already attend (a building, so it is no school of theirs yet): nothing to change, and no complaint.

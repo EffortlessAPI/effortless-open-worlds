@@ -159,6 +159,9 @@
   waits are the table in the README's "The rulebook editors"; `testing/app/editors.test.mjs`
   holds each row. Do not add a file watcher or a second poller, and never take a file over
   unsaved changes or over a later version: what would be lost is not ours to choose.
+  A house laid in the site itself (an admin's world, `layHere` without files) is not the file's rows: a file changed
+  on disk is then version 1 and the house stays open (2026-12-29, `open-house-outlives-the-file.test.mjs`; it had put
+  the file's world in place of the owner's open Family Fair).
 - **A conflict is the reader's to settle** (2026-11-28). When the rulebook file changed on disk
   and was not taken in by itself, the state every page loads carries `conflict` (`conflict()` in
   `app/core/state.mjs`), and `showConflict` (`admin-shared.js`) puts the two choices in the header's
@@ -209,3 +212,10 @@
   machine was short of memory, and the app answered nothing for hours. The document goes over
   as a file now and the call ends after 30 s with an error. Any new call of this kind gets
   both.
+
+## The panel under the version button shows one part at a time (2026-12-31)
+
+Owner, of Pick rules, Avatars and Versions one under the other: "They are very different things ... If we click versions it needs to go to the versions." Three
+tabs now stand at the panel's top, the versions first, and the version button opens it on the versions every time. The rows "Start again from" (The full world,
+The basic world, Empty world) are gone from it, and so are the picks' hover words about them: a world is started from a template at home. The route
+`POST /api/world/reset/:id` and its `Scenarios` rows are used by tests alone. Test: `world-panel-one-part`.

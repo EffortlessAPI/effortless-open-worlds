@@ -226,7 +226,7 @@ function renderEnginesReadme(c) {
   const names = all.map((s) => s.name);
   const key = all.find((s) => s.isTheAnswerKeysOwnEngine).name;
   return `- **Across the engines.** The harness last graded ${names.slice(0, -1).join(', ')} and ${names.at(-1)} on ${n(values)} computed values each (${c.gradedOn}); every
-  value passed. The key is ${key}'s own answer, so its 100% says nothing; the other ${names.length - 1} are the check
+  value passed. ${key} wrote the key. The other ${names.length - 1} reproduced it value for value
   ([the run](docs/checks.md#conformance)).`;
 }
 function renderConformanceTable(c) {

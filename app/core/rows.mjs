@@ -12,6 +12,7 @@ import { createOwl } from '../lib/owl.mjs';
 import { createTables } from '../lib/tables.mjs';
 import { createTablesEngine } from '../lib/tables-engine.mjs';
 import { createVersions } from '../lib/versions.mjs';
+import { createUses } from '../lib/uses.mjs';
 import { layTablesInto } from '../lib/layworld.mjs';
 import { HERE, PROJECT, HUB, RUN_DIR, DATABASE_URL } from './env.mjs';
 
@@ -22,6 +23,9 @@ import { HERE, PROJECT, HUB, RUN_DIR, DATABASE_URL } from './env.mjs';
 const versions = createVersions({ databaseUrl: DATABASE_URL });
 // The edits since the rows were last a saved version, so Undo and Redo go change by change (lib/edits.mjs).
 const edits = createEdits({ databaseUrl: DATABASE_URL });
+// The pictures and the views used last, across the whole app, whatever world is open (lib/uses.mjs).
+const pictureUses = createUses({ databaseUrl: DATABASE_URL, table: 'PictureUses', key: 'PictureUseId' });
+const viewUses = createUses({ databaseUrl: DATABASE_URL, table: 'ViewUses', key: 'ViewUseId' });
 const ws = new Workspace(HUB);
 const engines = createEngines({ ws, projectDir: PROJECT, databaseUrl: DATABASE_URL });
 // (the world's defined classes each have a switch field of the Graphs row: FactPatterns SwitchField; read when a template runs, the world model being made below)
@@ -145,5 +149,5 @@ async function layRows(sources, engine, said) {
   return ws.changes().total;
 }
 
-export { versions, edits, ws, engines, explainer, concepts, owl, tables, textsOf, CANDIDATE_SOURCES, runningEngine, runOn, engineOf, fill,
+export { versions, edits, pictureUses, viewUses, ws, engines, explainer, concepts, owl, tables, textsOf, CANDIDATE_SOURCES, runningEngine, runOn, engineOf, fill,
   cliEnv, spawnLogged, effortless, saidByTables, tablesEngine, engineIdOf, worldTexts, metaList, worldRow, layRows };

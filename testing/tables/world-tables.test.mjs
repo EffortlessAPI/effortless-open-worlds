@@ -136,13 +136,29 @@ function fromAClassOnly(tables, axioms) {
   return (l) => { const [p, s] = l.split('|'); return kinds.has(p) && members.has(s); };
 }
 
-function sameExceptCarried(tables, hub, where, defs, carried, reasoner, chains = [], axioms = []) {
+// A class that follows from a carried kind's link is the tables' alone too, where the stored rulebook's engine has no link to read it off: the Starter Fair's
+// fairground has the customer Gran, so Gran is a customer of it (the inverse, a carried kind's conclusion), and whoever is a customer is a Person (its
+// domain). Gran says nothing else of herself. Such a membership is held to the reasoner with the carried links (2026-12-31; red since the Starter Fair's
+// fairground got its customers, 2026-12-29).
+function ofACarriedLink(tables, hub, properties) {
+  const carriedKinds = properties.filter((p) => p.IsCarried === true);
+  const linked = (p, at) => [...tables.links].filter((l) => l.startsWith(`${p}|`)).map((l) => l.split('|')[at]);
+  const made = new Set(carriedKinds.flatMap((p) => [
+    ...(p.DomainClass ? linked(p.PropertyId, 1).map((x) => `${p.DomainClass}|${x}`) : []),
+    ...(p.RangeClass ? linked(p.PropertyId, 2).map((x) => `${p.RangeClass}|${x}`) : []),
+  ]));
+  return new Set([...tables.classes].filter((c) => made.has(c) && !hub.classes.has(c)));
+}
+
+function sameExceptCarried(tables, hub, where, defs, carried, reasoner, chains = [], axioms = [], properties = []) {
   const fromClass = fromAClassOnly(tables, axioms);
   const isCarried = (l) => carried.has(l.split('|')[0]) || fromClass(l);
   const keep = (set, want) => new Set([...set].filter((l) => isCarried(l) === want));
   const extra = keep(tables.links, true).size - keep(hub.links, true).size;
-  same({ ...tables, links: keep(tables.links, false), conclusions: tables.conclusions - extra }, { ...hub, links: keep(hub.links, false) }, where, defs);
+  const theirClasses = ofACarriedLink(tables, hub, properties);
+  same({ ...tables, links: keep(tables.links, false), classes: new Set([...tables.classes].filter((c) => !theirClasses.has(c))), conclusions: tables.conclusions - extra - theirClasses.size }, { ...hub, links: keep(hub.links, false) }, where, defs);
   if (!reasoner) return;
+  assert.deepEqual([...theirClasses].filter((c) => !reasoner.classes.has(c)), [], `${where}: a class a carried kind's link makes somebody a member of, against the reasoner`);
   // (a carried kind's links are held to the reasoner; a chain from a defined class is not, since OWL cannot work out who is in that class)
   const ofCarried = (set) => new Set([...set].filter((l) => carried.has(l.split('|')[0])));
   const fromSelf = throughSelfLinks(ofCarried(reasoner.links), tables.links, chains);
@@ -401,11 +417,11 @@ test('every built-in world: its tables, written and compiled for it, conclude wh
     const byReasoner = { links: new Set(reasoner.links.filter(([, a, b]) => a !== b).map((l) => l.join('|'))), classes: new Set(reasoner.classes.map((c) => c.join('|'))) };
     const carried = new Set(rows.Properties.filter((p) => p.IsCarried === true).map((p) => p.PropertyId));
     if (stepByStep) {
-      sameExceptCarried(tables, everyRule, `${id}, every rule on`, defs, carried, byReasoner, rows.PropertyAxioms.filter((x) => x.Kind === 'chain'), rows.PropertyAxioms);
+      sameExceptCarried(tables, everyRule, `${id}, every rule on`, defs, carried, byReasoner, rows.PropertyAxioms.filter((x) => x.Kind === 'chain'), rows.PropertyAxioms, rows.Properties);
       // The world's own switches, and one rule off: the same engine, the tables' switches being rows.
       for (const [where, with_] of [[`${id}, the rules as its file has them`, rows], [`${id}, symmetric off`, withRules(rows, (r) => r.RuleId !== 'symmetric')]]) {
         const hub = await stored(with_);
-        sameExceptCarried(tablesSay(sdk, (await tablesOf(hub.doc, `${id}-switched`)).model), hub, where, defs, carried, null, [], with_.PropertyAxioms);
+        sameExceptCarried(tablesSay(sdk, (await tablesOf(hub.doc, `${id}-switched`)).model), hub, where, defs, carried, null, [], with_.PropertyAxioms, with_.Properties);
       }
     } else {
       assert.deepEqual(differ(tables.links, byReasoner.links, 'link').map((d) => d.replace('the stored rulebook', 'the reasoner')), [], `${id}, every rule on: the tables against the reasoner`);
@@ -420,7 +436,7 @@ test('every built-in world: its tables, written and compiled for it, conclude wh
     // (the stored rulebook's engine models the platform's own kinds only: the links a world's own kinds hold, and what follows from them, are carried, so they are
     // read from the tables, which the test above holds to the reasoner. Ann's Brakes' Waiting step reads comesBefore, which its leadsTo makes and Transitive carries on.)
     const carriedLink = (l) => carried.has(l.split('|')[0]);
-    const holding = stepByStep ? { ...sized, links: new Set([...[...sized.links].filter((l) => !carriedLink(l)), ...[...all.links].filter(carriedLink)]) } : { ...sized, links: byReasoner.links, classes: byReasoner.classes };
+    const holding = stepByStep ? { ...sized, links: new Set([...[...sized.links].filter((l) => !carriedLink(l)), ...[...all.links].filter(carriedLink)]), classes: new Set([...sized.classes, ...ofACarriedLink(all, sized, rows.Properties)]) } : { ...sized, links: byReasoner.links, classes: byReasoner.classes };
     const held = await definedAsHermitSays(t, definedBy(all.classes, defs), holding, of.from, `${id}, when a big school has at least 2 students`, { defs, all, outsideDlIsAnAnswer: true });
     if (!held) return;
     if (held.refused) { outsideDl.push(id); t.diagnostic(`${id}: ${held.refused}`); continue; }

@@ -11,12 +11,14 @@ import { pencil } from '../street/scene/pencil.js';
 import { cardPopup } from '../street/scene/card.js';
 import { worldBar } from '../street/scene/worldbar.js';
 import { notesInto } from '../street/widgets/notes.js';
+import { shapeOfRoom } from '../street/scene/room.js';
 import Links from '../street/widgets/links.js';
 import { factsBar, lightFacts, loadTools } from '../street/scene/factsbar.js';
 import { picking, pencils } from '../street/scene/pick.js';
 import { unknownsInto } from '../street/widgets/unknowns.js';
 import { railwayPlan, mapOf, riverOf } from './plan.js';
-import { worldNowOf, steadyReadAt, clockFace, paintClockFace } from '../street/scene/clock.js';
+import { engineArt } from './engine.js';
+import { worldNowOf, steadyReadAt, clockFace, paintClockFace, daylight } from '../street/scene/clock.js';
 import { clockTime as clockTimeOf } from '../time-words.js';
 import { passed, clockText, minutesText } from '../street/scene/countdown.js';
 import { worldChanged, onWorldChanged } from '../world-changes.js';
@@ -45,14 +47,12 @@ const LINE = 9;
 const WIDE = 1120, EDGE = 0.085;
 // The trains are drawn at TRAIN of their size, so more of them fit on the line ("make the trains just slightly smaller so that more of them fit").
 const TRAIN = 0.8;
-// The shape of the place the picture is shown in: in a stop's frame, the part of the frame on the screen less its header band (12 px: railway.css
-// caps the picture there), so the drawing fills it. The stop's page scrolls its header off, so unscrolled its frame runs past the window's foot by the
-// header's height: the picture is drawn for what shows (it stood 42 px past the foot, Old Bess's tag in the depot under it). A page of its own scrolls,
-// and is drawn WIDE. Read from the windows, never from what stands above the picture, so a line of words appearing over it never moves the stations.
-function aspectOfPlace() {
+// The shape of the place the picture is shown in: in a stop's frame, the room over the list under it (street/scene/room.js), so the drawing fills it; `least` is the
+// narrowest the line can be drawn. A page of its own is drawn WIDE. Never measured from what stands above the picture, so a line of words appearing over it
+// never moves the stations.
+function aspectOfPlace(least) {
   if (!document.documentElement.classList.contains('in-frame')) return WIDE / H;
-  const frame = window.frameElement, shows = frame ? window.parent.innerHeight - Math.max(0, frame.getBoundingClientRect().top) : window.innerHeight;
-  const wide = svg.parentElement.getBoundingClientRect().width, tall = Math.min(window.innerHeight, shows) - 12;
+  const { wide, tall } = shapeOfRoom(H / least);
   return wide > 0 && tall > 0 ? wide / tall : WIDE / H;
 }
 const CAR = { express: ['coach', 'coach'], freight: ['wagon', 'wagon', 'van'], train: ['coach'] };
@@ -69,7 +69,7 @@ const ptsOf = (list) => list.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).
 
 const svg = $('railway');
 const layers = {};
-for (const name of ['back', 'river', 'bridges', 'trees', 'tracks', 'stations', 'trains', 'smoke', 'links', 'link-words', 'tags', 'ui']) layers[name] = mk('g', { id: `layer-${name}` }, svg);
+for (const name of ['back', 'river', 'bridges', 'trees', 'tracks', 'stations', 'signals', 'trains', 'smoke', 'night', 'links', 'link-words', 'tags', 'ui']) layers[name] = mk('g', { id: `layer-${name}` }, svg);
 const defs = mk('defs', {}, svg);
 for (const [kind, size] of [['stated', 7], ['concluded', 6], ['bad', 5]]) {       // the arrowheads of the links widget (the graph's own)
   const m = mk('marker', { id: `rel-arrow-${kind}`, class: `rel-arrow ${kind}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: size, markerHeight: size, orient: 'auto-start-reverse' }, defs);
@@ -82,6 +82,7 @@ for (const [kind, size] of [['stated', 7], ['concluded', 6], ['bad', 5]]) {     
     for (const [offset, colour, opacity = 1] of stops) mk('stop', { offset, 'stop-color': colour, 'stop-opacity': opacity }, gr);
   };
   gradient('rw-sky', [['0', '#86bde8'], ['0.32', '#b9dbf2'], ['0.48', '#e6f0ef'], ['1', '#f8eed8']]);
+  gradient('rw-dusk', [['0', '#7a6aa8', 0.5], ['0.45', '#ef9a6a', 0.85], ['0.8', '#ffc27a', 1]]);
   gradient('rw-haze', [['0', '#eef4f3', 0], ['1', '#eef4f3', 0.75]]);
   gradient('rw-hills-far', [['0', '#b9d89c'], ['1', '#a2c886']], { gradientUnits: 'userSpaceOnUse', x1: 0, y1: 262, x2: 0, y2: 400 });
   gradient('rw-hills-near', [['0', '#a8d08b'], ['1', '#8fbf75']], { gradientUnits: 'userSpaceOnUse', x1: 0, y1: 318, x2: 0, y2: 430 });
@@ -95,6 +96,7 @@ for (const [kind, size] of [['stated', 7], ['concluded', 6], ['bad', 5]]) {     
 }
 
 // ------------------------------------------------------------------------------------------------ what the world says, and the plan
+let sky = null, skyAt = null;      // (the sky's moving parts, and the instant of the world's it shows)
 let view = null, plan = null, L = null, seen = '', kept = {}, keptRiver = null, readAt = 0, clockEls = null;
 const words = (key, values) => {
   const t = view?.texts?.[key];
@@ -106,13 +108,14 @@ const classLabel = (id) => view.classes?.find((c) => c.id === id)?.label ?? id;
 const ruleLabel = (id) => view.rules?.find((r) => r.RuleId === id)?.Label ?? id;
 const rulesWords = (ids) => ids.map(ruleLabel).join(', ');
 
+let drawnFor = 0, leastWide = WIDE;      // (the shape the drawing was made for, and the narrowest it can be made)
 // Where everything stands: each station at its place on the map (mapOf: a column a piece of track, a branch a row up into the hills), the river through
 // the middle of the line, and a bridge wherever a piece of track crosses it.
 function layout() {
   const place = mapOf(plan, kept);
   kept = place;
   const cols = Math.max(0, ...Object.values(place).map((p) => p.col)), rows = Math.max(0, ...Object.values(place).map((p) => p.row));
-  const fit = Math.max(WIDE, H * aspectOfPlace()), X0 = Math.round(fit * EDGE);
+  const fit = Math.max(WIDE, H * (drawnFor = aspectOfPlace(leastWide = Math.max(WIDE, (cols * COL) / (1 - 2 * EDGE))))), X0 = Math.round(fit * EDGE);
   const col = Math.max(COL, (fit - 2 * X0) / Math.max(1, cols)), W = Math.max(fit, 2 * X0 + cols * col);
   // (a station up in the hills stands half a column along from the one below it, so the track down to that one never runs through a station)
   const at = new Map(plan.stations.map((s) => [s.id, { x: X0 + (place[s.id].col + (place[s.id].row ? 0.5 : 0)) * col, y: BASE - place[s.id].row * ROW }]));
@@ -122,7 +125,11 @@ function layout() {
   keptRiver = river0.right;
   const xr = river0.gap != null ? X0 + (river0.gap + 0.5) * col : W * 0.55;
   // (the lake at the river's head lies in the near hills: its bank starts below the far hills' lowest crest, 318, never up against the mountains; owner, 2026-12-25)
-  const bez = [[xr + 120, 348], [xr + 40, 404], [xr + 40, 520], [xr - 50, H + 20]];
+  // (where the world has a bridge of its own on a line up in the hills, the river comes down under that one too)
+  const high = plan.bridges.map((b) => plan.tracks.find((t) => t.key === b.track)).filter((t) => t && (place[t.a].row > 0) !== (place[t.b].row > 0))
+    .map((t) => wayOf(at.get(t.a), at.get(t.b))).map((w) => (w[0].y < w[2].y ? w : [...w].reverse()))[0];
+  const headX = high ? high[0].x + (high[1].x - high[0].x) * 0.44 : xr + 120;
+  const bez = high ? [[headX, 350], [headX + 6, 400], [xr + 46, 500], [xr - 50, H + 20]] : [[xr + 120, 348], [xr + 40, 404], [xr + 40, 520], [xr - 50, H + 20]];
   const river = [];
   for (let i = 0; i <= 48; i++) {
     const t = i / 48, u = 1 - t;
@@ -133,6 +140,13 @@ function layout() {
   for (const t of tracks) for (const [a, b] of segments(t.pts)) for (let i = 1; i < river.length; i++) {
     const c = cross(a, b, river[i - 1], river[i]);
     if (c) bridges.push({ ...c, angle: Math.atan2(b.y - a.y, b.x - a.x), track: t.key });
+  }
+  // A bridge of the world's own stands where its track crosses the river, or half way along it where it does not.
+  for (const own of plan.bridges) {
+    const here = bridges.find((b) => b.track === own.track && !b.own), t = tracks.find((x) => x.key === own.track);
+    if (here) { here.own = own; continue; }
+    const m = partWay(t.pts, 0.5);
+    bridges.push({ x: m.x, y: m.y, angle: m.ang, track: own.track, own });
   }
   // the depot: in the meadow below the line, in the widest stretch clear of every station and of the river (the line now runs to both edges of the
   // picture: at its old place, the right end, it stood on Hollow End's platform with its track across the river), high enough that a train's tag
@@ -192,7 +206,7 @@ const distToSeg = (p, a, b) => {
 // Drawn back to front, as one scene under one light: the sky and its sun, two ranges of mountains (the far one paler, in the haze), the hills, the
 // meadow; then the river, its bridges, the trees, the track, the stations. Nothing here moves but the clouds, the sun, the ripples and the grazing sheep.
 function drawStatic() {
-  for (const n of ['back', 'river', 'bridges', 'trees', 'tracks', 'stations', 'ui']) clear(layers[n]);
+  for (const n of ['back', 'river', 'bridges', 'trees', 'tracks', 'stations', 'signals', 'ui']) clear(layers[n]);
   svg.setAttribute('viewBox', `0 0 ${L.W} ${H}`);
   const back = layers.back, W = L.W, sunX = W - 230;
   mk('rect', { x: 0, y: 0, width: W, height: H, fill: 'url(#rw-sky)' }, back);
@@ -201,10 +215,17 @@ function drawStatic() {
   mk('rect', { x: 0, y: 0, width: W, height: 360, fill: 'url(#rw-sunlight)' }, back);
   // (the sun turns about its own middle: the class is on a group of its own inside the one that puts it in the sky, since a turn composed with the group's
   // own translate swung it round the corner of the picture, out of the sky for most of a minute)
-  const sun = mk('g', { class: 'sun' }, mk('g', { transform: `translate(${sunX} 74)` }, back));
+  const sunAt = mk('g', { transform: `translate(${sunX} 74)` }, back), sun = mk('g', { class: 'sun' }, sunAt);
   mk('circle', { r: 31, fill: '#fff6d8', opacity: 0.6 }, sun);
   mk('circle', { r: 23, fill: '#ffe7a0' }, sun);
   mk('circle', { r: 19, fill: '#fff1c4' }, sun);
+  // the evening's colour low in the sky, the night over it and its stars: each as strong as the world's hour has it (paintSky)
+  const dusk = mk('rect', { class: 'dusk', x: 0, y: 0, width: W, height: 420, fill: 'url(#rw-dusk)', opacity: 0 }, back);
+  const dark = mk('rect', { class: 'dark-sky', x: 0, y: 0, width: W, height: 420, fill: '#101c3d', opacity: 0 }, back), stars = mk('g', { class: 'stars', opacity: 0 }, back);
+  for (let i = 0; i < Math.floor(W / 14); i++) mk('circle', { cx: (hash(i + 71) * W).toFixed(1), cy: (hash(i + 73) * 230).toFixed(1), r: (0.7 + hash(i + 75) * 1.1).toFixed(2), fill: '#fff' }, stars);
+  clear(layers.night);
+  sky = { W, sun: sunAt, light, dusk, dark, stars, land: mk('rect', { class: 'night-falls', x: 0, y: 0, width: W, height: H, fill: '#1d2f5c', opacity: 0 }, layers.night) };
+  paintSky();
   for (let i = 0; i < 4; i++) {
     const c = mk('g', { class: 'cloud', 'data-speed': String(5 + i * 2.5), 'data-x': String(((i * 0.29 + 0.07) % 1) * W), 'data-y': String(40 + (i % 2) * 34 + i * 6) }, back);
     const k = mk('g', { transform: `scale(${[1, 0.78, 1.18, 0.9][i]})` }, c);
@@ -277,6 +298,7 @@ function drawStatic() {
   for (const t of tracks) drawTrack(t);
   for (const s of plan.stations) drawStation(s);
   for (const b of plan.boxes) drawBox(b);
+  drawSignals();
   drawStationClock();
   if (L.depot) drawDepot();
   drawTrees();
@@ -326,8 +348,65 @@ function bridgeShape(b) {
   const half = Math.min(120, (riverWidth(k) / 2 + 18) / Math.max(0.4, Math.abs(u.x * v.y - u.y * v.x))), hw = LINE + 18;
   return { u, n, half, hw, P: (s, t) => [b.x + s * u.x + t * n.x, b.y + s * u.y + t * n.y] };
 }
+// A bridge the world names is one individual, drawn as one: an iron girder on stone piers, with its name, the sign that says what it takes, and the crack in
+// its ironwork as long as the world says it is. A bridge nobody has named is the stone one below.
+const GIRDER = '#5d7285', GIRDER_DARK = '#3e5060', GIRDER_LIT = '#8fa4b6', STONE = '#b9aa8d', STONE_DARK = '#93866c';
+function girderShape(b) {
+  // (taken left to right, whichever way its track is written, so its girder's face is the side toward us)
+  const s = bridgeShape(Math.cos(b.angle) < 0 ? { ...b, angle: b.angle + Math.PI } : b), half = Math.max(70, Math.min(96, s.half + 14));
+  const P = (d, t) => [b.x + d * s.u.x + t * s.n.x, b.y + d * s.u.y + t * s.n.y];
+  return { ...s, half, hw: LINE + 17, P };
+}
+function drawGirder(b) {
+  const { u, half, hw, P } = girderShape(b), own = b.own;
+  const g = mk('g', { class: 'bridge iron thing', 'data-thing': own.id, 'data-bridge': own.id, 'data-track': b.track }, layers.bridges);
+  const line = (a, c) => `M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${c[0].toFixed(1)} ${c[1].toFixed(1)}`;
+  const deck = [P(-half, -hw), P(half, -hw), P(half, hw), P(-half, hw)];
+  mk('polygon', { points: ptsOf(deck.map(([x, y]) => [x - 10, y + 34])), fill: '#1d4b6b', opacity: 0.26 }, g);
+  // the piers, straight down into the banks and the water
+  for (const d of [-half + 7, 0, half - 7]) {
+    const [x, y] = P(d, hw), tall = d ? 40 : 46;
+    mk('path', { d: `M${x - 8} ${y}H${x + 8}L${x + 11} ${y + tall}H${x - 11}Z`, fill: STONE }, g);
+    mk('path', { d: `M${x - 8} ${y}H${x - 2}L${x - 3} ${y + tall}H${x - 11}Z`, fill: STONE_DARK, opacity: 0.55 }, g);
+    mk('path', { d: `M${x - 9} ${y + 12}H${x + 9}M${x - 10} ${y + 24}H${x + 10}M${x - 10.5} ${y + 35}H${x + 10.5}M${x} ${y + 12}V${y + 24}M${x - 5} ${y}V${y + 12}M${x + 5} ${y + 24}V${y + 35}`, stroke: STONE_DARK, 'stroke-width': 0.8, opacity: 0.7, fill: 'none' }, g);
+  }
+  // the girder's face toward us: a plate between two flanges, stiffened, with its braces
+  const face = mk('g', { class: 'girder' }, g), deep = 22, at = (d, dy) => { const [x, y] = P(d, hw); return [x, y + dy]; };
+  mk('polygon', { points: ptsOf([at(-half, 0), at(half, 0), at(half, deep), at(-half, deep)]), fill: GIRDER, stroke: GIRDER_DARK, 'stroke-width': 1 }, face);
+  const bays = 8;
+  let braces = '', posts = '';
+  for (let i = 0; i < bays; i++) { const d0 = -half + (i / bays) * 2 * half, d1 = -half + ((i + 1) / bays) * 2 * half; braces += line(at(d0, i % 2 ? deep - 3 : 3), at(d1, i % 2 ? 3 : deep - 3)); if (i) posts += line(at(d0, 2), at(d0, deep - 2)); }
+  mk('path', { d: braces, stroke: GIRDER_DARK, 'stroke-width': 2.2, fill: 'none', opacity: 0.7 }, face);
+  mk('path', { d: posts, stroke: GIRDER_LIT, 'stroke-width': 2, fill: 'none', opacity: 0.8 }, face);
+  mk('path', { d: line(at(-half, 1.6), at(half, 1.6)), stroke: GIRDER_LIT, 'stroke-width': 3.2 }, face);
+  mk('path', { d: line(at(-half, deep - 1.4), at(half, deep - 1.4)), stroke: GIRDER_DARK, 'stroke-width': 3 }, face);
+  if (own.crack) {
+    // the crack, up from the girder's foot, as long as its inches: four inches is most of the way up the face
+    const reach = Math.min(30, own.crack * 4.6), steps = 6, pts = [];
+    for (let i = 0; i <= steps; i++) { const f = i / steps, [x, y] = at(half * 0.36 + f * reach * 0.75 + (i % 2 ? 2.6 : -2.2) * (i && i < steps ? 1 : 0), deep + 1 - f * Math.min(deep + 1, reach)); pts.push([x, y]); }
+    const c = mk('g', { class: 'crack', 'data-inches': own.crack }, face);
+    mk('polyline', { points: ptsOf(pts), fill: 'none', stroke: '#f3dcb4', 'stroke-width': 5.4, 'stroke-linejoin': 'round', opacity: 0.55 }, c);
+    mk('polyline', { points: ptsOf(pts), fill: 'none', stroke: '#1a1310', 'stroke-width': 2.6, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, c);
+    mk('path', { d: line(pts[3], [pts[3][0] + 5, pts[3][1] + 3]) + line(pts[4], [pts[4][0] - 5, pts[4][1] + 1]), stroke: '#1a1310', 'stroke-width': 1.3 }, c);
+  }
+  mk('polygon', { points: ptsOf(deck), fill: '#8496a5', stroke: GIRDER_DARK, 'stroke-width': 1, 'stroke-linejoin': 'round' }, g);
+  mk('title', {}, g).textContent = describe(own.id);
+  // its name and its sign hang under the girder; beside it, up the hill, where the track slopes, since what is under a slope is the line below
+  const name = String(own.label), bw = name.length * 7.2 + 18, slopes = Math.abs(u.y) > 0.25, [sx, sy] = P(0, -hw);
+  const over = mk('g', { class: 'bridge-signs thing', 'data-thing': own.id }, layers.signals), [nx, ny] = slopes ? [sx + Math.sign(u.y) * (bw / 2 + 12), sy - 54] : P(0, hw);
+  const plate = mk('g', { class: 'bridge-name', transform: `translate(${nx.toFixed(1)} ${(ny + 50).toFixed(1)})` }, over);
+  mk('rect', { x: -bw / 2, y: -11, width: bw, height: 20, rx: 4 }, plate);
+  mk('text', { y: 4 }, plate).textContent = name;
+  if (own.takes != null) {
+    // (hung at the end of its name, clear of the trains on the deck and of the other bridge)
+    const sign = mk('g', { class: 'bridge-takes', 'data-tons': own.takes, transform: `translate(${(nx + bw / 2 + 21).toFixed(1)} ${(ny + 49).toFixed(1)})` }, over);
+    mk('circle', { r: 19, fill: '#fff', stroke: '#c8352a', 'stroke-width': 5 }, sign);
+    mk('text', { y: 4.6 }, sign).textContent = words('railway-takes', { tons: own.takes });
+  }
+}
 function drawBridges() {
   for (const b of L.bridges) {
+    if (b.own) { drawGirder(b); continue; }
     const g = mk('g', { class: 'bridge', 'data-track': b.track }, layers.bridges), { u, n, half, hw, P } = bridgeShape(b);
     const deck = [P(-half, -hw), P(half, -hw), P(half, hw), P(-half, hw)];
     mk('polygon', { points: ptsOf(deck.map(([x, y]) => [x - 9, y + 14])), fill: '#1d4b6b', opacity: 0.3 }, g);
@@ -347,6 +426,11 @@ function drawBridges() {
 function drawParapets() {
   const g = mk('g', { class: 'parapets' }, layers.tracks);
   for (const b of L.bridges) {
+    if (b.own) {
+      const { half, hw, P } = girderShape(b), line = (a, c) => `M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${c[0].toFixed(1)} ${c[1].toFixed(1)}`;
+      for (const t of [-hw + 1.5, hw - 1.5]) { mk('path', { d: line(P(-half, t), P(half, t)), stroke: GIRDER_DARK, 'stroke-width': 4.4 }, g); mk('path', { d: line(P(-half, t - 1), P(half, t - 1)), stroke: GIRDER_LIT, 'stroke-width': 1.5 }, g); }
+      continue;
+    }
     const { half, hw, P } = bridgeShape(b), line = (a, c) => `M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${c[0].toFixed(1)} ${c[1].toFixed(1)}`;
     for (const t of [-hw + 3, hw - 3]) {
       mk('path', { d: line(P(-half, t), P(half, t)), stroke: '#b3a284', 'stroke-width': 6 }, g);
@@ -553,6 +637,39 @@ function drawStationClock() {
   mk('title', {}, g).textContent = words('railway-clock-title');
 }
 
+// The signal at a platform where a train waits that the world says may go or must not: red for a train that must not go and for one somebody is holding, green for
+// one that is clear. What it shows is the world's conclusion. A press on it is the one thing the signal itself says: hold this train, or let it go.
+// The arm above the lamps is a person's: it stands up while nobody is holding the train, and drops when somebody does (owner's film, 2027-01-01: a train that must not go is at red
+// already, so putting it on hold as well showed nothing).
+const armWas = new Map();
+function drawSignals() {
+  const at = new Map();
+  for (const t of plan.trains) {
+    if (!t.signalled || !t.at) continue;
+    const k = at.get(t.at) ?? 0; at.set(t.at, k + 1);
+    const p = L.at.get(t.at), stop = t.barred || t.held, x = p.x + 66 + k * 24, y = p.y - 20;
+    const g = mk('g', { class: `signal ${stop ? 'stop' : 'go'}${t.held ? ' held' : ''}`, 'data-signal': t.id, 'data-shows': stop ? 'stop' : 'go', transform: `translate(${x} ${y})` }, layers.signals);
+    mk('ellipse', { cx: -4, cy: 1, rx: 9, ry: 2.2, fill: '#1b2a22', opacity: 0.2 }, g);
+    mk('rect', { x: -2, y: -44, width: 4, height: 45, fill: '#3a434d' }, g); mk('rect', { x: -6, y: -3, width: 12, height: 4, rx: 1, fill: '#3a434d' }, g);
+    mk('rect', { x: -10.5, y: -82, width: 21, height: 40, rx: 8, fill: '#1f2933', stroke: '#0f161d', 'stroke-width': 1 }, g);
+    mk('circle', { class: 'light red', cy: -71, r: 6.6 }, g); mk('circle', { class: 'light green', cy: -53.5, r: 6.6 }, g);
+    mk('path', { d: 'M-8 -76Q0 -82.5 8 -76M-8 -58.5Q0 -65 8 -58.5', fill: 'none', stroke: '#0a0f14', 'stroke-width': 2.4, 'stroke-linecap': 'round' }, g);
+    const arm = mk('g', { class: 'arm', transform: `translate(0 -93) rotate(${t.held ? 0 : -58})` }, mk('g', {}, g)), was = armWas.get(t.id);
+    mk('rect', { x: -1.8, y: -99, width: 3.6, height: 18, fill: '#3a434d' }, arm.parentNode).after(arm);
+    mk('path', { d: 'M-5 -4H27L23 0L27 4H-5Z', fill: '#e2452f', stroke: '#0f161d', 'stroke-width': 1 }, arm); mk('path', { d: 'M17 -4H21.5L18 0L21.5 4H17L13.5 0Z', fill: '#fff' }, arm); mk('circle', { r: 2.6, fill: '#f2c24b', stroke: '#0f161d', 'stroke-width': .8 }, arm);
+    if (was !== undefined && was !== t.held && !matchMedia('(prefers-reduced-motion: reduce)').matches) arm.animate([{ transform: `translate(0px, -93px) rotate(${was ? 0 : -58}deg)` }, { transform: `translate(0px, -93px) rotate(${t.held ? 9 : -64}deg)`, offset: .6 }, { transform: `translate(0px, -93px) rotate(${t.held ? 0 : -58}deg)` }], { duration: 620, easing: 'ease-in' });
+    armWas.set(t.id, t.held);
+    mk('rect', { x: -14, y: -120, width: 34, height: 122, fill: 'transparent' }, g);
+    mk('title', {}, g).textContent = plan.terms.hold ? words(t.held ? 'railway-signal-release' : 'railway-signal-hold', { train: t.label }) : t.label;
+  }
+}
+function pressSignal(id) {
+  const t = plan.trains.find((x) => x.id === id), property = plan.terms.hold;
+  if (!t || !property) return Promise.resolve();
+  const held = view.values.find((v) => v.individual === id && v.property === property && String(v.value).toLowerCase() === 'true');
+  return edit([held ? { op: 'unstate', subject: id, property, value: held.value } : { op: 'state', subject: id, property, value: 'true' }]);
+}
+
 function drawDepot() {
   const { x, y, w } = L.depot, g = mk('g', { class: 'depot', transform: `translate(${x} ${y})` }, layers.tracks);
   mk('path', { d: `M0 0H${w}`, stroke: BALLAST_EDGE, 'stroke-width': 24, 'stroke-linecap': 'round' }, g);
@@ -704,21 +821,48 @@ function carShape(g, kind, which) {
   for (const x of [-11, 11]) wheelOf(g, x, 4.6);
 }
 
+// Somebody seen through a window: a head and its hair; whoever drives wears a cap.
+const SKIN = ['#f0c6a0', '#c98e62', '#8d5a3b', '#e3ad82', '#a86a44'], HAIR = ['#3a2a20', '#1f1a18', '#6b3e22', '#b98a46', '#241c1a'];
+function passenger(into, x, y, r, n, drives = false) {
+  const g = mk('g', { class: drives ? 'driver' : 'child' }, into), up = y + r * 0.5;
+  mk('circle', { cx: x, cy: up, r, fill: SKIN[n % 5] }, g);
+  mk('path', { d: `M${x - r} ${up}A${r} ${r} 0 0 1 ${x + r} ${up}Q${x} ${up - r * 0.9} ${x - r} ${up}Z`, fill: drives ? '#22364a' : HAIR[(n * 3 + 1) % 5] }, g);
+  if (drives) mk('path', { d: `M${x} ${up - r * 0.25}H${x + r * 1.5}`, stroke: '#22364a', 'stroke-width': r * 0.34, 'stroke-linecap': 'round' }, g);
+}
+
 function makeTrain(t) {
   const g = mk('g', { class: `thing train ${t.kind}`, 'data-thing': t.id, 'data-train': t.id, 'data-kind': t.kind }, layers.trains);
-  const cars = CAR[t.kind].map((which) => { const c = mk('g', { class: 'car' }, g); carShape(c, t.kind, which); return c; });
-  const loco = mk('g', { class: 'loco' }, g);
-  const shape = locoShape(loco, t.kind);
+  const coaches = CAR[t.kind].filter((w) => w === 'coach').length * 3;
+  let seat = 0;
+  const cars = CAR[t.kind].map((which) => {
+    const c = mk('g', { class: 'car' }, g); carShape(c, t.kind, which);
+    // the children on board, a face at a window for each up to the windows there are
+    if (which === 'coach') for (const x of [-11, 0, 11]) if (seat < Math.min(coaches, t.children ?? 0)) passenger(c, x, -17.4, 2.5, seat++);
+    return c;
+  });
+  // An engine the world names is drawn as it says the engine looks (./engine.js), at the front and at the back; a train it names none of has its kind's.
+  const own = (e, cls) => {
+    const at = mk('g', { class: `${cls} engine`, 'data-thing': e.id, 'data-engine': e.id }, g), art = engineArt(e);
+    at.innerHTML = art.svg;
+    if (cls === 'loco' && t.driver) passenger(at, art.cab.x, art.cab.y, art.cab.r, 1, true);
+    mk('title', {}, at).textContent = describe(e.id);
+    return { id: e.id, g: at, front: art.front, back: art.back, tall: art.tall, chimney: art.chimney, paint: e.paint, wheels: [...at.querySelectorAll('.wheel .spoke')] };
+  };
+  const rear = t.back ? own(t.back, 'rear') : null, front = t.front ? own(t.front, 'loco') : null;
+  const loco = front ? front.g : mk('g', { class: 'loco' }, g), legacy = front ? null : locoShape(loco, t.kind);
+  const shape = front ? { wheels: front.wheels, chimney: front.chimney } : legacy;
   // its tag: a dark label under it, pointing up at it, a stripe of the train's own paint at its side, and its shadow on the ground
   const tag = mk('g', { class: 'train-tag' }, layers.tags);
   mk('rect', { class: 'tag-shadow', rx: 9 }, tag);
   mk('rect', { class: 'tag-box', rx: 9 }, tag);
   mk('path', { class: 'tag-tip', d: 'M-6 -13.5L0 -19.5L6 -13.5Z' }, tag);
-  mk('rect', { class: 'tag-paint', rx: 1.5, fill: PAINT[t.kind][0] }, tag);
+  mk('rect', { class: 'tag-paint', rx: 1.5, fill: front?.paint ?? PAINT[t.kind][0] }, tag);
   mk('text', { class: 'tag-name', x: 2.5, y: -2 }, tag);
   mk('text', { class: 'tag-where', x: 2.5, y: 11 }, tag);
   mk('title', {}, g);
-  return { g, loco, cars, tag, wheels: shape.wheels, chimney: shape.chimney, s: 0, dir: 1, wait: WAIT, turn: 0, puff: 0 };
+  // how far back from the front of the train's middle engine each of the rest stands
+  const first = front ? front.back + 21 : 46, gaps = cars.map((_, i) => first + i * 42), last = gaps.length ? gaps[gaps.length - 1] : 0;
+  return { g, loco, cars, tag, front, rear, gaps, rearGap: rear ? last + 21 + rear.front : 0, wheels: [...shape.wheels, ...(rear?.wheels ?? [])], chimney: shape.chimney, s: 0, dir: 1, wait: WAIT, turn: 0, puff: 0 };
 }
 
 // Where a train runs: from its station along the route the plan found (only when the world says it can get where it heads), there and back, in legs: a leg
@@ -754,7 +898,7 @@ function over(ids) {
   return Object.assign(pts, { stops });
 }
 // How long a train is along the track, from the front of its engine to the end of its last car (the cars are drawn 46 and then 42 apart, frame below).
-const lengthOf = (x) => (46 + (x.cars.length - 1) * 42 + 22) * TRAIN;
+const lengthOf = (x) => (x.rear ? x.rearGap + x.rear.back : (x.gaps[x.gaps.length - 1] ?? 0) + 22) * TRAIN;
 // A train begins a leg of its journey: the stations on the way are where it calls.
 function onLeg(x, k) {
   x.leg = k; x.path = x.legs[k]; x.lens = cumulative(x.path); x.len = x.lens[x.lens.length - 1]; x.s = 0;
@@ -764,16 +908,32 @@ function onLeg(x, k) {
   x.minS = x.path.deadStart ? Math.min(lengthOf(x), x.len) : 0;
 }
 function syncTrains() {
-  const want = new Map(plan.trains.map((t) => [t.id, `${t.kind}:${t.label}`]));
-  for (const [id, x] of trains) if (want.get(id) !== x.sig) { x.g.remove(); x.tag.remove(); trains.delete(id); people.delete(id); }
+  const was = new Map(), enginesWere = new Map(), want = new Map(plan.trains.map((t) => [t.id, JSON.stringify([t.kind, t.label, t.front, t.back, t.driver, t.children])]));
+  for (const [id, x] of trains) if (want.get(id) !== x.sig) {
+    // (an engine changed: the train stays where it is on its way, with the other engine on it)
+    was.set(id, { pathKey: x.pathKey, leg: x.leg, s: x.s, wait: x.wait, barred: x.barred });
+    for (const e of [x.front, x.rear]) if (e?.at) enginesWere.set(e.id, { ...e.at, train: id });
+    x.g.remove(); x.tag.remove(); x.signal?.remove(); trains.delete(id); people.delete(id);
+  }
   // Two trains standing at one station stand one behind the other.
   const standing = new Map();
   for (const t of plan.trains) {
     let x = trains.get(t.id);
-    if (!x) { x = { ...makeTrain(t), sig: want.get(t.id) }; trains.set(t.id, x); people.set(t.id, x); wire(t.id, x.g); }
-    const legs = journeyOf(t), key = JSON.stringify(legs);
-    if (key !== x.pathKey) { x.pathKey = key; x.legs = legs; onLeg(x, 0); x.wait = WAIT; }
-    x.runs = t.canGet && !!t.route && !t.waits;          // (a train the world says has not left yet waits at its platform, steam up)
+    if (!x) { x = { ...makeTrain(t), sig: want.get(t.id) }; trains.set(t.id, x); people.set(t.id, x); wire(t.id, x.g); for (const e of [x.front, x.rear]) if (e) wireEngine(e.id, e.g); }
+    const legs = journeyOf(t), key = JSON.stringify(legs), before = was.get(t.id);
+    if (key !== x.pathKey) {
+      x.pathKey = key; x.legs = legs;
+      if (before?.pathKey === key) { onLeg(x, before.leg); x.s = before.s; x.wait = before.wait; } else { onLeg(x, 0); x.wait = WAIT; }
+    }
+    // (an engine that has come from somewhere else on the map crosses to its new train, rather than being there at once)
+    for (const e of [x.front, x.rear]) if (e && !e.at && enginesWere.has(e.id) && enginesWere.get(e.id).train !== t.id) { e.from = enginesWere.get(e.id); e.since = performance.now(); }
+    // (a train the world says has not left yet waits at its platform, steam up; one that must not go, or that somebody is holding, stands at its signal)
+    x.runs = t.canGet && !!t.route && !t.waits && !t.barred && !t.held;
+    const barredWas = x.barred ?? before?.barred;
+    if (barredWas !== undefined && barredWas !== t.barred) x.turned = performance.now();
+    x.barred = t.barred;
+    x.g.classList.toggle('barred', t.barred); x.g.classList.toggle('held', t.held && !t.barred);
+    x.tag.classList.toggle('barred', t.barred); x.tag.classList.toggle('held', t.held && !t.barred);
     const k = standing.get(t.at ?? '') ?? 0; standing.set(t.at ?? '', k + 1);
     x.offset = x.runs ? 0 : -k * 120 * TRAIN;
     x.plan = t;
@@ -794,15 +954,15 @@ function syncTrains() {
 function tagWords(x) {
   const t = x.plan, where = x.tag.querySelector('.tag-where'), name = x.tag.querySelector('.tag-name');
   let text;
-  if (x.left != null) {
+  if (x.left != null && !t.barred && !t.held) {
     const left = Math.max(0, Math.ceil(x.left - passed(view.clock, readAt)));
     text = words('railway-leaves-in', { station: labelOf(t.headsTo), left: minutesText(left) });
   } else {
-    text = !t.at ? words('railway-depot') : !t.headsTo ? words('railway-no-destination') : t.there ? words('railway-there', { station: labelOf(t.headsTo) })
+    text = t.barred ? classLabel(plan.terms.barred) : t.held ? classLabel(plan.terms.onHold) : !t.at ? words('railway-depot') : !t.headsTo ? words('railway-no-destination') : t.there ? words('railway-there', { station: labelOf(t.headsTo) })
       : t.canGet ? words('railway-heads', { station: labelOf(t.headsTo) }) : words('railway-cannot', { station: labelOf(t.headsTo) });
   }
-  if (where.textContent === text) return;
-  where.textContent = text;
+  if (where.textContent === text && x.tagged === name.textContent) return;
+  where.textContent = text; x.tagged = name.textContent;
   const w = Math.max(name.getComputedTextLength(), where.getComputedTextLength()) + 26;
   for (const [sel, dy] of [['.tag-box', 0], ['.tag-shadow', 2.5]]) { const box = x.tag.querySelector(sel); box.setAttribute('x', -w / 2); box.setAttribute('y', -14 + dy); box.setAttribute('width', w); box.setAttribute('height', 31); }
   const paint = x.tag.querySelector('.tag-paint'); paint.setAttribute('x', -w / 2 + 7); paint.setAttribute('y', -8.5); paint.setAttribute('width', 3); paint.setAttribute('height', 19);
@@ -891,16 +1051,21 @@ const Pick = picking({ root: svg, label: (id) => labelOf(id), changed: (id) => {
   Links.show(lines, [id, ...lines.flatMap((l) => [l.s, l.o]), ...(plan.reach[id] ?? []), ...(plan.trains.find((t) => t.id === id)?.gets ?? [])]);
 } });
 const point = (id) => Pick.point(id), pick = (id) => Pick.pick(id);
-const drawn = (id) => !!plan.reach[id] || plan.stations.some((s) => s.id === id) || plan.trains.some((t) => t.id === id) || plan.boxes.some((b) => b.id === id);
+const drawn = (id) => !!plan.reach[id] || plan.stations.some((s) => s.id === id) || plan.trains.some((t) => [t.id, t.front?.id, t.back?.id].includes(id)) || plan.boxes.some((b) => b.id === id) || plan.bridges.some((b) => b.id === id);
 const toSvg = (e) => { const m = svg.getScreenCTM().inverse(), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const r = pt.matrixTransform(m); return { x: r.x, y: r.y }; };
 const under = (e, selector) => document.elementsFromPoint(e.clientX, e.clientY).map((el) => el.closest?.(selector)).find(Boolean) || null;
+// (an engine is pointed at as itself, inside its train: what is said of the engine lights, and leaving it for a coach points at the train again)
+function wireEngine(id, g) {
+  g.addEventListener('pointerenter', () => { if (!drag) point(id); });
+  g.addEventListener('pointerleave', (e) => { if (!drag && Pick.hovered() === id) point(e.relatedTarget?.closest?.('.train')?.dataset.train ?? null); });
+}
 function wire(id, g) {
   g.addEventListener('pointerenter', () => { if (!drag) point(id); });
   g.addEventListener('pointerleave', () => { if (!drag && Pick.hovered() === id) point(null); });
 }
 svg.addEventListener('pointerover', (e) => {
   if (drag) return;
-  const el = e.target.closest?.('.station, .signal-box');
+  const el = e.target.closest?.('.station, .signal-box, .bridge.iron, .bridge-signs');
   if (el && Pick.hovered() !== el.dataset.thing) point(el.dataset.thing);
   const tr = e.target.closest?.('.track');
   for (const x of svg.querySelectorAll('.track.hover')) if (x !== tr) x.classList.remove('hover');
@@ -908,7 +1073,7 @@ svg.addEventListener('pointerover', (e) => {
 });
 svg.addEventListener('pointerout', (e) => {
   if (drag) return;
-  const el = e.target.closest?.('.station, .signal-box');
+  const el = e.target.closest?.('.station, .signal-box, .bridge.iron, .bridge-signs');
   if (el && !el.contains(e.relatedTarget)) point(null);
   const tr = e.target.closest?.('.track');
   if (tr && !tr.contains(e.relatedTarget)) tr.classList.remove('hover');
@@ -980,13 +1145,18 @@ svg.addEventListener('pointerdown', (e) => {
   if (e.button !== 0 || drag) return;
   if (!menu.hidden && !e.target.closest?.('#rail-menu')) closeMenu();
   const train = e.target.closest?.('.train'), box = e.target.closest?.('.signal-box');
+  const signal = e.target.closest?.('.signal'), iron = e.target.closest?.('.bridge.iron, .bridge-signs');
+  if (signal) { e.preventDefault(); return pressSignal(signal.dataset.signal).catch((err) => { console.error(err); say(err.message); }); }
   if (box) return pick(box.dataset.thing);
+  if (iron) return pick(iron.dataset.thing);
   const hit = e.target.closest?.('.track-hit');
   if (hit && !train) { const tr = hit.closest('.track'); e.preventDefault(); return trackClicked(e, tr.dataset.a, tr.dataset.b).catch((err) => { console.error(err); say(err.message); }); }
   const st = e.target.closest?.('.station');
   if (!train && !st) return;
   e.preventDefault();
-  drag = train ? { kind: 'train', from: train.dataset.train, pointer: e.pointerId, start: toSvg(e), moved: false, band: null }
+  const pulls = train ? e.target.closest?.('.engine') : null;
+  drag = pulls ? { kind: 'engine', from: pulls.dataset.engine, train: train.dataset.train, rear: pulls.classList.contains('rear'), pointer: e.pointerId, start: toSvg(e), moved: false, band: null }
+    : train ? { kind: 'train', from: train.dataset.train, pointer: e.pointerId, start: toSvg(e), moved: false, band: null }
     : { kind: 'station', from: st.dataset.station, pointer: e.pointerId, start: toSvg(e), moved: false, band: null };
   svg.setPointerCapture(e.pointerId);
 });
@@ -995,16 +1165,18 @@ svg.addEventListener('pointermove', (e) => {
   const at = toSvg(e);
   if (!drag.moved && Math.hypot(at.x - drag.start.x, at.y - drag.start.y) > 6) {
     drag.moved = true; point(null);
+    if (drag.kind === 'engine') { const e0 = trains.get(drag.train); drag.band = band((drag.rear ? e0?.rear : e0?.front)?.at ?? drag.start, words('railway-put-engine', { engine: labelOf(drag.from) })); bandTo(drag.band, at); return; }
     const A = drag.kind === 'train' ? trains.get(drag.from)?.at ?? drag.start : L.at.get(drag.from);
     drag.band = band(A, drag.kind === 'train' ? words('railway-put-train', { train: labelOf(drag.from) }) : words('railway-lay'));
   }
   if (!drag.moved) return;
   bandTo(drag.band, at);
+  if (drag.kind === 'engine') { const on = trainUnder(e)?.dataset.train; for (const el of svg.querySelectorAll('.train')) el.classList.toggle('drop', !!on && el.dataset.train === on && on !== drag.train); return; }
   dropMarks(e, drag.kind === 'station' ? drag.from : null);
 });
 async function endDrag(e) {
   if (!drag || drag.kind === 'carried' || e.pointerId !== drag.pointer) return;
-  const { kind, from, moved, band: b } = drag;
+  const { kind, from, moved, band: b, train: off, rear } = drag;
   try { svg.releasePointerCapture(e.pointerId); } catch { /* let go already */ }
   b?.g.remove();
   for (const el of svg.querySelectorAll('.drop')) el.classList.remove('drop');
@@ -1013,6 +1185,7 @@ async function endDrag(e) {
   if (!moved) return pick(from);
   const onto = under(e, '[data-station]')?.dataset.station ?? null;
   try {
+    if (kind === 'engine') { const on = trainUnder(e)?.dataset.train; if (on && on !== off) return await swapEngines(from, off, rear, on); const to = under(e, '[data-station]')?.dataset.station; if (to) await putTrain(off, to); return; }
     if (kind === 'train') { if (onto) await putTrain(from, onto); return; }
     if (onto && onto !== from) return await linkStations(e, from, onto);
     if (!onto && !under(e, '.thing, .track, .pencil')) return newStation(e, from);
@@ -1043,6 +1216,22 @@ function newStation(e, from) {
   const m = openMenu(e, words('railway-new-station', { station: labelOf(from) }), items, extra);
   const form = m.querySelector('form[data-new]');
   form.opsFor = (name) => [Tools.newOp(name), lay1(name)];
+}
+// (the train under the pointer, or the one whose engine or coach is a few steps from it: what is drawn has gaps between its wheels)
+function trainUnder(e) {
+  const on = under(e, '.train');
+  if (on) return on;
+  let best = null, near = 34;
+  for (const part of svg.querySelectorAll('.train .loco, .train .rear, .train .car')) { const r = part.getBoundingClientRect(), d = Math.hypot(r.x + r.width / 2 - e.clientX, r.y + r.height / 2 - e.clientY); if (d < near) { near = d; best = part.closest('.train'); } }
+  return best;
+}
+// An engine let go on another train pulls that one, and the engine that pulled it takes this one's place: two trains exchange engines, said as four facts.
+function swapEngines(engine, off, rear, on) {
+  const mine = rear ? plan.terms.pushedBy : plan.terms.pulledBy, pulls = plan.terms.pulledBy, theirs = plan.trains.find((t) => t.id === on)?.front?.id ?? null;
+  const said = (s, p, o) => view.links.some((l) => l.subject === s && l.property === p && l.object === o && l.stated);
+  if (!said(off, mine, engine) || (theirs && !said(on, pulls, theirs))) return Promise.resolve();
+  return edit([{ op: 'unstate', subject: off, property: mine, object: engine }, ...(theirs ? [{ op: 'unstate', subject: on, property: pulls, object: theirs }] : []),
+    { op: 'state', subject: on, property: pulls, object: engine }, ...(theirs ? [{ op: 'state', subject: off, property: mine, object: theirs }] : [])]);
 }
 // A train put at a station: that is where it is now (the stated fact of where it was is taken back with it).
 function putTrain(id, station) {
@@ -1155,8 +1344,8 @@ async function look() {
   note.textContent = plan.none ? words('railway-none', { world: view.world?.Label ?? '', station: classLabel(plan.terms.station) }) : '';
   layout(); drawStatic(); syncTrains(); carriedList();
   people.clear();
-  for (const el of svg.querySelectorAll('.station, .signal-box')) people.set(el.dataset.thing, { g: el });
-  for (const [id, x] of trains) people.set(id, x);
+  for (const el of svg.querySelectorAll('.station, .signal-box, .bridge.iron')) people.set(el.dataset.thing, { g: el });
+  for (const [id, x] of trains) { people.set(id, x); for (const e of [x.front, x.rear]) if (e) people.set(e.id, { g: e.g }); }
   Pick.sync(drawn);
   pencils(svg, { label: (id) => labelOf(id), open: (id, el) => Card.show(id, el), into: (el) => el.querySelector(':scope > .loco') });
   say('');
@@ -1164,9 +1353,9 @@ async function look() {
 const guard = () => look().catch((e) => { console.error(e); say(e.message); });
 onWorldChanged(() => guard());      // (the page around says look, or another page of the browser changed the world: ../world-changes.js)
 setInterval(guard, 2500);
-// (the place the picture is shown in changed shape: drawn again to fit it, every station where it was on the map)
+// (the place the picture is shown in changed shape, the window's or the bar's under it let go: drawn again to fit it, every station where it was on the map)
 let resized = 0;
-window.addEventListener('resize', () => { clearTimeout(resized); resized = setTimeout(() => { seen = ''; guard(); }, 150); });
+window.addEventListener('erb-room', () => { clearTimeout(resized); resized = setTimeout(() => { if (L && Math.abs(aspectOfPlace(leastWide) - drawnFor) > 0.002) { seen = ''; guard(); } }, 150); });
 
 // ------------------------------------------------------------------------------------------------ the scene's motion
 // The trains run there and back along their routes, calling at every station on the way, puffing (a train that cannot go stands, its fire banked); the river flows; the clouds drift; the signal
@@ -1175,6 +1364,9 @@ const scene = { svg, layers, defs, people, anchorOf, L: null };
 function anchorOf(id) {
   const x = trains.get(id);
   if (x?.at) return { x: x.at.x, y: x.at.y - 18, r: 24 };
+  for (const [, t] of trains) for (const e of [t.front, t.rear]) if (e?.id === id && e.at) return { x: e.at.x, y: e.at.y - 18, r: 24 };
+  const iron = L?.bridges.find((b) => b.own?.id === id);
+  if (iron) return { x: iron.x, y: iron.y + 20, r: 34 };
   const p = L?.at.get(id);
   if (p) return { x: p.x, y: p.y - 64, r: 34 };
   const b = plan?.boxes.find((o) => o.id === id);
@@ -1182,7 +1374,67 @@ function anchorOf(id) {
   return null;
 }
 Links.install(scene);
+// The sky at the world's own hour: the sun up from behind the mountains in the morning, over the valley, and down behind them again, and the land dark at night. Where
+// the clock is wound, the sky runs through the time between, days and nights of it, in a few seconds, and never stands still at one hour and then at another.
+const WIND = 2.6;
+function paintSky(dt = 0) {
+  const now = view && sky ? worldNowOf(view.clock, readAt) : null;
+  if (!now) return;
+  const to = Date.parse(now);
+  if (skyAt === null || Math.abs(to - skyAt.t) < 1000 * 60 * 3) skyAt = { t: to, from: to, age: WIND };
+  else {
+    if (skyAt.to === undefined || Math.abs(skyAt.to - to) > 1000 * 60 * 3) skyAt = { t: skyAt.t, from: skyAt.t, age: 0 };
+    skyAt.to = to; skyAt.age = Math.min(WIND, skyAt.age + dt);
+    const f = skyAt.age / WIND;
+    skyAt.t = skyAt.from + (to - skyAt.from) * (f * f * (3 - 2 * f));
+    if (f >= 1) skyAt = { t: to, from: to, age: WIND };
+  }
+  const d = new Date(skyAt.t), hour = d.getUTCHours() + d.getUTCMinutes() / 60, f = (hour - 6) / 12, day = daylight(hour);
+  const x = sky.W * (0.6 + 0.34 * f), y = 72 + 250 * Math.min(1.4, Math.abs(2 * f - 1) ** 3);
+  sky.sun.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`); sky.sun.setAttribute('opacity', f > -0.06 && f < 1.06 ? 1 : 0);
+  sky.light.setAttribute('cx', x.toFixed(1)); sky.light.setAttribute('cy', y.toFixed(1));
+  const low = Math.max(0, 1 - Math.abs(hour - 6.6) / 1.5, 1 - Math.abs(hour - 17.6) / 1.7);
+  sky.dusk.setAttribute('opacity', (low * 0.9).toFixed(3)); sky.dark.setAttribute('opacity', ((1 - day) ** 2 * 0.94).toFixed(3));
+  sky.stars.setAttribute('opacity', Math.max(0, 1 - day * 2.5).toFixed(3)); sky.land.setAttribute('opacity', ((1 - day) ** 1.5 * 0.55).toFixed(3));
+}
+// The trains' tags, each under its engine, one below another where two would lie on top of each other (the one further along the line keeps its place).
+function setTags(dt) {
+  const laid = [];
+  for (const x of [...trains.values()].filter((t) => t.at).sort((a, b) => b.at.x - a.at.x)) {
+    const w = Number(x.tag.querySelector('.tag-box').getAttribute('width')) || 150;
+    let drop = 0;
+    for (let again = true; again;) { again = false; for (const o of laid) if (Math.abs(o.x - x.at.x) < (o.w + w) / 2 + 4 && Math.abs(o.y - (x.at.y + 40 + drop)) < 36) { drop = o.y + 37 - x.at.y - 40; again = true; } }
+    laid.push({ x: x.at.x, y: x.at.y + 40 + drop, w });
+    x.drop = x.drop === undefined ? drop : x.drop + (drop - x.drop) * Math.min(1, dt * 7);
+    x.tag.setAttribute('transform', `translate(${x.at.x.toFixed(1)} ${(x.at.y + 40 + x.drop).toFixed(1)})`);
+  }
+}
 const puffs = [];
+// An engine where its train has it; one that came from another train crosses the ground between the two first, in an arc, over two seconds.
+const CROSSING = 2000;
+function place(e, g, p, now) {
+  let at = p;
+  if (e?.from) {
+    const f = Math.min(1, (now - e.since) / CROSSING), k = f * f * (3 - 2 * f);
+    at = { ...p, x: e.from.x + (p.x - e.from.x) * k, y: e.from.y + (p.y - e.from.y) * k - Math.sin(Math.PI * k) * 46 };
+    if (f >= 1) e.from = null;
+  }
+  if (e) e.at = at;
+  g.setAttribute('transform', facing(at));
+}
+// What a train shows the moment the world changes its mind about it: a ring that runs out from it, red or green; and while it must not go, a red light under it.
+function glow(x, now) {
+  const on = x.barred || x.turned;
+  if (!on) { if (x.halo) { x.halo.remove(); x.halo = null; } return; }
+  if (!x.halo) { x.halo = mk('g', { class: 'train-halo' }); x.g.insertBefore(x.halo, x.g.firstChild); x.under = mk('path', { class: 'under' }, x.halo); x.ring = mk('circle', { class: 'ring', r: 0 }, x.halo); }
+  x.halo.classList.toggle('red', !!x.barred);
+  const ends = [x.at, x.rear?.at ?? onItsLine(x, along(x.path, x.lens, Math.max(x.s, x.minS ?? 0) + (x.offset ?? 0) - lengthOf(x)))];
+  x.under.setAttribute('d', x.barred ? `M${ends[0].x.toFixed(1)} ${(ends[0].y - 10).toFixed(1)}L${ends[1].x.toFixed(1)} ${(ends[1].y - 10).toFixed(1)}` : 'M0 0');
+  const f = x.turned ? (now - x.turned) / 1100 : 1;
+  if (f >= 1) x.turned = 0;
+  x.ring.setAttribute('cx', ((ends[0].x + ends[1].x) / 2).toFixed(1)); x.ring.setAttribute('cy', ((ends[0].y + ends[1].y) / 2 - 12).toFixed(1));
+  x.ring.setAttribute('r', (20 + 120 * Math.min(1, f)).toFixed(1)); x.ring.setAttribute('opacity', Math.max(0, 1 - f).toFixed(2));
+}
 let last = performance.now(), held = false;
 function frame(now) {
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
@@ -1206,22 +1458,27 @@ function frame(now) {
     const s = Math.max(x.s, x.minS ?? 0) + (x.offset ?? 0);
     const head = onItsLine(x, along(x.path, x.lens, s));
     x.at = head;
-    x.loco.setAttribute('transform', facing(head));
-    x.cars.forEach((c, i) => c.setAttribute('transform', facing(onItsLine(x, along(x.path, x.lens, s - (46 + i * 42) * TRAIN)))));
+    place(x.front, x.loco, head, now);
+    x.cars.forEach((c, i) => c.setAttribute('transform', facing(onItsLine(x, along(x.path, x.lens, s - x.gaps[i] * TRAIN)))));
+    if (x.rear) place(x.rear, x.rear.g, onItsLine(x, along(x.path, x.lens, s - x.rearGap * TRAIN)), now);
+    glow(x, now);
     x.turn += moving ? dt * SPEED * 9 : 0;
     for (const w of x.wheels) w.setAttribute('transform', `rotate(${x.turn.toFixed(1)})`);
     const sideways = head.dx < 0 ? -1 : 1;
-    x.tag.setAttribute('transform', `translate(${head.x.toFixed(1)} ${(head.y + 40).toFixed(1)})`);
     if (x.left != null) tagWords(x);
     // smoke from the chimney: often while it runs, now and then while it waits to go, none while it cannot
     x.puff -= dt;
     if (x.puff <= 0 && (x.runs || x.plan?.there || (x.plan?.canGet && x.plan?.waits))) {
       x.puff = moving ? 0.28 : 1.1;
-      const { x: px, y: py } = toWorld(head, x.chimney.x * TRAIN, x.chimney.y * TRAIN);
-      const el = mk('circle', { class: 'puff', cx: px.toFixed(1), cy: py.toFixed(1), r: 4 }, layers.smoke);
-      puffs.push({ el, x: px, y: py, age: 0, drift: (moving ? -sideways * 14 : 4) });
+      // (an engine at each end: each puffs)
+      for (const [at, chimney] of [[head, x.chimney], ...(x.rear?.at ? [[x.rear.at, x.rear.chimney]] : [])]) {
+        const { x: px, y: py } = toWorld(at, chimney.x * TRAIN, chimney.y * TRAIN);
+        const el = mk('circle', { class: 'puff', cx: px.toFixed(1), cy: py.toFixed(1), r: 4 }, layers.smoke);
+        puffs.push({ el, x: px, y: py, age: 0, drift: (moving ? -sideways * 14 : 4) });
+      }
     }
   }
+  setTags(dt); paintSky(dt);
   for (let i = puffs.length - 1; i >= 0; i--) {
     const p = puffs[i];
     p.age += dt;

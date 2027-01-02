@@ -8,9 +8,11 @@ import crypto from 'node:crypto';
 import { syncCandidates, isDerivedEntry, withoutCandidates } from '../lib/candidates.mjs';
 import { readerWithout } from '../lib/engines.mjs';
 import { hiddenInRows } from '../lib/world-kinds.mjs';
+import { taxonomyOf, typeOfRows } from '../lib/taxonomy.mjs';
 import { contentHash, NAME_KEY, VERSION_KEY } from '../lib/versions.mjs';
 import { layWorld, layWorldInto } from '../lib/layworld.mjs';
 import { closedProperties } from '../lib/worldfile.mjs';
+import { ofTheType } from '../lib/kinds.mjs';
 import { rulebookWithRows, storedRows, layOut, hashOnDisk } from '../lib/hub.mjs';
 import { PROJECT, HUB, CONCEPT_FILE, TABLES_EDITOR_PG_PORT, TABLES_EDITOR_DIR, TABLES_EDITOR_FILE, AS_WORLD } from './env.mjs';
 import { versions, edits, ws, engines, explainer, concepts, tables, tablesEngine, runningEngine, runOn, engineOf, engineIdOf, fill, saidByTables,
@@ -19,6 +21,10 @@ import { EDITORS, editorAnswers, editorState } from './editors.mjs';
 
 // Version 1 as the rows have it: what Switch and Reset go back to, with its hash and its name.
 let first = null;
+// The rows here are a house laid in from elsewhere (an admin's world opened in the site itself: layHere without files), not the rulebook file's: a file
+// changed on disk is then version 1 and nothing more, and the house stays open as it is (takeFiles). Until 2026-12-29 the next look put the file's world
+// in place of the open house (open-house-outlives-the-file.test.mjs).
+let laidApart = false;
 function remember() {
   first = { rows: structuredClone(ws.saved), hash: contentHash(ws.hub, ws.saved), name: ws.get('__meta__', NAME_KEY)?.StringValue ?? null, savedAt: writtenAt() };
 }
@@ -126,6 +132,7 @@ async function keepEditorLevel(engine) {
 }
 // The rows as the file says them: version 1, whatever number the file's __meta__ carries. At the start, and after a rebuild.
 function startFromFiles(number = 1) {
+  laidApart = false;
   ws.reload();
   ws.settle(number);
   remember();
@@ -168,7 +175,8 @@ function write(fn, { log = true } = {}) {
 // An error is a 400 unless it says its own status (a route throws Object.assign(new Error(...), { status: 404 })), which is the one answered.
 const statusOf = (e) => (Number.isInteger(e?.status) && e.status >= 400 && e.status < 600 ? e.status : 400);
 const route = (fn) => async (req, res) => {
-  try { res.json(await fn(req)); } catch (e) { console.error(e.message); res.status(statusOf(e)).json({ error: e.message }); }
+  // (a refusal says itself; a fault of the program, a TypeError, is written with where it happened)
+  try { res.json(await fn(req)); } catch (e) { console.error(e instanceof TypeError ? `${req.method} ${req.path}: ${e.stack}` : e.message); res.status(statusOf(e)).json({ error: e.message }); }
 };
 // A page action: the write, then the page as the request's engine now computes it.
 const action = (fn) => route((req) => write(async () => {
@@ -196,6 +204,7 @@ async function layHere({ world: handed, changes, engine: asked, number = 1, afte
     } else {
       result = layWorldInto(ws, handed);
       ws.settle(number);
+      laidApart = true;
     }
     engines.forgetSchema();
     if (asked) runOn(asked);
@@ -217,7 +226,7 @@ async function layHere({ world: handed, changes, engine: asked, number = 1, afte
 // What was saved here since version `after`, and how the rows stand (a copy's GET /api/world/saved; the front reads its own for an admin's world).
 async function savedAfter(after) {
   const list = (await versions.list()).filter((v) => v.number > after);
-  return { current: ws.rulebookVersion(), unsaved: ws.changes().total, engine: runningEngine(),
+  return { current: ws.rulebookVersion(), unsaved: ws.changes().total, engine: runningEngine(), name: worldRow().Label,
     saved: await Promise.all(list.map(async (v) => ({ ...v, rulebook: rulebookWithRows(ws.hub, await versions.read(v.number)) }))) };
 }
 function rowsNow() {
@@ -444,6 +453,13 @@ async function takeFiles(engine) {
       if (!w.hub && !w.concept && !w.tables) return;
       if (w.hub && w.hubHash === hubRefused) return;
       if ((w.hub && stillBeingWritten(HUB)) || (w.concept && stillBeingWritten(CONCEPT_FILE)) || (w.tables && !w.hub && !w.concept && stillBeingWritten(TABLES_EDITOR_FILE))) return;
+      if (w.hub && laidApart) {                                          // the file is version 1 now; the house laid here stays as it is
+        ws.takeFile({ keepRows: true });
+        rememberFile(ws.hub);
+        engines.forgetSchema();
+        conceptFileVersion = null;
+        return;
+      }
       if (w.hub && w.concept) return wait(w, 'ontology', explainer.text('files-both-changed'));
       if (w.hub && ws.changes().total) return wait(w, 'ontology', explainer.text('admin-hub-changed'));
       if (w.hub) {
@@ -548,9 +564,12 @@ async function worldNow(req) {
   const off = new Set(ws.rows('Rules').filter((r) => r.IsEnabled !== true).map((r) => r.RuleId));
   const onRules = (f) => (f.rules?.some((r) => off.has(r)) ? { ...f, rules: f.rules.filter((r) => !off.has(r)) } : f);
   facts = { ...facts, links: facts.links.map(onRules), classes: facts.classes.map(onRules) };
+  const classIds = inOrder(things.filter((t) => t.Kind === 'class')).map((t) => t.ThingId), apart = (id) => String(ws.get('Things', id)?.DisjointWith ?? '').split(',').map((x) => x.trim()).filter((x) => classIds.includes(x));
   return {
     individuals: inOrder(things.filter((t) => t.Kind === 'individual')).map((t) => ({ id: t.ThingId, label: t.Label, sortOrder: t.SortOrder, portrait: t.Portrait ?? null, image: t.PortraitImage || null, portraitName: t.PortraitName ?? null, portraitPage: t.PortraitPage ?? null })),
-    classes: inOrder(things.filter((t) => t.Kind === 'class')).map((t) => ({ id: t.ThingId, label: t.Label, badge: t.Badge ?? null, carried: t.IsCarried === true, subClassOf: t.SubClassOf ?? null, in: t.IsOutOfOntology !== true })),
+    classes: inOrder(things.filter((t) => t.Kind === 'class')).map((t) => ({ id: t.ThingId, label: t.Label, badge: t.Badge ?? null, carried: t.IsCarried === true, subClassOf: t.SubClassOf ?? null, in: t.IsOutOfOntology !== true,
+      // (its own picture; the classes it says it shares no member with, and the ones that say it of this class: either way the two are never together)
+      portrait: t.Portrait ?? null, image: t.PortraitImage || null, disjointWith: apart(t.ThingId), disjointSaidBy: classIds.filter((c) => apart(c).includes(t.ThingId)) })),
     links: facts.links, isA: facts.classes, values: facts.values, checks: facts.checks,
     // (closed: the closures stated, each { individual, property }: the links of that kind stated of the individual are all it has (Things.ClosedProperties).
     // provenNot: who the tables PROVE is not of a class, for the classes some definition's open-world NotIn reads: what an open world keeps apart from "not
@@ -560,11 +579,14 @@ async function worldNow(req) {
     portraits: inOrder(ws.rows('Portraits')),
     world: { ...worldRow() },
     definitions: inOrder(ws.rows('ClassDefinitions').filter((d) => !hidden.definitions.has(d.ClassDefinitionId))), properties: inOrder(ws.rows('Properties').filter((p) => !hidden.properties.has(p.PropertyId))), rules: inOrder(ws.rows('Rules')),
+    // (the kinds of fact the world's type gives it, by id: the same in every world of the type, so a page shows them and does not offer to change them)
+    platformKinds: ws.rows('Properties').filter(ofTheType(ws)).map((p) => p.PropertyId).filter((id) => !hidden.properties.has(id)),
     // (how the kinds of fact relate: inverse, subproperty, chain (through a class, from a class, or neither) and disjoint, each the stored row; none that names a kind the world does not hold)
     axioms: ws.rows('PropertyAxioms').filter((a) => ![a.Property, a.First, a.Second].some((p) => p != null && hidden.properties.has(p)))
       .map((a) => ({ id: a.PropertyAxiomId, kind: a.Kind, property: a.Property, first: a.First, second: a.Second ?? null, through: a.Through ?? null, from: a.From ?? null, carried: a.IsCarried === true })),
     street: { features: inOrder(ws.rows('StreetFeatures')), groups: inOrder(ws.rows('StreetFeatureGroups')), settings: metaList('street-settings') },
-    picks: { groups: inOrder(ws.rows('PickGroups')), links: ws.rows('PickLinks') },
+    // (the headings of the gear and what a pick brings with it are the world's type's, lib/taxonomy.mjs: a pizzeria's gear has no Family and no School)
+    picks: (() => { const t = taxonomyOf(typeOfRows(ws)); return { groups: inOrder(t.PickGroups), links: t.PickLinks }; })(),
     texts: worldTexts(),
     // (the world's own clock, as the engine computed it: its now (WorldNow) at the instant `at` outside it, and its fields)
     clock: facts.clock,

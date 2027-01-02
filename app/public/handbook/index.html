@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script src="/ticket.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Handbook</title>
+<link rel="stylesheet" href="handbook.css">
+<script>if (self !== top) { document.documentElement.classList.add('in-frame'); }</script>
+</head>
+<!-- The handbook, a visualizer of a world of any type: the classes the world works out, each in a sentence, with what its words mean here and who it holds of at this moment. It reads
+     GET /api/world and writes nothing: a rule is changed on another page, and its sentence changes here. Every word of the page's own is a WorldTexts row (handbook-*). -->
+<body>
+<header><p class="of" id="of"></p><h1 id="title"></h1><p id="lede" class="lede"></p></header>
+<p id="message" role="status"></p>
+<main id="book" aria-live="polite"></main>
+<script type="module" src="handbook.js"></script>
+<script type="module" src="/view-terms.js"></script>
+</body>
+</html>

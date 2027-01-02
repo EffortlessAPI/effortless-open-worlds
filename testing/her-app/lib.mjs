@@ -154,6 +154,18 @@ export async function startApp({ port = 43298, engine, env = {} }) {
   return { api, pid: server.pid, stop: () => server.kill(), log: () => log, engines: health.engines, databaseUrl };
 }
 
+// A message to the conversation, as its page sends it: POST /api/discuss starts it, GET /api/discuss/<id> says how it is going (each step as it is
+// made), and the answer is { reply, actions, steps } when it is done. An error of the conversation is thrown, as the page shows it.
+export async function discussed(api, body, { seen = () => {} } = {}) {
+  const { id } = await api('POST', '/api/discuss', body);
+  for (;;) {
+    const talk = await api('GET', `/api/discuss/${id}`);
+    seen(talk);
+    if (!talk.running) { if (talk.error) throw new Error(talk.error); return talk; }
+    await new Promise((r) => setTimeout(r, 100));
+  }
+}
+
 // The tests' own world has every rule on. A test of what one rule concludes by itself switches them all off first, the way a reader does on the
 // page (her five in rules, this rebuild's in addedRules): it never assumes version 1 starts with them off.
 export async function everyRuleOff(api) {

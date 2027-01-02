@@ -75,7 +75,7 @@ export const minutesText = (seconds) => { const s = Math.max(0, Math.ceil(second
 export function countdownRing(parent, { cls = 'countdown', data = {} } = {}) {
   const g = mk('g', { class: cls }, parent);
   for (const [k, v] of Object.entries(data)) g.dataset[k] = v;
-  mk('circle', { class: 'track' }, g);
+  const track = mk('circle', { class: 'track' }, g);
   const arc = mk('circle', { class: 'arc' }, g);
   const t = mk('text', { class: 'left' }, g);
   const title = mk('title', {}, g);
@@ -84,7 +84,8 @@ export function countdownRing(parent, { cls = 'countdown', data = {} } = {}) {
     paint({ x, y, r, frac, text, late = false, title: words = '', textInside = false }) {
       const circ = 2 * Math.PI * r, f = Math.max(0, Math.min(1, frac));
       g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
-      for (const el of g.querySelectorAll('circle')) el.setAttribute('r', r.toFixed(1));
+      // (the ring's own two circles and no other: a pencil a page puts in the ring is a circle too, and was drawn as large as the ring, 2027-01-01)
+      for (const el of [track, arc]) el.setAttribute('r', r.toFixed(1));
       arc.setAttribute('stroke-dasharray', `${(circ * f).toFixed(1)} ${circ.toFixed(1)}`);
       t.setAttribute('y', textInside ? '5' : (-r - 6).toFixed(1));
       t.textContent = text;

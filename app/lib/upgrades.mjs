@@ -9,6 +9,8 @@
 // This is about a SAVED world's rows only. A page, a route or a file of before gets no alias here or anywhere: it is gone.
 //
 // rows: { <Table>: [row, ...] }, as a version keeps them. An upgrade returns the rows (it may change them in place).
+import { taxonomyOf, TYPE_OF_BEFORE } from './taxonomy.mjs';
+
 const statementId = (s) => [s.Subject, s.Property, s.ObjectThing ?? s.ObjectValue].join('|');
 
 export const UPGRADES = [
@@ -145,6 +147,95 @@ UPGRADES.push({
   file(file) {
     return GARAGE_WORLDS.includes(file.id) && (!file.type || file.type === 'Town') ? { ...file, type: 'Garages' } : file;
   },
+});
+
+// A world stands on the taxonomy of its type only (2026-12-31, lib/taxonomy.mjs). Until then the town's kinds (is parent of, attends ...; Person, School ...; Big school)
+// were laid under every world and switched out where the world did not use them: a pizzeria's saved rows hold a school, and 132 unstated candidate facts of each kind of
+// family link between its pizzas. They are not the world's and go, with every row that names them. One the world did use (it is in its ontology, or a fact of it is stated)
+// is the world's own from here on: kept, and marked as its own so that it goes out with the world's file.
+UPGRADES.push({
+  since: '2026-12-31',
+  what: "a world that is no Town has no row of the town's taxonomy it never used (they were laid under every world, switched out)",
+  apply(rows) {
+    const type = rows.Graphs?.[0]?.WorldType || TYPE_OF_BEFORE;
+    if (type === TYPE_OF_BEFORE || !Array.isArray(rows.Things) || !Array.isArray(rows.Properties)) return rows;
+    const town = taxonomyOf(TYPE_OF_BEFORE), mine = taxonomyOf(type);
+    const not = (name, key) => { const have = new Set(mine[name].map((r) => r[key])); return new Set(town[name].map((r) => r[key]).filter((id) => !have.has(id))); };
+    const theirs = { classes: not('Things', 'ThingId'), kinds: not('Properties', 'PropertyId'), axioms: not('PropertyAxioms', 'PropertyAxiomId'), definitions: not('ClassDefinitions', 'ClassDefinitionId'), links: not('VocabularyLinks', 'VocabularyLinkId') };
+    const statements = rows.Statements ?? [], typeKind = rows.Properties.find((p) => p.PropertyKind === 'type')?.PropertyId;
+    const statedKinds = new Set(statements.filter((s) => s.IsStated === true).map((s) => s.Property));
+    const statedClasses = new Set(statements.filter((s) => s.IsStated === true && s.Property === typeKind).map((s) => s.ObjectThing));
+    const gone = { classes: new Set(), kinds: new Set() };
+    rows.Properties = rows.Properties.filter((p) => {
+      if (!theirs.kinds.has(p.PropertyId) || p.IsCarried === true) return true;
+      if (p.IsOutOfOntology !== true || statedKinds.has(p.PropertyId)) { p.IsCarried = true; return true; }
+      gone.kinds.add(p.PropertyId);
+      return false;
+    });
+    // (a class a kind of fact that stays is said of, or one that stays is a kind of, stays with it)
+    const needed = new Set(rows.Properties.flatMap((p) => [p.DomainClass, p.RangeClass]).filter(Boolean));
+    for (let grew = true; grew;) { grew = false; for (const t of rows.Things) if (t.Kind === 'class' && t.SubClassOf && (needed.has(t.ThingId) || !theirs.classes.has(t.ThingId)) && !needed.has(t.SubClassOf)) { needed.add(t.SubClassOf); grew = true; } }
+    rows.Things = rows.Things.filter((t) => {
+      if (t.Kind !== 'class' || !theirs.classes.has(t.ThingId) || t.IsCarried === true) return true;
+      if (t.IsOutOfOntology !== true || statedClasses.has(t.ThingId) || needed.has(t.ThingId)) { t.IsCarried = true; return true; }
+      gone.classes.add(t.ThingId);
+      return false;
+    });
+    // (each rule in the type's own words, where the row still says the town's: under one of the town's headings, lib/taxonomy.mjs Rules)
+    const townGroups = new Set(town.PickGroups.map((g) => g.PickGroupId)), words = new Map(mine.Rules.map((r) => [r.RuleId, r]));
+    if (Array.isArray(rows.Rules)) rows.Rules = rows.Rules.map((r) => (words.has(r.RuleId) && townGroups.has(r.PickGroup) ? { ...r, ...words.get(r.RuleId) } : r));
+    for (const p of rows.Properties) if (p.PropertyKind === 'type' && townGroups.has(p.PickGroup)) p.PickGroup = null;
+    if (!gone.kinds.size && !gone.classes.size) return rows;
+    if (Array.isArray(rows.ClassDefinitions)) rows.ClassDefinitions = rows.ClassDefinitions.filter((d) => d.IsCarried === true || !theirs.definitions.has(d.ClassDefinitionId));
+    const definitionsGone = new Set([...theirs.definitions].filter((id) => !(rows.ClassDefinitions ?? []).some((d) => d.ClassDefinitionId === id)));
+    if (Array.isArray(rows.PropertyAxioms)) rows.PropertyAxioms = rows.PropertyAxioms.filter((a) => {
+      if (a.IsCarried === true || !theirs.axioms.has(a.PropertyAxiomId)) return true;
+      if ([a.Property, a.First, a.Second].some((id) => id != null && gone.kinds.has(id)) || [a.Through, a.From].some((id) => id != null && (gone.classes.has(id) || definitionsGone.has(id)))) return false;
+      a.IsCarried = true;
+      return true;
+    });
+    if (Array.isArray(rows.VocabularyLinks)) rows.VocabularyLinks = rows.VocabularyLinks.filter((l) => !theirs.links.has(l.VocabularyLinkId) || !((l.Thing != null && gone.classes.has(l.Thing)) || (l.Property != null && gone.kinds.has(l.Property))));
+    if (Array.isArray(rows.Statements)) rows.Statements = rows.Statements.filter((s) => !gone.kinds.has(s.Property) && !(s.Property === typeKind && (gone.classes.has(s.ObjectThing) || definitionsGone.has(s.ObjectThing))));
+    return rows;
+  },
+});
+
+// A ride's limits are read from the boards in force (2027-01-01: a fair filled by hand said 0 cm with no board in force, and counted a board that ended before it
+// began below nothing). The four formulas took every board that had ended off the total, begun or not. A world that holds one of them as it was worded before (the
+// Fair's terms, taken in or started with) has it as it is now; one a person worded otherwise is theirs.
+const FROM = '{{hasBoard.inForceFrom}} <= NOW()', UNTIL = '{{hasBoard.inForceUntil}} <= NOW()', CHECK_FROM = '{{hasRideBoard.inForceFrom}} <= {{checkDoneAt}}', CHECK_UNTIL = '{{hasRideBoard.inForceUntil}} <= {{checkDoneAt}}';
+const less = (sum, from, ended) => `${sum}, ${from}) - ${sum}, ${ended})`;
+const orNone = (sum) => `=IF(${sum} > 0, ${sum}, BLANK())`;
+const MIN_FROM = `{{hasBoard.minHeight}} >= 0, ${FROM}`, MIN = 'SUM({{hasBoard.minHeight}}', MAX = 'SUM({{hasBoard.maxHeight}}', RIDE_MIN = 'SUM({{hasRideBoard.minHeight}}', RIDE_MAX = 'SUM({{hasRideBoard.maxHeight}}';
+export const BOARD_FORMULAS = {          // [as it was, as it is]
+  minHeightNow: [`=${less(MIN, FROM, UNTIL)}`, `=IF(${less('COUNT({{hasBoard}}', MIN_FROM, `${MIN_FROM}, ${UNTIL}`)} > 0, ${less(MIN, MIN_FROM, `${MIN_FROM}, ${UNTIL}`)}, BLANK())`],
+  maxHeightNow: [orNone(less(MAX, FROM, UNTIL)), orNone(less(MAX, FROM, `${FROM}, ${UNTIL}`))],
+  rideMinCm: [`=${less(RIDE_MIN, CHECK_FROM, CHECK_UNTIL)}`, `=${less(RIDE_MIN, CHECK_FROM, `${CHECK_FROM}, ${CHECK_UNTIL}`)}`],
+  rideMaxLimit: [`=${less(RIDE_MAX, CHECK_FROM, CHECK_UNTIL)}`, `=${less(RIDE_MAX, CHECK_FROM, `${CHECK_FROM}, ${CHECK_UNTIL}`)}`],
+};
+const boardFormula = (id, formula) => (formula && BOARD_FORMULAS[id]?.[0] === formula ? BOARD_FORMULAS[id][1] : formula);
+UPGRADES.push({
+  since: '2027-01-01',
+  what: "a ride's limits are worked out from the boards that have begun and not ended: one that ended before it began counts for nothing, and with no minimum in force there is none (it was 0)",
+  apply(rows) { for (const p of rows.Properties ?? []) if (p.ValueFormula) p.ValueFormula = boardFormula(p.PropertyId, p.ValueFormula); return rows; },
+  file(file) { return (file.properties ?? []).some((p) => boardFormula(p.id, p.formula) !== p.formula) ? { ...file, properties: file.properties.map((p) => (p.formula ? { ...p, formula: boardFormula(p.id, p.formula) } : p)) } : file; },
+});
+
+// A child too short for a ride rides it with a parent in line beside them, whether or not the ride has a number on the fair's map (2027-01-01). "The same ride" was two
+// equal numbers, and a ride put up by hand has none: blank equals nothing, and a child with their parent right ahead of them was turned away. A ride with no number is
+// known by what its turns say of it: how long its check, its ride and its way out take, and its minimum at their checks. Worded before, these two are as they are now.
+const WITH = '{{parentHasTurn', THE_SAME = (id) => `${WITH}.${id}}} = {{${id}}}`, BESIDE = `${WITH}.checkDoneAt}} >= {{reachesFrontAt}}, ${WITH}.reachesFrontAt}} <= {{checkDoneAt}}`;
+const BY_NUMBER = `COUNT(${WITH}}}, ${THE_SAME('turnRideNumber')}, ${BESIDE})`;
+export const PARENT_FORMULAS = {          // [as it was, as it is]
+  turnRideNumber: ['={{isTurnOn.rideNumber}}', '=SUM({{isTurnOn.rideNumber}})'],
+  ridesWithAParent: [`=${BY_NUMBER} > 0`, `=IF({{turnRideNumber}} = 0, COUNT(${WITH}}}, ${['turnRideNumber', 'checkSeconds', 'turnRideSeconds', 'turnExitSeconds', 'rideMinCm'].map(THE_SAME).join(', ')}, ${BESIDE}), ${BY_NUMBER}) > 0`],
+};
+const parentFormula = (id, formula) => (formula && PARENT_FORMULAS[id]?.[0] === formula ? PARENT_FORMULAS[id][1] : formula);
+UPGRADES.push({
+  since: '2027-01-01',
+  what: "a turn's rider rides with a parent on a ride with no number on the fair's map too: such a ride is known by its timings and its minimum",
+  apply(rows) { for (const p of rows.Properties ?? []) if (p.ValueFormula) p.ValueFormula = parentFormula(p.PropertyId, p.ValueFormula); return rows; },
+  file(file) { return (file.properties ?? []).some((p) => parentFormula(p.id, p.formula) !== p.formula) ? { ...file, properties: file.properties.map((p) => (p.formula ? { ...p, formula: parentFormula(p.id, p.formula) } : p)) } : file; },
 });
 
 export function upgraded(rows) {

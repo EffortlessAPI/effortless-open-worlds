@@ -7,8 +7,17 @@
   let fromServer = '';                 // the Turtle as last read
   let tab = 'owl';
   const owl = window.CodeView.edit($('owl-text'), 'turtle'), shacl = window.CodeView.read($('shacl-text'), 'turtle');
-  // Whoever the world's graph picked: the line of the text that is about them.
-  window.erbReveal = ({ id, label }) => (tab === 'owl' ? owl : shacl).reveal(id ? [id, label] : null);
+  // What the world's graph has picked (somebody or a class: erb-select; the class or the kind of fact of a line: erb-term), and what the pointer is on there, for as long as it is: the
+  // block of the text that is about it. While a text is typed and not applied, pointing moves nothing under the writer.
+  let picked = null, line = null, point = null;
+  const reveal = () => { const at = point ?? line ?? picked; (tab === 'owl' ? owl : shacl).reveal(at ? [at.id, at.label] : null); };
+  window.erbReveal = ({ id, label }) => { picked = id ? { id, label } : null; line = null; reveal(); };
+  window.addEventListener('message', (e) => {
+    if (e.origin !== location.origin || e.data?.type !== 'erb-term') return;
+    const was = JSON.stringify(line), is = JSON.stringify(e.data.pick);
+    line = e.data.pick; point = edited() ? null : e.data.point;
+    if (!edited() || (line && was !== is)) reveal();
+  });
   const edited = () => $('owl-text').value !== fromServer;
   const H = window.RulebookAdmin.header({
     el: $('app-header'), step: 0, form: 'ontology',
@@ -65,5 +74,8 @@
     await H.ready;
     for (const el of document.querySelectorAll('[data-text]')) el.textContent = H.T(el.dataset.text);
     await load();
+    // (opened on a thing: the address of the view names it, as a tab followed with somebody picked does)
+    const thing = new URLSearchParams(location.search).get('thing');
+    if (thing && !picked) { picked = { id: thing, label: null }; reveal(); }
   })().catch((e) => { console.error(e); H.say(e.message, true); });
 })();

@@ -22,18 +22,22 @@
   <p id="note" class="note" role="status" hidden></p>
   <p id="message" role="status"></p>
   <!-- The Fair's two faces: the picture, and the board (board.js: every number the world works out, as tables). ?face=board opens on the board. -->
-  <div id="faces" class="faces" role="tablist"><button type="button" data-face="picture" role="tab"></button><button type="button" data-face="board" role="tab"></button></div>
+  <!-- The page's own controls are one row over the picture, a second line of it where the page is narrow: the faces, what the picture does not draw, and the three counts. -->
+  <div class="tools">
+    <div id="faces" class="faces" role="tablist"><button type="button" data-face="picture" role="tab"></button><button type="button" data-face="board" role="tab"></button></div>
+    <!-- What the world holds that the Fair has no drawing for: its individuals (a face and a name each, opening their card) and its kinds of fact. -->
+    <div class="not-drawn-here"><aside id="carried" class="unknowns fair-carried" data-placed aria-label="Not drawn here" hidden><div id="carried-things"></div><div id="carried-kinds"></div></aside></div>
+    <div id="world-facts" class="world-facts" hidden></div>
+  </div>
 </header>
 <main>
   <div class="scene">
     <button type="button" id="unzoom" class="unzoom" hidden>← Back to the fair</button>
-    <!-- What the world holds that the Fair has no drawing for: its individuals (a face and a name each, opening their card) and its kinds of fact. -->
-    <aside id="carried" class="unknowns fair-carried" aria-label="Not drawn here" hidden><div id="carried-things"></div><div id="carried-kinds"></div></aside>
     <svg id="fair" role="img" aria-label="The fair: its rides and the people on them, its stands and their lines, and the green" preserveAspectRatio="xMidYMid meet"></svg>
   </div>
   <div id="board" class="board" hidden></div>
   <!-- What each person has ridden (hasRidden): concluded by the world when a turn is through the exit. -->
-  <p id="ridden" class="ridden" hidden></p>
+  <p id="ridden" class="ridden" data-under hidden></p>
 </main>
 <!-- The explainer of the world's tables: the i after a value the Dashboard shows opens its rule and the values it came from, down to what was stated. -->
 <script src="/world-tables/explainer/rulebook-explainer-dag/embedded-graph.js"></script>
@@ -41,5 +45,6 @@
 <script src="/world-tables/explainer/rulebook-explainer-dag/routing.js"></script>
 <script src="/world-tables/explainer/rulebook-explainer-dag/explainer-dag.js"></script>
 <script type="module" src="fair.js"></script>
+<script type="module" src="/view-terms.js"></script>
 </body>
 </html>

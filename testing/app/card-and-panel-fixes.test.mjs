@@ -20,12 +20,11 @@ test('a card offers "has age" only while it is ticked; a ring at the top of the 
     await graph.reload();
     await new Promise((r) => setTimeout(r, 1200));
     await graph.until(`document.getElementById('join-open') && !document.getElementById('join-open').hidden`, 'the plus');
-    for (const who of ['Martin', 'Donny']) {
-      await graph.run(`document.getElementById('join-open').click()`);
-      await graph.until(`document.querySelector('[data-plus-join="${who}"]')`, `${who} in the plus`);
-      await graph.run(`document.querySelector('[data-plus-join="${who}"]').click()`);
-      await graph.until(`document.querySelector('#graph [data-node="${who}"]')`, `${who} on the graph`);
-    }
+    // (Martin and Donny join wearing their portraits, said as the change it is: the + offers only the pictures worn in the world since 2027-01-01, and how
+    // the + adds somebody is add-a-thing.test.mjs's to hold)
+    await app.api('POST', '/api/world/edit', { ops: ['Martin', 'Donny'].map((who) => ({ op: 'join', label: who, portrait: who })) });
+    await graph.reload();
+    await graph.until(`document.querySelector('#graph [data-node="Martin"]') && document.querySelector('#graph [data-node="Donny"]')`, 'Martin and Donny on the graph');
     // 3. the ring's top is the ring, not the caption over it
     const hit = await graph.run(`(() => { const r = document.querySelector('#graph [data-node="Martin"] .ring').getBoundingClientRect();
       const el = document.elementFromPoint(r.left + r.width / 2, r.top + 2); return !!(el && el.closest('.ring')); })()`);
@@ -51,6 +50,7 @@ test('the World panel\'s header does not cover what is scrolled to the top of it
     // a saved version puts a message in the header; it is that message that covered the row scrolled under it
     await page.run(`(() => { const n = document.getElementById('world-save-name'); n.value = 'a name'; n.dispatchEvent(new Event('input')); document.getElementById('world-save').click(); })()`);
     await page.until(`(document.getElementById('message')?.textContent || '').trim().length > 0`, 'the message after Save');
+    await page.run(`document.querySelector('#world-pop [data-sec-tab="rules"]').click()`);          // (the picks are a tab of the panel since 2026-12-31)
     const hits = await page.run(`(() => [...document.querySelectorAll('#world-pop [data-rule], #world-pop [data-define]')].slice(0, 6).map((el) => { const li = el.closest('li') || el;
       li.scrollIntoView({ block: 'start' }); const r = li.getBoundingClientRect(); const hit = document.elementFromPoint(r.left + 6, r.top + r.height / 2); return !!hit && li.contains(hit); }))()`);
     assert.ok(hits.length > 0 && hits.every(Boolean), `each pick scrolled to the top is what a click lands on (${hits})`);

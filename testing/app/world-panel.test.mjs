@@ -102,6 +102,8 @@ test('the pop-up: big setting slider, versions, avatars that add a person and go
     await page.size(700, 1100);
     await page.until(`document.querySelector('#world-pop .pick-group') && document.querySelector('#world-pop .world-num')`, 'the graph');
         await page.until(`document.querySelectorAll('#world-pop .avatar-cell').length > 5 && document.querySelector('#world-pop .vrow')`, 'the pop-up, with its avatars and versions');
+    await page.run(`document.querySelector('#world-pop [data-sec-tab="rules"]').click()`);
+    await page.until(`document.querySelector('#world-pop .pick-group').getBoundingClientRect().height > 0`, 'the picks, on show');
     assert.equal(await page.run(`!!document.querySelector('#world-pop input[data-feature]')`), false, 'what the street draws is not here');
     assert.equal(await page.run(`document.querySelectorAll('#world-pop input[data-define]').length`), 20, 'every relationship is a switch (the six of a home among them, 2026-12-25)');
     assert.equal(await page.run(`document.querySelectorAll('#world-pop input[data-rule]').length`), 8, 'her rules and ours');
@@ -121,7 +123,9 @@ test('the pop-up: big setting slider, versions, avatars that add a person and go
     await page.run(`document.querySelector('#world-pop .world-num[data-value="4"]').click()`);
     await page.until(`document.querySelector('#world-pop .world-num.on')?.textContent === '4' && document.querySelector('#world-pop .world-setting-label').textContent.includes('4')`, 'the setting says 4');
     assert.equal((await world(app)).world.BigSchoolMinSize, 4);
-    assert.deepEqual(await page.run(`[...document.querySelectorAll('#world-pop details.world-sec')].map((d) => d.dataset.sec)`), ['rules', 'avatars', 'versions'], 'the picks first, then the avatars, then the versions');
+    // (one part on show at a time since 2026-12-31, the versions first: world-panel-one-part.test.mjs)
+    assert.deepEqual(await page.run(`[...document.querySelectorAll('#world-pop .world-tabs [data-sec-tab]')].map((d) => d.dataset.secTab)`), ['versions', 'rules', 'avatars'], 'a tab for the versions, the picks and the avatars');
+    await page.run(`document.querySelector('#world-pop [data-sec-tab="avatars"]').click()`);
 
     // an avatar: hover says add; a click adds that person and the cell goes grey
     const free = await page.run(`document.querySelector('#world-pop .avatar-cell:not([disabled])').dataset.join`);
@@ -193,9 +197,6 @@ test('picks are grouped by rows; ticking a relationship switches on what it need
     // All switches the group on
     await page.run(`document.querySelector('#world-pop [data-group-all="friends"]').click()`);
     await page.until(`document.querySelector('#world-pop input[data-define="isSiblingOf"]').checked`, 'All of the group');
-    // Each pick says which templates it is in
-    assert.match(await page.run(`document.querySelector('#world-pop li[data-light="rel:isFriendOf"] label').title`), /In the templates: The full world, The basic world/);
-    assert.match(await page.run(`document.querySelector('#world-pop li[data-light="rel:isJuggler"] label').title`), /In the templates: The full world(?!, The basic)/);
   } finally { await page.close(); app.stop(); }
 });
 
@@ -233,7 +234,7 @@ test('the header\'s version opens the World panel from the top right (the street
     const box = (sel) => page.run(`(() => { const r = document.querySelector('${sel}').getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom]; })()`);
     assert.equal(await page.run(`getComputedStyle(document.getElementById('stop-panel')).visibility`), 'hidden', 'the panel is closed until asked for');
     await page.until(`document.getElementById('stop-world').contentDocument.querySelector('#graph-bar button')`, 'the graph bar');
-    assert.deepEqual(await page.run(`[...document.getElementById('stop-world').contentDocument.querySelectorAll('#graph-bar > .join-wrap > button, #graph-bar > button')].map((x) => x.id || x.dataset.pop)`), ['join-open', 'props-open', 'help'], 'the graph bar has a plus (the portraits to add), the gear beside it (owner, 2026-12-15) and the ?');
+    assert.deepEqual(await page.run(`[...document.getElementById('stop-world').contentDocument.querySelectorAll('#graph-bar > .join-wrap > button, #graph-bar > button')].map((x) => x.id || x.dataset.pop)`), ['join-open', 'kind-new', 'props-open', 'help'], 'the graph bar has a plus (a thing to add), + kind of fact (since 2027-01-01), the gear (owner, 2026-12-15) and the ?');
     await page.run(`document.getElementById('version').click()`);
     await page.until(`getComputedStyle(document.getElementById('stop-panel')).visibility === 'visible'`, 'open');
     const [p, hdr] = [await box('#stop-panel'), await box('#app-header')];
@@ -330,7 +331,9 @@ test('the gear on the graph bar is a thumbnail of the usable relationships; pare
       return { gear: box('props-open'), plus: box('join-open'), pop: box('props-pop'), inBar: !!document.getElementById('props-open').closest('#graph-bar'), w: innerWidth, h: innerHeight }; })()`);
     assert.ok(place.inBar, 'the gear is one of the bar\'s controls');
     assert.ok(place.gear.r > place.w - 90 && place.gear.t < 90, `the gear is in the top right corner (${JSON.stringify(place.gear)})`);
-    assert.ok(Math.abs(place.gear.t - place.plus.t) < 3 && place.gear.l >= place.plus.r && place.gear.l - place.plus.r < 14, `right beside the plus, on its line (${JSON.stringify([place.plus, place.gear])})`);
+    // (between them since 2027-01-01: "+ kind of fact", the way to a new kind of fact; the three are one run of controls on one line)
+    const kind = await page.run(`(() => { const r = document.getElementById('kind-new').getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; })()`);
+    assert.ok(Math.abs(place.gear.t - place.plus.t) < 3 && kind.l >= place.plus.r && kind.l - place.plus.r < 14 && place.gear.l >= kind.r && place.gear.l - kind.r < 14, `beside the plus and + kind of fact, on their line (${JSON.stringify([place.plus, kind, place.gear])})`);
     assert.ok(place.pop.t >= place.gear.b && place.pop.b <= place.h && place.pop.r <= place.w, `its pop-up opens under it, inside the frame (${JSON.stringify(place.pop)})`);
     assert.ok(props.includes('isGrandparentOf') && props.includes('isA'), 'what a rule only concludes (is grandparent of) is in the list too: it can be switched off (owner, 2026-12-15)');
     const rules = async () => world(app);

@@ -327,12 +327,35 @@ body.owl pre.turtle { max-height: 60vh; overflow: auto; font-size: 0.8rem; backg
 .moment-pick { display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--snow); color: var(--ink); cursor: pointer; }
 .moment-pick:hover, .moment-pick:focus-visible { border-color: var(--ink); }
 .moment-pick svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
-.moment-pick-wrap .moment-picker { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+/* The chooser lies over the calendar, unseen, its own indicator stretched across it, so a person's press lands on the chooser and the browser opens it. A
+   button that asks for it (showPicker) is refused in a frame of another site, which is where a published world is shown. */
+.moment-pick-wrap:hover .moment-pick { border-color: var(--ink); }
+.moment-pick-wrap .moment-picker { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer; }
+.moment-pick-wrap .moment-picker::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer; }
 .as-time { flex: 1 0 100%; text-align: right; margin-top: -1px; color: #5b6b7d; font-weight: 700; font-size: 12px; white-space: nowrap; }      /* a stated moment, as a person reads it, under its box (graph.js): the box keeps its whole width */
 .seg span { display: block; padding: 3px 9px; font-size: 0.76rem; font-weight: 600; color: var(--quiet); }
 .seg input:checked + span { background: var(--ink); color: var(--panel); }
 .seg input:focus-visible + span { outline: 2px solid var(--fx, var(--ink)); outline-offset: -2px; }
 .person-more .chips .leave { margin-left: auto; }
+/* The pencil of a class on its chip and of a kind of fact at the end of its line (graph.js classPen, kindPen): it lies over the end, so a card is no taller and no wider for it, and shows
+   while the chip or the line is pointed at or it is reached with the keyboard; on a touch screen it is always there. */
+.person .chip, .person .facts li { position: relative; }
+.person .pen { position: absolute; display: grid; place-items: center; width: 18px; height: 18px; padding: 0; border: 1.5px solid #fff; border-radius: 50%; background: #17635a; cursor: pointer; opacity: 0; transition: opacity .12s; }
+.person .pen svg { width: 11px; height: 11px; fill: #fff; }
+.person .chip .pen { top: -9px; right: -5px; z-index: 1; } .person .facts .pen { top: 1px; right: 0; }
+.person .chip:hover .pen, .person .facts li:hover > .pen, .person .pen:focus-visible { opacity: 1; }
+@media (hover: none) { .person .pen { opacity: 1; } }
+/* A card's Details, its last part when open: what the world holds of this one in three columns, and what the OWL file says of it. */
+.person-more .chips .card-details[open] { order: 1; }
+.person-more .chips .kind-new { padding: 2px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); font-size: 0.78rem; font-weight: 600; line-height: 22px; }
+.person .triples { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+.person .triples td { padding: 2px 8px 2px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent); vertical-align: baseline; overflow-wrap: anywhere; }
+.person .triples button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; } .person .triples button:hover { text-decoration: underline; }
+.person .triples a.to-card { color: inherit; }
+.person .triples .concluded td { color: var(--fx); } .person .triples small { margin-left: 6px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; }
+.person .owl-head { display: flex; align-items: center; gap: 10px; margin: 9px 0 4px; font-size: 0.78rem; } .person .owl-head h5 { flex: 1; margin: 0; font: inherit; font-weight: 600; color: var(--quiet); }
+.person .owl-head button { padding: 1px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--ink); font: inherit; cursor: pointer; } .person .owl-head a { color: #17635a; font-weight: 600; text-underline-offset: 3px; }
+.person .turtle-of { max-height: 220px; margin: 0; padding: 8px 10px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--snow); font: 11.5px/1.45 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
 
 /* What is stated: a small trash can after each line takes the fact back (graph.js said; the street's list has the same one, WorldTools.TRASH). It shows while
    the line is pointed at, and always on a touch screen. */
@@ -345,6 +368,8 @@ body.owl pre.turtle { max-height: 60vh; overflow: auto; font-size: 0.8rem; backg
 
 /* A line of links on a card ends with a small + (graph.js linkPlus; its looks and its popup are fact-pop.js). */
 .person .facts .fact-plus { margin-left: 4px; }
+/* What the view a card stands beside can draw: a + on the State a fact line opens the popup that picks among them (terms-pick.js). */
+.person-more > summary .vt-open { float: right; width: 20px; height: 20px; padding: 0; border: 1px dashed var(--line, #c9d3dc); border-radius: 50%; background: #fff; color: var(--quiet); font: 700 13px/1 inherit; cursor: pointer; }
 .kinds-more > summary { cursor: pointer; list-style: none; font-size: 0.8rem; color: var(--quiet); }
 .kinds-more > summary::-webkit-details-marker { display: none; }
 .kinds-more > summary::before { content: "+ "; }

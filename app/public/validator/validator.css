@@ -225,6 +225,12 @@ body[data-lit] [data-line][data-by], body[data-lit] .door { transition: opacity 
 body[data-lit="stated"] [data-line]:not([data-by="stated"]), body[data-lit="hermit"] [data-line]:not([data-by="hermit"]), body[data-lit="engines"] [data-line]:not([data-by="engines"]),
 body[data-lit="hermit-only"] [data-line]:not([data-by="hermit-only"]), body[data-lit="difference"] [data-line]:not([data-by="difference"]), body[data-lit="nobody"] [data-line]:not([data-by="nobody"]) { opacity: .22; }
 
+/* ---- a laptop's width: what was said lies under the count, side by side (beside it, each was a column of two words a line, and the count stood in the middle of an empty page) */
+@media (min-width: 1181px) and (max-width: 1700px) {
+  #verdict { grid-template-columns: auto minmax(0, 1fr); gap: 8px 22px; padding: 12px 22px; }
+  #says { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4px 26px; padding: 8px 0 0; border-left: 0; border-top: 1px solid var(--line); font-size: 13px; }
+  #says li.quiet { grid-column: 1 / -1; font-size: 12px; }
+}
 /* ---- narrower: the doors under the middle, no threads; a phone: one column */
 @media (max-width: 1180px) {
   #lede { display: none; }

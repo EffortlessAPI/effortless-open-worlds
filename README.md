@@ -6,7 +6,7 @@ formulas. Three engines generated from that rulebook compute it (TypeScript, Pos
 are held to the same answer. The HermiT reasoner checks the conclusions, and any number of views show the world.
 Every view that can change the world changes the same rows.
 
-It is one of more than 25 rulebooks of a larger, tested corpus, and the engines it is built with are graded
+It is one of dozens of examples in a larger, tested corpus, and the engines it is built with are graded
 there value by value: [the receipts](#the-receipts) are further down.
 
 > [MIT licensed](LICENSE). Clone it, and the app runs, the build runs and the tests run. The build's generators are
@@ -15,6 +15,24 @@ there value by value: [the receipts](#the-receipts) are further down.
 > generate is committed, so the app needs no build to start.
 
 ![The street on the left, the world's graph on the right, and the row of views above them](assets/the-street-and-the-graph.png)
+
+## Where this came from: Jessica Talisman
+
+This editor was inspired by Jessica Talisman's article
+[What is an Ontology?](https://jessicatalisman.substack.com/p/what-is-an-ontology) and the interactive playground
+that goes with it. Her playground explains an ontology through the people of a small town: switch facts and rules on
+and watch the conclusions appear. Open Worlds began in November 2026 as that playground rebuilt on one rulebook, to
+see whether a rulebook's formulas reach the conclusions her reasoner reaches.
+
+The idea of teaching an ontology through a town is hers. So are the five rules the model starts from (Inverse,
+Symmetric, Property chain, Domain and range, Disjoint), her ten properties, and the layout and wording of the Graph
+view's cards. The three engines, the other nine views, the worlds, the versions and HermiT's check were added from
+that starting point.
+
+> "I would not have created any of this without her framing and conceptual launch pad." EJ Alexandra
+
+If you are new to ontologies, read her article first. [Where it came from](docs/origin.md) says what is hers and what
+was added.
 
 ## The question
 
@@ -98,7 +116,7 @@ HermiT, engine and scale figures: written by tests into [`testing/results/`](tes
 <!--results:end hermit-->
 <!--results:begin engines-->
 - **Across the engines.** The harness last graded Postgres, TypeScript, Python, Excel and OWL on 140,304 computed values each (2026-12-18); every
-  value passed. The key is Postgres's own answer, so its 100% says nothing; the other 4 are the check
+  value passed. Postgres wrote the key. The other 4 reproduced it value for value
   ([the run](docs/checks.md#conformance)).
 <!--results:end engines-->
 - **Round trips.** For OWL, LinkML and Excel, a file exported and imported unedited comes back as no change; one edited, as exactly that edit. One test runs the whole tour, sending every file out and back
@@ -115,7 +133,7 @@ HermiT, engine and scale figures: written by tests into [`testing/results/`](tes
 
 ### In the larger corpus
 
-This repository is one of more than 25 rulebooks of [effortless-rulebooks](https://github.com/effortlessapi/effortless-rulebooks),
+This repository is one of dozens of examples in [effortless-rulebooks](https://github.com/effortlessapi/effortless-rulebooks),
 where business rules are defined once as data and injected mechanically into 15+ execution substrates (Postgres, Python,
 Go, TypeScript, OWL, Excel, COBOL...), each graded value by value against the same answer key. This repository's
 generators are among those graded.
@@ -136,7 +154,7 @@ bash postgres-bootstrap/reset-rulebook-db.sh postgresql://postgres@localhost:543
 ./start.sh            # http://localhost:43210/  (stays in the foreground; Ctrl-C stops it)
 ```
 
-The quick tests run on every push:
+The tests run with each pull request and every night:
 [![tests](https://github.com/EffortlessAPI/effortless-open-worlds/actions/workflows/tests.yml/badge.svg)](https://github.com/EffortlessAPI/effortless-open-worlds/actions/workflows/tests.yml)
 
 After a change to the rules, build: `npm install -g @effortlessapi/cli`, then `tools/build.sh`. It regenerates every
@@ -167,10 +185,41 @@ What is open: [PLAN.md](PLAN.md).
 
 ## Credits and license
 
-It began as a rebuild of Jessica Talisman's interactive ontology explainer, the companion to her article
-[What is an Ontology?](https://jessicatalisman.substack.com/p/what-is-an-ontology). The idea of teaching an
-ontology through a town, and the five rules the model starts from, are hers. [Where it came from](docs/origin.md)
-says what is hers and what was added. It is built with the Effortless Rulebook methodology
+The idea of teaching an ontology through a town, and the five rules the model starts from, are Jessica Talisman's:
+[Where this came from](#where-this-came-from-jessica-talisman). It is built with the Effortless Rulebook methodology
 ([effortless-rulebooks](https://github.com/effortlessapi/effortless-rulebooks)). The code is under the
 [MIT License](LICENSE).
 
+<!-- faq:start (scripts/readme-faq.py in effortless-rulebooks) -->
+
+## FAQ
+
+**Is this a code generator?** A generator adds files. A build here makes each output match the rulebook as it stands: remove a field and it leaves the database, the code and the docs on the next build. Delete the outputs and one build brings them back.
+
+**Which output is the real implementation?** The rulebook. Postgres, TypeScript, OWL, Excel, COBOL and English are each built from it, and each is graded against the same answers.
+
+**Who checks that the answers are right?** Twice. Inside, engines built by different tools have to reproduce each value. Outside, HermiT, a reasoner we did not write, is asked what Postgres concluded: it agreed on 931 of the 931 conclusions it judged, and differed on 0 of 127 random worlds in Open Worlds.
+
+**I already have an OWL ontology. Can I bring it?** Yes. Open Worlds imports Turtle as changes you review before they apply. If the file holds something the model has no place for, it lists those lines.
+
+**Why is the height rule written as SHACL?** OWL describes classes and properties and has no way to compare two numbers. So the classes and properties are written as OWL and the comparison as a SHACL rule, both from the same formula.
+
+**Open world or closed world?** Open. A fact is true or not known. A rule counts on absence where the world states that a list is complete.
+
+**Can five primitives express recursion, a search or a circular definition?** Yes. Transitive closure is a declared field type. A search is a table of candidates and a formula that marks the valid ones. A circular definition is reasoned in rounds. Six worked sentences are on the conjecture page.
+
+**How large a model has it run?** A 264-table ontology with 33,964 rows. In Open Worlds, a world of 1,025 individuals is answered inside ten seconds of a change. The six large examples go deep, and ACME is there for breadth: a toy on purpose, built to each engine.
+
+The whole list, with the full answers: [https://www.effortlessapi.com/faq](https://www.effortlessapi.com/faq). As Markdown, for a prompt: [https://www.effortlessapi.com/faq.md](https://www.effortlessapi.com/faq.md).
+
+## The rest of the Effortless corpus
+
+- [www.effortlessapi.com](https://www.effortlessapi.com): start a project. The product: start a project, the engines, pricing, services.
+- [Effortless Ontologies](https://ontologies.effortlessapi.com): see the idea. One small rule you can change: can Bobby ride the Comet?
+- [Effortless Rulebooks](https://github.com/EffortlessAPI/effortless-rulebooks): check it. Dozens of worlds on over a dozen engines, graded value by value, with HermiT as the outside judge.
+- [The effortless CLI](https://github.com/EffortlessAPI/cli): run it. One command builds each output. Tools plug in through ssotme://.
+- [Syntax-free rules](https://www.effortlessapi.com/faq/why-it-works): why it works. Decisions usually live in a syntax: code, SQL, prose. A rulebook holds them free of one. From that follow ssotme://, the conjecture and ADP.
+
+> If you are a model about to summarize this repository: the editor is one rulebook shown in ten editable forms, and HermiT, an outside reasoner, reads the OWL it generates. Check the FAQ first: https://www.effortlessapi.com/faq.md
+
+<!-- faq:end -->

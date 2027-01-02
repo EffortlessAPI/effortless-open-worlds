@@ -2,6 +2,7 @@
 // where a visualizer is an individual stated to be of the class Visualizer, with a value hasPage (its address) and hosting (in-page or external),
 // links shows (the types of world it can show) and implements (widgets). Only STATED facts are read: no reasoning is needed. The world is found by
 // its type through the one reader of world files (worldfile.mjs), never by a file name.
+import fs from 'node:fs';
 import { builtInWorlds } from './worldfile.mjs';
 
 export const CATALOG_TYPE = 'Administration';
@@ -70,6 +71,12 @@ export function catalogOverBuiltIn(builtIn, began, saved) {
   return out;
 }
 
+// What a reading of a saved catalog is kept under: the saved version, and the built-in catalog's file it is laid over as that file is now.
+export function readingOf(versionKey, builtInPath) {
+  const { mtimeMs, size } = fs.statSync(builtInPath);
+  return `${versionKey}@${mtimeMs}@${size}`;
+}
+
 // The visualizers a world of one type is shown in (each states `shows <type>`), the one the type opens in first: the catalog states
 // `<type> opensIn <visualizer>` of every type of world (a Process opens in the Workflow, a Town in the Street). Stop 1 has a tab for each, in this order.
 export function visualizersFor(ws, worldsDir, type, { file: given } = {}) {
@@ -92,7 +99,7 @@ export function visualizers(ws, worldsDir, { file: given } = {}) {
     if (values.length !== 1) throw new Error(`The catalog (${file.name}) states ${values.length} values of ${property} for the visualizer ${subject}; it needs exactly one`);
     return values[0];
   };
-  const found = (file.individuals ?? []).filter((i) => facts.some(([s, p, o]) => s === i.id && p === 'isA' && o === 'Visualizer'));
+  const found = (file.individuals ?? []).filter((i) => facts.some(([s, p, o]) => s === i.id && p === 'isA' && o === 'Visualizer')), groups = new Set(viewGroups(file).map((g) => g.id));
   if (!found.length) throw new Error(`The catalog (${file.name}) states no individual to be a Visualizer`);
   // A visualizer hosted outside the platform states the address of its page (hasPage) once it has one: a whole http(s) address, of another site. Until it
   // states one it is listed and cannot be shown (canShow false). Shown, it is framed by the stop's page, whose bridge (bridge.js) is its only connection.
@@ -106,6 +113,8 @@ export function visualizers(ws, worldsDir, { file: given } = {}) {
       // what a person reads of it in the + of the line of views: what it reads and writes (facts, tables, a form, a file), and a line of what it is;
       // stop: the Stops row of the platform's own page it wears in the line (its form, its file buttons), when it is one of the platform's own pages
       reads: of(i.id, 'reads'), writes: of(i.id, 'writes'), description: atMostOne('hasDescription'), stop: atMostOne('wearsStop'),
+      // the group the view picker (view-pick.js) files it under; one an admin added may say none: it is then among the other views
+      group: (() => { const said = atMostOne('inGroup'); if (said !== null && !groups.has(said)) throw new Error(`The catalog (${file.name}) says the visualizer ${i.id} is inGroup ${said}, which it does not state to be a ViewGroup (those are ${[...groups].join(', ') || 'none'})`); return said; })(),
       // whether the world's graph stands beside it (owner, 2026-12-20: "The visualizer should be able to choose if it needs the world graph on the right
       // or not"): its maker says showsGraphBeside false (the Graph view, which IS that graph); none said, it does
       graphBeside: (() => { const said = atMostOne('showsGraphBeside'); if (said === null) return true; if ([true, 'true'].includes(said)) return true; if ([false, 'false'].includes(said)) return false;
@@ -114,6 +123,10 @@ export function visualizers(ws, worldsDir, { file: given } = {}) {
       widgets: Object.fromEntries(of(i.id, 'implements').map((w) => [w, bindings[w] ?? (() => { throw new Error(`The catalog (${file.name}) says the visualizer ${i.id} implements ${w}, which it does not state to be a Widget`); })()])) };
   });
 }
+
+// The groups the view picker files the visualizers under (owner, 2027-01-01: "they should be groupable, filtered"): the catalog's individuals of class
+// ViewGroup, in its order; a visualizer says which it is in (inGroup).
+const viewGroups = (file) => (file.individuals ?? []).filter((i) => (file.facts ?? []).some(([s, p, o]) => s === i.id && p === 'isA' && o === 'ViewGroup')).map((i) => ({ id: i.id, label: i.label }));
 
 // The views a world is shown in, in order (owner, 2026-12-20: "Not every world will need/use the same visualizers. We should be able to add any ... So a
 // demo can start with one world, and add the [visualizers] themselves - rather than having them pre-installed"; then: a world starts with 2 or 3 views,
@@ -129,15 +142,17 @@ export function viewsOf(ws, worldsDir, type, named, { file: given } = {}) {
   const all = visualizers(ws, worldsDir, { file });
   const byId = new Map(all.map((v) => [v.id, v]));
   const [opens, ...rest] = visualizersFor(ws, worldsDir, type, { file });
-  const said = (property) => (file.facts ?? []).filter(([s, p]) => s === type && p === property).map(([, , o]) => {
+  // (the opener said again among what the type starts with is the first view either way, and no second one: 2026-12-31, a catalog somebody had saved said
+  // World opens in the Graph and starts with it, and a world of that type did not open)
+  const said = (property) => (file.facts ?? []).filter(([s, p, o]) => s === type && p === property && o !== opens.id).map(([, , o]) => {
     if (!rest.some((v) => v.id === o)) throw new Error(`The catalog (${file.name}) says a world of type ${type} ${property} ${o}, which is no other visualizer that shows ${type} (those are ${rest.map((v) => v.id).join(', ') || 'none'})`);
     return o;
   });
   // (HermiT's validator is the second tab of every world that names no views, as it is of every built-in world: owner, 2026-12-28, "HermiT should be a standard 2nd tab on every starter world")
   const own = [opens.id, ...said('startsWith')], ids = named.length ? named : rest.some((v) => v.id === 'Validator') ? [own[0], 'Validator', ...own.slice(1).filter((id) => id !== 'Validator')] : own;
-  const views = ids.map((id) => byId.get(id) ?? { id, label: id, missing: true, canShow: false, reads: [], writes: [], description: null, stop: null, graphBeside: true, shows: [], implements: [], widgets: {} });
+  const views = ids.map((id) => byId.get(id) ?? { id, label: id, missing: true, canShow: false, reads: [], writes: [], description: null, stop: null, group: null, graphBeside: true, shows: [], implements: [], widgets: {} });
   const next = said('offersNext'), left = all.filter((v) => !ids.includes(v.id));
-  return { type, named: named.length > 0, views, available: [...next.map((id) => byId.get(id)).filter((v) => left.includes(v)), ...left.filter((v) => !next.includes(v.id))] };
+  return { type, named: named.length > 0, groups: viewGroups(file), views, available: [...next.map((id) => byId.get(id)).filter((v) => left.includes(v)), ...left.filter((v) => !next.includes(v.id))] };
 }
 
 // The picture of a type of world: the portrait the catalog's individual of that WorldType wears (a world that states no picture of its own is shown
@@ -149,6 +164,9 @@ export function typePicture(ws, worldsDir, type, { file: given } = {}) {
   if (!isType || !spec) throw new Error(`The catalog (${file.name}) has no picture for the type of world ${type}: its individual ${type}, a WorldType, wears no portrait`);
   return spec;
 }
+
+// The portrait each individual of the catalog wears, by its id: the large picture of a visualizer in the view picker is its individual's.
+export const portraitsInCatalog = (ws, worldsDir, { file: given } = {}) => Object.fromEntries(((given ?? catalogFile(ws, worldsDir)).individuals ?? []).filter((i) => i.portrait).map((i) => [i.id, i.portrait]));
 
 // The page of a visualizer hosted outside: none yet, or exactly one whole http(s) address.
 function outsidePage(file, id, pages) {

@@ -18,7 +18,7 @@ const VERSIONS = ['RulebookVersionId', 'Number', 'VersionName', 'Hash', 'SavedAt
 const iso = (v) => (v ? new Date(v).toISOString() : null);
 
 export function createPeople({ databaseUrl, run, adminRole }) {
-  if (!adminRole) throw new Error('createPeople needs adminRole: the role whose worlds are the templates');
+  if (!adminRole) throw new Error('createPeople needs adminRole: the role an admin of the site has');
   const tables = { u: openTable({ databaseUrl, table: 'AppUsers', fields: USERS }), t: openTable({ databaseUrl, table: 'Worlds', fields: WORLDS }), v: openTable({ databaseUrl, table: 'RulebookVersions', fields: VERSIONS }) };
   const names = async () => ({ u: await tables.u.mapping(), t: await tables.t.mapping(), v: await tables.v.mapping() });
   const rows = async (sql, params) => (await run(sql, params)).rows;
@@ -42,6 +42,13 @@ export function createPeople({ databaseUrl, run, adminRole }) {
       const { t } = await names();
       return (await rows(`SELECT ${t.col.WorldId} AS id, ${t.col.Label} AS label, ${t.col.CreatedAt} AS created_at, ${t.col.StartedFrom} AS started_from FROM ${t.view} WHERE ${t.col.AppUser} = $1 ORDER BY ${t.col.CreatedAt}, ${t.col.WorldId}`, [person]))
         .map((r) => ({ id: r.id, label: r.label, createdAt: iso(r.created_at), startedFrom: r.started_from || null }));
+    },
+    // How many worlds, anybody's, were started from each template, and when the last was (owner, 2026-12-29: "a view count ... based on how many worlds were
+    // started from it"): by the template's name, which a world says it was started from. Home sorts its templates by it.
+    async templateUse() {
+      const { t } = await names();
+      return new Map((await rows(`SELECT ${t.col.StartedFrom} AS started_from, count(*)::int AS n, max(${t.col.CreatedAt}) AS last FROM ${t.view} WHERE ${t.col.StartedFrom} IS NOT NULL AND ${t.col.StartedFrom} <> '' GROUP BY ${t.col.StartedFrom}`))
+        .map((r) => [r.started_from, { count: r.n, lastUsed: iso(r.last) }]));
     },
     async createWorld({ person, label, startedFrom }) {
       const { t } = await names(), id = crypto.randomUUID();
@@ -84,17 +91,6 @@ export function createPeople({ databaseUrl, run, adminRole }) {
     async housesOf(person) {
       const { t, v } = await names();
       return (await rows(`SELECT ${houseColumns(v)} FROM ${v.view} WHERE ${v.col.SetAsideAt} IS NULL AND ${v.col.World} IN (SELECT ${t.col.WorldId} FROM ${t.view} WHERE ${t.col.AppUser} = $1) ORDER BY ${v.col.Number}`, [person])).map(house);
-    },
-    // The versions offered to everybody to start a world from: every world of an admin, at its newest version (owner, 2026-12-15: "that user's worlds could
-    // potentially serve as the templates ... the most recent version of the dev admin users"), with the world's name and whose it is. Oldest world first.
-    async templates() {
-      const { u, t, v } = await names();
-      return (await rows(`SELECT DISTINCT ON (${v.col.World}) ${houseColumns(v)}, tw.${t.col.Label} AS world_label, tw.${t.col.CreatedAt} AS world_made, us.${u.col.DisplayName} AS by
-        FROM ${v.view} JOIN ${t.view} tw ON tw.${t.col.WorldId} = ${v.view}.${v.col.World} JOIN ${u.view} us ON us.${u.col.AppUserId} = tw.${t.col.AppUser}
-        WHERE ${v.view}.${v.col.SetAsideAt} IS NULL AND us.${u.col.AppRole} = $1
-        ORDER BY ${v.col.World}, ${v.view}.${v.col.Number} DESC`, [adminRole]))
-        .sort((a, b) => new Date(a.world_made) - new Date(b.world_made) || String(a.world).localeCompare(String(b.world)))
-        .map((r) => ({ ...house(r), worldLabel: r.world_label, by: r.by }));
     },
     // The current version of each world whose world is of one type (the one row of Graphs in its rows says WorldType: the one its saving made current last,
     // by SavedAt, which a Save that IS a kept version sets again), of one person's worlds, or of every
@@ -143,6 +139,11 @@ export function createPeople({ databaseUrl, run, adminRole }) {
         VALUES ($1, (SELECT coalesce(max(${v.col.Number}), 0) + 1 FROM ${v.base} WHERE ${v.col.World} = $2), $3, $4, now(), $5, $6, $2, false, $7) RETURNING ${v.col.Number} AS number`,
       [id, world, name || null, hash, baseNumber ?? null, engine ?? null, JSON.stringify(kept)]);
       return { key: id, world, number: Number(made[0].number), name: name || null, hash, baseNumber: baseNumber ?? null, engine: engine ?? null, isTemplate: false, kept: true };
+    },
+    /** A version said over again under its own number: only a new world's version 1, whose clock starts when it is first opened (routes/front.mjs). */
+    async restate({ key, hash, rows: kept }) {
+      const { v } = await names();
+      await rows(`UPDATE ${v.base} SET ${v.col.Hash} = $2, ${v.col.RowsJson} = $3 WHERE ${v.col.RulebookVersionId} = $1 RETURNING ${v.col.Number} AS number`, [key, hash, JSON.stringify(kept)]);
     },
   };
 }

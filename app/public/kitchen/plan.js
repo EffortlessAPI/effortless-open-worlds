@@ -17,8 +17,12 @@
 //   DeliveryClock the delivery on the world's clock: when a supplier is due (due), whether it has arrived (arrived), how many seconds and minutes past its due
 //                 time the world's clock is (secondsLate: below zero, still to come; minutesLate), and the classes the world works out from them: a supplier
 //                 that is late (late), a dish that is at risk because it depends on one (atRisk), a cook who is worried because they rely on one (worried)
+//   Tables        the tables of the restaurant, as things of the world (owner, 2026-12-31: "let's make tables a formal part of the model"): a table (table)
+//                 of a restaurant (restaurant, hasTable), when it was seated (seatedAt), how many minutes after that the restaurant promises the food
+//                 (serveWithin) and so when the table's food is due (foodDueAt); a dish is for one of them (servedAt, a link, where the Pass's own table is
+//                 a text). The least time a dish can still take (least, of the Pass) is the world's own number: its cooking and the wait for a delivery.
 //
-// Each individual is drawn as ONE thing, the first of: dish, cook, ingredient, supplier. Whatever is none of them is carried: kept in the world as it is,
+// Each individual is drawn as ONE thing, the first of: dish, cook, ingredient, supplier, table, restaurant. Whatever is none of them is carried: kept in the world as it is,
 // listed at the side, never drawn as something it is not. A kind of fact no widget reads is carried too.
 export function kitchenPlan(view, bindings) {
   const term = (widget, role) => {
@@ -37,6 +41,8 @@ export function kitchenPlan(view, bindings) {
     due: term('DeliveryClock', 'due'), arrived: term('DeliveryClock', 'arrived'), secondsLate: term('DeliveryClock', 'secondsLate'), minutesLate: term('DeliveryClock', 'minutesLate'),
     pastDue: term('DeliveryClock', 'pastDue'), window: term('DeliveryClock', 'window'), soon: term('DeliveryClock', 'soon'), departed: term('DeliveryClock', 'departed'), nearDue: term('DeliveryClock', 'nearDue'), hasLeft: term('DeliveryClock', 'hasLeft'), called: term('DeliveryClock', 'called'), late: term('DeliveryClock', 'late'), atRisk: term('DeliveryClock', 'atRisk'), worried: term('DeliveryClock', 'worried'),
     warned: term('DeliveryClock', 'warned'), asked: term('DeliveryClock', 'asked'), nervous: term('DeliveryClock', 'nervous'),
+    tableClass: term('Tables', 'table'), restaurant: term('Tables', 'restaurant'), hasTable: term('Tables', 'hasTable'), seatedAt: term('Tables', 'seatedAt'),
+    serveWithin: term('Tables', 'serveWithin'), foodDueAt: term('Tables', 'foodDueAt'), servedAt: term('Tables', 'servedAt'), least: term('Pass', 'least'),
     served: term('Pass', 'served'), done: term('Pass', 'done'), minutesPast: term('Pass', 'minutesPast'), takes: term('Pass', 'takes'), secondsPast: term('Pass', 'secondsPast'), pastServe: term('Pass', 'pastServe'),
   };
   for (const key of ['individuals', 'isA', 'links', 'values']) if (!Array.isArray(view?.[key])) throw new Error(`The world's answer has no list of ${key}`);
@@ -52,9 +58,12 @@ export function kitchenPlan(view, bindings) {
 
   const number = (property, id) => { const v = valueOf(property, id); return v == null || v === '' || Number.isNaN(Number(v)) ? null : Number(v); };
   const dishIds = claim(T.dish), cookIds = claim(T.cook), ingredientIds = claim(T.ingredient), supplierIds = claim(T.supplier);
+  const tableIds = T.tableClass ? claim(T.tableClass) : [], restaurantIds = T.restaurant ? claim(T.restaurant) : [];
+  // (a dish's table: the table of the world it is for, by its name; where the world has only the text of before, that text)
+  const tableOf = (id) => (T.servedAt ? objects(T.servedAt, id).filter((x) => tableIds.includes(x))[0] ?? null : null);
   const among = (ids) => (x) => ids.includes(x);
   const dishes = dishIds.map((id) => ({ ...face(id), kind: is(id, T.soup) ? 'soup' : is(id, T.main) ? 'main' : is(id, T.dessert) ? 'dessert' : 'dish',
-    table: valueOf(T.table, id), cookedBy: objects(T.cookedBy, id).filter(among(cookIds)), needs: objects(T.needs, id).filter(among(ingredientIds)),
+    table: tableOf(id) ? who.get(tableOf(id)).label ?? tableOf(id) : T.table ? valueOf(T.table, id) : null, tableId: tableOf(id), least: T.least ? number(T.least, id) : null, cookedBy: objects(T.cookedBy, id).filter(among(cookIds)), needs: objects(T.needs, id).filter(among(ingredientIds)),
     dependsOn: objects(T.dependsOn, id).filter(among(supplierIds)), atRisk: !!T.atRisk && is(id, T.atRisk), warned: !!T.warned && is(id, T.warned),
     // (whether the world's clock has something to say of every delivery the dish depends on: each has arrived or has a due time. Where one has neither, nothing
     // says the dish is on track, and a board says "not known" of it. The world has no class for this yet: a new one waits for the kitchen's own namespace.)
@@ -75,6 +84,11 @@ export function kitchenPlan(view, bindings) {
     minutesLate: T.minutesLate ? number(T.minutesLate, id) : null, late: !!T.late && is(id, T.late),
     // (the delivery's state, as the world's classes say it: due soon inside its warning window, past due, arrived, left; the window is the world's own value, in minutes)
     window: T.window ? number(T.window, id) : null, soon: !!T.soon && is(id, T.soon), left: !!T.departed && is(id, T.departed), called: !!T.called && valueOf(T.called, id) === 'true', asked: !!T.asked && valueOf(T.asked, id) === 'true' }));
+
+  // The tables, each with the restaurant it is a table of, when it was seated and when its food is due (the world's own values), and the dishes for it.
+  const tables = tableIds.map((id) => ({ ...face(id), seatedAt: T.seatedAt ? valueOf(T.seatedAt, id) : null, foodDueAt: T.foodDueAt ? valueOf(T.foodDueAt, id) : null,
+    of: restaurantIds.filter((r) => T.hasTable && objects(T.hasTable, r).includes(id)), dishes: dishes.filter((d) => d.tableId === id).map((d) => d.id) }));
+  const restaurants = restaurantIds.map((id) => ({ ...face(id), serveWithin: T.serveWithin ? number(T.serveWithin, id) : null }));
 
   // Where a dish is up on the pass: under the stove of the first cook its ticket names, or at the end of the pass when no drawn cook is named.
   const stoveOf = new Map(dishes.map((d) => [d.id, d.cookedBy[0] ?? null]));
@@ -109,6 +123,6 @@ export function kitchenPlan(view, bindings) {
     const k = kinds.get(f.property) ?? { property: f.property, words: f.words || f.property, count: 0 };
     k.count += 1; kinds.set(f.property, k);
   }
-  return { clock: view.clock ?? null, terms: T, cooks, dishes, ingredients, shelf, suppliers, stoveOf: Object.fromEntries(stoveOf), risks, warns, carried, newcomers, waiting, carriedKinds: [...kinds.values()],
+  return { clock: view.clock ?? null, terms: T, cooks, dishes, tables, restaurants, ingredients, shelf, suppliers, stoveOf: Object.fromEntries(stoveOf), risks, warns, carried, newcomers, waiting, carriedKinds: [...kinds.values()],
     none: !dishes.length && !cooks.length && !ingredients.length && !suppliers.length, drawn: [...taken] };
 }

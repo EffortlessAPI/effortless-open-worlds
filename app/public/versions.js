@@ -161,7 +161,7 @@
       th.innerHTML = `${TAKE_ICON[part]}${esc(T(`versions-col-${part}`))}`;
       th.title = T(`versions-col-${part}-hint`);
     }
-    document.title = T('versions-title');
+    H.title(T('versions-title'));
     window.RulebookAdmin.nameKinds(T, texts);
     await load();
   })().catch((e) => { console.error(e); say(e.message, true); });

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { HERE, SLUG, START_SCRIPT, FRONT, AS_WORLD } from '../core/env.mjs';
-import { ws, engines, explainer, tablesEngine, runningEngine, runOn, engineOf, fill, cliEnv } from '../core/rows.mjs';
+import { ws, engines, explainer, pictureUses, viewUses, tablesEngine, runningEngine, runOn, engineOf, fill, cliEnv } from '../core/rows.mjs';
 import { route, action, takeFiles, layHere, savedAfter, rowsNow, worldNow } from '../core/state.mjs';
 import { fromFront, signIn, idleFor } from './door.mjs';
 
@@ -96,12 +96,14 @@ app.post('/api/world', route(async (req) => {
   // The catalog comes with the world and goes with it: it is taken before the world is laid (laying reads it), and given back when the laying fails, as write() gives back the rows.
   const catalogWas = catalogHanded;
   if (req.body && 'catalog' in req.body) catalogHanded = req.body.catalog ?? null;
+  if (req.body && 'pictureUses' in req.body) pictureUses.handed(req.body.pictureUses);        // (what the whole app used last, lib/uses.mjs)
+  if (req.body && 'viewUses' in req.body) viewUses.handed(req.body.viewUses);
   try { return await layHere(req.body ?? {}, { files: true, engine: engineOf(req) }); } catch (e) { catalogHanded = catalogWas; throw e; }
 }));
 // What was saved in this copy since it was handed its world: each version after 1, with its rows, for the front to keep in the person's own list.
 app.get('/api/world/saved', route(async (req) => {
   if (!fromFront(req)) throw new Error('Only the site that started this copy reads what was saved in it');
-  return savedAfter(Number(req.query.after ?? 1));
+  return { ...await savedAfter(Number(req.query.after ?? 1)), pictureUses: await pictureUses.own(), viewUses: await viewUses.own() };       // (and the pictures and views used here, for the app's own lists)
 }));
 // The world as it is in this copy when it is not all saved: the front parks it when another world is opened in this copy, and lays it back when this one
 // is opened again (owner, 2026-12-15: unsaved changes are kept for later).

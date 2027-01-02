@@ -7,6 +7,7 @@ import { route, write, takeFiles, fileState, saveAll, pendingVersion, keepEditor
 import { editorOf, editorState } from '../core/editors.mjs';
 import { siteAsks, signIn } from './door.mjs';
 import { frontOf } from './front.mjs';
+import { worldSaid } from './views.mjs';
 
 // ------------------------------------------------------------------ admin: every table, every row
 const tableInfo = (t) => ({ name: t.name, description: t.description, key: t.key, keyFrom: KEY_PARTS[t.name] || null, newRow: NEW_ROW[t.name] || {}, rowCount: ws.rows(t.name).length,
@@ -79,6 +80,17 @@ const describe = (change) => {
 };
 const editsView = async () => { const s = await edits.state(ws.baseline); return { undo: describe(s.undo), redo: describe(s.redo), undoCount: s.undoCount, redoCount: s.redoCount }; };
 
+// One step of Undo ('undo') or Redo ('redo'): the one place a change is taken back or done again (the routes below, and the conversation, which takes
+// back the changes the world could not be computed with: routes/discuss.mjs).
+const step = (way) => write(async () => {
+  const undo = way === 'undo', state = await edits.state(ws.baseline), change = undo ? state.undo : state.redo;
+  if (!change) throw new Error(explainer.text(`${way}-nothing`));
+  ws.applyEntries(change.entries, undo);
+  await edits.mark(ws.baseline, change.number, undo);
+  engines.forgetSchema();
+  return change;
+}, { log: false });
+
 export function mount(app) {
 
 app.get('/api/world-admin/tables', route(async (req) => { await takeFiles(engineOf(req)); return { tables: Object.values(ws.tables).map(tableInfo), ...fileState() }; }));
@@ -111,7 +123,9 @@ app.get('/api/frame', route(async (req) => {
   await takeFiles(engineOf(req));
   return { texts: textsOf(ws, HUB),
     engines: await engines.list(), defaultId: engines.defaultId(),
-    tools: explainer.tools(form), editor: editor ? await editorState(editor) : null, ...fileState(), pending: await pendingVersion(),
+    tools: explainer.tools(form), editor: editor ? await editorState(editor) : null, ...fileState(), pending: await pendingVersion(), 
+    // The open world, by its name and its picture. (At the front, somebody whose worlds run in copies has none open here: what is, is an admin's.)
+    world: !FRONT || siteAsks(req) ? await worldSaid() : null,
     // A copy says so, and where the page that shows it lives: its header has no versions of its own to go to, and tells that page of a Save.
     copy: AS_WORLD ? { front: WORLD.front } : siteAsks(req) ? { front: frontOf(req), site: true } : null,
     // Who is signed in, as far as the header needs to know: an admin is offered Administration (POST /api/administration). A copy has nobody signed in.
@@ -120,14 +134,7 @@ app.get('/api/frame', route(async (req) => {
 app.post('/api/world-admin/save', route((req) => write(() => saveAll(req))));
 app.get('/api/edits', route(async () => editsView()));
 for (const [way, undo] of [['undo', true], ['redo', false]]) {
-  app.post(`/api/edits/${way}`, route(() => write(async () => {
-    const state = await edits.state(ws.baseline), change = undo ? state.undo : state.redo;
-    if (!change) throw new Error(explainer.text(`${way}-nothing`));
-    ws.applyEntries(change.entries, undo);
-    await edits.mark(ws.baseline, change.number, undo);
-    engines.forgetSchema();
-    return { ...(await editsView()), what: describe(change), changes: ws.changes() };
-  }, { log: false })));
+  app.post(`/api/edits/${way}`, route(async () => { const change = await step(way); return { ...(await editsView()), what: describe(change), changes: ws.changes() }; }));
 }
 app.post('/api/world-admin/discard', route(() => write(async () => {
   ws.discard();
@@ -137,4 +144,4 @@ app.post('/api/world-admin/discard', route(() => write(async () => {
 
 }
 
-export { rowChange, rowAdd };
+export { rowChange, rowAdd, step as editStep };

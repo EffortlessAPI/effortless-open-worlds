@@ -17605,7 +17605,19 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('compare-item-property', '{name} says something else of itself ({fields})') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('compare-item-axiom', 'An axiom of {name} ({kind})') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('compare-item-axiom-subproperty', '“{name}” counts as “{first}”') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('compare-item-axiom-inverse', '“{name}” is “{first}”, said the other way round') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('compare-item-axiom-chain', '“{first}” and then “{second}” makes “{name}”') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('compare-item-axiom-chain-through', '“{first}” and then “{second}” makes “{name}”, by way of {through}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('compare-item-axiom-disjoint', '“{name}” and “{first}” are never both so') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('compare-item-definition', '{name} is defined differently') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -18019,7 +18031,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('line-add-hint', 'Add a view to this world: every visualizer of the platform''s catalog this world does not show yet') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('line-add-title', 'Views this world does not show yet') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('line-add-title', 'Add a view to this world') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('line-add-none', 'This world shows every visualizer of the catalog.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -18058,6 +18070,18 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('bar-administration-hint', 'The Platform: the platform''s own catalog (which visualizers show which kinds of world, their widgets, the stories and the engines) as a world of its own. What you save there is the catalog every page reads, for everyone.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
+VALUES ('bar-page-title', '{world} · {page}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('bar-world-name', 'The name of this world') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('bar-world-rename', 'Rename this world') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('bar-world-name-blank', 'A world needs a name. This one is still called {name}.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
 VALUES ('administration-admins-only', 'Administration is for administrators.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
@@ -18089,6 +18113,15 @@ VALUES ('stop-discuss-send', 'Send') ON CONFLICT (page_text_id) DO UPDATE SET te
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('stop-discuss-working', 'Changing the world…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-discuss-checking', 'Working out the world with these changes…') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-discuss-looking', 'Reading the world') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('stop-discuss-lost', 'The site was started again while this was being answered, so the answer is lost. What was changed before that is kept: look at the world, then say what is still to do.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('stop-discuss-changed', 'Changed') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -18266,6 +18299,12 @@ VALUES ('world-in-Garages', 'in the garage') ON CONFLICT (page_text_id) DO UPDAT
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('world-in-Pizza', 'in the pizzeria') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('world-in-Railways', 'on the railroad') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('world-in-World', 'in the world') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('worlds-facts', '{stated} facts stated') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -18733,6 +18772,12 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-template-by', 'by {name}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-template-started', 'Started {count} times') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('home-template-started-once', 'Started once') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
 VALUES ('home-world-new-name', '{name} world {number}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
@@ -18988,7 +19033,7 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('clock-title', 'The world''s clock') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('clock-hint', 'What time it is in this world. Its clock runs at its own speed: stop it, speed it up, wind it back or on, or set it. Every value worked out from NOW() follows it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('clock-hint', 'What time it is in this world. Its clock runs at its own speed: pause it, run it faster or backwards, or set it. Every value worked out from NOW() follows it.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('clock-none', 'no clock') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -19003,25 +19048,22 @@ INSERT INTO page_texts (page_text_id, text)
 VALUES ('clock-speed-n', '{n}×') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('clock-wind', 'Wind') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('clock-step-s', '{sign}{n} s') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
-VALUES ('clock-step-min', '{sign}{n} min') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO page_texts (page_text_id, text)
 VALUES ('clock-set', 'Set to') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('clock-set-go', 'Set') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('clock-run', 'Run') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('clock-now', 'Now') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
-VALUES ('clock-stop', 'Stop') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+VALUES ('clock-now-title', 'Set the world''s clock to the time it is now') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('clock-pause', 'Pause') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('clock-runs-back', 'Running backwards, {n}× as fast as outside the world.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('clock-runs', 'Running, {n}× as fast as outside the world.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -19067,6 +19109,39 @@ VALUES ('grow-missing', 'This build has no world {world} to grow into.') ON CONF
 
 INSERT INTO page_texts (page_text_id, text)
 VALUES ('grow-nothing', '{world} has nothing this world lacks.') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('view-pick-search', 'Search the views: rail, table, family') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('view-pick-all', 'All') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('view-pick-recent', 'Recently used') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('view-pick-groups', 'Kinds of view') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('view-pick-here', 'Already in this world') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('view-pick-shown', 'In this world') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('view-pick-other', 'Other views') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('view-pick-add', 'Add {view} to this world') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('view-pick-go', 'Go to {view}') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('view-pick-nothing', 'No view by that word') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO page_texts (page_text_id, text)
+VALUES ('view-pick-cancel', 'Cancel') ON CONFLICT (page_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 -- ----------------------------------------------------------------------------
 -- WorldTexts: The words of the pages that show the world (the street, the graph beside a stop, the world's panel, the cards): a key and its string. They are apart from PageTexts, the words of her page and of the header, because the two name different things with the same keys.
@@ -19163,6 +19238,9 @@ VALUES ('add-fact-what', 'What to state') ON CONFLICT (world_text_id) DO UPDATE 
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('add-fact-placeholder', 'who, or what value') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('add-fact-class', 'what they are, like accountant') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('link-plus-title', 'State one more: {wording} …') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -19291,6 +19369,9 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('add-property-button', 'Add property') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
+VALUES ('add-property-there', '“{name}” is here already: say it under State a fact') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
 VALUES ('add-property-done', '{name} is a property of the world now: every card can state it') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
@@ -19396,6 +19477,372 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('portrait-address', 'or the address of an image') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
+VALUES ('picture-search', 'Search the pictures: bank, nurse, invoice') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('picture-all', 'All') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('picture-none-found', 'No picture by that word') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('picture-library', 'Pictures') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('picture-here', 'In this world') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('picture-wear', 'Wear the picture {name}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('picture-recent', 'Recently used') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('picture-worlds', 'Other worlds') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-pencil', 'Edit the class {name}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-picture', 'Change the picture of {name}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-under', 'A kind of') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-nothing', 'nothing said') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-never', 'Never also') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-never-add', 'add a class') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-never-said', '{name} says this, and {name} is the same in every world of this type') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-members', 'Members') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-member-add', 'add one by name') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-worked', 'Worked out by') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-worked-on', 'Work out who is one from the facts') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-has', 'Each one') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-to', 'To') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-least', 'At least') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-least-bad', 'At least how many? A whole number from 1') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-takes-back', 'Stated members taken back by a Save: {count}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-worked-read', 'This definition says more than the panel can change.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-remove', 'Remove this class') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('class-edit-remove-sure', 'Remove “{name}”? Members that stop being one: {count}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('card-details', 'Details') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('card-details-turtle', 'In the OWL file') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('card-details-copy', 'Copy') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('card-details-copy-title', 'Copy these lines with the prefixes they use') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('card-details-copied', 'Copied') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('card-details-edit-owl', 'Edit in the OWL view') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('add-thing-title', 'Add a thing') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('add-thing-name', 'Name') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('add-thing-name-like', 'like Bob') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('add-thing-new', 'the new thing') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('add-thing-kind', 'How the two are joined') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('add-thing-words', 'in new words...') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('add-thing-words-like', 'like works at') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('add-thing-flip', 'Flip') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('add-thing-flip-title', 'Say it the other way round') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('add-thing-class-new', 'or a new kind, like accountant') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('add-thing-picture', 'Picture') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('add-thing-save', 'Add') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('add-thing-cancel', 'Cancel') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('add-thing-here', '{name} is in the world already: give the new one another name') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('add-thing-no-name', 'It needs a name') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('add-thing-no-words', 'Say how the two are joined, like works at') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('add-thing-words-taken', '“{name}” does not join two things in this world: use other words') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-new', 'A new kind of fact') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-make', 'What kind it is') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-make-link', 'A link') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-make-value', 'A value') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-make-formula', 'Worked out') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-words', 'Words') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-value-like', 'like salary') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-worked-like', 'like amount owed') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-back', 'Read back') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-back-like', 'like employs') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-back-about', 'The words for the same line read from its other end') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-from', 'From') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-to', 'To') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-of', 'Said of') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-anything', 'anything') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-class-new', 'a new class...') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-class-like', 'like Customer') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-each', 'Each has') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-many', 'Many') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-one', 'One at a time') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-symmetric', 'Both ways') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-transitive', 'Carries on') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-inverse', 'The other way round is') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-subproperty', 'Is a kind of') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-disjoint', 'Never together with') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-chain', 'Follows from') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-then', 'then') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-pick', 'pick a kind of fact') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-if', 'If {one}, then {two}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-if-and', 'If {one}, and {two}, then {three}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-clash', '“{one}” and “{two}” contradict each other.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-says', 'Saving it states: {sentence}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-a', 'A') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-b', 'B') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-c', 'C') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-holds', 'Holds') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-holds-text', 'Text') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-holds-number', 'A number') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-holds-integer', 'A whole number') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-holds-yesno', 'Yes or no') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-holds-moment', 'A moment in time') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-gives', 'Gives') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-formula', 'Formula') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-formula-like', '{open}amount{close} - SUM({open}isPaidBy.amount{close})') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-formula-about', 'Type {open} for the values and links of this world. A dot after a link reads a value at its other end.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-names', 'Names the formula can use') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-fn-sum', 'Adds up a value over every link of a kind') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-fn-count', 'Counts the links of a kind') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-fn-min', 'The smallest value over every link of a kind') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-fn-max', 'The largest value over every link of a kind') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-fn-if', 'IF(a test, the value when it is true, the value when it is not)') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-fn-round', 'ROUND(a number, how many decimals)') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-fn-concat', 'Joins texts into one') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-fn-now', 'The time on the world''s own clock') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-fn-dateadd', 'DATEADD(a moment, how many, "seconds")') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-fn-datetime-diff', 'DATETIME_DIFF(the later moment, the earlier one, "seconds")') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-stated', 'Facts stated with it: {count}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-remove', 'Remove this kind of fact') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-remove-sure', 'Remove “{name}”? Stated facts that go with it: {count}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-remove-yes', 'Remove it') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-remove-no', 'Keep it') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-save', 'Save') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-platform', '“{name}” is the same in every world of this type. It can be read here, not changed.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-unsaved', 'Save or cancel this one first') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-no-words', 'It needs words') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-no-pick', 'Pick a kind of fact for “{what}”, or untick it') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-no-class', 'Name the new class') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-no-formula', 'It needs a formula') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-pencil', 'Edit the kind of fact “{name}”') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-menu', 'Edit this kind of fact') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-menu-new', 'A new kind of fact...') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('kind-edit-bar', '+ kind of fact') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
 VALUES ('portrait-button', 'Use this image') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
@@ -19448,6 +19895,15 @@ VALUES ('case-nothing', 'Nothing.') ON CONFLICT (world_text_id) DO UPDATE SET te
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('link-menu-title', 'What is {s} to {o}?') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('link-is-title', '{o} becomes a kind of thing, for anybody here to be') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('link-words', 'Or in your own words: {s} … {o}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('link-words-like', 'like works with') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('link-change-title', '{sentence}: change it to') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -19531,9 +19987,6 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('world-open-title', 'Version {number}{name}. Who is in the world, which rules, relationships and classes it runs, and the versions it can be: all in one place.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
-VALUES ('world-resets-title', 'Start again from') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
 VALUES ('world-properties-title', 'Properties (a fact can be stated with)') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
@@ -19562,9 +20015,6 @@ VALUES ('world-save-hint', 'Name this world and keep it as version {number}: who
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('world-go-version', 'Switch to version {number}: exactly that world, with all of its settings.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('world-go-template', 'Start again from version 1 as {label}. The result is unsaved: save it as the next version, or undo.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('world-current', 'current') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -19730,12 +20180,6 @@ VALUES ('world-also-on', 'Also switched on: {rules} (it is what {what} needs).')
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('world-also-off', '{rules} went off with {what}: nothing switched on needs it any more.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('world-in-templates', 'In the templates: {names}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
-
-INSERT INTO world_texts (world_text_id, text)
-VALUES ('world-in-no-template', 'In no template but the full world') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('world-needs-hover', 'This relationship is incomplete without {rules}: ticking it switches {rules} on too.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -20350,6 +20794,51 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('manager-served', 'Served') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
+VALUES ('kitchen-left-needs', '{minutes} left, needs {least}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-col-needs', 'Needs at least') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-needs-minutes', '{minutes} min') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-no-table', 'No table') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-tables', 'Tables') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-promise-before', 'Food is promised within') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-promise-after', 'minutes of a table being seated.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-col-seated', 'Seated') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-col-due', 'Food due') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-col-tickets', 'Tickets') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-not-seated', 'Not seated') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-seat-now', 'Seat now') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-remove-table', 'Remove') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-new-table', 'A new table''s name') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('manager-add-table', 'Add table') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
 VALUES ('kitchen-ask-manager', 'Ask the manager') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
@@ -20476,6 +20965,120 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('railway-take-back', 'Take back: {fact}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
+VALUES ('railway-takes', '{tons} t') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('railway-signal-hold', 'Click to hold {train}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('railway-signal-release', 'Click to let {train} go') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-title', 'Control room') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-lede', 'The same trains as the map, with the next one out at the top. Pull a lever to hold a train, or press its bridge to send it over the other one.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-none', '{world} has no trains yet.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-to', 'to {station}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-children', '{count} children') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-driver', 'driven by {name}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-tons', '{tons} tons') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-pulls', '{name} is at the front, pulling') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-pushes', '{name} is at the back, pushing') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-over', 'over {bridge}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-send-over', 'Send {train} over {bridge} instead') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-clear', 'Clear') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-barred', 'Must not go') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-held', 'On hold') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-gone', 'Gone') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-open', 'Waiting') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-hold', 'Hold') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-let-go', 'Let it go') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-held-too', 'on hold as well') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('control-left', 'until it goes') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('handbook-title', 'Handbook') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('handbook-lede', 'The rules of this world, as they stand at this moment. This page is for reading: a rule is changed where it is kept, and its sentence changes here.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('handbook-none', 'This world works nothing out yet.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('handbook-now', 'Right now:') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('handbook-now-none', 'Right now: none') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('handbook-or', 'or') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('handbook-more', '{a} is more than {b}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('handbook-less', '{a} is less than {b}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('handbook-max', 'the most that anything it {link} {value}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('handbook-min', 'the least that anything it {link} {value}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('handbook-sum', 'the total of what everything it {link} {value}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('handbook-chain', '{first} something that {second} it') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('handbook-fact', '{who} {what}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('handbook-pair', '{who} and {what}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('railway-put-engine', 'Let go on another train to swap its engine for {engine}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
 VALUES ('board-drop-link', '{s} {link} {o}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
@@ -20594,6 +21197,30 @@ VALUES ('fair-board-raise', 'Raise the minimum by {n} cm, from now: a new height
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('fair-board-post-title', '{ride}: the height board in force now. − and + put up a new one from now; the turns already checked keep theirs.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-none-now', 'No limit now') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-none-now-title', '{ride}: none of its height boards is in force now, so it has no height limit. {boards}. − and + put up a new board from now.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-no-from', 'nobody has said from when') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-unread', 'Limit not read yet') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-unread-title', '{ride} has a height board, and this world has no kind of fact that reads the limit from it. − and + take it in, then put up a new board from now.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-nothing-to-step', '{ride}: no height board says a minimum to start from. State one on a board''s card, and − and + change it.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-board-lowest', '{ride}: the minimum is 0 cm, and it goes no lower.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('fair-ride-seconds-none-title', '{ride}: nobody has said how long a ride lasts, so a ride ends the moment it begins. + makes it {n} seconds.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
 VALUES ('fair-countdown-title', '{person} is riding {ride}: {n} s to go') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
@@ -22261,6 +22888,111 @@ INSERT INTO world_texts (world_text_id, text)
 VALUES ('grow-nothing-left', '{world} has nothing this world lacks.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-more-title', 'What this world''s views can draw') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-more-about', 'Tick the kinds of thing and kinds of fact this world should have. They are added together, each with what it needs.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-more-view', '{view} ({count})') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-bring-with', 'It comes with {what}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-card-title', 'what {view} can draw') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-card-all', 'what this world''s views can draw') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-open', 'Add more kinds of fact ({count})') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-find', 'Find a kind of fact') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-ok', 'Add {count}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-adding', 'Adding...') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-in', 'in this world') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-comes-with', 'comes with {label}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-from', 'Defined by {from}.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-kind-class', 'Kinds of thing') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-kind-link', 'Links') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-kind-value', 'Values') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-kind-defined', 'Classes the world works out') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-under-title', 'What {view} can draw') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-under-about', 'Press + to put one into this world. Discuss can do it for you too.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('under-title', 'What is in this world, and what {view} can draw') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('under-title-world', 'What is in this world') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('under-about', 'Drag this bar up or down to size the list. Press it to fold the list away or bring it back.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('under-fold', 'Fold the list away') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('under-unfold', 'Bring the list back') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-several', 'Add several at once') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-ask', 'Ask Discuss') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-ask-draft', 'Set up a small example for {view}, using what it can draw.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-things', 'Things') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-facts', 'Facts about them') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-worked-out', 'Worked out for you ({count})') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-here', '{count} here') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-add-thing', 'Add one: {label}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-add-fact', 'State one: {label}') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-name-it', 'Name it') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
+VALUES ('terms-need-things', 'Add something first: a fact needs somebody or something to be about.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
+
+INSERT INTO world_texts (world_text_id, text)
 VALUES ('grow-refused', 'It cannot grow into {world} as it is.') ON CONFLICT (world_text_id) DO UPDATE SET text = EXCLUDED.text;
 
 -- ----------------------------------------------------------------------------
@@ -22366,7 +23098,7 @@ VALUES ('tables-rulebook', 'The rulebook', 'The world''s tables as one rulebook,
 -- Stops: The line of stops, where the app opens: the forms one rulebook is shown in, in walking order. Every stop is the same page: its own editor on the left, the world's graph on the right.
 -- ----------------------------------------------------------------------------
 INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind, opens_alone)
-VALUES ('street', 1, 'Street', 'Street', 'The world as a picture, one tab for each visualizer of its type: the Street draws a world (who lives where, who goes to school), the Workflow a process (its steps in order).', 'A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself.', '/street/', 'tables', NULL, NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
+VALUES ('street', 1, 'School', 'School', 'The world as a picture, one tab for each visualizer of its type: the School draws a world (who lives where, who goes to school), the Workflow a process (its steps in order).', 'A person, a marriage, a parent or a school place, on the graph beside it: the street rearranges itself.', '/street/', 'tables', NULL, NULL) ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
 
 INSERT INTO stops (stop_id, number, label, chip_label, shows, adds, editor_path, form, file_kind, opens_alone)
 VALUES ('graph', 2, 'Graph', 'Graph', 'Talisman''s explainer: the cast, the links between them and what follows.', 'A fact, by the form or by dragging one person onto another; a rule, by its switch.', '/graph.html?frame=graph', 'ontology', NULL, 'left') ON CONFLICT (stop_id) DO UPDATE SET number = EXCLUDED.number, label = EXCLUDED.label, chip_label = EXCLUDED.chip_label, shows = EXCLUDED.shows, adds = EXCLUDED.adds, editor_path = EXCLUDED.editor_path, form = EXCLUDED.form, file_kind = EXCLUDED.file_kind, opens_alone = EXCLUDED.opens_alone;
@@ -22441,64 +23173,3559 @@ INSERT INTO street_features (street_feature_id, label, description, street_featu
 VALUES ('emptySchool', 'The EMPTY sign', 'A building nobody attends (an empty building; a school is a building) has the EMPTY neon sign on its front and a bare playground, sand and fence with no swings, slide or seesaw, until somebody attends it; a place nothing is known about says so when pointed at. Reads is an Empty building.', 'schools', 'StreetEmptySchoolIsOn', 'attends', 10) ON CONFLICT (street_feature_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, street_feature_group = EXCLUDED.street_feature_group, switch_field = EXCLUDED.switch_field, requires_property = EXCLUDED.requires_property, sort_order = EXCLUDED.sort_order;
 
 -- ----------------------------------------------------------------------------
+-- ViewTerms: The kinds of thing and kinds of fact the platform's views can draw, each with its name and what it is in plain words. Which view draws which is the catalog's (the widgets' requiresTerm and supportsTerm); what a term needs is read from its own definition.
+-- ----------------------------------------------------------------------------
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Person', 'Person', 'Somebody in the world.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isSpouseOf', 'is spouse of', 'Who somebody is married to. It holds both ways.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isParentOf', 'is parent of', 'Whose mother or father somebody is.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('House', 'House', 'A home on the street, with a front door and a number.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('livesAt', 'lives at', 'The house somebody lives in, worked out from who has a home and who they are family with.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasHome', 'has home', 'The house somebody says is theirs.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('houseNumber', 'has house number', 'The number on a house''s door.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('onStreet', 'is on street', 'The name of the street a house stands on.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('keepsHouseAt', 'keeps house at', 'The house a grown-up runs, where their children live too.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('spouseHome', 'lives at their spouse''s home', 'A home somebody shares because their spouse has it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('parentHome', 'lives at a parent''s home', 'A home a child shares because a parent keeps it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Student', 'Student', 'Somebody who goes to a school.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Building', 'Building', 'A place with walls and a roof: a school, a shop, a hall.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('School', 'School', 'A building that students go to.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('attends', 'attends', 'The school a student goes to.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('teachesAt', 'teaches at', 'The school somebody teaches at, worked out from who they teach.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('BigSchoolStudent', 'At a big school', 'Somebody who goes to a big school, so they take the bus.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isFriendOf', 'is friend of', 'Who somebody is friends with. It holds both ways.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isSiblingOf', 'is sibling of', 'Whose brother or sister somebody is. It holds both ways.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('BigSchool', 'Big school', 'A school with at least as many students as the world''s setting asks for. It gets a bus.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('EmptyBuilding', 'Empty building', 'A building nobody goes to, as far as the facts say.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasGradeLevel', 'has grade level', 'The school year a student is in, as a number.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasFavoriteColor', 'has favorite color', 'The color somebody likes best. It is the ring around their picture.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Juggles', 'Juggler', 'Somebody who juggles by the park in the afternoon. Say "is juggler" of them.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Garage', 'Garage', 'A repair shop, with its bays and the people who work there.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Bay', 'Bay', 'A place in a garage where one vehicle is worked on.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasBay', 'has bay', 'Which bays a garage has.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('worksAt', 'works at', 'The garage a mechanic works at.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('ClosedGarage', 'Closed', 'A garage nobody works at, so its doors are shut.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Vehicle', 'Vehicle', 'Anything that comes in to be repaired: a car or a truck.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isParkedIn', 'is parked in', 'The bay a vehicle stands in.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Car', 'Car', 'A vehicle drawn as a car.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Truck', 'Truck', 'A vehicle drawn as a truck.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasPlate', 'has plate', 'The license plate on a vehicle.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasProblem', 'has problem', 'What is wrong with a vehicle, on the note stuck to it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isBrandNew', 'is brand new', 'Whether a vehicle is brand new. A new one sparkles.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Mechanic', 'Mechanic', 'Somebody who repairs vehicles.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isRepairing', 'is repairing', 'The vehicle a mechanic is working on.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('usesTool', 'uses tool', 'The tool a mechanic has in hand.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Tool', 'Tool', 'Something a mechanic works with.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('CarLift', 'Car lift', 'A lift that holds a vehicle up off the floor.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isOnLift', 'is up on', 'The lift a vehicle is raised on.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasLift', 'has lift', 'Which lift stands in a bay.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Customer', 'Customer', 'Somebody who brings a vehicle in.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('waitsBy', 'waits by', 'The bay a customer waits beside, worked out from where their vehicle is parked.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('owns', 'owns', 'Whose vehicle it is.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Stressed', 'Stressed', 'A customer whose vehicle is behind its promise.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Fuming', 'Fuming', 'A stressed customer whose vehicle nobody is working on.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('minutesPastPromise', 'minutes past the promise', 'How many minutes past its promised time a vehicle is. Below zero, it still has time.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('quotedMinutes', 'quoted (minutes)', 'How long the customer was told the work would take.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('droppedOffAt', 'dropped off at', 'When a vehicle was brought in.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('promisedBy', 'promised by', 'When something was promised to be ready. For a vehicle it is worked out from when it came in and its quote.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isLate', 'is late', 'Whether the promised time has gone by.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('minutesOfWork', 'work in its steps (minutes)', 'How long a vehicle''s steps take when they are added up.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('NotSafeToDrive', 'Not safe to drive', 'A vehicle with a step ticked before the ones it depends on were done.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('ReadyToGo', 'Ready to go', 'A vehicle whose work is finished and that is safe to drive.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('PlateHold', 'Missing plate', 'A vehicle that is finished but has no plate stated, so it cannot leave.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('expectedReadyAt', 'expected ready at', 'When a vehicle should be ready, going by the work it needs.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Vendor', 'Parts supplier', 'A place that sells something: parts at the garage, food at the fair.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isFetchingFrom', 'is fetching parts from', 'The parts supplier a mechanic has gone to.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Step', 'Step', 'One piece of work in a job.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isDone', 'is done', 'Whether a step is finished.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('takesMinutes', 'takes minutes', 'How long a step or a dish is expected to take.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('ReadyStep', 'Ready', 'A step that can start now: what comes before it is done.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('WaitingStep', 'Waiting', 'A step that waits for another to finish.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('OpenStep', 'Not done', 'A step that is not done yet.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('leadsTo', 'leads to', 'The step that comes right after this one.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('comesBefore', 'comes before', 'Every step that comes later, worked out by following the arrows.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('needsSkill', 'needs skill', 'The skill a step or a call for help needs.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Skill', 'Skill', 'Something a person can know how to do.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('expectedStartAt', 'expected to start at', 'When a step should start, going by the steps before it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('actualMinutes', 'actually took (minutes)', 'How long a step really took.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('overMinutes', 'over its estimate (minutes)', 'How many minutes longer than planned a step took.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('startedAt', 'started at', 'When somebody started a step.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('finishedAt', 'finished at', 'When somebody finished a step.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('minutesBehindQuote', 'behind its quote (minutes)', 'How far the work runs past what the customer was quoted.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('runningSince', 'running since', 'When a step that is under way was started.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('runningOverMinutes', 'running over its estimate (minutes)', 'How far a step under way has already run past its plan.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('delayMinutes', 'behind its plan by (minutes)', 'How late a step will start because of the steps before it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Ride', 'Ride', 'Something to ride at the fair.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('FerrisWheel', 'Ferris wheel', 'A ride drawn as a big wheel.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('RollerCoaster', 'Roller coaster', 'A ride drawn as a coaster with cars on a track.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Carousel', 'Carousel', 'A ride drawn as a merry-go-round with horses.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isRiddenBy', 'is ridden by', 'Who is on a ride now, worked out from their turns.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('minHeightNow', 'minimum height now (cm)', 'How tall a rider has to be today, read from the ride''s height board.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('BusyRide', 'Busy ride', 'A ride with at least two people on it now.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('maxHeightNow', 'maximum height now (cm)', 'The tallest a rider may be today, read from the ride''s height board.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('rideSeconds', 'ride lasts (seconds)', 'How long one go on a ride lasts.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('HeightBoard', 'Height board', 'The sign at a ride that says how tall riders must be.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasBoard', 'has the height board', 'Which height board stands at a ride.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('minHeight', 'minimum height (cm)', 'The least height a board asks for.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('maxHeight', 'maximum height (cm)', 'The greatest height a board allows.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('inForceFrom', 'in force from', 'From when a height board counts.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('inForceUntil', 'in force until', 'Until when a height board counts.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('qualifySeconds', 'height check takes (seconds)', 'How long the height check takes at a ride.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('exitSeconds', 'way out takes (seconds)', 'How long it takes to walk out of a ride.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Fairground', 'Fairground', 'The fair itself. Its name is on the gate.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasAttraction', 'has the attraction', 'The rides and stands a fairground has.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasCustomer', 'has the customer', 'Who has come to a fairground.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('HotDogStand', 'Hot dog stand', 'A stand that sells hot dogs.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('CottonCandyCart', 'Cotton candy cart', 'A cart that sells cotton candy.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('boughtFrom', 'bought from', 'The stand somebody bought something from. They carry it with them.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isQueuingFor', 'is queuing for', 'The ride somebody is in line for, worked out from their turn.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isWatching', 'is watching', 'The ride somebody watches while the person they came with is on it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isWith', 'is with', 'Who somebody came to the fair with.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('heightCm', 'height (cm)', 'How tall somebody is. The height check reads it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isRiding', 'is riding', 'The ride somebody is on now, worked out from their turn.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('ThrillSeeker', 'Thrill seeker', 'Somebody on a roller coaster right now.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasRidden', 'has ridden', 'The rides somebody has been on.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Turn', 'Turn', 'One go on a ride by one person, from joining the line to walking out.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isTurnOf', 'is the turn of', 'Whose turn it is.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isTurnOn', 'is a turn on', 'Which ride a turn is on.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isBehind', 'stood behind', 'The turn just ahead in the line when this one joined.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('joinedLineAt', 'joined the line at', 'When somebody joined the line. The rest of the turn''s times follow from it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('turnsAhead', 'turns ahead in the line', 'How many turns were ahead in the line.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('stage', 'stage', 'Where a turn has got to: in line, at the height check, riding, on the way out or done.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('secondsLeftInStage', 'seconds left in its stage', 'How long is left of what a turn is doing now. It is the ring over a rider.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('stageSeconds', 'its stage lasts (seconds)', 'How long the whole of a turn''s present stage takes.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('reachesFrontAt', 'reaches the front at', 'When a turn gets to the front of the line.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('checkDoneAt', 'height check done at', 'When a turn''s height check is over.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('rideEndsAt', 'ride ends at', 'When a turn''s ride stops.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('exitDoneAt', 'through the exit at', 'When a turn''s rider is out through the exit.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('QueuingTurn', 'In the line', 'A turn still waiting in line.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('QualifyingTurn', 'At the height check', 'A turn whose rider is being measured.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('RidingTurn', 'On the ride', 'A turn whose rider is on the ride.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('ExitingTurn', 'On the way out', 'A turn whose rider is walking out.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('DoneTurn', 'Rode it', 'A turn that is over.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('TurnedAway', 'Turned away', 'A turn whose rider did not fit the ride''s height limits.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('TooShortToRideAlone', 'Too short to ride alone', 'A turn whose rider is too short and has no parent riding along.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('TooTallForTheRide', 'Too tall for the ride', 'A turn whose rider is taller than the ride allows.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('TurnWithNoTime', 'No time', 'A turn with no joining time, so no line takes it yet.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('rideMinCm', 'the ride''s minimum height at its check (cm)', 'The least height the ride asked for when this turn was checked.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('rideMaxCm', 'the ride''s maximum height at its check (cm)', 'The greatest height the ride allowed when this turn was checked.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Station', 'Station', 'A stop on the railway.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Bridge', 'Bridge', 'A bridge the track crosses the river by.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('carriesTrackTo', 'carries the track to', 'A station at one end of the track a bridge carries.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('goesOver', 'goes over', 'The bridge a train goes over on its way.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('crackInches', 'has a crack this long (inches)', 'How long the crack in a bridge is, drawn on the bridge.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('takesEnginesUpTo', 'takes engines up to (tons)', 'The heaviest engine a bridge takes, on the sign beside it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Engine', 'Engine', 'An engine that can pull or push a train.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isPulledBy', 'is pulled by', 'The engine at the front of a train.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isPushedBy', 'is pushed by', 'The engine at the back of a train, pushing it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('weighsTons', 'weighs (tons)', 'What an engine weighs: a heavier one is drawn bigger.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isPainted', 'is painted', 'The colour an engine is painted.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Barred', 'Must not go', 'A train that a rule of the line says must not go: it is drawn in red, and its signal is at stop.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('ClearToGo', 'Clear to go', 'A train that nothing holds back: its signal is green.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('OnHold', 'On hold', 'A train somebody in the control room is holding.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isOnHold', 'is on hold', 'Whether a train is being held: a click on its signal says so, and takes it back.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isDrivenBy', 'is driven by', 'Who drives a train.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('carriesChildren', 'carries this many children', 'How many children are on board a train.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Junction', 'Junction', 'A station with track to at least three others.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Terminus', 'Terminus', 'A station at the end of a line.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isTrackTo', 'has track to', 'Two stations joined by a piece of track. It holds both ways.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isOutOfServiceTo', 'has track out of service to', 'Two stations whose track is closed for now.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('canReach', 'can reach', 'Every station you can get to from here along the track.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Train', 'Train', 'Something that runs on the track.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isAt', 'is at', 'The station a train is standing at.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Express', 'Express', 'A fast passenger train.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Freight', 'Freight train', 'A train that carries goods.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('headsTo', 'heads to', 'The station a train is going to.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('canGetTo', 'can get to', 'Every station a train can reach from where it is.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('departsAt', 'departs at', 'When a train leaves.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasLeft', 'has left', 'Whether it has gone: a train from its station, or a van from the kitchen.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('timeLeft', 'time left', 'How long until a train leaves. It counts down on the train''s tag.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('SignalBox', 'Signal box', 'A hut by the track that looks after a station''s signals.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('controls', 'controls', 'The station a signal box looks after.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Cook', 'Cook', 'Somebody who cooks in the kitchen.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('cooks', 'cooks', 'The dishes a cook makes.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Chef', 'Chef', 'The cook in charge.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('LineCook', 'Line cook', 'A cook who works one station on the line.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('worksStation', 'works the station', 'The part of the kitchen a cook stands at.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('needsIngredient', 'needs the ingredient', 'What a cook will need, worked out from the dishes they make.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('reliesOn', 'relies on', 'The suppliers a cook waits for, worked out from the dishes they make.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Dish', 'Dish', 'Something on a ticket that the kitchen makes.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Soup', 'Soup', 'A dish served as soup.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Main', 'Main', 'A main course.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Dessert', 'Dessert', 'A dish served at the end.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isForTable', 'is for table', 'The table a dish is for, written as a word. Worlds saved before tables were things of their own have it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isCookedBy', 'is cooked by', 'Who makes a dish.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('needs', 'needs', 'What a dish is made from.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('dependsOn', 'depends on', 'The suppliers a dish waits for, worked out from its ingredients.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('servedBy', 'is to be served by', 'When a dish has to be on the table.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('secondsPastServe', 'seconds past its serving time', 'How many seconds past its serving time a dish is. Below zero, it still has time.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isPastServe', 'is past its serving time', 'Whether a dish''s serving time has gone by.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('wasServed', 'has been served', 'Whether a dish has gone out to the table.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('minutesPastServe', 'minutes past its serving time (below nought, minutes left)', 'How many minutes past its serving time a dish is. Below zero, minutes left.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('leastMinutes', 'can be ready in no less than this many minutes', 'The soonest a dish can be ready: its cooking time and any delivery it waits for.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Table', 'Table', 'A table in the dining room.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Restaurant', 'Restaurant', 'The restaurant, which promises how soon food comes.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasTable', 'has the table', 'Which tables a restaurant has.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('seatedAt', 'was seated at', 'When the guests sat down at a table.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('serveWithinMinutes', 'promises the food within this many minutes of a table being seated', 'How soon after guests sit down the food is promised.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('foodDueAt', 'has its food due at', 'When a table''s food is due, worked out from when it was seated.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isServedAt', 'is for the table', 'The table a dish is for.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Ingredient', 'Ingredient', 'Something a dish is made from.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('comesFrom', 'comes from', 'The supplier an ingredient comes from.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('InStock', 'In stock', 'An ingredient that is on the shelf already.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('standsInFor', 'stands in for', 'An ingredient that can be used in place of another.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Supplier', 'Supplier', 'Somebody who delivers to the kitchen.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Farm', 'Farm', 'A supplier that grows what it brings.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Bakery', 'Bakery', 'A supplier that bakes what it brings.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('supplies', 'supplies', 'The ingredients a supplier brings.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('LateSupplier', 'Late', 'A supplier whose due time has gone by and who has not arrived.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('dueAt', 'is due at', 'When a delivery is due.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasArrived', 'has arrived', 'Whether a delivery is here.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('secondsLate', 'seconds past its due time', 'How many seconds past the due or promised time it is. Below zero, it still has time.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('minutesLate', 'minutes late', 'How many minutes late a delivery is.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasPassedDue', 'has passed its due time', 'Whether a delivery''s due time has gone by.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('dueSoonMinutes', 'is due soon this many minutes before its due time', 'How many minutes ahead the kitchen is warned about a delivery.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isNearDue', 'is near its due time', 'Whether a delivery''s due time is close.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('wasCalled', 'has been called', 'Whether somebody rang the driver.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('DueSoon', 'Due soon', 'A delivery whose due time is close and that is not here yet.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Departed', 'Left', 'A delivery that came and whose van has gone.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('AtRiskDish', 'Late', 'A dish waiting for a late delivery.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('WorriedCook', 'Worried', 'A cook waiting for a late delivery.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('WarnedDish', 'At risk', 'A dish that may miss its serving time.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('WarnedCook', 'Nervous', 'A cook whose delivery is due soon.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('wasAsked', 'the manager has been asked about it', 'Whether the manager was asked about a delivery.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('bornIn', 'born in', 'The year somebody was born.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isAncestorOf', 'is ancestor of', 'Everybody who comes down from this person: children, grandchildren and on.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isGrandparentOf', 'is grandparent of', 'Whose grandmother or grandfather somebody is, worked out from two parents in a row.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('livesIn', 'lives in', 'The building somebody lives in.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Flat', 'Flat', 'A home in a block in the city.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('RetirementHome', 'Retirement home', 'A home for older people, with visiting hours.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isVisiting', 'is visiting', 'The place somebody is on their way to visit.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('visitingFrom', 'visiting hours begin', 'When visiting hours start.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('visitingUntil', 'visiting hours end', 'When visiting hours end.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isOpenNow', 'is open for visits now', 'Whether visitors can come in now.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('oldestAncestorBornIn', 'oldest ancestor born in', 'The year somebody''s oldest known ancestor was born.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Capitol', 'Capitol', 'The town hall, where the votes are counted.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('pollsCloseAt', 'polls close at', 'When voting ends.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('pollsAreClosed', 'polls are closed', 'Whether voting has ended.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('secondsToClose', 'seconds until the polls close', 'How long until voting ends.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('CouncilMember', 'Council member', 'Somebody who sits on the council.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Mayor', 'Mayor', 'The council member who leads the town.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('sitsFor', 'sits for', 'The ward a council member speaks for.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasCouncillor', 'has councillor', 'Who speaks for a ward.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Ward', 'Ward', 'A part of the town that elects somebody.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Candidate', 'Candidate', 'Somebody standing for election.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('votesFor', 'votes for', 'The candidate somebody votes for.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isVotedForBy', 'is voted for by', 'Who voted for a candidate.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('voteCount', 'votes counted', 'How many votes a candidate has.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('runsAt', 'stands for election at', 'The town hall a candidate stands for election at.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasRunner', 'has as a candidate', 'Who is standing for election at a town hall.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('mostVotes', 'most votes any candidate has', 'The highest number of votes any candidate has so far.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasTheMost', 'has the most votes', 'Whether nobody has more votes than this candidate.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('leaderMark', 'counts as a candidate with the most votes', 'A 1 for a candidate with the most votes. It is how ties are counted.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('leaderCount', 'candidates with the most votes', 'How many candidates share the most votes.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isLeading', 'is leading', 'Whether a candidate is ahead on their own.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isTied', 'is tied for the lead', 'Whether a candidate shares the lead.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isWinner', 'has won', 'Whether a candidate was ahead when voting ended.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('LeadingCandidate', 'Leading', 'The candidate who is ahead while voting goes on.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('TiedCandidate', 'Tied', 'A candidate who shares the lead with another.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('ElectedCandidate', 'Elected', 'The candidate who was ahead when voting ended.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasLost', 'has lost the election', 'Whether a candidate was behind when voting ended.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isInRunoff', 'is in a runoff', 'Whether a candidate was tied when voting ended.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('LostCandidate', 'Lost', 'A candidate who was behind when voting ended.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Resident', 'Resident', 'Somebody who lives in a ward.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('livesInWard', 'lives in ward', 'The ward somebody lives in.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isRepresentedBy', 'is represented by', 'Who speaks for somebody on the council, worked out from their ward.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Regulation', 'Regulation', 'A rule the town can pass.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Business', 'Business', 'A shop or company in the town.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isInWard', 'is in ward', 'The ward a building stands in.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('appliesIn', 'applies in', 'The ward a regulation is for.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isSubjectTo', 'is subject to', 'The regulations a business has to follow, worked out from its ward.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('takesEffectAt', 'takes effect at', 'When a regulation starts to count.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('RegulationInForce', 'In force', 'A regulation that passed and has started to count.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasRuleText', 'says', 'What a regulation says, in words.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isChampionedBy', 'is championed by', 'The candidate who will pass a regulation if they win.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('PassedRegulation', 'Passed', 'A regulation whose candidate won.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('FailedRegulation', 'Failed', 'A regulation whose candidate lost.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('champions', 'champions', 'The regulations a candidate promises to pass.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasRegulation', 'has regulation', 'The regulations a ward has.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('secondsToForce', 'seconds until in force', 'How long until a regulation starts to count.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isDue', 'has reached its time', 'Whether a regulation''s start time has come.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Pizza', 'Pizza', 'A pizza on the menu or being made for somebody.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasTopping', 'has topping', 'What is on a pizza.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('PizzaTopping', 'Pizza topping', 'Something that goes on a pizza.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('SauceTopping', 'Sauce', 'A topping that is spread over the base.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('spreadsAs', 'spreads over the base in the colour', 'The color a sauce is drawn in.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('menuPrice', 'is on the menu at', 'What a pizza costs: its base and its toppings added up.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasBase', 'has base', 'The base a pizza is made on.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('PizzaBase', 'Pizza base', 'What a pizza is built on.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('ThinAndCrispyBase', 'Thin and crispy base', 'A thin base that bakes quickly.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('DeepPanBase', 'Deep pan base', 'A thick base baked in a pan.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isBaseOf', 'is the base of', 'Which pizzas use a base.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('VegetarianPizza', 'Vegetarian', 'A pizza whose toppings are all vegetarian.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('NonVegetarianPizza', 'Not vegetarian', 'A pizza with meat or fish on it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('VegetarianTopping', 'Vegetarian topping', 'A topping with no meat or fish in it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('price', 'costs', 'What a base or a topping costs.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isToppingOf', 'is a topping of', 'Which pizzas a topping is on.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('CheesyPizza', 'Cheesy', 'A pizza with cheese on it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('MeatyPizza', 'Meaty', 'A pizza with meat on it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('SpicyPizza', 'Spicy', 'A pizza with a hot topping on it.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('InterestingPizza', 'Interesting', 'A pizza with at least three toppings.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('RealItalianPizza', 'Real Italian', 'A pizza that comes from Italy.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasSpiciness', 'has spiciness', 'How spicy a topping is.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Spiciness', 'Spiciness', 'A level of spiciness, such as mild or hot.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('heat', 'heat (1 mild to 3 hot)', 'A level of spiciness as a number, 1 for mild to 3 for hot.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('SpicyTopping', 'Spicy topping', 'A topping that is hot.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasCountryOfOrigin', 'comes from', 'The country something comes from.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Country', 'Country', 'A country food comes from.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('wentInAt', 'went into the oven at', 'When a pizza went into the oven.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('bakeMinutes', 'bakes in this many minutes', 'How long a base takes to bake.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('readyAt', 'is ready at', 'When something will be ready: a pizza''s time in the oven is up.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('secondsToReady', 'seconds until it is ready', 'How long until a pizza is ready.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('PizzaInTheOven', 'Baking', 'A pizza that is baking now.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('BakedPizza', 'In a box', 'A pizza that is baked and waits in its box.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isBaking', 'is baking', 'Whether a pizza is still baking.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isBaked', 'is baked', 'Whether a pizza''s time in the oven is up.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasIngredient', 'has ingredient', 'What something is made with. A topping and a base count too.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isIngredientOf', 'is an ingredient of', 'What something is used in.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('IceCream', 'Ice cream', 'Something sweet for after the pizza.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('RoccosPizza', 'Rocco''s', 'A pizza with Rocco''s twisted rope crust.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('crustEdge', 'has a crust whose edge is a', 'The shape of a pizza''s crust, such as a rope.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isFor', 'is for', 'The guest a pizza is for.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Guest', 'Guest', 'Somebody who ordered a pizza.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('VegetarianGuest', 'Vegetarian guest', 'A guest who eats no meat or fish.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('WrongForItsGuest', 'Wrong for its guest', 'A pizza with meat or fish on it that is for a vegetarian.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('OnTimePizza', 'On time', 'A pizza that will be ready by the time it was promised.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('LatePizza', 'Late', 'A pizza that will be ready after the time it was promised.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('mustGoInBy', 'must go into the oven by', 'The last moment a pizza can go into the oven and still be on time.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('secondsPastStart', 'seconds past its last moment to go in', 'How many seconds past that last moment it is. Below zero, there is still time.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('PastItsStart', 'Past its start', 'A pizza whose last moment to go in has gone by.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('TooLatePizza', 'Cannot make its time', 'A pizza still being made that can no longer be on time.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isReadyOnTime', 'is ready by its promised time', 'Whether a pizza will be ready by its promised time.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('isReadyLate', 'is ready after its promised time', 'Whether a pizza will be ready after its promised time.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasMissedItsStart', 'has missed its last moment to go in', 'Whether a pizza''s last moment to go in has gone by.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Oven', 'Oven', 'Where pizzas are baked.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('bakes', 'bakes', 'The pizzas put into an oven.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('holds', 'holds this many pizzas at once', 'How many pizzas fit in an oven at once.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('piesBaking', 'pizzas baking in it now', 'How many pizzas are baking in an oven now.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('FullOven', 'Full', 'An oven with no room for another pizza.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('PreparingPizza', 'Preparing', 'A pizza that is still being made.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('DeliveredPizza', 'Delivered', 'A pizza that has reached its guest.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('BakingOrBaked', 'Baking or baked', 'A pizza that has gone into the oven and not been delivered.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('NotDeliveredYet', 'Not delivered yet', 'A pizza that has not reached its guest yet.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('deliveredAt', 'was delivered at', 'When a pizza reached its guest.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('secondsSinceIn', 'seconds since it went into the oven', 'How long a pizza has been in the oven.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('secondsSinceReady', 'seconds since its time in the oven was up', 'How long ago a pizza was ready.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('secondsSinceDelivered', 'seconds since it was delivered', 'How long ago a pizza was delivered.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('bakedNowIfInAt', 'would be baked now had it gone into the oven at', 'When a pizza would have had to go in to be ready right now.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('Mentor', 'Mentor', 'Somebody who can help when they are asked.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('HelpCall', 'Help call', 'Somebody asking for help with something.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasExpertise', 'knows', 'The skills a mentor has.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('hasExpert', 'has expert', 'Which mentors have a skill.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('matchesMentor', 'matches mentor', 'The mentors who could take a call, worked out from the skill it needs.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('pickedBy', 'picked by', 'The mentor who took a call.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('forfeitedBy', 'passed back by', 'A mentor who gave a call back for somebody else to take.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('resolvedBy', 'resolved by', 'The mentor who solved a call.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('atDesk', 'at desk', 'The desk a call comes from.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+INSERT INTO view_terms (view_term_id, label, description)
+VALUES ('requestedAt', 'requested at', 'When somebody asked for help.') ON CONFLICT (view_term_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description;
+
+-- ----------------------------------------------------------------------------
+-- Pictures: The platform's library of pictures: what somebody or something in a world can be given to wear. Each has a name, the group it is filed under, the words a search finds it by and the description it is drawn from. One that is picked becomes a portrait of that world (a Portraits row), so a world goes out with the pictures it uses and no others; the library itself is no part of any world.
+-- ----------------------------------------------------------------------------
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanLongBlackHair', 'Woman, long black hair', 'People', 'woman lady adult person mother long black hair red light-skin', '{"face":{"age":"adult","hair":"long","skin":"#f2c7a5","shirt":"#c0433a","background":"#d5e6f6","hairColor":"#1d1d22","lashes":true}}', 1) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanLongBlackHairGlasses', 'Woman, long black hair, glasses', 'People', 'woman lady adult person mother long black hair glasses spectacles yellow brown-skin', '{"face":{"age":"adult","hair":"long","skin":"#a56b43","shirt":"#e8b93a","background":"#eadcf3","hairColor":"#1d1d22","glasses":true,"lips":"#b8404f","lashes":true}}', 2) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanLongBrownHair', 'Woman, long brown hair', 'People', 'woman lady adult person mother long brown hair teal tan-skin', '{"face":{"age":"adult","hair":"long","skin":"#dba57a","shirt":"#2f8f9b","background":"#f8e0d0","hairColor":"#6e4526","lips":"#c94a5a","lashes":true}}', 3) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanLongBlondeHair', 'Woman, long blonde hair', 'People', 'woman lady adult person mother long blonde hair fair blond blue light-skin', '{"face":{"age":"adult","hair":"long","skin":"#f8dcc4","shirt":"#3b6fb6","background":"#f8d9e0","hairColor":"#e3b657","lashes":true}}', 4) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanLongRedHairFreckles', 'Woman, long red hair, freckles', 'People', 'woman lady adult person mother long red hair ginger freckles green light-skin', '{"face":{"age":"adult","hair":"long","skin":"#f8dcc4","shirt":"#3b9b6f","background":"#f5ecc6","hairColor":"#c6512a","freckles":true,"lashes":true}}', 5) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanDarkBrownBob', 'Woman, dark brown bob', 'People', 'woman lady adult person mother dark brown bob hair purple light-skin', '{"face":{"age":"adult","hair":"bob","skin":"#f2c7a5","shirt":"#8a5bb6","background":"#d3edea","hairColor":"#3d2618","lashes":true}}', 6) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanBlackBobGlasses', 'Woman, black bob, glasses', 'People', 'woman lady adult person mother black bob hair glasses spectacles orange tan-skin', '{"face":{"age":"adult","hair":"bob","skin":"#dba57a","shirt":"#dd8430","background":"#d5e6f6","hairColor":"#1d1d22","glasses":true,"lashes":true}}', 7) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanBlondeBobEarrings', 'Woman, blonde bob, earrings', 'People', 'woman lady adult person mother blonde bob hair fair blond earrings navy light-skin', '{"face":{"age":"adult","hair":"bob","skin":"#f8dcc4","shirt":"#2c3e63","background":"#f8e0d0","hairColor":"#e3b657","lips":"#c94a5a","earrings":true,"lashes":true}}', 8) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanRedBobGlasses', 'Woman, red bob, glasses', 'People', 'woman lady adult person mother red bob hair ginger glasses spectacles teal light-skin', '{"face":{"age":"adult","hair":"bob","skin":"#f2c7a5","shirt":"#2f8f9b","background":"#eadcf3","hairColor":"#c6512a","glasses":true,"lashes":true}}', 9) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanBrownHairInABun', 'Woman, brown hair in a bun', 'People', 'woman lady adult person mother brown hair in a bun pink light-skin', '{"face":{"age":"adult","hair":"bun","skin":"#f2c7a5","shirt":"#d1668f","background":"#dcefd8","hairColor":"#6e4526","lashes":true}}', 10) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanBlackHairInABunEarrings', 'Woman, black hair in a bun, earrings', 'People', 'woman lady adult person mother black hair in a bun earrings white dark-skin', '{"face":{"age":"adult","hair":"bun","skin":"#7b4a2b","shirt":"#f4f1ea","background":"#d3edea","hairColor":"#1d1d22","earrings":true,"lips":"#b8404f","lashes":true}}', 11) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanBlondeHairInABunGlasses', 'Woman, blonde hair in a bun, glasses', 'People', 'woman lady adult person mother blonde hair in a bun fair blond glasses spectacles red light-skin', '{"face":{"age":"adult","hair":"bun","skin":"#f8dcc4","shirt":"#c0433a","background":"#e3e7ec","hairColor":"#e3b657","glasses":true,"lashes":true}}', 12) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanRedHairInABun', 'Woman, red hair in a bun', 'People', 'woman lady adult person mother red hair in a bun ginger navy light-skin', '{"face":{"age":"adult","hair":"bun","skin":"#f8dcc4","shirt":"#2c3e63","background":"#d3edea","hairColor":"#c6512a","lashes":true}}', 13) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanCurlyBlackHair', 'Woman, curly black hair', 'People', 'woman lady adult person mother curly black hair orange dark-skin', '{"face":{"age":"adult","hair":"curly","skin":"#7b4a2b","shirt":"#dd8430","background":"#d5e6f6","hairColor":"#1d1d22","lips":"#b8404f","lashes":true}}', 14) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanCurlyBrownHairGlasses', 'Woman, curly brown hair, glasses', 'People', 'woman lady adult person mother curly brown hair glasses spectacles green tan-skin', '{"face":{"age":"adult","hair":"curly","skin":"#c98d62","shirt":"#3b9b6f","background":"#f8d9e0","hairColor":"#6e4526","glasses":true,"lashes":true}}', 15) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanCurlyRedHairFreckles', 'Woman, curly red hair, freckles', 'People', 'woman lady adult person mother curly red hair ginger freckles purple light-skin', '{"face":{"age":"adult","hair":"curly","skin":"#f8dcc4","shirt":"#8a5bb6","background":"#dcefd8","hairColor":"#c6512a","freckles":true,"lashes":true}}', 16) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanCurlyBlondeHair', 'Woman, curly blonde hair', 'People', 'woman lady adult person mother curly blonde hair fair blond teal light-skin', '{"face":{"age":"adult","hair":"curly","skin":"#f2c7a5","shirt":"#2f8f9b","background":"#eadcf3","hairColor":"#e3b657","lashes":true}}', 17) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanBlackAfroEarrings', 'Woman, black afro, earrings', 'People', 'woman lady adult person mother black afro hair earrings yellow dark-skin', '{"face":{"age":"adult","hair":"afro","skin":"#7b4a2b","shirt":"#e8b93a","background":"#dcefd8","hairColor":"#1d1d22","earrings":true,"lips":"#b8404f","lashes":true}}', 18) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanDarkBrownAfroGlasses', 'Woman, dark brown afro, glasses', 'People', 'woman lady adult person mother dark brown afro hair glasses spectacles red brown-skin', '{"face":{"age":"adult","hair":"afro","skin":"#a56b43","shirt":"#c0433a","background":"#f5ecc6","hairColor":"#3d2618","glasses":true,"lashes":true}}', 19) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanWavyBrownHair', 'Woman, wavy brown hair', 'People', 'woman lady adult person mother wavy brown hair blue light-skin', '{"face":{"age":"adult","hair":"wavy","skin":"#f2c7a5","shirt":"#3b6fb6","background":"#f5ecc6","hairColor":"#6e4526","lips":"#c94a5a","lashes":true}}', 20) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanWavyBlackHairEarrings', 'Woman, wavy black hair, earrings', 'People', 'woman lady adult person mother wavy black hair earrings pink tan-skin', '{"face":{"age":"adult","hair":"wavy","skin":"#c98d62","shirt":"#d1668f","background":"#d3edea","hairColor":"#1d1d22","earrings":true,"lashes":true}}', 21) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanWavyBlondeHairGlasses', 'Woman, wavy blonde hair, glasses', 'People', 'woman lady adult person mother wavy blonde hair fair blond glasses spectacles green light-skin', '{"face":{"age":"adult","hair":"wavy","skin":"#f8dcc4","shirt":"#3b9b6f","background":"#d5e6f6","hairColor":"#e3b657","glasses":true,"lashes":true}}', 22) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanWavyRedHair', 'Woman, wavy red hair', 'People', 'woman lady adult person mother wavy red hair ginger black light-skin', '{"face":{"age":"adult","hair":"wavy","skin":"#f2c7a5","shirt":"#33333d","background":"#f8e0d0","hairColor":"#c6512a","lips":"#c94a5a","lashes":true}}', 23) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanBlackPonytail', 'Woman, black ponytail', 'People', 'woman lady adult person mother black ponytail hair blue tan-skin', '{"face":{"age":"adult","hair":"ponytail","skin":"#dba57a","shirt":"#3b6fb6","background":"#f8d9e0","hairColor":"#1d1d22","lashes":true}}', 24) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanBlondePonytailHeadband', 'Woman, blonde ponytail, headband', 'People', 'woman lady adult person mother blonde ponytail hair fair blond headband orange light-skin', '{"face":{"age":"adult","hair":"ponytail","skin":"#f2c7a5","shirt":"#dd8430","background":"#dcefd8","hairColor":"#e3b657","lashes":true,"wears":"headband"}}', 25) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanBrownPonytailGlasses', 'Woman, brown ponytail, glasses', 'People', 'woman lady adult person mother brown ponytail hair glasses spectacles purple brown-skin', '{"face":{"age":"adult","hair":"ponytail","skin":"#a56b43","shirt":"#8a5bb6","background":"#f5ecc6","hairColor":"#6e4526","glasses":true,"lashes":true}}', 26) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanLongDarkBrownHairAndAFringeGlasses', 'Woman, long dark brown hair and a fringe, glasses', 'People', 'woman lady adult person mother long dark brown hair and a fringe glasses spectacles red light-skin', '{"face":{"age":"adult","hair":"fringe","skin":"#f8dcc4","shirt":"#c0433a","background":"#d3edea","hairColor":"#3d2618","glasses":true,"lashes":true}}', 27) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanLongBlackHairAndAFringe', 'Woman, long black hair and a fringe', 'People', 'woman lady adult person mother long black hair and a fringe teal light-skin', '{"face":{"age":"adult","hair":"fringe","skin":"#f2c7a5","shirt":"#2f8f9b","background":"#f8e0d0","hairColor":"#1d1d22","lips":"#c94a5a","lashes":true}}', 28) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanLongLightBrownHairAndAFringe', 'Woman, long light brown hair and a fringe', 'People', 'woman lady adult person mother long light brown hair and a fringe navy tan-skin', '{"face":{"age":"adult","hair":"fringe","skin":"#dba57a","shirt":"#2c3e63","background":"#eadcf3","hairColor":"#a0703f","lashes":true}}', 29) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanBlackBraids', 'Woman, black braids', 'People', 'woman lady adult person mother black braids hair pink brown-skin', '{"face":{"age":"adult","hair":"braids","skin":"#a56b43","shirt":"#d1668f","background":"#d5e6f6","hairColor":"#1d1d22","lips":"#b8404f","lashes":true}}', 30) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanBlondeBraids', 'Woman, blonde braids', 'People', 'woman lady adult person mother blonde braids hair fair blond purple light-skin', '{"face":{"age":"adult","hair":"braids","skin":"#f8dcc4","shirt":"#8a5bb6","background":"#f5ecc6","hairColor":"#e3b657","lashes":true}}', 31) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanBlackLocsEarrings', 'Woman, black locs, earrings', 'People', 'woman lady adult person mother black locs hair earrings teal dark-skin', '{"face":{"age":"adult","hair":"locs","skin":"#7b4a2b","shirt":"#2f8f9b","background":"#f8d9e0","hairColor":"#1d1d22","earrings":true,"lashes":true}}', 32) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanBrownLocsGlasses', 'Woman, brown locs, glasses', 'People', 'woman lady adult person mother brown locs hair glasses spectacles green brown-skin', '{"face":{"age":"adult","hair":"locs","skin":"#a56b43","shirt":"#3b9b6f","background":"#f8e0d0","hairColor":"#6e4526","glasses":true,"lashes":true}}', 33) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanSweptBrownHairEarrings', 'Woman, swept brown hair, earrings', 'People', 'woman lady adult person mother swept brown hair earrings white tan-skin', '{"face":{"age":"adult","hair":"swept","skin":"#dba57a","shirt":"#f4f1ea","background":"#d5e6f6","hairColor":"#6e4526","earrings":true,"lips":"#c94a5a","lashes":true}}', 34) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanSweptBlackHairGlasses', 'Woman, swept black hair, glasses', 'People', 'woman lady adult person mother swept black hair glasses spectacles grey light-skin', '{"face":{"age":"adult","hair":"swept","skin":"#f2c7a5","shirt":"#6f7c8b","background":"#dcefd8","hairColor":"#1d1d22","glasses":true,"lashes":true}}', 35) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanShortBlondeHair', 'Woman, short blonde hair', 'People', 'woman lady adult person mother short blonde hair fair blond teal light-skin', '{"face":{"age":"adult","hair":"short","skin":"#f8dcc4","shirt":"#2f8f9b","background":"#f8d9e0","hairColor":"#e3b657","lashes":true}}', 36) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanShortBlackHairEarrings', 'Woman, short black hair, earrings', 'People', 'woman lady adult person mother short black hair earrings red dark-skin', '{"face":{"age":"adult","hair":"short","skin":"#7b4a2b","shirt":"#c0433a","background":"#f8e0d0","hairColor":"#1d1d22","earrings":true,"lashes":true}}', 37) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanGreyBobPearls', 'Woman, grey bob, pearls', 'People', 'woman lady adult person mother grey bob hair gray necklace pearls purple light-skin', '{"face":{"age":"adult","hair":"bob","skin":"#f2c7a5","shirt":"#8a5bb6","background":"#d5e6f6","hairColor":"#a7a9b3","lashes":true,"wears":"pearls"}}', 38) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanPinkBob', 'Woman, pink bob', 'People', 'woman lady adult person mother pink bob hair black light-skin', '{"face":{"age":"adult","hair":"bob","skin":"#f8dcc4","shirt":"#33333d","background":"#d3edea","hairColor":"#dc6aa4","lashes":true}}', 39) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanSweptBlueHair', 'Woman, swept blue hair', 'People', 'woman lady adult person mother swept blue hair orange light-skin', '{"face":{"age":"adult","hair":"swept","skin":"#f2c7a5","shirt":"#dd8430","background":"#eadcf3","hairColor":"#3f86d6","lashes":true}}', 40) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanLongBrownHairSunHat', 'Woman, long brown hair, sun hat', 'People', 'woman lady adult person mother long brown hair hat sunhat summer green light-skin', '{"face":{"age":"adult","hair":"long","skin":"#f2c7a5","shirt":"#3b9b6f","background":"#f5ecc6","hairColor":"#6e4526","lashes":true,"wears":"sunhat"}}', 41) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanPurpleHeadscarf', 'Woman, purple headscarf', 'People', 'woman lady adult person mother headscarf hijab scarf purple blue tan-skin', '{"face":{"age":"adult","hair":"short","skin":"#c98d62","shirt":"#3b6fb6","background":"#f8e0d0","hairColor":"#1d1d22","lashes":true,"wears":[["headscarf","#8a5bb6"]]}}', 42) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanTealHeadscarf', 'Woman, teal headscarf', 'People', 'woman lady adult person mother headscarf hijab scarf teal white tan-skin', '{"face":{"age":"adult","hair":"short","skin":"#dba57a","shirt":"#f4f1ea","background":"#dcefd8","hairColor":"#1d1d22","lashes":true,"wears":[["headscarf","#2f8f9b"]]}}', 43) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanPinkHeadscarfGlasses', 'Woman, pink headscarf, glasses', 'People', 'woman lady adult person mother headscarf hijab scarf pink glasses spectacles navy brown-skin', '{"face":{"age":"adult","hair":"short","skin":"#a56b43","shirt":"#2c3e63","background":"#f5ecc6","hairColor":"#1d1d22","glasses":true,"lashes":true,"wears":[["headscarf","#d1668f"]]}}', 44) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanLongDarkBrownHairWoollyHat', 'Woman, long dark brown hair, woolly hat', 'People', 'woman lady adult person mother long dark brown hair hat beanie winter woolly orange light-skin', '{"face":{"age":"adult","hair":"long","skin":"#f2c7a5","shirt":"#dd8430","background":"#e3e7ec","hairColor":"#3d2618","lashes":true,"wears":"beanie"}}', 45) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WomanBrownBobBeret', 'Woman, brown bob, beret', 'People', 'woman lady adult person mother brown bob hair hat beret navy tan-skin', '{"face":{"age":"adult","hair":"bob","skin":"#c98d62","shirt":"#2c3e63","background":"#dcefd8","hairColor":"#6e4526","lashes":true,"wears":"beret"}}', 46) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManShortBlackHair', 'Man, short black hair', 'People', 'man gentleman adult person father short black hair blue light-skin', '{"face":{"age":"adult","hair":"short","skin":"#f2c7a5","shirt":"#3b6fb6","background":"#f5ecc6","hairColor":"#1d1d22"}}', 47) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManShortBrownHairGlasses', 'Man, short brown hair, glasses', 'People', 'man gentleman adult person father short brown hair glasses spectacles green light-skin', '{"face":{"age":"adult","hair":"short","skin":"#f8dcc4","shirt":"#3b9b6f","background":"#f8e0d0","hairColor":"#6e4526","glasses":true}}', 48) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManShortDarkBrownHairBeard', 'Man, short dark brown hair, beard', 'People', 'man gentleman adult person father short dark brown hair beard red tan-skin', '{"face":{"age":"adult","hair":"short","skin":"#c98d62","shirt":"#c0433a","background":"#d3edea","hairColor":"#3d2618","beard":true}}', 49) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManShortBlondeHair', 'Man, short blonde hair', 'People', 'man gentleman adult person father short blonde hair fair blond navy light-skin', '{"face":{"age":"adult","hair":"short","skin":"#f8dcc4","shirt":"#2c3e63","background":"#dcefd8","hairColor":"#e3b657"}}', 50) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManShortRedHairFreckles', 'Man, short red hair, freckles', 'People', 'man gentleman adult person father short red hair ginger freckles teal light-skin', '{"face":{"age":"adult","hair":"short","skin":"#f8dcc4","shirt":"#2f8f9b","background":"#d5e6f6","hairColor":"#c6512a","freckles":true}}', 51) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManShortBlackHairStubble', 'Man, short black hair, stubble', 'People', 'man gentleman adult person father short black hair stubble unshaven orange dark-skin', '{"face":{"age":"adult","hair":"short","skin":"#7b4a2b","shirt":"#dd8430","background":"#d3edea","hairColor":"#1d1d22","beard":"stubble"}}', 52) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManBrownHairParted', 'Man, brown hair, parted', 'People', 'man gentleman adult person father brown hair parted purple light-skin', '{"face":{"age":"adult","hair":"sidepart","skin":"#f2c7a5","shirt":"#8a5bb6","background":"#f5ecc6","hairColor":"#6e4526"}}', 53) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManBlackHairPartedGlasses', 'Man, black hair, parted, glasses', 'People', 'man gentleman adult person father black hair parted glasses spectacles grey tan-skin', '{"face":{"age":"adult","hair":"sidepart","skin":"#dba57a","shirt":"#6f7c8b","background":"#f8d9e0","hairColor":"#1d1d22","glasses":true}}', 54) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManBlondeHairPartedGlasses', 'Man, blonde hair, parted, glasses', 'People', 'man gentleman adult person father blonde hair parted fair blond glasses spectacles red light-skin', '{"face":{"age":"adult","hair":"sidepart","skin":"#f2c7a5","shirt":"#c0433a","background":"#d5e6f6","hairColor":"#e3b657","glasses":true}}', 55) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManDarkBrownHairPartedMoustache', 'Man, dark brown hair, parted, moustache', 'People', 'man gentleman adult person father dark brown hair parted moustache white brown-skin', '{"face":{"age":"adult","hair":"sidepart","skin":"#a56b43","shirt":"#f4f1ea","background":"#eadcf3","hairColor":"#3d2618","moustache":true}}', 56) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManGreyHairPartedTie', 'Man, grey hair, parted, tie', 'People', 'man gentleman adult person father grey hair parted gray tie suit smart navy light-skin', '{"face":{"age":"adult","hair":"sidepart","skin":"#f2c7a5","shirt":"#2c3e63","background":"#dcefd8","hairColor":"#a7a9b3","wears":["suit","tie"]}}', 57) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManBlackQuiff', 'Man, black quiff', 'People', 'man gentleman adult person father black quiff hair yellow tan-skin', '{"face":{"age":"adult","hair":"quiff","skin":"#c98d62","shirt":"#e8b93a","background":"#d5e6f6","hairColor":"#1d1d22"}}', 58) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManBrownQuiffFullBeard', 'Man, brown quiff, full beard', 'People', 'man gentleman adult person father brown quiff hair beard bearded black light-skin', '{"face":{"age":"adult","hair":"quiff","skin":"#f8dcc4","shirt":"#33333d","background":"#f5ecc6","hairColor":"#6e4526","beard":"full"}}', 59) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManBlondeQuiffStubble', 'Man, blonde quiff, stubble', 'People', 'man gentleman adult person father blonde quiff hair fair blond stubble unshaven green light-skin', '{"face":{"age":"adult","hair":"quiff","skin":"#f2c7a5","shirt":"#3b9b6f","background":"#eadcf3","hairColor":"#e3b657","beard":"stubble"}}', 60) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManRedQuiff', 'Man, red quiff', 'People', 'man gentleman adult person father red quiff hair ginger purple light-skin', '{"face":{"age":"adult","hair":"quiff","skin":"#f8dcc4","shirt":"#8a5bb6","background":"#d3edea","hairColor":"#c6512a"}}', 61) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManCroppedBlackHair', 'Man, cropped black hair', 'People', 'man gentleman adult person father cropped black hair teal dark-skin', '{"face":{"age":"adult","hair":"buzz","skin":"#7b4a2b","shirt":"#2f8f9b","background":"#f5ecc6","hairColor":"#1d1d22"}}', 62) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManCroppedDarkBrownHairBeard', 'Man, cropped dark brown hair, beard', 'People', 'man gentleman adult person father cropped dark brown hair beard blue brown-skin', '{"face":{"age":"adult","hair":"buzz","skin":"#a56b43","shirt":"#3b6fb6","background":"#f8d9e0","hairColor":"#3d2618","beard":true}}', 63) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManCroppedBrownHairGlasses', 'Man, cropped brown hair, glasses', 'People', 'man gentleman adult person father cropped brown hair glasses spectacles orange light-skin', '{"face":{"age":"adult","hair":"buzz","skin":"#f2c7a5","shirt":"#dd8430","background":"#dcefd8","hairColor":"#6e4526","glasses":true}}', 64) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManBald', 'Man, bald', 'People', 'man gentleman adult person father bald red dark-skin', '{"face":{"age":"adult","hair":"bald","skin":"#7b4a2b","shirt":"#c0433a","background":"#d5e6f6"}}', 65) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManBaldFullBeard', 'Man, bald, full beard', 'People', 'man gentleman adult person father bald beard bearded teal light-skin', '{"face":{"age":"adult","hair":"bald","skin":"#f2c7a5","shirt":"#2f8f9b","background":"#f8e0d0","hairColor":"#6e4526","beard":"full"}}', 66) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManBaldGlasses', 'Man, bald, glasses', 'People', 'man gentleman adult person father bald glasses spectacles navy tan-skin', '{"face":{"age":"adult","hair":"bald","skin":"#dba57a","shirt":"#2c3e63","background":"#f5ecc6","glasses":true}}', 67) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManBaldBeard', 'Man, bald, beard', 'People', 'man gentleman adult person father bald beard green light-skin', '{"face":{"age":"adult","hair":"bald","skin":"#f8dcc4","shirt":"#3b9b6f","background":"#eadcf3","hairColor":"#c6512a","beard":true}}', 68) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManBaldStubbleGlasses', 'Man, bald, stubble, glasses', 'People', 'man gentleman adult person father bald stubble unshaven glasses spectacles purple brown-skin', '{"face":{"age":"adult","hair":"bald","skin":"#a56b43","shirt":"#8a5bb6","background":"#dcefd8","beard":"stubble","glasses":true}}', 69) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManThinBrownHair', 'Man, thin brown hair', 'People', 'man gentleman adult person father thin brown hair blue light-skin', '{"face":{"age":"adult","hair":"receding","skin":"#f2c7a5","shirt":"#3b6fb6","background":"#f8d9e0","hairColor":"#6e4526"}}', 70) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManThinGreyHairGlasses', 'Man, thin grey hair, glasses', 'People', 'man gentleman adult person father thin grey hair gray glasses spectacles red light-skin', '{"face":{"age":"adult","hair":"receding","skin":"#f8dcc4","shirt":"#c0433a","background":"#d3edea","hairColor":"#a7a9b3","glasses":true}}', 71) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManThinBlackHairMoustache', 'Man, thin black hair, moustache', 'People', 'man gentleman adult person father thin black hair moustache orange tan-skin', '{"face":{"age":"adult","hair":"receding","skin":"#c98d62","shirt":"#dd8430","background":"#e3e7ec","hairColor":"#1d1d22","moustache":true}}', 72) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManCurlyBlackHair', 'Man, curly black hair', 'People', 'man gentleman adult person father curly black hair green brown-skin', '{"face":{"age":"adult","hair":"curly","skin":"#a56b43","shirt":"#3b9b6f","background":"#f8e0d0","hairColor":"#1d1d22"}}', 73) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManCurlyBrownHairGlasses', 'Man, curly brown hair, glasses', 'People', 'man gentleman adult person father curly brown hair glasses spectacles navy light-skin', '{"face":{"age":"adult","hair":"curly","skin":"#f2c7a5","shirt":"#2c3e63","background":"#d3edea","hairColor":"#6e4526","glasses":true}}', 74) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManCurlyRedHairFullBeard', 'Man, curly red hair, full beard', 'People', 'man gentleman adult person father curly red hair ginger beard bearded blue light-skin', '{"face":{"age":"adult","hair":"curly","skin":"#f8dcc4","shirt":"#3b6fb6","background":"#f5ecc6","hairColor":"#c6512a","beard":"full"}}', 75) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManCurlyBlondeHair', 'Man, curly blonde hair', 'People', 'man gentleman adult person father curly blonde hair fair blond purple light-skin', '{"face":{"age":"adult","hair":"curly","skin":"#f8dcc4","shirt":"#8a5bb6","background":"#dcefd8","hairColor":"#e3b657"}}', 76) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManSpikyBlackHair', 'Man, spiky black hair', 'People', 'man gentleman adult person father spiky black hair red light-skin', '{"face":{"age":"adult","hair":"spiky","skin":"#f2c7a5","shirt":"#c0433a","background":"#eadcf3","hairColor":"#1d1d22"}}', 77) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManSpikyBlondeHair', 'Man, spiky blonde hair', 'People', 'man gentleman adult person father spiky blonde hair fair blond orange light-skin', '{"face":{"age":"adult","hair":"spiky","skin":"#f8dcc4","shirt":"#dd8430","background":"#d5e6f6","hairColor":"#e3b657"}}', 78) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManBlackAfroBeard', 'Man, black afro, beard', 'People', 'man gentleman adult person father black afro hair beard purple dark-skin', '{"face":{"age":"adult","hair":"afro","skin":"#7b4a2b","shirt":"#8a5bb6","background":"#f8e0d0","hairColor":"#1d1d22","beard":true}}', 79) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManDarkBrownAfro', 'Man, dark brown afro', 'People', 'man gentleman adult person father dark brown afro hair teal brown-skin', '{"face":{"age":"adult","hair":"afro","skin":"#a56b43","shirt":"#2f8f9b","background":"#f5ecc6","hairColor":"#3d2618"}}', 80) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManBlackFlatTop', 'Man, black flat top', 'People', 'man gentleman adult person father black flat top hair yellow dark-skin', '{"face":{"age":"adult","hair":"flattop","skin":"#7b4a2b","shirt":"#e8b93a","background":"#eadcf3","hairColor":"#1d1d22"}}', 81) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManBlackLocsBeard', 'Man, black locs, beard', 'People', 'man gentleman adult person father black locs hair beard navy brown-skin', '{"face":{"age":"adult","hair":"locs","skin":"#a56b43","shirt":"#2c3e63","background":"#d3edea","hairColor":"#1d1d22","beard":true}}', 82) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManBlackLocsGlasses', 'Man, black locs, glasses', 'People', 'man gentleman adult person father black locs hair glasses spectacles grey dark-skin', '{"face":{"age":"adult","hair":"locs","skin":"#7b4a2b","shirt":"#6f7c8b","background":"#f8d9e0","hairColor":"#1d1d22","glasses":true}}', 83) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManLongBrownHairBeard', 'Man, long brown hair, beard', 'People', 'man gentleman adult person father long brown hair beard green light-skin', '{"face":{"age":"adult","hair":"long","skin":"#f2c7a5","shirt":"#3b9b6f","background":"#d5e6f6","hairColor":"#6e4526","beard":true}}', 84) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManLongBlondeHair', 'Man, long blonde hair', 'People', 'man gentleman adult person father long blonde hair fair blond white light-skin', '{"face":{"age":"adult","hair":"long","skin":"#f8dcc4","shirt":"#f4f1ea","background":"#f8e0d0","hairColor":"#e3b657"}}', 85) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManDarkBrownHairInABunFullBeard', 'Man, dark brown hair in a bun, full beard', 'People', 'man gentleman adult person father dark brown hair in a bun beard bearded black tan-skin', '{"face":{"age":"adult","hair":"bun","skin":"#c98d62","shirt":"#33333d","background":"#dcefd8","hairColor":"#3d2618","beard":"full"}}', 86) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManGreenMohawk', 'Man, green mohawk', 'People', 'man gentleman adult person father green mohawk hair black light-skin', '{"face":{"age":"adult","hair":"mohawk","skin":"#f8dcc4","shirt":"#33333d","background":"#f8d9e0","hairColor":"#3da27a"}}', 87) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManOrangeTurbanFullBeard', 'Man, orange turban, full beard', 'People', 'man gentleman adult person father turban orange beard bearded white tan-skin', '{"face":{"age":"adult","hair":"short","skin":"#dba57a","shirt":"#f4f1ea","background":"#d3edea","hairColor":"#1d1d22","beard":"full","wears":[["turban","#dd8430"]]}}', 88) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManPurpleTurbanBeard', 'Man, purple turban, beard', 'People', 'man gentleman adult person father turban purple beard blue tan-skin', '{"face":{"age":"adult","hair":"short","skin":"#c98d62","shirt":"#3b6fb6","background":"#f8e0d0","hairColor":"#1d1d22","beard":true,"wears":[["turban","#8a5bb6"]]}}', 89) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManShortDarkBrownHairWoollyHatStubble', 'Man, short dark brown hair, woolly hat, stubble', 'People', 'man gentleman adult person father short dark brown hair hat beanie winter woolly stubble unshaven grey light-skin', '{"face":{"age":"adult","hair":"short","skin":"#f2c7a5","shirt":"#6f7c8b","background":"#d5e6f6","hairColor":"#3d2618","beard":"stubble","wears":"beanie"}}', 90) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManShortBrownHairWideHat', 'Man, short brown hair, wide hat', 'People', 'man gentleman adult person father short brown hair hat cowboy yellow tan-skin', '{"face":{"age":"adult","hair":"short","skin":"#dba57a","shirt":"#e8b93a","background":"#d3edea","hairColor":"#6e4526","wears":"widehat"}}', 91) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManShortBlackHairSunglasses', 'Man, short black hair, sunglasses', 'People', 'man gentleman adult person father short black hair sunglasses shades light-skin', '{"face":{"age":"adult","hair":"short","skin":"#f2c7a5","shirt":"#33333d","background":"#f8d9e0","hairColor":"#1d1d22","wears":"sunglasses"}}', 92) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManRedCap', 'Man, red cap', 'People', 'man gentleman adult person father hat baseball red cap hair light-skin', '{"face":{"age":"adult","hair":"cap","skin":"#f2c7a5","shirt":"#c0433a","background":"#dcefd8","hairColor":"#6e4526"}}', 93) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ManGreenCap', 'Man, green cap', 'People', 'man gentleman adult person father hat baseball green cap hair dark-skin', '{"face":{"age":"adult","hair":"cap","skin":"#7b4a2b","shirt":"#3b9b6f","background":"#f5ecc6","hairColor":"#1d1d22"}}', 94) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OlderWomanGreyHairInABunGlasses', 'Older woman, grey hair in a bun, glasses', 'People', 'woman lady elder old older grandmother gran person grey hair in a bun gray glasses spectacles purple light-skin', '{"face":{"age":"elder","hair":"bun","skin":"#f2c7a5","shirt":"#8a5bb6","background":"#f5ecc6","hairColor":"#a7a9b3","glasses":true,"lashes":true}}', 95) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OlderWomanWhiteHairInABun', 'Older woman, white hair in a bun', 'People', 'woman lady elder old older grandmother gran person white hair in a bun blue light-skin', '{"face":{"age":"elder","hair":"bun","skin":"#f8dcc4","shirt":"#3b6fb6","background":"#f8d9e0","hairColor":"#dcdee7","lashes":true}}', 96) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OlderWomanCurlyWhiteHairGlasses', 'Older woman, curly white hair, glasses', 'People', 'woman lady elder old older grandmother gran person curly white hair glasses spectacles green light-skin', '{"face":{"age":"elder","hair":"curly","skin":"#f8dcc4","shirt":"#3b9b6f","background":"#eadcf3","hairColor":"#dcdee7","glasses":true,"lashes":true}}', 97) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OlderWomanCurlyGreyHair', 'Older woman, curly grey hair', 'People', 'woman lady elder old older grandmother gran person curly grey hair gray red dark-skin', '{"face":{"age":"elder","hair":"curly","skin":"#7b4a2b","shirt":"#c0433a","background":"#d5e6f6","hairColor":"#a7a9b3","lashes":true}}', 98) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OlderWomanWhiteBobPearls', 'Older woman, white bob, pearls', 'People', 'woman lady elder old older grandmother gran person white bob hair necklace pearls teal light-skin', '{"face":{"age":"elder","hair":"bob","skin":"#f2c7a5","shirt":"#2f8f9b","background":"#f8e0d0","hairColor":"#dcdee7","lashes":true,"wears":"pearls"}}', 99) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OlderWomanGreyBob', 'Older woman, grey bob', 'People', 'woman lady elder old older grandmother gran person grey bob hair gray orange tan-skin', '{"face":{"age":"elder","hair":"bob","skin":"#dba57a","shirt":"#dd8430","background":"#d3edea","hairColor":"#a7a9b3","lashes":true}}', 100) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OlderWomanLongGreyHair', 'Older woman, long grey hair', 'People', 'woman lady elder old older grandmother gran person long grey hair gray navy tan-skin', '{"face":{"age":"elder","hair":"long","skin":"#c98d62","shirt":"#2c3e63","background":"#dcefd8","hairColor":"#a7a9b3","lashes":true}}', 101) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OlderWomanShortWhiteHairGlassesEarrings', 'Older woman, short white hair, glasses, earrings', 'People', 'woman lady elder old older grandmother gran person short white hair glasses spectacles earrings pink light-skin', '{"face":{"age":"elder","hair":"short","skin":"#f8dcc4","shirt":"#d1668f","background":"#f5ecc6","hairColor":"#dcdee7","glasses":true,"earrings":true,"lashes":true}}', 102) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OlderWomanShortGreyHair', 'Older woman, short grey hair', 'People', 'woman lady elder old older grandmother gran person short grey hair gray yellow brown-skin', '{"face":{"age":"elder","hair":"short","skin":"#a56b43","shirt":"#e8b93a","background":"#eadcf3","hairColor":"#a7a9b3","lashes":true}}', 103) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OlderWomanWavyWhiteHair', 'Older woman, wavy white hair', 'People', 'woman lady elder old older grandmother gran person wavy white hair black light-skin', '{"face":{"age":"elder","hair":"wavy","skin":"#f2c7a5","shirt":"#33333d","background":"#d5e6f6","hairColor":"#dcdee7","lips":"#c94a5a","lashes":true}}', 104) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OlderWomanWhiteAfroEarrings', 'Older woman, white afro, earrings', 'People', 'woman lady elder old older grandmother gran person white afro hair earrings purple dark-skin', '{"face":{"age":"elder","hair":"afro","skin":"#7b4a2b","shirt":"#8a5bb6","background":"#d3edea","hairColor":"#dcdee7","earrings":true,"lashes":true}}', 105) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OlderWomanNavyHeadscarf', 'Older woman, navy headscarf', 'People', 'woman lady elder old older grandmother gran person headscarf hijab scarf navy green tan-skin', '{"face":{"age":"elder","hair":"bun","skin":"#dba57a","shirt":"#3b9b6f","background":"#f8d9e0","hairColor":"#a7a9b3","lashes":true,"wears":[["headscarf","#2c3e63"]]}}', 106) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OlderManBald', 'Older man, bald', 'People', 'man elder old older grandfather grandad person bald blue light-skin', '{"face":{"age":"elder","hair":"bald","skin":"#f2c7a5","shirt":"#3b6fb6","background":"#dcefd8","hairColor":"#a7a9b3"}}', 107) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OlderManBaldGlasses', 'Older man, bald, glasses', 'People', 'man elder old older grandfather grandad person bald glasses spectacles red light-skin', '{"face":{"age":"elder","hair":"bald","skin":"#f8dcc4","shirt":"#c0433a","background":"#d5e6f6","hairColor":"#dcdee7","glasses":true}}', 108) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OlderManBaldFullBeard', 'Older man, bald, full beard', 'People', 'man elder old older grandfather grandad person bald beard bearded teal dark-skin', '{"face":{"age":"elder","hair":"bald","skin":"#7b4a2b","shirt":"#2f8f9b","background":"#f8e0d0","hairColor":"#dcdee7","beard":"full"}}', 109) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OlderManBaldMoustache', 'Older man, bald, moustache', 'People', 'man elder old older grandfather grandad person bald moustache purple tan-skin', '{"face":{"age":"elder","hair":"bald","skin":"#dba57a","shirt":"#8a5bb6","background":"#d3edea","hairColor":"#a7a9b3","moustache":true}}', 110) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OlderManThinWhiteHair', 'Older man, thin white hair', 'People', 'man elder old older grandfather grandad person thin white hair green light-skin', '{"face":{"age":"elder","hair":"receding","skin":"#f2c7a5","shirt":"#3b9b6f","background":"#f5ecc6","hairColor":"#dcdee7"}}', 111) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OlderManThinGreyHairGlasses', 'Older man, thin grey hair, glasses', 'People', 'man elder old older grandfather grandad person thin grey hair gray glasses spectacles orange brown-skin', '{"face":{"age":"elder","hair":"receding","skin":"#a56b43","shirt":"#dd8430","background":"#eadcf3","hairColor":"#a7a9b3","glasses":true}}', 112) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OlderManShortWhiteHair', 'Older man, short white hair', 'People', 'man elder old older grandfather grandad person short white hair navy light-skin', '{"face":{"age":"elder","hair":"short","skin":"#f8dcc4","shirt":"#2c3e63","background":"#f8d9e0","hairColor":"#dcdee7"}}', 113) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OlderManShortGreyHairMoustacheGlasses', 'Older man, short grey hair, moustache, glasses', 'People', 'man elder old older grandfather grandad person short grey hair gray moustache glasses spectacles yellow tan-skin', '{"face":{"age":"elder","hair":"short","skin":"#c98d62","shirt":"#e8b93a","background":"#d5e6f6","hairColor":"#a7a9b3","moustache":true,"glasses":true}}', 114) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OlderManShortWhiteHairLongBeard', 'Older man, short white hair, long beard', 'People', 'man elder old older grandfather grandad person short white hair beard bearded long black light-skin', '{"face":{"age":"elder","hair":"short","skin":"#f2c7a5","shirt":"#33333d","background":"#dcefd8","hairColor":"#dcdee7","beard":"long"}}', 115) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OlderManShortGreyHairBeard', 'Older man, short grey hair, beard', 'People', 'man elder old older grandfather grandad person short grey hair gray beard white dark-skin', '{"face":{"age":"elder","hair":"short","skin":"#7b4a2b","shirt":"#f4f1ea","background":"#f5ecc6","hairColor":"#a7a9b3","beard":true}}', 116) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OlderManWhiteHairPartedBowTie', 'Older man, white hair, parted, bow tie', 'People', 'man elder old older grandfather grandad person white hair parted bowtie tie smart red tan-skin', '{"face":{"age":"elder","hair":"sidepart","skin":"#dba57a","shirt":"#c0433a","background":"#d3edea","hairColor":"#dcdee7","wears":"bowtie"}}', 117) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OlderManShortGreyHairFlatCap', 'Older man, short grey hair, flat cap', 'People', 'man elder old older grandfather grandad person short grey hair gray hat cap green light-skin', '{"face":{"age":"elder","hair":"short","skin":"#f8dcc4","shirt":"#3b9b6f","background":"#f8e0d0","hairColor":"#a7a9b3","wears":"flatcap"}}', 118) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OlderManCurlyWhiteHair', 'Older man, curly white hair', 'People', 'man elder old older grandfather grandad person curly white hair blue brown-skin', '{"face":{"age":"elder","hair":"curly","skin":"#a56b43","shirt":"#3b6fb6","background":"#eadcf3","hairColor":"#dcdee7"}}', 119) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OlderManRedTurbanLongBeard', 'Older man, red turban, long beard', 'People', 'man elder old older grandfather grandad person turban red beard bearded long grey tan-skin', '{"face":{"age":"elder","hair":"short","skin":"#c98d62","shirt":"#6f7c8b","background":"#f8d9e0","hairColor":"#dcdee7","beard":"long","wears":[["turban","#c0433a"]]}}', 120) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('GirlBrownPigtails', 'Girl, brown pigtails', 'People', 'girl child kid daughter young person brown pigtails hair red light-skin', '{"face":{"age":"child","hair":"pigtails","skin":"#f2c7a5","shirt":"#c0433a","background":"#f5ecc6","hairColor":"#6e4526"}}', 121) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('GirlBlackPigtails', 'Girl, black pigtails', 'People', 'girl child kid daughter young person black pigtails hair yellow dark-skin', '{"face":{"age":"child","hair":"pigtails","skin":"#7b4a2b","shirt":"#e8b93a","background":"#d3edea","hairColor":"#1d1d22"}}', 122) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('GirlBlondePigtailsGlasses', 'Girl, blonde pigtails, glasses', 'People', 'girl child kid daughter young person blonde pigtails hair fair blond glasses spectacles purple light-skin', '{"face":{"age":"child","hair":"pigtails","skin":"#f8dcc4","shirt":"#8a5bb6","background":"#dcefd8","hairColor":"#e3b657","glasses":true}}', 123) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('GirlRedBraidsFreckles', 'Girl, red braids, freckles', 'People', 'girl child kid daughter young person red braids hair ginger freckles green light-skin', '{"face":{"age":"child","hair":"braids","skin":"#f8dcc4","shirt":"#3b9b6f","background":"#d5e6f6","hairColor":"#c6512a","freckles":true}}', 124) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('GirlBlackBraids', 'Girl, black braids', 'People', 'girl child kid daughter young person black braids hair orange brown-skin', '{"face":{"age":"child","hair":"braids","skin":"#a56b43","shirt":"#dd8430","background":"#f8d9e0","hairColor":"#1d1d22"}}', 125) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('GirlBlackBob', 'Girl, black bob', 'People', 'girl child kid daughter young person black bob hair teal light-skin', '{"face":{"age":"child","hair":"bob","skin":"#f2c7a5","shirt":"#2f8f9b","background":"#f8e0d0","hairColor":"#1d1d22"}}', 126) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('GirlLongBlondeHair', 'Girl, long blonde hair', 'People', 'girl child kid daughter young person long blonde hair fair blond pink light-skin', '{"face":{"age":"child","hair":"long","skin":"#f8dcc4","shirt":"#d1668f","background":"#d5e6f6","hairColor":"#e3b657"}}', 127) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('GirlBrownPonytail', 'Girl, brown ponytail', 'People', 'girl child kid daughter young person brown ponytail hair blue tan-skin', '{"face":{"age":"child","hair":"ponytail","skin":"#dba57a","shirt":"#3b6fb6","background":"#eadcf3","hairColor":"#6e4526"}}', 128) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('GirlCurlyDarkBrownHairGlasses', 'Girl, curly dark brown hair, glasses', 'People', 'girl child kid daughter young person curly dark brown hair glasses spectacles white tan-skin', '{"face":{"age":"child","hair":"curly","skin":"#c98d62","shirt":"#f4f1ea","background":"#d3edea","hairColor":"#3d2618","glasses":true}}', 129) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('GirlBlackAfro', 'Girl, black afro', 'People', 'girl child kid daughter young person black afro hair red dark-skin', '{"face":{"age":"child","hair":"afro","skin":"#7b4a2b","shirt":"#c0433a","background":"#eadcf3","hairColor":"#1d1d22"}}', 130) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('GirlLongLightBrownHairAndAFringe', 'Girl, long light brown hair and a fringe', 'People', 'girl child kid daughter young person long light brown hair and a fringe navy light-skin', '{"face":{"age":"child","hair":"fringe","skin":"#f2c7a5","shirt":"#2c3e63","background":"#f8d9e0","hairColor":"#a0703f"}}', 131) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('GirlBlueHeadscarf', 'Girl, blue headscarf', 'People', 'girl child kid daughter young person headscarf hijab scarf blue yellow tan-skin', '{"face":{"age":"child","hair":"short","skin":"#dba57a","shirt":"#e8b93a","background":"#dcefd8","hairColor":"#1d1d22","wears":[["headscarf","#3b6fb6"]]}}', 132) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('BoyShortBrownHair', 'Boy, short brown hair', 'People', 'boy child kid son young person short brown hair green light-skin', '{"face":{"age":"child","hair":"short","skin":"#f2c7a5","shirt":"#3b9b6f","background":"#d5e6f6","hairColor":"#6e4526"}}', 133) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('BoyShortBlackHairGlasses', 'Boy, short black hair, glasses', 'People', 'boy child kid son young person short black hair glasses spectacles red tan-skin', '{"face":{"age":"child","hair":"short","skin":"#dba57a","shirt":"#c0433a","background":"#f8e0d0","hairColor":"#1d1d22","glasses":true}}', 134) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('BoyShortBlondeHair', 'Boy, short blonde hair', 'People', 'boy child kid son young person short blonde hair fair blond blue light-skin', '{"face":{"age":"child","hair":"short","skin":"#f8dcc4","shirt":"#3b6fb6","background":"#dcefd8","hairColor":"#e3b657"}}', 135) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('BoyShortRedHairFreckles', 'Boy, short red hair, freckles', 'People', 'boy child kid son young person short red hair ginger freckles navy light-skin', '{"face":{"age":"child","hair":"short","skin":"#f8dcc4","shirt":"#2c3e63","background":"#d3edea","hairColor":"#c6512a","freckles":true}}', 136) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('BoyCurlyBlackHair', 'Boy, curly black hair', 'People', 'boy child kid son young person curly black hair orange dark-skin', '{"face":{"age":"child","hair":"curly","skin":"#7b4a2b","shirt":"#dd8430","background":"#eadcf3","hairColor":"#1d1d22"}}', 137) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('BoyCurlyBrownHairGlasses', 'Boy, curly brown hair, glasses', 'People', 'boy child kid son young person curly brown hair glasses spectacles teal light-skin', '{"face":{"age":"child","hair":"curly","skin":"#f2c7a5","shirt":"#2f8f9b","background":"#f8d9e0","hairColor":"#6e4526","glasses":true}}', 138) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('BoySpikyBlondeHair', 'Boy, spiky blonde hair', 'People', 'boy child kid son young person spiky blonde hair fair blond red light-skin', '{"face":{"age":"child","hair":"spiky","skin":"#f8dcc4","shirt":"#c0433a","background":"#f5ecc6","hairColor":"#e3b657"}}', 139) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('BoySpikyBlackHair', 'Boy, spiky black hair', 'People', 'boy child kid son young person spiky black hair purple light-skin', '{"face":{"age":"child","hair":"spiky","skin":"#f2c7a5","shirt":"#8a5bb6","background":"#d3edea","hairColor":"#1d1d22"}}', 140) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('BoyBlackFlatTop', 'Boy, black flat top', 'People', 'boy child kid son young person black flat top hair yellow brown-skin', '{"face":{"age":"child","hair":"flattop","skin":"#a56b43","shirt":"#e8b93a","background":"#d5e6f6","hairColor":"#1d1d22"}}', 141) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('BoyDarkBrownHairParted', 'Boy, dark brown hair, parted', 'People', 'boy child kid son young person dark brown hair parted white tan-skin', '{"face":{"age":"child","hair":"sidepart","skin":"#c98d62","shirt":"#f4f1ea","background":"#dcefd8","hairColor":"#3d2618"}}', 142) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('BoyBlueCap', 'Boy, blue cap', 'People', 'boy child kid son young person hat baseball blue cap hair light-skin', '{"face":{"age":"child","hair":"cap","skin":"#f2c7a5","shirt":"#3b6fb6","background":"#f5ecc6","hairColor":"#6e4526"}}', 143) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('BoyBlackAfroHeadphones', 'Boy, black afro, headphones', 'People', 'boy child kid son young person black afro hair headphones music green brown-skin', '{"face":{"age":"child","hair":"afro","skin":"#a56b43","shirt":"#3b9b6f","background":"#f8e0d0","hairColor":"#1d1d22","wears":"headphones"}}', 144) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Accountant', 'Accountant', 'Jobs', 'job work accounts accounting bookkeeping finance office money numbers', '{"face":{"age":"adult","hair":"bob","hairColor":"#1d1d22","skin":"#f2c7a5","shirt":"#2c3e63","background":"#dcefd8","wears":["suit",["tie","#3b9b6f"]],"holds":"calculator","glasses":true,"lashes":true}}', 145) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Bookkeeper', 'Bookkeeper', 'Jobs', 'job work accounts accounting ledger finance office money', '{"face":{"age":"adult","hair":"bun","hairColor":"#c6512a","skin":"#f8dcc4","shirt":"#2f8f9b","background":"#f5ecc6","wears":"collar","holds":"ledger","lashes":true}}', 146) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Auditor', 'Auditor', 'Jobs', 'job work audit accounts accounting check inspect finance office', '{"face":{"age":"adult","hair":"sidepart","hairColor":"#a7a9b3","skin":"#f2c7a5","shirt":"#6f7c8b","background":"#d5e6f6","wears":["suit",["tie","#8a5bb6"]],"holds":"magnifier","glasses":true}}', 147) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('TaxAdviser', 'Tax adviser', 'Jobs', 'job work tax taxes accounts accounting finance office', '{"face":{"age":"adult","hair":"short","hairColor":"#3d2618","skin":"#c98d62","shirt":"#6b4a35","background":"#d3edea","wears":["suit",["tie","#dd8430"]],"holds":"paper","moustache":true}}', 148) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Banker', 'Banker', 'Jobs', 'job work bank finance money office loan', '{"face":{"age":"adult","hair":"sidepart","hairColor":"#6e4526","skin":"#f8dcc4","shirt":"#33333d","background":"#f5ecc6","wears":["suit",["tie","#c0433a"]],"holds":"coins"}}', 149) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Manager', 'Manager', 'Jobs', 'job work boss office director business', '{"face":{"age":"adult","hair":"swept","hairColor":"#e3b657","skin":"#f2c7a5","shirt":"#2c3e63","background":"#eadcf3","wears":"suit","holds":"suitcase","lashes":true,"lips":"#c94a5a"}}', 150) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Salesperson', 'Salesperson', 'Jobs', 'job work sales seller shop price', '{"face":{"age":"adult","hair":"quiff","hairColor":"#1d1d22","skin":"#dba57a","shirt":"#3f7fb8","background":"#f8e0d0","wears":["suit",["tie","#e8b93a"]],"holds":"pricetag"}}', 151) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EstateAgent', 'Estate agent', 'Jobs', 'job work property house letting realtor sales', '{"face":{"age":"adult","hair":"wavy","hairColor":"#6e4526","skin":"#f2c7a5","shirt":"#a33b5c","background":"#d5e6f6","wears":"suit","holds":"key","lashes":true,"lips":"#c94a5a"}}', 152) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Lawyer', 'Lawyer', 'Jobs', 'job work law solicitor attorney legal court', '{"face":{"age":"adult","hair":"fringe","hairColor":"#1d1d22","skin":"#f2c7a5","shirt":"#33333d","background":"#f8d9e0","wears":"suit","holds":"scales","lashes":true}}', 153) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Judge', 'Judge', 'Jobs', 'job work law legal court', '{"face":{"age":"adult","hair":"short","hairColor":"#a7a9b3","skin":"#f2c7a5","shirt":"#33333d","background":"#f5ecc6","wears":["wig","robe"],"glasses":true}}', 154) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Receptionist', 'Receptionist', 'Jobs', 'job work desk office front welcome hotel', '{"face":{"age":"adult","hair":"bun","hairColor":"#3d2618","skin":"#a56b43","shirt":"#8a5bb6","background":"#d3edea","wears":["collar",["neckerchief","#e8b93a"]],"holds":"bell","lashes":true,"lips":"#c94a5a"}}', 155) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('CallCentreAgent', 'Call centre agent', 'Jobs', 'job work support helpdesk customer service telephone office', '{"face":{"age":"adult","hair":"ponytail","hairColor":"#c6512a","skin":"#f8dcc4","shirt":"#2f8f9b","background":"#eadcf3","wears":["headset","lanyard"],"lashes":true}}', 156) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Programmer', 'Programmer', 'Jobs', 'job work developer software coder computer engineer office', '{"face":{"age":"adult","hair":"curly","hairColor":"#1d1d22","skin":"#a56b43","shirt":"#4a5568","background":"#d5e6f6","wears":"hoodie","holds":"laptop","glasses":true}}', 157) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Designer', 'Designer', 'Jobs', 'job work design creative graphic office', '{"face":{"age":"adult","hair":"bob","hairColor":"#dc6aa4","skin":"#f8dcc4","shirt":"#33333d","background":"#f5ecc6","glasses":true,"holds":"palette","lashes":true}}', 158) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Architect', 'Architect', 'Jobs', 'job work plans drawing building design', '{"face":{"age":"adult","hair":"receding","hairColor":"#a7a9b3","skin":"#c98d62","shirt":"#33333d","background":"#d5e6f6","glasses":true,"wears":[["scarf","#c98a2b"]],"holds":"plans"}}', 159) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Engineer', 'Engineer', 'Jobs', 'job work engineering site plans', '{"face":{"age":"adult","hair":"ponytail","hairColor":"#1d1d22","skin":"#dba57a","shirt":"#3b6fb6","background":"#f5ecc6","wears":[["hardhat","#f4f6f9"],"vest"],"holds":"plans","lashes":true}}', 160) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Builder', 'Builder', 'Jobs', 'job work construction site building worker', '{"face":{"age":"adult","hair":"short","hairColor":"#6e4526","skin":"#f2c7a5","shirt":"#5b6b7c","background":"#d5e6f6","wears":["hardhat","vest"],"beard":"stubble"}}', 161) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Carpenter', 'Carpenter', 'Jobs', 'job work wood joiner builder', '{"face":{"age":"adult","hair":"short","hairColor":"#c6512a","skin":"#f8dcc4","shirt":"#c25a3a","background":"#dcefd8","wears":[["overalls","#8a5a2b"]],"holds":"hammer","beard":"full"}}', 162) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Plumber', 'Plumber', 'Jobs', 'job work pipes water tap repair', '{"face":{"age":"adult","hair":"short","hairColor":"#1d1d22","skin":"#c98d62","shirt":"#f4f1ea","background":"#d3edea","wears":[["flatcap","#3b6fb6"],"overalls"],"holds":"tap","moustache":true}}', 163) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Electrician', 'Electrician', 'Jobs', 'job work electric power wiring repair', '{"face":{"age":"adult","hair":"short","hairColor":"#3d2618","skin":"#a56b43","shirt":"#4a5568","background":"#eadcf3","wears":[["hardhat","#3b6fb6"]],"holds":"bolt"}}', 164) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Mechanic', 'Mechanic', 'Jobs', 'job work garage car repair engine', '{"face":{"age":"adult","hair":"short","hairColor":"#1d1d22","skin":"#7b4a2b","shirt":"#7c8896","background":"#f8e0d0","wears":[["flatcap","#c0433a"],["overalls","#3a4250"]],"holds":"wrench","beard":"stubble"}}', 165) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Welder', 'Welder', 'Jobs', 'job work metal factory weld', '{"face":{"age":"adult","hair":"short","hairColor":"#6e4526","skin":"#f2c7a5","shirt":"#6b4a35","background":"#f5ecc6","wears":["weldmask",["overalls","#4b5563"]]}}', 166) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('FactoryWorker', 'Factory worker', 'Jobs', 'job work factory industry production', '{"face":{"age":"adult","hair":"bun","hairColor":"#1d1d22","skin":"#f2c7a5","shirt":"#3f7fb8","background":"#e3e7ec","wears":[["bandana","#f0b93a"],["overalls","#2c3e63"]],"holds":"wrench","lashes":true}}', 167) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('HousePainter', 'House painter', 'Jobs', 'job work decorator paint walls', '{"face":{"age":"adult","hair":"short","hairColor":"#e3b657","skin":"#f8dcc4","shirt":"#f4f1ea","background":"#d5e6f6","wears":[["flatcap","#f4f1ea"],["overalls","#e9e4d8"]],"holds":"roller"}}', 168) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Gardener', 'Gardener', 'Jobs', 'job work garden plants flowers', '{"face":{"age":"adult","hair":"bob","hairColor":"#a7a9b3","skin":"#f2c7a5","shirt":"#3b9b6f","background":"#f5ecc6","wears":[["sunhat","#e6bd60"],["overalls","#4f7a4a"]],"holds":"plant","lashes":true}}', 169) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Farmer', 'Farmer', 'Jobs', 'job work farm field tractor animals', '{"face":{"age":"adult","hair":"short","hairColor":"#6e4526","skin":"#f2c7a5","shirt":"#c0433a","background":"#dcefd8","wears":["strawhat","overalls"]}}', 170) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Fisher', 'Fisher', 'Jobs', 'job work fishing sea boat fisherman', '{"face":{"age":"adult","hair":"short","hairColor":"#a7a9b3","skin":"#dba57a","shirt":"#e8b93a","background":"#d5e6f6","wears":"bucket","holds":"fish","beard":"full"}}', 171) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Chef', 'Chef', 'Jobs', 'job work cook kitchen restaurant food', '{"face":{"age":"adult","hair":"short","hairColor":"#1d1d22","skin":"#f2c7a5","shirt":"#f4f1ea","background":"#f8e0d0","wears":["chefhat","chefjacket","neckerchief"],"moustache":true}}', 172) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Cook', 'Cook', 'Jobs', 'job work chef kitchen restaurant food', '{"face":{"age":"adult","hair":"bun","hairColor":"#3d2618","skin":"#a56b43","shirt":"#c0433a","background":"#f5ecc6","wears":[["bandana","#33333d"],["apron","#33333d"]],"lashes":true}}', 173) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Baker', 'Baker', 'Jobs', 'job work bread bakery cake food', '{"face":{"age":"adult","hair":"bob","hairColor":"#e3b657","skin":"#f8dcc4","shirt":"#d1668f","background":"#d3edea","wears":["chefhat","apron"],"holds":"loaf","lashes":true}}', 174) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Butcher', 'Butcher', 'Jobs', 'job work meat shop food', '{"face":{"age":"adult","hair":"short","hairColor":"#6e4526","skin":"#f2c7a5","shirt":"#c0433a","background":"#d5e6f6","wears":[["flatcap","#f4f1ea"],["stripes","#ffffff"]],"holds":"cleaver","beard":"stubble"}}', 175) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Waiter', 'Waiter', 'Jobs', 'job work restaurant cafe service food', '{"face":{"age":"adult","hair":"sidepart","hairColor":"#1d1d22","skin":"#c98d62","shirt":"#f4f1ea","background":"#f8d9e0","wears":["bowtie",["suit","#33333d"]],"holds":"tray"}}', 176) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Barista', 'Barista', 'Jobs', 'job work coffee cafe drinks', '{"face":{"age":"adult","hair":"locs","hairColor":"#6e4526","skin":"#a56b43","shirt":"#4f7a4a","background":"#f5ecc6","wears":[["apron","#5a3a22"]],"holds":"cup"}}', 177) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Shopkeeper', 'Shopkeeper', 'Jobs', 'job work shop store owner till', '{"face":{"age":"elder","hair":"bald","hairColor":"#a7a9b3","skin":"#f2c7a5","shirt":"#3b9b6f","background":"#f8e0d0","glasses":true,"wears":[["apron","#e8b93a"]],"holds":"basket"}}', 178) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Cashier', 'Cashier', 'Jobs', 'job work shop till store checkout money', '{"face":{"age":"adult","hair":"ponytail","hairColor":"#1d1d22","skin":"#dba57a","shirt":"#c0433a","background":"#d5e6f6","wears":[["visor","#c0433a"],"lanyard"],"holds":"coins","lashes":true}}', 179) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Doctor', 'Doctor', 'Jobs', 'job work medical hospital health medicine', '{"face":{"age":"adult","hair":"sidepart","hairColor":"#1d1d22","skin":"#a56b43","shirt":"#3b6fb6","background":"#d3edea","wears":["labcoat","stethoscope"],"glasses":true}}', 180) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Nurse', 'Nurse', 'Jobs', 'job work medical hospital health care', '{"face":{"age":"adult","hair":"bun","hairColor":"#6e4526","skin":"#f2c7a5","shirt":"#4fa9a4","background":"#f8d9e0","wears":["nursecap","scrubs"],"holds":"syringe","lashes":true}}', 181) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Surgeon', 'Surgeon', 'Jobs', 'job work doctor medical hospital operation', '{"face":{"age":"adult","hair":"short","hairColor":"#1d1d22","skin":"#dba57a","shirt":"#3b8f8a","background":"#d5e6f6","wears":["surgeoncap","mask","scrubs"]}}', 182) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Dentist', 'Dentist', 'Jobs', 'job work teeth tooth medical health', '{"face":{"age":"adult","hair":"ponytail","hairColor":"#e3b657","skin":"#f8dcc4","shirt":"#8fc7e0","background":"#eadcf3","wears":"scrubs","glasses":true,"holds":"tooth","lashes":true}}', 183) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Pharmacist', 'Pharmacist', 'Jobs', 'job work medicine pills chemist health', '{"face":{"age":"adult","hair":"short","hairColor":"#3d2618","skin":"#c98d62","shirt":"#2f8f9b","background":"#f5ecc6","wears":"labcoat","holds":"pills","beard":true}}', 184) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Vet', 'Vet', 'Jobs', 'job work animals pets veterinary health', '{"face":{"age":"adult","hair":"wavy","hairColor":"#c6512a","skin":"#f8dcc4","shirt":"#3b9b6f","background":"#f8e0d0","wears":["scrubs","stethoscope"],"holds":"kitten","lashes":true}}', 185) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Scientist', 'Scientist', 'Jobs', 'job work science laboratory research chemist', '{"face":{"age":"adult","hair":"spiky","hairColor":"#dcdee7","skin":"#f2c7a5","shirt":"#8a5bb6","background":"#dcefd8","wears":["labcoat","goggles"],"holds":"flask"}}', 186) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Teacher', 'Teacher', 'Jobs', 'job work school class education', '{"face":{"age":"adult","hair":"bob","hairColor":"#6e4526","skin":"#f2c7a5","shirt":"#dd8430","background":"#dcefd8","wears":"collar","holds":"apple","glasses":true,"lashes":true}}', 187) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Professor', 'Professor', 'Jobs', 'job work university lecturer education', '{"face":{"age":"elder","hair":"bald","hairColor":"#dcdee7","skin":"#f8dcc4","shirt":"#7b5b3a","background":"#f5ecc6","beard":"full","glasses":true,"wears":"bowtie","holds":"book"}}', 188) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Student', 'Student', 'Jobs', 'job work graduate university education college', '{"face":{"age":"adult","hair":"long","hairColor":"#1d1d22","skin":"#a56b43","shirt":"#3b6fb6","background":"#f8e0d0","wears":"gradcap","lashes":true}}', 189) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Librarian', 'Librarian', 'Jobs', 'job work library books reading', '{"face":{"age":"adult","hair":"bun","hairColor":"#a7a9b3","skin":"#f2c7a5","shirt":"#a33b5c","background":"#d3edea","wears":"pearls","holds":"books","glasses":true,"lashes":true}}', 190) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('PoliceOfficer', 'Police officer', 'Jobs', 'job work police law security', '{"face":{"age":"adult","hair":"short","hairColor":"#6e4526","skin":"#f2c7a5","shirt":"#3f6ea8","background":"#f5ecc6","wears":["policecap",["tie","#14203a"],"badge"]}}', 191) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Firefighter', 'Firefighter', 'Jobs', 'job work fire rescue emergency fireman', '{"face":{"age":"adult","hair":"short","hairColor":"#1d1d22","skin":"#7b4a2b","shirt":"#3a3a44","background":"#f8e0d0","wears":["firehelmet",["vest","#e8b93a"]]}}', 192) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Paramedic', 'Paramedic', 'Jobs', 'job work ambulance medical emergency rescue', '{"face":{"age":"adult","hair":"ponytail","hairColor":"#e3b657","skin":"#f2c7a5","shirt":"#2f7a4f","background":"#f5ecc6","wears":[["vest","#e8d93a"],"stethoscope"],"lashes":true}}', 193) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('SecurityGuard', 'Security guard', 'Jobs', 'job work security guard door', '{"face":{"age":"adult","hair":"buzz","hairColor":"#1d1d22","skin":"#7b4a2b","shirt":"#33333d","background":"#d5e6f6","wears":["sunglasses",["tie","#111117"],"badge"]}}', 194) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Detective', 'Detective', 'Jobs', 'job work police investigator search inspector', '{"face":{"age":"adult","hair":"short","hairColor":"#3d2618","skin":"#f2c7a5","shirt":"#8a6f4a","background":"#e3e7ec","wears":[["widehat","#6b5a45"],"collar"],"holds":"magnifier","beard":"stubble"}}', 195) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Pilot', 'Pilot', 'Jobs', 'job work plane flying airline aircraft', '{"face":{"age":"adult","hair":"short","hairColor":"#1d1d22","skin":"#dba57a","shirt":"#2c3e63","background":"#d5e6f6","wears":["pilotcap","collar",["tie","#14203a"]]}}', 196) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('FlightAttendant', 'Flight attendant', 'Jobs', 'job work plane airline cabin crew steward', '{"face":{"age":"adult","hair":"bun","hairColor":"#1d1d22","skin":"#f2c7a5","shirt":"#2f6f9b","background":"#f8d9e0","wears":["pillbox",["neckerchief","#e8b93a"]],"lashes":true,"lips":"#c94a5a"}}', 197) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('TrainDriver', 'Train driver', 'Jobs', 'job work railway train engine driver', '{"face":{"age":"adult","hair":"short","hairColor":"#a7a9b3","skin":"#f2c7a5","shirt":"#2c3e63","background":"#dcefd8","wears":["drivercap","collar",["neckerchief","#c0433a"]],"moustache":true}}', 198) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('BusDriver', 'Bus driver', 'Jobs', 'job work bus driver transport', '{"face":{"age":"adult","hair":"short","hairColor":"#6e4526","skin":"#a56b43","shirt":"#3f7fb8","background":"#f5ecc6","wears":[["drivercap","#2f6f9b"]],"holds":"wheel"}}', 199) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Courier', 'Courier', 'Jobs', 'job work delivery parcel cyclist bike', '{"face":{"age":"adult","hair":"short","hairColor":"#c6512a","skin":"#f8dcc4","shirt":"#dd8430","background":"#d3edea","wears":"cyclehelmet","holds":"parcel","freckles":true}}', 200) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('PostalWorker', 'Postal worker', 'Jobs', 'job work post letter mail postman postwoman delivery', '{"face":{"age":"adult","hair":"bob","hairColor":"#1d1d22","skin":"#a56b43","shirt":"#c0433a","background":"#d5e6f6","wears":[["drivercap","#c0433a"]],"holds":"letter","lashes":true}}', 201) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Cleaner', 'Cleaner', 'Jobs', 'job work cleaning housekeeping', '{"face":{"age":"adult","hair":"short","hairColor":"#3d2618","skin":"#dba57a","shirt":"#4fb3d9","background":"#eadcf3","wears":[["bandana","#d1668f"],["apron","#f0c93a"]],"holds":"spray","lashes":true}}', 202) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Barber', 'Barber', 'Jobs', 'job work hairdresser hair salon cut', '{"face":{"age":"adult","hair":"quiff","hairColor":"#1d1d22","skin":"#c98d62","shirt":"#c0433a","background":"#d3edea","wears":[["stripes","#ffffff"]],"holds":"scissors","beard":"full"}}', 203) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Tailor', 'Tailor', 'Jobs', 'job work clothes sewing dressmaker', '{"face":{"age":"adult","hair":"sidepart","hairColor":"#a7a9b3","skin":"#f8dcc4","shirt":"#8a5bb6","background":"#f8e0d0","wears":["collar","tapemeasure"],"glasses":true}}', 204) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Florist', 'Florist', 'Jobs', 'job work flowers shop', '{"face":{"age":"adult","hair":"braids","hairColor":"#a0703f","skin":"#f2c7a5","shirt":"#4f7a4a","background":"#f8d9e0","wears":[["apron","#e9dff3"]],"holds":"flowers","lashes":true}}', 205) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Photographer', 'Photographer', 'Jobs', 'job work camera photo', '{"face":{"age":"adult","hair":"swept","hairColor":"#3f86d6","skin":"#f2c7a5","shirt":"#33333d","background":"#f5ecc6","holds":"camera","lashes":true}}', 206) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Reporter', 'Reporter', 'Jobs', 'job work news journalist press television', '{"face":{"age":"adult","hair":"sidepart","hairColor":"#e3b657","skin":"#f2c7a5","shirt":"#3f6ea8","background":"#eadcf3","wears":["suit",["tie","#3b9b6f"],"lanyard"],"holds":"microphone"}}', 207) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Singer', 'Singer', 'Jobs', 'job work music song concert performer', '{"face":{"age":"adult","hair":"afro","hairColor":"#1d1d22","skin":"#7b4a2b","shirt":"#d1668f","background":"#d5e6f6","holds":"microphone","earrings":true,"lashes":true,"lips":"#c94a5a"}}', 208) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Musician', 'Musician', 'Jobs', 'job work music band guitar performer', '{"face":{"age":"adult","hair":"long","hairColor":"#6e4526","skin":"#f2c7a5","shirt":"#33333d","background":"#f8e0d0","wears":"headband","holds":"guitar","beard":true}}', 209) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Artist', 'Artist', 'Jobs', 'job work painter painting art', '{"face":{"age":"adult","hair":"bob","hairColor":"#6e4526","skin":"#f8dcc4","shirt":"#f4f1ea","background":"#eadcf3","wears":[["stripes","#3b6fb6"],"beret"],"holds":"brush","lashes":true}}', 210) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Actor', 'Actor', 'Jobs', 'job work theatre stage performer', '{"face":{"age":"adult","hair":"sidepart","hairColor":"#1d1d22","skin":"#dba57a","shirt":"#8a2f4a","background":"#f5ecc6","wears":[["tophat","#33333d"],["scarf","#e9dff3"]],"moustache":true}}', 211) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Coach', 'Coach', 'Jobs', 'job work sport training team', '{"face":{"age":"adult","hair":"buzz","hairColor":"#1d1d22","skin":"#7b4a2b","shirt":"#3b9b6f","background":"#f8e0d0","wears":[["headband","#f4f1ea"],"whistle"],"holds":"ball"}}', 212) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Athlete', 'Athlete', 'Jobs', 'job work sport runner champion winner', '{"face":{"age":"adult","hair":"ponytail","hairColor":"#1d1d22","skin":"#a56b43","shirt":"#dd8430","background":"#d5e6f6","wears":["headband","medal"],"lashes":true}}', 213) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Mayor', 'Mayor', 'Jobs', 'job work town council leader politics', '{"face":{"age":"adult","hair":"sidepart","hairColor":"#a7a9b3","skin":"#f2c7a5","shirt":"#8a2f3a","background":"#f5ecc6","wears":["suit","chain"]}}', 214) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Priest', 'Priest', 'Jobs', 'job work church vicar minister religion', '{"face":{"age":"adult","hair":"receding","hairColor":"#6e4526","skin":"#f8dcc4","shirt":"#33333d","background":"#eadcf3","wears":"clerical"}}', 215) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Astronaut', 'Astronaut', 'Jobs', 'job work space rocket', '{"face":{"age":"adult","hair":"short","hairColor":"#1d1d22","skin":"#dba57a","shirt":"#f4f1ea","background":"#24304f","wears":"spacehelmet"}}', 216) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Miner', 'Miner', 'Jobs', 'job work mine coal cave', '{"face":{"age":"adult","hair":"short","hairColor":"#6e4526","skin":"#f2c7a5","shirt":"#6b4a35","background":"#e3e7ec","wears":[["hardhat","#dd8430"],"headlamp"],"beard":"stubble"}}', 217) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Clown', 'Clown', 'Jobs', 'job work circus fun party juggler', '{"face":{"age":"adult","hair":"afro","hairColor":"#e8742e","skin":"#f8dcc4","shirt":"#8a5bb6","background":"#f5ecc6","mood":"happy","wears":["clownnose",["bowtie","#3b9b6f"]],"holds":"balls"}}', 218) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('King', 'King', 'Jobs', 'job work royal crown ruler', '{"face":{"age":"adult","hair":"short","hairColor":"#a7a9b3","skin":"#f2c7a5","shirt":"#8a2f4a","background":"#f5ecc6","wears":["crown",["scarf","#f4f1ea"]],"beard":"full"}}', 219) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Queen', 'Queen', 'Jobs', 'job work royal crown ruler', '{"face":{"age":"adult","hair":"long","hairColor":"#6e4526","skin":"#a56b43","shirt":"#8a5bb6","background":"#f8d9e0","wears":["crown","pearls"],"lashes":true,"lips":"#c94a5a"}}', 220) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Wizard', 'Wizard', 'Jobs', 'job work magic fantasy magician', '{"face":{"age":"elder","hair":"long","hairColor":"#dcdee7","skin":"#f8dcc4","shirt":"#3b4f9b","background":"#eadcf3","wears":[["partyhat","#3b4f9b"]],"holds":"wand","beard":"long"}}', 221) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Cyclist', 'Cyclist', 'Jobs', 'job work bike bicycle rider sport', '{"face":{"age":"adult","hair":"ponytail","hairColor":"#3d2618","skin":"#f2c7a5","shirt":"#3da27a","background":"#d5e6f6","wears":[["cyclehelmet","#3b6fb6"],"sunglasses"],"lashes":true}}', 222) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Customer', 'Customer', 'Jobs', 'job work client shopper buyer shop', '{"face":{"age":"adult","hair":"wavy","hairColor":"#a0703f","skin":"#f2c7a5","shirt":"#3f7fb8","background":"#dcefd8","holds":"basket","lashes":true}}', 223) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Volunteer', 'Volunteer', 'Jobs', 'job work helper charity community', '{"face":{"age":"adult","hair":"short","hairColor":"#1d1d22","skin":"#c98d62","shirt":"#e8b93a","background":"#f8d9e0","wears":[["vest","#3b9b6f"],"lanyard"]}}', 224) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('HappyCustomer', 'Happy customer', 'Moods', 'mood feeling emotion face happy pleased glad smiling client', '{"face":{"hair":"bob","hairColor":"#6e4526","skin":"#f2c7a5","shirt":"#3b9b6f","background":"#fdeeb0","mood":"happy"}}', 225) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('AngryCustomer', 'Angry customer', 'Moods', 'mood feeling emotion face angry cross furious complaint mad client', '{"face":{"hair":"short","hairColor":"#3d2618","skin":"#f2c7a5","shirt":"#2c3e63","background":"#f6c3b8","mood":"angry"}}', 226) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ShoutingPerson', 'Shouting person', 'Moods', 'mood feeling emotion face angry shouting yelling loud furious complaint', '{"face":{"hair":"bun","hairColor":"#1d1d22","skin":"#dba57a","shirt":"#8a5bb6","background":"#f8cfae","mood":"shouting"}}', 227) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WorriedPerson', 'Worried person', 'Moods', 'mood feeling emotion face worried anxious nervous stressed', '{"face":{"hair":"sidepart","hairColor":"#e3b657","skin":"#f8dcc4","shirt":"#2f8f9b","background":"#d5e6f6","mood":"worried"}}', 228) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ScaredPerson', 'Scared person', 'Moods', 'mood feeling emotion face scared afraid frightened fear', '{"face":{"hair":"spiky","hairColor":"#1d1d22","skin":"#f2c7a5","shirt":"#dd8430","background":"#cfd6ea","mood":"scared"}}', 229) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('SurprisedPerson', 'Surprised person', 'Moods', 'mood feeling emotion face surprised shocked amazed astonished', '{"face":{"hair":"ponytail","hairColor":"#c6512a","skin":"#f8dcc4","shirt":"#3b6fb6","background":"#fbe2c2","mood":"surprised"}}', 230) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('SadPerson', 'Sad person', 'Moods', 'mood feeling emotion face sad unhappy upset down', '{"face":{"hair":"long","hairColor":"#6e4526","skin":"#c98d62","shirt":"#6f7c8b","background":"#c9dbe9","mood":"sad"}}', 231) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('CryingPerson', 'Crying person', 'Moods', 'mood feeling emotion face crying tears sad upset', '{"face":{"hair":"afro","hairColor":"#1d1d22","skin":"#a56b43","shirt":"#e8b93a","background":"#c9dbe9","mood":"crying"}}', 232) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('LaughingPerson', 'Laughing person', 'Moods', 'mood feeling emotion face laughing joke funny happy', '{"face":{"hair":"curly","hairColor":"#1d1d22","skin":"#7b4a2b","shirt":"#c0433a","background":"#fdeeb0","mood":"laughing"}}', 233) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('TiredPerson', 'Tired person', 'Moods', 'mood feeling emotion face tired exhausted sleepy worn', '{"face":{"hair":"swept","hairColor":"#a0703f","skin":"#f2c7a5","shirt":"#8a5bb6","background":"#dcd7ec","mood":"tired"}}', 234) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('SleepingPerson', 'Sleeping person', 'Moods', 'mood feeling emotion face sleeping asleep nap rest', '{"face":{"hair":"short","hairColor":"#1d1d22","skin":"#dba57a","shirt":"#3b6fb6","background":"#cdd6f2","mood":"sleeping"}}', 235) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('SickPerson', 'Sick person', 'Moods', 'mood feeling emotion face sick ill unwell fever poorly patient', '{"face":{"hair":"short","hairColor":"#6e4526","skin":"#f8dcc4","shirt":"#c0433a","background":"#dfeac6","mood":"sick"}}', 236) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ConfusedPerson', 'Confused person', 'Moods', 'mood feeling emotion face confused puzzled unsure question', '{"face":{"hair":"wavy","hairColor":"#e3b657","skin":"#f2c7a5","shirt":"#2c3e63","background":"#e3e7ec","mood":"confused"}}', 237) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ThinkingPerson', 'Thinking person', 'Moods', 'mood feeling emotion face thinking idea wondering considering', '{"face":{"hair":"sidepart","hairColor":"#1d1d22","skin":"#c98d62","shirt":"#3b9b6f","background":"#eadcf3","mood":"thinking","glasses":true}}', 238) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('PersonInLove', 'Person in love', 'Moods', 'mood feeling emotion face love loving heart fond delighted fan', '{"face":{"hair":"curly","hairColor":"#c6512a","skin":"#f2c7a5","shirt":"#2f8f9b","background":"#f8d0da","mood":"loving"}}', 239) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WinkingPerson', 'Winking person', 'Moods', 'mood feeling emotion face winking joking cheeky', '{"face":{"hair":"quiff","hairColor":"#1d1d22","skin":"#a56b43","shirt":"#dd8430","background":"#d3edea","mood":"winking"}}', 240) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('BoredPerson', 'Bored person', 'Moods', 'mood feeling emotion face bored waiting fed-up impatient', '{"face":{"hair":"fringe","hairColor":"#3d2618","skin":"#f2c7a5","shirt":"#33333d","background":"#e6e0d2","mood":"bored"}}', 241) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ShyPerson', 'Shy person', 'Moods', 'mood feeling emotion face shy bashful embarrassed blushing', '{"face":{"hair":"bun","hairColor":"#e3b657","skin":"#f8dcc4","shirt":"#d1668f","background":"#f8e0d0","mood":"shy"}}', 242) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('CalmPerson', 'Calm person', 'Moods', 'mood feeling emotion face calm relaxed peaceful content satisfied', '{"face":{"hair":"locs","hairColor":"#1d1d22","skin":"#7b4a2b","shirt":"#2f8f9b","background":"#dcefd8","mood":"calm"}}', 243) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('CoolPerson', 'Cool person', 'Moods', 'mood feeling emotion face cool confident relaxed', '{"face":{"hair":"quiff","hairColor":"#6e4526","skin":"#f2c7a5","shirt":"#33333d","background":"#bfe3ea","mood":"calm","wears":"sunglasses"}}', 244) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('CelebratingPerson', 'Celebrating person', 'Moods', 'mood feeling emotion face celebrating party birthday happy fun', '{"face":{"hair":"long","hairColor":"#a0703f","skin":"#f2c7a5","shirt":"#3b9b6f","background":"#f8d9e0","mood":"laughing","wears":"partyhat"}}', 245) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('House', 'House', 'Buildings', 'building home family', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"15\" y=\"28\" width=\"34\" height=\"25\" fill=\"#fff3dc\"/><path d=\"M10 30 L32 11 L54 30 Z\" fill=\"#c8402f\"/><rect x=\"42\" y=\"13\" width=\"5\" height=\"10\" fill=\"#8f2b20\"/><rect x=\"28\" y=\"38\" width=\"8\" height=\"15\" fill=\"#3b6fb6\"/><circle cx=\"34.2\" cy=\"45.5\" r=\"0.8\" fill=\"#e3b12f\"/><rect x=\"18.5\" y=\"33\" width=\"6.5\" height=\"7\" fill=\"#bfe0f2\"/><rect x=\"39\" y=\"33\" width=\"6.5\" height=\"7\" fill=\"#bfe0f2\"/><path d=\"M21.7 33 v7 M42.2 33 v7\" stroke=\"#ffffff\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 246) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Cottage', 'Cottage', 'Buildings', 'building home country thatched', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"13\" y=\"33\" width=\"38\" height=\"20\" fill=\"#f6efe0\"/><path d=\"M8 35 Q12 17 24 16 H40 Q52 17 56 35 Q50 31 45 35 Q38 30 32 35 Q26 30 19 35 Q14 31 8 35 Z\" fill=\"#c99a4e\"/><rect x=\"40\" y=\"11\" width=\"5\" height=\"9\" fill=\"#b5573c\"/><path d=\"M27.5 53 V43 a4.5 4.5 0 0 1 9 0 V53 Z\" fill=\"#3b9b6f\"/><rect x=\"17\" y=\"40\" width=\"6\" height=\"6\" fill=\"#bfe0f2\"/><rect x=\"41\" y=\"40\" width=\"6\" height=\"6\" fill=\"#bfe0f2\"/><circle cx=\"14\" cy=\"52\" r=\"3\" fill=\"#e27aa0\"/><circle cx=\"19\" cy=\"53\" r=\"2.6\" fill=\"#f0b93a\"/><circle cx=\"49\" cy=\"52\" r=\"3\" fill=\"#e27aa0\"/><circle cx=\"45\" cy=\"53\" r=\"2.4\" fill=\"#f0b93a\"/></svg>"}', 247) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('HouseWithAGarden', 'House with a garden', 'Buildings', 'building home garden fence family', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"48.62\" y=\"45.1\" width=\"2.76\" height=\"6.9\" fill=\"#5a3a22\"/><circle cx=\"50\" cy=\"40.5\" r=\"6.32\" fill=\"#5aa84f\"/><rect x=\"14\" y=\"29\" width=\"26\" height=\"24\" fill=\"#f2d9b8\"/><path d=\"M10 31 L27 15 L44 31 Z\" fill=\"#4f6f8f\"/><rect x=\"23\" y=\"39\" width=\"7\" height=\"14\" fill=\"#c8402f\"/><circle cx=\"28.2\" cy=\"46\" r=\"0.8\" fill=\"#e3b12f\"/><rect x=\"16.5\" y=\"34\" width=\"5\" height=\"6\" fill=\"#bfe0f2\"/><rect x=\"32.5\" y=\"34\" width=\"5\" height=\"6\" fill=\"#bfe0f2\"/><path d=\"M6 60 v-8 l1.5 -2 l1.5 2 v8 Z\" fill=\"#ffffff\"/><path d=\"M11 60 v-8 l1.5 -2 l1.5 2 v8 Z\" fill=\"#ffffff\"/><path d=\"M16 60 v-8 l1.5 -2 l1.5 2 v8 Z\" fill=\"#ffffff\"/><path d=\"M21 60 v-8 l1.5 -2 l1.5 2 v8 Z\" fill=\"#ffffff\"/><path d=\"M26 60 v-8 l1.5 -2 l1.5 2 v8 Z\" fill=\"#ffffff\"/><path d=\"M31 60 v-8 l1.5 -2 l1.5 2 v8 Z\" fill=\"#ffffff\"/><path d=\"M36 60 v-8 l1.5 -2 l1.5 2 v8 Z\" fill=\"#ffffff\"/><path d=\"M41 60 v-8 l1.5 -2 l1.5 2 v8 Z\" fill=\"#ffffff\"/><path d=\"M46 60 v-8 l1.5 -2 l1.5 2 v8 Z\" fill=\"#ffffff\"/><path d=\"M51 60 v-8 l1.5 -2 l1.5 2 v8 Z\" fill=\"#ffffff\"/><path d=\"M56 60 v-8 l1.5 -2 l1.5 2 v8 Z\" fill=\"#ffffff\"/><rect x=\"4\" y=\"54\" width=\"56\" height=\"1.6\" fill=\"#ffffff\"/></svg>"}', 248) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('RowOfHouses', 'Row of houses', 'Buildings', 'building terraced homes street houses neighbours', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"9\" y=\"29\" width=\"15\" height=\"24\" fill=\"#e27aa0\"/><path d=\"M9 29 L16.5 18 L24 29 Z\" fill=\"#5b6877\"/><rect x=\"11\" y=\"32\" width=\"4.4\" height=\"6\" fill=\"#bfe0f2\"/><rect x=\"17.6\" y=\"32\" width=\"4.4\" height=\"6\" fill=\"#bfe0f2\"/><rect x=\"11\" y=\"42\" width=\"4.4\" height=\"6\" fill=\"#bfe0f2\"/><rect x=\"17.4\" y=\"42\" width=\"5\" height=\"11\" fill=\"#5a3a22\"/><rect x=\"24.5\" y=\"29\" width=\"15\" height=\"24\" fill=\"#f0b93a\"/><path d=\"M24.5 29 L32 18 L39.5 29 Z\" fill=\"#8f2b20\"/><rect x=\"26.5\" y=\"32\" width=\"4.4\" height=\"6\" fill=\"#bfe0f2\"/><rect x=\"33.1\" y=\"32\" width=\"4.4\" height=\"6\" fill=\"#bfe0f2\"/><rect x=\"26.5\" y=\"42\" width=\"4.4\" height=\"6\" fill=\"#bfe0f2\"/><rect x=\"32.9\" y=\"42\" width=\"5\" height=\"11\" fill=\"#5a3a22\"/><rect x=\"40\" y=\"29\" width=\"15\" height=\"24\" fill=\"#3b6fb6\"/><path d=\"M40 29 L47.5 18 L55 29 Z\" fill=\"#5b6877\"/><rect x=\"42\" y=\"32\" width=\"4.4\" height=\"6\" fill=\"#bfe0f2\"/><rect x=\"48.6\" y=\"32\" width=\"4.4\" height=\"6\" fill=\"#bfe0f2\"/><rect x=\"42\" y=\"42\" width=\"4.4\" height=\"6\" fill=\"#bfe0f2\"/><rect x=\"48.4\" y=\"42\" width=\"5\" height=\"11\" fill=\"#5a3a22\"/></svg>"}', 249) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Flats', 'Flats', 'Buildings', 'building apartments apartment block homes tower', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"16\" y=\"10\" width=\"32\" height=\"43\" fill=\"#d98e5f\"/><rect x=\"14\" y=\"8\" width=\"36\" height=\"4\" fill=\"#5a3a22\"/><rect x=\"20\" y=\"15\" width=\"5.4\" height=\"5.4\" fill=\"#bfe0f2\"/><rect x=\"29.5\" y=\"15\" width=\"5.4\" height=\"5.4\" fill=\"#bfe0f2\"/><rect x=\"39\" y=\"15\" width=\"5.4\" height=\"5.4\" fill=\"#bfe0f2\"/><rect x=\"20\" y=\"23\" width=\"5.4\" height=\"5.4\" fill=\"#bfe0f2\"/><rect x=\"29.5\" y=\"23\" width=\"5.4\" height=\"5.4\" fill=\"#bfe0f2\"/><rect x=\"39\" y=\"23\" width=\"5.4\" height=\"5.4\" fill=\"#bfe0f2\"/><rect x=\"20\" y=\"31\" width=\"5.4\" height=\"5.4\" fill=\"#bfe0f2\"/><rect x=\"29.5\" y=\"31\" width=\"5.4\" height=\"5.4\" fill=\"#bfe0f2\"/><rect x=\"39\" y=\"31\" width=\"5.4\" height=\"5.4\" fill=\"#bfe0f2\"/><rect x=\"20\" y=\"39\" width=\"5.4\" height=\"5.4\" fill=\"#bfe0f2\"/><rect x=\"29.5\" y=\"39\" width=\"5.4\" height=\"5.4\" fill=\"#bfe0f2\"/><rect x=\"39\" y=\"39\" width=\"5.4\" height=\"5.4\" fill=\"#bfe0f2\"/><rect x=\"18.5\" y=\"21.4\" width=\"8.4\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"37.5\" y=\"21.4\" width=\"8.4\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"18.5\" y=\"29.4\" width=\"8.4\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"37.5\" y=\"29.4\" width=\"8.4\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"18.5\" y=\"37.4\" width=\"8.4\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"37.5\" y=\"37.4\" width=\"8.4\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"28\" y=\"46\" width=\"8.5\" height=\"7\" fill=\"#5a3a22\"/></svg>"}', 250) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OfficeBuilding', 'Office building', 'Buildings', 'building office company business headquarters work', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"12\" y=\"22\" width=\"18\" height=\"31\" fill=\"#7f97b3\"/><rect x=\"28\" y=\"9\" width=\"24\" height=\"44\" fill=\"#3b6fb6\"/><rect x=\"31.5\" y=\"13\" width=\"4.6\" height=\"4.6\" fill=\"#bfe0f2\"/><rect x=\"38\" y=\"13\" width=\"4.6\" height=\"4.6\" fill=\"#bfe0f2\"/><rect x=\"44.6\" y=\"13\" width=\"4.6\" height=\"4.6\" fill=\"#bfe0f2\"/><rect x=\"31.5\" y=\"20\" width=\"4.6\" height=\"4.6\" fill=\"#bfe0f2\"/><rect x=\"38\" y=\"20\" width=\"4.6\" height=\"4.6\" fill=\"#bfe0f2\"/><rect x=\"44.6\" y=\"20\" width=\"4.6\" height=\"4.6\" fill=\"#bfe0f2\"/><rect x=\"31.5\" y=\"27\" width=\"4.6\" height=\"4.6\" fill=\"#bfe0f2\"/><rect x=\"38\" y=\"27\" width=\"4.6\" height=\"4.6\" fill=\"#bfe0f2\"/><rect x=\"44.6\" y=\"27\" width=\"4.6\" height=\"4.6\" fill=\"#bfe0f2\"/><rect x=\"31.5\" y=\"34\" width=\"4.6\" height=\"4.6\" fill=\"#bfe0f2\"/><rect x=\"38\" y=\"34\" width=\"4.6\" height=\"4.6\" fill=\"#bfe0f2\"/><rect x=\"44.6\" y=\"34\" width=\"4.6\" height=\"4.6\" fill=\"#bfe0f2\"/><rect x=\"15\" y=\"26\" width=\"5\" height=\"4.4\" fill=\"#dcecf7\"/><rect x=\"22\" y=\"26\" width=\"5\" height=\"4.4\" fill=\"#dcecf7\"/><rect x=\"15\" y=\"33\" width=\"5\" height=\"4.4\" fill=\"#dcecf7\"/><rect x=\"22\" y=\"33\" width=\"5\" height=\"4.4\" fill=\"#dcecf7\"/><rect x=\"15\" y=\"40\" width=\"5\" height=\"4.4\" fill=\"#dcecf7\"/><rect x=\"22\" y=\"40\" width=\"5\" height=\"4.4\" fill=\"#dcecf7\"/><rect x=\"36\" y=\"43\" width=\"9\" height=\"10\" fill=\"#2b2b33\"/><path d=\"M40.5 43 v10\" stroke=\"#bfe0f2\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 251) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Skyscraper', 'Skyscraper', 'Buildings', 'building tower office city company tall', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"8\" y=\"34\" width=\"14\" height=\"19\" fill=\"#a9b8c9\"/><rect x=\"43\" y=\"29\" width=\"13\" height=\"24\" fill=\"#93a5b8\"/><path d=\"M22 53 V16 L32 7 L42 16 V53 Z\" fill=\"#2f8f9b\"/><path d=\"M32 7 V1.6\" stroke=\"#5b6877\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"24.6\" y=\"18\" width=\"14.8\" height=\"2.4\" fill=\"#bfe0f2\"/><rect x=\"24.6\" y=\"23\" width=\"14.8\" height=\"2.4\" fill=\"#bfe0f2\"/><rect x=\"24.6\" y=\"28\" width=\"14.8\" height=\"2.4\" fill=\"#bfe0f2\"/><rect x=\"24.6\" y=\"33\" width=\"14.8\" height=\"2.4\" fill=\"#bfe0f2\"/><rect x=\"24.6\" y=\"38\" width=\"14.8\" height=\"2.4\" fill=\"#bfe0f2\"/><rect x=\"24.6\" y=\"43\" width=\"14.8\" height=\"2.4\" fill=\"#bfe0f2\"/><rect x=\"24.6\" y=\"48\" width=\"14.8\" height=\"2.4\" fill=\"#bfe0f2\"/><rect x=\"46\" y=\"33\" width=\"2.6\" height=\"3.4\" fill=\"#ffe9a8\"/><rect x=\"51\" y=\"33\" width=\"2.6\" height=\"3.4\" fill=\"#ffe9a8\"/><rect x=\"46\" y=\"39\" width=\"2.6\" height=\"3.4\" fill=\"#ffe9a8\"/><rect x=\"51\" y=\"39\" width=\"2.6\" height=\"3.4\" fill=\"#ffe9a8\"/><rect x=\"46\" y=\"45\" width=\"2.6\" height=\"3.4\" fill=\"#ffe9a8\"/><rect x=\"51\" y=\"45\" width=\"2.6\" height=\"3.4\" fill=\"#ffe9a8\"/><rect x=\"11\" y=\"38\" width=\"3\" height=\"3.4\" fill=\"#ffe9a8\"/><rect x=\"16\" y=\"38\" width=\"3\" height=\"3.4\" fill=\"#ffe9a8\"/><rect x=\"11\" y=\"44\" width=\"3\" height=\"3.4\" fill=\"#ffe9a8\"/><rect x=\"16\" y=\"44\" width=\"3\" height=\"3.4\" fill=\"#ffe9a8\"/></svg>"}', 252) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Bank', 'Bank', 'Buildings', 'building money finance loan savings account', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><path d=\"M9 24 L32 9 L55 24 Z\" fill=\"#cfc7b6\"/><path d=\"M16 22 L32 13 L48 22 Z\" fill=\"#00000014\"/><circle cx=\"32\" cy=\"18.2\" r=\"4\" fill=\"#e3b12f\"/><path d=\"M33.6 16.6 q-3 -1.2 -3 .6 q0 1 1.6 1.2 q1.6 .2 1.4 1.4 q-.4 1.6 -3.2 .4 M32 15.4 v5.6\" stroke=\"#5a3a22\" stroke-width=\"0.9\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"11\" y=\"24\" width=\"42\" height=\"3.6\" fill=\"#a89f8b\"/><rect x=\"13\" y=\"27.6\" width=\"38\" height=\"21\" fill=\"#e9e3d4\"/><rect x=\"15.5\" y=\"29\" width=\"3.6\" height=\"19\" fill=\"#ffffff\"/><rect x=\"14.7\" y=\"28\" width=\"5.2\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"14.7\" y=\"47\" width=\"5.2\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"23\" y=\"29\" width=\"3.6\" height=\"19\" fill=\"#ffffff\"/><rect x=\"22.2\" y=\"28\" width=\"5.2\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"22.2\" y=\"47\" width=\"5.2\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"37.4\" y=\"29\" width=\"3.6\" height=\"19\" fill=\"#ffffff\"/><rect x=\"36.6\" y=\"28\" width=\"5.2\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"36.6\" y=\"47\" width=\"5.2\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"45\" y=\"29\" width=\"3.6\" height=\"19\" fill=\"#ffffff\"/><rect x=\"44.2\" y=\"28\" width=\"5.2\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"44.2\" y=\"47\" width=\"5.2\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"28.6\" y=\"34\" width=\"6.8\" height=\"15\" fill=\"#2c7a55\"/><rect x=\"9\" y=\"48.6\" width=\"46\" height=\"2.6\" fill=\"#cfc7b6\"/><rect x=\"7\" y=\"51\" width=\"50\" height=\"2.8\" fill=\"#a89f8b\"/></svg>"}', 253) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Hospital', 'Hospital', 'Buildings', 'building health medical doctor nurse clinic emergency', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"9\" y=\"27\" width=\"46\" height=\"26\" fill=\"#eef3f7\"/><rect x=\"21\" y=\"13\" width=\"22\" height=\"40\" fill=\"#ffffff\"/><rect x=\"21\" y=\"13\" width=\"22\" height=\"2.4\" fill=\"#2f8f9b\"/><rect x=\"9\" y=\"27\" width=\"12\" height=\"2\" fill=\"#2f8f9b\"/><rect x=\"43\" y=\"27\" width=\"12\" height=\"2\" fill=\"#2f8f9b\"/><path d=\"M30.2 17.6 h3.6 v3.6 h3.6 v3.6 h-3.6 v3.6 h-3.6 v-3.6 h-3.6 v-3.6 h3.6 Z\" fill=\"#c8402f\"/><rect x=\"11.6\" y=\"32\" width=\"3.2\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"16.4\" y=\"32\" width=\"3.2\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"44.6\" y=\"32\" width=\"3.2\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"49.4\" y=\"32\" width=\"3.2\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"11.6\" y=\"40\" width=\"3.2\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"16.4\" y=\"40\" width=\"3.2\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"44.6\" y=\"40\" width=\"3.2\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"49.4\" y=\"40\" width=\"3.2\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"24.6\" y=\"32\" width=\"4\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"35.4\" y=\"32\" width=\"4\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"26.5\" y=\"42\" width=\"11\" height=\"11\" fill=\"#bfe0f2\"/><path d=\"M32 42 v11\" stroke=\"#2f8f9b\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 254) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('DoctorsSurgery', 'Doctor''s surgery', 'Buildings', 'building doctor clinic health medical practice', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"12\" y=\"27\" width=\"40\" height=\"26\" fill=\"#f3e9da\"/><path d=\"M8 29 L16 17 H48 L56 29 Z\" fill=\"#2f8f9b\"/><circle cx=\"32\" cy=\"23.4\" r=\"5\" fill=\"#ffffff\"/><path d=\"M30.866666666666667 20 h2.2666666666666666 v2.2666666666666666 h2.2666666666666666 v2.2666666666666666 h-2.2666666666666666 v2.2666666666666666 h-2.2666666666666666 v-2.2666666666666666 h-2.2666666666666666 v-2.2666666666666666 h2.2666666666666666 Z\" fill=\"#c8402f\"/><rect x=\"27.5\" y=\"38\" width=\"9\" height=\"15\" fill=\"#3b9b6f\"/><circle cx=\"34.7\" cy=\"45.5\" r=\"0.8\" fill=\"#e3b12f\"/><rect x=\"16\" y=\"34\" width=\"7\" height=\"7\" fill=\"#bfe0f2\"/><rect x=\"41.5\" y=\"34\" width=\"7\" height=\"7\" fill=\"#bfe0f2\"/></svg>"}', 255) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Pharmacy', 'Pharmacy', 'Buildings', 'building chemist medicine pills health shop', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"12\" y=\"20\" width=\"40\" height=\"33\" fill=\"#eef3f0\"/><rect x=\"12\" y=\"20\" width=\"40\" height=\"8\" fill=\"#3b9b6f\"/><rect x=\"39\" y=\"7\" width=\"13\" height=\"13\" rx=\"2\" fill=\"#3b9b6f\"/><path d=\"M43.96666666666667 8.9 h3.0666666666666664 v3.0666666666666664 h3.0666666666666664 v3.0666666666666664 h-3.0666666666666664 v3.0666666666666664 h-3.0666666666666664 v-3.0666666666666664 h-3.0666666666666664 v-3.0666666666666664 h3.0666666666666664 Z\" fill=\"#ffffff\"/><rect x=\"16\" y=\"33\" width=\"15\" height=\"13\" fill=\"#bfe0f2\"/><rect x=\"35\" y=\"33\" width=\"11\" height=\"20\" fill=\"#2c7a55\"/><rect x=\"37\" y=\"35\" width=\"7\" height=\"9\" fill=\"#bfe0f2\"/><circle cx=\"20\" cy=\"42.6\" r=\"2.4\" fill=\"#e8832f\"/><rect x=\"24\" y=\"39\" width=\"4\" height=\"7\" fill=\"#8a5bb6\"/></svg>"}', 256) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('School', 'School', 'Buildings', 'building education class children teacher', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"8\" y=\"29\" width=\"48\" height=\"24\" fill=\"#b5573c\"/><path d=\"M22 29 L32 17 L42 29 Z\" fill=\"#8f2b20\"/><rect x=\"24\" y=\"28\" width=\"16\" height=\"25\" fill=\"#c96a4c\"/><circle cx=\"32\" cy=\"25.4\" r=\"3\" fill=\"#ffffff\"/><path d=\"M32 25.4 V23.6 M32 25.4 h1.4\" stroke=\"#2b2b33\" stroke-width=\"0.9\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 18 V6\" stroke=\"#5b6877\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 6 L41 9 L32 12 Z\" fill=\"#f0b93a\"/><rect x=\"11\" y=\"33\" width=\"4.4\" height=\"6\" fill=\"#bfe0f2\"/><rect x=\"17.4\" y=\"33\" width=\"4.4\" height=\"6\" fill=\"#bfe0f2\"/><rect x=\"42\" y=\"33\" width=\"4.4\" height=\"6\" fill=\"#bfe0f2\"/><rect x=\"48.4\" y=\"33\" width=\"4.4\" height=\"6\" fill=\"#bfe0f2\"/><rect x=\"11\" y=\"43\" width=\"4.4\" height=\"6\" fill=\"#bfe0f2\"/><rect x=\"17.4\" y=\"43\" width=\"4.4\" height=\"6\" fill=\"#bfe0f2\"/><rect x=\"42\" y=\"43\" width=\"4.4\" height=\"6\" fill=\"#bfe0f2\"/><rect x=\"48.4\" y=\"43\" width=\"4.4\" height=\"6\" fill=\"#bfe0f2\"/><rect x=\"28\" y=\"41\" width=\"8\" height=\"12\" fill=\"#5a3a22\"/><rect x=\"26.5\" y=\"33\" width=\"11\" height=\"4.4\" fill=\"#bfe0f2\"/></svg>"}', 257) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('University', 'University', 'Buildings', 'building college education campus student degree', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"8\" y=\"31\" width=\"48\" height=\"22\" fill=\"#d8b48a\"/><rect x=\"25\" y=\"15\" width=\"14\" height=\"38\" fill=\"#c79c6e\"/><path d=\"M23.5 15 L32 5 L40.5 15 Z\" fill=\"#27497c\"/><circle cx=\"32\" cy=\"21.4\" r=\"3.8\" fill=\"#ffffff\"/><path d=\"M32 21.4 V19 M32 21.4 l1.6 1\" stroke=\"#2b2b33\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M7 31 l5 -4 h13 v4 Z M57 31 l-5 -4 h-13 v4 Z\" fill=\"#27497c\"/><path d=\"M11 47 v-7 a2.3 2.3 0 0 1 4.6 0 v7 Z\" fill=\"#bfe0f2\"/><path d=\"M17.6 47 v-7 a2.3 2.3 0 0 1 4.6 0 v7 Z\" fill=\"#bfe0f2\"/><path d=\"M42 47 v-7 a2.3 2.3 0 0 1 4.6 0 v7 Z\" fill=\"#bfe0f2\"/><path d=\"M48.6 47 v-7 a2.3 2.3 0 0 1 4.6 0 v7 Z\" fill=\"#bfe0f2\"/><path d=\"M28 53 v-10 a4 4 0 0 1 8 0 v10 Z\" fill=\"#5a3a22\"/></svg>"}', 258) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Nursery', 'Nursery', 'Buildings', 'building children kindergarten childcare toddler playgroup', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"12\" y=\"28\" width=\"40\" height=\"25\" fill=\"#f0b93a\"/><path d=\"M8 30 L32 12 L56 30 Z\" fill=\"#8a5bb6\"/><circle cx=\"32\" cy=\"23\" r=\"3.6\" fill=\"#ffffff\"/><rect x=\"27.6\" y=\"39\" width=\"8.8\" height=\"14\" fill=\"#c8402f\"/><circle cx=\"20\" cy=\"38\" r=\"4\" fill=\"#bfe0f2\"/><circle cx=\"44\" cy=\"38\" r=\"4\" fill=\"#bfe0f2\"/><rect x=\"15\" y=\"47\" width=\"5\" height=\"5\" fill=\"#3b6fb6\"/><rect x=\"20\" y=\"47\" width=\"5\" height=\"5\" fill=\"#c8402f\"/><rect x=\"17.6\" y=\"42.4\" width=\"5\" height=\"5\" fill=\"#3b9b6f\"/><circle cx=\"45\" cy=\"49.4\" r=\"3.4\" fill=\"#e27aa0\"/></svg>"}', 259) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Factory', 'Factory', 'Buildings', 'building industry works plant production manufacturing', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"12\" y=\"11\" width=\"6\" height=\"28\" fill=\"#5b6877\"/><rect x=\"21\" y=\"16\" width=\"6\" height=\"23\" fill=\"#5b6877\"/><rect x=\"11.4\" y=\"13\" width=\"7.2\" height=\"3\" fill=\"#c8402f\"/><rect x=\"20.4\" y=\"18\" width=\"7.2\" height=\"3\" fill=\"#c8402f\"/><circle cx=\"17\" cy=\"7\" r=\"3.4\" fill=\"#eef1f4\"/><circle cx=\"22.5\" cy=\"5\" r=\"3.8\" fill=\"#eef1f4\"/><circle cx=\"28\" cy=\"10\" r=\"3\" fill=\"#eef1f4\"/><path d=\"M9 53 V36 L20 29 V36 L31 29 V36 L42 29 V36 H55 V53 Z\" fill=\"#b87350\"/><rect x=\"13\" y=\"42\" width=\"6\" height=\"5\" fill=\"#ffe9a8\"/><rect x=\"22\" y=\"42\" width=\"6\" height=\"5\" fill=\"#ffe9a8\"/><rect x=\"31\" y=\"42\" width=\"6\" height=\"5\" fill=\"#ffe9a8\"/><rect x=\"42\" y=\"42\" width=\"9\" height=\"11\" fill=\"#2b2b33\"/></svg>"}', 260) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Warehouse', 'Warehouse', 'Buildings', 'building storage depot stock logistics distribution', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><path d=\"M7 53 V27 L32 15 L57 27 V53 Z\" fill=\"#8fa3b8\"/><path d=\"M5 28 L32 14.6 L59 28 L58 31 L32 18.6 L6 31 Z\" fill=\"#27497c\"/><rect x=\"14\" y=\"33\" width=\"17\" height=\"20\" fill=\"#d3dae2\"/><path d=\"M14 37 h17 M14 41 h17 M14 45 h17 M14 49 h17\" stroke=\"#8996a5\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"36\" y=\"43\" width=\"8\" height=\"8\" fill=\"#d9a870\"/><rect x=\"44\" y=\"43\" width=\"8\" height=\"8\" fill=\"#c8935a\"/><rect x=\"40\" y=\"35\" width=\"8\" height=\"8\" fill=\"#c8935a\"/><path d=\"M40 43 v3 M48 43 v3 M44 35 v3\" stroke=\"#5a3a22\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"35\" y=\"51\" width=\"18\" height=\"2\" fill=\"#5a3a22\"/></svg>"}', 261) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Shop', 'Shop', 'Buildings', 'building store retail corner buy', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"11\" y=\"20\" width=\"42\" height=\"33\" fill=\"#f2dfc0\"/><rect x=\"11\" y=\"15\" width=\"42\" height=\"8\" fill=\"#2c7a55\"/><path d=\"M11 23 h7 v6 a3.5 3.5 0 0 1 -7 0 Z\" fill=\"#3b9b6f\"/><path d=\"M18 23 h7 v6 a3.5 3.5 0 0 1 -7 0 Z\" fill=\"#ffffff\"/><path d=\"M25 23 h7 v6 a3.5 3.5 0 0 1 -7 0 Z\" fill=\"#3b9b6f\"/><path d=\"M32 23 h7 v6 a3.5 3.5 0 0 1 -7 0 Z\" fill=\"#ffffff\"/><path d=\"M39 23 h7 v6 a3.5 3.5 0 0 1 -7 0 Z\" fill=\"#3b9b6f\"/><path d=\"M46 23 h7 v6 a3.5 3.5 0 0 1 -7 0 Z\" fill=\"#ffffff\"/><rect x=\"15\" y=\"35\" width=\"19\" height=\"13\" fill=\"#bfe0f2\"/><rect x=\"38\" y=\"35\" width=\"10\" height=\"18\" fill=\"#2c7a55\"/><circle cx=\"46.2\" cy=\"44\" r=\"0.8\" fill=\"#e3b12f\"/><rect x=\"18\" y=\"42\" width=\"5\" height=\"6\" fill=\"#c8402f\"/><circle cx=\"27\" cy=\"45\" r=\"3\" fill=\"#f0b93a\"/></svg>"}', 262) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Supermarket', 'Supermarket', 'Buildings', 'building shop store groceries food trolley', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"7\" y=\"25\" width=\"50\" height=\"28\" fill=\"#eef1f4\"/><rect x=\"7\" y=\"17\" width=\"50\" height=\"10\" fill=\"#e8832f\"/><ellipse cx=\"18\" cy=\"22\" rx=\"3\" ry=\"2.6\" fill=\"#ffffff\"/><path d=\"M24 22 h24\" stroke=\"#ffffff\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"11\" y=\"32\" width=\"13\" height=\"14\" fill=\"#bfe0f2\"/><rect x=\"26\" y=\"32\" width=\"12\" height=\"21\" fill=\"#a8d3ea\"/><path d=\"M32 32 v21\" stroke=\"#ffffff\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"40\" y=\"32\" width=\"13\" height=\"14\" fill=\"#bfe0f2\"/><path d=\"M43 48 h1.6 l2 5 h6 l1.4 -4 h-8\" stroke=\"#5b6877\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"47.4\" cy=\"56\" r=\"1.4\" fill=\"#2b2b33\"/><circle cx=\"52\" cy=\"56\" r=\"1.4\" fill=\"#2b2b33\"/></svg>"}', 263) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('DepartmentStore', 'Department store', 'Buildings', 'building shop mall shopping clothes retail', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"11\" y=\"13\" width=\"42\" height=\"40\" fill=\"#e7c9d6\"/><rect x=\"9\" y=\"10\" width=\"46\" height=\"5\" fill=\"#8a5bb6\"/><rect x=\"15\" y=\"18\" width=\"5\" height=\"5.4\" fill=\"#bfe0f2\"/><rect x=\"25\" y=\"18\" width=\"5\" height=\"5.4\" fill=\"#bfe0f2\"/><rect x=\"35\" y=\"18\" width=\"5\" height=\"5.4\" fill=\"#bfe0f2\"/><rect x=\"45\" y=\"18\" width=\"5\" height=\"5.4\" fill=\"#bfe0f2\"/><rect x=\"15\" y=\"26\" width=\"5\" height=\"5.4\" fill=\"#bfe0f2\"/><rect x=\"25\" y=\"26\" width=\"5\" height=\"5.4\" fill=\"#bfe0f2\"/><rect x=\"35\" y=\"26\" width=\"5\" height=\"5.4\" fill=\"#bfe0f2\"/><rect x=\"45\" y=\"26\" width=\"5\" height=\"5.4\" fill=\"#bfe0f2\"/><path d=\"M13 34 h6.333333333333333 v4 a3.1666666666666665 3.1666666666666665 0 0 1 -6.333333333333333 0 Z\" fill=\"#8a5bb6\"/><path d=\"M19.333333333333332 34 h6.333333333333333 v4 a3.1666666666666665 3.1666666666666665 0 0 1 -6.333333333333333 0 Z\" fill=\"#ffffff\"/><path d=\"M25.666666666666664 34 h6.333333333333333 v4 a3.1666666666666665 3.1666666666666665 0 0 1 -6.333333333333333 0 Z\" fill=\"#8a5bb6\"/><path d=\"M32 34 h6.333333333333333 v4 a3.1666666666666665 3.1666666666666665 0 0 1 -6.333333333333333 0 Z\" fill=\"#ffffff\"/><path d=\"M38.33333333333333 34 h6.333333333333333 v4 a3.1666666666666665 3.1666666666666665 0 0 1 -6.333333333333333 0 Z\" fill=\"#8a5bb6\"/><path d=\"M44.666666666666664 34 h6.333333333333333 v4 a3.1666666666666665 3.1666666666666665 0 0 1 -6.333333333333333 0 Z\" fill=\"#ffffff\"/><rect x=\"15\" y=\"41\" width=\"10\" height=\"9\" fill=\"#ffe9a8\"/><rect x=\"39\" y=\"41\" width=\"10\" height=\"9\" fill=\"#ffe9a8\"/><rect x=\"27.6\" y=\"41\" width=\"8.8\" height=\"12\" fill=\"#2b2b33\"/><path d=\"M18 50 l2 -6 l2 6 Z\" fill=\"#c8402f\"/><path d=\"M42 50 l2 -6 l2 6 Z\" fill=\"#3b6fb6\"/></svg>"}', 264) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('MarketStall', 'Market stall', 'Buildings', 'building market shop fruit vegetables trader', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><path d=\"M14 24 V54 M50 24 V54\" stroke=\"#5a3a22\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M10 15 h7.333333333333333 v9 a3.6666666666666665 3.6666666666666665 0 0 1 -7.333333333333333 0 Z\" fill=\"#c8402f\"/><path d=\"M17.333333333333332 15 h7.333333333333333 v9 a3.6666666666666665 3.6666666666666665 0 0 1 -7.333333333333333 0 Z\" fill=\"#ffffff\"/><path d=\"M24.666666666666664 15 h7.333333333333333 v9 a3.6666666666666665 3.6666666666666665 0 0 1 -7.333333333333333 0 Z\" fill=\"#c8402f\"/><path d=\"M32 15 h7.333333333333333 v9 a3.6666666666666665 3.6666666666666665 0 0 1 -7.333333333333333 0 Z\" fill=\"#ffffff\"/><path d=\"M39.33333333333333 15 h7.333333333333333 v9 a3.6666666666666665 3.6666666666666665 0 0 1 -7.333333333333333 0 Z\" fill=\"#c8402f\"/><path d=\"M46.666666666666664 15 h7.333333333333333 v9 a3.6666666666666665 3.6666666666666665 0 0 1 -7.333333333333333 0 Z\" fill=\"#ffffff\"/><rect x=\"12\" y=\"39\" width=\"40\" height=\"13\" fill=\"#a8703a\"/><path d=\"M12 44.5 h40\" stroke=\"#5a3a22\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"16\" cy=\"37\" r=\"3.2\" fill=\"#c8402f\"/><circle cx=\"21\" cy=\"37\" r=\"3.2\" fill=\"#c8402f\"/><circle cx=\"26\" cy=\"37\" r=\"3.2\" fill=\"#c8402f\"/><circle cx=\"33\" cy=\"37\" r=\"3.2\" fill=\"#e8832f\"/><circle cx=\"38\" cy=\"37\" r=\"3.2\" fill=\"#e8832f\"/><circle cx=\"43\" cy=\"37\" r=\"3.2\" fill=\"#5aa84f\"/><circle cx=\"48\" cy=\"37\" r=\"3.2\" fill=\"#5aa84f\"/></svg>"}', 265) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Restaurant', 'Restaurant', 'Buildings', 'building food dinner eat dining meal', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"11\" y=\"19\" width=\"42\" height=\"34\" fill=\"#8f3a3a\"/><rect x=\"11\" y=\"14\" width=\"42\" height=\"7\" fill=\"#6a2626\"/><circle cx=\"32\" cy=\"17.4\" r=\"7\" fill=\"#ffffff\"/><path d=\"M29.6 13.6 v7.6 M28.2 13.6 v2.6 q1.4 1.4 2.8 0 v-2.6 M34.6 21.2 v-7.6 q-2 1.4 -1.6 4.4 h1.6\" stroke=\"#2b2b33\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"15\" y=\"29\" width=\"12\" height=\"16\" fill=\"#ffe9a8\"/><rect x=\"37\" y=\"29\" width=\"12\" height=\"16\" fill=\"#ffe9a8\"/><rect x=\"28\" y=\"31\" width=\"8\" height=\"22\" fill=\"#2b2b33\"/><circle cx=\"34.2\" cy=\"42\" r=\"0.8\" fill=\"#e3b12f\"/><path d=\"M17 45 h8 M21 45 v-5 M39 45 h8 M43 45 v-5\" stroke=\"#5a3a22\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 266) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Cafe', 'Cafe', 'Buildings', 'building coffee tea cake drinks', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"12\" y=\"21\" width=\"40\" height=\"32\" fill=\"#e9cfae\"/><rect x=\"12\" y=\"16\" width=\"40\" height=\"7\" fill=\"#5a3a22\"/><path d=\"M12 23 h6.666666666666667 v5 a3.3333333333333335 3.3333333333333335 0 0 1 -6.666666666666667 0 Z\" fill=\"#8a5a2b\"/><path d=\"M18.666666666666668 23 h6.666666666666667 v5 a3.3333333333333335 3.3333333333333335 0 0 1 -6.666666666666667 0 Z\" fill=\"#fff3dc\"/><path d=\"M25.333333333333336 23 h6.666666666666667 v5 a3.3333333333333335 3.3333333333333335 0 0 1 -6.666666666666667 0 Z\" fill=\"#8a5a2b\"/><path d=\"M32 23 h6.666666666666667 v5 a3.3333333333333335 3.3333333333333335 0 0 1 -6.666666666666667 0 Z\" fill=\"#fff3dc\"/><path d=\"M38.66666666666667 23 h6.666666666666667 v5 a3.3333333333333335 3.3333333333333335 0 0 1 -6.666666666666667 0 Z\" fill=\"#8a5a2b\"/><path d=\"M45.333333333333336 23 h6.666666666666667 v5 a3.3333333333333335 3.3333333333333335 0 0 1 -6.666666666666667 0 Z\" fill=\"#fff3dc\"/><path d=\"M26 4.6 h11 v5 q0 4 -4 4 h-3 q-4 0 -4 -4 Z\" fill=\"#ffffff\"/><path d=\"M37 6.4 h2.4 q1.8 2.6 -2.4 3.6\" stroke=\"#ffffff\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"15\" y=\"34\" width=\"16\" height=\"12\" fill=\"#bfe0f2\"/><rect x=\"36\" y=\"34\" width=\"10\" height=\"19\" fill=\"#5a3a22\"/><circle cx=\"44.2\" cy=\"43.5\" r=\"0.8\" fill=\"#e3b12f\"/><rect x=\"18\" y=\"49\" width=\"9\" height=\"1.8\" fill=\"#2b2b33\"/><path d=\"M22.5 50 v5\" stroke=\"#2b2b33\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 267) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Bakery', 'Bakery', 'Buildings', 'building bread cakes shop baker', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"12\" y=\"21\" width=\"40\" height=\"32\" fill=\"#f7e2c4\"/><path d=\"M12 24 h6.666666666666667 v6 a3.3333333333333335 3.3333333333333335 0 0 1 -6.666666666666667 0 Z\" fill=\"#e27aa0\"/><path d=\"M18.666666666666668 24 h6.666666666666667 v6 a3.3333333333333335 3.3333333333333335 0 0 1 -6.666666666666667 0 Z\" fill=\"#ffffff\"/><path d=\"M25.333333333333336 24 h6.666666666666667 v6 a3.3333333333333335 3.3333333333333335 0 0 1 -6.666666666666667 0 Z\" fill=\"#e27aa0\"/><path d=\"M32 24 h6.666666666666667 v6 a3.3333333333333335 3.3333333333333335 0 0 1 -6.666666666666667 0 Z\" fill=\"#ffffff\"/><path d=\"M38.66666666666667 24 h6.666666666666667 v6 a3.3333333333333335 3.3333333333333335 0 0 1 -6.666666666666667 0 Z\" fill=\"#e27aa0\"/><path d=\"M45.333333333333336 24 h6.666666666666667 v6 a3.3333333333333335 3.3333333333333335 0 0 1 -6.666666666666667 0 Z\" fill=\"#ffffff\"/><rect x=\"12\" y=\"14\" width=\"40\" height=\"10\" fill=\"#b0713a\"/><path d=\"M22 21 Q22 16 32 16 Q42 16 42 21 Z\" fill=\"#eec180\"/><path d=\"M28 17.4 l-1.4 2.4 M33 17 l-1.4 2.4 M38 17.6 l-1.4 2.4\" stroke=\"#b0713a\" stroke-width=\"1.1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"36\" width=\"18\" height=\"11\" fill=\"#bfe0f2\"/><ellipse cx=\"21\" cy=\"44.6\" rx=\"3.6\" ry=\"2.2\" fill=\"#c8823e\"/><ellipse cx=\"29\" cy=\"44.6\" rx=\"3.6\" ry=\"2.2\" fill=\"#c8823e\"/><rect x=\"38\" y=\"36\" width=\"9\" height=\"17\" fill=\"#5a3a22\"/><circle cx=\"45.2\" cy=\"44.5\" r=\"0.8\" fill=\"#e3b12f\"/></svg>"}', 268) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Pub', 'Pub', 'Buildings', 'building bar inn beer drinks tavern', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"13\" y=\"27\" width=\"38\" height=\"26\" fill=\"#fff3dc\"/><path d=\"M9 29 L16 15 H48 L55 29 Z\" fill=\"#5a3a22\"/><path d=\"M13 36 h38 M24 27 v9 M40 27 v9\" stroke=\"#5a3a22\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"17\" y=\"39\" width=\"8\" height=\"8\" fill=\"#ffe9a8\"/><rect x=\"39\" y=\"39\" width=\"8\" height=\"8\" fill=\"#ffe9a8\"/><path d=\"M43 39 v8 M39 43 h8 M21 39 v8 M17 43 h8\" stroke=\"#5a3a22\" stroke-width=\"0.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"28\" y=\"39\" width=\"8\" height=\"14\" fill=\"#2c7a55\"/><circle cx=\"34.2\" cy=\"46\" r=\"0.8\" fill=\"#e3b12f\"/><path d=\"M52 20 h7\" stroke=\"#2b2b33\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"53\" y=\"21\" width=\"6\" height=\"7\" fill=\"#c8402f\"/><circle cx=\"56\" cy=\"24.4\" r=\"1.8\" fill=\"#e3b12f\"/></svg>"}', 269) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Hotel', 'Hotel', 'Buildings', 'building rooms guests stay holiday', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"14\" y=\"14\" width=\"36\" height=\"39\" fill=\"#e8d7b0\"/><rect x=\"12\" y=\"11\" width=\"40\" height=\"4\" fill=\"#8f2b20\"/><rect x=\"22\" y=\"4\" width=\"20\" height=\"7\" fill=\"#8f2b20\"/><path d=\"M29.6 5.4 v4.4 M34.4 5.4 v4.4 M29.6 7.6 h4.8\" stroke=\"#ffe9a8\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"25.4\" cy=\"7.6\" r=\"1.1\" fill=\"#e3b12f\"/><circle cx=\"38.6\" cy=\"7.6\" r=\"1.1\" fill=\"#e3b12f\"/><rect x=\"18\" y=\"18\" width=\"4\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"26.2\" y=\"18\" width=\"4\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"34.4\" y=\"18\" width=\"4\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"42.4\" y=\"18\" width=\"4\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"18\" y=\"26\" width=\"4\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"26.2\" y=\"26\" width=\"4\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"34.4\" y=\"26\" width=\"4\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"42.4\" y=\"26\" width=\"4\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"18\" y=\"34\" width=\"4\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"26.2\" y=\"34\" width=\"4\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"34.4\" y=\"34\" width=\"4\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"42.4\" y=\"34\" width=\"4\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"24\" y=\"41\" width=\"16\" height=\"3\" fill=\"#c8402f\"/><rect x=\"26.6\" y=\"44\" width=\"10.8\" height=\"9\" fill=\"#2b2b33\"/><path d=\"M32 44 v9\" stroke=\"#e3b12f\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"21\" cy=\"49.4\" r=\"3\" fill=\"#5aa84f\"/><circle cx=\"43\" cy=\"49.4\" r=\"3\" fill=\"#5aa84f\"/></svg>"}', 270) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Garage', 'Garage', 'Buildings', 'building car repair mechanic workshop vehicles', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"9\" y=\"22\" width=\"46\" height=\"31\" fill=\"#9aa7b5\"/><rect x=\"9\" y=\"17\" width=\"46\" height=\"8\" fill=\"#c8402f\"/><path d=\"M26 21 h12\" stroke=\"#ffffff\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"13\" y=\"29\" width=\"28\" height=\"24\" fill=\"#2b2b33\"/><path d=\"M17 47 v-4 l3 -5 h13 l3 5 v4 Z\" fill=\"#3b6fb6\"/><rect x=\"21.4\" y=\"39.4\" width=\"10.2\" height=\"3.4\" fill=\"#bfe0f2\"/><circle cx=\"20.6\" cy=\"47.4\" r=\"2.8\" fill=\"#8996a5\"/><circle cx=\"32.4\" cy=\"47.4\" r=\"2.8\" fill=\"#8996a5\"/><rect x=\"44\" y=\"33\" width=\"8\" height=\"20\" fill=\"#8f2b20\"/><rect x=\"45.6\" y=\"35\" width=\"4.8\" height=\"6\" fill=\"#bfe0f2\"/><rect x=\"13\" y=\"29\" width=\"28\" height=\"3\" fill=\"#d3dae2\"/></svg>"}', 271) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('PetrolStation', 'Petrol station', 'Buildings', 'building fuel gas petrol car garage forecourt', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"8\" y=\"15\" width=\"48\" height=\"7\" fill=\"#3b9b6f\"/><rect x=\"8\" y=\"20\" width=\"48\" height=\"2\" fill=\"#f0b93a\"/><path d=\"M15 22 V52 M49 22 V52\" stroke=\"#d3dae2\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"24\" y=\"29\" width=\"15\" height=\"24\" rx=\"2\" fill=\"#c8402f\"/><rect x=\"26.6\" y=\"32\" width=\"9.8\" height=\"7\" fill=\"#bfe0f2\"/><path d=\"M39 34 h3.4 q2 0 2 2 v9 q0 2.4 2 2.4\" stroke=\"#2b2b33\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"22\" y=\"51\" width=\"19\" height=\"3\" fill=\"#5b6877\"/></svg>"}', 272) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('FireStation', 'Fire station', 'Buildings', 'building fire firefighter engine emergency rescue', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"9\" y=\"22\" width=\"46\" height=\"31\" fill=\"#b5573c\"/><rect x=\"9\" y=\"18\" width=\"46\" height=\"5\" fill=\"#8f2b20\"/><rect x=\"37\" y=\"8\" width=\"11\" height=\"14\" fill=\"#b5573c\"/><path d=\"M35.6 9 L42.5 3 L49.4 9 Z\" fill=\"#8f2b20\"/><circle cx=\"42.5\" cy=\"13.6\" r=\"2.4\" fill=\"#ffffff\"/><rect x=\"13\" y=\"31\" width=\"17\" height=\"22\" fill=\"#c8402f\"/><rect x=\"34\" y=\"31\" width=\"17\" height=\"22\" fill=\"#c8402f\"/><path d=\"M13 36.4 h17 M13 41.8 h17 M13 47.2 h17 M34 36.4 h17 M34 41.8 h17 M34 47.2 h17\" stroke=\"#f0a093\" stroke-width=\"1.1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"15\" y=\"32.2\" width=\"4\" height=\"3\" fill=\"#bfe0f2\"/><rect x=\"24\" y=\"32.2\" width=\"4\" height=\"3\" fill=\"#bfe0f2\"/><rect x=\"36\" y=\"32.2\" width=\"4\" height=\"3\" fill=\"#bfe0f2\"/><rect x=\"45\" y=\"32.2\" width=\"4\" height=\"3\" fill=\"#bfe0f2\"/><path d=\"M21.5 24 q3 2.6 2 5 h-4 q-1 -2.4 2 -5\" fill=\"#f0b93a\"/></svg>"}', 273) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('PoliceStation', 'Police station', 'Buildings', 'building police law security crime', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"10\" y=\"21\" width=\"44\" height=\"32\" fill=\"#9fb3c9\"/><rect x=\"8\" y=\"17\" width=\"48\" height=\"5\" fill=\"#27497c\"/><rect x=\"25\" y=\"9\" width=\"14\" height=\"8\" fill=\"#3b6fb6\"/><circle cx=\"32\" cy=\"7.6\" r=\"2.6\" fill=\"#7cc0ff\"/><path d=\"M32 24 l1.6 3.2 l3.6 .5 l-2.6 2.5 l.6 3.5 l-3.2 -1.7 l-3.2 1.7 l.6 -3.5 l-2.6 -2.5 l3.6 -.5 Z\" fill=\"#e3b12f\"/><rect x=\"14\" y=\"27\" width=\"4\" height=\"6\" fill=\"#bfe0f2\"/><rect x=\"20\" y=\"27\" width=\"4\" height=\"6\" fill=\"#bfe0f2\"/><rect x=\"40\" y=\"27\" width=\"4\" height=\"6\" fill=\"#bfe0f2\"/><rect x=\"46\" y=\"27\" width=\"4\" height=\"6\" fill=\"#bfe0f2\"/><rect x=\"14\" y=\"38\" width=\"4\" height=\"6\" fill=\"#bfe0f2\"/><rect x=\"20\" y=\"38\" width=\"4\" height=\"6\" fill=\"#bfe0f2\"/><rect x=\"40\" y=\"38\" width=\"4\" height=\"6\" fill=\"#bfe0f2\"/><rect x=\"46\" y=\"38\" width=\"4\" height=\"6\" fill=\"#bfe0f2\"/><rect x=\"27\" y=\"38\" width=\"10\" height=\"15\" fill=\"#27497c\"/><path d=\"M32 38 v15\" stroke=\"#bfe0f2\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 274) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('PostOffice', 'Post office', 'Buildings', 'building post mail letters parcels stamps', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"11\" y=\"21\" width=\"42\" height=\"32\" fill=\"#f1d9b6\"/><rect x=\"11\" y=\"15\" width=\"42\" height=\"9\" fill=\"#c8402f\"/><rect x=\"26\" y=\"16\" width=\"12\" height=\"7\" fill=\"#ffffff\"/><path d=\"M26.4 16.6 l5.6 3.6 l5.6 -3.6\" stroke=\"#c8402f\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"15\" y=\"30\" width=\"13\" height=\"12\" fill=\"#bfe0f2\"/><rect x=\"31\" y=\"32\" width=\"9\" height=\"21\" fill=\"#8f2b20\"/><circle cx=\"38.2\" cy=\"42.5\" r=\"0.8\" fill=\"#e3b12f\"/><rect x=\"44\" y=\"38\" width=\"7\" height=\"15\" rx=\"2\" fill=\"#c8402f\"/><rect x=\"45.4\" y=\"41.4\" width=\"4.2\" height=\"1.2\" fill=\"#2b2b33\"/><rect x=\"43.4\" y=\"37\" width=\"8.2\" height=\"2.2\" fill=\"#8f2b20\"/></svg>"}', 275) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('TownHall', 'Town hall', 'Buildings', 'building council government city mayor', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"9\" y=\"31\" width=\"46\" height=\"22\" fill=\"#e5dcc6\"/><rect x=\"26\" y=\"13\" width=\"12\" height=\"20\" fill=\"#d6cab0\"/><path d=\"M25 13 Q32 2 39 13 Z\" fill=\"#3b9b6f\"/><path d=\"M32 7 V2\" stroke=\"#5b6877\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"19\" r=\"3.8\" fill=\"#ffffff\"/><path d=\"M32 19 v-2.4 M32 19 l1.8 1\" stroke=\"#2b2b33\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 33 L32 25 L44 33 Z\" fill=\"#cfc7b6\"/><path d=\"M27 31 L32 29 L37 31 Z\" fill=\"#00000014\"/><rect x=\"22.6\" y=\"34.6\" width=\"3\" height=\"15\" fill=\"#ffffff\"/><rect x=\"21.8\" y=\"33.6\" width=\"4.6\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"21.8\" y=\"48.6\" width=\"4.6\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"28\" y=\"34.6\" width=\"3\" height=\"15\" fill=\"#ffffff\"/><rect x=\"27.2\" y=\"33.6\" width=\"4.6\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"27.2\" y=\"48.6\" width=\"4.6\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"33\" y=\"34.6\" width=\"3\" height=\"15\" fill=\"#ffffff\"/><rect x=\"32.2\" y=\"33.6\" width=\"4.6\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"32.2\" y=\"48.6\" width=\"4.6\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"38.4\" y=\"34.6\" width=\"3\" height=\"15\" fill=\"#ffffff\"/><rect x=\"37.6\" y=\"33.6\" width=\"4.6\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"37.6\" y=\"48.6\" width=\"4.6\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"8\" y=\"29\" width=\"12\" height=\"3\" fill=\"#3b9b6f\"/><rect x=\"44\" y=\"29\" width=\"12\" height=\"3\" fill=\"#3b9b6f\"/><rect x=\"11.4\" y=\"36\" width=\"3\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"16\" y=\"36\" width=\"3\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"45.4\" y=\"36\" width=\"3\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"50\" y=\"36\" width=\"3\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"11.4\" y=\"44\" width=\"3\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"16\" y=\"44\" width=\"3\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"45.4\" y=\"44\" width=\"3\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"50\" y=\"44\" width=\"3\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"18\" y=\"50\" width=\"28\" height=\"3.4\" fill=\"#a89f8b\"/></svg>"}', 276) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Courthouse', 'Courthouse', 'Buildings', 'building court law judge legal justice', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><path d=\"M8 25 L32 10 L56 25 Z\" fill=\"#dcd6c6\"/><path d=\"M15 23 L32 14 L49 23 Z\" fill=\"#00000014\"/><path d=\"M32 14 v7.6 M27.4 15.6 h9.2\" stroke=\"#b98a1c\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M25 19 a2.4 2 0 0 0 4.8 0 Z M34.2 19 a2.4 2 0 0 0 4.8 0 Z\" fill=\"#b98a1c\"/><rect x=\"10\" y=\"25\" width=\"44\" height=\"3\" fill=\"#a89f8b\"/><rect x=\"12\" y=\"28\" width=\"40\" height=\"19\" fill=\"#f2eee2\"/><rect x=\"13.6\" y=\"29\" width=\"3.2\" height=\"17\" fill=\"#ffffff\"/><rect x=\"12.8\" y=\"28\" width=\"4.8\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"12.8\" y=\"45\" width=\"4.8\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"20.6\" y=\"29\" width=\"3.2\" height=\"17\" fill=\"#ffffff\"/><rect x=\"19.8\" y=\"28\" width=\"4.8\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"19.8\" y=\"45\" width=\"4.8\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"27.6\" y=\"29\" width=\"3.2\" height=\"17\" fill=\"#ffffff\"/><rect x=\"26.8\" y=\"28\" width=\"4.8\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"26.8\" y=\"45\" width=\"4.8\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"33.6\" y=\"29\" width=\"3.2\" height=\"17\" fill=\"#ffffff\"/><rect x=\"32.8\" y=\"28\" width=\"4.8\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"32.8\" y=\"45\" width=\"4.8\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"40.2\" y=\"29\" width=\"3.2\" height=\"17\" fill=\"#ffffff\"/><rect x=\"39.4\" y=\"28\" width=\"4.8\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"39.4\" y=\"45\" width=\"4.8\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"47\" y=\"29\" width=\"3.2\" height=\"17\" fill=\"#ffffff\"/><rect x=\"46.2\" y=\"28\" width=\"4.8\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"46.2\" y=\"45\" width=\"4.8\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"10\" y=\"46.6\" width=\"44\" height=\"2.4\" fill=\"#cfc7b6\"/><rect x=\"8\" y=\"49\" width=\"48\" height=\"2.4\" fill=\"#a89f8b\"/><rect x=\"6\" y=\"51.4\" width=\"52\" height=\"2.4\" fill=\"#cfc7b6\"/></svg>"}', 277) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Library', 'Library', 'Buildings', 'building books reading study', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"10\" y=\"22\" width=\"44\" height=\"31\" fill=\"#b98a5e\"/><rect x=\"8\" y=\"18\" width=\"48\" height=\"5\" fill=\"#5a3a22\"/><path d=\"M23 9.6 Q28 7 32 10 Q36 7 41 9.6 V17.6 Q36 15.4 32 18 Q28 15.4 23 17.6 Z\" fill=\"#ffffff\"/><path d=\"M32 10 V18\" stroke=\"#5a3a22\" stroke-width=\"1.1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"27\" width=\"5\" height=\"17\" fill=\"#bfe0f2\"/><rect x=\"14.5\" y=\"38\" width=\"1.2\" height=\"6\" fill=\"#c8402f\"/><rect x=\"15.8\" y=\"37\" width=\"1.2\" height=\"7\" fill=\"#3b6fb6\"/><rect x=\"17.1\" y=\"38.6\" width=\"1.2\" height=\"5.4\" fill=\"#3b9b6f\"/><rect x=\"21\" y=\"27\" width=\"5\" height=\"17\" fill=\"#bfe0f2\"/><rect x=\"21.5\" y=\"38\" width=\"1.2\" height=\"6\" fill=\"#c8402f\"/><rect x=\"22.8\" y=\"37\" width=\"1.2\" height=\"7\" fill=\"#3b6fb6\"/><rect x=\"24.1\" y=\"38.6\" width=\"1.2\" height=\"5.4\" fill=\"#3b9b6f\"/><rect x=\"39\" y=\"27\" width=\"5\" height=\"17\" fill=\"#bfe0f2\"/><rect x=\"39.5\" y=\"38\" width=\"1.2\" height=\"6\" fill=\"#c8402f\"/><rect x=\"40.8\" y=\"37\" width=\"1.2\" height=\"7\" fill=\"#3b6fb6\"/><rect x=\"42.1\" y=\"38.6\" width=\"1.2\" height=\"5.4\" fill=\"#3b9b6f\"/><rect x=\"46\" y=\"27\" width=\"5\" height=\"17\" fill=\"#bfe0f2\"/><rect x=\"46.5\" y=\"38\" width=\"1.2\" height=\"6\" fill=\"#c8402f\"/><rect x=\"47.8\" y=\"37\" width=\"1.2\" height=\"7\" fill=\"#3b6fb6\"/><rect x=\"49.1\" y=\"38.6\" width=\"1.2\" height=\"5.4\" fill=\"#3b9b6f\"/><rect x=\"28\" y=\"36\" width=\"8\" height=\"17\" fill=\"#5a3a22\"/><path d=\"M32 36 v17\" stroke=\"#e3b12f\" stroke-width=\"0.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 278) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Museum', 'Museum', 'Buildings', 'building art history gallery exhibition', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"9\" y=\"28\" width=\"46\" height=\"23\" fill=\"#e6d3b3\"/><path d=\"M19 28 Q19 11 32 11 Q45 11 45 28 Z\" fill=\"#2f8f9b\"/><path d=\"M25.6 28 Q25.6 14 32 11 M38.4 28 Q38.4 14 32 11\" stroke=\"#ffffff\" stroke-width=\"0.9\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"9.4\" r=\"1.8\" fill=\"#e3b12f\"/><rect x=\"12\" y=\"31\" width=\"3.4\" height=\"18\" fill=\"#ffffff\"/><rect x=\"11.2\" y=\"30\" width=\"5\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"11.2\" y=\"48\" width=\"5\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"18.4\" y=\"31\" width=\"3.4\" height=\"18\" fill=\"#ffffff\"/><rect x=\"17.6\" y=\"30\" width=\"5\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"17.6\" y=\"48\" width=\"5\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"42.4\" y=\"31\" width=\"3.4\" height=\"18\" fill=\"#ffffff\"/><rect x=\"41.6\" y=\"30\" width=\"5\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"41.6\" y=\"48\" width=\"5\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"48.8\" y=\"31\" width=\"3.4\" height=\"18\" fill=\"#ffffff\"/><rect x=\"48\" y=\"30\" width=\"5\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"48\" y=\"48\" width=\"5\" height=\"1.6\" fill=\"#ffffff\"/><rect x=\"26\" y=\"31\" width=\"12\" height=\"4\" fill=\"#c8402f\"/><path d=\"M27.4 51 V41 a4.6 4.6 0 0 1 9.2 0 V51 Z\" fill=\"#5a3a22\"/><rect x=\"7\" y=\"50\" width=\"50\" height=\"3.4\" fill=\"#a89f8b\"/></svg>"}', 279) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Theatre', 'Theatre', 'Buildings', 'building stage play drama show actors', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"11\" y=\"16\" width=\"42\" height=\"37\" fill=\"#a33b4c\"/><rect x=\"9\" y=\"12\" width=\"46\" height=\"5\" fill=\"#e3b12f\"/><path d=\"M17 21 h13 v5 q0 8 -6.5 8 q-6.5 0 -6.5 -8 Z\" fill=\"#ffffff\"/><path d=\"M34 23 h13 v5 q0 8 -6.5 8 q-6.5 0 -6.5 -8 Z\" fill=\"#ffd766\"/><circle cx=\"21\" cy=\"25\" r=\"1.1\" fill=\"#2b2b33\"/><circle cx=\"26\" cy=\"25\" r=\"1.1\" fill=\"#2b2b33\"/><path d=\"M20.4 28.4 q3.2 3 6.4 0\" stroke=\"#2b2b33\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"38\" cy=\"27\" r=\"1.1\" fill=\"#2b2b33\"/><circle cx=\"43\" cy=\"27\" r=\"1.1\" fill=\"#2b2b33\"/><path d=\"M37.4 32 q3.2 -3 6.4 0\" stroke=\"#2b2b33\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"15\" y=\"40\" width=\"34\" height=\"3\" fill=\"#e3b12f\"/><rect x=\"18\" y=\"43\" width=\"8.6\" height=\"10\" fill=\"#2b2b33\"/><rect x=\"27.6\" y=\"43\" width=\"8.6\" height=\"10\" fill=\"#2b2b33\"/><rect x=\"37.2\" y=\"43\" width=\"8.6\" height=\"10\" fill=\"#2b2b33\"/></svg>"}', 280) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Cinema', 'Cinema', 'Buildings', 'building film movie pictures popcorn screen', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#2f3b63\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#4c5a80\"/><rect x=\"11\" y=\"20\" width=\"42\" height=\"33\" fill=\"#6b4a8f\"/><rect x=\"9\" y=\"14\" width=\"46\" height=\"12\" fill=\"#fff3dc\"/><circle cx=\"12\" cy=\"14\" r=\"1.3\" fill=\"#f0b93a\"/><circle cx=\"12\" cy=\"26\" r=\"1.3\" fill=\"#f0b93a\"/><circle cx=\"18\" cy=\"14\" r=\"1.3\" fill=\"#f0b93a\"/><circle cx=\"18\" cy=\"26\" r=\"1.3\" fill=\"#f0b93a\"/><circle cx=\"24\" cy=\"14\" r=\"1.3\" fill=\"#f0b93a\"/><circle cx=\"24\" cy=\"26\" r=\"1.3\" fill=\"#f0b93a\"/><circle cx=\"30\" cy=\"14\" r=\"1.3\" fill=\"#f0b93a\"/><circle cx=\"30\" cy=\"26\" r=\"1.3\" fill=\"#f0b93a\"/><circle cx=\"36\" cy=\"14\" r=\"1.3\" fill=\"#f0b93a\"/><circle cx=\"36\" cy=\"26\" r=\"1.3\" fill=\"#f0b93a\"/><circle cx=\"42\" cy=\"14\" r=\"1.3\" fill=\"#f0b93a\"/><circle cx=\"42\" cy=\"26\" r=\"1.3\" fill=\"#f0b93a\"/><circle cx=\"48\" cy=\"14\" r=\"1.3\" fill=\"#f0b93a\"/><circle cx=\"48\" cy=\"26\" r=\"1.3\" fill=\"#f0b93a\"/><circle cx=\"52\" cy=\"14\" r=\"1.3\" fill=\"#f0b93a\"/><circle cx=\"52\" cy=\"26\" r=\"1.3\" fill=\"#f0b93a\"/><path d=\"M15 18.4 h18 M15 22 h12\" stroke=\"#c8402f\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M40 16.6 v7 l6.4 -3.5 Z\" fill=\"#2b2b33\"/><rect x=\"15\" y=\"32\" width=\"8\" height=\"12\" fill=\"#ffe9a8\"/><rect x=\"41\" y=\"32\" width=\"8\" height=\"12\" fill=\"#ffe9a8\"/><rect x=\"26\" y=\"34\" width=\"12\" height=\"19\" fill=\"#2b2b33\"/><path d=\"M32 34 v19\" stroke=\"#e3b12f\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 281) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Church', 'Church', 'Buildings', 'building religion chapel worship christian wedding', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"27\" y=\"31\" width=\"25\" height=\"22\" fill=\"#eee6d6\"/><path d=\"M25 33 L30 24 H49 L54 33 Z\" fill=\"#5b6877\"/><rect x=\"13\" y=\"23\" width=\"15\" height=\"30\" fill=\"#e2d8c4\"/><path d=\"M11.6 24 L20.5 7 L29.4 24 Z\" fill=\"#5b6877\"/><path d=\"M20.5 8 V1.8 M18.2 4 h4.6\" stroke=\"#e3b12f\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"20.5\" cy=\"29.6\" r=\"2.8\" fill=\"#bfe0f2\"/><path d=\"M17 53 v-9 a3.5 3.5 0 0 1 7 0 v9 Z\" fill=\"#5a3a22\"/><path d=\"M33 47 v-6 a1.9 1.9 0 0 1 3.8 0 v6 Z\" fill=\"#3b6fb6\"/><path d=\"M39.4 47 v-6 a1.9 1.9 0 0 1 3.8 0 v6 Z\" fill=\"#3b6fb6\"/><path d=\"M45.8 47 v-6 a1.9 1.9 0 0 1 3.8 0 v6 Z\" fill=\"#3b6fb6\"/></svg>"}', 282) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Mosque', 'Mosque', 'Buildings', 'building religion prayer worship muslim islam', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"16\" y=\"33\" width=\"32\" height=\"20\" fill=\"#f0e5cb\"/><path d=\"M18 33 Q16 17 32 12 Q48 17 46 33 Z\" fill=\"#2f8f9b\"/><path d=\"M32 12 V8\" stroke=\"#e3b12f\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M34 2.6 a3.4 3.4 0 1 0 .8 4.6 a2.6 2.6 0 1 1 -.8 -4.6\" fill=\"#e3b12f\"/><rect x=\"8\" y=\"21\" width=\"6\" height=\"32\" fill=\"#e4d6b6\"/><path d=\"M7.2 21 Q11 10 14.8 21 Z\" fill=\"#2f8f9b\"/><rect x=\"7\" y=\"27\" width=\"8\" height=\"2\" fill=\"#b98a1c\"/><rect x=\"50\" y=\"21\" width=\"6\" height=\"32\" fill=\"#e4d6b6\"/><path d=\"M49.2 21 Q53 10 56.8 21 Z\" fill=\"#2f8f9b\"/><rect x=\"49\" y=\"27\" width=\"8\" height=\"2\" fill=\"#b98a1c\"/><path d=\"M27 53 V43 Q27 38 32 36.6 Q37 38 37 43 V53 Z\" fill=\"#5a3a22\"/><path d=\"M19 48 v-5 q0 -2 2 -3 q2 1 2 3 v5 Z\" fill=\"#bfe0f2\"/><path d=\"M41 48 v-5 q0 -2 2 -3 q2 1 2 3 v5 Z\" fill=\"#bfe0f2\"/></svg>"}', 283) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Synagogue', 'Synagogue', 'Buildings', 'building religion worship jewish', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"12\" y=\"27\" width=\"40\" height=\"26\" fill=\"#eadbc0\"/><path d=\"M20 27 Q20 12 32 12 Q44 12 44 27 Z\" fill=\"#3b6fb6\"/><path d=\"M32 15 l4.4 7.6 h-8.8 Z M32 25 l-4.4 -7.6 h8.8 Z\" stroke=\"#ffffff\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"10\" y=\"26\" width=\"44\" height=\"3\" fill=\"#b98a1c\"/><path d=\"M16 46 v-9 a2.6 2.6 0 0 1 5.2 0 v9 Z\" fill=\"#bfe0f2\"/><path d=\"M43 46 v-9 a2.6 2.6 0 0 1 5.2 0 v9 Z\" fill=\"#bfe0f2\"/><path d=\"M26.6 53 V41 a5.4 5.4 0 0 1 10.8 0 V53 Z\" fill=\"#5a3a22\"/><path d=\"M32 36 v17\" stroke=\"#e3b12f\" stroke-width=\"0.9\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 284) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Temple', 'Temple', 'Buildings', 'building religion worship hindu buddhist shrine pagoda', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><path d=\"M6 30 Q14 28 20 20 H44 Q50 28 58 30 L55 33 H9 Z\" fill=\"#c8402f\"/><path d=\"M12 18 Q19 16 24 9 H40 Q45 16 52 18 L49 21 H15 Z\" fill=\"#c8402f\"/><path d=\"M32 9 V3\" stroke=\"#e3b12f\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"33\" width=\"32\" height=\"17\" fill=\"#f0d9a8\"/><rect x=\"22\" y=\"21\" width=\"20\" height=\"3\" fill=\"#f0d9a8\"/><rect x=\"18\" y=\"34\" width=\"3.4\" height=\"15\" fill=\"#8f2b20\"/><rect x=\"17.2\" y=\"33\" width=\"5\" height=\"1.6\" fill=\"#8f2b20\"/><rect x=\"17.2\" y=\"48\" width=\"5\" height=\"1.6\" fill=\"#8f2b20\"/><rect x=\"42.4\" y=\"34\" width=\"3.4\" height=\"15\" fill=\"#8f2b20\"/><rect x=\"41.6\" y=\"33\" width=\"5\" height=\"1.6\" fill=\"#8f2b20\"/><rect x=\"41.6\" y=\"48\" width=\"5\" height=\"1.6\" fill=\"#8f2b20\"/><rect x=\"26.6\" y=\"37\" width=\"10.8\" height=\"13\" fill=\"#5a3a22\"/><path d=\"M32 37 v13\" stroke=\"#e3b12f\" stroke-width=\"0.9\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"11\" y=\"50\" width=\"42\" height=\"3.4\" fill=\"#a89f8b\"/></svg>"}', 285) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Stadium', 'Stadium', 'Buildings', 'building sport football match arena', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><ellipse cx=\"32\" cy=\"38\" rx=\"27\" ry=\"15\" fill=\"#b9c4d0\"/><ellipse cx=\"32\" cy=\"35\" rx=\"27\" ry=\"15\" fill=\"#d3dae2\"/><ellipse cx=\"32\" cy=\"35\" rx=\"20\" ry=\"9.6\" fill=\"#5b6877\"/><circle cx=\"55.4\" cy=\"35\" r=\"1.3\" fill=\"#c8402f\"/><circle cx=\"52.26\" cy=\"41.1\" r=\"1.3\" fill=\"#3b6fb6\"/><circle cx=\"43.7\" cy=\"45.57\" r=\"1.3\" fill=\"#f0b93a\"/><circle cx=\"32\" cy=\"47.2\" r=\"1.3\" fill=\"#c8402f\"/><circle cx=\"20.3\" cy=\"45.57\" r=\"1.3\" fill=\"#3b6fb6\"/><circle cx=\"11.74\" cy=\"41.1\" r=\"1.3\" fill=\"#f0b93a\"/><circle cx=\"8.6\" cy=\"35\" r=\"1.3\" fill=\"#c8402f\"/><circle cx=\"11.74\" cy=\"28.9\" r=\"1.3\" fill=\"#3b6fb6\"/><circle cx=\"20.3\" cy=\"24.43\" r=\"1.3\" fill=\"#f0b93a\"/><circle cx=\"32\" cy=\"22.8\" r=\"1.3\" fill=\"#c8402f\"/><circle cx=\"43.7\" cy=\"24.43\" r=\"1.3\" fill=\"#3b6fb6\"/><circle cx=\"52.26\" cy=\"28.9\" r=\"1.3\" fill=\"#f0b93a\"/><ellipse cx=\"32\" cy=\"36\" rx=\"16.4\" ry=\"7\" fill=\"#5aa84f\"/><path d=\"M32 29 v14\" stroke=\"#ffffff\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"32\" cy=\"36\" rx=\"3.4\" ry=\"1.8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1\"/><path d=\"M9 24 V12 M55 24 V12\" stroke=\"#5b6877\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"5.6\" y=\"9\" width=\"7\" height=\"4.4\" fill=\"#ffe9a8\"/><rect x=\"51.4\" y=\"9\" width=\"7\" height=\"4.4\" fill=\"#ffe9a8\"/></svg>"}', 286) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Gym', 'Gym', 'Buildings', 'building fitness exercise sport training', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"10\" y=\"20\" width=\"44\" height=\"33\" fill=\"#54657a\"/><rect x=\"10\" y=\"15\" width=\"44\" height=\"8\" fill=\"#e8832f\"/><rect x=\"15\" y=\"29\" width=\"34\" height=\"14\" fill=\"#bfe0f2\"/><path d=\"M24 36 h16\" stroke=\"#2b2b33\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"20.6\" y=\"30.6\" width=\"3.4\" height=\"10.8\" rx=\"1\" fill=\"#2b2b33\"/><rect x=\"40\" y=\"30.6\" width=\"3.4\" height=\"10.8\" rx=\"1\" fill=\"#2b2b33\"/><rect x=\"17.6\" y=\"33\" width=\"2.6\" height=\"6\" rx=\"1\" fill=\"#2b2b33\"/><rect x=\"43.8\" y=\"33\" width=\"2.6\" height=\"6\" rx=\"1\" fill=\"#2b2b33\"/><rect x=\"27\" y=\"45\" width=\"10\" height=\"8\" fill=\"#2b2b33\"/></svg>"}', 287) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Barn', 'Barn', 'Buildings', 'building farm hay animals agriculture', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><path d=\"M11 53 V28 L19 17 L32 11 L45 17 L53 28 V53 Z\" fill=\"#c8402f\"/><path d=\"M10 28.6 L18.6 16.8 L32 10.6 L45.4 16.8 L54 28.6\" stroke=\"#ffffff\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"24\" y=\"35\" width=\"16\" height=\"18\" fill=\"#8f2b20\"/><path d=\"M24 35 h16 v18 h-16 Z M24 35 l16 18 M40 35 l-16 18\" stroke=\"#ffffff\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"28\" y=\"21\" width=\"8\" height=\"8\" fill=\"#5a3a22\"/><path d=\"M28 21 h8 v8 h-8 Z\" stroke=\"#ffffff\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 288) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Greenhouse', 'Greenhouse', 'Buildings', 'building plants garden glass nursery growing', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><path d=\"M10 53 V30 L32 15 L54 30 V53 Z\" fill=\"#d6f0ea\"/><path d=\"M15.6 52 v-6\" stroke=\"#2c7a55\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"15.6\" cy=\"44\" r=\"3.6\" fill=\"#5aa84f\"/><path d=\"M23.6 52 v-6\" stroke=\"#2c7a55\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"23.6\" cy=\"44\" r=\"3.6\" fill=\"#c8402f\"/><path d=\"M40.4 52 v-6\" stroke=\"#2c7a55\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"40.4\" cy=\"44\" r=\"3.6\" fill=\"#e8832f\"/><path d=\"M48.4 52 v-6\" stroke=\"#2c7a55\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"48.4\" cy=\"44\" r=\"3.6\" fill=\"#5aa84f\"/><path d=\"M10 53 V30 L32 15 L54 30 V53 M10 30 h44 M21 53 V22.6 M43 53 V22.6 M32 15 V30\" stroke=\"#ffffff\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"27.4\" y=\"36\" width=\"9.2\" height=\"17\" fill=\"#a9dccf\"/><path d=\"M27.4 53 V36 h9.2 V53\" stroke=\"#2c7a55\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 289) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Windmill', 'Windmill', 'Buildings', 'building mill flour wind farm', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><path d=\"M24 53 L27 25 H37 L40 53 Z\" fill=\"#f0e7d6\"/><path d=\"M26 26 Q32 15 38 26 Z\" fill=\"#8f2b20\"/><rect x=\"29\" y=\"43\" width=\"6\" height=\"10\" fill=\"#5a3a22\"/><rect x=\"30\" y=\"33\" width=\"4\" height=\"5\" fill=\"#bfe0f2\"/><g transform=\"rotate(20 32 23)\"><g transform=\"rotate(0 32 23)\"><path d=\"M32 23 V3.6\" stroke=\"#5a3a22\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"32.6\" y=\"4\" width=\"5\" height=\"14\" fill=\"#ffffff\"/><path d=\"M32.6 8.6 h5 M32.6 13.2 h5\" stroke=\"#5a3a22\" stroke-width=\"0.7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"rotate(90 32 23)\"><path d=\"M32 23 V3.6\" stroke=\"#5a3a22\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"32.6\" y=\"4\" width=\"5\" height=\"14\" fill=\"#ffffff\"/><path d=\"M32.6 8.6 h5 M32.6 13.2 h5\" stroke=\"#5a3a22\" stroke-width=\"0.7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"rotate(180 32 23)\"><path d=\"M32 23 V3.6\" stroke=\"#5a3a22\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"32.6\" y=\"4\" width=\"5\" height=\"14\" fill=\"#ffffff\"/><path d=\"M32.6 8.6 h5 M32.6 13.2 h5\" stroke=\"#5a3a22\" stroke-width=\"0.7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><g transform=\"rotate(270 32 23)\"><path d=\"M32 23 V3.6\" stroke=\"#5a3a22\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"32.6\" y=\"4\" width=\"5\" height=\"14\" fill=\"#ffffff\"/><path d=\"M32.6 8.6 h5 M32.6 13.2 h5\" stroke=\"#5a3a22\" stroke-width=\"0.7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></g><circle cx=\"32\" cy=\"23\" r=\"2\" fill=\"#2b2b33\"/></svg>"}', 290) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Lighthouse', 'Lighthouse', 'Buildings', 'building sea coast light harbour ships', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#6fb3df\"/><path d=\"M12 64 Q16 50 32 49 Q48 50 52 64 Z\" fill=\"#a89f8b\"/><path d=\"M25.6 51 L28 20 H36 L38.4 51 Z\" fill=\"#ffffff\"/><path d=\"M27.3 29 h9.4 l.6 7 h-10.6 Z M26.2 43 h11.6 l.5 7 h-12.6 Z\" fill=\"#c8402f\"/><rect x=\"27\" y=\"13\" width=\"10\" height=\"7\" fill=\"#ffe9a8\"/><rect x=\"25.4\" y=\"19\" width=\"13.2\" height=\"2.4\" fill=\"#2b2b33\"/><path d=\"M26 13 Q32 5 38 13 Z\" fill=\"#c8402f\"/><path d=\"M26 14.4 L6 9 V22 L26 18.4 Z\" fill=\"#fff3b8\" fill-opacity=\".85\"/><path d=\"M38 14.4 L58 9 V22 L38 18.4 Z\" fill=\"#fff3b8\" fill-opacity=\".85\"/></svg>"}', 291) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Castle', 'Castle', 'Buildings', 'building fort medieval king queen knight history', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"15\" y=\"30\" width=\"34\" height=\"23\" fill=\"#a9b0ba\"/><rect x=\"15\" y=\"26.4\" width=\"4.6\" height=\"4\" fill=\"#a9b0ba\"/><rect x=\"22.4\" y=\"26.4\" width=\"4.6\" height=\"4\" fill=\"#a9b0ba\"/><rect x=\"29.8\" y=\"26.4\" width=\"4.6\" height=\"4\" fill=\"#a9b0ba\"/><rect x=\"37.2\" y=\"26.4\" width=\"4.6\" height=\"4\" fill=\"#a9b0ba\"/><rect x=\"44.4\" y=\"26.4\" width=\"4.6\" height=\"4\" fill=\"#a9b0ba\"/><rect x=\"8\" y=\"22\" width=\"10\" height=\"31\" fill=\"#8e97a4\"/><rect x=\"7\" y=\"19\" width=\"3.4\" height=\"5\" fill=\"#8e97a4\"/><rect x=\"11.3\" y=\"19\" width=\"3.4\" height=\"5\" fill=\"#8e97a4\"/><rect x=\"15.6\" y=\"19\" width=\"3.4\" height=\"5\" fill=\"#8e97a4\"/><rect x=\"11.6\" y=\"30\" width=\"2.8\" height=\"6\" fill=\"#2b2b33\"/><rect x=\"46\" y=\"22\" width=\"10\" height=\"31\" fill=\"#8e97a4\"/><rect x=\"45\" y=\"19\" width=\"3.4\" height=\"5\" fill=\"#8e97a4\"/><rect x=\"49.3\" y=\"19\" width=\"3.4\" height=\"5\" fill=\"#8e97a4\"/><rect x=\"53.6\" y=\"19\" width=\"3.4\" height=\"5\" fill=\"#8e97a4\"/><rect x=\"49.6\" y=\"30\" width=\"2.8\" height=\"6\" fill=\"#2b2b33\"/><path d=\"M13 19 V7\" stroke=\"#5b6877\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M13 7 L22 10 L13 13 Z\" fill=\"#c8402f\"/><path d=\"M51 19 V7\" stroke=\"#5b6877\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M51 7 L60 10 L51 13 Z\" fill=\"#3b6fb6\"/><path d=\"M26 53 V43 a6 6 0 0 1 12 0 V53 Z\" fill=\"#5a3a22\"/><path d=\"M32 37.4 V53 M26 45 h12\" stroke=\"#2b2b33\" stroke-width=\"0.9\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 292) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ObservationTower', 'Observation tower', 'Buildings', 'building tower landmark view tall tourist', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><path d=\"M21 53 Q29 34 30 12 H34 Q35 34 43 53 H38 Q32 42 26 53 Z\" fill=\"#5b6877\"/><rect x=\"27\" y=\"24\" width=\"10\" height=\"3\" fill=\"#5b6877\"/><rect x=\"24\" y=\"37\" width=\"16\" height=\"3\" fill=\"#5b6877\"/><rect x=\"28\" y=\"10\" width=\"8\" height=\"4\" fill=\"#c8402f\"/><path d=\"M32 10 V3\" stroke=\"#5b6877\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"8\" cy=\"20\" r=\"2.72\" fill=\"#ffffff\"/><circle cx=\"11.2\" cy=\"18.72\" r=\"3.2\" fill=\"#ffffff\"/><circle cx=\"14.72\" cy=\"20\" r=\"2.56\" fill=\"#ffffff\"/><rect x=\"8\" y=\"20\" width=\"6.72\" height=\"2.64\" fill=\"#ffffff\"/><circle cx=\"45\" cy=\"14\" r=\"2.72\" fill=\"#ffffff\"/><circle cx=\"48.2\" cy=\"12.72\" r=\"3.2\" fill=\"#ffffff\"/><circle cx=\"51.72\" cy=\"14\" r=\"2.56\" fill=\"#ffffff\"/><rect x=\"45\" y=\"14\" width=\"6.72\" height=\"2.64\" fill=\"#ffffff\"/></svg>"}', 293) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Station', 'Station', 'Buildings', 'building railway train platform travel', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"10\" y=\"24\" width=\"44\" height=\"22\" fill=\"#d9a06e\"/><path d=\"M7 26 Q32 10 57 26 L55 29 H9 Z\" fill=\"#2c7a55\"/><circle cx=\"32\" cy=\"24\" r=\"4.4\" fill=\"#ffffff\"/><path d=\"M32 24 v-2.8 M32 24 l2 1.2\" stroke=\"#2b2b33\" stroke-width=\"1.1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M14 46 v-8 a2.6 2.6 0 0 1 5.2 0 v8 Z\" fill=\"#bfe0f2\"/><path d=\"M24.6 46 v-8 a2.6 2.6 0 0 1 5.2 0 v8 Z\" fill=\"#bfe0f2\"/><path d=\"M35.2 46 v-8 a2.6 2.6 0 0 1 5.2 0 v8 Z\" fill=\"#bfe0f2\"/><path d=\"M45.6 46 v-8 a2.6 2.6 0 0 1 5.2 0 v8 Z\" fill=\"#bfe0f2\"/><rect x=\"6\" y=\"46\" width=\"52\" height=\"4\" fill=\"#cfc7b6\"/><path d=\"M4 53.4 h56 M4 58 h56\" stroke=\"#5b6877\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"7.8\" y=\"52\" width=\"2.4\" height=\"7.4\" fill=\"#5a3a22\"/><rect x=\"15.8\" y=\"52\" width=\"2.4\" height=\"7.4\" fill=\"#5a3a22\"/><rect x=\"23.8\" y=\"52\" width=\"2.4\" height=\"7.4\" fill=\"#5a3a22\"/><rect x=\"31.8\" y=\"52\" width=\"2.4\" height=\"7.4\" fill=\"#5a3a22\"/><rect x=\"39.8\" y=\"52\" width=\"2.4\" height=\"7.4\" fill=\"#5a3a22\"/><rect x=\"47.8\" y=\"52\" width=\"2.4\" height=\"7.4\" fill=\"#5a3a22\"/><rect x=\"55.8\" y=\"52\" width=\"2.4\" height=\"7.4\" fill=\"#5a3a22\"/></svg>"}', 294) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Airport', 'Airport', 'Buildings', 'building plane flight travel terminal tower', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#98a3ae\"/><rect x=\"8\" y=\"38\" width=\"34\" height=\"15\" fill=\"#e4eaf0\"/><rect x=\"8\" y=\"41\" width=\"34\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"46\" y=\"25\" width=\"6\" height=\"28\" fill=\"#d3dae2\"/><path d=\"M41.6 15 h14.8 l-2.4 10 h-10 Z\" fill=\"#2f8f9b\"/><rect x=\"43.6\" y=\"17\" width=\"10.8\" height=\"4\" fill=\"#bfe0f2\"/><rect x=\"42\" y=\"13\" width=\"14\" height=\"2\" fill=\"#2b2b33\"/><path d=\"M8 27 L34 20 Q38 19 37.4 21.6 Q36.6 23.6 33 24.4 L26 26 L21 33 L18 33.6 L20 27.6 L13 29 L11 31 L9 31 Z\" fill=\"#ffffff\" stroke=\"#8996a5\" stroke-width=\"1\"/><path d=\"M12 58 h8 M28 58 h8 M44 58 h8\" stroke=\"#ffffff\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 295) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('CircusTent', 'Circus tent', 'Buildings', 'building circus big top show clown', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><path d=\"M9 32 Q24 26 32 11 Q40 26 55 32 L51 53 H13 Z\" fill=\"#c8402f\"/><path d=\"M21 28.6 Q28 21 32 11 Q36 21 43 28.6 L40.4 53 H23.6 Z\" fill=\"#fff3dc\"/><path d=\"M28 53 Q32 34 36 53 Z\" fill=\"#2b2b33\"/><path d=\"M9 32 q4 4.6 7.6 .6 q4 4.4 7.7 .4 q3.8 4.4 7.7 0 q3.9 4.4 7.7 0 q3.7 4 7.7 -.4 q3.6 4 7.6 -.6 Q40 26 32 11 Q24 26 9 32\" fill=\"#f0b93a\" fill-opacity=\".0\"/><circle cx=\"12.6\" cy=\"32.6\" r=\"3.4\" fill=\"#f0b93a\"/><circle cx=\"20.6\" cy=\"32.6\" r=\"3.4\" fill=\"#f0b93a\"/><circle cx=\"28.2\" cy=\"32.6\" r=\"3.4\" fill=\"#f0b93a\"/><circle cx=\"35.8\" cy=\"32.6\" r=\"3.4\" fill=\"#f0b93a\"/><circle cx=\"43.4\" cy=\"32.6\" r=\"3.4\" fill=\"#f0b93a\"/><circle cx=\"51.4\" cy=\"32.6\" r=\"3.4\" fill=\"#f0b93a\"/><path d=\"M32 12 V3\" stroke=\"#5b6877\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 3 L41 6 L32 9 Z\" fill=\"#3b6fb6\"/></svg>"}', 296) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Tent', 'Tent', 'Buildings', 'building camping camp outdoors', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><path d=\"M6 54 L30 18 L40 24 L58 54 Z\" fill=\"#d9722e\"/><path d=\"M6 54 L30 18 L40 54 Z\" fill=\"#e8832f\"/><path d=\"M19 54 L30 27 L33 54 Z\" fill=\"#5a3a22\"/><path d=\"M30 18 L28 14.6 M30 18 L32.4 15\" stroke=\"#5a3a22\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"49.01\" y=\"30.4\" width=\"1.98\" height=\"3.6\" fill=\"#5a3a22\"/><path d=\"M44.6 31.3 L50 23.2 L55.4 31.3 Z M45.5 26.8 L50 18.7 L54.5 26.8 Z\" fill=\"#2c7a55\"/><circle cx=\"48\" cy=\"11\" r=\"4\" fill=\"#f0b93a\"/></svg>"}', 297) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('LogCabin', 'Log cabin', 'Buildings', 'building hut wood forest lodge', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"8.57\" y=\"46.8\" width=\"2.86\" height=\"5.2\" fill=\"#5a3a22\"/><path d=\"M2.1999999999999993 48.1 L10 36.4 L17.8 48.1 Z M3.5 41.6 L10 29.9 L16.5 41.6 Z\" fill=\"#2c7a55\"/><rect x=\"17\" y=\"31\" width=\"34\" height=\"22\" fill=\"#a8703a\"/><path d=\"M17 35.4 h34 M17 39.8 h34 M17 44.2 h34 M17 48.6 h34\" stroke=\"#5a3a22\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M12 33 L34 15 L56 33 Z\" fill=\"#6b4a35\"/><rect x=\"43\" y=\"14\" width=\"5\" height=\"12\" fill=\"#a89f8b\"/><rect x=\"29\" y=\"39\" width=\"9\" height=\"14\" fill=\"#5a3a22\"/><rect x=\"41\" y=\"37\" width=\"6.4\" height=\"6.4\" fill=\"#ffe9a8\"/><rect x=\"20.6\" y=\"37\" width=\"6\" height=\"6.4\" fill=\"#ffe9a8\"/></svg>"}', 298) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('BuildingSite', 'Building site', 'Buildings', 'building construction crane builder works', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"10\" y=\"33\" width=\"24\" height=\"20\" fill=\"#c8a27a\"/><rect x=\"13\" y=\"37\" width=\"4\" height=\"5\" fill=\"#d5e6f6\"/><rect x=\"20.4\" y=\"37\" width=\"4\" height=\"5\" fill=\"#d5e6f6\"/><rect x=\"27.8\" y=\"37\" width=\"4\" height=\"5\" fill=\"#d5e6f6\"/><rect x=\"13\" y=\"45\" width=\"4\" height=\"5\" fill=\"#d5e6f6\"/><rect x=\"20.4\" y=\"45\" width=\"4\" height=\"5\" fill=\"#d5e6f6\"/><rect x=\"27.8\" y=\"45\" width=\"4\" height=\"5\" fill=\"#d5e6f6\"/><path d=\"M46 53 V9 M50 53 V9 M46 13 l4 5 l-4 5 l4 5 l-4 5 l4 5 l-4 5 l4 5\" stroke=\"#f0b93a\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M10 11 H58 M48 5 L20 11 M48 5 L57 11\" stroke=\"#f0b93a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"44.6\" y=\"9\" width=\"7\" height=\"5\" fill=\"#5b6877\"/><path d=\"M21 11 V21\" stroke=\"#2b2b33\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"21\" width=\"10\" height=\"4\" fill=\"#b5573c\"/><rect x=\"53\" y=\"11\" width=\"5\" height=\"5\" fill=\"#5b6877\"/></svg>"}', 299) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Prison', 'Prison', 'Buildings', 'building jail police crime locked', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"9\" y=\"24\" width=\"46\" height=\"29\" fill=\"#8b95a1\"/><rect x=\"9\" y=\"20\" width=\"46\" height=\"5\" fill=\"#5b6877\"/><rect x=\"13\" y=\"30\" width=\"8\" height=\"8\" fill=\"#2b2b33\"/><path d=\"M15 30 v8 M17 30 v8 M19 30 v8\" stroke=\"#d3dae2\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"24.5\" y=\"30\" width=\"8\" height=\"8\" fill=\"#2b2b33\"/><path d=\"M26.5 30 v8 M28.5 30 v8 M30.5 30 v8\" stroke=\"#d3dae2\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"36\" y=\"30\" width=\"8\" height=\"8\" fill=\"#2b2b33\"/><path d=\"M38 30 v8 M40 30 v8 M42 30 v8\" stroke=\"#d3dae2\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"46\" y=\"12\" width=\"9\" height=\"12\" fill=\"#5b6877\"/><rect x=\"47.4\" y=\"14\" width=\"6.2\" height=\"4\" fill=\"#ffe9a8\"/><rect x=\"25\" y=\"42\" width=\"14\" height=\"11\" fill=\"#2b2b33\"/><path d=\"M28.5 42 v11 M32 42 v11 M35.5 42 v11\" stroke=\"#d3dae2\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M9 19 q3 -4 6 0 q3 -4 6 0 q3 -4 6 0 q3 -4 6 0 q3 -4 6 0 q3 -3 5 0\" stroke=\"#5b6877\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 300) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('DataCentre', 'Data centre', 'Buildings', 'building servers computers cloud hosting technology', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dfe7f0\"/><rect x=\"0\" y=\"51\" width=\"64\" height=\"13\" fill=\"#a9cf95\"/><rect x=\"9\" y=\"21\" width=\"46\" height=\"32\" fill=\"#3c4a60\"/><rect x=\"9\" y=\"18\" width=\"46\" height=\"4\" fill=\"#2f8f9b\"/><rect x=\"13\" y=\"27\" width=\"8.6\" height=\"22\" rx=\"1\" fill=\"#2b2b33\"/><rect x=\"14.4\" y=\"30\" width=\"3.6\" height=\"1.6\" fill=\"#bfe0f2\"/><circle cx=\"19.8\" cy=\"30.8\" r=\"0.9\" fill=\"#5fe08f\"/><rect x=\"14.4\" y=\"34\" width=\"3.6\" height=\"1.6\" fill=\"#bfe0f2\"/><circle cx=\"19.8\" cy=\"34.8\" r=\"0.9\" fill=\"#f0b93a\"/><rect x=\"14.4\" y=\"38\" width=\"3.6\" height=\"1.6\" fill=\"#bfe0f2\"/><circle cx=\"19.8\" cy=\"38.8\" r=\"0.9\" fill=\"#5fe08f\"/><rect x=\"14.4\" y=\"42\" width=\"3.6\" height=\"1.6\" fill=\"#bfe0f2\"/><circle cx=\"19.8\" cy=\"42.8\" r=\"0.9\" fill=\"#f0b93a\"/><rect x=\"24\" y=\"27\" width=\"8.6\" height=\"22\" rx=\"1\" fill=\"#2b2b33\"/><rect x=\"25.4\" y=\"30\" width=\"3.6\" height=\"1.6\" fill=\"#bfe0f2\"/><circle cx=\"30.8\" cy=\"30.8\" r=\"0.9\" fill=\"#5fe08f\"/><rect x=\"25.4\" y=\"34\" width=\"3.6\" height=\"1.6\" fill=\"#bfe0f2\"/><circle cx=\"30.8\" cy=\"34.8\" r=\"0.9\" fill=\"#f0b93a\"/><rect x=\"25.4\" y=\"38\" width=\"3.6\" height=\"1.6\" fill=\"#bfe0f2\"/><circle cx=\"30.8\" cy=\"38.8\" r=\"0.9\" fill=\"#5fe08f\"/><rect x=\"25.4\" y=\"42\" width=\"3.6\" height=\"1.6\" fill=\"#bfe0f2\"/><circle cx=\"30.8\" cy=\"42.8\" r=\"0.9\" fill=\"#f0b93a\"/><rect x=\"35\" y=\"27\" width=\"8.6\" height=\"22\" rx=\"1\" fill=\"#2b2b33\"/><rect x=\"36.4\" y=\"30\" width=\"3.6\" height=\"1.6\" fill=\"#bfe0f2\"/><circle cx=\"41.8\" cy=\"30.8\" r=\"0.9\" fill=\"#5fe08f\"/><rect x=\"36.4\" y=\"34\" width=\"3.6\" height=\"1.6\" fill=\"#bfe0f2\"/><circle cx=\"41.8\" cy=\"34.8\" r=\"0.9\" fill=\"#f0b93a\"/><rect x=\"36.4\" y=\"38\" width=\"3.6\" height=\"1.6\" fill=\"#bfe0f2\"/><circle cx=\"41.8\" cy=\"38.8\" r=\"0.9\" fill=\"#5fe08f\"/><rect x=\"36.4\" y=\"42\" width=\"3.6\" height=\"1.6\" fill=\"#bfe0f2\"/><circle cx=\"41.8\" cy=\"42.8\" r=\"0.9\" fill=\"#f0b93a\"/><rect x=\"46\" y=\"36\" width=\"6\" height=\"17\" fill=\"#d3dae2\"/><circle cx=\"24\" cy=\"11\" r=\"3.74\" fill=\"#ffffff\"/><circle cx=\"28.4\" cy=\"9.24\" r=\"4.4\" fill=\"#ffffff\"/><circle cx=\"33.24\" cy=\"11\" r=\"3.52\" fill=\"#ffffff\"/><rect x=\"24\" y=\"11\" width=\"9.24\" height=\"3.63\" fill=\"#ffffff\"/></svg>"}', 301) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Park', 'Park', 'Places', 'place trees grass outdoors bench green', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"38\" width=\"64\" height=\"26\" fill=\"#a9cf95\"/><path d=\"M26 64 Q34 52 30 38 H35 Q42 52 42 64 Z\" fill=\"#f0dca6\"/><rect x=\"14.2\" y=\"37\" width=\"3.6\" height=\"9\" fill=\"#5a3a22\"/><circle cx=\"16\" cy=\"31\" r=\"8.25\" fill=\"#5aa84f\"/><rect x=\"49.56\" y=\"35.8\" width=\"2.88\" height=\"7.2\" fill=\"#5a3a22\"/><circle cx=\"51\" cy=\"31\" r=\"6.6\" fill=\"#74b85f\"/><circle cx=\"44\" cy=\"14\" r=\"5\" fill=\"#ffd257\"/><rect x=\"7\" y=\"51\" width=\"15\" height=\"2.4\" fill=\"#a8703a\"/><rect x=\"7\" y=\"47\" width=\"15\" height=\"2\" fill=\"#a8703a\"/><path d=\"M9 53 v4 M20 53 v4\" stroke=\"#2b2b33\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 302) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Playground', 'Playground', 'Places', 'place children play swing slide park', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"46\" width=\"64\" height=\"18\" fill=\"#a9cf95\"/><path d=\"M10 52 L16 20 L22 52 M34 52 L30 20 M16 20 H30\" stroke=\"#c8402f\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 20 V38 M26 20 V38\" stroke=\"#5b6877\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"18.4\" y=\"37.6\" width=\"9.2\" height=\"2.4\" fill=\"#3b6fb6\"/><path d=\"M38 26 h8 q0 14 12 24 v3 h-6 Q40 44 40 30 Z\" fill=\"#f0b93a\"/><path d=\"M38.6 27 V52 M43 27 V52 M38.6 33 h4.4 M38.6 39 h4.4 M38.6 45 h4.4\" stroke=\"#3b6fb6\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 303) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Beach', 'Beach', 'Places', 'place sea sand holiday summer sun seaside', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#bfe3f5\"/><rect x=\"0\" y=\"26\" width=\"64\" height=\"16\" fill=\"#3f86bf\"/><path d=\"M2 32 q4 -3 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0\" stroke=\"#ffffff\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M0 42 Q30 34 64 42 V64 H0 Z\" fill=\"#f0dca6\"/><circle cx=\"15\" cy=\"13\" r=\"6\" fill=\"#ffd257\"/><path d=\"M38 54 L44 22\" stroke=\"#ffffff\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M26 28 Q34 12 50 16 Q62 21 60 34 Q52 27 44 29.4 Q34 25 26 28 Z\" fill=\"#c8402f\"/><path d=\"M36 26.6 Q39 16 47 15.4 Q53 19 52 29.6 Q47 27.6 44 29.4 Q40 27 36 26.6 Z\" fill=\"#ffffff\"/><rect x=\"13\" y=\"52\" width=\"20\" height=\"5\" rx=\"1\" fill=\"#2f8f9b\"/><circle cx=\"50\" cy=\"54\" r=\"3.6\" fill=\"#e8832f\"/></svg>"}', 304) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Island', 'Island', 'Places', 'place sea palm tropical holiday', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#bfe3f5\"/><rect x=\"0\" y=\"36\" width=\"64\" height=\"28\" fill=\"#3f86bf\"/><circle cx=\"50\" cy=\"13\" r=\"5\" fill=\"#ffd257\"/><path d=\"M8 48 Q18 36 32 36 Q48 36 56 48 Q32 55 8 48 Z\" fill=\"#f0dca6\"/><path d=\"M30 40 Q34 28 31 18\" stroke=\"#5a3a22\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M31 19 Q20 10 12 18 Q22 15 31 19 Q24 20 20 29 Q28 22 31 19 Q40 9 49 16 Q39 15 31 19 Q42 20 44 29 Q37 22 31 19 Z\" fill=\"#5aa84f\" stroke=\"#5aa84f\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><circle cx=\"33\" cy=\"21.4\" r=\"1.8\" fill=\"#5a3a22\"/><path d=\"M8 57 q4 -3 8 0 t8 0 t8 0 t8 0 t8 0 t8 0\" stroke=\"#ffffff\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 305) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Mountain', 'Mountain', 'Places', 'place hill peak climbing snow nature', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><path d=\"M-2 56 L22 15 L44 56 Z\" fill=\"#7d8b9c\"/><path d=\"M24 56 L43 24 L66 56 Z\" fill=\"#64748a\"/><path d=\"M22 15 L14.4 28 L18.6 26 L22 30 L25.4 26 L29.2 28.4 Z\" fill=\"#ffffff\"/><path d=\"M43 24 L37.4 33.4 L41 32 L43.6 35 L46.4 32 L49 33 Z\" fill=\"#ffffff\"/><rect x=\"0\" y=\"53\" width=\"64\" height=\"11\" fill=\"#a9cf95\"/><rect x=\"11.12\" y=\"53.8\" width=\"1.76\" height=\"3.2\" fill=\"#5a3a22\"/><path d=\"M7.199999999999999 54.6 L12 47.4 L16.8 54.6 Z M8 50.6 L12 43.4 L16 50.6 Z\" fill=\"#2c7a55\"/><rect x=\"53.01\" y=\"54.4\" width=\"1.98\" height=\"3.6\" fill=\"#5a3a22\"/><path d=\"M48.6 55.3 L54 47.2 L59.4 55.3 Z M49.5 50.8 L54 42.7 L58.5 50.8 Z\" fill=\"#2c7a55\"/><circle cx=\"53\" cy=\"11\" r=\"4.6\" fill=\"#ffd257\"/></svg>"}', 306) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Volcano', 'Volcano', 'Places', 'place lava eruption mountain fire', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f6d9c8\"/><path d=\"M4 56 L24 24 H40 L60 56 Z\" fill=\"#6a4a44\"/><path d=\"M24 24 H40 L45 32 Q41 34 40 41 Q36 42 35 34 Q32 34 31 48 Q27 47 27.4 34 Q23 38 20 31 Z\" fill=\"#f06a2b\"/><circle cx=\"26\" cy=\"15\" r=\"5\" fill=\"#8d8d98\"/><circle cx=\"34\" cy=\"11\" r=\"6.4\" fill=\"#a3a3ad\"/><circle cx=\"41\" cy=\"16\" r=\"4.6\" fill=\"#8d8d98\"/><path d=\"M32 23 V15 M27 22 l-3 -5 M37 22 l3.4 -5\" stroke=\"#f6a12b\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"0\" y=\"54\" width=\"64\" height=\"10\" fill=\"#8b9a6a\"/></svg>"}', 307) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Forest', 'Forest', 'Places', 'place trees wood nature woods', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#cfe8dc\"/><rect x=\"0\" y=\"48\" width=\"64\" height=\"16\" fill=\"#7fb069\"/><rect x=\"8.13\" y=\"45.2\" width=\"3.74\" height=\"6.8\" fill=\"#5a3a22\"/><path d=\"M-0.1999999999999993 46.9 L10 31.6 L20.2 46.9 Z M1.5 38.4 L10 23.1 L18.5 38.4 Z\" fill=\"#3f8f63\"/><rect x=\"52.02\" y=\"44.8\" width=\"3.96\" height=\"7.2\" fill=\"#5a3a22\"/><path d=\"M43.2 46.6 L54 30.4 L64.8 46.6 Z M45 37.6 L54 21.4 L63 37.6 Z\" fill=\"#3f8f63\"/><rect x=\"20.8\" y=\"47\" width=\"4.4\" height=\"8\" fill=\"#5a3a22\"/><path d=\"M11 49 L23 31 L35 49 Z M13 39 L23 21 L33 39 Z\" fill=\"#2c7a55\"/><rect x=\"39.58\" y=\"46.2\" width=\"4.84\" height=\"8.8\" fill=\"#5a3a22\"/><path d=\"M28.799999999999997 48.4 L42 28.599999999999998 L55.2 48.4 Z M31 37.4 L42 17.599999999999994 L53 37.4 Z\" fill=\"#256b49\"/><rect x=\"30.35\" y=\"54\" width=\"3.3\" height=\"6\" fill=\"#5a3a22\"/><path d=\"M23 55.5 L32 42 L41 55.5 Z M24.5 48 L32 34.5 L39.5 48 Z\" fill=\"#3b9b6f\"/></svg>"}', 308) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('River', 'River', 'Places', 'place water stream nature fishing', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"22\" width=\"64\" height=\"42\" fill=\"#a9cf95\"/><path d=\"M29 22 H37 Q26 32 40 40 Q56 50 44 64 H14 Q34 52 24 43 Q14 33 29 22 Z\" fill=\"#6fb3df\"/><path d=\"M29 34 q2 2 5 1 M34 46 q4 2 7 1 M30 56 q4 2 8 0\" stroke=\"#ffffff\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"10.68\" y=\"33.4\" width=\"2.64\" height=\"6.6\" fill=\"#5a3a22\"/><circle cx=\"12\" cy=\"29\" r=\"6.05\" fill=\"#5aa84f\"/><rect x=\"51.8\" y=\"30\" width=\"2.4\" height=\"6\" fill=\"#5a3a22\"/><circle cx=\"53\" cy=\"26\" r=\"5.5\" fill=\"#5aa84f\"/><circle cx=\"50\" cy=\"54\" r=\"2.6\" fill=\"#a89f8b\"/><circle cx=\"14\" cy=\"54\" r=\"3\" fill=\"#a89f8b\"/><path d=\"M0 22 Q14 12 26 22 Z M30 22 Q48 9 64 22 Z\" fill=\"#8fbf7d\"/></svg>"}', 309) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Waterfall', 'Waterfall', 'Places', 'place water river cliff nature', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#cfe8f2\"/><path d=\"M0 18 H22 V48 H0 Z M42 18 H64 V48 H42 Z\" fill=\"#7c8794\"/><path d=\"M0 18 Q10 12 22 18 V22 H0 Z M42 18 Q54 12 64 18 V22 H42 Z\" fill=\"#5aa84f\"/><rect x=\"21\" y=\"17\" width=\"22\" height=\"34\" fill=\"#6fb3df\"/><path d=\"M26 19 V44 M32 18 V46 M38 19 V44\" stroke=\"#ffffff\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"0\" y=\"47\" width=\"64\" height=\"17\" fill=\"#3f86bf\"/><circle cx=\"18\" cy=\"48\" r=\"4.6\" fill=\"#ffffff\"/><circle cx=\"25\" cy=\"49\" r=\"4.6\" fill=\"#ffffff\"/><circle cx=\"32\" cy=\"48\" r=\"4.6\" fill=\"#ffffff\"/><circle cx=\"39\" cy=\"49\" r=\"4.6\" fill=\"#ffffff\"/><circle cx=\"46\" cy=\"48\" r=\"4.6\" fill=\"#ffffff\"/><path d=\"M12 57 q5 -3 10 0 M36 59 q6 -3 12 0\" stroke=\"#ffffff\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 310) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Desert', 'Desert', 'Places', 'place sand dunes cactus hot dry', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#fbe3b6\"/><circle cx=\"47\" cy=\"14\" r=\"6\" fill=\"#ffd257\"/><path d=\"M0 42 Q16 30 34 42 T64 38 V64 H0 Z\" fill=\"#e8b96a\"/><path d=\"M0 52 Q24 42 44 52 T64 52 V64 H0 Z\" fill=\"#d9a04e\"/><path d=\"M24 50 V24 M24 40 H17 V31 M24 36 H31 V27\" stroke=\"#2c7a55\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 311) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Farmland', 'Farmland', 'Places', 'place farm field crops countryside agriculture', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"30\" width=\"64\" height=\"34\" fill=\"#b9d27a\"/><path d=\"M0 64 L26 30 H32 L16 64 Z M30 64 L36 30 H42 L48 64 Z M62 64 L46 30 H52 L64 50 V64 Z\" fill=\"#e0bf4a\"/><circle cx=\"13\" cy=\"13\" r=\"5\" fill=\"#ffd257\"/><rect x=\"40\" y=\"21\" width=\"11\" height=\"10\" fill=\"#c8402f\"/><path d=\"M38.6 22 L45.5 15 L52.4 22 Z\" fill=\"#8f2b20\"/><rect x=\"22.04\" y=\"26.2\" width=\"1.92\" height=\"4.8\" fill=\"#5a3a22\"/><circle cx=\"23\" cy=\"23\" r=\"4.4\" fill=\"#5aa84f\"/><circle cx=\"56\" cy=\"30\" r=\"3\" fill=\"#5aa84f\"/></svg>"}', 312) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Garden', 'Garden', 'Places', 'place flowers plants vegetable outdoors', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"36\" width=\"64\" height=\"28\" fill=\"#a9cf95\"/><path d=\"M1.6 42 V28 L4 25 L6.4 28 V42 Z\" fill=\"#ffffff\"/><path d=\"M8.6 42 V28 L11 25 L13.4 28 V42 Z\" fill=\"#ffffff\"/><path d=\"M15.6 42 V28 L18 25 L20.4 28 V42 Z\" fill=\"#ffffff\"/><path d=\"M22.6 42 V28 L25 25 L27.4 28 V42 Z\" fill=\"#ffffff\"/><path d=\"M29.6 42 V28 L32 25 L34.4 28 V42 Z\" fill=\"#ffffff\"/><path d=\"M36.6 42 V28 L39 25 L41.4 28 V42 Z\" fill=\"#ffffff\"/><path d=\"M43.6 42 V28 L46 25 L48.4 28 V42 Z\" fill=\"#ffffff\"/><path d=\"M50.6 42 V28 L53 25 L55.4 28 V42 Z\" fill=\"#ffffff\"/><path d=\"M57.6 42 V28 L60 25 L62.4 28 V42 Z\" fill=\"#ffffff\"/><rect x=\"0\" y=\"32\" width=\"64\" height=\"1.8\" fill=\"#ffffff\"/><rect x=\"8\" y=\"46\" width=\"48\" height=\"12\" rx=\"3\" fill=\"#5a3a22\"/><path d=\"M14 52 v-7\" stroke=\"#2c7a55\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"14\" cy=\"43\" r=\"4\" fill=\"#c8402f\"/><circle cx=\"14\" cy=\"43\" r=\"1.5\" fill=\"#fff3dc\"/><path d=\"M23 52 v-7\" stroke=\"#2c7a55\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"23\" cy=\"43\" r=\"4\" fill=\"#f0b93a\"/><circle cx=\"23\" cy=\"43\" r=\"1.5\" fill=\"#fff3dc\"/><path d=\"M32 52 v-7\" stroke=\"#2c7a55\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"43\" r=\"4\" fill=\"#e27aa0\"/><circle cx=\"32\" cy=\"43\" r=\"1.5\" fill=\"#fff3dc\"/><path d=\"M41 52 v-7\" stroke=\"#2c7a55\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"41\" cy=\"43\" r=\"4\" fill=\"#8a5bb6\"/><circle cx=\"41\" cy=\"43\" r=\"1.5\" fill=\"#fff3dc\"/><path d=\"M50 52 v-7\" stroke=\"#2c7a55\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"50\" cy=\"43\" r=\"4\" fill=\"#e8832f\"/><circle cx=\"50\" cy=\"43\" r=\"1.5\" fill=\"#fff3dc\"/></svg>"}', 313) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Bridge', 'Bridge', 'Places', 'place river crossing road', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"45\" width=\"64\" height=\"19\" fill=\"#6fb3df\"/><path d=\"M4 41 Q18 41 18 16 Q32 50 46 16 Q46 41 60 41\" stroke=\"#8f2b20\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M18 50 V13 M46 50 V13\" stroke=\"#c8402f\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"0\" y=\"38\" width=\"64\" height=\"4\" fill=\"#c8402f\"/><path d=\"M24 38 V27.6 M29 38 V32.4 M35 38 V32.4 M40 38 V27.6 M12 38 V33 M52 38 V33\" stroke=\"#8f2b20\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M6 54 q4 -3 8 0 t8 0 M36 57 q4 -3 8 0 t8 0\" stroke=\"#ffffff\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 314) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Road', 'Road', 'Places', 'place street drive journey route highway', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"28\" width=\"64\" height=\"36\" fill=\"#a9cf95\"/><path d=\"M28 28 H36 L54 64 H10 Z\" fill=\"#6f7a86\"/><path d=\"M32 31 v3 M32 38 v5 M32 48 v8\" stroke=\"#ffffff\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M0 28 Q16 16 30 28 Z M34 28 Q50 14 64 28 Z\" fill=\"#8fbf7d\"/><path d=\"M52 42 V30\" stroke=\"#5b6877\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M52 22 l6 6 l-6 6 l-6 -6 Z\" fill=\"#f0b93a\"/></svg>"}', 315) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('CarPark', 'Car park', 'Places', 'place parking cars vehicles', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#cfd6dd\"/><rect x=\"0\" y=\"30\" width=\"64\" height=\"34\" fill=\"#6f7a86\"/><path d=\"M8 34 V60 M24 34 V60 M40 34 V60 M56 34 V60\" stroke=\"#ffffff\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"10.4\" y=\"38\" width=\"11\" height=\"19\" rx=\"3.4\" fill=\"#c8402f\"/><rect x=\"12\" y=\"43\" width=\"7.8\" height=\"4\" rx=\"1\" fill=\"#bfe0f2\"/><rect x=\"42.6\" y=\"38\" width=\"11\" height=\"19\" rx=\"3.4\" fill=\"#2f8f9b\"/><rect x=\"44.2\" y=\"43\" width=\"7.8\" height=\"4\" rx=\"1\" fill=\"#bfe0f2\"/><rect x=\"23\" y=\"7\" width=\"18\" height=\"18\" rx=\"3\" fill=\"#3b6fb6\"/><path d=\"M29 21 V11.4 h4 q4 0 4 3 q0 3 -4 3 h-4\" stroke=\"#ffffff\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 25 V31\" stroke=\"#5b6877\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 316) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('City', 'City', 'Places', 'place town skyline skyscrapers downtown urban', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f9dcc6\"/><circle cx=\"44\" cy=\"20\" r=\"8\" fill=\"#f6a65a\"/><rect x=\"5\" y=\"31\" width=\"10\" height=\"26\" fill=\"#6f86a3\"/><rect x=\"15\" y=\"20\" width=\"11\" height=\"37\" fill=\"#4f6886\"/><rect x=\"26\" y=\"27\" width=\"9\" height=\"30\" fill=\"#7f97b3\"/><path d=\"M35 57 V18 L40 11 L45 18 V57 Z\" fill=\"#3c5575\"/><rect x=\"45\" y=\"29\" width=\"14\" height=\"28\" fill=\"#5f7896\"/><rect x=\"17.4\" y=\"24\" width=\"2.2\" height=\"3\" fill=\"#ffe9a8\"/><rect x=\"21.6\" y=\"24\" width=\"2.2\" height=\"3\" fill=\"#ffe9a8\"/><rect x=\"17.4\" y=\"30\" width=\"2.2\" height=\"3\" fill=\"#ffe9a8\"/><rect x=\"21.6\" y=\"30\" width=\"2.2\" height=\"3\" fill=\"#ffe9a8\"/><rect x=\"17.4\" y=\"36\" width=\"2.2\" height=\"3\" fill=\"#ffe9a8\"/><rect x=\"21.6\" y=\"36\" width=\"2.2\" height=\"3\" fill=\"#ffe9a8\"/><rect x=\"17.4\" y=\"42\" width=\"2.2\" height=\"3\" fill=\"#ffe9a8\"/><rect x=\"21.6\" y=\"42\" width=\"2.2\" height=\"3\" fill=\"#ffe9a8\"/><rect x=\"7.4\" y=\"35\" width=\"2\" height=\"3\" fill=\"#ffe9a8\"/><rect x=\"11\" y=\"35\" width=\"2\" height=\"3\" fill=\"#ffe9a8\"/><rect x=\"7.4\" y=\"41\" width=\"2\" height=\"3\" fill=\"#ffe9a8\"/><rect x=\"11\" y=\"41\" width=\"2\" height=\"3\" fill=\"#ffe9a8\"/><rect x=\"37.4\" y=\"22\" width=\"1.8\" height=\"3\" fill=\"#ffe9a8\"/><rect x=\"41\" y=\"22\" width=\"1.8\" height=\"3\" fill=\"#ffe9a8\"/><rect x=\"37.4\" y=\"28\" width=\"1.8\" height=\"3\" fill=\"#ffe9a8\"/><rect x=\"41\" y=\"28\" width=\"1.8\" height=\"3\" fill=\"#ffe9a8\"/><rect x=\"37.4\" y=\"34\" width=\"1.8\" height=\"3\" fill=\"#ffe9a8\"/><rect x=\"41\" y=\"34\" width=\"1.8\" height=\"3\" fill=\"#ffe9a8\"/><rect x=\"37.4\" y=\"40\" width=\"1.8\" height=\"3\" fill=\"#ffe9a8\"/><rect x=\"41\" y=\"40\" width=\"1.8\" height=\"3\" fill=\"#ffe9a8\"/><rect x=\"48\" y=\"33\" width=\"2.6\" height=\"3\" fill=\"#ffe9a8\"/><rect x=\"53\" y=\"33\" width=\"2.6\" height=\"3\" fill=\"#ffe9a8\"/><rect x=\"48\" y=\"39\" width=\"2.6\" height=\"3\" fill=\"#ffe9a8\"/><rect x=\"53\" y=\"39\" width=\"2.6\" height=\"3\" fill=\"#ffe9a8\"/><rect x=\"48\" y=\"45\" width=\"2.6\" height=\"3\" fill=\"#ffe9a8\"/><rect x=\"53\" y=\"45\" width=\"2.6\" height=\"3\" fill=\"#ffe9a8\"/><rect x=\"28.6\" y=\"31\" width=\"3.6\" height=\"2.6\" fill=\"#ffe9a8\"/><rect x=\"28.6\" y=\"37\" width=\"3.6\" height=\"2.6\" fill=\"#ffe9a8\"/><rect x=\"28.6\" y=\"43\" width=\"3.6\" height=\"2.6\" fill=\"#ffe9a8\"/><rect x=\"0\" y=\"55\" width=\"64\" height=\"9\" fill=\"#6f7a86\"/></svg>"}', 317) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Village', 'Village', 'Places', 'place houses countryside community small', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><path d=\"M0 36 Q20 20 40 34 T64 30 V64 H0 Z\" fill=\"#8fbf7d\"/><rect x=\"0\" y=\"46\" width=\"64\" height=\"18\" fill=\"#a9cf95\"/><rect x=\"9\" y=\"38\" width=\"12\" height=\"12\" fill=\"#fff3dc\"/><path d=\"M7 39 L15 31 L23 39 Z\" fill=\"#c8402f\"/><rect x=\"13\" y=\"43\" width=\"4\" height=\"7\" fill=\"#5a3a22\"/><rect x=\"25\" y=\"42\" width=\"12\" height=\"12\" fill=\"#f2c9a0\"/><path d=\"M23 43 L31 35 L39 43 Z\" fill=\"#5b6877\"/><rect x=\"29\" y=\"47\" width=\"4\" height=\"7\" fill=\"#5a3a22\"/><rect x=\"43\" y=\"37\" width=\"12\" height=\"12\" fill=\"#ffffff\"/><path d=\"M41 38 L49 30 L57 38 Z\" fill=\"#5a3a22\"/><rect x=\"47\" y=\"42\" width=\"4\" height=\"7\" fill=\"#5a3a22\"/><rect x=\"38\" y=\"20\" width=\"5\" height=\"14\" fill=\"#e2d8c4\"/><path d=\"M37 21 L40.5 11 L44 21 Z\" fill=\"#5b6877\"/><rect x=\"18.8\" y=\"52\" width=\"2.4\" height=\"6\" fill=\"#5a3a22\"/><circle cx=\"20\" cy=\"48\" r=\"5.5\" fill=\"#5aa84f\"/><rect x=\"54.68\" y=\"53.4\" width=\"2.64\" height=\"6.6\" fill=\"#5a3a22\"/><circle cx=\"56\" cy=\"49\" r=\"6.05\" fill=\"#5aa84f\"/></svg>"}', 318) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Harbour', 'Harbour', 'Places', 'place port boats sea ships dock marina', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"38\" width=\"64\" height=\"26\" fill=\"#3f86bf\"/><rect x=\"0\" y=\"34\" width=\"22\" height=\"7\" fill=\"#cfc7b6\"/><path d=\"M4 41 v8 M12 41 v8 M20 41 v8\" stroke=\"#5a3a22\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"4\" y=\"23\" width=\"10\" height=\"11\" fill=\"#c8402f\"/><path d=\"M3 24 L9 17 L15 24 Z\" fill=\"#5b6877\"/><path d=\"M28 44 H56 L51 53 H33 Z\" fill=\"#ffffff\"/><path d=\"M28 44 H56 L55 46.4 H29.4 Z\" fill=\"#c8402f\"/><path d=\"M42 44 V16\" stroke=\"#5a3a22\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M43.4 18 L54 40 H43.4 Z\" fill=\"#fff3dc\"/><path d=\"M40.6 22 L31 40 H40.6 Z\" fill=\"#e8832f\"/><path d=\"M6 57 q4 -3 8 0 t8 0 M38 59 q4 -3 8 0 t8 0\" stroke=\"#ffffff\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 319) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Campsite', 'Campsite', 'Places', 'place camping tent fire outdoors holiday', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#2f4268\"/><circle cx=\"49\" cy=\"14\" r=\"5\" fill=\"#f6edc2\"/><circle cx=\"20\" cy=\"11\" r=\"0.9\" fill=\"#ffffff\"/><circle cx=\"31\" cy=\"7\" r=\"0.9\" fill=\"#ffffff\"/><circle cx=\"36\" cy=\"17\" r=\"0.8\" fill=\"#ffffff\"/><circle cx=\"11\" cy=\"20\" r=\"0.9\" fill=\"#ffffff\"/><rect x=\"0\" y=\"46\" width=\"64\" height=\"18\" fill=\"#4c7a5a\"/><rect x=\"7.46\" y=\"43.4\" width=\"3.08\" height=\"5.6\" fill=\"#5a3a22\"/><path d=\"M0.6000000000000014 44.8 L9 32.2 L17.4 44.8 Z M2 37.8 L9 25.200000000000003 L16 37.8 Z\" fill=\"#24503f\"/><rect x=\"54.35\" y=\"43\" width=\"3.3\" height=\"6\" fill=\"#5a3a22\"/><path d=\"M47 44.5 L56 31 L65 44.5 Z M48.5 37 L56 23.5 L63.5 37 Z\" fill=\"#24503f\"/><path d=\"M14 52 L28 27 L42 52 Z\" fill=\"#e8832f\"/><path d=\"M23 52 L28 36 L33 52 Z\" fill=\"#5a3a22\"/><path d=\"M42 57 L52 53 M42 53 L52 57\" stroke=\"#5a3a22\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M47 41 Q53 48 50.4 53 H43.6 Q41 48 47 41 Z\" fill=\"#f6a12b\"/><path d=\"M47 47 q2.8 3.4 1.6 6 h-3.2 q-1.2 -2.6 1.6 -6\" fill=\"#ffe27a\"/></svg>"}', 320) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('FootballPitch', 'Football pitch', 'Places', 'place sport soccer field match goal', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#6fb35c\"/><path d=\"M0 0 H64 V12 H0 Z M0 24 H64 V36 H0 Z M0 48 H64 V60 H0 Z\" fill=\"#62a650\"/><path d=\"M10 12 H54 V52 H10 Z M10 32 H54\" stroke=\"#ffffff\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"32\" r=\"6.4\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.8\"/><path d=\"M23 12 v7 h18 v-7 M23 52 v-7 h18 v7\" stroke=\"#ffffff\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"32\" r=\"1.6\" fill=\"#ffffff\"/></svg>"}', 321) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('SwimmingPool', 'Swimming pool', 'Places', 'place swim water sport holiday', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#efe4cf\"/><rect x=\"8\" y=\"16\" width=\"48\" height=\"36\" rx=\"8\" fill=\"#ffffff\"/><rect x=\"11\" y=\"19\" width=\"42\" height=\"30\" rx=\"6\" fill=\"#58bde6\"/><path d=\"M11 29 h42 M11 39 h42\" stroke=\"#ffffff\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"3 3\"/><path d=\"M17 24 q3 -2 6 0 M36 34 q3 -2 6 0 M20 44 q3 -2 6 0\" stroke=\"#ffffff\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M43 22 V12 q0 -3 3 -3 M50 22 V12 q0 -3 3 -3 M43 15 h7 M43 19 h7\" stroke=\"#8996a5\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"27\" cy=\"34\" r=\"4.6\" fill=\"none\" stroke=\"#c8402f\" stroke-width=\"3.2\"/></svg>"}', 322) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('FerrisWheel', 'Ferris wheel', 'Places', 'place fair funfair ride fun park', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"54\" width=\"64\" height=\"10\" fill=\"#a9cf95\"/><path d=\"M32 28 L21 56 M32 28 L43 56\" stroke=\"#5b6877\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"28\" r=\"19\" fill=\"none\" stroke=\"#c8402f\" stroke-width=\"2.4\"/><path d=\"M32 28 L51.0 28.0\" stroke=\"#e59a90\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"47.8\" y=\"27\" width=\"6.4\" height=\"6\" rx=\"1.6\" fill=\"#f0b93a\"/><path d=\"M32 28 L45.4 41.4\" stroke=\"#e59a90\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"42.24\" y=\"40.44\" width=\"6.4\" height=\"6\" rx=\"1.6\" fill=\"#3b6fb6\"/><path d=\"M32 28 L32.0 47.0\" stroke=\"#e59a90\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"28.8\" y=\"46\" width=\"6.4\" height=\"6\" rx=\"1.6\" fill=\"#3b9b6f\"/><path d=\"M32 28 L18.6 41.4\" stroke=\"#e59a90\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"15.36\" y=\"40.44\" width=\"6.4\" height=\"6\" rx=\"1.6\" fill=\"#8a5bb6\"/><path d=\"M32 28 L13.0 28.0\" stroke=\"#e59a90\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"9.8\" y=\"27\" width=\"6.4\" height=\"6\" rx=\"1.6\" fill=\"#f0b93a\"/><path d=\"M32 28 L18.6 14.6\" stroke=\"#e59a90\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"15.36\" y=\"13.56\" width=\"6.4\" height=\"6\" rx=\"1.6\" fill=\"#3b6fb6\"/><path d=\"M32 28 L32.0 9.0\" stroke=\"#e59a90\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"28.8\" y=\"8\" width=\"6.4\" height=\"6\" rx=\"1.6\" fill=\"#3b9b6f\"/><path d=\"M32 28 L45.4 14.6\" stroke=\"#e59a90\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"42.24\" y=\"13.56\" width=\"6.4\" height=\"6\" rx=\"1.6\" fill=\"#8a5bb6\"/><circle cx=\"32\" cy=\"28\" r=\"3\" fill=\"#e3b12f\"/></svg>"}', 323) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Carousel', 'Carousel', 'Places', 'place fair funfair roundabout ride horses', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e0ea\"/><rect x=\"0\" y=\"53\" width=\"64\" height=\"11\" fill=\"#a9cf95\"/><path d=\"M9 26 L32 10 L55 26 Z\" fill=\"#c8402f\"/><path d=\"M20 26 L32 10 L26 26 Z M38 26 L32 10 L44 26 Z\" fill=\"#fff3dc\"/><circle cx=\"12\" cy=\"26.4\" r=\"3.4\" fill=\"#f0b93a\"/><circle cx=\"20\" cy=\"26.4\" r=\"3.4\" fill=\"#f0b93a\"/><circle cx=\"28\" cy=\"26.4\" r=\"3.4\" fill=\"#f0b93a\"/><circle cx=\"36\" cy=\"26.4\" r=\"3.4\" fill=\"#f0b93a\"/><circle cx=\"44\" cy=\"26.4\" r=\"3.4\" fill=\"#f0b93a\"/><circle cx=\"52\" cy=\"26.4\" r=\"3.4\" fill=\"#f0b93a\"/><path d=\"M32 10 V5\" stroke=\"#e3b12f\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"29\" y=\"28\" width=\"6\" height=\"22\" fill=\"#e3b12f\"/><path d=\"M17 28 V50 M47 28 V50\" stroke=\"#e3b12f\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(17 40) scale(1 1)\"><path d=\"M-6 0 Q-6 -3 -2 -3 H2 L4 -8 L8 -5.6 L6.4 -3.6 L5.6 2 H-5 Z\" fill=\"#ffffff\"/><path d=\"M-4 2 l-2 4 M4 2 l2.4 3.6\" stroke=\"#ffffff\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"-2.6\" y=\"-4.4\" width=\"4.6\" height=\"3\" fill=\"#3b6fb6\"/></g><g transform=\"translate(47 40) scale(-1 1)\"><path d=\"M-6 0 Q-6 -3 -2 -3 H2 L4 -8 L8 -5.6 L6.4 -3.6 L5.6 2 H-5 Z\" fill=\"#ffffff\"/><path d=\"M-4 2 l-2 4 M4 2 l2.4 3.6\" stroke=\"#ffffff\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"-2.6\" y=\"-4.4\" width=\"4.6\" height=\"3\" fill=\"#3b6fb6\"/></g><rect x=\"10\" y=\"50\" width=\"44\" height=\"4\" fill=\"#8a5bb6\"/></svg>"}', 324) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Fountain', 'Fountain', 'Places', 'place water square park', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"48\" width=\"64\" height=\"16\" fill=\"#d8cfbd\"/><path d=\"M32 30 Q32 12 22 16 Q17 20 17 30 M32 30 Q32 12 42 16 Q47 20 47 30 M32 30 V12\" stroke=\"#8fd0f0\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 31 H44 Q42 38 32 38 Q22 38 20 31 Z\" fill=\"#a89f8b\"/><rect x=\"29.6\" y=\"37\" width=\"4.8\" height=\"9\" fill=\"#a89f8b\"/><path d=\"M8 46 H56 Q55 57 48 57 H16 Q9 57 8 46 Z\" fill=\"#cfc7b6\"/><ellipse cx=\"32\" cy=\"46\" rx=\"24\" ry=\"4\" fill=\"#6fb3df\"/><path d=\"M21 38 v5 M43 38 v5\" stroke=\"#8fd0f0\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 325) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('MarketSquare', 'Market square', 'Places', 'place market stalls town shopping centre', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d5e6f6\"/><rect x=\"0\" y=\"44\" width=\"64\" height=\"20\" fill=\"#d8cfbd\"/><rect x=\"6\" y=\"20\" width=\"13\" height=\"26\" fill=\"#e7b98f\"/><rect x=\"19\" y=\"14\" width=\"13\" height=\"32\" fill=\"#f0dcb0\"/><rect x=\"32\" y=\"22\" width=\"12\" height=\"24\" fill=\"#c9d7a8\"/><rect x=\"44\" y=\"17\" width=\"14\" height=\"29\" fill=\"#dba7a0\"/><rect x=\"8.6\" y=\"26\" width=\"3\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"13.6\" y=\"26\" width=\"3\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"21.6\" y=\"26\" width=\"3\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"26.8\" y=\"26\" width=\"3\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"34.4\" y=\"26\" width=\"3\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"39\" y=\"26\" width=\"3\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"47\" y=\"26\" width=\"3\" height=\"5\" fill=\"#bfe0f2\"/><rect x=\"52\" y=\"26\" width=\"3\" height=\"5\" fill=\"#bfe0f2\"/><path d=\"M10 42 V56 M26 42 V56\" stroke=\"#5a3a22\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M8 43 L11 36 H25 L28 43 Z\" fill=\"#c8402f\"/><path d=\"M14 43 L15.4 36 H20.6 L22 43 Z\" fill=\"#ffffff\"/><rect x=\"9\" y=\"50\" width=\"18\" height=\"5\" fill=\"#a8703a\"/><path d=\"M37 42 V56 M53 42 V56\" stroke=\"#5a3a22\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M35 43 L38 36 H52 L55 43 Z\" fill=\"#3b6fb6\"/><path d=\"M41 43 L42.4 36 H47.6 L49 43 Z\" fill=\"#ffffff\"/><rect x=\"36\" y=\"50\" width=\"18\" height=\"5\" fill=\"#a8703a\"/></svg>"}', 326) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Crossroads', 'Crossroads', 'Places', 'place junction street traffic lights', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#a9cf95\"/><rect x=\"24\" y=\"0\" width=\"16\" height=\"64\" fill=\"#6f7a86\"/><rect x=\"0\" y=\"24\" width=\"64\" height=\"16\" fill=\"#6f7a86\"/><path d=\"M32 4 v5 M32 14 v5 M32 45 v5 M32 55 v5 M4 32 h5 M14 32 h5 M45 32 h5 M55 32 h5\" stroke=\"#ffffff\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"43\" y=\"7\" width=\"9\" height=\"17\" rx=\"2\" fill=\"#2b2b33\"/><circle cx=\"47.5\" cy=\"10.8\" r=\"2\" fill=\"#ef4b3a\"/><circle cx=\"47.5\" cy=\"15.4\" r=\"2\" fill=\"#f6c33a\"/><circle cx=\"47.5\" cy=\"20\" r=\"2\" fill=\"#4fc46a\"/><circle cx=\"13\" cy=\"14\" r=\"5\" fill=\"#5aa84f\"/><circle cx=\"14\" cy=\"51\" r=\"5.4\" fill=\"#5aa84f\"/><circle cx=\"51\" cy=\"52\" r=\"5\" fill=\"#5aa84f\"/></svg>"}', 327) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Space', 'Space', 'Places', 'place stars planet galaxy universe astronomy', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#1f2747\"/><circle cx=\"12\" cy=\"14\" r=\"1.5\" fill=\"#ffffff\"/><circle cx=\"22\" cy=\"8\" r=\"0.9\" fill=\"#ffffff\"/><circle cx=\"50\" cy=\"12\" r=\"0.9\" fill=\"#ffffff\"/><circle cx=\"55\" cy=\"26\" r=\"1.5\" fill=\"#ffffff\"/><circle cx=\"9\" cy=\"36\" r=\"0.9\" fill=\"#ffffff\"/><circle cx=\"14\" cy=\"52\" r=\"0.9\" fill=\"#ffffff\"/><circle cx=\"44\" cy=\"55\" r=\"1.5\" fill=\"#ffffff\"/><circle cx=\"53\" cy=\"46\" r=\"0.9\" fill=\"#ffffff\"/><circle cx=\"34\" cy=\"11\" r=\"0.9\" fill=\"#ffffff\"/><circle cx=\"32\" cy=\"34\" r=\"13\" fill=\"#e0a05a\"/><path d=\"M20 30 Q32 35 44.6 31 L45 34.6 Q32 39 19 34 Z\" fill=\"#c97f3f\"/><ellipse cx=\"32\" cy=\"35\" rx=\"23\" ry=\"5\" fill=\"none\" stroke=\"#f0d9a8\" stroke-width=\"2.6\" transform=\"rotate(-16 32 35)\"/><path d=\"M19.6 30 A13 13 0 0 1 44.4 30 Q32 33.6 19.6 30 Z\" fill=\"#e0a05a\"/></svg>"}', 328) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('World', 'World', 'Places', 'place globe earth planet map international', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><circle cx=\"32\" cy=\"32\" r=\"24\" fill=\"#4f9fd6\"/><path d=\"M18 17 Q26 9 36 11 Q36 17 30 19 Q31 25 24 27 Q22 33 16 31 Q11 27 18 17 Z M26 34 Q34 32 37 38 Q36 46 30 53 Q25 50 27 43 Q22 39 26 34 Z M42 20 Q50 19 54 27 Q55 35 50 41 Q44 40 45 33 Q39 28 42 20 Z\" fill=\"#5aa84f\"/><path d=\"M14 22 A20 20 0 0 1 26 12\" fill=\"none\" stroke=\"#ffffff\" stroke-opacity=\".5\" stroke-width=\"2.4\" stroke-linecap=\"round\"/></svg>"}', 329) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Map', 'Map', 'Places', 'place directions route location travel', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f6e7db\"/><path d=\"M9 18 L24 13 V47 L9 52 Z M40 18 L55 13 V47 L40 52 Z\" fill=\"#cfe6b8\"/><path d=\"M24 13 L40 18 V52 L24 47 Z\" fill=\"#b7d79c\"/><path d=\"M13 41 Q20 30 29 36 T50 28\" stroke=\"#c8402f\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"3.4 3\"/><path d=\"M40 18 L55 13 V22 Q46 25 40 22 Z\" fill=\"#6fb3df\"/><path d=\"M44 12 a6.6 6.6 0 0 1 6.6 6.6 Q50.6 23 44 30 Q37.4 23 37.4 18.6 A6.6 6.6 0 0 1 44 12 Z\" fill=\"#c8402f\"/><circle cx=\"44\" cy=\"18.6\" r=\"2.5\" fill=\"#ffffff\"/></svg>"}', 330) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Car', 'Car', 'Vehicles', 'vehicle transport automobile drive motor', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbeaf3\"/><rect x=\"0\" y=\"47\" width=\"64\" height=\"17\" fill=\"#aab4be\"/><path d=\"M8 56 h9 M27 56 h9 M46 56 h9\" stroke=\"#ffffff\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M6 45 V36 Q7 33 12 32 L17 23 Q18.6 21 22 21 H38 Q41 21 43 23 L49 31.6 Q57 32.6 58 37 V45 Q58 47 56 47 H8 Q6 47 6 45 Z\" fill=\"#c8402f\"/><path d=\"M16.6 32 L20.4 25 Q21 24 22.6 24 H29.6 V32 Z M32 32 V24 H37.6 Q39 24 40 25.2 L45 32 Z\" fill=\"#bfe0f2\"/><rect x=\"6\" y=\"41\" width=\"52\" height=\"2\" fill=\"#8f2b20\"/><circle cx=\"55.4\" cy=\"37\" r=\"1.8\" fill=\"#ffe9a8\"/><rect x=\"6\" y=\"36\" width=\"2.6\" height=\"3.4\" fill=\"#ef6a5a\"/><circle cx=\"17.6\" cy=\"47\" r=\"5\" fill=\"#2b2b33\"/><circle cx=\"17.6\" cy=\"47\" r=\"2.25\" fill=\"#d3dae2\"/><circle cx=\"46.4\" cy=\"47\" r=\"5\" fill=\"#2b2b33\"/><circle cx=\"46.4\" cy=\"47\" r=\"2.25\" fill=\"#d3dae2\"/></svg>"}', 331) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Taxi', 'Taxi', 'Vehicles', 'vehicle transport cab car drive', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbeaf3\"/><rect x=\"0\" y=\"47\" width=\"64\" height=\"17\" fill=\"#aab4be\"/><path d=\"M8 56 h9 M27 56 h9 M46 56 h9\" stroke=\"#ffffff\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M6 45 V36 Q7 33 12 32 L17 23 Q18.6 21 22 21 H38 Q41 21 43 23 L49 31.6 Q57 32.6 58 37 V45 Q58 47 56 47 H8 Q6 47 6 45 Z\" fill=\"#f0b93a\"/><path d=\"M16.6 32 L20.4 25 Q21 24 22.6 24 H29.6 V32 Z M32 32 V24 H37.6 Q39 24 40 25.2 L45 32 Z\" fill=\"#bfe0f2\"/><rect x=\"6\" y=\"41\" width=\"52\" height=\"2\" fill=\"#2b2b33\"/><circle cx=\"55.4\" cy=\"37\" r=\"1.8\" fill=\"#ffe9a8\"/><rect x=\"6\" y=\"36\" width=\"2.6\" height=\"3.4\" fill=\"#ef6a5a\"/><rect x=\"25\" y=\"15.6\" width=\"13\" height=\"5.4\" rx=\"1\" fill=\"#2b2b33\"/><path d=\"M28 18.4 h7\" stroke=\"#f0b93a\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"10\" y=\"36.6\" width=\"3\" height=\"3\" fill=\"#2b2b33\"/><rect x=\"16\" y=\"36.6\" width=\"3\" height=\"3\" fill=\"#2b2b33\"/><rect x=\"22\" y=\"36.6\" width=\"3\" height=\"3\" fill=\"#2b2b33\"/><rect x=\"28\" y=\"36.6\" width=\"3\" height=\"3\" fill=\"#2b2b33\"/><rect x=\"34\" y=\"36.6\" width=\"3\" height=\"3\" fill=\"#2b2b33\"/><rect x=\"40\" y=\"36.6\" width=\"3\" height=\"3\" fill=\"#2b2b33\"/><rect x=\"46\" y=\"36.6\" width=\"3\" height=\"3\" fill=\"#2b2b33\"/><rect x=\"52\" y=\"36.6\" width=\"3\" height=\"3\" fill=\"#2b2b33\"/><circle cx=\"17.6\" cy=\"47\" r=\"5\" fill=\"#2b2b33\"/><circle cx=\"17.6\" cy=\"47\" r=\"2.25\" fill=\"#d3dae2\"/><circle cx=\"46.4\" cy=\"47\" r=\"5\" fill=\"#2b2b33\"/><circle cx=\"46.4\" cy=\"47\" r=\"2.25\" fill=\"#d3dae2\"/></svg>"}', 332) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('PoliceCar', 'Police car', 'Vehicles', 'vehicle transport police patrol emergency', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbeaf3\"/><rect x=\"0\" y=\"47\" width=\"64\" height=\"17\" fill=\"#aab4be\"/><path d=\"M8 56 h9 M27 56 h9 M46 56 h9\" stroke=\"#ffffff\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M6 45 V36 Q7 33 12 32 L17 23 Q18.6 21 22 21 H38 Q41 21 43 23 L49 31.6 Q57 32.6 58 37 V45 Q58 47 56 47 H8 Q6 47 6 45 Z\" fill=\"#ffffff\"/><path d=\"M16.6 32 L20.4 25 Q21 24 22.6 24 H29.6 V32 Z M32 32 V24 H37.6 Q39 24 40 25.2 L45 32 Z\" fill=\"#bfe0f2\"/><rect x=\"6\" y=\"41\" width=\"52\" height=\"2\" fill=\"#3b6fb6\"/><circle cx=\"55.4\" cy=\"37\" r=\"1.8\" fill=\"#ffe9a8\"/><rect x=\"6\" y=\"36\" width=\"2.6\" height=\"3.4\" fill=\"#ef6a5a\"/><rect x=\"6\" y=\"35.6\" width=\"52\" height=\"5.4\" fill=\"#3b6fb6\"/><rect x=\"24\" y=\"17\" width=\"8\" height=\"4\" rx=\"1\" fill=\"#4f9fff\"/><rect x=\"32\" y=\"17\" width=\"8\" height=\"4\" rx=\"1\" fill=\"#ef4b3a\"/><circle cx=\"55.4\" cy=\"38\" r=\"1.8\" fill=\"#ffe9a8\"/><circle cx=\"17.6\" cy=\"47\" r=\"5\" fill=\"#2b2b33\"/><circle cx=\"17.6\" cy=\"47\" r=\"2.25\" fill=\"#d3dae2\"/><circle cx=\"46.4\" cy=\"47\" r=\"5\" fill=\"#2b2b33\"/><circle cx=\"46.4\" cy=\"47\" r=\"2.25\" fill=\"#d3dae2\"/></svg>"}', 333) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('SportsCar', 'Sports car', 'Vehicles', 'vehicle transport racing fast car', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbeaf3\"/><rect x=\"0\" y=\"47\" width=\"64\" height=\"17\" fill=\"#aab4be\"/><path d=\"M8 56 h9 M27 56 h9 M46 56 h9\" stroke=\"#ffffff\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M5 44 Q5 36 14 35 L24 27 Q27 25 32 25 H37 Q41 25 45 33 Q57 34 59 41 V45 H5 Z\" fill=\"#e8832f\"/><path d=\"M20 34.6 L27 29 Q28.4 28 32 28 H36 Q38.6 28 41 34.6 Z\" fill=\"#bfe0f2\"/><rect x=\"3\" y=\"31\" width=\"9\" height=\"2.4\" fill=\"#2b2b33\"/><path d=\"M7 33 v4\" stroke=\"#2b2b33\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M5 41 H59 V44 H5 Z\" fill=\"#a8521a\"/><circle cx=\"17\" cy=\"46\" r=\"5.4\" fill=\"#2b2b33\"/><circle cx=\"17\" cy=\"46\" r=\"2.43\" fill=\"#d3dae2\"/><circle cx=\"47\" cy=\"46\" r=\"5.4\" fill=\"#2b2b33\"/><circle cx=\"47\" cy=\"46\" r=\"2.43\" fill=\"#d3dae2\"/></svg>"}', 334) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('FourByFour', 'Four by four', 'Vehicles', 'vehicle transport jeep car offroad', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbeaf3\"/><rect x=\"0\" y=\"47\" width=\"64\" height=\"17\" fill=\"#aab4be\"/><path d=\"M8 56 h9 M27 56 h9 M46 56 h9\" stroke=\"#ffffff\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M7 44 V33 H13 V20 Q13 18 15 18 H40 Q42 18 43 20 L48 31 H56 Q58 31 58 33 V44 Z\" fill=\"#2c7a55\"/><path d=\"M16 21 H26.6 V31 H16 Z M29.4 21 H39.4 L44 31 H29.4 Z\" fill=\"#bfe0f2\"/><rect x=\"7\" y=\"41\" width=\"51\" height=\"3\" fill=\"#2b2b33\"/><rect x=\"3.6\" y=\"27\" width=\"4.4\" height=\"10\" rx=\"1.6\" fill=\"#2b2b33\"/><circle cx=\"55.6\" cy=\"36\" r=\"1.9\" fill=\"#ffe9a8\"/><circle cx=\"18\" cy=\"46\" r=\"6\" fill=\"#2b2b33\"/><circle cx=\"18\" cy=\"46\" r=\"2.7\" fill=\"#d3dae2\"/><circle cx=\"46\" cy=\"46\" r=\"6\" fill=\"#2b2b33\"/><circle cx=\"46\" cy=\"46\" r=\"2.7\" fill=\"#d3dae2\"/></svg>"}', 335) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Van', 'Van', 'Vehicles', 'vehicle transport delivery tradesman', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbeaf3\"/><rect x=\"0\" y=\"47\" width=\"64\" height=\"17\" fill=\"#aab4be\"/><path d=\"M8 56 h9 M27 56 h9 M46 56 h9\" stroke=\"#ffffff\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M6 45 V19 Q6 17 8 17 H40 Q44 17 47 21 L52 30 L57 33 Q58 34 58 36 V45 Z\" fill=\"#f4f6f8\" stroke=\"#8996a5\" stroke-width=\"1\"/><path d=\"M41 21 Q43.6 21 45 23.4 L49 30.6 H38.6 V21 Z\" fill=\"#bfe0f2\"/><rect x=\"6\" y=\"38\" width=\"52\" height=\"3\" fill=\"#3b6fb6\"/><path d=\"M35.6 18 V44\" stroke=\"#d3dae2\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"55.6\" cy=\"37\" r=\"1.6\" fill=\"#ffe9a8\"/><circle cx=\"17\" cy=\"47\" r=\"5\" fill=\"#2b2b33\"/><circle cx=\"17\" cy=\"47\" r=\"2.25\" fill=\"#d3dae2\"/><circle cx=\"47\" cy=\"47\" r=\"5\" fill=\"#2b2b33\"/><circle cx=\"47\" cy=\"47\" r=\"2.25\" fill=\"#d3dae2\"/></svg>"}', 336) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('DeliveryTruck', 'Delivery truck', 'Vehicles', 'vehicle transport lorry parcels goods shipping', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbeaf3\"/><rect x=\"0\" y=\"47\" width=\"64\" height=\"17\" fill=\"#aab4be\"/><path d=\"M8 56 h9 M27 56 h9 M46 56 h9\" stroke=\"#ffffff\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"5\" y=\"15\" width=\"34\" height=\"30\" rx=\"1.6\" fill=\"#e8832f\"/><rect x=\"5\" y=\"37\" width=\"34\" height=\"2.4\" fill=\"#a8521a\"/><path d=\"M40 45 V23 H49 Q51 23 52 25 L57 33 V45 Z\" fill=\"#ffffff\" stroke=\"#8996a5\" stroke-width=\"1\"/><path d=\"M43 26 H48.6 L53 33 H43 Z\" fill=\"#bfe0f2\"/><rect x=\"13\" y=\"21\" width=\"15\" height=\"12\" fill=\"#d9a870\"/><path d=\"M13 25 h15 M20.5 21 v12\" stroke=\"#5a3a22\" stroke-width=\"1.1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"5\" y=\"44\" width=\"52\" height=\"2\" fill=\"#2b2b33\"/><circle cx=\"15\" cy=\"47\" r=\"5\" fill=\"#2b2b33\"/><circle cx=\"15\" cy=\"47\" r=\"2.25\" fill=\"#d3dae2\"/><circle cx=\"30\" cy=\"47\" r=\"5\" fill=\"#2b2b33\"/><circle cx=\"30\" cy=\"47\" r=\"2.25\" fill=\"#d3dae2\"/><circle cx=\"49\" cy=\"47\" r=\"5\" fill=\"#2b2b33\"/><circle cx=\"49\" cy=\"47\" r=\"2.25\" fill=\"#d3dae2\"/></svg>"}', 337) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Lorry', 'Lorry', 'Vehicles', 'vehicle transport truck goods freight haulage articulated', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbeaf3\"/><rect x=\"0\" y=\"47\" width=\"64\" height=\"17\" fill=\"#aab4be\"/><path d=\"M8 56 h9 M27 56 h9 M46 56 h9\" stroke=\"#ffffff\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"3\" y=\"17\" width=\"38\" height=\"25\" rx=\"1\" fill=\"#6f8fb3\"/><path d=\"M8 20 v19 M14 20 v19 M20 20 v19 M26 20 v19 M32 20 v19\" stroke=\"#5a7899\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M43 44 V16 H54 Q57 16 58 20 L60 31 V44 Z\" fill=\"#c8402f\"/><path d=\"M47 20 H54 L56.4 30 H47 Z\" fill=\"#bfe0f2\"/><rect x=\"3\" y=\"42\" width=\"57\" height=\"3.4\" fill=\"#2b2b33\"/><circle cx=\"11\" cy=\"47\" r=\"4.4\" fill=\"#2b2b33\"/><circle cx=\"11\" cy=\"47\" r=\"1.98\" fill=\"#d3dae2\"/><circle cx=\"21\" cy=\"47\" r=\"4.4\" fill=\"#2b2b33\"/><circle cx=\"21\" cy=\"47\" r=\"1.98\" fill=\"#d3dae2\"/><circle cx=\"38\" cy=\"47\" r=\"4.4\" fill=\"#2b2b33\"/><circle cx=\"38\" cy=\"47\" r=\"1.98\" fill=\"#d3dae2\"/><circle cx=\"53\" cy=\"47\" r=\"4.4\" fill=\"#2b2b33\"/><circle cx=\"53\" cy=\"47\" r=\"1.98\" fill=\"#d3dae2\"/></svg>"}', 338) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('TipperTruck', 'Tipper truck', 'Vehicles', 'vehicle transport lorry construction building dump', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbeaf3\"/><rect x=\"0\" y=\"47\" width=\"64\" height=\"17\" fill=\"#aab4be\"/><path d=\"M8 56 h9 M27 56 h9 M46 56 h9\" stroke=\"#ffffff\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M4 20 H40 L36 40 H8 Z\" fill=\"#f0b93a\"/><path d=\"M8 20 Q14 11 21 16 Q28 9 36 20 Z\" fill=\"#5a3a22\"/><path d=\"M41 44 V22 H51 Q53 22 54 24 L58 33 V44 Z\" fill=\"#f0b93a\"/><path d=\"M44.6 25.4 H50.4 L54 33 H44.6 Z\" fill=\"#bfe0f2\"/><rect x=\"6\" y=\"40\" width=\"52\" height=\"4.4\" fill=\"#2b2b33\"/><path d=\"M14 22 L16 38 M22 22 V38 M30 22 L28.6 38\" stroke=\"#b98a1c\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"15\" cy=\"47\" r=\"5.4\" fill=\"#2b2b33\"/><circle cx=\"15\" cy=\"47\" r=\"2.43\" fill=\"#d3dae2\"/><circle cx=\"28\" cy=\"47\" r=\"5.4\" fill=\"#2b2b33\"/><circle cx=\"28\" cy=\"47\" r=\"2.43\" fill=\"#d3dae2\"/><circle cx=\"49\" cy=\"47\" r=\"5.4\" fill=\"#2b2b33\"/><circle cx=\"49\" cy=\"47\" r=\"2.43\" fill=\"#d3dae2\"/></svg>"}', 339) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('PickupTruck', 'Pickup truck', 'Vehicles', 'vehicle transport ute truck farm car', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbeaf3\"/><rect x=\"0\" y=\"47\" width=\"64\" height=\"17\" fill=\"#aab4be\"/><path d=\"M8 56 h9 M27 56 h9 M46 56 h9\" stroke=\"#ffffff\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M5 44 V31 H27 V20 Q27 18 29 18 H40 Q42 18 43.4 20 L49 30 L57 32 Q58 32.4 58 34 V44 Z\" fill=\"#2f8f9b\"/><path d=\"M30 21.4 H39.6 L45 30 H30 Z\" fill=\"#bfe0f2\"/><rect x=\"5\" y=\"29\" width=\"22\" height=\"3\" fill=\"#226b75\"/><rect x=\"9\" y=\"22\" width=\"8\" height=\"7\" fill=\"#d9a870\"/><rect x=\"17\" y=\"24\" width=\"7\" height=\"5\" fill=\"#c8935a\"/><circle cx=\"55.8\" cy=\"36\" r=\"1.8\" fill=\"#ffe9a8\"/><rect x=\"5\" y=\"41\" width=\"53\" height=\"3\" fill=\"#2b2b33\"/><circle cx=\"16\" cy=\"46\" r=\"5.4\" fill=\"#2b2b33\"/><circle cx=\"16\" cy=\"46\" r=\"2.43\" fill=\"#d3dae2\"/><circle cx=\"47\" cy=\"46\" r=\"5.4\" fill=\"#2b2b33\"/><circle cx=\"47\" cy=\"46\" r=\"2.43\" fill=\"#d3dae2\"/></svg>"}', 340) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Bus', 'Bus', 'Vehicles', 'vehicle transport coach passengers public', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbeaf3\"/><rect x=\"0\" y=\"47\" width=\"64\" height=\"17\" fill=\"#aab4be\"/><path d=\"M8 56 h9 M27 56 h9 M46 56 h9\" stroke=\"#ffffff\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"5\" y=\"17\" width=\"54\" height=\"28\" rx=\"3.4\" fill=\"#3b9b6f\"/><rect x=\"9\" y=\"21.4\" width=\"7\" height=\"8.4\" rx=\"1\" fill=\"#bfe0f2\"/><rect x=\"18\" y=\"21.4\" width=\"7\" height=\"8.4\" rx=\"1\" fill=\"#bfe0f2\"/><rect x=\"27\" y=\"21.4\" width=\"7\" height=\"8.4\" rx=\"1\" fill=\"#bfe0f2\"/><rect x=\"36\" y=\"21.4\" width=\"7\" height=\"8.4\" rx=\"1\" fill=\"#bfe0f2\"/><rect x=\"46\" y=\"21.4\" width=\"9\" height=\"20\" rx=\"1\" fill=\"#bfe0f2\"/><path d=\"M50.5 21.4 v20\" stroke=\"#3b9b6f\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"5\" y=\"34\" width=\"39\" height=\"3\" fill=\"#f0b93a\"/><circle cx=\"57\" cy=\"41\" r=\"1.4\" fill=\"#ffe9a8\"/><circle cx=\"16\" cy=\"47\" r=\"5\" fill=\"#2b2b33\"/><circle cx=\"16\" cy=\"47\" r=\"2.25\" fill=\"#d3dae2\"/><circle cx=\"40\" cy=\"47\" r=\"5\" fill=\"#2b2b33\"/><circle cx=\"40\" cy=\"47\" r=\"2.25\" fill=\"#d3dae2\"/></svg>"}', 341) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('DoubleDeckerBus', 'Double-decker bus', 'Vehicles', 'vehicle transport bus london passengers public', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbeaf3\"/><rect x=\"0\" y=\"47\" width=\"64\" height=\"17\" fill=\"#aab4be\"/><path d=\"M8 56 h9 M27 56 h9 M46 56 h9\" stroke=\"#ffffff\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"8\" y=\"8\" width=\"48\" height=\"37\" rx=\"3.4\" fill=\"#c8402f\"/><rect x=\"12\" y=\"12\" width=\"7\" height=\"7.4\" rx=\"1\" fill=\"#bfe0f2\"/><rect x=\"21\" y=\"12\" width=\"7\" height=\"7.4\" rx=\"1\" fill=\"#bfe0f2\"/><rect x=\"30\" y=\"12\" width=\"7\" height=\"7.4\" rx=\"1\" fill=\"#bfe0f2\"/><rect x=\"39\" y=\"12\" width=\"7\" height=\"7.4\" rx=\"1\" fill=\"#bfe0f2\"/><rect x=\"48\" y=\"12\" width=\"6\" height=\"7.4\" rx=\"1\" fill=\"#bfe0f2\"/><rect x=\"12\" y=\"26\" width=\"7\" height=\"8\" rx=\"1\" fill=\"#bfe0f2\"/><rect x=\"21\" y=\"26\" width=\"7\" height=\"8\" rx=\"1\" fill=\"#bfe0f2\"/><rect x=\"30\" y=\"26\" width=\"7\" height=\"8\" rx=\"1\" fill=\"#bfe0f2\"/><rect x=\"8\" y=\"21.6\" width=\"48\" height=\"2.2\" fill=\"#fff3dc\"/><rect x=\"42\" y=\"26\" width=\"9\" height=\"17\" rx=\"1\" fill=\"#bfe0f2\"/><path d=\"M46.5 26 v17\" stroke=\"#c8402f\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"18\" cy=\"47\" r=\"5\" fill=\"#2b2b33\"/><circle cx=\"18\" cy=\"47\" r=\"2.25\" fill=\"#d3dae2\"/><circle cx=\"38\" cy=\"47\" r=\"5\" fill=\"#2b2b33\"/><circle cx=\"38\" cy=\"47\" r=\"2.25\" fill=\"#d3dae2\"/></svg>"}', 342) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Ambulance', 'Ambulance', 'Vehicles', 'vehicle transport hospital emergency medical', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbeaf3\"/><rect x=\"0\" y=\"47\" width=\"64\" height=\"17\" fill=\"#aab4be\"/><path d=\"M8 56 h9 M27 56 h9 M46 56 h9\" stroke=\"#ffffff\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M5 45 V17 Q5 15 7 15 H39 Q41 15 42 17 L49 29 L57 32 Q58 32.6 58 34 V45 Z\" fill=\"#ffffff\" stroke=\"#8996a5\" stroke-width=\"1\"/><path d=\"M40 20 L46 30 H36.6 V20 Z\" fill=\"#bfe0f2\"/><rect x=\"5\" y=\"35\" width=\"53\" height=\"3.6\" fill=\"#c8402f\"/><path d=\"M17 19 h4.4 v3.6 h3.6 v4.4 h-3.6 v3.6 h-4.4 v-3.6 h-3.6 v-4.4 h3.6 Z\" fill=\"#c8402f\"/><rect x=\"28\" y=\"11\" width=\"8\" height=\"4\" rx=\"1.4\" fill=\"#4f9fff\"/><circle cx=\"16\" cy=\"47\" r=\"5\" fill=\"#2b2b33\"/><circle cx=\"16\" cy=\"47\" r=\"2.25\" fill=\"#d3dae2\"/><circle cx=\"47\" cy=\"47\" r=\"5\" fill=\"#2b2b33\"/><circle cx=\"47\" cy=\"47\" r=\"2.25\" fill=\"#d3dae2\"/></svg>"}', 343) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('FireEngine', 'Fire engine', 'Vehicles', 'vehicle transport fire truck emergency rescue', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbeaf3\"/><rect x=\"0\" y=\"47\" width=\"64\" height=\"17\" fill=\"#aab4be\"/><path d=\"M8 56 h9 M27 56 h9 M46 56 h9\" stroke=\"#ffffff\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M4 44 V22 H38 V18 H52 Q55 18 56 21 L59 32 V44 Z\" fill=\"#c8402f\"/><path d=\"M42 22 H51 L54.4 31 H42 Z\" fill=\"#bfe0f2\"/><path d=\"M4 15.4 H40 M4 19.4 H40\" stroke=\"#d3dae2\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M8 15.4 v4 M14 15.4 v4 M20 15.4 v4 M26 15.4 v4 M32 15.4 v4\" stroke=\"#d3dae2\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"8\" y=\"26\" width=\"7\" height=\"9\" rx=\"1\" fill=\"#f0a093\"/><rect x=\"17\" y=\"26\" width=\"7\" height=\"9\" rx=\"1\" fill=\"#f0a093\"/><rect x=\"26\" y=\"26\" width=\"7\" height=\"9\" rx=\"1\" fill=\"#f0a093\"/><rect x=\"4\" y=\"38\" width=\"55\" height=\"2.4\" fill=\"#f0b93a\"/><rect x=\"44\" y=\"14\" width=\"7\" height=\"4\" rx=\"1.2\" fill=\"#4f9fff\"/><circle cx=\"15\" cy=\"47\" r=\"5\" fill=\"#2b2b33\"/><circle cx=\"15\" cy=\"47\" r=\"2.25\" fill=\"#d3dae2\"/><circle cx=\"29\" cy=\"47\" r=\"5\" fill=\"#2b2b33\"/><circle cx=\"29\" cy=\"47\" r=\"2.25\" fill=\"#d3dae2\"/><circle cx=\"49\" cy=\"47\" r=\"5\" fill=\"#2b2b33\"/><circle cx=\"49\" cy=\"47\" r=\"2.25\" fill=\"#d3dae2\"/></svg>"}', 344) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Tractor', 'Tractor', 'Vehicles', 'vehicle transport farm field agriculture', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbeaf3\"/><rect x=\"0\" y=\"47\" width=\"64\" height=\"17\" fill=\"#b9cf8a\"/><path d=\"M8 56 h9 M27 56 h9 M46 56 h9\" stroke=\"#ffffff\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M24 38 V17 H42 L44 29 H56 Q58 29 58 31 V42 H24 Z\" fill=\"#3b9b6f\"/><path d=\"M27.6 20.4 H39 L41 30 H27.6 Z\" fill=\"#bfe0f2\"/><path d=\"M52 29 V19\" stroke=\"#2b2b33\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"22\" y=\"14.6\" width=\"22\" height=\"3\" rx=\"1\" fill=\"#2c7a55\"/><circle cx=\"20\" cy=\"43\" r=\"11\" fill=\"#2b2b33\"/><circle cx=\"20\" cy=\"43\" r=\"5.4\" fill=\"#f0b93a\"/><circle cx=\"50\" cy=\"48\" r=\"6\" fill=\"#2b2b33\"/><circle cx=\"50\" cy=\"48\" r=\"2.8\" fill=\"#f0b93a\"/></svg>"}', 345) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Digger', 'Digger', 'Vehicles', 'vehicle transport excavator construction building', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbeaf3\"/><rect x=\"0\" y=\"47\" width=\"64\" height=\"17\" fill=\"#d1b78a\"/><path d=\"M8 56 h9 M27 56 h9 M46 56 h9\" stroke=\"#ffffff\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"8\" y=\"46\" width=\"33\" height=\"8.4\" rx=\"4.2\" fill=\"#2b2b33\"/><circle cx=\"13\" cy=\"50.2\" r=\"2.2\" fill=\"#8996a5\"/><circle cx=\"20.6\" cy=\"50.2\" r=\"2.2\" fill=\"#8996a5\"/><circle cx=\"28.2\" cy=\"50.2\" r=\"2.2\" fill=\"#8996a5\"/><circle cx=\"35.8\" cy=\"50.2\" r=\"2.2\" fill=\"#8996a5\"/><path d=\"M10 44 V33 H22 V22 H35 L38 33 V44 Z\" fill=\"#f0b93a\"/><path d=\"M25 25 H33 L35 34 H25 Z\" fill=\"#bfe0f2\"/><path d=\"M36 34 L46 16 L55 30\" stroke=\"#f0b93a\" stroke-width=\"4.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M50 29 L59 29 L58 39 L50.4 37.4 Z\" fill=\"#5b6877\"/></svg>"}', 346) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Forklift', 'Forklift', 'Vehicles', 'vehicle transport warehouse lifting pallets', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbeaf3\"/><rect x=\"0\" y=\"47\" width=\"64\" height=\"17\" fill=\"#aab4be\"/><path d=\"M8 56 h9 M27 56 h9 M46 56 h9\" stroke=\"#ffffff\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M8 44 V31 H17 L20 21 H33 V44 Z\" fill=\"#e8832f\"/><path d=\"M19 31 L22 17 H33 V31\" stroke=\"#2b2b33\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"25\" cy=\"26\" r=\"3\" fill=\"#d9a870\"/><path d=\"M37 12 V47 M40.4 12 V47\" stroke=\"#2b2b33\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M40 46 H57\" stroke=\"#2b2b33\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"43\" y=\"32\" width=\"13\" height=\"13\" fill=\"#d9a870\"/><path d=\"M43 37 h13 M49.5 32 v13\" stroke=\"#5a3a22\" stroke-width=\"1.1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"14\" cy=\"47\" r=\"4.8\" fill=\"#2b2b33\"/><circle cx=\"14\" cy=\"47\" r=\"2.16\" fill=\"#d3dae2\"/><circle cx=\"31\" cy=\"47\" r=\"4.8\" fill=\"#2b2b33\"/><circle cx=\"31\" cy=\"47\" r=\"2.16\" fill=\"#d3dae2\"/></svg>"}', 347) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Motorcycle', 'Motorcycle', 'Vehicles', 'vehicle transport motorbike bike rider', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbeaf3\"/><rect x=\"0\" y=\"47\" width=\"64\" height=\"17\" fill=\"#aab4be\"/><path d=\"M8 56 h9 M27 56 h9 M46 56 h9\" stroke=\"#ffffff\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"15\" cy=\"44\" r=\"8\" fill=\"none\" stroke=\"#2b2b33\" stroke-width=\"3.6\"/><circle cx=\"49\" cy=\"44\" r=\"8\" fill=\"none\" stroke=\"#2b2b33\" stroke-width=\"3.6\"/><path d=\"M14 36 L24 31 H38 L44 27 L41 40 H24 Z\" fill=\"#c8402f\"/><path d=\"M12 31 Q20 27 27 31 L25 34 H14 Z\" fill=\"#2b2b33\"/><path d=\"M49 44 L41 23 L46 20\" stroke=\"#5b6877\" stroke-width=\"2.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M15 44 L26 40 H36 L40 32\" stroke=\"#8996a5\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"31\" cy=\"41\" r=\"4.6\" fill=\"#8996a5\"/><circle cx=\"45.4\" cy=\"26\" r=\"2.4\" fill=\"#ffe9a8\"/><circle cx=\"15\" cy=\"44\" r=\"2\" fill=\"#8996a5\"/><circle cx=\"49\" cy=\"44\" r=\"2\" fill=\"#8996a5\"/></svg>"}', 348) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Scooter', 'Scooter', 'Vehicles', 'vehicle transport moped bike delivery', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbeaf3\"/><rect x=\"0\" y=\"47\" width=\"64\" height=\"17\" fill=\"#aab4be\"/><path d=\"M8 56 h9 M27 56 h9 M46 56 h9\" stroke=\"#ffffff\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"16\" cy=\"47\" r=\"5.6\" fill=\"#2b2b33\"/><circle cx=\"16\" cy=\"47\" r=\"2.52\" fill=\"#d3dae2\"/><circle cx=\"49\" cy=\"47\" r=\"5.6\" fill=\"#2b2b33\"/><circle cx=\"49\" cy=\"47\" r=\"2.52\" fill=\"#d3dae2\"/><path d=\"M8 42 Q9 31 21 31 H28 Q29 40 36 41 L43 41 L41 24 H45 L49.4 41 L44 46 H24 Q16 36 9 44 Z\" fill=\"#2f8f9b\"/><path d=\"M12 28.6 H28 V31.6 H12 Z\" fill=\"#5a3a22\"/><path d=\"M43 24 L41.4 17 M37 16.6 L46 18\" stroke=\"#2b2b33\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"44.6\" cy=\"23.4\" r=\"2.4\" fill=\"#ffe9a8\"/></svg>"}', 349) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Bicycle', 'Bicycle', 'Vehicles', 'vehicle transport bike cycle cycling pedal', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbeaf3\"/><rect x=\"0\" y=\"47\" width=\"64\" height=\"17\" fill=\"#aab4be\"/><path d=\"M8 56 h9 M27 56 h9 M46 56 h9\" stroke=\"#ffffff\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"16\" cy=\"42\" r=\"10\" fill=\"none\" stroke=\"#2b2b33\" stroke-width=\"2.2\"/><circle cx=\"48\" cy=\"42\" r=\"10\" fill=\"none\" stroke=\"#2b2b33\" stroke-width=\"2.2\"/><path d=\"M16 42 L25 26 H42 L32 42 Z M25 26 L32 42 M42 26 L48 42\" stroke=\"#3b9b6f\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M42 26 L40.6 19 H46.6\" stroke=\"#2b2b33\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M25 26 L23.6 21.6\" stroke=\"#2b2b33\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"19\" y=\"19.4\" width=\"9\" height=\"2.8\" rx=\"1.4\" fill=\"#5a3a22\"/><circle cx=\"32\" cy=\"42\" r=\"2.8\" fill=\"#8996a5\"/><path d=\"M32 42 l3 5\" stroke=\"#2b2b33\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 350) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Train', 'Train', 'Vehicles', 'vehicle transport railway rail passengers', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbeaf3\"/><rect x=\"0\" y=\"49\" width=\"64\" height=\"15\" fill=\"#b9ae97\"/><path d=\"M0 51 H64\" stroke=\"#5b6877\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"4\" y=\"52\" width=\"4\" height=\"3.6\" fill=\"#5a3a22\"/><rect x=\"13\" y=\"52\" width=\"4\" height=\"3.6\" fill=\"#5a3a22\"/><rect x=\"22\" y=\"52\" width=\"4\" height=\"3.6\" fill=\"#5a3a22\"/><rect x=\"31\" y=\"52\" width=\"4\" height=\"3.6\" fill=\"#5a3a22\"/><rect x=\"40\" y=\"52\" width=\"4\" height=\"3.6\" fill=\"#5a3a22\"/><rect x=\"49\" y=\"52\" width=\"4\" height=\"3.6\" fill=\"#5a3a22\"/><rect x=\"58\" y=\"52\" width=\"4\" height=\"3.6\" fill=\"#5a3a22\"/><path d=\"M2 46 V19 H38 Q52 19 59 37 V42 Q59 46 55 46 Z\" fill=\"#3b6fb6\"/><path d=\"M39 23 Q48 24 53 34 H39 Z\" fill=\"#bfe0f2\"/><rect x=\"6\" y=\"24\" width=\"7.4\" height=\"9\" rx=\"1\" fill=\"#bfe0f2\"/><rect x=\"16\" y=\"24\" width=\"7.4\" height=\"9\" rx=\"1\" fill=\"#bfe0f2\"/><rect x=\"26\" y=\"24\" width=\"7.4\" height=\"9\" rx=\"1\" fill=\"#bfe0f2\"/><rect x=\"2\" y=\"38\" width=\"57\" height=\"3\" fill=\"#f0b93a\"/><circle cx=\"10\" cy=\"48\" r=\"3.2\" fill=\"#2b2b33\"/><circle cx=\"20\" cy=\"48\" r=\"3.2\" fill=\"#2b2b33\"/><circle cx=\"36\" cy=\"48\" r=\"3.2\" fill=\"#2b2b33\"/><circle cx=\"46\" cy=\"48\" r=\"3.2\" fill=\"#2b2b33\"/><circle cx=\"55.6\" cy=\"39.6\" r=\"1.6\" fill=\"#ffe9a8\"/></svg>"}', 351) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('SteamEngine', 'Steam engine', 'Vehicles', 'vehicle transport train railway locomotive steam', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbeaf3\"/><rect x=\"0\" y=\"50\" width=\"64\" height=\"14\" fill=\"#b9ae97\"/><path d=\"M0 52 H64\" stroke=\"#5b6877\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"4\" y=\"53\" width=\"4\" height=\"3.4\" fill=\"#5a3a22\"/><rect x=\"13\" y=\"53\" width=\"4\" height=\"3.4\" fill=\"#5a3a22\"/><rect x=\"22\" y=\"53\" width=\"4\" height=\"3.4\" fill=\"#5a3a22\"/><rect x=\"31\" y=\"53\" width=\"4\" height=\"3.4\" fill=\"#5a3a22\"/><rect x=\"40\" y=\"53\" width=\"4\" height=\"3.4\" fill=\"#5a3a22\"/><rect x=\"49\" y=\"53\" width=\"4\" height=\"3.4\" fill=\"#5a3a22\"/><rect x=\"58\" y=\"53\" width=\"4\" height=\"3.4\" fill=\"#5a3a22\"/><rect x=\"8\" y=\"16\" width=\"17\" height=\"28\" rx=\"1\" fill=\"#c8402f\"/><rect x=\"6\" y=\"13.6\" width=\"21\" height=\"3.6\" rx=\"1\" fill=\"#2b2b33\"/><rect x=\"11.4\" y=\"20\" width=\"10\" height=\"9\" fill=\"#bfe0f2\"/><rect x=\"25\" y=\"27\" width=\"27\" height=\"15\" rx=\"2\" fill=\"#2c7a55\"/><rect x=\"44\" y=\"17\" width=\"6\" height=\"10\" fill=\"#2b2b33\"/><rect x=\"42.6\" y=\"14.6\" width=\"8.8\" height=\"3.4\" fill=\"#2b2b33\"/><path d=\"M33 27 v-4 a3 3 0 0 1 6 0 v4 Z\" fill=\"#e3b12f\"/><circle cx=\"46\" cy=\"9\" r=\"3.4\" fill=\"#ffffff\"/><circle cx=\"39\" cy=\"7\" r=\"4\" fill=\"#ffffff\"/><circle cx=\"31\" cy=\"6\" r=\"3\" fill=\"#ffffff\"/><rect x=\"8\" y=\"41\" width=\"46\" height=\"3.6\" fill=\"#2b2b33\"/><circle cx=\"17\" cy=\"46\" r=\"6.4\" fill=\"#2b2b33\"/><circle cx=\"17\" cy=\"46\" r=\"2.4\" fill=\"#c8402f\"/><circle cx=\"33\" cy=\"47.6\" r=\"4.6\" fill=\"#2b2b33\"/><circle cx=\"33\" cy=\"47.6\" r=\"1.8\" fill=\"#c8402f\"/><circle cx=\"45\" cy=\"47.6\" r=\"4.6\" fill=\"#2b2b33\"/><circle cx=\"45\" cy=\"47.6\" r=\"1.8\" fill=\"#c8402f\"/><path d=\"M52 42 L60 50 H50 Z\" fill=\"#8f2b20\"/></svg>"}', 352) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Tram', 'Tram', 'Vehicles', 'vehicle transport streetcar city public', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbeaf3\"/><rect x=\"0\" y=\"50\" width=\"64\" height=\"14\" fill=\"#aab4be\"/><path d=\"M0 53 H64 M0 57 H64\" stroke=\"#5b6877\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M0 7 H64\" stroke=\"#2b2b33\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M26 15 L32 7.4 L38 15\" stroke=\"#2b2b33\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"8\" y=\"15\" width=\"48\" height=\"34\" rx=\"5\" fill=\"#fff3dc\"/><path d=\"M8 34 H56 V44 Q56 49 51 49 H13 Q8 49 8 44 Z\" fill=\"#c8402f\"/><rect x=\"12\" y=\"20\" width=\"9.4\" height=\"10.6\" rx=\"1\" fill=\"#bfe0f2\"/><rect x=\"42.6\" y=\"20\" width=\"9.4\" height=\"10.6\" rx=\"1\" fill=\"#bfe0f2\"/><rect x=\"24\" y=\"20\" width=\"16\" height=\"26\" rx=\"1\" fill=\"#bfe0f2\"/><path d=\"M32 20 v26\" stroke=\"#fff3dc\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"16\" cy=\"50\" r=\"3\" fill=\"#2b2b33\"/><circle cx=\"48\" cy=\"50\" r=\"3\" fill=\"#2b2b33\"/></svg>"}', 353) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Plane', 'Plane', 'Vehicles', 'vehicle transport aeroplane airplane flight flying airport', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#bfdcf2\"/><g transform=\"rotate(-18 32 32)\"><path d=\"M4 30 Q4 27 9 27 H50 Q59 28 60 33 Q58 37 50 37 H12 Q6 37 4 30 Z\" fill=\"#ffffff\"/><path d=\"M4 28 L2 15 H8 L16 27 Z\" fill=\"#3b6fb6\"/><path d=\"M26 34 L16 52 H23 L40 34 Z\" fill=\"#3b6fb6\"/><path d=\"M29 27 L23 15 H28 L38 27 Z\" fill=\"#27497c\"/><circle cx=\"20\" cy=\"30.6\" r=\"1.2\" fill=\"#3b6fb6\"/><circle cx=\"25\" cy=\"30.6\" r=\"1.2\" fill=\"#3b6fb6\"/><circle cx=\"30\" cy=\"30.6\" r=\"1.2\" fill=\"#3b6fb6\"/><circle cx=\"35\" cy=\"30.6\" r=\"1.2\" fill=\"#3b6fb6\"/><circle cx=\"40\" cy=\"30.6\" r=\"1.2\" fill=\"#3b6fb6\"/><circle cx=\"45\" cy=\"30.6\" r=\"1.2\" fill=\"#3b6fb6\"/><path d=\"M52 29 Q56 29.6 58 32 H51 Z\" fill=\"#bfe0f2\"/></g><circle cx=\"12\" cy=\"52\" r=\"4\" fill=\"#ffffff\"/><circle cx=\"17\" cy=\"50\" r=\"5\" fill=\"#ffffff\"/><circle cx=\"23\" cy=\"53\" r=\"3.6\" fill=\"#ffffff\"/></svg>"}', 354) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Helicopter', 'Helicopter', 'Vehicles', 'vehicle transport chopper flying rescue', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#bfdcf2\"/><path d=\"M10 14 H58\" stroke=\"#2b2b33\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M34 14 V21\" stroke=\"#2b2b33\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 33 Q21 20 35 20 Q52 20 53 35 Q53 43 43 43 H31 Q24 43 20 37 L5 31 V26 Z\" fill=\"#c8402f\"/><path d=\"M37 23.6 Q49 24 49.6 34 H37 Z\" fill=\"#bfe0f2\"/><path d=\"M6 22 V35\" stroke=\"#2b2b33\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M31 43 V49 M44 43 V49 M24 49.6 H51\" stroke=\"#2b2b33\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 355) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Rocket', 'Rocket', 'Vehicles', 'vehicle transport space launch spaceship', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#2b3763\"/><circle cx=\"10\" cy=\"12\" r=\"1\" fill=\"#ffffff\"/><circle cx=\"52\" cy=\"9\" r=\"1\" fill=\"#ffffff\"/><circle cx=\"56\" cy=\"30\" r=\"1\" fill=\"#ffffff\"/><circle cx=\"8\" cy=\"36\" r=\"1\" fill=\"#ffffff\"/><circle cx=\"14\" cy=\"54\" r=\"1\" fill=\"#ffffff\"/><g transform=\"rotate(32 32 32)\"><path d=\"M24 44 L16 54 V40 L24 32 Z M40 44 L48 54 V40 L40 32 Z\" fill=\"#c8402f\"/><path d=\"M32 3 Q42 14 41 32 L40 46 H24 L23 32 Q22 14 32 3 Z\" fill=\"#ffffff\"/><path d=\"M32 3 Q37.6 9 39.6 17 H24.4 Q26.4 9 32 3 Z\" fill=\"#c8402f\"/><circle cx=\"32\" cy=\"27\" r=\"5\" fill=\"#3b6fb6\"/><circle cx=\"32\" cy=\"27\" r=\"3\" fill=\"#bfe0f2\"/><path d=\"M26 46 H38 Q38 56 32 63 Q26 56 26 46 Z\" fill=\"#f6a12b\"/><path d=\"M29 46 H35 Q35 52 32 56 Q29 52 29 46 Z\" fill=\"#ffe27a\"/></g></svg>"}', 356) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('HotAirBalloon', 'Hot air balloon', 'Vehicles', 'vehicle transport balloon flying sky', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#cfe6f5\"/><path d=\"M32 5 Q51 5 51 23 Q51 35 37 46 H27 Q13 35 13 23 Q13 5 32 5 Z\" fill=\"#c8402f\"/><path d=\"M32 5 Q41 8 41 24 Q41 36 35 46 H29 Q23 36 23 24 Q23 8 32 5 Z\" fill=\"#f0b93a\"/><path d=\"M32 5 Q35.6 12 35.6 25 Q35.6 37 33 46 H31 Q28.4 37 28.4 25 Q28.4 12 32 5 Z\" fill=\"#2f8f9b\"/><path d=\"M28 46 L28.6 51 M36 46 L35.4 51\" stroke=\"#5a3a22\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"27\" y=\"50.6\" width=\"10\" height=\"8\" rx=\"1.4\" fill=\"#a8703a\"/><path d=\"M27 54 h10\" stroke=\"#5a3a22\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 357) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Ship', 'Ship', 'Vehicles', 'vehicle transport ferry cruise boat sea', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbeaf3\"/><rect x=\"0\" y=\"46\" width=\"64\" height=\"18\" fill=\"#3f86bf\"/><path d=\"M5 36 H59 L52 52 H13 Z\" fill=\"#27497c\"/><path d=\"M5 36 H59 L57.8 39 H6.8 Z\" fill=\"#c8402f\"/><rect x=\"15\" y=\"27\" width=\"33\" height=\"9\" fill=\"#ffffff\"/><rect x=\"20\" y=\"19\" width=\"23\" height=\"8\" fill=\"#ffffff\"/><circle cx=\"19\" cy=\"31.6\" r=\"1.5\" fill=\"#3b6fb6\"/><circle cx=\"25\" cy=\"31.6\" r=\"1.5\" fill=\"#3b6fb6\"/><circle cx=\"31\" cy=\"31.6\" r=\"1.5\" fill=\"#3b6fb6\"/><circle cx=\"37\" cy=\"31.6\" r=\"1.5\" fill=\"#3b6fb6\"/><circle cx=\"43\" cy=\"31.6\" r=\"1.5\" fill=\"#3b6fb6\"/><rect x=\"23\" y=\"21.4\" width=\"4\" height=\"3.4\" fill=\"#bfe0f2\"/><rect x=\"29\" y=\"21.4\" width=\"4\" height=\"3.4\" fill=\"#bfe0f2\"/><rect x=\"35\" y=\"21.4\" width=\"4\" height=\"3.4\" fill=\"#bfe0f2\"/><rect x=\"27\" y=\"9\" width=\"7\" height=\"10\" fill=\"#c8402f\"/><rect x=\"27\" y=\"9\" width=\"7\" height=\"3\" fill=\"#2b2b33\"/><path d=\"M0 54 q4 -3 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0\" stroke=\"#ffffff\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 358) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('SailingBoat', 'Sailing boat', 'Vehicles', 'vehicle transport yacht sail sea wind', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbeaf3\"/><rect x=\"0\" y=\"46\" width=\"64\" height=\"18\" fill=\"#6fb3df\"/><path d=\"M31 46 V7\" stroke=\"#5a3a22\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M33 9 Q49 24 50 41 H33 Z\" fill=\"#ffffff\"/><path d=\"M28.6 14 Q17 28 16 41 H28.6 Z\" fill=\"#e8832f\"/><path d=\"M9 44 H55 Q52 54 45 54 H19 Q12 54 9 44 Z\" fill=\"#c8402f\"/><path d=\"M2 57 q4 -3 8 0 t8 0 t8 0 t8 0 t8 0 t8 0 t8 0\" stroke=\"#ffffff\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 359) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Speedboat', 'Speedboat', 'Vehicles', 'vehicle transport motorboat boat sea fast', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbeaf3\"/><rect x=\"0\" y=\"43\" width=\"64\" height=\"21\" fill=\"#6fb3df\"/><path d=\"M4 36 H40 Q54 36 61 30 Q57 47 44 48 H10 Q5 46 4 36 Z\" fill=\"#ffffff\"/><path d=\"M4.4 40 H52 Q49 46 44 48 H10 Q5.6 46 4.4 40 Z\" fill=\"#c8402f\"/><path d=\"M24 36 L29 26 H32 L40 36 Z\" fill=\"#bfe0f2\"/><rect x=\"6\" y=\"29\" width=\"9\" height=\"7\" rx=\"1.6\" fill=\"#2b2b33\"/><path d=\"M2 52 q5 -4 10 0 t10 0 t10 0 t10 0 t10 0 t10 0\" stroke=\"#ffffff\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"4\" cy=\"46\" r=\"3\" fill=\"#ffffff\"/></svg>"}', 360) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Submarine', 'Submarine', 'Vehicles', 'vehicle transport underwater sea navy', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#5aa5d3\"/><path d=\"M9 36 Q9 25 26 25 H42 Q57 25 57 36 Q57 47 42 47 H26 Q9 47 9 36 Z\" fill=\"#f0b93a\"/><rect x=\"26\" y=\"16\" width=\"14\" height=\"10\" rx=\"2\" fill=\"#f0b93a\"/><path d=\"M33 16 V8 H39\" stroke=\"#b98a1c\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"22\" cy=\"35.6\" r=\"4\" fill=\"#b98a1c\"/><circle cx=\"22\" cy=\"35.6\" r=\"2.6\" fill=\"#bfe0f2\"/><circle cx=\"33\" cy=\"35.6\" r=\"4\" fill=\"#b98a1c\"/><circle cx=\"33\" cy=\"35.6\" r=\"2.6\" fill=\"#bfe0f2\"/><circle cx=\"44\" cy=\"35.6\" r=\"4\" fill=\"#b98a1c\"/><circle cx=\"44\" cy=\"35.6\" r=\"2.6\" fill=\"#bfe0f2\"/><path d=\"M9 36 L3 28 V44 Z\" fill=\"#b98a1c\"/><circle cx=\"51\" cy=\"15\" r=\"1.6\" fill=\"#cfe9f7\"/><circle cx=\"55\" cy=\"9\" r=\"2.2\" fill=\"#cfe9f7\"/><circle cx=\"48\" cy=\"7\" r=\"1.2\" fill=\"#cfe9f7\"/><rect x=\"0\" y=\"56\" width=\"64\" height=\"8\" fill=\"#3f86b3\"/></svg>"}', 361) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('GoodsWagon', 'Goods wagon', 'Vehicles', 'vehicle transport train railway freight cargo', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbeaf3\"/><rect x=\"0\" y=\"50\" width=\"64\" height=\"14\" fill=\"#b9ae97\"/><path d=\"M0 52 H64\" stroke=\"#5b6877\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"4\" y=\"53\" width=\"4\" height=\"3.4\" fill=\"#5a3a22\"/><rect x=\"13\" y=\"53\" width=\"4\" height=\"3.4\" fill=\"#5a3a22\"/><rect x=\"22\" y=\"53\" width=\"4\" height=\"3.4\" fill=\"#5a3a22\"/><rect x=\"31\" y=\"53\" width=\"4\" height=\"3.4\" fill=\"#5a3a22\"/><rect x=\"40\" y=\"53\" width=\"4\" height=\"3.4\" fill=\"#5a3a22\"/><rect x=\"49\" y=\"53\" width=\"4\" height=\"3.4\" fill=\"#5a3a22\"/><rect x=\"58\" y=\"53\" width=\"4\" height=\"3.4\" fill=\"#5a3a22\"/><rect x=\"7\" y=\"24\" width=\"50\" height=\"19\" fill=\"#8a4b32\"/><path d=\"M14 24 v19 M21 24 v19 M43 24 v19 M50 24 v19\" stroke=\"#5a3a22\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"26\" y=\"24\" width=\"12\" height=\"19\" fill=\"#a8613f\"/><path d=\"M26 24 l12 19\" stroke=\"#5a3a22\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M9 24 Q32 14 55 24 Z\" fill=\"#5b6877\"/><rect x=\"5\" y=\"43\" width=\"54\" height=\"3\" fill=\"#2b2b33\"/><path d=\"M1 45 h5 M58 45 h5\" stroke=\"#2b2b33\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"14\" cy=\"48.4\" r=\"3.6\" fill=\"#2b2b33\"/><circle cx=\"14\" cy=\"48.4\" r=\"1.3\" fill=\"#d3dae2\"/><circle cx=\"23\" cy=\"48.4\" r=\"3.6\" fill=\"#2b2b33\"/><circle cx=\"23\" cy=\"48.4\" r=\"1.3\" fill=\"#d3dae2\"/><circle cx=\"41\" cy=\"48.4\" r=\"3.6\" fill=\"#2b2b33\"/><circle cx=\"41\" cy=\"48.4\" r=\"1.3\" fill=\"#d3dae2\"/><circle cx=\"50\" cy=\"48.4\" r=\"3.6\" fill=\"#2b2b33\"/><circle cx=\"50\" cy=\"48.4\" r=\"1.3\" fill=\"#d3dae2\"/></svg>"}', 362) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Phone', 'Phone', 'Objects', 'object thing mobile smartphone telephone cell call', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><rect x=\"20\" y=\"8\" width=\"24\" height=\"48\" rx=\"5\" fill=\"#2b2b33\"/><rect x=\"22.4\" y=\"13\" width=\"19.2\" height=\"36\" rx=\"1\" fill=\"#bfe0f2\"/><rect x=\"25\" y=\"17\" width=\"4\" height=\"4\" rx=\"1\" fill=\"#3b6fb6\"/><rect x=\"30\" y=\"17\" width=\"4\" height=\"4\" rx=\"1\" fill=\"#3b6fb6\"/><rect x=\"35\" y=\"17\" width=\"4\" height=\"4\" rx=\"1\" fill=\"#3b6fb6\"/><rect x=\"25\" y=\"23\" width=\"4\" height=\"4\" rx=\"1\" fill=\"#3b6fb6\"/><rect x=\"30\" y=\"23\" width=\"4\" height=\"4\" rx=\"1\" fill=\"#3b6fb6\"/><rect x=\"35\" y=\"23\" width=\"4\" height=\"4\" rx=\"1\" fill=\"#3b6fb6\"/><rect x=\"25\" y=\"29\" width=\"4\" height=\"4\" rx=\"1\" fill=\"#3b6fb6\"/><rect x=\"30\" y=\"29\" width=\"4\" height=\"4\" rx=\"1\" fill=\"#3b6fb6\"/><rect x=\"35\" y=\"29\" width=\"4\" height=\"4\" rx=\"1\" fill=\"#3b6fb6\"/><rect x=\"25\" y=\"41\" width=\"14\" height=\"5\" rx=\"2\" fill=\"#3b9b6f\"/><circle cx=\"32\" cy=\"52.4\" r=\"1.6\" fill=\"#d3dae2\"/></svg>"}', 363) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Telephone', 'Telephone', 'Objects', 'object thing phone landline call desk office', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><ellipse cx=\"32\" cy=\"54\" rx=\"18\" ry=\"2.6\" fill=\"#00000026\"/><path d=\"M14 50 Q14 34 24 30 H40 Q50 34 50 50 Q50 53 47 53 H17 Q14 53 14 50 Z\" fill=\"#c8402f\"/><path d=\"M9 25 Q9 14 32 14 Q55 14 55 25 Q55 30 50 30 H45 Q42 30 42 26 Q42 23 32 23 Q22 23 22 26 Q22 30 19 30 H14 Q9 30 9 25 Z\" fill=\"#8f2b20\"/><circle cx=\"32\" cy=\"41\" r=\"8.6\" fill=\"#fff3dc\"/><circle cx=\"32\" cy=\"41\" r=\"3\" fill=\"#c8402f\"/><circle cx=\"38\" cy=\"41\" r=\"1\" fill=\"#2b2b33\"/><circle cx=\"36.24\" cy=\"45.24\" r=\"1\" fill=\"#2b2b33\"/><circle cx=\"32\" cy=\"47\" r=\"1\" fill=\"#2b2b33\"/><circle cx=\"27.76\" cy=\"45.24\" r=\"1\" fill=\"#2b2b33\"/><circle cx=\"26\" cy=\"41\" r=\"1\" fill=\"#2b2b33\"/><circle cx=\"27.76\" cy=\"36.76\" r=\"1\" fill=\"#2b2b33\"/><circle cx=\"32\" cy=\"35\" r=\"1\" fill=\"#2b2b33\"/><circle cx=\"36.24\" cy=\"36.76\" r=\"1\" fill=\"#2b2b33\"/></svg>"}', 364) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Laptop', 'Laptop', 'Objects', 'object thing computer notebook office work', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><rect x=\"13\" y=\"14\" width=\"38\" height=\"27\" rx=\"3\" fill=\"#2b2b33\"/><rect x=\"16\" y=\"17\" width=\"32\" height=\"21\" fill=\"#bfe0f2\"/><path d=\"M20 23 h14 M20 27.6 h20 M20 32.2 h10\" stroke=\"#3b6fb6\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M7 43 H57 L54 49 Q53.6 50 52 50 H12 Q10.4 50 10 49 Z\" fill=\"#d3dae2\"/><rect x=\"26\" y=\"43\" width=\"12\" height=\"2.4\" rx=\"1\" fill=\"#8996a5\"/></svg>"}', 365) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Computer', 'Computer', 'Objects', 'object thing desktop pc screen office work', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><rect x=\"9\" y=\"11\" width=\"46\" height=\"31\" rx=\"3\" fill=\"#2b2b33\"/><rect x=\"12\" y=\"14\" width=\"40\" height=\"25\" fill=\"#4f9fd6\"/><path d=\"M12 39 V31 L23 22 L32 30 L40 24 L52 34 V39 Z\" fill=\"#5aa84f\"/><circle cx=\"43\" cy=\"19\" r=\"2.8\" fill=\"#ffe9a8\"/><rect x=\"28\" y=\"42\" width=\"8\" height=\"6\" fill=\"#8996a5\"/><rect x=\"19\" y=\"48\" width=\"26\" height=\"4\" rx=\"2\" fill=\"#d3dae2\"/></svg>"}', 366) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Tablet', 'Tablet', 'Objects', 'object thing screen computer touch', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><g transform=\"rotate(-9 32 32)\"><rect x=\"14\" y=\"9\" width=\"36\" height=\"46\" rx=\"4\" fill=\"#2b2b33\"/><rect x=\"17\" y=\"13\" width=\"30\" height=\"37\" fill=\"#fdfdfb\"/><rect x=\"20\" y=\"16\" width=\"24\" height=\"11\" rx=\"1\" fill=\"#e8832f\"/><path d=\"M20 32 h24 M20 37 h24 M20 42 h15\" stroke=\"#8996a5\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"52.4\" r=\"1.3\" fill=\"#d3dae2\"/></g></svg>"}', 367) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Printer', 'Printer', 'Objects', 'object thing print paper office', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><rect x=\"19\" y=\"9\" width=\"26\" height=\"16\" fill=\"#fdfdfb\" stroke=\"#8996a5\" stroke-width=\"1.2\"/><path d=\"M23 14 h18 M23 18 h12\" stroke=\"#8996a5\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"9\" y=\"23\" width=\"46\" height=\"21\" rx=\"3\" fill=\"#5b6877\"/><rect x=\"9\" y=\"32\" width=\"46\" height=\"3\" fill=\"#2b2b33\"/><circle cx=\"48\" cy=\"28\" r=\"1.7\" fill=\"#5fe08f\"/><rect x=\"17\" y=\"38\" width=\"30\" height=\"17\" fill=\"#fdfdfb\" stroke=\"#8996a5\" stroke-width=\"1.2\"/><path d=\"M21 44 h22 M21 48.6 h15\" stroke=\"#3b6fb6\" stroke-width=\"1.7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 368) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Keyboard', 'Keyboard', 'Objects', 'object thing typing computer keys', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><rect x=\"6\" y=\"21\" width=\"52\" height=\"24\" rx=\"3\" fill=\"#d3dae2\"/><rect x=\"9.4\" y=\"24.4\" width=\"4.4\" height=\"4\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"15.2\" y=\"24.4\" width=\"4.4\" height=\"4\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"21\" y=\"24.4\" width=\"4.4\" height=\"4\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"26.8\" y=\"24.4\" width=\"4.4\" height=\"4\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"32.6\" y=\"24.4\" width=\"4.4\" height=\"4\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"38.4\" y=\"24.4\" width=\"4.4\" height=\"4\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"44.2\" y=\"24.4\" width=\"4.4\" height=\"4\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"50\" y=\"24.4\" width=\"4.4\" height=\"4\" rx=\"1\" fill=\"#c8402f\"/><rect x=\"9.4\" y=\"30\" width=\"4.4\" height=\"4\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"15.2\" y=\"30\" width=\"4.4\" height=\"4\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"21\" y=\"30\" width=\"4.4\" height=\"4\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"26.8\" y=\"30\" width=\"4.4\" height=\"4\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"32.6\" y=\"30\" width=\"4.4\" height=\"4\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"38.4\" y=\"30\" width=\"4.4\" height=\"4\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"44.2\" y=\"30\" width=\"4.4\" height=\"4\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"50\" y=\"30\" width=\"4.4\" height=\"4\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"9.4\" y=\"35.6\" width=\"7\" height=\"4.6\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"18\" y=\"35.6\" width=\"27\" height=\"4.6\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"46.6\" y=\"35.6\" width=\"7.6\" height=\"4.6\" rx=\"1\" fill=\"#3b6fb6\"/></svg>"}', 369) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Server', 'Server', 'Objects', 'object thing computer network data hosting', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><rect x=\"13\" y=\"10\" width=\"38\" height=\"12.6\" rx=\"2\" fill=\"#2b2b33\"/><circle cx=\"19\" cy=\"16.3\" r=\"2\" fill=\"#5fe08f\"/><circle cx=\"25\" cy=\"16.3\" r=\"2\" fill=\"#3b6fb6\"/><path d=\"M31 14.4 h15 M31 18.2 h15\" stroke=\"#8996a5\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"13\" y=\"24\" width=\"38\" height=\"12.6\" rx=\"2\" fill=\"#2b2b33\"/><circle cx=\"19\" cy=\"30.3\" r=\"2\" fill=\"#f0b93a\"/><circle cx=\"25\" cy=\"30.3\" r=\"2\" fill=\"#3b6fb6\"/><path d=\"M31 28.4 h15 M31 32.2 h15\" stroke=\"#8996a5\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"13\" y=\"38\" width=\"38\" height=\"12.6\" rx=\"2\" fill=\"#2b2b33\"/><circle cx=\"19\" cy=\"44.3\" r=\"2\" fill=\"#5fe08f\"/><circle cx=\"25\" cy=\"44.3\" r=\"2\" fill=\"#3b6fb6\"/><path d=\"M31 42.4 h15 M31 46.2 h15\" stroke=\"#8996a5\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"32\" cy=\"53\" rx=\"20\" ry=\"2.6\" fill=\"#00000026\"/></svg>"}', 370) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Camera', 'Camera', 'Objects', 'object thing photo photography picture', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><path d=\"M22 18 L25 12 H39 L42 18 Z\" fill=\"#2b2b33\"/><rect x=\"8\" y=\"17\" width=\"48\" height=\"33\" rx=\"4\" fill=\"#5b6877\"/><rect x=\"8\" y=\"25\" width=\"48\" height=\"15\" fill=\"#2b2b33\"/><circle cx=\"32\" cy=\"33\" r=\"12\" fill=\"#d3dae2\"/><circle cx=\"32\" cy=\"33\" r=\"9\" fill=\"#27497c\"/><circle cx=\"32\" cy=\"33\" r=\"5\" fill=\"#4f9fd6\"/><circle cx=\"29\" cy=\"30\" r=\"2\" fill=\"#ffffff\"/><circle cx=\"49\" cy=\"21.4\" r=\"2\" fill=\"#c8402f\"/></svg>"}', 371) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Television', 'Television', 'Objects', 'object thing tv screen watch film', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><rect x=\"8\" y=\"14\" width=\"48\" height=\"33\" rx=\"3\" fill=\"#2b2b33\"/><rect x=\"11\" y=\"17\" width=\"42\" height=\"27\" fill=\"#7cc0e8\"/><path d=\"M11 44 V36 Q21 28 31 36 T53 33 V44 Z\" fill=\"#5aa84f\"/><circle cx=\"42\" cy=\"24\" r=\"3.6\" fill=\"#ffe9a8\"/><path d=\"M22 47 L19 54 M42 47 L45 54\" stroke=\"#2b2b33\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M26 6.6 L32 14 L39 5.6\" stroke=\"#2b2b33\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 372) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Headphones', 'Headphones', 'Objects', 'object thing music audio listen sound', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><path d=\"M14 38 V31 Q14 12 32 12 Q50 12 50 31 V38\" stroke=\"#2b2b33\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"9\" y=\"33\" width=\"12\" height=\"19\" rx=\"5\" fill=\"#c8402f\"/><rect x=\"43\" y=\"33\" width=\"12\" height=\"19\" rx=\"5\" fill=\"#c8402f\"/><rect x=\"17\" y=\"34\" width=\"5\" height=\"17\" rx=\"2.4\" fill=\"#2b2b33\"/><rect x=\"42\" y=\"34\" width=\"5\" height=\"17\" rx=\"2.4\" fill=\"#2b2b33\"/></svg>"}', 373) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Clock', 'Clock', 'Objects', 'object thing time wall hours', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><circle cx=\"32\" cy=\"32\" r=\"23\" fill=\"#3b6fb6\"/><circle cx=\"32\" cy=\"32\" r=\"19\" fill=\"#ffffff\"/><circle cx=\"47.6\" cy=\"32\" r=\"1.7\" fill=\"#2b2b33\"/><circle cx=\"45.51\" cy=\"39.8\" r=\"0.9\" fill=\"#2b2b33\"/><circle cx=\"39.8\" cy=\"45.51\" r=\"0.9\" fill=\"#2b2b33\"/><circle cx=\"32\" cy=\"47.6\" r=\"1.7\" fill=\"#2b2b33\"/><circle cx=\"24.2\" cy=\"45.51\" r=\"0.9\" fill=\"#2b2b33\"/><circle cx=\"18.49\" cy=\"39.8\" r=\"0.9\" fill=\"#2b2b33\"/><circle cx=\"16.4\" cy=\"32\" r=\"1.7\" fill=\"#2b2b33\"/><circle cx=\"18.49\" cy=\"24.2\" r=\"0.9\" fill=\"#2b2b33\"/><circle cx=\"24.2\" cy=\"18.49\" r=\"0.9\" fill=\"#2b2b33\"/><circle cx=\"32\" cy=\"16.4\" r=\"1.7\" fill=\"#2b2b33\"/><circle cx=\"39.8\" cy=\"18.49\" r=\"0.9\" fill=\"#2b2b33\"/><circle cx=\"45.51\" cy=\"24.2\" r=\"0.9\" fill=\"#2b2b33\"/><path d=\"M32 32 V21\" stroke=\"#2b2b33\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 32 L40 36.4\" stroke=\"#c8402f\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"32\" r=\"2\" fill=\"#2b2b33\"/></svg>"}', 374) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('AlarmClock', 'Alarm clock', 'Objects', 'object thing time morning wake', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><path d=\"M19 50 L15 55 M45 50 L49 55\" stroke=\"#2b2b33\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M10 21 Q9 12 18 11 L24 16 L14 26 Z M54 21 Q55 12 46 11 L40 16 L50 26 Z\" fill=\"#e3b12f\"/><circle cx=\"32\" cy=\"35\" r=\"19\" fill=\"#c8402f\"/><circle cx=\"32\" cy=\"35\" r=\"14.6\" fill=\"#fff3dc\"/><path d=\"M32 35 V25.6 M32 35 L38 35\" stroke=\"#2b2b33\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 12 V16\" stroke=\"#2b2b33\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"28\" y=\"9\" width=\"8\" height=\"3.4\" rx=\"1.4\" fill=\"#2b2b33\"/></svg>"}', 375) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Watch', 'Watch', 'Objects', 'object thing time wrist', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><path d=\"M24 6 H40 L42 20 H22 Z M22 44 H42 L40 58 H24 Z\" fill=\"#5a3a22\"/><circle cx=\"32\" cy=\"32\" r=\"15.6\" fill=\"#e3b12f\"/><circle cx=\"32\" cy=\"32\" r=\"12\" fill=\"#ffffff\"/><path d=\"M32 32 V24 M32 32 L37 34\" stroke=\"#2b2b33\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"47\" y=\"30\" width=\"4\" height=\"4\" rx=\"1\" fill=\"#b98a1c\"/><circle cx=\"32\" cy=\"12\" r=\"1\" fill=\"#fff3dc\"/><circle cx=\"32\" cy=\"52\" r=\"1\" fill=\"#fff3dc\"/></svg>"}', 376) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Key', 'Key', 'Objects', 'object thing lock door house open access', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><g transform=\"rotate(-42 32 32)\"><circle cx=\"15.5\" cy=\"32\" r=\"10\" fill=\"#e3b12f\"/><circle cx=\"15.5\" cy=\"32\" r=\"4.6\" fill=\"#f8e3d6\"/><rect x=\"24\" y=\"29.4\" width=\"33\" height=\"5.2\" rx=\"1\" fill=\"#e3b12f\"/><rect x=\"44\" y=\"33\" width=\"4.4\" height=\"8\" fill=\"#e3b12f\"/><rect x=\"51\" y=\"33\" width=\"4.4\" height=\"6\" fill=\"#e3b12f\"/></g></svg>"}', 377) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Lock', 'Lock', 'Objects', 'object thing padlock secure safe security private', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><path d=\"M21 30 V21 Q21 10 32 10 Q43 10 43 21 V30\" stroke=\"#8996a5\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"28\" width=\"36\" height=\"27\" rx=\"4\" fill=\"#e3b12f\"/><circle cx=\"32\" cy=\"39\" r=\"4\" fill=\"#2b2b33\"/><path d=\"M30 40 h4 l1.6 8 h-7.2 Z\" fill=\"#2b2b33\"/></svg>"}', 378) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Toolbox', 'Toolbox', 'Objects', 'object thing tools repair kit', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><path d=\"M24 24 V16 Q24 14 26 14 H38 Q40 14 40 16 V24\" stroke=\"#2b2b33\" stroke-width=\"3.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"8\" y=\"24\" width=\"48\" height=\"27\" rx=\"3\" fill=\"#c8402f\"/><rect x=\"8\" y=\"33\" width=\"48\" height=\"3.6\" fill=\"#8f2b20\"/><rect x=\"27\" y=\"31\" width=\"10\" height=\"8\" rx=\"1.4\" fill=\"#d3dae2\"/><rect x=\"8\" y=\"24\" width=\"48\" height=\"3\" fill=\"#e0604f\"/></svg>"}', 379) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Spanner', 'Spanner', 'Objects', 'object thing wrench tool repair fix', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><g transform=\"rotate(45 32 32)\"><path d=\"M28 20 V46 a4 4 0 0 0 8 0 V20 Z\" fill=\"#8996a5\"/><path d=\"M22 6.6 A11.4 11.4 0 0 0 27 23 H37 A11.4 11.4 0 0 0 42 6.6 V15 L37.4 18 H26.6 L22 15 Z\" fill=\"#8996a5\"/><circle cx=\"32\" cy=\"46\" r=\"1.8\" fill=\"#dff0db\"/></g></svg>"}', 380) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Hammer', 'Hammer', 'Objects', 'object thing tool repair build nail', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><g transform=\"rotate(40 32 32)\"><rect x=\"29\" y=\"20\" width=\"6\" height=\"38\" rx=\"2.6\" fill=\"#a8703a\"/><path d=\"M17 10 H40 Q47 10 50 18 Q43 17 40 20 H17 Z\" fill=\"#5b6877\"/><rect x=\"14\" y=\"8.4\" width=\"6\" height=\"13.2\" rx=\"1\" fill=\"#2b2b33\"/></g></svg>"}', 381) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Screwdriver', 'Screwdriver', 'Objects', 'object thing tool repair fix', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><g transform=\"rotate(45 32 32)\"><rect x=\"26.6\" y=\"4\" width=\"10.8\" height=\"24\" rx=\"4\" fill=\"#c8402f\"/><path d=\"M30 8 V24 M34 8 V24\" stroke=\"#8f2b20\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"30.4\" y=\"28\" width=\"3.2\" height=\"24\" fill=\"#8996a5\"/><path d=\"M29 50 H35 L33.6 59 H30.4 Z\" fill=\"#5b6877\"/></g></svg>"}', 382) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Drill', 'Drill', 'Objects', 'object thing tool power build', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><path d=\"M14 17 H40 Q44 17 44 21 V29 Q44 33 40 33 H30 L32.6 47 H21 L18 33 H14 Q10 33 10 29 V21 Q10 17 14 17 Z\" fill=\"#f0b93a\"/><rect x=\"19\" y=\"47\" width=\"16\" height=\"8\" rx=\"2\" fill=\"#2b2b33\"/><rect x=\"44\" y=\"20.6\" width=\"5\" height=\"9\" fill=\"#5b6877\"/><path d=\"M49 25 H59\" stroke=\"#8996a5\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M15 22 h9 M15 26 h9\" stroke=\"#b98a1c\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"30\" y=\"34\" width=\"4\" height=\"5\" rx=\"1\" fill=\"#2b2b33\"/></svg>"}', 383) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Saw', 'Saw', 'Objects', 'object thing tool wood cut carpenter', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><g transform=\"rotate(-24 32 32)\"><path d=\"M20 24 H60 L57 37 H20 Z\" fill=\"#d3dae2\"/><path d=\"M21 37 l2.6 4 l2.6 -4 l2.6 4 l2.6 -4 l2.6 4 l2.6 -4 l2.6 4 l2.6 -4 l2.6 4 l2.6 -4 l2.6 4 l2.6 -4 l2.6 4 l2 -4 Z\" fill=\"#8996a5\"/><path d=\"M4 24 Q4 19 10 19 H19 Q23 19 23 24 V37 Q23 43 17 43 H11 Q4 43 4 36 Z M10 26 V35 Q10 37 12 37 H15 Q17 37 17 35 V26 Z\" fill=\"#a8703a\" fill-rule=\"evenodd\"/></g></svg>"}', 384) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Gear', 'Gear', 'Objects', 'object thing cog settings machine engineering', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><rect x=\"27\" y=\"8\" width=\"10\" height=\"48\" rx=\"2\" fill=\"#5b6877\" transform=\"rotate(0 32 32)\"/><rect x=\"27\" y=\"8\" width=\"10\" height=\"48\" rx=\"2\" fill=\"#5b6877\" transform=\"rotate(45 32 32)\"/><rect x=\"27\" y=\"8\" width=\"10\" height=\"48\" rx=\"2\" fill=\"#5b6877\" transform=\"rotate(90 32 32)\"/><rect x=\"27\" y=\"8\" width=\"10\" height=\"48\" rx=\"2\" fill=\"#5b6877\" transform=\"rotate(135 32 32)\"/><circle cx=\"32\" cy=\"32\" r=\"18\" fill=\"#5b6877\"/><circle cx=\"32\" cy=\"32\" r=\"8\" fill=\"#f8e3d6\"/><circle cx=\"32\" cy=\"32\" r=\"12.6\" fill=\"none\" stroke=\"#8996a5\" stroke-width=\"2\"/></svg>"}', 385) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('LightBulb', 'Light bulb', 'Objects', 'object thing idea lamp electric bright', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><path d=\"M32 7 Q50 7 50 25 Q50 34 42 41 Q40 43 40 46 H24 Q24 43 22 41 Q14 34 14 25 Q14 7 32 7 Z\" fill=\"#ffdb5e\"/><path d=\"M26 27 L29 33 L32 27 L35 33 L38 27 M29 33 V45 M35 33 V45\" stroke=\"#b98a1c\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"24\" y=\"46\" width=\"16\" height=\"3.6\" rx=\"1\" fill=\"#8996a5\"/><rect x=\"25\" y=\"50\" width=\"14\" height=\"3.4\" rx=\"1\" fill=\"#5b6877\"/><path d=\"M28 53.6 H36 L34 57 H30 Z\" fill=\"#2b2b33\"/><path d=\"M20 21 Q22 13 29 12\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.4\"/></svg>"}', 386) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Lamp', 'Lamp', 'Objects', 'object thing light desk table', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><path d=\"M20 10 H44 L52 30 H12 Z\" fill=\"#e8832f\"/><path d=\"M12 30 H52 L56 40 H8 Z\" fill=\"#ffe9a8\" fill-opacity=\".55\"/><rect x=\"30\" y=\"30\" width=\"4\" height=\"20\" fill=\"#5a3a22\"/><ellipse cx=\"32\" cy=\"52\" rx=\"12\" ry=\"3.4\" fill=\"#5a3a22\"/><path d=\"M42 30 V37\" stroke=\"#2b2b33\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"42\" cy=\"38\" r=\"1.4\" fill=\"#e3b12f\"/></svg>"}', 387) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Battery', 'Battery', 'Objects', 'object thing power charge energy electric', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><rect x=\"25\" y=\"7\" width=\"14\" height=\"6\" rx=\"1.6\" fill=\"#8996a5\"/><rect x=\"17\" y=\"12\" width=\"30\" height=\"44\" rx=\"4\" fill=\"#2b2b33\"/><rect x=\"20\" y=\"15\" width=\"24\" height=\"11\" rx=\"1\" fill=\"#55606e\"/><rect x=\"20\" y=\"27.4\" width=\"24\" height=\"25.4\" rx=\"1\" fill=\"#3b9b6f\"/><path d=\"M34 29 L25 41 H31 L29.6 51 L39 38.6 H33 Z\" fill=\"#ffe9a8\"/></svg>"}', 388) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Plug', 'Plug', 'Objects', 'object thing electric power socket cable', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><rect x=\"23\" y=\"6\" width=\"5\" height=\"14\" rx=\"1.4\" fill=\"#8996a5\"/><rect x=\"36\" y=\"6\" width=\"5\" height=\"14\" rx=\"1.4\" fill=\"#8996a5\"/><path d=\"M15 19 H49 V31 Q49 43 36 43 H28 Q15 43 15 31 Z\" fill=\"#2b2b33\"/><rect x=\"28\" y=\"43\" width=\"8\" height=\"6\" fill=\"#5b6877\"/><path d=\"M32 49 Q32 57 40 57 H56\" stroke=\"#2b2b33\" stroke-width=\"3.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M34 23 L27 32 H31.6 L30 39 L37 30 H32.4 Z\" fill=\"#f0b93a\"/></svg>"}', 389) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Box', 'Box', 'Objects', 'object thing parcel package delivery cardboard', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><path d=\"M9 22 L32 13 L55 22 L32 31 Z\" fill=\"#e0b277\"/><path d=\"M9 22 L32 31 V56 L9 46 Z\" fill=\"#c8935a\"/><path d=\"M55 22 L32 31 V56 L55 46 Z\" fill=\"#b07d47\"/><path d=\"M19 18 L42 27 V34 L47 32 V25 L24 16 Z\" fill=\"#f3dcae\"/><path d=\"M14 39 l7 3\" stroke=\"#5a3a22\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 390) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Gift', 'Gift', 'Objects', 'object thing present birthday surprise', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><rect x=\"11\" y=\"27\" width=\"42\" height=\"28\" rx=\"1.6\" fill=\"#c8402f\"/><rect x=\"8\" y=\"20\" width=\"48\" height=\"9\" rx=\"1.6\" fill=\"#e0604f\"/><rect x=\"28\" y=\"20\" width=\"8\" height=\"35\" fill=\"#e3b12f\"/><path d=\"M32 20 Q17 20 17 13 Q17 7 24 8.6 Q30 10 32 20 Z M32 20 Q47 20 47 13 Q47 7 40 8.6 Q34 10 32 20 Z\" fill=\"#e3b12f\"/><path d=\"M30 18 Q21 17 21 13.4 Q22 10.4 26 12.4 Z M34 18 Q43 17 43 13.4 Q42 10.4 38 12.4 Z\" fill=\"#b98a1c\"/></svg>"}', 391) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ShoppingTrolley', 'Shopping trolley', 'Objects', 'object thing cart shop supermarket buy', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><path d=\"M6 14 H13 L21 42 H49\" stroke=\"#5b6877\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M15 19 H57 L51 37 H20 Z\" fill=\"#d3dae2\"/><path d=\"M23 19 L26 37 M31 19 L32.4 37 M39 19 L39 37 M47.6 19 L45.4 37 M16.6 25 H55 M18.4 31 H53\" stroke=\"#5b6877\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"25\" cy=\"50\" r=\"4\" fill=\"#2b2b33\"/><circle cx=\"45\" cy=\"50\" r=\"4\" fill=\"#2b2b33\"/><circle cx=\"28\" cy=\"14\" r=\"5\" fill=\"#c8402f\"/><rect x=\"35\" y=\"9\" width=\"8\" height=\"10\" rx=\"1\" fill=\"#e8832f\"/><circle cx=\"49\" cy=\"15\" r=\"4.4\" fill=\"#5aa84f\"/></svg>"}', 392) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ShoppingBag', 'Shopping bag', 'Objects', 'object thing shop buy carrier', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><path d=\"M13 21 H51 L54 55 H10 Z\" fill=\"#e27aa0\"/><path d=\"M23 27 V17 Q23 9 32 9 Q41 9 41 17 V27\" stroke=\"#5a3a22\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 46 Q22 39.6 25 34 Q29 30.6 32 35.6 Q35 30.6 39 34 Q42 39.6 32 46 Z\" fill=\"#ffffff\"/></svg>"}', 393) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Backpack', 'Backpack', 'Objects', 'object thing rucksack school bag hiking', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><path d=\"M25 13 Q25 7 32 7 Q39 7 39 13\" stroke=\"#2b2b33\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M14 30 Q14 11 32 11 Q50 11 50 30 V52 Q50 55 47 55 H17 Q14 55 14 52 Z\" fill=\"#3b6fb6\"/><path d=\"M19 36 H45 V49 Q45 51 43 51 H21 Q19 51 19 49 Z\" fill=\"#27497c\"/><path d=\"M19 41 H45\" stroke=\"#e3b12f\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 27 Q20 18 32 18 Q44 18 44 27 Z\" fill=\"#27497c\"/><rect x=\"10\" y=\"32\" width=\"4.6\" height=\"16\" rx=\"2\" fill=\"#27497c\"/><rect x=\"49.4\" y=\"32\" width=\"4.6\" height=\"16\" rx=\"2\" fill=\"#27497c\"/><rect x=\"30\" y=\"40\" width=\"4\" height=\"5\" rx=\"1\" fill=\"#e3b12f\"/></svg>"}', 394) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Suitcase', 'Suitcase', 'Objects', 'object thing luggage travel holiday bag', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><path d=\"M25 18 V10 H39 V18\" stroke=\"#2b2b33\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"13\" y=\"17\" width=\"38\" height=\"35\" rx=\"4\" fill=\"#2f8f9b\"/><path d=\"M21 17 V52 M43 17 V52\" stroke=\"#226b75\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"27\" y=\"27\" width=\"10\" height=\"8\" rx=\"1.4\" fill=\"#fff3dc\"/><path d=\"M29 31 h6\" stroke=\"#2f8f9b\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"20\" cy=\"54\" r=\"2.6\" fill=\"#2b2b33\"/><circle cx=\"44\" cy=\"54\" r=\"2.6\" fill=\"#2b2b33\"/></svg>"}', 395) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Book', 'Book', 'Objects', 'object thing read reading novel story', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><path d=\"M14 12 Q14 8 18 8 H49 V49 H18 Q14 49 14 53 Z\" fill=\"#c8402f\"/><path d=\"M14 53 Q14 49 18 49 H49 V56 H18 Q14 56 14 53 Z\" fill=\"#fdfdfb\"/><path d=\"M19 52.4 H48\" stroke=\"#8996a5\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"23\" y=\"17\" width=\"19\" height=\"10\" rx=\"1\" fill=\"#fff3dc\"/><path d=\"M26 20.6 h13 M26 23.8 h8\" stroke=\"#8f2b20\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M18.6 9 V48.6\" stroke=\"#8f2b20\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 396) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Books', 'Books', 'Objects', 'object thing read library reading stack', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><rect x=\"10\" y=\"43\" width=\"44\" height=\"10\" rx=\"1.4\" fill=\"#c8402f\"/><rect x=\"13\" y=\"33\" width=\"38\" height=\"10\" rx=\"1.4\" fill=\"#3b9b6f\"/><rect x=\"9\" y=\"23\" width=\"42\" height=\"10\" rx=\"1.4\" fill=\"#3b6fb6\"/><g transform=\"rotate(-9 30 18)\"><rect x=\"13\" y=\"12\" width=\"36\" height=\"9\" rx=\"1.4\" fill=\"#f0b93a\"/></g><path d=\"M15 46.4 v3.4 M18 36.4 v3.4 M14 26.4 v3.4 M40 46.4 h9 M38 36.4 h9 M38 26.4 h9\" stroke=\"#ffffff\" stroke-width=\"1.7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 397) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Pencil', 'Pencil', 'Objects', 'object thing write draw school', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><g transform=\"rotate(45 32 32)\"><rect x=\"26.6\" y=\"4\" width=\"10.8\" height=\"6\" rx=\"2\" fill=\"#e27aa0\"/><rect x=\"26.6\" y=\"9.4\" width=\"10.8\" height=\"4\" fill=\"#8996a5\"/><rect x=\"26.6\" y=\"13\" width=\"10.8\" height=\"32\" fill=\"#f0b93a\"/><rect x=\"30.4\" y=\"13\" width=\"3.2\" height=\"32\" fill=\"#f8cf6b\"/><path d=\"M26.6 45 H37.4 L32 59 Z\" fill=\"#f0d2a4\"/><path d=\"M30 54 H34 L32 59 Z\" fill=\"#2b2b33\"/></g></svg>"}', 398) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Pen', 'Pen', 'Objects', 'object thing write sign ink fountain', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><g transform=\"rotate(45 32 32)\"><rect x=\"27\" y=\"3\" width=\"10\" height=\"26\" rx=\"4\" fill=\"#27497c\"/><rect x=\"36\" y=\"6\" width=\"2.6\" height=\"16\" rx=\"1\" fill=\"#e3b12f\"/><rect x=\"27\" y=\"27\" width=\"10\" height=\"3.4\" fill=\"#e3b12f\"/><path d=\"M27.6 30.4 H36.4 L35.6 43 H28.4 Z\" fill=\"#3b6fb6\"/><path d=\"M28.4 43 H35.6 L32 59 Z\" fill=\"#e3b12f\"/><path d=\"M32 48 V57\" stroke=\"#5a3a22\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"47.4\" r=\"1.2\" fill=\"#5a3a22\"/></g></svg>"}', 399) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Ruler', 'Ruler', 'Objects', 'object thing measure length school', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><g transform=\"rotate(-35 32 32)\"><rect x=\"3\" y=\"24\" width=\"58\" height=\"16\" rx=\"1.4\" fill=\"#f0b93a\"/><path d=\"M7 24.6 V33\" stroke=\"#5a3a22\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M11.6 24.6 V29\" stroke=\"#5a3a22\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M16.2 24.6 V33\" stroke=\"#5a3a22\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20.799999999999997 24.6 V29\" stroke=\"#5a3a22\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M25.4 24.6 V33\" stroke=\"#5a3a22\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M30 24.6 V29\" stroke=\"#5a3a22\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M34.599999999999994 24.6 V33\" stroke=\"#5a3a22\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M39.199999999999996 24.6 V29\" stroke=\"#5a3a22\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M43.8 24.6 V33\" stroke=\"#5a3a22\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M48.4 24.6 V29\" stroke=\"#5a3a22\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M53 24.6 V33\" stroke=\"#5a3a22\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M57.599999999999994 24.6 V29\" stroke=\"#5a3a22\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>"}', 400) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Scissors', 'Scissors', 'Objects', 'object thing cut tool paper hair', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><path d=\"M22 42 L44 8 M42 42 L20 8\" stroke=\"#8996a5\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"26\" r=\"2\" fill=\"#2b2b33\"/><circle cx=\"17.6\" cy=\"47.6\" r=\"7\" fill=\"none\" stroke=\"#c8402f\" stroke-width=\"4.4\"/><circle cx=\"46.4\" cy=\"47.6\" r=\"7\" fill=\"none\" stroke=\"#c8402f\" stroke-width=\"4.4\"/></svg>"}', 401) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('MagnifyingGlass', 'Magnifying glass', 'Objects', 'object thing search look find inspect', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><path d=\"M40 40 L55 55\" stroke=\"#a8703a\" stroke-width=\"7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"27\" cy=\"27\" r=\"17\" fill=\"#2b2b33\"/><circle cx=\"27\" cy=\"27\" r=\"13.4\" fill=\"#cfeaf7\"/><path d=\"M18 24 Q20 17 27 16\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>"}', 402) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Chair', 'Chair', 'Objects', 'object thing seat sit furniture', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><path d=\"M19 8 H45 V33 H19 Z\" fill=\"#a8703a\"/><rect x=\"23\" y=\"13\" width=\"18\" height=\"4\" fill=\"#d9a870\"/><rect x=\"23\" y=\"21\" width=\"18\" height=\"4\" fill=\"#d9a870\"/><rect x=\"15\" y=\"32\" width=\"34\" height=\"7\" rx=\"2\" fill=\"#c8402f\"/><path d=\"M18 39 V57 M46 39 V57\" stroke=\"#5a3a22\" stroke-width=\"3.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M18 48 H46\" stroke=\"#5a3a22\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 403) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Armchair', 'Armchair', 'Objects', 'object thing seat sofa furniture lounge', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><path d=\"M17 32 V18 Q17 11 24 11 H40 Q47 11 47 18 V32 Z\" fill=\"#3b9b6f\"/><rect x=\"16\" y=\"30\" width=\"32\" height=\"15\" rx=\"2\" fill=\"#4fb385\"/><path d=\"M8 31 Q8 26 13 26 Q18 26 18 31 V48 H8 Z M56 31 Q56 26 51 26 Q46 26 46 31 V48 H56 Z\" fill=\"#2c7a55\"/><rect x=\"8\" y=\"43\" width=\"48\" height=\"8\" rx=\"2\" fill=\"#2c7a55\"/><path d=\"M14 51 V56 M50 51 V56\" stroke=\"#5a3a22\" stroke-width=\"3.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 404) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Desk', 'Desk', 'Objects', 'object thing office table work furniture', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><rect x=\"5\" y=\"30\" width=\"54\" height=\"5\" rx=\"1\" fill=\"#a8703a\"/><rect x=\"8\" y=\"35\" width=\"16\" height=\"19\" fill=\"#c48a50\"/><path d=\"M8 41 H24 M8 47.4 H24\" stroke=\"#5a3a22\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"16\" cy=\"38\" r=\"1.1\" fill=\"#e3b12f\"/><circle cx=\"16\" cy=\"44.2\" r=\"1.1\" fill=\"#e3b12f\"/><circle cx=\"16\" cy=\"50.6\" r=\"1.1\" fill=\"#e3b12f\"/><path d=\"M54 35 V54\" stroke=\"#a8703a\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"29\" y=\"13\" width=\"20\" height=\"13\" rx=\"1.4\" fill=\"#2b2b33\"/><rect x=\"31\" y=\"15\" width=\"16\" height=\"9\" fill=\"#bfe0f2\"/><rect x=\"37\" y=\"26\" width=\"4\" height=\"4\" fill=\"#8996a5\"/><rect x=\"11\" y=\"24\" width=\"9\" height=\"6\" rx=\"1\" fill=\"#c8402f\"/><path d=\"M13 24 v-5 M17 24 v-7\" stroke=\"#e3b12f\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 405) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Bed', 'Bed', 'Objects', 'object thing sleep bedroom furniture hotel', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><rect x=\"6\" y=\"15\" width=\"5\" height=\"38\" rx=\"1.6\" fill=\"#5a3a22\"/><rect x=\"53\" y=\"30\" width=\"5\" height=\"23\" rx=\"1.6\" fill=\"#5a3a22\"/><rect x=\"11\" y=\"37\" width=\"42\" height=\"10\" fill=\"#fff3dc\"/><rect x=\"13\" y=\"29\" width=\"14\" height=\"9\" rx=\"3\" fill=\"#ffffff\" stroke=\"#d3dae2\" stroke-width=\"1.2\"/><path d=\"M25 32 H49 Q53 32 53 36 V47 H25 Z\" fill=\"#3b6fb6\"/><path d=\"M25 32 H31 V47 H25 Z\" fill=\"#7fa6d9\"/></svg>"}', 406) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Door', 'Door', 'Objects', 'object thing entrance exit way', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><rect x=\"16\" y=\"6\" width=\"32\" height=\"50\" fill=\"#5a3a22\"/><rect x=\"19\" y=\"9\" width=\"26\" height=\"47\" fill=\"#2f8f9b\"/><rect x=\"22.6\" y=\"13\" width=\"18.8\" height=\"15\" rx=\"1\" fill=\"#226b75\"/><rect x=\"22.6\" y=\"32\" width=\"18.8\" height=\"19\" rx=\"1\" fill=\"#226b75\"/><circle cx=\"41.6\" cy=\"31\" r=\"2\" fill=\"#e3b12f\"/><rect x=\"11\" y=\"55\" width=\"42\" height=\"3\" fill=\"#a89f8b\"/></svg>"}', 407) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Window', 'Window', 'Objects', 'object thing glass view curtains room', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><rect x=\"13\" y=\"11\" width=\"38\" height=\"40\" rx=\"1\" fill=\"#ffffff\" stroke=\"#8996a5\" stroke-width=\"1.2\"/><rect x=\"16.6\" y=\"14.6\" width=\"14\" height=\"15.4\" fill=\"#8fd0f0\"/><rect x=\"33.4\" y=\"14.6\" width=\"14\" height=\"15.4\" fill=\"#8fd0f0\"/><rect x=\"16.6\" y=\"32.6\" width=\"14\" height=\"15\" fill=\"#8fd0f0\"/><rect x=\"33.4\" y=\"32.6\" width=\"14\" height=\"15\" fill=\"#8fd0f0\"/><path d=\"M10 9 H25 Q24 30 11 44 Z M54 9 H39 Q40 30 53 44 Z\" fill=\"#e8832f\"/><rect x=\"7\" y=\"7\" width=\"50\" height=\"3.4\" rx=\"1.4\" fill=\"#5a3a22\"/><rect x=\"10\" y=\"50\" width=\"44\" height=\"4\" fill=\"#d3dae2\"/></svg>"}', 408) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Guitar', 'Guitar', 'Objects', 'object thing music instrument band', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><g transform=\"rotate(38 32 32)\"><rect x=\"29.4\" y=\"2\" width=\"5.2\" height=\"30\" fill=\"#5a3a22\"/><rect x=\"27.6\" y=\"0\" width=\"8.8\" height=\"7\" rx=\"1\" fill=\"#2b2b33\"/><path d=\"M32 26 Q42 26 41 34 Q41 38 45 42 Q49 58 32 59 Q15 58 19 42 Q23 38 23 34 Q22 26 32 26 Z\" fill=\"#d9822b\"/><circle cx=\"32\" cy=\"40\" r=\"4.6\" fill=\"#5a3a22\"/><rect x=\"26\" y=\"50\" width=\"12\" height=\"2.6\" fill=\"#2b2b33\"/><path d=\"M30.6 4 V50 M33.4 4 V50\" stroke=\"#fff3dc\" stroke-width=\"0.7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>"}', 409) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Piano', 'Piano', 'Objects', 'object thing music instrument keys', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><path d=\"M8 14 H56 V33 H8 Z\" fill=\"#2b2b33\"/><rect x=\"8\" y=\"33\" width=\"48\" height=\"12\" fill=\"#ffffff\"/><path d=\"M14 33 V45\" stroke=\"#8996a5\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 33 V45\" stroke=\"#8996a5\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M26 33 V45\" stroke=\"#8996a5\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 33 V45\" stroke=\"#8996a5\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M38 33 V45\" stroke=\"#8996a5\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M44 33 V45\" stroke=\"#8996a5\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M50 33 V45\" stroke=\"#8996a5\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"12.4\" y=\"33\" width=\"3.4\" height=\"7\" fill=\"#2b2b33\"/><rect x=\"18.4\" y=\"33\" width=\"3.4\" height=\"7\" fill=\"#2b2b33\"/><rect x=\"30.4\" y=\"33\" width=\"3.4\" height=\"7\" fill=\"#2b2b33\"/><rect x=\"36.4\" y=\"33\" width=\"3.4\" height=\"7\" fill=\"#2b2b33\"/><rect x=\"42.4\" y=\"33\" width=\"3.4\" height=\"7\" fill=\"#2b2b33\"/><rect x=\"5\" y=\"44\" width=\"54\" height=\"4\" rx=\"1\" fill=\"#2b2b33\"/><path d=\"M11 48 V56 M53 48 V56\" stroke=\"#2b2b33\" stroke-width=\"3.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"24\" y=\"18\" width=\"16\" height=\"10\" fill=\"#fdfdfb\"/><path d=\"M27 21.4 h10 M27 24.6 h10\" stroke=\"#8996a5\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 410) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Drum', 'Drum', 'Objects', 'object thing music instrument band beat', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><path d=\"M12 8 L28 22 M52 8 L36 22\" stroke=\"#a8703a\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"28.4\" cy=\"22.6\" r=\"2.4\" fill=\"#fff3dc\"/><circle cx=\"35.6\" cy=\"22.6\" r=\"2.4\" fill=\"#fff3dc\"/><path d=\"M10 28 V47 Q14 55 32 55 Q50 55 54 47 V28 Z\" fill=\"#c8402f\"/><path d=\"M11 30 L21 53 L32 33 L43 53 L53 30\" stroke=\"#e3b12f\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"32\" cy=\"28\" rx=\"22\" ry=\"6.4\" fill=\"#fff3dc\" stroke=\"#e3b12f\" stroke-width=\"2.4\"/></svg>"}', 411) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Ball', 'Ball', 'Objects', 'object thing football soccer sport play', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><circle cx=\"32\" cy=\"32\" r=\"22\" fill=\"#ffffff\" stroke=\"#2b2b33\" stroke-width=\"1.6\"/><path d=\"M32 22 L41 28.6 L37.6 39 H26.4 L23 28.6 Z\" fill=\"#2b2b33\"/><path d=\"M32 22 V11 M41 28.6 L51.6 25 M37.6 39 L44 48 M26.4 39 L20 48 M23 28.6 L12.4 25\" stroke=\"#2b2b33\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M26 10.8 Q32 8 38 10.8 L32 15 Z M52 22 Q55 29 53 36 L48.6 30 Z M12 22 Q9 29 11 36 L15.4 30 Z M41.6 51.6 Q46.6 49 49 45 L42 44.6 Z M22.4 51.6 Q17.4 49 15 45 L22 44.6 Z\" fill=\"#2b2b33\"/></svg>"}', 412) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Trophy', 'Trophy', 'Objects', 'object thing winner prize cup award', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><path d=\"M18 9 H46 V22 Q46 36 32 38 Q18 36 18 22 Z\" fill=\"#e3b12f\"/><path d=\"M18 14 H10 Q10 27 20 28 M46 14 H54 Q54 27 44 28\" stroke=\"#e3b12f\" stroke-width=\"3.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"29\" y=\"37\" width=\"6\" height=\"9\" fill=\"#b98a1c\"/><rect x=\"20\" y=\"46\" width=\"24\" height=\"8\" rx=\"1.4\" fill=\"#5a3a22\"/><rect x=\"26\" y=\"48.4\" width=\"12\" height=\"3\" fill=\"#e3b12f\"/><path d=\"M32 14 l2 4.2 l4.6 .6 l-3.4 3.2 l.9 4.6 l-4.1 -2.3 l-4.1 2.3 l.9 -4.6 l-3.4 -3.2 l4.6 -.6 Z\" fill=\"#fff3dc\"/></svg>"}', 413) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Medal', 'Medal', 'Objects', 'object thing winner prize award', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><path d=\"M19 6 H28 L36 28 H28 Z\" fill=\"#3b6fb6\"/><path d=\"M45 6 H36 L28 28 H36 Z\" fill=\"#c8402f\"/><circle cx=\"32\" cy=\"41\" r=\"15\" fill=\"#e3b12f\"/><circle cx=\"32\" cy=\"41\" r=\"11.4\" fill=\"none\" stroke=\"#b98a1c\" stroke-width=\"1.6\"/><path d=\"M29 37 L32.6 34.4 V48\" stroke=\"#5a3a22\" stroke-width=\"2.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 414) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Flag', 'Flag', 'Objects', 'object thing country banner finish', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><path d=\"M15 7 V58\" stroke=\"#5a3a22\" stroke-width=\"3.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M17 10 Q27 5 36 10 T55 10 V35 Q45 40 36 35 T17 35 Z\" fill=\"#3b9b6f\"/><path d=\"M17 18.4 Q27 13.4 36 18.4 T55 18.4 V26.6 Q45 31.6 36 26.6 T17 26.6 Z\" fill=\"#ffffff\"/><circle cx=\"15\" cy=\"6.6\" r=\"2.4\" fill=\"#e3b12f\"/></svg>"}', 415) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Ticket', 'Ticket', 'Objects', 'object thing admission event concert travel', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><g transform=\"rotate(-16 32 32)\"><path d=\"M7 19 H57 V27 A5 5 0 0 0 57 37 V45 H7 V37 A5 5 0 0 0 7 27 Z\" fill=\"#e8832f\"/><path d=\"M41 21 V43\" stroke=\"#fff3dc\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"2.4 3\"/><path d=\"M24 24 l2.4 5 l5.4 .7 l-4 3.8 l1 5.4 l-4.8 -2.7 l-4.8 2.7 l1 -5.4 l-4 -3.8 l5.4 -.7 Z\" fill=\"#fff3dc\"/><path d=\"M47 27 v10 M51 27 v10\" stroke=\"#fff3dc\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>"}', 416) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Umbrella', 'Umbrella', 'Objects', 'object thing rain weather insurance', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><path d=\"M32 12 V50 Q32 56 37.4 56 Q42 56 42 51\" stroke=\"#5a3a22\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M6 34 Q7 11 32 11 Q57 11 58 34 Q53 29 49 34 Q44 28.6 40.6 34 Q36 28.6 32 34 Q28 28.6 23.4 34 Q20 28.6 15 34 Q11 29 6 34 Z\" fill=\"#8a5bb6\"/><path d=\"M23.4 34 Q24 17 32 11 Q40 17 40.6 34 Q36 28.6 32 34 Q28 28.6 23.4 34 Z\" fill=\"#a67fce\"/><path d=\"M32 11 V7\" stroke=\"#5a3a22\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 417) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Glasses', 'Glasses', 'Objects', 'object thing spectacles reading optician eyes', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><circle cx=\"18\" cy=\"34\" r=\"11\" fill=\"#e6f4fb\" stroke=\"#2b2b33\" stroke-width=\"3.4\"/><circle cx=\"46\" cy=\"34\" r=\"11\" fill=\"#e6f4fb\" stroke=\"#2b2b33\" stroke-width=\"3.4\"/><path d=\"M29 32 Q32 29 35 32 M7.4 31 L4 24 M56.6 31 L60 24\" stroke=\"#2b2b33\" stroke-width=\"3.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M13 32 l5 -5 M41 32 l5 -5\" stroke=\"#ffffff\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 418) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Bin', 'Bin', 'Objects', 'object thing rubbish waste trash recycling', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><path d=\"M26 13 V9 H38 V13\" stroke=\"#5b6877\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"11\" y=\"13\" width=\"42\" height=\"6\" rx=\"2\" fill=\"#5b6877\"/><path d=\"M15 21 H49 L46 56 H18 Z\" fill=\"#8996a5\"/><path d=\"M24 26 L25.4 51 M32 26 V51 M40 26 L38.6 51\" stroke=\"#5b6877\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 419) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Broom', 'Broom', 'Objects', 'object thing sweep clean brush', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><g transform=\"rotate(28 32 32)\"><rect x=\"30\" y=\"1\" width=\"4\" height=\"34\" rx=\"1.6\" fill=\"#a8703a\"/><rect x=\"24\" y=\"33\" width=\"16\" height=\"6\" rx=\"1.6\" fill=\"#c8402f\"/><path d=\"M23 39 H41 L46 58 H18 Z\" fill=\"#e6bd60\"/><path d=\"M26 42 L24 56 M32 42 V56 M38 42 L40 56\" stroke=\"#b98a1c\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>"}', 420) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Fridge', 'Fridge', 'Objects', 'object thing kitchen cold food freezer', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><rect x=\"17\" y=\"6\" width=\"30\" height=\"50\" rx=\"3\" fill=\"#eef2f6\" stroke=\"#8996a5\" stroke-width=\"1.4\"/><path d=\"M17 23 H47\" stroke=\"#8996a5\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M22 12 V19 M22 28 V40\" stroke=\"#5b6877\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"33\" y=\"28\" width=\"9\" height=\"9\" fill=\"#f0b93a\"/><rect x=\"36\" y=\"11\" width=\"6\" height=\"6\" fill=\"#e27aa0\"/><path d=\"M22 56 V58.6 M42 56 V58.6\" stroke=\"#2b2b33\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 421) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WashingMachine', 'Washing machine', 'Objects', 'object thing laundry clothes wash', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><rect x=\"12\" y=\"8\" width=\"40\" height=\"48\" rx=\"3\" fill=\"#eef2f6\" stroke=\"#8996a5\" stroke-width=\"1.4\"/><path d=\"M12 19 H52\" stroke=\"#8996a5\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"16\" y=\"11.4\" width=\"13\" height=\"4.6\" rx=\"1\" fill=\"#d3dae2\"/><circle cx=\"39\" cy=\"13.6\" r=\"2\" fill=\"#3b6fb6\"/><circle cx=\"46\" cy=\"13.6\" r=\"2\" fill=\"#e8832f\"/><circle cx=\"32\" cy=\"37\" r=\"14\" fill=\"#8996a5\"/><circle cx=\"32\" cy=\"37\" r=\"11\" fill=\"#7cc4e8\"/><path d=\"M21.4 39 Q26 34 32 38 T42.6 38 A11 11 0 0 1 21.4 39 Z\" fill=\"#3f86bf\"/><circle cx=\"28\" cy=\"32\" r=\"1.6\" fill=\"#ffffff\"/><circle cx=\"36\" cy=\"30.6\" r=\"2.2\" fill=\"#ffffff\"/></svg>"}', 422) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Cooker', 'Cooker', 'Objects', 'object thing oven stove kitchen', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><rect x=\"11\" y=\"20\" width=\"42\" height=\"35\" rx=\"2\" fill=\"#5b6877\"/><rect x=\"9\" y=\"17\" width=\"46\" height=\"5\" rx=\"1\" fill=\"#2b2b33\"/><rect x=\"16\" y=\"31\" width=\"32\" height=\"19\" rx=\"2\" fill=\"#2b2b33\"/><rect x=\"19\" y=\"34\" width=\"26\" height=\"13\" rx=\"1\" fill=\"#e8832f\"/><circle cx=\"17\" cy=\"26\" r=\"1.9\" fill=\"#d3dae2\"/><circle cx=\"24\" cy=\"26\" r=\"1.9\" fill=\"#d3dae2\"/><circle cx=\"40\" cy=\"26\" r=\"1.9\" fill=\"#d3dae2\"/><circle cx=\"47\" cy=\"26\" r=\"1.9\" fill=\"#d3dae2\"/><rect x=\"18\" y=\"9\" width=\"15\" height=\"8\" rx=\"1.4\" fill=\"#c8402f\"/><path d=\"M15 11 h3 M33 11 h3\" stroke=\"#c8402f\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M23 6.4 v-3 M28 6.4 v-3\" stroke=\"#8996a5\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 423) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Kettle', 'Kettle', 'Objects', 'object thing tea boil water kitchen', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><path d=\"M22 20 Q22 9 34 9 Q46 9 46 20\" stroke=\"#2b2b33\" stroke-width=\"3.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M19 20 H46 L51 50 Q51 53 48 53 H17 Q14 53 14 50 Z\" fill=\"#2f8f9b\"/><path d=\"M17 27 L7 21 L6 26 L15 38 Z\" fill=\"#2f8f9b\"/><rect x=\"24\" y=\"17\" width=\"17\" height=\"4\" rx=\"1.4\" fill=\"#226b75\"/><circle cx=\"32.4\" cy=\"15.4\" r=\"2\" fill=\"#2b2b33\"/><path d=\"M43 27 Q46 37 46.4 46\" fill=\"none\" stroke=\"#7cc4cc\" stroke-width=\"2.6\" stroke-linecap=\"round\"/></svg>"}', 424) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('CookingPot', 'Cooking pot', 'Objects', 'object thing pan kitchen cook saucepan', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><path d=\"M24 14 q-3 -4 0 -7 M32 14 q-3 -4 0 -7 M40 14 q-3 -4 0 -7\" stroke=\"#8996a5\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M11 27 H53 V46 Q53 54 45 54 H19 Q11 54 11 46 Z\" fill=\"#e8832f\"/><rect x=\"8\" y=\"22\" width=\"48\" height=\"5.4\" rx=\"2\" fill=\"#b85f18\"/><circle cx=\"32\" cy=\"20\" r=\"2.8\" fill=\"#2b2b33\"/><path d=\"M11 34 H5.6 M53 34 H58.4\" stroke=\"#2b2b33\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 425) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Balloon', 'Balloon', 'Objects', 'object thing party birthday celebration', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><path d=\"M32 43 Q27 50 33 54 T31 62\" stroke=\"#5b6877\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 5 Q48 5 48 22 Q48 36 32 42 Q16 36 16 22 Q16 5 32 5 Z\" fill=\"#c8402f\"/><path d=\"M29 45.6 L32 41 L35 45.6 Z\" fill=\"#8f2b20\"/><path d=\"M22 20 Q23 12 30 10.6\" fill=\"none\" stroke=\"#f2a59b\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>"}', 426) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Tree', 'Tree', 'Objects', 'object thing plant nature forest oak', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><rect x=\"28\" y=\"36\" width=\"8\" height=\"21\" fill=\"#5a3a22\"/><path d=\"M32 46 L40 37\" stroke=\"#5a3a22\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"21\" cy=\"29\" r=\"11\" fill=\"#5aa84f\"/><circle cx=\"43\" cy=\"29\" r=\"11\" fill=\"#5aa84f\"/><circle cx=\"32\" cy=\"19\" r=\"13.6\" fill=\"#6cba5f\"/><circle cx=\"32\" cy=\"32\" r=\"10\" fill=\"#6cba5f\"/><ellipse cx=\"32\" cy=\"57\" rx=\"15\" ry=\"2.4\" fill=\"#00000026\"/></svg>"}', 427) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Flower', 'Flower', 'Objects', 'object thing plant garden daisy bloom', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><path d=\"M32 34 V58\" stroke=\"#2c7a55\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 50 Q21 49 18 40 Q29 40 32 50 Z M32 54 Q43 53 46 44 Q35 44 32 54 Z\" fill=\"#5aa84f\"/><ellipse cx=\"32\" cy=\"11\" rx=\"4.4\" ry=\"8\" fill=\"#e27aa0\" transform=\"rotate(0 32 21)\"/><ellipse cx=\"32\" cy=\"11\" rx=\"4.4\" ry=\"8\" fill=\"#e27aa0\" transform=\"rotate(45 32 21)\"/><ellipse cx=\"32\" cy=\"11\" rx=\"4.4\" ry=\"8\" fill=\"#e27aa0\" transform=\"rotate(90 32 21)\"/><ellipse cx=\"32\" cy=\"11\" rx=\"4.4\" ry=\"8\" fill=\"#e27aa0\" transform=\"rotate(135 32 21)\"/><ellipse cx=\"32\" cy=\"11\" rx=\"4.4\" ry=\"8\" fill=\"#e27aa0\" transform=\"rotate(180 32 21)\"/><ellipse cx=\"32\" cy=\"11\" rx=\"4.4\" ry=\"8\" fill=\"#e27aa0\" transform=\"rotate(225 32 21)\"/><ellipse cx=\"32\" cy=\"11\" rx=\"4.4\" ry=\"8\" fill=\"#e27aa0\" transform=\"rotate(270 32 21)\"/><ellipse cx=\"32\" cy=\"11\" rx=\"4.4\" ry=\"8\" fill=\"#e27aa0\" transform=\"rotate(315 32 21)\"/><circle cx=\"32\" cy=\"21\" r=\"6\" fill=\"#f0b93a\"/></svg>"}', 428) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('PottedPlant', 'Potted plant', 'Objects', 'object thing houseplant office leaves', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><path d=\"M20 38 H44 L41 56 H23 Z\" fill=\"#b5651d\"/><rect x=\"18\" y=\"35\" width=\"28\" height=\"5\" rx=\"1\" fill=\"#9a5216\"/><path d=\"M32 36 Q16 34 13 18 Q30 18 32 36 Z M32 36 Q48 34 51 18 Q34 18 32 36 Z\" fill=\"#3b9b6f\"/><path d=\"M32 36 Q22 21 32 6 Q42 21 32 36 Z\" fill=\"#5aa84f\"/><path d=\"M32 34 V12\" stroke=\"#2c7a55\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 429) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Tyre', 'Tyre', 'Objects', 'object thing tire wheel car garage', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><circle cx=\"32\" cy=\"32\" r=\"24\" fill=\"#2b2b33\"/><rect x=\"30.4\" y=\"7.6\" width=\"3.2\" height=\"4\" fill=\"#5b6877\" transform=\"rotate(0 32 32)\"/><rect x=\"30.4\" y=\"7.6\" width=\"3.2\" height=\"4\" fill=\"#5b6877\" transform=\"rotate(30 32 32)\"/><rect x=\"30.4\" y=\"7.6\" width=\"3.2\" height=\"4\" fill=\"#5b6877\" transform=\"rotate(60 32 32)\"/><rect x=\"30.4\" y=\"7.6\" width=\"3.2\" height=\"4\" fill=\"#5b6877\" transform=\"rotate(90 32 32)\"/><rect x=\"30.4\" y=\"7.6\" width=\"3.2\" height=\"4\" fill=\"#5b6877\" transform=\"rotate(120 32 32)\"/><rect x=\"30.4\" y=\"7.6\" width=\"3.2\" height=\"4\" fill=\"#5b6877\" transform=\"rotate(150 32 32)\"/><rect x=\"30.4\" y=\"7.6\" width=\"3.2\" height=\"4\" fill=\"#5b6877\" transform=\"rotate(180 32 32)\"/><rect x=\"30.4\" y=\"7.6\" width=\"3.2\" height=\"4\" fill=\"#5b6877\" transform=\"rotate(210 32 32)\"/><rect x=\"30.4\" y=\"7.6\" width=\"3.2\" height=\"4\" fill=\"#5b6877\" transform=\"rotate(240 32 32)\"/><rect x=\"30.4\" y=\"7.6\" width=\"3.2\" height=\"4\" fill=\"#5b6877\" transform=\"rotate(270 32 32)\"/><rect x=\"30.4\" y=\"7.6\" width=\"3.2\" height=\"4\" fill=\"#5b6877\" transform=\"rotate(300 32 32)\"/><rect x=\"30.4\" y=\"7.6\" width=\"3.2\" height=\"4\" fill=\"#5b6877\" transform=\"rotate(330 32 32)\"/><circle cx=\"32\" cy=\"32\" r=\"14.6\" fill=\"#d3dae2\"/><rect x=\"29.6\" y=\"19\" width=\"4.8\" height=\"10\" rx=\"2\" fill=\"#5b6877\" transform=\"rotate(0 32 32)\"/><rect x=\"29.6\" y=\"19\" width=\"4.8\" height=\"10\" rx=\"2\" fill=\"#5b6877\" transform=\"rotate(72 32 32)\"/><rect x=\"29.6\" y=\"19\" width=\"4.8\" height=\"10\" rx=\"2\" fill=\"#5b6877\" transform=\"rotate(144 32 32)\"/><rect x=\"29.6\" y=\"19\" width=\"4.8\" height=\"10\" rx=\"2\" fill=\"#5b6877\" transform=\"rotate(216 32 32)\"/><rect x=\"29.6\" y=\"19\" width=\"4.8\" height=\"10\" rx=\"2\" fill=\"#5b6877\" transform=\"rotate(288 32 32)\"/><circle cx=\"32\" cy=\"32\" r=\"4.4\" fill=\"#5b6877\"/></svg>"}', 430) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Engine', 'Engine', 'Objects', 'object thing motor car machine garage', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><rect x=\"15\" y=\"23\" width=\"32\" height=\"25\" rx=\"2\" fill=\"#8996a5\"/><rect x=\"18\" y=\"15\" width=\"26\" height=\"8\" rx=\"1.4\" fill=\"#c8402f\"/><path d=\"M23 11 V15 M31 11 V15 M39 11 V15\" stroke=\"#2b2b33\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"7\" y=\"28\" width=\"8\" height=\"14\" rx=\"1\" fill=\"#5b6877\"/><circle cx=\"51\" cy=\"36\" r=\"8\" fill=\"#2b2b33\"/><circle cx=\"51\" cy=\"36\" r=\"3.4\" fill=\"#d3dae2\"/><path d=\"M20 29 V42 M26 29 V42 M32 29 V42\" stroke=\"#5b6877\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"19\" y=\"48\" width=\"24\" height=\"6\" rx=\"1\" fill=\"#5b6877\"/></svg>"}', 431) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Bell', 'Bell', 'Objects', 'object thing ring alarm notification', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><circle cx=\"32\" cy=\"51\" r=\"5\" fill=\"#b98a1c\"/><path d=\"M12 47 Q18 42 18 28 Q18 13 32 13 Q46 13 46 28 Q46 42 52 47 Z\" fill=\"#e3b12f\"/><rect x=\"10\" y=\"45.4\" width=\"44\" height=\"4\" rx=\"2\" fill=\"#b98a1c\"/><path d=\"M32 13 V8\" stroke=\"#b98a1c\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M24 28 Q24 20 29 18\" fill=\"none\" stroke=\"#f7dc8c\" stroke-width=\"2.8\" stroke-linecap=\"round\"/></svg>"}', 432) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Megaphone', 'Megaphone', 'Objects', 'object thing announcement loud marketing speaker', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><path d=\"M13 26 H24 L48 11 V51 L24 38 H13 Q9 38 9 34 V30 Q9 26 13 26 Z\" fill=\"#c8402f\"/><path d=\"M24 26 L48 11 V51 L24 38 Z\" fill=\"#e0604f\"/><ellipse cx=\"48\" cy=\"31\" rx=\"4\" ry=\"20\" fill=\"#8f2b20\"/><path d=\"M15 38 H23 L26 52 H19 Z\" fill=\"#2b2b33\"/><path d=\"M55 24 L60 21 M56 31 H61 M55 38 L60 41\" stroke=\"#2b2b33\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 433) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('FirstAidKit', 'First aid kit', 'Objects', 'object thing medical health emergency bandage', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><path d=\"M24 18 V11 H40 V18\" stroke=\"#8f2b20\" stroke-width=\"3.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"9\" y=\"17\" width=\"46\" height=\"36\" rx=\"4\" fill=\"#c8402f\"/><circle cx=\"32\" cy=\"35\" r=\"11.6\" fill=\"#ffffff\"/><path d=\"M29.4 27 h5.2 v5.4 h5.4 v5.2 h-5.4 v5.4 h-5.2 v-5.4 h-5.4 v-5.2 h5.4 Z\" fill=\"#c8402f\"/></svg>"}', 434) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Medicine', 'Medicine', 'Objects', 'object thing pills tablets health pharmacy', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><rect x=\"13\" y=\"19\" width=\"25\" height=\"36\" rx=\"3\" fill=\"#e8832f\"/><rect x=\"11\" y=\"10\" width=\"29\" height=\"10\" rx=\"2\" fill=\"#ffffff\" stroke=\"#8996a5\" stroke-width=\"1.2\"/><rect x=\"13\" y=\"28\" width=\"25\" height=\"17\" fill=\"#fff3dc\"/><path d=\"M23.4 31 h4.2 v3.4 h3.4 v4.2 h-3.4 v3.4 h-4.2 v-3.4 h-3.4 v-4.2 h3.4 Z\" fill=\"#c8402f\"/><g transform=\"rotate(-38 48 46)\"><rect x=\"40\" y=\"42\" width=\"8\" height=\"8.6\" rx=\"4\" fill=\"#3b6fb6\"/><rect x=\"46\" y=\"42\" width=\"9\" height=\"8.6\" rx=\"4\" fill=\"#ffffff\" stroke=\"#d3dae2\" stroke-width=\"1.2\"/></g></svg>"}', 435) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Thermometer', 'Thermometer', 'Objects', 'object thing temperature fever weather hot', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><rect x=\"26\" y=\"6\" width=\"12\" height=\"38\" rx=\"6\" fill=\"#ffffff\" stroke=\"#8996a5\" stroke-width=\"1.6\"/><circle cx=\"32\" cy=\"47\" r=\"9.6\" fill=\"#c8402f\" stroke=\"#8996a5\" stroke-width=\"1.6\"/><rect x=\"29.6\" y=\"20\" width=\"4.8\" height=\"24\" rx=\"2\" fill=\"#c8402f\"/><path d=\"M42 14 h6 M42 21 h4 M42 28 h6 M42 35 h4\" stroke=\"#2b2b33\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 436) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Microscope', 'Microscope', 'Objects', 'object thing science laboratory research', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><path d=\"M37 20 Q53 27 47 44 Q44 50 38 51\" stroke=\"#5b6877\" stroke-width=\"4.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"rotate(-24 28 24)\"><rect x=\"23\" y=\"6\" width=\"11\" height=\"25\" rx=\"2\" fill=\"#3b6fb6\"/><rect x=\"24.6\" y=\"2\" width=\"7.8\" height=\"5\" rx=\"1\" fill=\"#2b2b33\"/><rect x=\"25\" y=\"31\" width=\"7\" height=\"6\" fill=\"#8996a5\"/></g><rect x=\"15\" y=\"41\" width=\"21\" height=\"3.4\" rx=\"1\" fill=\"#2b2b33\"/><rect x=\"13\" y=\"51\" width=\"38\" height=\"5\" rx=\"2\" fill=\"#5b6877\"/></svg>"}', 437) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('TestTube', 'Test tube', 'Objects', 'object thing science laboratory chemistry experiment', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><g transform=\"rotate(28 32 32)\"><path d=\"M24 9 H40 V46 Q40 56 32 56 Q24 56 24 46 Z\" fill=\"#eaf6fb\" stroke=\"#8996a5\" stroke-width=\"1.6\"/><path d=\"M25 27 H39 V46 Q39 55 32 55 Q25 55 25 46 Z\" fill=\"#3b9b6f\"/><rect x=\"21\" y=\"6\" width=\"22\" height=\"4.4\" rx=\"2\" fill=\"#8996a5\"/><circle cx=\"30\" cy=\"36\" r=\"2\" fill=\"#9fdcbc\"/><circle cx=\"35\" cy=\"43\" r=\"1.6\" fill=\"#9fdcbc\"/><circle cx=\"31\" cy=\"48\" r=\"1.2\" fill=\"#9fdcbc\"/></g></svg>"}', 438) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Shirt', 'Shirt', 'Objects', 'object thing clothes clothing wear', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><path d=\"M21 10 L8 18 L14 30 L19 27 V55 H45 V27 L50 30 L56 18 L43 10 Q38 17 32 17 Q26 17 21 10 Z\" fill=\"#2f8f9b\"/><path d=\"M21 10 Q26 20 32 20 Q38 20 43 10\" fill=\"none\" stroke=\"#226b75\" stroke-width=\"2.2\"/><rect x=\"35\" y=\"28\" width=\"6\" height=\"6\" rx=\"1\" fill=\"#226b75\"/></svg>"}', 439) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Dress', 'Dress', 'Objects', 'object thing clothes clothing wear fashion', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><path d=\"M24 7 L26 16 L22 27 H42 L38 16 L40 7 H36.6 L35.6 12 H28.4 L27.4 7 Z\" fill=\"#8a5bb6\"/><path d=\"M22 27 H42 L52 56 H12 Z\" fill=\"#8a5bb6\"/><rect x=\"21.6\" y=\"25.6\" width=\"20.8\" height=\"4\" fill=\"#e3b12f\"/><path d=\"M24 33 L19 54 M32 33 V54 M40 33 L45 54\" stroke=\"#6c429a\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 440) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Shoe', 'Shoe', 'Objects', 'object thing trainers clothing footwear', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><path d=\"M8 24 Q14 30 22 24 L40 36 Q56 37 57 46 V49 H8 Z\" fill=\"#c8402f\"/><rect x=\"7\" y=\"47\" width=\"51\" height=\"5.4\" rx=\"2\" fill=\"#ffffff\" stroke=\"#d3dae2\" stroke-width=\"1.2\"/><path d=\"M27 30 L31 25 M31.6 33 L35.6 28 M36 36 L40 31\" stroke=\"#ffffff\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M8 38 Q18 40 22 48 H8 Z\" fill=\"#8f2b20\"/></svg>"}', 441) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Hat', 'Hat', 'Objects', 'object thing clothes wear bowler', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><ellipse cx=\"32\" cy=\"43\" rx=\"25\" ry=\"5.6\" fill=\"#2b2b33\"/><path d=\"M15 42 Q14 15 32 15 Q50 15 49 42 Q32 47 15 42 Z\" fill=\"#2b2b33\"/><path d=\"M15.4 35 Q32 41 48.6 35 L49 41 Q32 47 15 41 Z\" fill=\"#e8832f\"/></svg>"}', 442) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Crown', 'Crown', 'Objects', 'object thing king queen royal gold', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><path d=\"M10 46 L7 18 L20 30 L32 12 L44 30 L57 18 L54 46 Z\" fill=\"#e3b12f\"/><rect x=\"10\" y=\"46\" width=\"44\" height=\"7\" rx=\"1.4\" fill=\"#b98a1c\"/><circle cx=\"7\" cy=\"17\" r=\"3\" fill=\"#c8402f\"/><circle cx=\"32\" cy=\"11.4\" r=\"3.4\" fill=\"#c8402f\"/><circle cx=\"57\" cy=\"17\" r=\"3\" fill=\"#c8402f\"/><circle cx=\"21\" cy=\"49.5\" r=\"2\" fill=\"#3b6fb6\"/><circle cx=\"32\" cy=\"49.5\" r=\"2\" fill=\"#3b9b6f\"/><circle cx=\"43\" cy=\"49.5\" r=\"2\" fill=\"#3b6fb6\"/></svg>"}', 443) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Ring', 'Ring', 'Objects', 'object thing wedding jewellery diamond marriage', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><circle cx=\"32\" cy=\"39\" r=\"16\" fill=\"none\" stroke=\"#e3b12f\" stroke-width=\"5\"/><path d=\"M21 13 L25 7 H39 L43 13 L32 25 Z\" fill=\"#8fd8f0\"/><path d=\"M25 7 L27.6 13 H36.4 L39 7 Z\" fill=\"#d7f2fb\"/><path d=\"M27.6 13 H36.4 L32 25 Z\" fill=\"#bfe8f6\"/></svg>"}', 444) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Robot', 'Robot', 'Objects', 'object thing machine ai automation', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><path d=\"M32 12 V6\" stroke=\"#5b6877\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"5.6\" r=\"2.8\" fill=\"#c8402f\"/><rect x=\"14\" y=\"12\" width=\"36\" height=\"27\" rx=\"5\" fill=\"#8996a5\"/><rect x=\"18\" y=\"18\" width=\"28\" height=\"13\" rx=\"4\" fill=\"#2b2b33\"/><circle cx=\"25.4\" cy=\"24.4\" r=\"3.2\" fill=\"#6fe3f5\"/><circle cx=\"38.6\" cy=\"24.4\" r=\"3.2\" fill=\"#6fe3f5\"/><path d=\"M26 35 h12\" stroke=\"#2b2b33\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"10\" y=\"20\" width=\"4.4\" height=\"10\" rx=\"1.6\" fill=\"#5b6877\"/><rect x=\"49.6\" y=\"20\" width=\"4.4\" height=\"10\" rx=\"1.6\" fill=\"#5b6877\"/><rect x=\"20\" y=\"42\" width=\"24\" height=\"15\" rx=\"3\" fill=\"#5b6877\"/><rect x=\"26\" y=\"46\" width=\"12\" height=\"6\" rx=\"1\" fill=\"#f0b93a\"/></svg>"}', 445) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ToyBear', 'Toy bear', 'Objects', 'object thing teddy toy child play', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><circle cx=\"19\" cy=\"15\" r=\"6.4\" fill=\"#a8703a\"/><circle cx=\"45\" cy=\"15\" r=\"6.4\" fill=\"#a8703a\"/><circle cx=\"19\" cy=\"15\" r=\"3\" fill=\"#e6bb8a\"/><circle cx=\"45\" cy=\"15\" r=\"3\" fill=\"#e6bb8a\"/><ellipse cx=\"32\" cy=\"49\" rx=\"15\" ry=\"12\" fill=\"#a8703a\"/><ellipse cx=\"32\" cy=\"51\" rx=\"9\" ry=\"8\" fill=\"#e6bb8a\"/><circle cx=\"32\" cy=\"25\" r=\"16\" fill=\"#a8703a\"/><ellipse cx=\"32\" cy=\"30\" rx=\"7.4\" ry=\"5.6\" fill=\"#e6bb8a\"/><ellipse cx=\"32\" cy=\"27.6\" rx=\"2.6\" ry=\"1.9\" fill=\"#2b2b33\"/><circle cx=\"25\" cy=\"22.6\" r=\"2\" fill=\"#2b2b33\"/><circle cx=\"39\" cy=\"22.6\" r=\"2\" fill=\"#2b2b33\"/><path d=\"M32 29.4 v2 M29.4 32.4 q2.6 2 5.2 0\" stroke=\"#2b2b33\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 446) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Dice', 'Dice', 'Objects', 'object thing game chance play random', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><g transform=\"rotate(-12 32 32)\"><rect x=\"12\" y=\"12\" width=\"40\" height=\"40\" rx=\"7\" fill=\"#ffffff\" stroke=\"#8996a5\" stroke-width=\"1.6\"/><circle cx=\"22\" cy=\"22\" r=\"3.8\" fill=\"#c8402f\"/><circle cx=\"42\" cy=\"22\" r=\"3.8\" fill=\"#c8402f\"/><circle cx=\"32\" cy=\"32\" r=\"3.8\" fill=\"#c8402f\"/><circle cx=\"22\" cy=\"42\" r=\"3.8\" fill=\"#c8402f\"/><circle cx=\"42\" cy=\"42\" r=\"3.8\" fill=\"#c8402f\"/></g></svg>"}', 447) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('JigsawPiece', 'Jigsaw piece', 'Objects', 'object thing puzzle game solution part', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><path d=\"M13 22 H25 Q21 11 30 11 Q39 11 35 22 H47 V33 Q58 29 58 38 Q58 47 47 43 V55 H13 V43 Q23 46 23 38 Q23 30 13 33 Z\" fill=\"#3b9b6f\"/></svg>"}', 448) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('FireExtinguisher', 'Fire extinguisher', 'Objects', 'object thing fire safety emergency', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><rect x=\"22\" y=\"20\" width=\"20\" height=\"37\" rx=\"6\" fill=\"#c8402f\"/><rect x=\"27\" y=\"13\" width=\"10\" height=\"8\" rx=\"1\" fill=\"#2b2b33\"/><path d=\"M25 12 L41 8 M37 14 H43\" stroke=\"#2b2b33\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M27 17 Q12 17 13 34\" stroke=\"#2b2b33\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M10.6 33 H15.6 L17.4 43 H8.6 Z\" fill=\"#2b2b33\"/><rect x=\"25\" y=\"31\" width=\"14\" height=\"13\" rx=\"1\" fill=\"#fff3dc\"/><path d=\"M32 33 q4.4 4.6 2 8.4 h-4 q-2.6 -3.4 2 -8.4\" fill=\"#e8832f\"/></svg>"}', 449) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('TrafficLight', 'Traffic light', 'Objects', 'object thing signal street stop go', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><rect x=\"29.6\" y=\"48\" width=\"4.8\" height=\"12\" fill=\"#5b6877\"/><rect x=\"20\" y=\"5\" width=\"24\" height=\"44\" rx=\"5\" fill=\"#2b2b33\"/><circle cx=\"32\" cy=\"13.6\" r=\"5.6\" fill=\"#ef4b3a\"/><circle cx=\"32\" cy=\"27\" r=\"5.6\" fill=\"#f6c33a\"/><circle cx=\"32\" cy=\"40.4\" r=\"5.6\" fill=\"#4fc46a\"/></svg>"}', 450) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('WarningSign', 'Warning sign', 'Objects', 'object thing danger caution alert problem', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><path d=\"M32 7 L58 52 Q59 55 56 55 H8 Q5 55 6 52 Z\" fill=\"#f0b93a\" stroke=\"#2b2b33\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><path d=\"M29 23 H35 L34 40 H30 Z\" fill=\"#2b2b33\"/><circle cx=\"32\" cy=\"46.6\" r=\"2.8\" fill=\"#2b2b33\"/></svg>"}', 451) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Magnet', 'Magnet', 'Objects', 'object thing attract science metal', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><g transform=\"rotate(20 32 32)\"><path d=\"M10 10 H24 V33 Q24 40 32 40 Q40 40 40 33 V10 H54 V33 Q54 54 32 54 Q10 54 10 33 Z\" fill=\"#c8402f\"/><rect x=\"10\" y=\"10\" width=\"14\" height=\"9\" fill=\"#d3dae2\"/><rect x=\"40\" y=\"10\" width=\"14\" height=\"9\" fill=\"#d3dae2\"/></g></svg>"}', 452) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('PaintTin', 'Paint tin', 'Objects', 'object thing paint decorating colour', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><path d=\"M14 24 Q14 8 32 8 Q50 8 50 24\" stroke=\"#8996a5\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M12 22 V50 Q12 56 32 56 Q52 56 52 50 V22 Z\" fill=\"#d3dae2\"/><rect x=\"12\" y=\"30\" width=\"40\" height=\"15\" fill=\"#ffffff\"/><ellipse cx=\"32\" cy=\"22\" rx=\"20\" ry=\"5.4\" fill=\"#8a5bb6\" stroke=\"#8996a5\" stroke-width=\"2\"/><path d=\"M19 24 Q20 39 23 39 Q26 39 26 31 Q29 44 32 44 Q35 42 34 27 Z\" fill=\"#8a5bb6\"/><circle cx=\"44\" cy=\"37.6\" r=\"3.4\" fill=\"#8a5bb6\"/></svg>"}', 453) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Lifebelt', 'Lifebelt', 'Objects', 'object thing rescue sea safety help', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><circle cx=\"32\" cy=\"32\" r=\"24\" fill=\"#c8402f\"/><path d=\"M26 8.8 H38 L36 22 H28 Z M26 55.2 H38 L36 42 H28 Z M8.8 26 V38 L22 36 V28 Z M55.2 26 V38 L42 36 V28 Z\" fill=\"#ffffff\"/><circle cx=\"32\" cy=\"32\" r=\"10.6\" fill=\"#d8eeeb\"/><circle cx=\"32\" cy=\"32\" r=\"24\" fill=\"none\" stroke=\"#8f2b20\" stroke-width=\"1.2\"/></svg>"}', 454) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Invoice', 'Invoice', 'Papers and money', 'paper money accounts office bill payable receivable customer supplier', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><rect x=\"16.4\" y=\"8.6\" width=\"34\" height=\"49\" rx=\"2\" fill=\"#00000026\"/><rect x=\"15\" y=\"7\" width=\"34\" height=\"49\" rx=\"2\" fill=\"#fdfdfb\"/><rect x=\"15\" y=\"7\" width=\"34\" height=\"10\" rx=\"2\" fill=\"#3b6fb6\"/><path d=\"M19 12 h14\" stroke=\"#ffffff\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M19 23 h14 M19 28 h14 M19 33 h14\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M38 23 h7 M38 28 h7 M38 33 h7\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M19 38.6 H45\" stroke=\"#2b2b33\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"31\" y=\"42\" width=\"14\" height=\"8\" rx=\"1.4\" fill=\"#3b9b6f\"/><path d=\"M39.92 44.2 Q39.2 43.36 38 43.36 Q35.96 43.36 35.96 44.8 Q35.96 46 38 46 Q40.16 46 40.16 47.32 Q40.16 48.76 38 48.76 Q36.56 48.76 35.84 47.8 M38 42.28 V49.84\" stroke=\"#ffffff\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M19 46 h8\" stroke=\"#2b2b33\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 455) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Receipt', 'Receipt', 'Papers and money', 'paper money accounts office till shop proof purchase bill', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><path d=\"M17 6 H47 V56 l-3.75 -3.4 l-3.75 3.4 l-3.75 -3.4 l-3.75 3.4 l-3.75 -3.4 l-3.75 3.4 l-3.75 -3.4 l-3.75 3.4 Z\" fill=\"#fdfdfb\" stroke=\"#d3dae2\" stroke-width=\"1.2\"/><path d=\"M25 12 h14\" stroke=\"#2b2b33\" stroke-width=\"2.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M21 20 h12 M21 25 h9 M21 30 h13\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M38 20 h5 M38 25 h5 M38 30 h5\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M21 35.4 H43\" stroke=\"#2b2b33\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"2 2.6\"/><path d=\"M21 41 h9\" stroke=\"#2b2b33\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M36 41 h7\" stroke=\"#c8402f\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M22 46 v3 M25 46 v3 M28 46 v3 M31 46 v3 M34 46 v3 M37 46 v3 M40 46 v3\" stroke=\"#2b2b33\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 456) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Payment', 'Payment', 'Papers and money', 'paper money accounts office pay paid transfer settle', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><rect x=\"8\" y=\"13\" width=\"42\" height=\"24\" rx=\"2\" fill=\"#3b9b6f\"/><rect x=\"11\" y=\"16\" width=\"36\" height=\"18\" rx=\"1\" fill=\"none\" stroke=\"#bfe6d2\" stroke-width=\"1.3\"/><circle cx=\"29\" cy=\"25\" r=\"6.6\" fill=\"#bfe6d2\"/><path d=\"M30.984 23.14 Q30.24 22.272 29 22.272 Q26.892 22.272 26.892 23.76 Q26.892 25 29 25 Q31.232 25 31.232 26.364 Q31.232 27.852 29 27.852 Q27.512 27.852 26.768 26.86 M29 21.156 V28.968\" stroke=\"#2c7a55\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M6 52 V40 Q14 36 21 41 H33 Q37 42 35 46 H26 M35 45 L48 38 Q53 37 52 41 L38 53 Q34 55 29 54 L6 52 Z\" fill=\"#e9b98f\" stroke=\"#c98d62\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><circle cx=\"49\" cy=\"15\" r=\"8\" fill=\"#3b6fb6\"/><path d=\"M45 15 L48.2 18.2 L53.4 11.4\" stroke=\"#ffffff\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 457) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('TaxReturn', 'Tax return', 'Papers and money', 'paper money accounts office tax taxes form government revenue vat', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><rect x=\"16.4\" y=\"8.6\" width=\"34\" height=\"49\" rx=\"2\" fill=\"#00000026\"/><rect x=\"15\" y=\"7\" width=\"34\" height=\"49\" rx=\"2\" fill=\"#fdfdfb\"/><rect x=\"15\" y=\"7\" width=\"34\" height=\"11\" rx=\"2\" fill=\"#8a5bb6\"/><path d=\"M21 10 h7 M24.5 10 v5 M30 15 l3 -5.4 l3 5.4 M31.2 13.4 h3.8 M38.4 10 l5 5 M43.4 10 l-5 5\" stroke=\"#ffffff\" stroke-width=\"1.7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"19\" y=\"23\" width=\"5\" height=\"5\" rx=\"1\" fill=\"#ffffff\" stroke=\"#8996a5\" stroke-width=\"1.2\"/><path d=\"M19.7 25.4 L21.06 26.759999999999998 L23.27 23.869999999999997\" stroke=\"#3b9b6f\" stroke-width=\"1.7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M28 25.5 h17\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"19\" y=\"30\" width=\"5\" height=\"5\" rx=\"1\" fill=\"#ffffff\" stroke=\"#8996a5\" stroke-width=\"1.2\"/><path d=\"M19.7 32.4 L21.06 33.76 L23.27 30.869999999999997\" stroke=\"#3b9b6f\" stroke-width=\"1.7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M28 32.5 h17\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"19\" y=\"37\" width=\"5\" height=\"5\" rx=\"1\" fill=\"#ffffff\" stroke=\"#8996a5\" stroke-width=\"1.2\"/><path d=\"M28 39.5 h17\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"41\" cy=\"48\" r=\"9\" fill=\"#c8402f\"/><path d=\"M37.6 51.4 L44.4 44.6\" stroke=\"#ffffff\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"38\" cy=\"45.4\" r=\"1.7\" fill=\"#ffffff\"/><circle cx=\"44\" cy=\"50.6\" r=\"1.7\" fill=\"#ffffff\"/></svg>"}', 458) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('TaxBill', 'Tax bill', 'Papers and money', 'paper money accounts office tax taxes owed government due', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><rect x=\"16.4\" y=\"8.6\" width=\"34\" height=\"49\" rx=\"2\" fill=\"#00000026\"/><rect x=\"15\" y=\"7\" width=\"34\" height=\"49\" rx=\"2\" fill=\"#fdfdfb\"/><path d=\"M20 13 h15\" stroke=\"#c8402f\" stroke-width=\"3.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 20 h24 M20 25 h18\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"19\" y=\"31\" width=\"26\" height=\"13\" rx=\"1.4\" fill=\"#fbe0d8\"/><path d=\"M27.368 35.38 Q26.48 34.344 25 34.344 Q22.484 34.344 22.484 36.120000000000005 Q22.484 37.6 25 37.6 Q27.664 37.6 27.664 39.228 Q27.664 41.004000000000005 25 41.004000000000005 Q23.224 41.004000000000005 22.336 39.82 M25 33.012 V42.336\" stroke=\"#c8402f\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M31 35.4 h10 M31 40 h7\" stroke=\"#c8402f\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 50 h12\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M44 4 L52 7 V14 Q52 20 44 23 Q36 20 36 14 V7 Z\" fill=\"#27497c\"/><path d=\"M44 8 l1.5 3 l3.3 .4 l-2.4 2.2 l.6 3.3 l-3 -1.6 l-3 1.6 l.6 -3.3 l-2.4 -2.2 l3.3 -.4 Z\" fill=\"#e3b12f\"/></svg>"}', 459) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Ledger', 'Ledger', 'Papers and money', 'paper money accounts office book bookkeeping entries records', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><rect x=\"9\" y=\"11\" width=\"46\" height=\"43\" rx=\"2\" fill=\"#2c7a55\"/><path d=\"M12 13 Q24 10 32 15 V52 Q24 47 12 50 Z\" fill=\"#fdfdfb\"/><path d=\"M52 13 Q40 10 32 15 V52 Q40 47 52 50 Z\" fill=\"#f3f4ef\"/><path d=\"M15 20 h13 M15 26 h13 M15 32 h13 M15 38 h13 M15 44 h13\" stroke=\"#b9c6d2\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M36 20 h13 M36 26 h13 M36 32 h13 M36 38 h13 M36 44 h13\" stroke=\"#b9c6d2\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M23.4 16 V46 M44 16 V46\" stroke=\"#c8402f\" stroke-width=\"1.1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M15 20 h6 M15 32 h6\" stroke=\"#2b2b33\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M36 26 h6 M36 38 h6\" stroke=\"#2b2b33\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M46 50 h5 v9 l-2.5 -2.4 l-2.5 2.4 Z\" fill=\"#c8402f\"/></svg>"}', 460) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Contract', 'Contract', 'Papers and money', 'paper money accounts office agreement deal legal sign signed', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><rect x=\"16.4\" y=\"8.6\" width=\"34\" height=\"49\" rx=\"2\" fill=\"#00000026\"/><rect x=\"15\" y=\"7\" width=\"34\" height=\"49\" rx=\"2\" fill=\"#fdfdfb\"/><path d=\"M23 14 h18\" stroke=\"#2b2b33\" stroke-width=\"2.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 21 h24 M20 26 h21 M20 31 h24 M20 36 h16\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 48 Q23 41 25 46 Q26 50 29 44 Q31 42 32 47 H37\" stroke=\"#3b6fb6\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 51.4 H37\" stroke=\"#2b2b33\" stroke-width=\"1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"43\" cy=\"47\" r=\"5.6\" fill=\"#c8402f\"/><path d=\"M40 51 L38.6 59 L43 56.4 L47.4 59 L46 51 Z\" fill=\"#c8402f\"/><circle cx=\"43\" cy=\"47\" r=\"3\" fill=\"#f0a093\"/></svg>"}', 461) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('BankStatement', 'Bank statement', 'Papers and money', 'paper money accounts office bank account balance transactions', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><rect x=\"16.4\" y=\"8.6\" width=\"34\" height=\"49\" rx=\"2\" fill=\"#00000026\"/><rect x=\"15\" y=\"7\" width=\"34\" height=\"49\" rx=\"2\" fill=\"#fdfdfb\"/><path d=\"M19 17 L27 11 L35 17 Z\" fill=\"#27497c\"/><path d=\"M21 18.6 v4 M25 18.6 v4 M29 18.6 v4 M33 18.6 v4\" stroke=\"#27497c\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M19 24.4 H35\" stroke=\"#27497c\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M39 14 h6 M39 19 h6\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M19 30 h14\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M38 30 h7\" stroke=\"#3b9b6f\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M19 36 h14\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M38 36 h7\" stroke=\"#c8402f\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M19 42 h14\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M38 42 h7\" stroke=\"#3b9b6f\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M19 48 h14\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M38 48 h7\" stroke=\"#c8402f\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 462) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Cheque', 'Cheque', 'Papers and money', 'paper money accounts office check bank pay payment', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><g transform=\"rotate(-7 32 32)\"><rect x=\"6\" y=\"19\" width=\"53\" height=\"28\" rx=\"2\" fill=\"#00000026\"/><rect x=\"5\" y=\"17\" width=\"53\" height=\"28\" rx=\"2\" fill=\"#d9efe6\"/><rect x=\"5\" y=\"17\" width=\"53\" height=\"5\" rx=\"2\" fill=\"#2f8f9b\"/><path d=\"M9 28 h26\" stroke=\"#2b2b33\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M9 34 h21\" stroke=\"#2b2b33\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"41\" y=\"25\" width=\"13\" height=\"7\" rx=\"1\" fill=\"#ffffff\" stroke=\"#2f8f9b\" stroke-width=\"1.2\"/><path d=\"M45.872 27.220000000000002 Q45.32 26.576 44.4 26.576 Q42.836 26.576 42.836 27.68 Q42.836 28.6 44.4 28.6 Q46.056 28.6 46.056 29.612000000000002 Q46.056 30.716 44.4 30.716 Q43.296 30.716 42.744 29.98 M44.4 25.748 V31.544\" stroke=\"#2b2b33\" stroke-width=\"1.1\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M48 28.6 h4\" stroke=\"#2b2b33\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M37 40 q2.6 -6 4.4 -1 q1.4 2.6 3.6 -2 q1.6 -1.6 2.4 2 h5\" stroke=\"#3b6fb6\" stroke-width=\"1.7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M9 41 h17\" stroke=\"#7fa9a0\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>"}', 463) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Banknotes', 'Banknotes', 'Papers and money', 'paper money accounts office cash notes pay bills currency', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><g transform=\"rotate(-12 32 34)\"><rect x=\"9\" y=\"16\" width=\"44\" height=\"23\" rx=\"2\" fill=\"#2c7a55\"/></g><g transform=\"rotate(-3 32 34)\"><rect x=\"9\" y=\"20\" width=\"46\" height=\"24\" rx=\"2\" fill=\"#4fa97f\"/></g><rect x=\"8\" y=\"26\" width=\"48\" height=\"25\" rx=\"2\" fill=\"#3b9b6f\"/><rect x=\"11\" y=\"29\" width=\"42\" height=\"19\" rx=\"1\" fill=\"none\" stroke=\"#c9ead9\" stroke-width=\"1.4\"/><circle cx=\"32\" cy=\"38.5\" r=\"7.4\" fill=\"#c9ead9\"/><path d=\"M34.24 36.4 Q33.4 35.42 32 35.42 Q29.62 35.42 29.62 37.1 Q29.62 38.5 32 38.5 Q34.52 38.5 34.52 40.04 Q34.52 41.72 32 41.72 Q30.32 41.72 29.48 40.6 M32 34.16 V42.98\" stroke=\"#2c7a55\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"16.6\" cy=\"38.5\" r=\"2.2\" fill=\"#c9ead9\"/><circle cx=\"47.4\" cy=\"38.5\" r=\"2.2\" fill=\"#c9ead9\"/></svg>"}', 464) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Coins', 'Coins', 'Papers and money', 'paper money accounts office coin cash change currency', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><ellipse cx=\"21\" cy=\"50\" rx=\"12.6\" ry=\"4.6\" fill=\"#b98a1c\"/><ellipse cx=\"21\" cy=\"45\" rx=\"12.6\" ry=\"4.6\" fill=\"#e3b12f\"/><ellipse cx=\"21\" cy=\"40\" rx=\"12.6\" ry=\"4.6\" fill=\"#b98a1c\"/><ellipse cx=\"21\" cy=\"35\" rx=\"12.6\" ry=\"4.6\" fill=\"#e3b12f\"/><ellipse cx=\"21\" cy=\"31\" rx=\"12.6\" ry=\"4.6\" fill=\"#f2cf63\"/><ellipse cx=\"45\" cy=\"50\" rx=\"11.6\" ry=\"4.4\" fill=\"#b98a1c\"/><ellipse cx=\"45\" cy=\"45\" rx=\"11.6\" ry=\"4.4\" fill=\"#e3b12f\"/><circle cx=\"44\" cy=\"25\" r=\"13.4\" fill=\"#e3b12f\"/><circle cx=\"44\" cy=\"25\" r=\"10.18\" fill=\"none\" stroke=\"#b98a1c\" stroke-width=\"1.4\"/><path d=\"M47.89818181818182 21.345454545454544 Q46.43636363636364 19.64 44 19.64 Q39.85818181818182 19.64 39.85818181818182 22.563636363636363 Q39.85818181818182 25 44 25 Q48.38545454545454 25 48.38545454545454 27.68 Q48.38545454545454 30.60363636363636 44 30.60363636363636 Q41.07636363636364 30.60363636363636 39.61454545454546 28.654545454545456 M44 17.447272727272725 V32.79636363636364\" stroke=\"#5a3a22\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 465) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('GoldCoin', 'Gold coin', 'Papers and money', 'paper money accounts office coin currency', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><circle cx=\"32\" cy=\"32\" r=\"23\" fill=\"#e3b12f\"/><circle cx=\"32\" cy=\"32\" r=\"17.48\" fill=\"none\" stroke=\"#b98a1c\" stroke-width=\"1.4\"/><path d=\"M38.69090909090909 25.727272727272727 Q36.18181818181818 22.799999999999997 32 22.799999999999997 Q24.89090909090909 22.799999999999997 24.89090909090909 27.81818181818182 Q24.89090909090909 32 32 32 Q39.52727272727273 32 39.52727272727273 36.6 Q39.52727272727273 41.61818181818182 32 41.61818181818182 Q26.981818181818184 41.61818181818182 24.472727272727273 38.27272727272727 M32 19.03636363636364 V45.38181818181818\" stroke=\"#5a3a22\" stroke-width=\"3.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M17 24 Q20 16 28 13.6\" fill=\"none\" stroke=\"#fbeab0\" stroke-width=\"2.6\" stroke-linecap=\"round\"/></svg>"}', 466) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('MoneyBag', 'Money bag', 'Papers and money', 'paper money accounts office cash savings wealth rich budget', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><path d=\"M24 18 Q10 30 10 43 Q10 56 32 56 Q54 56 54 43 Q54 30 40 18 Z\" fill=\"#c89a5a\"/><path d=\"M22 7 Q27 10 32 7 Q37 10 42 7 L39 18 H25 Z\" fill=\"#b38345\"/><rect x=\"22.6\" y=\"16\" width=\"18.8\" height=\"4.4\" rx=\"2\" fill=\"#c8402f\"/><path d=\"M36.8 33.5 Q35 31.4 32 31.4 Q26.9 31.4 26.9 35 Q26.9 38 32 38 Q37.4 38 37.4 41.3 Q37.4 44.9 32 44.9 Q28.4 44.9 26.6 42.5 M32 28.7 V47.6\" stroke=\"#fff3dc\" stroke-width=\"3.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 467) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Safe', 'Safe', 'Papers and money', 'paper money accounts office vault secure bank savings security', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><rect x=\"8\" y=\"9\" width=\"48\" height=\"43\" rx=\"3\" fill=\"#5b6877\"/><rect x=\"12\" y=\"13\" width=\"40\" height=\"35\" rx=\"2\" fill=\"#8996a5\"/><circle cx=\"33\" cy=\"30.5\" r=\"10\" fill=\"#5b6877\"/><circle cx=\"33\" cy=\"30.5\" r=\"7\" fill=\"#d3dae2\"/><path d=\"M33 21.6 V39.4 M24 30.5 H42\" stroke=\"#2b2b33\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"33\" cy=\"30.5\" r=\"2.6\" fill=\"#2b2b33\"/><rect x=\"14.4\" y=\"17\" width=\"3\" height=\"7\" rx=\"1\" fill=\"#2b2b33\"/><rect x=\"14.4\" y=\"37\" width=\"3\" height=\"7\" rx=\"1\" fill=\"#2b2b33\"/><path d=\"M15 52 V56 M49 52 V56\" stroke=\"#2b2b33\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 468) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Calculator', 'Calculator', 'Papers and money', 'paper money accounts office sums maths add numbers', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><rect x=\"14\" y=\"6\" width=\"36\" height=\"52\" rx=\"4\" fill=\"#2b2b33\"/><rect x=\"18\" y=\"10\" width=\"28\" height=\"11\" rx=\"1.4\" fill=\"#c3e6c8\"/><path d=\"M33 18 v-5 M37.6 18 v-5 h3 v5 Z\" stroke=\"#2b2b33\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"18\" y=\"25.6\" width=\"5.8\" height=\"5.8\" rx=\"1.2\" fill=\"#8996a5\"/><rect x=\"25.4\" y=\"25.6\" width=\"5.8\" height=\"5.8\" rx=\"1.2\" fill=\"#8996a5\"/><rect x=\"32.8\" y=\"25.6\" width=\"5.8\" height=\"5.8\" rx=\"1.2\" fill=\"#8996a5\"/><rect x=\"40.2\" y=\"25.6\" width=\"5.8\" height=\"5.8\" rx=\"1.2\" fill=\"#e8832f\"/><rect x=\"18\" y=\"33\" width=\"5.8\" height=\"5.8\" rx=\"1.2\" fill=\"#ffffff\"/><rect x=\"25.4\" y=\"33\" width=\"5.8\" height=\"5.8\" rx=\"1.2\" fill=\"#ffffff\"/><rect x=\"32.8\" y=\"33\" width=\"5.8\" height=\"5.8\" rx=\"1.2\" fill=\"#ffffff\"/><rect x=\"40.2\" y=\"33\" width=\"5.8\" height=\"5.8\" rx=\"1.2\" fill=\"#e8832f\"/><rect x=\"18\" y=\"40.4\" width=\"5.8\" height=\"5.8\" rx=\"1.2\" fill=\"#ffffff\"/><rect x=\"25.4\" y=\"40.4\" width=\"5.8\" height=\"5.8\" rx=\"1.2\" fill=\"#ffffff\"/><rect x=\"32.8\" y=\"40.4\" width=\"5.8\" height=\"5.8\" rx=\"1.2\" fill=\"#ffffff\"/><rect x=\"40.2\" y=\"40.4\" width=\"5.8\" height=\"5.8\" rx=\"1.2\" fill=\"#e8832f\"/><rect x=\"18\" y=\"47.8\" width=\"5.8\" height=\"5.8\" rx=\"1.2\" fill=\"#ffffff\"/><rect x=\"25.4\" y=\"47.8\" width=\"5.8\" height=\"5.8\" rx=\"1.2\" fill=\"#ffffff\"/><rect x=\"32.8\" y=\"47.8\" width=\"5.8\" height=\"5.8\" rx=\"1.2\" fill=\"#ffffff\"/><rect x=\"40.2\" y=\"47.8\" width=\"5.8\" height=\"5.8\" rx=\"1.2\" fill=\"#e8832f\"/></svg>"}', 469) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Folder', 'Folder', 'Papers and money', 'paper money accounts office files documents storage', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><path d=\"M8 16 Q8 13 11 13 H25 L30 18 H53 Q56 18 56 21 V48 H8 Z\" fill=\"#d99a2b\"/><rect x=\"13\" y=\"21\" width=\"38\" height=\"22\" fill=\"#fdfdfb\"/><path d=\"M17 25.4 h20\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M8 29 Q8 27 10 27 H54 Q56 27 56 29 V49 Q56 52 53 52 H11 Q8 52 8 49 Z\" fill=\"#f0b93a\"/></svg>"}', 470) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Document', 'Document', 'Papers and money', 'paper money accounts office page letter text file form', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><path d=\"M15 9 Q15 7 17 7 H38 L49 18 V54 Q49 56 47 56 H17 Q15 56 15 54 Z\" fill=\"#fdfdfb\" stroke=\"#d3dae2\" stroke-width=\"1.2\"/><path d=\"M38 7 L49 18 H38 Z\" fill=\"#b9c9d9\"/><path d=\"M20 24 h24 M20 30 h20 M20 36 h24 M20 42 h22 M20 48 h14\" stroke=\"#8fa2b6\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 471) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Report', 'Report', 'Papers and money', 'paper money accounts office analysis results summary document', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><rect x=\"16.4\" y=\"8.6\" width=\"34\" height=\"49\" rx=\"2\" fill=\"#00000026\"/><rect x=\"15\" y=\"7\" width=\"34\" height=\"49\" rx=\"2\" fill=\"#fdfdfb\"/><rect x=\"15\" y=\"7\" width=\"34\" height=\"9\" rx=\"2\" fill=\"#2f8f9b\"/><path d=\"M19 11.6 h16\" stroke=\"#ffffff\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"20\" y=\"33\" width=\"5\" height=\"9\" fill=\"#3b6fb6\"/><rect x=\"27\" y=\"27\" width=\"5\" height=\"15\" fill=\"#e8832f\"/><rect x=\"34\" y=\"22\" width=\"5\" height=\"20\" fill=\"#3b9b6f\"/><path d=\"M18.6 42.6 H45\" stroke=\"#2b2b33\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 48 h24 M20 52 h16\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 472) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Spreadsheet', 'Spreadsheet', 'Papers and money', 'paper money accounts office table rows columns cells numbers data', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><rect x=\"9\" y=\"12\" width=\"48\" height=\"42\" rx=\"2\" fill=\"#00000026\"/><rect x=\"8\" y=\"10\" width=\"48\" height=\"42\" rx=\"2\" fill=\"#fdfdfb\"/><rect x=\"8\" y=\"10\" width=\"48\" height=\"8\" rx=\"2\" fill=\"#3b9b6f\"/><rect x=\"8\" y=\"18\" width=\"10\" height=\"34\" fill=\"#cfe8da\"/><path d=\"M8 26.4 H56 M8 34.8 H56 M8 43.2 H56 M18 18 V52 M30.6 18 V52 M43.2 18 V52\" stroke=\"#a5bdb0\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"31.2\" y=\"27\" width=\"11.4\" height=\"7.2\" fill=\"#9ed8b8\"/><path d=\"M21 22.4 h6 M21 31 h6 M21 39 h6\" stroke=\"#8996a5\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M46 22.4 h6 M46 39 h6\" stroke=\"#8996a5\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M34 47.6 h6\" stroke=\"#2b2b33\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M21 47.6 h6\" stroke=\"#2b2b33\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 473) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Clipboard', 'Clipboard', 'Papers and money', 'paper money accounts office checklist list tasks form', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><rect x=\"12\" y=\"10\" width=\"40\" height=\"47\" rx=\"3\" fill=\"#a8703a\"/><rect x=\"16\" y=\"15\" width=\"32\" height=\"38\" fill=\"#fdfdfb\"/><path d=\"M24 14 V11 Q24 9 27 9 H28 Q29 5 32 5 Q35 5 36 9 H37 Q40 9 40 11 V14 Z\" fill=\"#5b6877\"/><path d=\"M19.200000000000003 22 L21.12 23.92 L24.240000000000002 19.84\" stroke=\"#3b9b6f\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M28 22 h16\" stroke=\"#a9b6c4\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M19.200000000000003 30 L21.12 31.92 L24.240000000000002 27.84\" stroke=\"#3b9b6f\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M28 30 h16\" stroke=\"#a9b6c4\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M19.200000000000003 38 L21.12 39.92 L24.240000000000002 35.84\" stroke=\"#3b9b6f\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M28 38 h16\" stroke=\"#a9b6c4\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"19.4\" y=\"44\" width=\"4.4\" height=\"4.4\" rx=\"0.6\" fill=\"none\" stroke=\"#8996a5\" stroke-width=\"1.2\"/><path d=\"M28 46 h16\" stroke=\"#a9b6c4\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 474) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Notebook', 'Notebook', 'Papers and money', 'paper money accounts office notes jotter journal diary write', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><rect x=\"15\" y=\"7\" width=\"35\" height=\"50\" rx=\"3\" fill=\"#e8832f\"/><rect x=\"15\" y=\"7\" width=\"7\" height=\"50\" rx=\"2\" fill=\"#b85f18\"/><rect x=\"27\" y=\"15\" width=\"18\" height=\"11\" rx=\"1\" fill=\"#fff3dc\"/><path d=\"M30 19 h12 M30 22.6 h8\" stroke=\"#5a3a22\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M11 12 h8\" stroke=\"#8996a5\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M11 20 h8\" stroke=\"#8996a5\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M11 28 h8\" stroke=\"#8996a5\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M11 36 h8\" stroke=\"#8996a5\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M11 44 h8\" stroke=\"#8996a5\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M11 52 h8\" stroke=\"#8996a5\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 475) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Calendar', 'Calendar', 'Papers and money', 'paper money accounts office date month schedule deadline day', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><rect x=\"10\" y=\"14\" width=\"46\" height=\"42\" rx=\"3\" fill=\"#00000026\"/><rect x=\"9\" y=\"12\" width=\"46\" height=\"42\" rx=\"3\" fill=\"#fdfdfb\"/><path d=\"M9 15 Q9 12 12 12 H52 Q55 12 55 15 V23 H9 Z\" fill=\"#c8402f\"/><path d=\"M20 7 V16 M44 7 V16\" stroke=\"#2b2b33\" stroke-width=\"3.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"27\" width=\"5\" height=\"5\" rx=\"1\" fill=\"#c9d4df\"/><rect x=\"22\" y=\"27\" width=\"5\" height=\"5\" rx=\"1\" fill=\"#c9d4df\"/><rect x=\"30\" y=\"27\" width=\"5\" height=\"5\" rx=\"1\" fill=\"#c9d4df\"/><rect x=\"38\" y=\"27\" width=\"5\" height=\"5\" rx=\"1\" fill=\"#c9d4df\"/><rect x=\"46\" y=\"27\" width=\"5\" height=\"5\" rx=\"1\" fill=\"#c9d4df\"/><rect x=\"14\" y=\"34.6\" width=\"5\" height=\"5\" rx=\"1\" fill=\"#c9d4df\"/><rect x=\"22\" y=\"34.6\" width=\"5\" height=\"5\" rx=\"1\" fill=\"#c9d4df\"/><rect x=\"30\" y=\"34.6\" width=\"5\" height=\"5\" rx=\"1\" fill=\"#c9d4df\"/><rect x=\"38\" y=\"34.6\" width=\"5\" height=\"5\" rx=\"1\" fill=\"#c9d4df\"/><rect x=\"46\" y=\"34.6\" width=\"5\" height=\"5\" rx=\"1\" fill=\"#c9d4df\"/><rect x=\"14\" y=\"42.2\" width=\"5\" height=\"5\" rx=\"1\" fill=\"#c9d4df\"/><rect x=\"22\" y=\"42.2\" width=\"5\" height=\"5\" rx=\"1\" fill=\"#c9d4df\"/><rect x=\"30\" y=\"42.2\" width=\"5\" height=\"5\" rx=\"1\" fill=\"#c9d4df\"/><rect x=\"38\" y=\"42.2\" width=\"5\" height=\"5\" rx=\"1\" fill=\"#c9d4df\"/><rect x=\"46\" y=\"42.2\" width=\"5\" height=\"5\" rx=\"1\" fill=\"#c9d4df\"/><rect x=\"38\" y=\"34.6\" width=\"5\" height=\"5\" rx=\"1\" fill=\"#c8402f\"/><rect x=\"14\" y=\"27\" width=\"5\" height=\"5\" rx=\"1\" fill=\"#3b6fb6\"/></svg>"}', 476) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('BarChart', 'Bar chart', 'Papers and money', 'paper money accounts office graph statistics data numbers', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><rect x=\"8\" y=\"9\" width=\"48\" height=\"44\" rx=\"3\" fill=\"#fdfdfb\"/><rect x=\"15\" y=\"33\" width=\"7\" height=\"13\" fill=\"#3b6fb6\"/><rect x=\"25\" y=\"24\" width=\"7\" height=\"22\" fill=\"#e8832f\"/><rect x=\"35\" y=\"28\" width=\"7\" height=\"18\" fill=\"#3b9b6f\"/><rect x=\"45\" y=\"16\" width=\"7\" height=\"30\" fill=\"#8a5bb6\"/><path d=\"M12 13 V46.6 H54\" stroke=\"#2b2b33\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 477) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('PieChart', 'Pie chart', 'Papers and money', 'paper money accounts office graph statistics share data', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><circle cx=\"32\" cy=\"32\" r=\"23\" fill=\"#3b6fb6\"/><path d=\"M32 32 V9 A23 23 0 0 1 54.6 36.4 Z\" fill=\"#e8832f\"/><path d=\"M32 32 L54.6 36.4 A23 23 0 0 1 34 54.9 Z\" fill=\"#3b9b6f\"/><path d=\"M32 9 V32 L54.6 36.4 M32 32 L34 54.9\" stroke=\"#ffffff\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 478) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ChartGoingUp', 'Chart going up', 'Papers and money', 'paper money accounts office growth profit increase graph rise', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><rect x=\"8\" y=\"9\" width=\"48\" height=\"44\" rx=\"3\" fill=\"#fdfdfb\"/><path d=\"M12 13 V47 H54\" stroke=\"#2b2b33\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M15 45.6 V40 L25 32 L33 36 L47 20 V45.6 Z\" fill=\"#c9ead9\"/><path d=\"M15 40 L25 32 L33 36 L49 18\" stroke=\"#3b9b6f\" stroke-width=\"3.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M42 15 H52.4 V25.4 Z\" fill=\"#3b9b6f\"/></svg>"}', 479) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('ChartGoingDown', 'Chart going down', 'Papers and money', 'paper money accounts office loss decline decrease graph fall', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><rect x=\"8\" y=\"9\" width=\"48\" height=\"44\" rx=\"3\" fill=\"#fdfdfb\"/><path d=\"M12 13 V47 H54\" stroke=\"#2b2b33\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M15 45.6 V18 L25 26 L33 23 L47 38 V45.6 Z\" fill=\"#f9d6cf\"/><path d=\"M15 18 L25 26 L33 23 L48 39\" stroke=\"#c8402f\" stroke-width=\"3.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M41 42.4 H51.4 V32 Z\" fill=\"#c8402f\"/></svg>"}', 480) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Envelope', 'Envelope', 'Papers and money', 'paper money accounts office letter mail post message email', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><rect x=\"8\" y=\"17\" width=\"50\" height=\"34\" rx=\"2\" fill=\"#00000026\"/><rect x=\"7\" y=\"15\" width=\"50\" height=\"34\" rx=\"2\" fill=\"#fdfdfb\" stroke=\"#d3dae2\" stroke-width=\"1.2\"/><path d=\"M8 48 L26 32 M56 48 L38 32\" stroke=\"#b9c6d2\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M7 17 Q7 15 9 15 H55 Q57 15 57 17 L34 35.6 Q32 37 30 35.6 Z\" fill=\"#e6ecf2\" stroke=\"#a9b6c4\" stroke-width=\"1.6\"/><circle cx=\"32\" cy=\"33.6\" r=\"4.6\" fill=\"#c8402f\"/></svg>"}', 481) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('LetterBox', 'Letter box', 'Papers and money', 'paper money accounts office post mail letters postbox', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><path d=\"M17 25 Q17 8 32 8 Q47 8 47 25 V58 H17 Z\" fill=\"#c8402f\"/><rect x=\"14.6\" y=\"22\" width=\"34.8\" height=\"5\" rx=\"1.4\" fill=\"#8f2b20\"/><rect x=\"22\" y=\"31\" width=\"20\" height=\"4\" rx=\"1.4\" fill=\"#2b2b33\"/><rect x=\"23.4\" y=\"39\" width=\"17.2\" height=\"11\" rx=\"1\" fill=\"#fdfdfb\"/><path d=\"M26 42.6 h12 M26 46.4 h8\" stroke=\"#8996a5\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"54\" width=\"36\" height=\"5\" rx=\"1\" fill=\"#2b2b33\"/><path d=\"M28 31.6 h13 v-7 l-13 2 Z\" fill=\"#fff3dc\"/></svg>"}', 482) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('RubberStamp', 'Rubber stamp', 'Papers and money', 'paper money accounts office stamp approved approve', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><path d=\"M26 9 Q32 4 38 9 Q41 14 36 21 V31 H28 V21 Q23 14 26 9 Z\" fill=\"#a8703a\"/><path d=\"M17 31 H47 Q50 31 50 34 V41 H14 V34 Q14 31 17 31 Z\" fill=\"#5a3a22\"/><rect x=\"14\" y=\"40\" width=\"36\" height=\"4\" fill=\"#c8402f\"/><rect x=\"12\" y=\"50\" width=\"40\" height=\"6\" rx=\"1\" fill=\"none\" stroke=\"#c8402f\" stroke-width=\"2\"/><path d=\"M18 53 h28\" stroke=\"#c8402f\" stroke-width=\"1.7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 483) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('PostageStamp', 'Postage stamp', 'Papers and money', 'paper money accounts office stamp post mail letter', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><path d=\"M12 10 a2.5 2.5 0 0 0 5 0 h3 a2.5 2.5 0 0 0 5 0 h3 a2.5 2.5 0 0 0 5 0 h3 a2.5 2.5 0 0 0 5 0 h3 a2.5 2.5 0 0 0 5 0 h3 V10 V15 a2.5 2.5 0 0 0 0 5 v3 a2.5 2.5 0 0 0 0 5 v3 a2.5 2.5 0 0 0 0 5 v3 a2.5 2.5 0 0 0 0 5 v3 a2.5 2.5 0 0 0 0 5 v3 H52 V55 H12 Z\" fill=\"#fdfdfb\"/><circle cx=\"12\" cy=\"14\" r=\"2\" fill=\"#d8eeeb\"/><circle cx=\"52\" cy=\"14\" r=\"2\" fill=\"#d8eeeb\"/><circle cx=\"12\" cy=\"22\" r=\"2\" fill=\"#d8eeeb\"/><circle cx=\"52\" cy=\"22\" r=\"2\" fill=\"#d8eeeb\"/><circle cx=\"12\" cy=\"30\" r=\"2\" fill=\"#d8eeeb\"/><circle cx=\"52\" cy=\"30\" r=\"2\" fill=\"#d8eeeb\"/><circle cx=\"12\" cy=\"38\" r=\"2\" fill=\"#d8eeeb\"/><circle cx=\"52\" cy=\"38\" r=\"2\" fill=\"#d8eeeb\"/><circle cx=\"12\" cy=\"46\" r=\"2\" fill=\"#d8eeeb\"/><circle cx=\"52\" cy=\"46\" r=\"2\" fill=\"#d8eeeb\"/><circle cx=\"12\" cy=\"52\" r=\"2\" fill=\"#d8eeeb\"/><circle cx=\"52\" cy=\"52\" r=\"2\" fill=\"#d8eeeb\"/><circle cx=\"16\" cy=\"55\" r=\"2\" fill=\"#d8eeeb\"/><circle cx=\"24\" cy=\"55\" r=\"2\" fill=\"#d8eeeb\"/><circle cx=\"32\" cy=\"55\" r=\"2\" fill=\"#d8eeeb\"/><circle cx=\"40\" cy=\"55\" r=\"2\" fill=\"#d8eeeb\"/><circle cx=\"48\" cy=\"55\" r=\"2\" fill=\"#d8eeeb\"/><rect x=\"17\" y=\"17\" width=\"30\" height=\"32\" fill=\"#7cc0e8\"/><path d=\"M17 49 V40 L27 29 L35 38 L40 33 L47 41 V49 Z\" fill=\"#3b9b6f\"/><circle cx=\"39\" cy=\"24\" r=\"3.6\" fill=\"#ffe9a8\"/></svg>"}', 484) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Briefcase', 'Briefcase', 'Papers and money', 'paper money accounts office business work case lawyer', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><path d=\"M24 20 V14 Q24 11 27 11 H37 Q40 11 40 14 V20\" stroke=\"#2b2b33\" stroke-width=\"3.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"7\" y=\"19\" width=\"50\" height=\"33\" rx=\"4\" fill=\"#8a5a2b\"/><path d=\"M7 30 Q32 42 57 30 V23 Q57 19 53 19 H11 Q7 19 7 23 Z\" fill=\"#a8703a\"/><rect x=\"28\" y=\"32\" width=\"8\" height=\"7\" rx=\"1.4\" fill=\"#e3b12f\"/></svg>"}', 485) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('CreditCard', 'Credit card', 'Papers and money', 'paper money accounts office card debit bank pay payment plastic', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><g transform=\"rotate(-10 32 32)\"><rect x=\"7\" y=\"17\" width=\"51\" height=\"33\" rx=\"4\" fill=\"#00000026\"/><rect x=\"6\" y=\"15\" width=\"51\" height=\"33\" rx=\"4\" fill=\"#8a5bb6\"/><rect x=\"6\" y=\"21\" width=\"51\" height=\"6\" fill=\"#2b2b33\"/><rect x=\"11\" y=\"31\" width=\"9\" height=\"7\" rx=\"1.4\" fill=\"#e3b12f\"/><path d=\"M11 43 h6 M20 43 h6 M29 43 h6\" stroke=\"#fff3dc\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M45.6 36.4 q2 2.4 0 5 M48.8 34.6 q3.4 4.2 0 8.6 M52 32.8 q5 6 0 12.2\" stroke=\"#fff3dc\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>"}', 486) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('CardReader', 'Card reader', 'Papers and money', 'paper money accounts office terminal pay payment till contactless', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><rect x=\"19\" y=\"4\" width=\"24\" height=\"16\" rx=\"2\" fill=\"#3b6fb6\"/><rect x=\"19\" y=\"8\" width=\"24\" height=\"4\" fill=\"#2b2b33\"/><rect x=\"15\" y=\"14\" width=\"34\" height=\"44\" rx=\"5\" fill=\"#5b6877\"/><rect x=\"20\" y=\"19\" width=\"24\" height=\"11\" rx=\"1.4\" fill=\"#c3e6c8\"/><path d=\"M28.6 24 L31.32 26.72 L35.74 20.94\" stroke=\"#2c7a55\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"20.6\" y=\"34\" width=\"6.4\" height=\"4.6\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"28.8\" y=\"34\" width=\"6.4\" height=\"4.6\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"37\" y=\"34\" width=\"6.4\" height=\"4.6\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"20.6\" y=\"40.6\" width=\"6.4\" height=\"4.6\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"28.8\" y=\"40.6\" width=\"6.4\" height=\"4.6\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"37\" y=\"40.6\" width=\"6.4\" height=\"4.6\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"20.6\" y=\"47.2\" width=\"6.4\" height=\"4.6\" rx=\"1\" fill=\"#c8402f\"/><rect x=\"28.8\" y=\"47.2\" width=\"6.4\" height=\"4.6\" rx=\"1\" fill=\"#f0b93a\"/><rect x=\"37\" y=\"47.2\" width=\"6.4\" height=\"4.6\" rx=\"1\" fill=\"#4fc46a\"/></svg>"}', 487) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Wallet', 'Wallet', 'Papers and money', 'paper money accounts office purse cash cards', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><rect x=\"13\" y=\"11\" width=\"34\" height=\"14\" rx=\"1.4\" fill=\"#3b9b6f\"/><rect x=\"17\" y=\"14\" width=\"26\" height=\"10\" rx=\"1\" fill=\"#c9ead9\"/><path d=\"M9 20 Q9 17 12 17 H48 Q53 17 53 22 V48 Q53 52 49 52 H13 Q9 52 9 48 Z\" fill=\"#5a3a22\"/><path d=\"M13 22 H49\" stroke=\"#8a5f42\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M40 30 H57 V42 H40 Q35 42 35 36 Q35 30 40 30 Z\" fill=\"#7a5236\"/><circle cx=\"42\" cy=\"36\" r=\"2.6\" fill=\"#e3b12f\"/></svg>"}', 488) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('PiggyBank', 'Piggy bank', 'Papers and money', 'paper money accounts office savings save pig', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><ellipse cx=\"31\" cy=\"35\" rx=\"20\" ry=\"15.6\" fill=\"#e27aa0\"/><path d=\"M17 24 L18 13 L27 20 Z\" fill=\"#c9638a\"/><ellipse cx=\"50\" cy=\"37\" rx=\"5\" ry=\"6.4\" fill=\"#c9638a\"/><circle cx=\"49\" cy=\"35.6\" r=\"1.1\" fill=\"#5a3a22\"/><circle cx=\"51.4\" cy=\"35.6\" r=\"1.1\" fill=\"#5a3a22\"/><circle cx=\"42\" cy=\"29\" r=\"2\" fill=\"#2b2b33\"/><rect x=\"18\" y=\"46\" width=\"7\" height=\"9\" rx=\"1.6\" fill=\"#c9638a\"/><rect x=\"36\" y=\"46\" width=\"7\" height=\"9\" rx=\"1.6\" fill=\"#c9638a\"/><path d=\"M11 33 q-5 -1 -3.4 -6 q3 -1.6 3 2\" stroke=\"#e27aa0\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"27\" y=\"18.8\" width=\"10\" height=\"2.8\" rx=\"1.4\" fill=\"#5a3a22\"/><circle cx=\"32\" cy=\"10\" r=\"7\" fill=\"#e3b12f\"/><circle cx=\"32\" cy=\"10\" r=\"5.32\" fill=\"none\" stroke=\"#b98a1c\" stroke-width=\"1\"/><path d=\"M34.03636363636364 8.09090909090909 Q33.27272727272727 7.199999999999999 32 7.199999999999999 Q29.836363636363636 7.199999999999999 29.836363636363636 8.727272727272727 Q29.836363636363636 10 32 10 Q34.29090909090909 10 34.29090909090909 11.4 Q34.29090909090909 12.927272727272726 32 12.927272727272726 Q30.472727272727273 12.927272727272726 29.70909090909091 11.90909090909091 M32 6.054545454545455 V14.072727272727274\" stroke=\"#5a3a22\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 489) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('CashRegister', 'Cash register', 'Papers and money', 'paper money accounts office till shop sales checkout', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><rect x=\"13\" y=\"9\" width=\"17\" height=\"12\" rx=\"2\" fill=\"#2b2b33\"/><rect x=\"15.4\" y=\"11.4\" width=\"12.2\" height=\"7\" fill=\"#c3e6c8\"/><path d=\"M21 21 V26\" stroke=\"#5b6877\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M12 26 H52 L56 43 H8 Z\" fill=\"#2f8f9b\"/><rect x=\"27\" y=\"29.6\" width=\"4.6\" height=\"3.2\" rx=\"0.8\" fill=\"#ffffff\"/><rect x=\"33.2\" y=\"29.6\" width=\"4.6\" height=\"3.2\" rx=\"0.8\" fill=\"#ffffff\"/><rect x=\"39.4\" y=\"29.6\" width=\"4.6\" height=\"3.2\" rx=\"0.8\" fill=\"#ffffff\"/><rect x=\"45.6\" y=\"29.6\" width=\"4.6\" height=\"3.2\" rx=\"0.8\" fill=\"#e8832f\"/><rect x=\"27.5\" y=\"34.4\" width=\"4.6\" height=\"3.2\" rx=\"0.8\" fill=\"#ffffff\"/><rect x=\"33.7\" y=\"34.4\" width=\"4.6\" height=\"3.2\" rx=\"0.8\" fill=\"#ffffff\"/><rect x=\"39.9\" y=\"34.4\" width=\"4.6\" height=\"3.2\" rx=\"0.8\" fill=\"#ffffff\"/><rect x=\"46.1\" y=\"34.4\" width=\"4.6\" height=\"3.2\" rx=\"0.8\" fill=\"#e8832f\"/><rect x=\"28\" y=\"39.2\" width=\"4.6\" height=\"3.2\" rx=\"0.8\" fill=\"#ffffff\"/><rect x=\"34.2\" y=\"39.2\" width=\"4.6\" height=\"3.2\" rx=\"0.8\" fill=\"#ffffff\"/><rect x=\"40.4\" y=\"39.2\" width=\"4.6\" height=\"3.2\" rx=\"0.8\" fill=\"#ffffff\"/><rect x=\"46.6\" y=\"39.2\" width=\"4.6\" height=\"3.2\" rx=\"0.8\" fill=\"#e8832f\"/><path d=\"M13 29 H23 L22.4 38 H12 Z\" fill=\"#fdfdfb\"/><path d=\"M14.6 31.6 h6 M14.6 34.6 h6\" stroke=\"#8996a5\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"6\" y=\"43\" width=\"52\" height=\"12\" rx=\"2\" fill=\"#226b75\"/><path d=\"M28 49 H36\" stroke=\"#e3b12f\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 490) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('FilingCabinet', 'Filing cabinet', 'Papers and money', 'paper money accounts office files drawers records storage', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><rect x=\"16\" y=\"6\" width=\"32\" height=\"52\" rx=\"2\" fill=\"#5b6877\"/><rect x=\"19\" y=\"9\" width=\"26\" height=\"14\" rx=\"1.4\" fill=\"#8996a5\"/><rect x=\"27\" y=\"12\" width=\"10\" height=\"3.4\" rx=\"0.6\" fill=\"#fdfdfb\"/><path d=\"M28 19 h8\" stroke=\"#2b2b33\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"19\" y=\"25\" width=\"26\" height=\"14\" rx=\"1.4\" fill=\"#8996a5\"/><rect x=\"27\" y=\"28\" width=\"10\" height=\"3.4\" rx=\"0.6\" fill=\"#fdfdfb\"/><path d=\"M28 35 h8\" stroke=\"#2b2b33\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"19\" y=\"41\" width=\"26\" height=\"14\" rx=\"1.4\" fill=\"#8996a5\"/><rect x=\"27\" y=\"44\" width=\"10\" height=\"3.4\" rx=\"0.6\" fill=\"#fdfdfb\"/><path d=\"M28 51 h8\" stroke=\"#2b2b33\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 491) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('CardIndex', 'Card index', 'Papers and money', 'paper money accounts office contacts names cards box', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><path d=\"M10 30 H54 L50 54 H14 Z\" fill=\"#a8703a\"/><rect x=\"15\" y=\"15\" width=\"34\" height=\"20\" rx=\"1\" fill=\"#cfe0f0\"/><rect x=\"13\" y=\"20\" width=\"38\" height=\"16\" rx=\"1\" fill=\"#fff3dc\"/><rect x=\"11\" y=\"25\" width=\"42\" height=\"14\" rx=\"1\" fill=\"#fdfdfb\"/><path d=\"M17 15 V11 H26 V15 Z\" fill=\"#c8402f\"/><path d=\"M30 20 V16 H39 V20 Z\" fill=\"#3b9b6f\"/><path d=\"M15 29 h24\" stroke=\"#8996a5\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M10 33 H54 L50.4 54 H13.6 Z\" fill=\"#a8703a\"/><rect x=\"26\" y=\"41\" width=\"12\" height=\"6\" rx=\"1\" fill=\"#fff3dc\"/></svg>"}', 492) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Payslip', 'Payslip', 'Papers and money', 'paper money accounts office wages salary pay employee payroll', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><rect x=\"9.4\" y=\"16.6\" width=\"48\" height=\"33\" rx=\"2\" fill=\"#00000026\"/><rect x=\"8\" y=\"15\" width=\"48\" height=\"33\" rx=\"2\" fill=\"#fdfdfb\"/><rect x=\"8\" y=\"15\" width=\"48\" height=\"8\" rx=\"2\" fill=\"#e8832f\"/><path d=\"M12 19 h18\" stroke=\"#ffffff\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M12 29 h13 M12 34 h10 M12 39 h13\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M31 26 V45\" stroke=\"#d3dae2\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M35 29 h16 M35 34 h16\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"35\" y=\"38\" width=\"17\" height=\"7\" rx=\"1\" fill=\"#c9ead9\"/><path d=\"M40.2 40 Q39.6 39.3 38.6 39.3 Q36.9 39.3 36.9 40.5 Q36.9 41.5 38.6 41.5 Q40.4 41.5 40.4 42.6 Q40.4 43.8 38.6 43.8 Q37.4 43.8 36.800000000000004 43 M38.6 38.4 V44.7\" stroke=\"#2c7a55\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M43 41.6 h6\" stroke=\"#2c7a55\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 493) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('PurchaseOrder', 'Purchase order', 'Papers and money', 'paper money accounts office order buy supplier procurement', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><rect x=\"16.4\" y=\"8.6\" width=\"34\" height=\"49\" rx=\"2\" fill=\"#00000026\"/><rect x=\"15\" y=\"7\" width=\"34\" height=\"49\" rx=\"2\" fill=\"#fdfdfb\"/><path d=\"M19 13 h14\" stroke=\"#2b2b33\" stroke-width=\"2.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M36 10 h2.4 l1.6 6 h6.4 l1.2 -4.4 h-8.6\" fill=\"#fdfdfb\" stroke=\"#e8832f\" stroke-width=\"1.7\" stroke-linejoin=\"round\"/><circle cx=\"40.6\" cy=\"18.8\" r=\"1.3\" fill=\"#e8832f\"/><circle cx=\"45.4\" cy=\"18.8\" r=\"1.3\" fill=\"#e8832f\"/><rect x=\"19\" y=\"25\" width=\"26\" height=\"5\" rx=\"1\" fill=\"#f4e6d2\"/><path d=\"M21.4 27.5 h10 M39 27.5 h4\" stroke=\"#b98a5a\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"19\" y=\"32\" width=\"26\" height=\"5\" rx=\"1\" fill=\"#f4e6d2\"/><path d=\"M21.4 34.5 h10 M39 34.5 h4\" stroke=\"#b98a5a\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"19\" y=\"39\" width=\"26\" height=\"5\" rx=\"1\" fill=\"#f4e6d2\"/><path d=\"M21.4 41.5 h10 M39 41.5 h4\" stroke=\"#b98a5a\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M19 49.6 h11\" stroke=\"#2b2b33\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"36\" y=\"47\" width=\"9\" height=\"5\" rx=\"1\" fill=\"#e8832f\"/></svg>"}', 494) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OverdueBill', 'Overdue bill', 'Papers and money', 'paper money accounts office late reminder debt unpaid invoice owed', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><rect x=\"16.4\" y=\"8.6\" width=\"34\" height=\"49\" rx=\"2\" fill=\"#00000026\"/><rect x=\"15\" y=\"7\" width=\"34\" height=\"49\" rx=\"2\" fill=\"#fdfdfb\"/><path d=\"M20 14 h14\" stroke=\"#2b2b33\" stroke-width=\"2.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 21 h24 M20 26 h20 M20 31 h24\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"rotate(-14 32 42)\"><rect x=\"15\" y=\"36.4\" width=\"34\" height=\"11\" rx=\"1.4\" fill=\"#fdfdfb\" stroke=\"#c8402f\" stroke-width=\"2.4\"/><path d=\"M21 42 h4 M28 42 h8 M39.6 42 h4\" stroke=\"#c8402f\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><circle cx=\"46\" cy=\"13\" r=\"8.4\" fill=\"#c8402f\"/><path d=\"M44.6 7.6 h2.8 l-.5 6.4 h-1.8 Z\" fill=\"#ffffff\"/><circle cx=\"46\" cy=\"17\" r=\"1.5\" fill=\"#ffffff\"/></svg>"}', 495) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Quote', 'Quote', 'Papers and money', 'paper money accounts office estimate price proposal offer', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><rect x=\"16.4\" y=\"8.6\" width=\"34\" height=\"49\" rx=\"2\" fill=\"#00000026\"/><rect x=\"15\" y=\"7\" width=\"34\" height=\"49\" rx=\"2\" fill=\"#fdfdfb\"/><path d=\"M20 13 h12\" stroke=\"#2b2b33\" stroke-width=\"2.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 20 h6 v6 q0 4 -4.4 5 v-2.6 q2 -.6 2 -2.4 h-3.6 Z M29 20 h6 v6 q0 4 -4.4 5 v-2.6 q2 -.6 2 -2.4 h-3.6 Z\" fill=\"#2f8f9b\"/><path d=\"M20 37 h24 M20 42 h18\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M41.92 47.2 Q41.2 46.36 40 46.36 Q37.96 46.36 37.96 47.8 Q37.96 49 40 49 Q42.16 49 42.16 50.32 Q42.16 51.76 40 51.76 Q38.56 51.76 37.84 50.8 M40 45.28 V52.84\" stroke=\"#2f8f9b\" stroke-width=\"1.7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 49 h13\" stroke=\"#2f8f9b\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 496) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Budget', 'Budget', 'Papers and money', 'paper money accounts office plan spending finance forecast', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><rect x=\"9.4\" y=\"13.6\" width=\"48\" height=\"40\" rx=\"2\" fill=\"#00000026\"/><rect x=\"8\" y=\"12\" width=\"48\" height=\"40\" rx=\"2\" fill=\"#fdfdfb\"/><circle cx=\"22\" cy=\"32\" r=\"11\" fill=\"#3b6fb6\"/><path d=\"M22 32 V21 A11 11 0 0 1 32 36.6 Z\" fill=\"#f0b93a\"/><path d=\"M22 32 L32 36.6 A11 11 0 0 1 17 41.8 Z\" fill=\"#c8402f\"/><rect x=\"38\" y=\"21\" width=\"4\" height=\"4\" rx=\"0.8\" fill=\"#3b6fb6\"/><path d=\"M45 23 h7\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"38\" y=\"29\" width=\"4\" height=\"4\" rx=\"0.8\" fill=\"#f0b93a\"/><path d=\"M45 31 h7\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"38\" y=\"37\" width=\"4\" height=\"4\" rx=\"0.8\" fill=\"#c8402f\"/><path d=\"M45 39 h7\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M12 16.6 h14\" stroke=\"#2b2b33\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 497) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('InsurancePolicy', 'Insurance policy', 'Papers and money', 'paper money accounts office insurance cover protection claim', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><rect x=\"16.4\" y=\"8.6\" width=\"34\" height=\"49\" rx=\"2\" fill=\"#00000026\"/><rect x=\"15\" y=\"7\" width=\"34\" height=\"49\" rx=\"2\" fill=\"#fdfdfb\"/><path d=\"M20 13 h18\" stroke=\"#2b2b33\" stroke-width=\"2.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 19.6 h24\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 25 L43 29 V36 Q43 46 32 51 Q21 46 21 36 V29 Z\" fill=\"#3b6fb6\"/><path d=\"M26.6 37.6 L30.6 41.6 L37.1 33.1\" stroke=\"#ffffff\" stroke-width=\"3.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 498) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('LoanAgreement', 'Loan agreement', 'Papers and money', 'paper money accounts office loan mortgage borrow credit bank', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><rect x=\"16.4\" y=\"8.6\" width=\"34\" height=\"49\" rx=\"2\" fill=\"#00000026\"/><rect x=\"15\" y=\"7\" width=\"34\" height=\"49\" rx=\"2\" fill=\"#fdfdfb\"/><path d=\"M20 13 h18\" stroke=\"#2b2b33\" stroke-width=\"2.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 19.6 h24 M20 24.4 h17\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M22 43 V35 L32 28 L42 35 V43 Z\" fill=\"#e8832f\"/><rect x=\"29.6\" y=\"37\" width=\"4.8\" height=\"6\" fill=\"#5a3a22\"/><path d=\"M20 50 Q23 45 25 48 T30 47.6 H36\" stroke=\"#3b6fb6\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"43\" cy=\"49\" r=\"6.4\" fill=\"#e3b12f\"/><circle cx=\"43\" cy=\"49\" r=\"4.86\" fill=\"none\" stroke=\"#b98a1c\" stroke-width=\"1\"/><path d=\"M44.86181818181818 47.25454545454546 Q44.163636363636364 46.44 43 46.44 Q41.02181818181818 46.44 41.02181818181818 47.836363636363636 Q41.02181818181818 49 43 49 Q45.094545454545454 49 45.094545454545454 50.28 Q45.094545454545454 51.67636363636364 43 51.67636363636364 Q41.60363636363636 51.67636363636364 40.905454545454546 50.74545454545454 M43 45.39272727272727 V52.723636363636366\" stroke=\"#5a3a22\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 499) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Certificate', 'Certificate', 'Papers and money', 'paper money accounts office award diploma qualification', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><rect x=\"6\" y=\"13\" width=\"52\" height=\"36\" rx=\"2\" fill=\"#00000026\"/><rect x=\"5\" y=\"11\" width=\"52\" height=\"36\" rx=\"2\" fill=\"#fff3dc\"/><rect x=\"8\" y=\"14\" width=\"46\" height=\"30\" rx=\"1\" fill=\"none\" stroke=\"#e3b12f\" stroke-width=\"1.6\"/><path d=\"M20 20 h22\" stroke=\"#5a3a22\" stroke-width=\"2.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M15 26.4 h32 M15 31 h24\" stroke=\"#b9a98a\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M40 40 L38 54 L43 51 L48 54 L46 40 Z\" fill=\"#c8402f\"/><circle cx=\"43\" cy=\"38\" r=\"6.6\" fill=\"#e3b12f\"/><circle cx=\"43\" cy=\"38\" r=\"3.8\" fill=\"#b98a1c\"/></svg>"}', 500) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('IdentityCard', 'Identity card', 'Papers and money', 'paper money accounts office id pass badge licence', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><rect x=\"8\" y=\"16\" width=\"50\" height=\"33\" rx=\"3\" fill=\"#00000026\"/><rect x=\"7\" y=\"14\" width=\"50\" height=\"33\" rx=\"3\" fill=\"#fdfdfb\"/><rect x=\"7\" y=\"14\" width=\"50\" height=\"7\" rx=\"3\" fill=\"#2f8f9b\"/><rect x=\"12\" y=\"25\" width=\"15\" height=\"17\" rx=\"1\" fill=\"#cfe0f0\"/><circle cx=\"19.5\" cy=\"31\" r=\"3.8\" fill=\"#c98d62\"/><path d=\"M13 42 Q13 36 19.5 36 Q26 36 26 42 Z\" fill=\"#c8402f\"/><path d=\"M32 28 h20 M32 33.4 h15 M32 38.8 h18\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 501) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Passport', 'Passport', 'Papers and money', 'paper money accounts office travel id border holiday', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><rect x=\"14\" y=\"6\" width=\"36\" height=\"52\" rx=\"3\" fill=\"#27497c\"/><circle cx=\"32\" cy=\"26\" r=\"10\" fill=\"none\" stroke=\"#e3b12f\" stroke-width=\"2\"/><ellipse cx=\"32\" cy=\"26\" rx=\"4.4\" ry=\"10\" fill=\"none\" stroke=\"#e3b12f\" stroke-width=\"1.6\"/><path d=\"M22 26 H42\" stroke=\"#e3b12f\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M23 44 h18 M23 49 h18\" stroke=\"#e3b12f\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M18 6.6 V57.4\" stroke=\"#1c3660\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 502) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('PriceTag', 'Price tag', 'Papers and money', 'paper money accounts office price sale shop label cost', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><g transform=\"rotate(8 32 32)\"><path d=\"M31 8 H54 Q56 8 56 10 V33 L32 56 Q30 58 28 56 L8 36 Q6 34 8 32 Z\" fill=\"#c8402f\"/><circle cx=\"47.6\" cy=\"16.4\" r=\"3.6\" fill=\"#f7efcd\"/><path d=\"M33.2 31 Q32 29.6 30 29.6 Q26.6 29.6 26.6 32 Q26.6 34 30 34 Q33.6 34 33.6 36.2 Q33.6 38.6 30 38.6 Q27.6 38.6 26.4 37 M30 27.8 V40.4\" stroke=\"#ffffff\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>"}', 503) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Scales', 'Scales', 'Papers and money', 'paper money accounts office balance weigh justice fair law', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><path d=\"M32 12 V50\" stroke=\"#b98a1c\" stroke-width=\"3.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M12 17 H52\" stroke=\"#b98a1c\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"12\" r=\"3.4\" fill=\"#e3b12f\"/><path d=\"M20 50 H44 L47 56 H17 Z\" fill=\"#b98a1c\"/><path d=\"M13 17 L6.6 36 M13 17 L19.4 36 M51 17 L44.6 36 M51 17 L57.4 36\" stroke=\"#e3b12f\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M4.6 36 H21.4 Q20 44 13 44 Q6 44 4.6 36 Z M42.6 36 H59.4 Q58 44 51 44 Q44 44 42.6 36 Z\" fill=\"#e3b12f\"/></svg>"}', 504) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Newspaper', 'Newspaper', 'Papers and money', 'paper money accounts office news press article', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><rect x=\"11\" y=\"11\" width=\"46\" height=\"43\" rx=\"2\" fill=\"#c9d1da\"/><rect x=\"8\" y=\"9\" width=\"42\" height=\"45\" rx=\"2\" fill=\"#fdfdfb\"/><path d=\"M12 15 h34\" stroke=\"#2b2b33\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"12\" y=\"22\" width=\"16\" height=\"13\" fill=\"#8fb7dc\"/><path d=\"M12 35 L18 28 L22 32 L25 29 L28 33 V35 Z\" fill=\"#3b9b6f\"/><path d=\"M32 23.4 h14 M32 28 h14 M32 32.6 h14\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M12 40 h34 M12 44.4 h34 M12 48.8 h22\" stroke=\"#a9b6c4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 505) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Abacus', 'Abacus', 'Papers and money', 'paper money accounts office counting sums maths beads', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><rect x=\"9\" y=\"9\" width=\"5\" height=\"48\" rx=\"1.6\" fill=\"#5a3a22\"/><rect x=\"50\" y=\"9\" width=\"5\" height=\"48\" rx=\"1.6\" fill=\"#5a3a22\"/><path d=\"M14 17 H50 M14 27 H50 M14 37 H50 M14 47 H50\" stroke=\"#8996a5\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"19.4\" cy=\"17\" rx=\"2.5\" ry=\"4.2\" fill=\"#c8402f\"/><ellipse cx=\"24.4\" cy=\"17\" rx=\"2.5\" ry=\"4.2\" fill=\"#c8402f\"/><ellipse cx=\"29.4\" cy=\"17\" rx=\"2.5\" ry=\"4.2\" fill=\"#c8402f\"/><ellipse cx=\"44.4\" cy=\"17\" rx=\"2.5\" ry=\"4.2\" fill=\"#c8402f\"/><ellipse cx=\"19.4\" cy=\"27\" rx=\"2.5\" ry=\"4.2\" fill=\"#3b6fb6\"/><ellipse cx=\"35.4\" cy=\"27\" rx=\"2.5\" ry=\"4.2\" fill=\"#3b6fb6\"/><ellipse cx=\"40.4\" cy=\"27\" rx=\"2.5\" ry=\"4.2\" fill=\"#3b6fb6\"/><ellipse cx=\"45.4\" cy=\"27\" rx=\"2.5\" ry=\"4.2\" fill=\"#3b6fb6\"/><ellipse cx=\"19.4\" cy=\"37\" rx=\"2.5\" ry=\"4.2\" fill=\"#f0b93a\"/><ellipse cx=\"24.4\" cy=\"37\" rx=\"2.5\" ry=\"4.2\" fill=\"#f0b93a\"/><ellipse cx=\"40.4\" cy=\"37\" rx=\"2.5\" ry=\"4.2\" fill=\"#f0b93a\"/><ellipse cx=\"45.4\" cy=\"37\" rx=\"2.5\" ry=\"4.2\" fill=\"#f0b93a\"/><ellipse cx=\"19.4\" cy=\"47\" rx=\"2.5\" ry=\"4.2\" fill=\"#3b9b6f\"/><ellipse cx=\"24.4\" cy=\"47\" rx=\"2.5\" ry=\"4.2\" fill=\"#3b9b6f\"/><ellipse cx=\"29.4\" cy=\"47\" rx=\"2.5\" ry=\"4.2\" fill=\"#3b9b6f\"/><ellipse cx=\"34.4\" cy=\"47\" rx=\"2.5\" ry=\"4.2\" fill=\"#3b9b6f\"/></svg>"}', 506) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('GrowingMoney', 'Growing money', 'Papers and money', 'paper money accounts office investment savings interest profit return', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><rect x=\"17\" y=\"40\" width=\"30\" height=\"5\" rx=\"1\" fill=\"#9a5216\"/><path d=\"M19 45 H45 L42 58 H22 Z\" fill=\"#b5651d\"/><path d=\"M32 40 V22\" stroke=\"#2c7a55\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 34 Q20 34 17 24 Q29 24 32 34 Z M32 30 Q44 30 47 20 Q35 20 32 30 Z\" fill=\"#5aa84f\"/><circle cx=\"32\" cy=\"15\" r=\"9.4\" fill=\"#e3b12f\"/><circle cx=\"32\" cy=\"15\" r=\"7.14\" fill=\"none\" stroke=\"#b98a1c\" stroke-width=\"1.4\"/><path d=\"M34.734545454545454 12.436363636363636 Q33.70909090909091 11.239999999999998 32 11.239999999999998 Q29.094545454545454 11.239999999999998 29.094545454545454 13.290909090909091 Q29.094545454545454 15 32 15 Q35.07636363636364 15 35.07636363636364 16.88 Q35.07636363636364 18.93090909090909 32 18.93090909090909 Q29.94909090909091 18.93090909090909 28.923636363636362 17.563636363636363 M32 9.701818181818181 V20.46909090909091\" stroke=\"#5a3a22\" stroke-width=\"1.7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 507) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Shares', 'Shares', 'Papers and money', 'paper money accounts office stock market invest trading exchange', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><rect x=\"7\" y=\"10\" width=\"50\" height=\"40\" rx=\"3\" fill=\"#2b2b33\"/><path d=\"M16 18 V40\" stroke=\"#3b9b6f\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"14\" y=\"22\" width=\"4.4\" height=\"14\" rx=\"0.8\" fill=\"#3b9b6f\"/><path d=\"M24 22 V43\" stroke=\"#c8402f\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"22\" y=\"26\" width=\"4.4\" height=\"13\" rx=\"0.8\" fill=\"#c8402f\"/><path d=\"M32 16 V36\" stroke=\"#3b9b6f\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"30\" y=\"20\" width=\"4.4\" height=\"12\" rx=\"0.8\" fill=\"#3b9b6f\"/><path d=\"M40 20 V39\" stroke=\"#c8402f\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"38\" y=\"24\" width=\"4.4\" height=\"11\" rx=\"0.8\" fill=\"#c8402f\"/><path d=\"M48 11 V33\" stroke=\"#3b9b6f\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"46\" y=\"15\" width=\"4.4\" height=\"14\" rx=\"0.8\" fill=\"#3b9b6f\"/><rect x=\"28\" y=\"50\" width=\"8\" height=\"4\" fill=\"#8996a5\"/><rect x=\"20\" y=\"53\" width=\"24\" height=\"3.6\" rx=\"1.6\" fill=\"#d3dae2\"/></svg>"}', 508) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('StickyNote', 'Sticky note', 'Papers and money', 'paper money accounts office reminder note memo', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><path d=\"M11 11 H53 V41 L41 53 H11 Z\" fill=\"#ffdd63\"/><path d=\"M53 41 H41 V53 Z\" fill=\"#d9ae2b\"/><path d=\"M18 22 h27 M18 29 h22 M18 36 h25\" stroke=\"#a8842a\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"11\" r=\"4\" fill=\"#c8402f\"/><circle cx=\"31\" cy=\"10\" r=\"1.3\" fill=\"#f2a59b\"/></svg>"}', 509) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Dog', 'Dog', 'Animals', 'animal pet puppy hound', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><circle cx=\"32\" cy=\"32\" r=\"19\" fill=\"#d9a066\"/><path d=\"M17 16 Q5 16 6 34 Q7 44 14 42 Q19 32 20 20 Z\" fill=\"#8a5a2b\"/><g transform=\"translate(64 0) scale(-1 1)\"><path d=\"M17 16 Q5 16 6 34 Q7 44 14 42 Q19 32 20 20 Z\" fill=\"#8a5a2b\"/></g><ellipse cx=\"32\" cy=\"41\" rx=\"10.6\" ry=\"8.6\" fill=\"#f4e0c6\"/><path d=\"M32 13 Q38 22 36 36 H28 Q26 22 32 13 Z\" fill=\"#f4e0c6\"/><circle cx=\"23.6\" cy=\"29\" r=\"2.6\" fill=\"#2b2b33\"/><circle cx=\"40.4\" cy=\"29\" r=\"2.6\" fill=\"#2b2b33\"/><circle cx=\"24.5\" cy=\"28.1\" r=\"0.83\" fill=\"#ffffff\"/><circle cx=\"41.3\" cy=\"28.1\" r=\"0.83\" fill=\"#ffffff\"/><ellipse cx=\"32\" cy=\"37\" rx=\"4\" ry=\"2.9\" fill=\"#2b2b33\"/><path d=\"M32 40 V43 M27.4 43 Q29.7 46 32 43 Q34.3 46 36.6 43\" stroke=\"#2b2b33\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M29 46.4 Q32 53.6 35 46.4 Z\" fill=\"#ef7f8f\"/></svg>"}', 510) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Cat', 'Cat', 'Animals', 'animal pet kitten', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><path d=\"M13 30 L12 8 L28 17 Z\" fill=\"#e8963e\"/><path d=\"M16 21 L15.4 13 L22.6 17 Z\" fill=\"#f6c6b4\"/><g transform=\"translate(64 0) scale(-1 1)\"><path d=\"M13 30 L12 8 L28 17 Z\" fill=\"#e8963e\"/><path d=\"M16 21 L15.4 13 L22.6 17 Z\" fill=\"#f6c6b4\"/></g><ellipse cx=\"32\" cy=\"34\" rx=\"21\" ry=\"18.6\" fill=\"#e8963e\"/><path d=\"M32 16 V22 M26.6 17 L27.4 21.6 M37.4 17 L36.6 21.6\" stroke=\"#b56a1c\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"32\" cy=\"42\" rx=\"9\" ry=\"6.6\" fill=\"#fff3dc\"/><ellipse cx=\"23.4\" cy=\"32\" rx=\"3\" ry=\"4\" fill=\"#7fc24f\"/><ellipse cx=\"23.4\" cy=\"32\" rx=\"1.3\" ry=\"3.6\" fill=\"#2b2b33\"/><g transform=\"translate(64 0) scale(-1 1)\"><ellipse cx=\"23.4\" cy=\"32\" rx=\"3\" ry=\"4\" fill=\"#7fc24f\"/><ellipse cx=\"23.4\" cy=\"32\" rx=\"1.3\" ry=\"3.6\" fill=\"#2b2b33\"/></g><path d=\"M29.6 38 H34.4 L32 40.6 Z\" fill=\"#d9607a\"/><path d=\"M32 40.6 V43.6 M28.4 43.6 Q30.2 46.6 32 43.6 Q33.8 46.6 35.6 43.6\" stroke=\"#2b2b33\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M18 40 L6 38 M18 43 L7 45 M46 40 L58 38 M46 43 L57 45\" stroke=\"#ffffff\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 511) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Rabbit', 'Rabbit', 'Animals', 'animal bunny pet hare', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><ellipse cx=\"24\" cy=\"15\" rx=\"5.4\" ry=\"15\" fill=\"#e4ddd6\"/><ellipse cx=\"24\" cy=\"16\" rx=\"2.6\" ry=\"11\" fill=\"#f2b3bd\"/><g transform=\"translate(64 0) scale(-1 1)\"><ellipse cx=\"24\" cy=\"15\" rx=\"5.4\" ry=\"15\" fill=\"#e4ddd6\"/><ellipse cx=\"24\" cy=\"16\" rx=\"2.6\" ry=\"11\" fill=\"#f2b3bd\"/></g><ellipse cx=\"32\" cy=\"40\" rx=\"18\" ry=\"16.6\" fill=\"#f0ebe5\"/><circle cx=\"24\" cy=\"37\" r=\"2.5\" fill=\"#2b2b33\"/><circle cx=\"40\" cy=\"37\" r=\"2.5\" fill=\"#2b2b33\"/><circle cx=\"24.9\" cy=\"36.1\" r=\"0.8\" fill=\"#ffffff\"/><circle cx=\"40.9\" cy=\"36.1\" r=\"0.8\" fill=\"#ffffff\"/><path d=\"M29.4 42 H34.6 L32 44.8 Z\" fill=\"#e27a8f\"/><path d=\"M32 45 V48 M28.4 48 Q30.2 51 32 48 Q33.8 51 35.6 48\" stroke=\"#2b2b33\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"29.6\" y=\"48.6\" width=\"2.3\" height=\"4.6\" rx=\"0.6\" fill=\"#ffffff\" stroke=\"#d3dae2\" stroke-width=\"0.7\"/><rect x=\"32.1\" y=\"48.6\" width=\"2.3\" height=\"4.6\" rx=\"0.6\" fill=\"#ffffff\" stroke=\"#d3dae2\" stroke-width=\"0.7\"/><circle cx=\"20\" cy=\"45\" r=\"3\" fill=\"#f6c9d0\"/><g transform=\"translate(64 0) scale(-1 1)\"><circle cx=\"20\" cy=\"45\" r=\"3\" fill=\"#f6c9d0\"/></g></svg>"}', 512) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Mouse', 'Mouse', 'Animals', 'animal pet rodent', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><circle cx=\"15\" cy=\"20\" r=\"10.6\" fill=\"#a3abb6\"/><circle cx=\"15\" cy=\"20\" r=\"6.4\" fill=\"#f0b9c4\"/><g transform=\"translate(64 0) scale(-1 1)\"><circle cx=\"15\" cy=\"20\" r=\"10.6\" fill=\"#a3abb6\"/><circle cx=\"15\" cy=\"20\" r=\"6.4\" fill=\"#f0b9c4\"/></g><path d=\"M12 34 Q12 20 32 20 Q52 20 52 34 Q48 50 32 55 Q16 50 12 34 Z\" fill=\"#b9c0ca\"/><circle cx=\"24.4\" cy=\"34\" r=\"2.6\" fill=\"#2b2b33\"/><circle cx=\"39.6\" cy=\"34\" r=\"2.6\" fill=\"#2b2b33\"/><circle cx=\"25.3\" cy=\"33.1\" r=\"0.83\" fill=\"#ffffff\"/><circle cx=\"40.5\" cy=\"33.1\" r=\"0.83\" fill=\"#ffffff\"/><circle cx=\"32\" cy=\"50\" r=\"3.4\" fill=\"#e27a8f\"/><path d=\"M24 46 L11 43 M24 49 L12 51 M40 46 L53 43 M40 49 L52 51\" stroke=\"#5b6877\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 513) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Hamster', 'Hamster', 'Animals', 'animal pet guinea rodent', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><circle cx=\"18\" cy=\"17\" r=\"6\" fill=\"#c98a4a\"/><circle cx=\"18\" cy=\"17\" r=\"3.2\" fill=\"#f2c0b0\"/><g transform=\"translate(64 0) scale(-1 1)\"><circle cx=\"18\" cy=\"17\" r=\"6\" fill=\"#c98a4a\"/><circle cx=\"18\" cy=\"17\" r=\"3.2\" fill=\"#f2c0b0\"/></g><ellipse cx=\"32\" cy=\"36\" rx=\"22\" ry=\"19.6\" fill=\"#e0a45e\"/><ellipse cx=\"20.4\" cy=\"42\" rx=\"8.4\" ry=\"8\" fill=\"#fff3dc\"/><g transform=\"translate(64 0) scale(-1 1)\"><ellipse cx=\"20.4\" cy=\"42\" rx=\"8.4\" ry=\"8\" fill=\"#fff3dc\"/></g><path d=\"M32 18 Q37 26 36 36 H28 Q27 26 32 18 Z\" fill=\"#fff3dc\"/><circle cx=\"23\" cy=\"31\" r=\"2.7\" fill=\"#2b2b33\"/><circle cx=\"41\" cy=\"31\" r=\"2.7\" fill=\"#2b2b33\"/><circle cx=\"23.9\" cy=\"30.1\" r=\"0.86\" fill=\"#ffffff\"/><circle cx=\"41.9\" cy=\"30.1\" r=\"0.86\" fill=\"#ffffff\"/><circle cx=\"32\" cy=\"37\" r=\"2.2\" fill=\"#d9607a\"/><path d=\"M32 39 V42 M28.8 42 Q30.4 45 32 42 Q33.6 45 35.2 42\" stroke=\"#2b2b33\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"30\" y=\"42.6\" width=\"4\" height=\"4\" rx=\"0.8\" fill=\"#ffffff\" stroke=\"#d3dae2\" stroke-width=\"0.7\"/></svg>"}', 514) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Horse', 'Horse', 'Animals', 'animal pony riding farm stable', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><path d=\"M20 60 Q17 42 24 30 L27 9 L32 15 L38 9 L41 22 L54 42 Q55 50 47 51 L40 45 Q38 52 44 60 Z\" fill=\"#a8683a\"/><path d=\"M27 11 Q16 20 15 36 Q14 48 16 60 H24 Q20 44 26 32 Q30 22 29 12 Z\" fill=\"#4a2c18\"/><circle cx=\"37.4\" cy=\"26\" r=\"2.3\" fill=\"#2b2b33\"/><ellipse cx=\"50\" cy=\"45\" rx=\"1.5\" ry=\"1.1\" fill=\"#2b2b33\"/><path d=\"M36 15 L40.6 24 L50 39 L46 40 Z\" fill=\"#fff3dc\"/><path d=\"M44 50.6 Q47 48 52 47.6\" fill=\"none\" stroke=\"#4a2c18\" stroke-width=\"1.5\"/></svg>"}', 515) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Cow', 'Cow', 'Animals', 'animal cattle farm milk beef', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><path d=\"M19 15 Q11 13 12 6\" stroke=\"#d9cdb4\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"11\" cy=\"24\" rx=\"7.6\" ry=\"4.4\" fill=\"#2b2b33\" transform=\"rotate(16 11 24)\"/><ellipse cx=\"11.6\" cy=\"24.4\" rx=\"4.4\" ry=\"2.2\" fill=\"#f2b3bd\" transform=\"rotate(16 11 24)\"/><g transform=\"translate(64 0) scale(-1 1)\"><path d=\"M19 15 Q11 13 12 6\" stroke=\"#d9cdb4\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"11\" cy=\"24\" rx=\"7.6\" ry=\"4.4\" fill=\"#2b2b33\" transform=\"rotate(16 11 24)\"/><ellipse cx=\"11.6\" cy=\"24.4\" rx=\"4.4\" ry=\"2.2\" fill=\"#f2b3bd\" transform=\"rotate(16 11 24)\"/></g><path d=\"M17 14 H47 Q49 30 44 46 H20 Q15 30 17 14 Z\" fill=\"#ffffff\"/><path d=\"M17 14 H30 Q31 26 22 33 Q16 28 17 14 Z\" fill=\"#2b2b33\"/><ellipse cx=\"32\" cy=\"46\" rx=\"15\" ry=\"10\" fill=\"#f2b3bd\"/><ellipse cx=\"26\" cy=\"45\" rx=\"2\" ry=\"2.9\" fill=\"#b5586c\"/><g transform=\"translate(64 0) scale(-1 1)\"><ellipse cx=\"26\" cy=\"45\" rx=\"2\" ry=\"2.9\" fill=\"#b5586c\"/></g><circle cx=\"24\" cy=\"27\" r=\"2.6\" fill=\"#ffffff\"/><circle cx=\"24\" cy=\"27\" r=\"1.9\" fill=\"#2b2b33\"/><circle cx=\"40.6\" cy=\"27\" r=\"2.4\" fill=\"#2b2b33\"/><path d=\"M27 51.4 Q32 54 37 51.4\" stroke=\"#b5586c\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 516) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Pig', 'Pig', 'Animals', 'animal farm pork piglet', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><path d=\"M14 24 L10 9 L27 15 Z\" fill=\"#e0708f\"/><g transform=\"translate(64 0) scale(-1 1)\"><path d=\"M14 24 L10 9 L27 15 Z\" fill=\"#e0708f\"/></g><circle cx=\"32\" cy=\"33\" r=\"20.6\" fill=\"#f4a3b8\"/><ellipse cx=\"32\" cy=\"39\" rx=\"9.6\" ry=\"7\" fill=\"#e0708f\"/><ellipse cx=\"28.4\" cy=\"39\" rx=\"1.7\" ry=\"2.8\" fill=\"#8f3a54\"/><g transform=\"translate(64 0) scale(-1 1)\"><ellipse cx=\"28.4\" cy=\"39\" rx=\"1.7\" ry=\"2.8\" fill=\"#8f3a54\"/></g><circle cx=\"22\" cy=\"28\" r=\"2.5\" fill=\"#2b2b33\"/><circle cx=\"42\" cy=\"28\" r=\"2.5\" fill=\"#2b2b33\"/><circle cx=\"22.9\" cy=\"27.1\" r=\"0.8\" fill=\"#ffffff\"/><circle cx=\"42.9\" cy=\"27.1\" r=\"0.8\" fill=\"#ffffff\"/><path d=\"M27 49.4 Q32 52.6 37 49.4\" stroke=\"#8f3a54\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 517) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Sheep', 'Sheep', 'Animals', 'animal lamb farm wool', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><circle cx=\"32\" cy=\"13\" r=\"9.4\" fill=\"#fbfaf6\"/><circle cx=\"21\" cy=\"16\" r=\"9.4\" fill=\"#fbfaf6\"/><circle cx=\"43\" cy=\"16\" r=\"9.4\" fill=\"#fbfaf6\"/><circle cx=\"13\" cy=\"25\" r=\"9.4\" fill=\"#fbfaf6\"/><circle cx=\"51\" cy=\"25\" r=\"9.4\" fill=\"#fbfaf6\"/><circle cx=\"12\" cy=\"37\" r=\"9.4\" fill=\"#fbfaf6\"/><circle cx=\"52\" cy=\"37\" r=\"9.4\" fill=\"#fbfaf6\"/><circle cx=\"18\" cy=\"47\" r=\"9.4\" fill=\"#fbfaf6\"/><circle cx=\"46\" cy=\"47\" r=\"9.4\" fill=\"#fbfaf6\"/><circle cx=\"32\" cy=\"50\" r=\"9.4\" fill=\"#fbfaf6\"/><circle cx=\"32\" cy=\"30\" r=\"18\" fill=\"#fbfaf6\"/><ellipse cx=\"15.6\" cy=\"31\" rx=\"6.4\" ry=\"3.4\" fill=\"#4a4450\" transform=\"rotate(-18 15.6 31)\"/><g transform=\"translate(64 0) scale(-1 1)\"><ellipse cx=\"15.6\" cy=\"31\" rx=\"6.4\" ry=\"3.4\" fill=\"#4a4450\" transform=\"rotate(-18 15.6 31)\"/></g><path d=\"M21 27 Q21 20 32 20 Q43 20 43 27 Q43 45 32 48 Q21 45 21 27 Z\" fill=\"#4a4450\"/><circle cx=\"26.6\" cy=\"30\" r=\"2.7\" fill=\"#ffffff\"/><circle cx=\"26.8\" cy=\"30.4\" r=\"1.4\" fill=\"#2b2b33\"/><g transform=\"translate(64 0) scale(-1 1)\"><circle cx=\"26.6\" cy=\"30\" r=\"2.7\" fill=\"#ffffff\"/><circle cx=\"26.8\" cy=\"30.4\" r=\"1.4\" fill=\"#2b2b33\"/></g><path d=\"M30 40 L32 42 L34 40 M32 42 V44\" stroke=\"#d9cdd6\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"26\" cy=\"18.6\" r=\"4.8\" fill=\"#fbfaf6\"/><circle cx=\"32\" cy=\"17\" r=\"4.8\" fill=\"#fbfaf6\"/><circle cx=\"38\" cy=\"18.6\" r=\"4.8\" fill=\"#fbfaf6\"/></svg>"}', 518) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Goat', 'Goat', 'Animals', 'animal farm kid billy', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><path d=\"M26 17 Q24 4 14 5 Q20 10 20.6 20 Z\" fill=\"#a89f8b\"/><path d=\"M19 24 Q7 21 5 29 Q13 32 20 29 Z\" fill=\"#d9cfc0\"/><g transform=\"translate(64 0) scale(-1 1)\"><path d=\"M26 17 Q24 4 14 5 Q20 10 20.6 20 Z\" fill=\"#a89f8b\"/><path d=\"M19 24 Q7 21 5 29 Q13 32 20 29 Z\" fill=\"#d9cfc0\"/></g><path d=\"M19 21 Q32 11 45 21 Q46 38 38 47 H26 Q18 38 19 21 Z\" fill=\"#efe8dc\"/><path d=\"M26 47 H38 Q36 58 32 60 Q28 58 26 47 Z\" fill=\"#cfc4b2\"/><ellipse cx=\"25.6\" cy=\"28\" rx=\"2.9\" ry=\"2.3\" fill=\"#e3b12f\"/><rect x=\"23.6\" y=\"27.4\" width=\"4\" height=\"1.3\" fill=\"#2b2b33\"/><g transform=\"translate(64 0) scale(-1 1)\"><ellipse cx=\"25.6\" cy=\"28\" rx=\"2.9\" ry=\"2.3\" fill=\"#e3b12f\"/><rect x=\"23.6\" y=\"27.4\" width=\"4\" height=\"1.3\" fill=\"#2b2b33\"/></g><ellipse cx=\"32\" cy=\"42\" rx=\"7\" ry=\"5\" fill=\"#f2c9c0\"/><path d=\"M29.4 40 H34.6 L32 42.6 Z\" fill=\"#9a5a5a\"/><path d=\"M32 42.6 V44.6\" stroke=\"#9a5a5a\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 519) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Donkey', 'Donkey', 'Animals', 'animal mule farm', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><ellipse cx=\"21\" cy=\"13\" rx=\"4.8\" ry=\"12.6\" fill=\"#8d8a90\" transform=\"rotate(-14 21 13)\"/><ellipse cx=\"21.4\" cy=\"14\" rx=\"2.2\" ry=\"9\" fill=\"#e6c9c4\" transform=\"rotate(-14 21 13)\"/><g transform=\"translate(64 0) scale(-1 1)\"><ellipse cx=\"21\" cy=\"13\" rx=\"4.8\" ry=\"12.6\" fill=\"#8d8a90\" transform=\"rotate(-14 21 13)\"/><ellipse cx=\"21.4\" cy=\"14\" rx=\"2.2\" ry=\"9\" fill=\"#e6c9c4\" transform=\"rotate(-14 21 13)\"/></g><path d=\"M19 23 Q32 15 45 23 Q46 38 40 50 H24 Q18 38 19 23 Z\" fill=\"#9d9aa1\"/><ellipse cx=\"32\" cy=\"47\" rx=\"12\" ry=\"9.4\" fill=\"#ece6e0\"/><path d=\"M28 11 Q32 6 36 11 L35 24 H29 Z\" fill=\"#4a4650\"/><circle cx=\"24\" cy=\"30\" r=\"2.6\" fill=\"#2b2b33\"/><circle cx=\"40\" cy=\"30\" r=\"2.6\" fill=\"#2b2b33\"/><circle cx=\"24.9\" cy=\"29.1\" r=\"0.83\" fill=\"#ffffff\"/><circle cx=\"40.9\" cy=\"29.1\" r=\"0.83\" fill=\"#ffffff\"/><ellipse cx=\"28\" cy=\"46\" rx=\"1.5\" ry=\"2\" fill=\"#5b6877\"/><g transform=\"translate(64 0) scale(-1 1)\"><ellipse cx=\"28\" cy=\"46\" rx=\"1.5\" ry=\"2\" fill=\"#5b6877\"/></g><path d=\"M27 51.4 Q32 54 37 51.4\" stroke=\"#5b6877\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 520) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Hen', 'Hen', 'Animals', 'animal chicken farm poultry bird eggs', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><path d=\"M8 27 Q16 31 23 28 Q28 14 40 14 Q49 15 48 27 Q50 50 31 51 Q13 50 8 27 Z\" fill=\"#b8643a\"/><path d=\"M17 33 Q28 30 37 37 Q31 46 22 43 Q17 39 17 33 Z\" fill=\"#8f4524\"/><path d=\"M36 15 Q35 7 39 9 Q41 4 43.6 9 Q48 7 46 16 Z\" fill=\"#c8402f\"/><circle cx=\"42\" cy=\"21\" r=\"2\" fill=\"#2b2b33\"/><path d=\"M48 21 L56 24.4 L48 27 Z\" fill=\"#f0b93a\"/><path d=\"M46 27 Q50 33 46 34.6 Q43 33 45 27 Z\" fill=\"#c8402f\"/><path d=\"M28 51 V57 M36 50.6 V57 M25 57.4 H31 M33 57.4 H39\" stroke=\"#e8832f\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 521) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Cockerel', 'Cockerel', 'Animals', 'animal rooster chicken farm bird', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><path d=\"M24 36 Q4 34 7 12 Q15 15 18 22 Q17 12 23 9 Q28 18 28 30 Z\" fill=\"#2c7a55\"/><path d=\"M22 32 Q32 30 35 15 Q38 11 43 12 Q50 14 48 24 Q50 46 34 50 Q20 48 20 36 Z\" fill=\"#d9722e\"/><path d=\"M36 13 Q33 5 38 7 Q40 1 43 6 Q48 3 47 12 Z\" fill=\"#c8402f\"/><circle cx=\"43\" cy=\"18.4\" r=\"2\" fill=\"#2b2b33\"/><path d=\"M48.6 18 L57 21.4 L48.6 24 Z\" fill=\"#f0b93a\"/><path d=\"M46 24 Q51 31 47 33 Q43.6 31 45 24 Z\" fill=\"#c8402f\"/><path d=\"M25 36 Q33 33 39 39 Q34 46 28 44 Q24 41 25 36 Z\" fill=\"#a8461a\"/><path d=\"M31 50 V57 M38 48.6 V57 M28 57.4 H34 M35.6 57.4 H41\" stroke=\"#f0b93a\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 522) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Chick', 'Chick', 'Animals', 'animal chicken baby bird yellow easter', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><circle cx=\"32\" cy=\"35\" r=\"19\" fill=\"#ffd94f\"/><path d=\"M32 16 Q30 10 34 8 M32 16 Q36 12 39 13\" stroke=\"#e3b12f\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"24.4\" cy=\"31\" r=\"2.6\" fill=\"#2b2b33\"/><circle cx=\"39.6\" cy=\"31\" r=\"2.6\" fill=\"#2b2b33\"/><circle cx=\"25.3\" cy=\"30.1\" r=\"0.83\" fill=\"#ffffff\"/><circle cx=\"40.5\" cy=\"30.1\" r=\"0.83\" fill=\"#ffffff\"/><path d=\"M27.6 36.6 H36.4 L32 42 Z\" fill=\"#e8832f\"/><path d=\"M14 34 Q8 40 13 46 Q18 44 18 36 Z\" fill=\"#f0c02e\"/><g transform=\"translate(64 0) scale(-1 1)\"><path d=\"M14 34 Q8 40 13 46 Q18 44 18 36 Z\" fill=\"#f0c02e\"/></g><path d=\"M27 53.6 V57.6 M37 53.6 V57.6 M24.4 58 H29 M35 58 H39.6\" stroke=\"#e8832f\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 523) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Duck', 'Duck', 'Animals', 'animal farm bird pond water', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><rect x=\"0\" y=\"47\" width=\"64\" height=\"17\" fill=\"#7cc0e8\"/><path d=\"M8 31 Q17 36 27 33 Q26 27 30 23 Q28 9 41 9 Q52 10 51 21 Q50 27 46 30 Q54 50 32 50 Q12 50 8 31 Z\" fill=\"#ffffff\"/><path d=\"M20 37 Q31 33 40 40 Q33 47 25 45 Q20 42 20 37 Z\" fill=\"#dfe5ea\"/><path d=\"M50 17 Q59 17 60 21 Q57 24 50 23.6 Z\" fill=\"#e8832f\"/><circle cx=\"43.4\" cy=\"17\" r=\"2\" fill=\"#2b2b33\"/><path d=\"M6 54 q4 -3 8 0 t8 0 t8 0 t8 0 t8 0 t8 0\" stroke=\"#ffffff\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 524) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Bird', 'Bird', 'Animals', 'animal robin garden wings fly', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><path d=\"M12 34 L3 44 L18 43 Z\" fill=\"#6b4a35\"/><path d=\"M11 36 Q14 15 33 14 Q50 15 50 31 Q48 50 30 50 Q15 49 11 36 Z\" fill=\"#8a6244\"/><path d=\"M34 22 Q50 20 50 31 Q48 50 31 50 Q25 36 34 22 Z\" fill=\"#e0562e\"/><path d=\"M14 35 Q24 27 33 36 Q26 46 17 42 Z\" fill=\"#6b4a35\"/><circle cx=\"40\" cy=\"24\" r=\"2.2\" fill=\"#2b2b33\"/><path d=\"M49.4 25 L58 28.4 L49.8 31 Z\" fill=\"#f0b93a\"/><path d=\"M28 50 V56 M35 49.6 V56 M25 56.6 H31 M32 56.6 H38\" stroke=\"#5a3a22\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 525) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Parrot', 'Parrot', 'Animals', 'animal bird tropical pet', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><path d=\"M24 44 L17 61 H27 L33 46 Z\" fill=\"#3b6fb6\"/><path d=\"M20 26 Q20 8 35 8 Q48 9 48 22 Q48 48 31 52 Q20 46 20 26 Z\" fill=\"#c8402f\"/><path d=\"M20 29 Q31 25 34 37 Q32 49 24 52 Q17 42 20 29 Z\" fill=\"#3b6fb6\"/><path d=\"M21 38 Q28 37 30 44 Q28 49 24 51 Q20 45 21 38 Z\" fill=\"#f0b93a\"/><circle cx=\"40\" cy=\"19\" r=\"5.4\" fill=\"#ffffff\"/><circle cx=\"41\" cy=\"19\" r=\"2.1\" fill=\"#2b2b33\"/><path d=\"M46 16 Q57 18 52 30 Q50 25 45.4 25 Z\" fill=\"#2b2b33\"/><path d=\"M9 52.6 H55\" stroke=\"#5a3a22\" stroke-width=\"3.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 526) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Owl', 'Owl', 'Animals', 'animal bird night wise', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><path d=\"M12 12 Q20 15 32 14 Q44 15 52 12 Q54 24 51 34 Q50 56 32 56 Q14 56 13 34 Q10 24 12 12 Z\" fill=\"#8a6244\"/><ellipse cx=\"32\" cy=\"44\" rx=\"11\" ry=\"11\" fill=\"#d9bb94\"/><path d=\"M24 40 q2 2.4 4 0\" stroke=\"#8a6244\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M30 40 q2 2.4 4 0\" stroke=\"#8a6244\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M36 40 q2 2.4 4 0\" stroke=\"#8a6244\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M27 45 q2 2.4 4 0\" stroke=\"#8a6244\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M33 45 q2 2.4 4 0\" stroke=\"#8a6244\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M30 50 q2 2.4 4 0\" stroke=\"#8a6244\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"23.4\" cy=\"27\" r=\"9\" fill=\"#f3dfc0\"/><circle cx=\"24.4\" cy=\"27\" r=\"5.4\" fill=\"#f0b93a\"/><circle cx=\"24.8\" cy=\"27\" r=\"3\" fill=\"#2b2b33\"/><g transform=\"translate(64 0) scale(-1 1)\"><circle cx=\"23.4\" cy=\"27\" r=\"9\" fill=\"#f3dfc0\"/><circle cx=\"24.4\" cy=\"27\" r=\"5.4\" fill=\"#f0b93a\"/><circle cx=\"24.8\" cy=\"27\" r=\"3\" fill=\"#2b2b33\"/></g><path d=\"M29 31 H35 L32 38 Z\" fill=\"#e8832f\"/></svg>"}', 527) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Penguin', 'Penguin', 'Animals', 'animal bird ice antarctic cold', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><ellipse cx=\"32\" cy=\"34\" rx=\"19\" ry=\"24\" fill=\"#2c3340\"/><path d=\"M14 30 Q5 38 9 48 Q15 44 17 38 Z\" fill=\"#2c3340\"/><g transform=\"translate(64 0) scale(-1 1)\"><path d=\"M14 30 Q5 38 9 48 Q15 44 17 38 Z\" fill=\"#2c3340\"/></g><ellipse cx=\"32\" cy=\"40\" rx=\"13\" ry=\"17\" fill=\"#ffffff\"/><circle cx=\"26\" cy=\"24\" r=\"7\" fill=\"#ffffff\"/><circle cx=\"27.4\" cy=\"24\" r=\"2.2\" fill=\"#2b2b33\"/><g transform=\"translate(64 0) scale(-1 1)\"><circle cx=\"26\" cy=\"24\" r=\"7\" fill=\"#ffffff\"/><circle cx=\"27.4\" cy=\"24\" r=\"2.2\" fill=\"#2b2b33\"/></g><path d=\"M27 29 H37 L32 35 Z\" fill=\"#e8832f\"/><ellipse cx=\"25.6\" cy=\"57.4\" rx=\"6\" ry=\"2.6\" fill=\"#e8832f\"/><g transform=\"translate(64 0) scale(-1 1)\"><ellipse cx=\"25.6\" cy=\"57.4\" rx=\"6\" ry=\"2.6\" fill=\"#e8832f\"/></g></svg>"}', 528) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Fox', 'Fox', 'Animals', 'animal wild woodland', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><path d=\"M11 30 L10 7 L28 20 Z\" fill=\"#e06a2b\"/><path d=\"M14 21 L13.6 13 L21 19 Z\" fill=\"#3a2a26\"/><g transform=\"translate(64 0) scale(-1 1)\"><path d=\"M11 30 L10 7 L28 20 Z\" fill=\"#e06a2b\"/><path d=\"M14 21 L13.6 13 L21 19 Z\" fill=\"#3a2a26\"/></g><path d=\"M9 27 Q20 16 32 18 Q44 16 55 27 Q49 44 32 56 Q15 44 9 27 Z\" fill=\"#e8732e\"/><path d=\"M9 27 Q22 30 28 42 L32 56 Q15 44 9 27 Z\" fill=\"#fff3dc\"/><g transform=\"translate(64 0) scale(-1 1)\"><path d=\"M9 27 Q22 30 28 42 L32 56 Q15 44 9 27 Z\" fill=\"#fff3dc\"/></g><circle cx=\"23\" cy=\"32\" r=\"2.5\" fill=\"#2b2b33\"/><circle cx=\"41\" cy=\"32\" r=\"2.5\" fill=\"#2b2b33\"/><circle cx=\"23.9\" cy=\"31.1\" r=\"0.8\" fill=\"#ffffff\"/><circle cx=\"41.9\" cy=\"31.1\" r=\"0.8\" fill=\"#ffffff\"/><ellipse cx=\"32\" cy=\"51\" rx=\"3.6\" ry=\"3\" fill=\"#2b2b33\"/></svg>"}', 529) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Bear', 'Bear', 'Animals', 'animal wild forest brown', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><circle cx=\"15.6\" cy=\"16.6\" r=\"8\" fill=\"#7a4f30\"/><circle cx=\"15.6\" cy=\"16.6\" r=\"4.2\" fill=\"#c49a72\"/><g transform=\"translate(64 0) scale(-1 1)\"><circle cx=\"15.6\" cy=\"16.6\" r=\"8\" fill=\"#7a4f30\"/><circle cx=\"15.6\" cy=\"16.6\" r=\"4.2\" fill=\"#c49a72\"/></g><circle cx=\"32\" cy=\"34\" r=\"21\" fill=\"#8a5a38\"/><ellipse cx=\"32\" cy=\"42\" rx=\"10.4\" ry=\"8.4\" fill=\"#d9b48c\"/><ellipse cx=\"32\" cy=\"38.4\" rx=\"4.2\" ry=\"3\" fill=\"#2b2b33\"/><path d=\"M32 41.6 V44.6 M28 44.6 Q30 47.6 32 44.6 Q34 47.6 36 44.6\" stroke=\"#2b2b33\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"23\" cy=\"29.6\" r=\"2.5\" fill=\"#2b2b33\"/><circle cx=\"41\" cy=\"29.6\" r=\"2.5\" fill=\"#2b2b33\"/><circle cx=\"23.9\" cy=\"28.7\" r=\"0.8\" fill=\"#ffffff\"/><circle cx=\"41.9\" cy=\"28.7\" r=\"0.8\" fill=\"#ffffff\"/></svg>"}', 530) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Wolf', 'Wolf', 'Animals', 'animal wild pack grey', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><path d=\"M12 30 L13 7 L27 19 Z\" fill=\"#6b7684\"/><path d=\"M16 21 L16.6 13 L22 18 Z\" fill=\"#c9a9a4\"/><g transform=\"translate(64 0) scale(-1 1)\"><path d=\"M12 30 L13 7 L27 19 Z\" fill=\"#6b7684\"/><path d=\"M16 21 L16.6 13 L22 18 Z\" fill=\"#c9a9a4\"/></g><path d=\"M9 32 Q18 16 32 17 Q46 16 55 32 L47 40 Q42 52 32 56 Q22 52 17 40 Z\" fill=\"#8c97a5\"/><path d=\"M17 40 Q24 34 28 42 L32 56 Q22 52 17 40 Z\" fill=\"#e9edf1\"/><g transform=\"translate(64 0) scale(-1 1)\"><path d=\"M17 40 Q24 34 28 42 L32 56 Q22 52 17 40 Z\" fill=\"#e9edf1\"/></g><path d=\"M32 20 L36 38 H28 Z\" fill=\"#6b7684\"/><ellipse cx=\"23.6\" cy=\"32\" rx=\"2.9\" ry=\"2.1\" fill=\"#f0c33a\"/><circle cx=\"24\" cy=\"32\" r=\"1.4\" fill=\"#2b2b33\"/><g transform=\"translate(64 0) scale(-1 1)\"><ellipse cx=\"23.6\" cy=\"32\" rx=\"2.9\" ry=\"2.1\" fill=\"#f0c33a\"/><circle cx=\"24\" cy=\"32\" r=\"1.4\" fill=\"#2b2b33\"/></g><ellipse cx=\"32\" cy=\"49.6\" rx=\"3.8\" ry=\"2.9\" fill=\"#2b2b33\"/></svg>"}', 531) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Deer', 'Deer', 'Animals', 'animal stag wild antlers forest', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><path d=\"M25 18 Q17 13 17 3 M19.4 11 L11 9 M18 7 L13 3\" stroke=\"#8a6a44\" stroke-width=\"2.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"14\" cy=\"26\" rx=\"7.6\" ry=\"3.8\" fill=\"#b07a4a\" transform=\"rotate(20 14 26)\"/><g transform=\"translate(64 0) scale(-1 1)\"><path d=\"M25 18 Q17 13 17 3 M19.4 11 L11 9 M18 7 L13 3\" stroke=\"#8a6a44\" stroke-width=\"2.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"14\" cy=\"26\" rx=\"7.6\" ry=\"3.8\" fill=\"#b07a4a\" transform=\"rotate(20 14 26)\"/></g><path d=\"M20 21 Q32 13 44 21 Q45 36 39 47 Q32 55 25 47 Q19 36 20 21 Z\" fill=\"#c48a55\"/><path d=\"M26.6 42 Q32 38 37.4 42 Q37 51 32 52 Q27 51 26.6 42 Z\" fill=\"#fff3dc\"/><circle cx=\"24.4\" cy=\"31\" r=\"2.7\" fill=\"#2b2b33\"/><circle cx=\"39.6\" cy=\"31\" r=\"2.7\" fill=\"#2b2b33\"/><circle cx=\"25.3\" cy=\"30.1\" r=\"0.86\" fill=\"#ffffff\"/><circle cx=\"40.5\" cy=\"30.1\" r=\"0.86\" fill=\"#ffffff\"/><ellipse cx=\"32\" cy=\"44\" rx=\"3.4\" ry=\"2.5\" fill=\"#2b2b33\"/><path d=\"M32 46.4 V49\" stroke=\"#2b2b33\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 532) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Hedgehog', 'Hedgehog', 'Animals', 'animal garden spiny prickly', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><path d=\"M6 45 L9 38 L6 33 L12 30 L11 23 L18 22 L19 15 L26 17 L30 11 L35 16 L41 13 L43 20 L49 21 L47 30 L50 46 Z\" fill=\"#6b4a35\"/><path d=\"M36 27 Q45 29 49 38 L59 44 Q59 48 54 49 H34 Q30 37 36 27 Z\" fill=\"#e6c39a\"/><circle cx=\"46.6\" cy=\"37\" r=\"2.1\" fill=\"#2b2b33\"/><circle cx=\"58.4\" cy=\"44\" r=\"2.6\" fill=\"#2b2b33\"/><circle cx=\"38.4\" cy=\"33\" r=\"3.4\" fill=\"#c99a6e\"/><rect x=\"8\" y=\"44\" width=\"42\" height=\"6\" rx=\"3\" fill=\"#e6c39a\"/><path d=\"M16 50 V54 M26 50 V54 M36 50 V54 M46 50 V54\" stroke=\"#c99a6e\" stroke-width=\"3.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 533) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Squirrel', 'Squirrel', 'Animals', 'animal woodland nuts red', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><path d=\"M17 54 Q2 46 7 26 Q11 10 24 14 Q30 20 24 26 Q16 32 27 44 Z\" fill=\"#c8672e\"/><path d=\"M24 55 Q22 38 34 33 Q31 21 39 15 L40 9 L44 14 Q55 17 54 26 Q52 32 46 33 Q50 46 45 55 Z\" fill=\"#d9773a\"/><path d=\"M35 54 Q34 42 42 37 Q47 44 44 54 Z\" fill=\"#fff3dc\"/><circle cx=\"46.6\" cy=\"22\" r=\"2.1\" fill=\"#2b2b33\"/><circle cx=\"54\" cy=\"26\" r=\"1.7\" fill=\"#2b2b33\"/><ellipse cx=\"49\" cy=\"40\" rx=\"4\" ry=\"4.6\" fill=\"#8a5a2b\"/><path d=\"M44.6 38 Q49 32.4 53.4 38 Z\" fill=\"#5a3a22\"/><path d=\"M42 41 L46 41\" stroke=\"#d9773a\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 534) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Frog', 'Frog', 'Animals', 'animal pond green toad', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><circle cx=\"20\" cy=\"18\" r=\"8.4\" fill=\"#5fae4e\"/><circle cx=\"20\" cy=\"17.4\" r=\"5.6\" fill=\"#ffffff\"/><circle cx=\"20.6\" cy=\"17.4\" r=\"2.9\" fill=\"#2b2b33\"/><g transform=\"translate(64 0) scale(-1 1)\"><circle cx=\"20\" cy=\"18\" r=\"8.4\" fill=\"#5fae4e\"/><circle cx=\"20\" cy=\"17.4\" r=\"5.6\" fill=\"#ffffff\"/><circle cx=\"20.6\" cy=\"17.4\" r=\"2.9\" fill=\"#2b2b33\"/></g><ellipse cx=\"32\" cy=\"36\" rx=\"24\" ry=\"18\" fill=\"#6cbf58\"/><ellipse cx=\"32\" cy=\"46\" rx=\"15\" ry=\"7.6\" fill=\"#d5edb9\"/><path d=\"M14 36 Q32 50 50 36\" stroke=\"#2f6b35\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"28.6\" cy=\"29\" r=\"1.1\" fill=\"#2f6b35\"/><circle cx=\"14\" cy=\"41\" r=\"3\" fill=\"#f0a0a0\"/><g transform=\"translate(64 0) scale(-1 1)\"><circle cx=\"28.6\" cy=\"29\" r=\"1.1\" fill=\"#2f6b35\"/><circle cx=\"14\" cy=\"41\" r=\"3\" fill=\"#f0a0a0\"/></g></svg>"}', 535) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Tortoise', 'Tortoise', 'Animals', 'animal turtle shell slow pet', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><ellipse cx=\"50\" cy=\"38\" rx=\"8.6\" ry=\"7.4\" fill=\"#9fc26a\"/><circle cx=\"53\" cy=\"36\" r=\"1.8\" fill=\"#2b2b33\"/><path d=\"M52 41.6 q3 .6 5 -1.4\" stroke=\"#2b2b33\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"13\" y=\"44\" width=\"8.6\" height=\"10\" rx=\"3\" fill=\"#9fc26a\"/><rect x=\"34\" y=\"44\" width=\"8.6\" height=\"10\" rx=\"3\" fill=\"#9fc26a\"/><path d=\"M6 46 Q7 19 27.6 19 Q48 19 49 46 Z\" fill=\"#8a6a3a\"/><path d=\"M27.6 22 L36 28 L33 38 H22 L19 28 Z\" fill=\"#c9a25c\"/><path d=\"M8.6 42 L17 30 L20 41 V44 H8.4 Z M46.6 42 L38.4 30 L35.4 41 V44 H46.8 Z\" fill=\"#c9a25c\"/><rect x=\"5\" y=\"43.6\" width=\"45\" height=\"4\" rx=\"2\" fill=\"#6b4f28\"/></svg>"}', 536) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Snake', 'Snake', 'Animals', 'animal reptile serpent', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><path d=\"M14 51 H42 Q54 51 54 42 Q54 34 42 34 H25 Q14 34 14 25 Q14 16 26 16 H38\" stroke=\"#4f9e52\" stroke-width=\"9\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M14 51 H42 Q54 51 54 42 Q54 34 42 34 H25 Q14 34 14 25 Q14 16 26 16 H34\" stroke=\"#d9e06a\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"1 6\"/><ellipse cx=\"42\" cy=\"16\" rx=\"9\" ry=\"6.6\" fill=\"#4f9e52\"/><circle cx=\"44\" cy=\"13.6\" r=\"1.9\" fill=\"#ffffff\"/><circle cx=\"44.5\" cy=\"13.6\" r=\"1.1\" fill=\"#2b2b33\"/><path d=\"M50.6 17 H57 M57 17 l3 -2 M57 17 l3 2\" stroke=\"#c8402f\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 537) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Goldfish', 'Goldfish', 'Animals', 'animal fish pet bowl water', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><path d=\"M19 32 L5 19 Q3 32 5 45 Z\" fill=\"#f0912e\"/><path d=\"M15 32 Q24 15 40 17 Q56 21 58 32 Q56 43 40 47 Q24 49 15 32 Z\" fill=\"#e8832f\"/><path d=\"M29 19 Q35 7 46 12 L43 19 Z M31 46 Q35 55 43 53 L42 46 Z\" fill=\"#f0912e\"/><circle cx=\"48\" cy=\"28.6\" r=\"3\" fill=\"#ffffff\"/><circle cx=\"48.6\" cy=\"28.6\" r=\"1.7\" fill=\"#2b2b33\"/><path d=\"M39 23 Q43 32 39 41\" stroke=\"#b8561a\" stroke-width=\"1.7\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M26 28 q3 2 0 4 M31 26 q3 2 0 4 M26 34 q3 2 0 4 M31 33 q3 2 0 4\" stroke=\"#f8c38a\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"59\" cy=\"16\" r=\"2\" fill=\"#8fc7e8\"/><circle cx=\"54\" cy=\"9\" r=\"1.4\" fill=\"#8fc7e8\"/></svg>"}', 538) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Shark', 'Shark', 'Animals', 'animal fish sea ocean danger', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#7cc0e8\"/><path d=\"M4 36 Q20 20 42 24 Q55 26 61 36 Q52 46 36 45 Q20 45 12 39 L4 50 Z\" fill=\"#6b7d90\"/><path d=\"M61 36 Q52 46 36 45 Q20 45 12 39 Q34 42 61 36 Z\" fill=\"#e9edf1\"/><path d=\"M29 24 Q32 12 41 10 Q40 18 43 25 Z\" fill=\"#56677a\"/><path d=\"M30 43 L26 54 L38 45 Z\" fill=\"#56677a\"/><circle cx=\"50\" cy=\"31\" r=\"1.9\" fill=\"#2b2b33\"/><path d=\"M41 30 v6 M38 30.6 v5 M35 31 v4\" stroke=\"#46566a\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M47 40 l2 2.6 l2 -3.2 l2 2 l1.6 -3 Z\" fill=\"#ffffff\"/></svg>"}', 539) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Whale', 'Whale', 'Animals', 'animal sea ocean big', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><path d=\"M5 33 Q8 19 27 19 Q44 20 46 34 Q52 33 52 23 L46 16 Q54 15 56 20 Q58 14 62 15 L58 24 Q58 50 30 50 Q7 50 5 33 Z\" fill=\"#3b6fb6\"/><path d=\"M6 38 Q18 43 33 41 Q31 49 28 50 Q9 49 6 38 Z\" fill=\"#dce8f4\"/><circle cx=\"16\" cy=\"32\" r=\"2\" fill=\"#2b2b33\"/><path d=\"M25 17 V10 M25 11 Q20 4 16 9 M25 11 Q30 4 34 9\" stroke=\"#6fb9e6\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M13 43 v4 M19 44 v5 M25 44 v5\" stroke=\"#a9c3dd\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 540) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Dolphin', 'Dolphin', 'Animals', 'animal sea ocean swim', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><rect x=\"0\" y=\"46\" width=\"64\" height=\"18\" fill=\"#5fa9d9\"/><path d=\"M7 47 Q8 20 34 17 Q48 16 54 25 L62 28 Q61 31 53 31 Q36 30 24 41 L26 53 L17 48 L7 52 Q10 49 7 47 Z\" fill=\"#7392b3\"/><path d=\"M53 31 Q36 30 24 41 Q28 30 40 26.6 Q48 26 53 31 Z\" fill=\"#dfe8f1\"/><path d=\"M31 18 Q31 8 24 6 Q24 14 23 21 Z\" fill=\"#5d7c9d\"/><circle cx=\"49\" cy=\"24.6\" r=\"1.6\" fill=\"#2b2b33\"/><path d=\"M4 54 q4 -3 8 0 t8 0 t8 0 t8 0 t8 0 t8 0\" stroke=\"#ffffff\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 541) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Octopus', 'Octopus', 'Animals', 'animal sea ocean tentacles', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><path d=\"M15 31 Q13 9 32 9 Q51 9 49 31 Q49 38 46 41 H18 Q15 38 15 31 Z\" fill=\"#8a5bb6\"/><path d=\"M19 39 Q16 51 7 49 M25 41 Q24 55 15 57 M32 41 V57 M39 41 Q40 55 49 57 M45 39 Q48 51 57 49\" stroke=\"#8a5bb6\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"25\" cy=\"27\" r=\"3.4\" fill=\"#ffffff\"/><circle cx=\"39\" cy=\"27\" r=\"3.4\" fill=\"#ffffff\"/><circle cx=\"25.9\" cy=\"26.1\" r=\"1.09\" fill=\"#ffffff\"/><circle cx=\"39.9\" cy=\"26.1\" r=\"1.09\" fill=\"#ffffff\"/><circle cx=\"25.6\" cy=\"27.4\" r=\"1.9\" fill=\"#2b2b33\"/><g transform=\"translate(64 0) scale(-1 1)\"><circle cx=\"25.6\" cy=\"27.4\" r=\"1.9\" fill=\"#2b2b33\"/></g><path d=\"M28 34 Q32 37 36 34\" stroke=\"#2b2b33\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"19.4\" cy=\"32\" r=\"2.2\" fill=\"#c89be8\"/><g transform=\"translate(64 0) scale(-1 1)\"><circle cx=\"19.4\" cy=\"32\" r=\"2.2\" fill=\"#c89be8\"/></g></svg>"}', 542) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Crab', 'Crab', 'Animals', 'animal sea beach seaside shellfish', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><path d=\"M16 38 L8 42 M17 43 L9 50 M21 46 L15 55\" stroke=\"#b8361f\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M17 32 Q9 29 10 20\" stroke=\"#d84a2e\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M10 22 Q2 17 7 8 L11 14 L16 8 Q19 17 10 22 Z\" fill=\"#d84a2e\"/><path d=\"M26 27 V19\" stroke=\"#d84a2e\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"26\" cy=\"17.6\" r=\"3.6\" fill=\"#ffffff\"/><circle cx=\"26.4\" cy=\"17.6\" r=\"1.9\" fill=\"#2b2b33\"/><g transform=\"translate(64 0) scale(-1 1)\"><path d=\"M16 38 L8 42 M17 43 L9 50 M21 46 L15 55\" stroke=\"#b8361f\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M17 32 Q9 29 10 20\" stroke=\"#d84a2e\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M10 22 Q2 17 7 8 L11 14 L16 8 Q19 17 10 22 Z\" fill=\"#d84a2e\"/><path d=\"M26 27 V19\" stroke=\"#d84a2e\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"26\" cy=\"17.6\" r=\"3.6\" fill=\"#ffffff\"/><circle cx=\"26.4\" cy=\"17.6\" r=\"1.9\" fill=\"#2b2b33\"/></g><ellipse cx=\"32\" cy=\"38\" rx=\"18.6\" ry=\"12.6\" fill=\"#e0553a\"/><path d=\"M26 41 Q32 46 38 41\" stroke=\"#8f2414\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 543) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Bee', 'Bee', 'Animals', 'animal insect honey buzz', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><ellipse cx=\"21\" cy=\"20\" rx=\"9\" ry=\"12\" fill=\"#d9eefa\" fill-opacity=\".95\" transform=\"rotate(-30 21 20)\"/><g transform=\"translate(64 0) scale(-1 1)\"><ellipse cx=\"21\" cy=\"20\" rx=\"9\" ry=\"12\" fill=\"#d9eefa\" fill-opacity=\".95\" transform=\"rotate(-30 21 20)\"/></g><path d=\"M32 58 L29 50 H35 Z\" fill=\"#2b2b33\"/><ellipse cx=\"32\" cy=\"37\" rx=\"14\" ry=\"17\" fill=\"#f0b93a\"/><path d=\"M18.6 32 Q32 37 45.4 32 L46 37.6 Q32 42.6 18 37.6 Z M19.4 44 Q32 48.6 44.6 44 Q43 49 39.6 51.4 Q32 53.6 24.4 51.4 Q21 49 19.4 44 Z\" fill=\"#2b2b33\"/><circle cx=\"32\" cy=\"21.4\" r=\"9\" fill=\"#2b2b33\"/><circle cx=\"28.4\" cy=\"20.4\" r=\"2.6\" fill=\"#ffffff\"/><circle cx=\"28.8\" cy=\"20.6\" r=\"1.3\" fill=\"#2b2b33\"/><path d=\"M29 13 Q26 7 21.6 8\" stroke=\"#2b2b33\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(64 0) scale(-1 1)\"><circle cx=\"28.4\" cy=\"20.4\" r=\"2.6\" fill=\"#ffffff\"/><circle cx=\"28.8\" cy=\"20.6\" r=\"1.3\" fill=\"#2b2b33\"/><path d=\"M29 13 Q26 7 21.6 8\" stroke=\"#2b2b33\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>"}', 544) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Butterfly', 'Butterfly', 'Animals', 'animal insect wings garden', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><path d=\"M31 30 Q25 7 9 10 Q3 24 15 33 Q24 35 31 31 Z\" fill=\"#e8832f\"/><path d=\"M31 33 Q17 33 13 43 Q14 55 24 54 Q31 46 31 36 Z\" fill=\"#8a5bb6\"/><circle cx=\"16\" cy=\"20\" r=\"3.8\" fill=\"#fff3dc\"/><circle cx=\"21.6\" cy=\"45\" r=\"3\" fill=\"#fff3dc\"/><path d=\"M31 17 Q28 8 23 6\" stroke=\"#2b2b33\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(64 0) scale(-1 1)\"><path d=\"M31 30 Q25 7 9 10 Q3 24 15 33 Q24 35 31 31 Z\" fill=\"#e8832f\"/><path d=\"M31 33 Q17 33 13 43 Q14 55 24 54 Q31 46 31 36 Z\" fill=\"#8a5bb6\"/><circle cx=\"16\" cy=\"20\" r=\"3.8\" fill=\"#fff3dc\"/><circle cx=\"21.6\" cy=\"45\" r=\"3\" fill=\"#fff3dc\"/><path d=\"M31 17 Q28 8 23 6\" stroke=\"#2b2b33\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><ellipse cx=\"32\" cy=\"34\" rx=\"2.9\" ry=\"17\" fill=\"#2b2b33\"/></svg>"}', 545) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Ladybird', 'Ladybird', 'Animals', 'animal insect beetle red spots garden', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><circle cx=\"32\" cy=\"17\" r=\"9\" fill=\"#2b2b33\"/><path d=\"M28 10 Q25 5 21 6 M15 30 L8 26 M13 39 H6 M16 48 L10 53\" stroke=\"#2b2b33\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(64 0) scale(-1 1)\"><path d=\"M28 10 Q25 5 21 6 M15 30 L8 26 M13 39 H6 M16 48 L10 53\" stroke=\"#2b2b33\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><circle cx=\"32\" cy=\"37\" r=\"19.6\" fill=\"#c8402f\"/><path d=\"M32 18 V56\" stroke=\"#2b2b33\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"23\" cy=\"30\" r=\"3.6\" fill=\"#2b2b33\"/><circle cx=\"20\" cy=\"41\" r=\"3.4\" fill=\"#2b2b33\"/><circle cx=\"27\" cy=\"49\" r=\"3\" fill=\"#2b2b33\"/><circle cx=\"28.4\" cy=\"15\" r=\"2\" fill=\"#ffffff\"/><g transform=\"translate(64 0) scale(-1 1)\"><circle cx=\"23\" cy=\"30\" r=\"3.6\" fill=\"#2b2b33\"/><circle cx=\"20\" cy=\"41\" r=\"3.4\" fill=\"#2b2b33\"/><circle cx=\"27\" cy=\"49\" r=\"3\" fill=\"#2b2b33\"/><circle cx=\"28.4\" cy=\"15\" r=\"2\" fill=\"#ffffff\"/></g></svg>"}', 546) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Spider', 'Spider', 'Animals', 'animal insect web eight legs', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><path d=\"M32 0 V20\" stroke=\"#8996a5\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M24 33 Q12 24 10 13 M23 37 Q9 33 4 24 M23 42 Q10 44 5 53 M25 46 Q17 52 17 61\" stroke=\"#2b2b33\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g transform=\"translate(64 0) scale(-1 1)\"><path d=\"M24 33 Q12 24 10 13 M23 37 Q9 33 4 24 M23 42 Q10 44 5 53 M25 46 Q17 52 17 61\" stroke=\"#2b2b33\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><ellipse cx=\"32\" cy=\"43\" rx=\"12\" ry=\"13\" fill=\"#3a3346\"/><circle cx=\"32\" cy=\"27\" r=\"8.4\" fill=\"#3a3346\"/><circle cx=\"28.8\" cy=\"26\" r=\"2.5\" fill=\"#ffffff\"/><circle cx=\"29.2\" cy=\"26.4\" r=\"1.2\" fill=\"#2b2b33\"/><g transform=\"translate(64 0) scale(-1 1)\"><circle cx=\"28.8\" cy=\"26\" r=\"2.5\" fill=\"#ffffff\"/><circle cx=\"29.2\" cy=\"26.4\" r=\"1.2\" fill=\"#2b2b33\"/></g><path d=\"M29 38 L32 42 L35 38 L34 47 H30 Z\" fill=\"#c8402f\"/></svg>"}', 547) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Snail', 'Snail', 'Animals', 'animal garden slow shell', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><path d=\"M7 50 Q7 45 13 45 H41 Q47 42 47 27 Q48 22 52.6 23 Q58 25 57 33 Q56 50 41 53 H10 Q7 53 7 50 Z\" fill=\"#d9b27c\"/><path d=\"M50 23 L48 13 M54.4 24 L58 15\" stroke=\"#d9b27c\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"48\" cy=\"12.4\" r=\"2\" fill=\"#2b2b33\"/><circle cx=\"58\" cy=\"14.4\" r=\"2\" fill=\"#2b2b33\"/><circle cx=\"26.6\" cy=\"32\" r=\"16\" fill=\"#a8603a\"/><path d=\"M26.6 32 Q26.6 27 31.4 28 Q36 31 33 37 Q27 42 20 37 Q15 30 20.6 23 Q28 17 36.6 23\" stroke=\"#f0cfa0\" stroke-width=\"2.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M51 37 q3 .6 4.4 -1.6\" stroke=\"#5a3a22\" stroke-width=\"1.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 548) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Lion', 'Lion', 'Animals', 'animal wild jungle king africa', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><circle cx=\"50.6\" cy=\"33\" r=\"7.4\" fill=\"#a8582a\"/><circle cx=\"48.11\" cy=\"42.3\" r=\"7.4\" fill=\"#a8582a\"/><circle cx=\"41.3\" cy=\"49.11\" r=\"7.4\" fill=\"#a8582a\"/><circle cx=\"32\" cy=\"51.6\" r=\"7.4\" fill=\"#a8582a\"/><circle cx=\"22.7\" cy=\"49.11\" r=\"7.4\" fill=\"#a8582a\"/><circle cx=\"15.89\" cy=\"42.3\" r=\"7.4\" fill=\"#a8582a\"/><circle cx=\"13.4\" cy=\"33\" r=\"7.4\" fill=\"#a8582a\"/><circle cx=\"15.89\" cy=\"23.7\" r=\"7.4\" fill=\"#a8582a\"/><circle cx=\"22.7\" cy=\"16.89\" r=\"7.4\" fill=\"#a8582a\"/><circle cx=\"32\" cy=\"14.4\" r=\"7.4\" fill=\"#a8582a\"/><circle cx=\"41.3\" cy=\"16.89\" r=\"7.4\" fill=\"#a8582a\"/><circle cx=\"48.11\" cy=\"23.7\" r=\"7.4\" fill=\"#a8582a\"/><circle cx=\"32\" cy=\"33\" r=\"18.6\" fill=\"#a8582a\"/><circle cx=\"18.6\" cy=\"20\" r=\"4.6\" fill=\"#e9b45a\"/><g transform=\"translate(64 0) scale(-1 1)\"><circle cx=\"18.6\" cy=\"20\" r=\"4.6\" fill=\"#e9b45a\"/></g><circle cx=\"32\" cy=\"34\" r=\"15.6\" fill=\"#f0c069\"/><ellipse cx=\"32\" cy=\"41.4\" rx=\"8\" ry=\"6\" fill=\"#fff3dc\"/><circle cx=\"25\" cy=\"31\" r=\"2.3\" fill=\"#2b2b33\"/><circle cx=\"39\" cy=\"31\" r=\"2.3\" fill=\"#2b2b33\"/><circle cx=\"25.9\" cy=\"30.1\" r=\"0.74\" fill=\"#ffffff\"/><circle cx=\"39.9\" cy=\"30.1\" r=\"0.74\" fill=\"#ffffff\"/><path d=\"M28.6 37 H35.4 L32 41 Z\" fill=\"#8a3f2a\"/><path d=\"M32 41 V44 M28.2 44 Q30.1 47 32 44 Q33.9 47 35.8 44\" stroke=\"#2b2b33\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 549) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Tiger', 'Tiger', 'Animals', 'animal wild jungle stripes', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><circle cx=\"15\" cy=\"17\" r=\"7\" fill=\"#e8862e\"/><circle cx=\"15\" cy=\"17\" r=\"3.6\" fill=\"#fff3dc\"/><g transform=\"translate(64 0) scale(-1 1)\"><circle cx=\"15\" cy=\"17\" r=\"7\" fill=\"#e8862e\"/><circle cx=\"15\" cy=\"17\" r=\"3.6\" fill=\"#fff3dc\"/></g><circle cx=\"32\" cy=\"34\" r=\"21\" fill=\"#f09a3a\"/><ellipse cx=\"25\" cy=\"43\" rx=\"8.6\" ry=\"7\" fill=\"#fff3dc\"/><path d=\"M11 32 L20 34 L11.4 37 Z M13 42 L20 42 L15.4 46.6 Z M18 18.6 L24 24 L21.6 16 Z\" fill=\"#2b2b33\"/><g transform=\"translate(64 0) scale(-1 1)\"><ellipse cx=\"25\" cy=\"43\" rx=\"8.6\" ry=\"7\" fill=\"#fff3dc\"/><path d=\"M11 32 L20 34 L11.4 37 Z M13 42 L20 42 L15.4 46.6 Z M18 18.6 L24 24 L21.6 16 Z\" fill=\"#2b2b33\"/></g><path d=\"M30 13.4 H34 L32 25 Z M25.4 14.6 L28.6 14 L28 20.6 Z M38.6 14.6 L35.4 14 L36 20.6 Z\" fill=\"#2b2b33\"/><circle cx=\"24\" cy=\"31\" r=\"2.5\" fill=\"#2b2b33\"/><circle cx=\"40\" cy=\"31\" r=\"2.5\" fill=\"#2b2b33\"/><circle cx=\"24.9\" cy=\"30.1\" r=\"0.8\" fill=\"#ffffff\"/><circle cx=\"40.9\" cy=\"30.1\" r=\"0.8\" fill=\"#ffffff\"/><path d=\"M28.4 37.4 H35.6 L32 41.4 Z\" fill=\"#c9536a\"/><path d=\"M32 41.6 V44.6 M28 44.6 Q30 47.6 32 44.6 Q34 47.6 36 44.6\" stroke=\"#2b2b33\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 550) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Elephant', 'Elephant', 'Animals', 'animal wild africa trunk big', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><path d=\"M21 15 Q3 9 3 29 Q5 46 20 41 Z\" fill=\"#8d9aab\"/><path d=\"M18 20 Q8 17 8.4 29 Q10 38 18 36 Z\" fill=\"#e3b6bf\"/><g transform=\"translate(64 0) scale(-1 1)\"><path d=\"M21 15 Q3 9 3 29 Q5 46 20 41 Z\" fill=\"#8d9aab\"/><path d=\"M18 20 Q8 17 8.4 29 Q10 38 18 36 Z\" fill=\"#e3b6bf\"/></g><path d=\"M17 27 Q17 11 32 11 Q47 11 47 27 Q47 38 40 41 Q39 50 43 53 Q40 60 34 57 Q29 53 29 43 Q17 40 17 27 Z\" fill=\"#a5b1c0\"/><circle cx=\"23.4\" cy=\"27\" r=\"2.3\" fill=\"#2b2b33\"/><circle cx=\"40.6\" cy=\"27\" r=\"2.3\" fill=\"#2b2b33\"/><circle cx=\"24.3\" cy=\"26.1\" r=\"0.74\" fill=\"#ffffff\"/><circle cx=\"41.5\" cy=\"26.1\" r=\"0.74\" fill=\"#ffffff\"/><path d=\"M22 38 Q20 46 24.4 48 Q26.6 44 26.6 40 Z\" fill=\"#ffffff\"/><g transform=\"translate(64 0) scale(-1 1)\"><path d=\"M22 38 Q20 46 24.4 48 Q26.6 44 26.6 40 Z\" fill=\"#ffffff\"/></g><path d=\"M33 46 h6 M34 50 h5.6\" stroke=\"#8492a3\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 551) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Giraffe', 'Giraffe', 'Animals', 'animal wild africa tall neck', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><path d=\"M26.6 15 V7\" stroke=\"#b8803a\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"26.6\" cy=\"6\" r=\"3\" fill=\"#7a4a22\"/><ellipse cx=\"14.6\" cy=\"21\" rx=\"7.6\" ry=\"3.8\" fill=\"#e9bb5c\" transform=\"rotate(14 14.6 21)\"/><g transform=\"translate(64 0) scale(-1 1)\"><path d=\"M26.6 15 V7\" stroke=\"#b8803a\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"26.6\" cy=\"6\" r=\"3\" fill=\"#7a4a22\"/><ellipse cx=\"14.6\" cy=\"21\" rx=\"7.6\" ry=\"3.8\" fill=\"#e9bb5c\" transform=\"rotate(14 14.6 21)\"/></g><path d=\"M25 46 H39 L42 64 H22 Z\" fill=\"#f0c869\"/><path d=\"M20 20 Q32 9 44 20 Q45 32 40 43 Q32 52 24 43 Q19 32 20 20 Z\" fill=\"#f0c869\"/><path d=\"M24 17 l6 -2 l0 6 l-5 1 Z M36 15 l5 3 l-2 5 l-4 -2 Z M27 54 l4 -2 l2 5 l-5 2 Z M35 51 l4 1 l0 5 l-4 -1 Z\" fill=\"#a8642c\"/><ellipse cx=\"32\" cy=\"42\" rx=\"9\" ry=\"7\" fill=\"#fff3dc\"/><circle cx=\"24.4\" cy=\"28\" r=\"2.5\" fill=\"#2b2b33\"/><circle cx=\"39.6\" cy=\"28\" r=\"2.5\" fill=\"#2b2b33\"/><circle cx=\"25.3\" cy=\"27.1\" r=\"0.8\" fill=\"#ffffff\"/><circle cx=\"40.5\" cy=\"27.1\" r=\"0.8\" fill=\"#ffffff\"/><circle cx=\"29\" cy=\"40.6\" r=\"1.2\" fill=\"#7a4a22\"/><g transform=\"translate(64 0) scale(-1 1)\"><circle cx=\"29\" cy=\"40.6\" r=\"1.2\" fill=\"#7a4a22\"/></g><path d=\"M28 45 Q32 47.6 36 45\" stroke=\"#7a4a22\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 552) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Monkey', 'Monkey', 'Animals', 'animal wild jungle ape', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><circle cx=\"11.6\" cy=\"33\" r=\"7.6\" fill=\"#7a4f30\"/><circle cx=\"11.6\" cy=\"33\" r=\"4.4\" fill=\"#f0c9a4\"/><g transform=\"translate(64 0) scale(-1 1)\"><circle cx=\"11.6\" cy=\"33\" r=\"7.6\" fill=\"#7a4f30\"/><circle cx=\"11.6\" cy=\"33\" r=\"4.4\" fill=\"#f0c9a4\"/></g><circle cx=\"32\" cy=\"32\" r=\"20.6\" fill=\"#7a4f30\"/><path d=\"M32 24 Q27 18 21 22 Q16 28 20 36 Q18 50 32 50 Q46 50 44 36 Q48 28 43 22 Q37 18 32 24 Z\" fill=\"#f0c9a4\"/><circle cx=\"25.4\" cy=\"30\" r=\"2.5\" fill=\"#2b2b33\"/><circle cx=\"38.6\" cy=\"30\" r=\"2.5\" fill=\"#2b2b33\"/><circle cx=\"26.3\" cy=\"29.1\" r=\"0.8\" fill=\"#ffffff\"/><circle cx=\"39.5\" cy=\"29.1\" r=\"0.8\" fill=\"#ffffff\"/><circle cx=\"30.4\" cy=\"37\" r=\"0.9\" fill=\"#7a4f30\"/><g transform=\"translate(64 0) scale(-1 1)\"><circle cx=\"30.4\" cy=\"37\" r=\"0.9\" fill=\"#7a4f30\"/></g><path d=\"M24.6 41.6 Q32 47.6 39.4 41.6\" stroke=\"#7a2e2e\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 553) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Panda', 'Panda', 'Animals', 'animal bear bamboo black white', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><circle cx=\"14.6\" cy=\"16\" r=\"8\" fill=\"#2b2b33\"/><g transform=\"translate(64 0) scale(-1 1)\"><circle cx=\"14.6\" cy=\"16\" r=\"8\" fill=\"#2b2b33\"/></g><circle cx=\"32\" cy=\"34\" r=\"21\" fill=\"#ffffff\"/><ellipse cx=\"23\" cy=\"31.4\" rx=\"5.6\" ry=\"7\" fill=\"#2b2b33\" transform=\"rotate(24 23 31.4)\"/><circle cx=\"24\" cy=\"31\" r=\"2.3\" fill=\"#ffffff\"/><circle cx=\"24.2\" cy=\"31\" r=\"1.2\" fill=\"#2b2b33\"/><g transform=\"translate(64 0) scale(-1 1)\"><ellipse cx=\"23\" cy=\"31.4\" rx=\"5.6\" ry=\"7\" fill=\"#2b2b33\" transform=\"rotate(24 23 31.4)\"/><circle cx=\"24\" cy=\"31\" r=\"2.3\" fill=\"#ffffff\"/><circle cx=\"24.2\" cy=\"31\" r=\"1.2\" fill=\"#2b2b33\"/></g><ellipse cx=\"32\" cy=\"40\" rx=\"3.8\" ry=\"2.7\" fill=\"#2b2b33\"/><path d=\"M32 42.6 V45.6 M28 45.6 Q30 48.6 32 45.6 Q34 48.6 36 45.6\" stroke=\"#2b2b33\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 554) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Zebra', 'Zebra', 'Animals', 'animal wild africa stripes horse', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><path d=\"M21 22 L16 7 L28 14 Z\" fill=\"#ffffff\"/><path d=\"M21 17 L18.6 10.4 L24 14 Z\" fill=\"#4a4650\"/><g transform=\"translate(64 0) scale(-1 1)\"><path d=\"M21 22 L16 7 L28 14 Z\" fill=\"#ffffff\"/><path d=\"M21 17 L18.6 10.4 L24 14 Z\" fill=\"#4a4650\"/></g><path d=\"M19 20 Q32 11 45 20 Q46 36 40 47 H24 Q18 36 19 20 Z\" fill=\"#ffffff\"/><rect x=\"29\" y=\"6\" width=\"6\" height=\"12\" rx=\"2\" fill=\"#2b2b33\"/><path d=\"M19 24 L28 27 L19 29.6 Z M19.4 32.6 L26 34.4 L20.6 37.4 Z M24 16 L30 23 L27.6 14.6 Z\" fill=\"#2b2b33\"/><g transform=\"translate(64 0) scale(-1 1)\"><path d=\"M19 24 L28 27 L19 29.6 Z M19.4 32.6 L26 34.4 L20.6 37.4 Z M24 16 L30 23 L27.6 14.6 Z\" fill=\"#2b2b33\"/></g><ellipse cx=\"32\" cy=\"47\" rx=\"11\" ry=\"8.6\" fill=\"#4a4650\"/><circle cx=\"22.6\" cy=\"30\" r=\"2.2\" fill=\"#2b2b33\"/><circle cx=\"41.4\" cy=\"30\" r=\"2.2\" fill=\"#2b2b33\"/><circle cx=\"23.5\" cy=\"29.1\" r=\"0.7\" fill=\"#ffffff\"/><circle cx=\"42.3\" cy=\"29.1\" r=\"0.7\" fill=\"#ffffff\"/><ellipse cx=\"28.4\" cy=\"46\" rx=\"1.4\" ry=\"1.9\" fill=\"#2b2b33\"/><g transform=\"translate(64 0) scale(-1 1)\"><ellipse cx=\"28.4\" cy=\"46\" rx=\"1.4\" ry=\"1.9\" fill=\"#2b2b33\"/></g><path d=\"M28 51 Q32 53 36 51\" stroke=\"#c9c4cc\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 555) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Dinosaur', 'Dinosaur', 'Animals', 'animal extinct reptile prehistoric', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><path d=\"M4 47 Q16 47 21 36 Q26 26 35 26 Q34 10 44 8 Q57 8 58 16 Q58 22 49 22 H44 Q46 45 36 49 H18 Q9 51 4 47 Z\" fill=\"#5aa86a\"/><rect x=\"21\" y=\"45\" width=\"6\" height=\"12\" rx=\"2\" fill=\"#4a9159\"/><rect x=\"33\" y=\"45\" width=\"6\" height=\"12\" rx=\"2\" fill=\"#4a9159\"/><path d=\"M19 36 L17 29 L24 30 L24 22 L31 26 L31 17 L36 21 Z\" fill=\"#e8832f\"/><circle cx=\"47.6\" cy=\"13\" r=\"1.9\" fill=\"#2b2b33\"/><path d=\"M50 18.4 H57\" stroke=\"#2c6a3c\" stroke-width=\"1.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M44 31 L49 34\" stroke=\"#4a9159\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M36 30 Q42 38 35 48 H30 Q36 40 36 30 Z\" fill=\"#bfe3b0\"/></svg>"}', 556) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Pizza', 'Pizza', 'Food', 'food eat slice italian cheese takeaway', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><path d=\"M8 15 Q32 3 56 15 L33 59 Q32 61 31 59 Z\" fill=\"#f6c64f\"/><path d=\"M6 17 Q6 12 10 11 Q32 2 54 11 Q58 12 58 17 Q56 20 52 18 Q32 10 12 18 Q8 20 6 17 Z\" fill=\"#c8803a\"/><circle cx=\"24\" cy=\"24\" r=\"5\" fill=\"#c8402f\"/><circle cx=\"40\" cy=\"25\" r=\"5\" fill=\"#c8402f\"/><circle cx=\"32\" cy=\"40\" r=\"4.6\" fill=\"#c8402f\"/><path d=\"M31 21 q4 -3 6 1 q-4 3 -6 -1 M26 35 q-4 -2 -3 -5 q4 1 3 5 M38 35 q4 1 3 -3 q-4 0 -3 3\" fill=\"#5aa84f\"/></svg>"}', 557) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Bread', 'Bread', 'Food', 'food eat loaf bakery toast', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><path d=\"M9 24 Q8 12 24 12 H42 Q57 12 56 24 Q55 29 52 30 V50 Q52 53 49 53 H16 Q13 53 13 50 V30 Q9 29 9 24 Z\" fill=\"#b8722e\"/><path d=\"M13 24 Q13 16 23 16 H35 Q44 16 43 24 Q43 27 40 29 V49 H17 V29 Q13 27 13 24 Z\" fill=\"#f6dfb4\"/><path d=\"M49 20 V46\" stroke=\"#8f5520\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 558) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Croissant', 'Croissant', 'Food', 'food eat pastry bakery breakfast french', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><path d=\"M6 43 Q7 21 26 15 Q44 11 57 26 Q60 34 55 41 Q50 43 49 37 Q46 29 36 30 Q23 32 18 44 Q13 51 6 43 Z\" fill=\"#d9933e\"/><path d=\"M19 22 Q22 31 17 42 M31 15 Q33 23 28 31 M44 16.6 Q44 24 39 30 M54 24 Q51 29 47 32.6\" stroke=\"#a8641f\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 559) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Sandwich', 'Sandwich', 'Food', 'food eat lunch bread snack', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><path d=\"M6 27 L32 10 L58 27 Z\" fill=\"#f0cf94\"/><path d=\"M6 27 H58 V31 H6 Z\" fill=\"#c98a42\"/><path d=\"M6 31 q4.4 6 8.7 0 q4.4 6 8.7 0 q4.3 6 8.6 0 q4.4 6 8.7 0 q4.4 6 8.7 0 q4.3 6 8.6 0 V37 H6 Z\" fill=\"#5aa84f\"/><rect x=\"7\" y=\"35.6\" width=\"50\" height=\"4\" fill=\"#c8402f\"/><rect x=\"6\" y=\"39\" width=\"52\" height=\"3.4\" fill=\"#f0b93a\"/><path d=\"M34 42 L40 47 L46 42 Z\" fill=\"#f0b93a\"/><rect x=\"6\" y=\"43\" width=\"52\" height=\"9\" rx=\"2\" fill=\"#e6bd7a\"/><rect x=\"6\" y=\"49\" width=\"52\" height=\"3.4\" rx=\"1.6\" fill=\"#c98a42\"/></svg>"}', 560) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Burger', 'Burger', 'Food', 'food eat hamburger fast takeaway beef', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><path d=\"M9 28 Q9 11 32 11 Q55 11 55 28 Z\" fill=\"#d9933e\"/><ellipse cx=\"22\" cy=\"19\" rx=\"1.7\" ry=\"1\" fill=\"#fff3dc\"/><ellipse cx=\"30\" cy=\"16\" rx=\"1.7\" ry=\"1\" fill=\"#fff3dc\"/><ellipse cx=\"38\" cy=\"20\" rx=\"1.7\" ry=\"1\" fill=\"#fff3dc\"/><ellipse cx=\"45\" cy=\"22\" rx=\"1.7\" ry=\"1\" fill=\"#fff3dc\"/><ellipse cx=\"28\" cy=\"23\" rx=\"1.7\" ry=\"1\" fill=\"#fff3dc\"/><path d=\"M7 29 q4.2 6 8.4 0 q4.2 6 8.4 0 q4.2 6 8.4 0 q4.2 6 8.4 0 q4.2 6 8.4 0 q4.2 6 8 0 V34 H7 Z\" fill=\"#5aa84f\"/><rect x=\"9\" y=\"32\" width=\"46\" height=\"4\" rx=\"1\" fill=\"#c8402f\"/><rect x=\"8\" y=\"35.6\" width=\"48\" height=\"7.4\" rx=\"3.4\" fill=\"#6b3a22\"/><path d=\"M10 36 H54 L45 42.6 L38 36.6 Z\" fill=\"#f0b93a\"/><path d=\"M9 43 H55 V47 Q55 53 48 53 H16 Q9 53 9 47 Z\" fill=\"#d9933e\"/></svg>"}', 561) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('HotDog', 'Hot dog', 'Food', 'food eat sausage fast takeaway', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><g transform=\"rotate(-24 32 32)\"><rect x=\"6\" y=\"24\" width=\"52\" height=\"21\" rx=\"10\" fill=\"#dfa052\"/><rect x=\"2\" y=\"23.4\" width=\"60\" height=\"11\" rx=\"5.5\" fill=\"#b8442e\"/><path d=\"M8 32 H56 V37 Q56 45 46 45 H18 Q8 45 8 37 Z\" fill=\"#eab868\"/><path d=\"M9 29 q4 -5 8 0 t8 0 t8 0 t8 0 t8 0\" stroke=\"#ffd94f\" stroke-width=\"2.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>"}', 562) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Chips', 'Chips', 'Food', 'food eat fries potato fast takeaway', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><rect x=\"14.6\" y=\"12\" width=\"5\" height=\"30\" rx=\"0.8\" fill=\"#f6c64f\" transform=\"rotate(-9 17 32)\" stroke=\"#d99f2b\" stroke-width=\".8\"/><rect x=\"20.6\" y=\"7\" width=\"5\" height=\"30\" rx=\"0.8\" fill=\"#f6c64f\" transform=\"rotate(-4 23 27)\" stroke=\"#d99f2b\" stroke-width=\".8\"/><rect x=\"26.6\" y=\"10\" width=\"5\" height=\"30\" rx=\"0.8\" fill=\"#f6c64f\" transform=\"rotate(0 29 30)\" stroke=\"#d99f2b\" stroke-width=\".8\"/><rect x=\"32.6\" y=\"5\" width=\"5\" height=\"30\" rx=\"0.8\" fill=\"#f6c64f\" transform=\"rotate(2 35 25)\" stroke=\"#d99f2b\" stroke-width=\".8\"/><rect x=\"38.6\" y=\"9\" width=\"5\" height=\"30\" rx=\"0.8\" fill=\"#f6c64f\" transform=\"rotate(6 41 29)\" stroke=\"#d99f2b\" stroke-width=\".8\"/><rect x=\"43.6\" y=\"14\" width=\"5\" height=\"30\" rx=\"0.8\" fill=\"#f6c64f\" transform=\"rotate(12 46 34)\" stroke=\"#d99f2b\" stroke-width=\".8\"/><rect x=\"23.6\" y=\"15\" width=\"5\" height=\"30\" rx=\"0.8\" fill=\"#f6c64f\" transform=\"rotate(3 26 35)\" stroke=\"#d99f2b\" stroke-width=\".8\"/><rect x=\"35.6\" y=\"15\" width=\"5\" height=\"30\" rx=\"0.8\" fill=\"#f6c64f\" transform=\"rotate(-3 38 35)\" stroke=\"#d99f2b\" stroke-width=\".8\"/><path d=\"M12 29 Q32 39 52 29 L47 57 H17 Z\" fill=\"#c8402f\"/><path d=\"M15.6 47 Q32 53 48.6 47 L47.8 51.6 Q32 57 16.2 51.6 Z\" fill=\"#fff3dc\"/></svg>"}', 563) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Soup', 'Soup', 'Food', 'food eat bowl hot lunch', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><path d=\"M24 18 q-3 -4 0 -7 q3 -3.4 0 -6.4 M32 18 q-3 -4 0 -7 q3 -3.4 0 -6.4 M40 18 q-3 -4 0 -7 q3 -3.4 0 -6.4\" stroke=\"#9fb0c0\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M7 30 H57 Q56 52 38 54 H26 Q8 52 7 30 Z\" fill=\"#3b6fb6\"/><ellipse cx=\"32\" cy=\"30\" rx=\"25\" ry=\"6.6\" fill=\"#ffffff\"/><ellipse cx=\"32\" cy=\"30.6\" rx=\"21.4\" ry=\"4.8\" fill=\"#e8782e\"/><circle cx=\"25\" cy=\"30\" r=\"2\" fill=\"#5aa84f\"/><circle cx=\"33\" cy=\"32\" r=\"1.8\" fill=\"#5aa84f\"/><circle cx=\"40\" cy=\"30\" r=\"2\" fill=\"#5aa84f\"/></svg>"}', 564) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Salad', 'Salad', 'Food', 'food eat vegetables healthy lettuce green', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><circle cx=\"20\" cy=\"24\" r=\"9\" fill=\"#5aa84f\"/><circle cx=\"32\" cy=\"19\" r=\"10\" fill=\"#7cc46a\"/><circle cx=\"44\" cy=\"24\" r=\"9\" fill=\"#5aa84f\"/><circle cx=\"26\" cy=\"29\" r=\"6\" fill=\"#c8402f\"/><circle cx=\"40\" cy=\"30\" r=\"5.6\" fill=\"#c8402f\"/><ellipse cx=\"33\" cy=\"27\" rx=\"5\" ry=\"3.4\" fill=\"#f3dfe8\" stroke=\"#8a5bb6\" stroke-width=\"1.5\"/><path d=\"M7 31 H57 Q56 53 38 54 H26 Q8 53 7 31 Z\" fill=\"#a8703a\"/><path d=\"M9 36 H55\" stroke=\"#5a3a22\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 565) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Pasta', 'Pasta', 'Food', 'food eat spaghetti italian noodles', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><ellipse cx=\"32\" cy=\"44\" rx=\"25\" ry=\"6.4\" fill=\"#ffffff\" stroke=\"#d3dae2\" stroke-width=\"1.2\"/><path d=\"M12 40 Q14 21 32 21 Q50 21 52 40 Q42 47 32 47 Q22 47 12 40 Z\" fill=\"#f3cf6e\"/><path d=\"M16 38 Q24 26 34 34 M22 43 Q26 30 42 36 M30 44 Q36 26 48 38 M18 32 Q30 22 44 30\" stroke=\"#d9a53a\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M20 27 Q32 15 44 27 Q40 34 32 32 Q24 34 20 27 Z\" fill=\"#c8402f\"/><circle cx=\"28\" cy=\"23\" r=\"4\" fill=\"#8f4a2e\"/><circle cx=\"37\" cy=\"24\" r=\"3.8\" fill=\"#8f4a2e\"/><path d=\"M32 20 q3 -8 11 -6 q-2 8 -11 6 Z\" fill=\"#5aa84f\" transform=\"rotate(0 32 20)\"/></svg>"}', 566) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Rice', 'Rice', 'Food', 'food eat bowl asian meal', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><path d=\"M42 29 L58 9 M37 28 L52 6\" stroke=\"#5a3a22\" stroke-width=\"2.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M14 29 Q16 14 32 14 Q48 14 50 29 Z\" fill=\"#ffffff\"/><path d=\"M22 22 h2.4 M30 19 h2.4 M38 22 h2.4 M27 25 h2.4 M35 26 h2.4\" stroke=\"#d3dae2\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M8 29 H56 Q55 52 38 54 H26 Q9 52 8 29 Z\" fill=\"#c8402f\"/><path d=\"M12 37 q4 -5 8 0 t8 0 t8 0 t8 0 t8 0\" stroke=\"#fff3dc\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 567) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('RoastChicken', 'Roast chicken', 'Food', 'food eat dinner meat poultry meal', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><ellipse cx=\"32\" cy=\"48\" rx=\"25\" ry=\"6.4\" fill=\"#ffffff\" stroke=\"#d3dae2\" stroke-width=\"1.2\"/><path d=\"M11 43 Q9 25 27 23 Q46 21 51 38 Q51 46 42 47 H19 Q13 47 11 43 Z\" fill=\"#c8762e\"/><path d=\"M35 40 Q35 28 45 29 L54 20 Q52 14 57 15 Q62 16 59 20 L50 33 Q50 42 42 44 Q36 44 35 40 Z\" fill=\"#a85a1f\"/><path d=\"M18 31 Q22 27 28 27\" fill=\"none\" stroke=\"#f0b46a\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M8 48 q3 -8 11 -6 q-2 8 -11 6 Z\" fill=\"#5aa84f\" transform=\"rotate(0 8 48)\"/><circle cx=\"54\" cy=\"46\" r=\"2.8\" fill=\"#c8402f\"/></svg>"}', 568) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Steak', 'Steak', 'Food', 'food eat meat beef dinner', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><path d=\"M10 30 Q11 14 29 14 Q50 13 55 28 Q57 44 44 48 Q34 48 27 52 Q10 52 10 30 Z\" fill=\"#a83a32\"/><path d=\"M15 31 Q16 19 29 19 Q46 18 50 29 Q51 40 42 43 Q33 43 26 47 Q15 46 15 31 Z\" fill=\"#cf5f52\"/><ellipse cx=\"24\" cy=\"30\" rx=\"6\" ry=\"5\" fill=\"#fff3dc\"/><ellipse cx=\"24\" cy=\"30\" rx=\"3\" ry=\"2.4\" fill=\"#e9b3a0\"/><path d=\"M34 25 Q40 27 44 33 M33 33 Q36 36 40 37\" stroke=\"#f3b9ab\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 569) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('GrilledFish', 'Grilled fish', 'Food', 'food eat fish dinner seafood meal', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><ellipse cx=\"32\" cy=\"45\" rx=\"25\" ry=\"6.4\" fill=\"#ffffff\" stroke=\"#d3dae2\" stroke-width=\"1.2\"/><path d=\"M9 41 Q17 26 34 27 Q44 28 48 35 L58 27 Q56 37 59 45 L48 40 Q40 47 28 46 Q16 46 9 41 Z\" fill=\"#8fa9bf\"/><circle cx=\"17\" cy=\"38\" r=\"1.7\" fill=\"#2b2b33\"/><path d=\"M24 30 Q27 37 23 44\" stroke=\"#5f7b94\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 31 l-3 11 M38 32 l-3 11 M44 35 l-2 6\" stroke=\"#5a4636\" stroke-width=\"1.9\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M36 18 A9 9 0 0 1 52 22 L44 25 Z\" fill=\"#f0b93a\"/><path d=\"M20 24 q3 -8 11 -6 q-2 8 -11 6 Z\" fill=\"#5aa84f\" transform=\"rotate(0 20 24)\"/></svg>"}', 570) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Cheese', 'Cheese', 'Food', 'food eat dairy cheddar swiss', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><path d=\"M7 30 L44 13 Q57 18 57 30 Z\" fill=\"#f8d873\"/><path d=\"M7 30 H57 V51 H7 Z\" fill=\"#f0b93a\"/><circle cx=\"18\" cy=\"39\" r=\"4.6\" fill=\"#b98a1c\"/><circle cx=\"33\" cy=\"44\" r=\"3.6\" fill=\"#b98a1c\"/><circle cx=\"46\" cy=\"37\" r=\"5\" fill=\"#b98a1c\"/><circle cx=\"39\" cy=\"23\" r=\"3\" fill=\"#e3b94a\"/><path d=\"M26 30 a4 4 0 0 0 8 0 Z\" fill=\"#b98a1c\"/></svg>"}', 571) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Egg', 'Egg', 'Food', 'food eat fried breakfast', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><path d=\"M9 33 Q7 19 21 17 Q28 8 41 12 Q55 16 55 30 Q57 46 42 49 Q32 56 21 49 Q10 46 9 33 Z\" fill=\"#ffffff\" stroke=\"#dfe3e8\" stroke-width=\"1.6\"/><circle cx=\"33\" cy=\"31\" r=\"10.6\" fill=\"#f9b62b\"/><path d=\"M26.4 28 Q28 23.4 33 23\" fill=\"none\" stroke=\"#ffe9a8\" stroke-width=\"2.6\" stroke-linecap=\"round\"/></svg>"}', 572) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Apple', 'Apple', 'Food', 'food eat fruit red healthy', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><path d=\"M32 20 Q23 11 14 19 Q7 29 14 44 Q21 57 32 52 Q43 57 50 44 Q57 29 50 19 Q41 11 32 20 Z\" fill=\"#c8402f\"/><path d=\"M32 20 Q31 12 35 7\" stroke=\"#5a3a22\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M35 14 Q41 4 51 8 Q46 17 35 14 Z\" fill=\"#5aa84f\"/><path d=\"M16 31 Q16 24 21 21.6\" fill=\"none\" stroke=\"#f2a59b\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>"}', 573) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Pear', 'Pear', 'Food', 'food eat fruit green', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><path d=\"M32 13 Q40 14 40 24 Q41 30 47 36 Q53 56 32 57 Q11 56 17 36 Q23 30 24 24 Q24 14 32 13 Z\" fill=\"#b5cf4a\"/><path d=\"M32 14 Q32 8 35 5\" stroke=\"#5a3a22\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M34 11 Q41 3 49 8 Q44 15 34 11 Z\" fill=\"#5aa84f\"/><path d=\"M20.6 43 Q21 37 25 33\" fill=\"none\" stroke=\"#e0eda0\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>"}', 574) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Banana', 'Banana', 'Food', 'food eat fruit yellow', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><path d=\"M14 9 L20 8 Q21 35 54 41 Q58 43 56 47 Q38 59 22 47 Q10 35 14 9 Z\" fill=\"#f9d13f\"/><path d=\"M14 9 L20 8 L20.4 13 L14 13.6 Z M54 41 Q58 43 56 47 L52 46.6 Z\" fill=\"#5a3a22\"/><path d=\"M17 19 Q20 40 44 46.4\" stroke=\"#d9a92b\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 575) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Orange', 'Orange', 'Food', 'food eat fruit citrus juice', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><circle cx=\"32\" cy=\"35\" r=\"20.6\" fill=\"#e8832f\"/><circle cx=\"24\" cy=\"40\" r=\"0.9\" fill=\"#b85f18\"/><circle cx=\"30\" cy=\"46\" r=\"0.9\" fill=\"#b85f18\"/><circle cx=\"38\" cy=\"43\" r=\"0.9\" fill=\"#b85f18\"/><circle cx=\"43\" cy=\"35\" r=\"0.9\" fill=\"#b85f18\"/><circle cx=\"25\" cy=\"31\" r=\"0.9\" fill=\"#b85f18\"/><circle cx=\"36\" cy=\"51\" r=\"0.9\" fill=\"#b85f18\"/><path d=\"M32 17 Q38 6 49 9 Q45 19 32 17 Z\" fill=\"#5aa84f\"/><circle cx=\"32\" cy=\"16.6\" r=\"2.2\" fill=\"#2c7a55\"/><path d=\"M18 30 Q20 23 26 21\" fill=\"none\" stroke=\"#f8be85\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>"}', 576) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Lemon', 'Lemon', 'Food', 'food eat fruit citrus sour yellow', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><g transform=\"rotate(-24 32 34)\"><path d=\"M6 34 Q10 31 13 28 Q19 16 32 16 Q45 16 51 28 Q54 31 58 34 Q54 37 51 40 Q45 52 32 52 Q19 52 13 40 Q10 37 6 34 Z\" fill=\"#fbdc3c\"/><path d=\"M18 30 Q22 22 30 21\" fill=\"none\" stroke=\"#fff3b0\" stroke-width=\"3\" stroke-linecap=\"round\"/></g><path d=\"M44 17 Q50 7 59 12 Q55 20 44 17 Z\" fill=\"#5aa84f\"/></svg>"}', 577) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Strawberry', 'Strawberry', 'Food', 'food eat fruit berry red summer', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><path d=\"M12 24 Q13 15 32 17 Q51 15 52 24 Q50 46 32 58 Q14 46 12 24 Z\" fill=\"#e03a44\"/><path d=\"M32 20 L18 23 L23 15 L15 10 L27 11 L32 5 L37 11 L49 10 L41 15 L46 23 Z\" fill=\"#5aa84f\"/><ellipse cx=\"21\" cy=\"30\" rx=\"1.1\" ry=\"1.8\" fill=\"#ffe08a\"/><ellipse cx=\"32\" cy=\"28\" rx=\"1.1\" ry=\"1.8\" fill=\"#ffe08a\"/><ellipse cx=\"43\" cy=\"30\" rx=\"1.1\" ry=\"1.8\" fill=\"#ffe08a\"/><ellipse cx=\"26\" cy=\"38\" rx=\"1.1\" ry=\"1.8\" fill=\"#ffe08a\"/><ellipse cx=\"38\" cy=\"38\" rx=\"1.1\" ry=\"1.8\" fill=\"#ffe08a\"/><ellipse cx=\"32\" cy=\"46\" rx=\"1.1\" ry=\"1.8\" fill=\"#ffe08a\"/></svg>"}', 578) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Grapes', 'Grapes', 'Food', 'food eat fruit wine bunch purple', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><path d=\"M32 19 V8\" stroke=\"#5a3a22\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M33 14 Q42 4 52 11 Q46 21 33 14 Z\" fill=\"#5aa84f\"/><circle cx=\"20\" cy=\"23\" r=\"6.4\" fill=\"#8a5bb6\"/><circle cx=\"18.2\" cy=\"21\" r=\"1.5\" fill=\"#c3a1e6\"/><circle cx=\"32\" cy=\"22\" r=\"6.4\" fill=\"#8a5bb6\"/><circle cx=\"30.2\" cy=\"20\" r=\"1.5\" fill=\"#c3a1e6\"/><circle cx=\"44\" cy=\"23\" r=\"6.4\" fill=\"#8a5bb6\"/><circle cx=\"42.2\" cy=\"21\" r=\"1.5\" fill=\"#c3a1e6\"/><circle cx=\"26\" cy=\"32\" r=\"6.4\" fill=\"#8a5bb6\"/><circle cx=\"24.2\" cy=\"30\" r=\"1.5\" fill=\"#c3a1e6\"/><circle cx=\"38\" cy=\"32\" r=\"6.4\" fill=\"#8a5bb6\"/><circle cx=\"36.2\" cy=\"30\" r=\"1.5\" fill=\"#c3a1e6\"/><circle cx=\"20\" cy=\"33\" r=\"6.4\" fill=\"#8a5bb6\"/><circle cx=\"18.2\" cy=\"31\" r=\"1.5\" fill=\"#c3a1e6\"/><circle cx=\"44\" cy=\"33\" r=\"6.4\" fill=\"#8a5bb6\"/><circle cx=\"42.2\" cy=\"31\" r=\"1.5\" fill=\"#c3a1e6\"/><circle cx=\"32\" cy=\"41\" r=\"6.4\" fill=\"#8a5bb6\"/><circle cx=\"30.2\" cy=\"39\" r=\"1.5\" fill=\"#c3a1e6\"/><circle cx=\"25\" cy=\"42\" r=\"6.4\" fill=\"#8a5bb6\"/><circle cx=\"23.2\" cy=\"40\" r=\"1.5\" fill=\"#c3a1e6\"/><circle cx=\"39\" cy=\"42\" r=\"6.4\" fill=\"#8a5bb6\"/><circle cx=\"37.2\" cy=\"40\" r=\"1.5\" fill=\"#c3a1e6\"/><circle cx=\"32\" cy=\"51\" r=\"6.4\" fill=\"#8a5bb6\"/><circle cx=\"30.2\" cy=\"49\" r=\"1.5\" fill=\"#c3a1e6\"/></svg>"}', 579) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Cherries', 'Cherries', 'Food', 'food eat fruit red', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><path d=\"M21 39 Q24 20 40 9 M43 42 Q44 22 40 9\" stroke=\"#2c7a55\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M40 9 Q50 4 57 12 Q48 18 40 9 Z\" fill=\"#5aa84f\"/><circle cx=\"20\" cy=\"45\" r=\"10.6\" fill=\"#cf2f3a\"/><circle cx=\"43\" cy=\"47\" r=\"10.6\" fill=\"#e03a44\"/><circle cx=\"16.4\" cy=\"41.6\" r=\"2.4\" fill=\"#f2a0a4\"/><circle cx=\"39.4\" cy=\"43.6\" r=\"2.4\" fill=\"#f6b0b4\"/></svg>"}', 580) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Watermelon', 'Watermelon', 'Food', 'food eat fruit melon summer', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><path d=\"M5 25 Q9 54 34 54 Q54 53 59 32 Z\" fill=\"#2c7a55\"/><path d=\"M8.6 25.6 Q13 50 34 50.4 Q51 49.6 55.4 31.6 Z\" fill=\"#d9efc4\"/><path d=\"M11.6 26 Q16 46.6 34 47 Q48.6 46.4 52.4 31.2 Z\" fill=\"#ef5a5f\"/><ellipse cx=\"22\" cy=\"33\" rx=\"1.2\" ry=\"2\" fill=\"#2b2b33\"/><ellipse cx=\"29\" cy=\"39\" rx=\"1.2\" ry=\"2\" fill=\"#2b2b33\"/><ellipse cx=\"37\" cy=\"36\" rx=\"1.2\" ry=\"2\" fill=\"#2b2b33\"/><ellipse cx=\"44\" cy=\"37\" rx=\"1.2\" ry=\"2\" fill=\"#2b2b33\"/><ellipse cx=\"31\" cy=\"31\" rx=\"1.2\" ry=\"2\" fill=\"#2b2b33\"/></svg>"}', 581) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Carrot', 'Carrot', 'Food', 'food eat vegetable orange', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><g transform=\"rotate(40 32 32)\"><path d=\"M32 22 Q24 9 17 8 Q26 2 31 12 Q29 1 35 -2 Q39 6 34 13 Q43 5 48 11 Q40 12 33 22 Z\" fill=\"#5aa84f\"/><path d=\"M22 22 Q32 16 42 22 Q41 44 32 62 Q23 44 22 22 Z\" fill=\"#e8832f\"/><path d=\"M24 30 h6 M35 36 h5 M26 43 h5\" stroke=\"#b85f18\" stroke-width=\"1.9\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g></svg>"}', 582) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Tomato', 'Tomato', 'Food', 'food eat vegetable red salad', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><path d=\"M9 35 Q9 18 32 19 Q55 18 55 35 Q54 54 32 54 Q10 54 9 35 Z\" fill=\"#e0402f\"/><path d=\"M32 22 L20 27 L25 19 L15 15 L28 15 L32 7 L36 15 L49 15 L39 19 L44 27 Z\" fill=\"#2c7a55\"/><path d=\"M15 34 Q16 28 21 27\" fill=\"none\" stroke=\"#f4a79b\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>"}', 583) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Potato', 'Potato', 'Food', 'food eat vegetable chips', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><path d=\"M8 36 Q7 21 23 17 Q36 9 48 17 Q59 24 55 38 Q50 52 34 51 Q11 54 8 36 Z\" fill=\"#c99a5a\"/><path d=\"M21 28 q1.6 1.6 3.4 0\" stroke=\"#8f6530\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M34 23 q1.6 1.6 3.4 0\" stroke=\"#8f6530\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M45 30 q1.6 1.6 3.4 0\" stroke=\"#8f6530\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M29 41 q1.6 1.6 3.4 0\" stroke=\"#8f6530\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M42 42 q1.6 1.6 3.4 0\" stroke=\"#8f6530\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M17 39 q1.6 1.6 3.4 0\" stroke=\"#8f6530\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 584) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Broccoli', 'Broccoli', 'Food', 'food eat vegetable green healthy', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><path d=\"M25 34 H39 L37 57 H27 Z\" fill=\"#a5cf7a\"/><path d=\"M27 40 L20 32 M37 40 L44 32\" stroke=\"#a5cf7a\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"17\" cy=\"27\" r=\"9\" fill=\"#3b9b6f\"/><circle cx=\"47\" cy=\"27\" r=\"9\" fill=\"#3b9b6f\"/><circle cx=\"25\" cy=\"17\" r=\"9.6\" fill=\"#4fb07c\"/><circle cx=\"39\" cy=\"17\" r=\"9.6\" fill=\"#4fb07c\"/><circle cx=\"32\" cy=\"27\" r=\"10\" fill=\"#3b9b6f\"/><circle cx=\"22\" cy=\"15\" r=\"1.7\" fill=\"#9bdcb8\"/><circle cx=\"37\" cy=\"13\" r=\"1.7\" fill=\"#9bdcb8\"/><circle cx=\"17\" cy=\"25\" r=\"1.7\" fill=\"#9bdcb8\"/><circle cx=\"47\" cy=\"25\" r=\"1.7\" fill=\"#9bdcb8\"/><circle cx=\"32\" cy=\"24\" r=\"1.7\" fill=\"#9bdcb8\"/></svg>"}', 585) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Mushroom', 'Mushroom', 'Food', 'food eat vegetable fungus', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><path d=\"M25 32 H39 Q38 46 43 55 H21 Q26 46 25 32 Z\" fill=\"#fff3dc\"/><path d=\"M7 35 Q7 10 32 10 Q57 10 57 35 Q45 39 32 39 Q19 39 7 35 Z\" fill=\"#c0503c\"/><circle cx=\"21\" cy=\"23\" r=\"4.4\" fill=\"#fff3dc\"/><circle cx=\"36\" cy=\"18\" r=\"4\" fill=\"#fff3dc\"/><circle cx=\"46\" cy=\"29\" r=\"3.6\" fill=\"#fff3dc\"/><circle cx=\"31\" cy=\"31\" r=\"2.8\" fill=\"#fff3dc\"/></svg>"}', 586) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Sweetcorn', 'Sweetcorn', 'Food', 'food eat corn maize vegetable', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><path d=\"M32 5 Q43 11 42 34 Q41 51 32 55 Q23 51 22 34 Q21 11 32 5 Z\" fill=\"#f9cf3a\"/><path d=\"M24 14 H40\" stroke=\"#d9a22b\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M24 20 H40\" stroke=\"#d9a22b\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M24 26 H40\" stroke=\"#d9a22b\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M24 32 H40\" stroke=\"#d9a22b\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M24 38 H40\" stroke=\"#d9a22b\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M28 8 V48 M32 6 V50 M36 8 V48\" stroke=\"#d9a22b\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 59 Q12 54 15 25 Q26 33 32 59 Z M32 59 Q52 54 49 25 Q38 33 32 59 Z\" fill=\"#5aa84f\"/><path d=\"M32 57 Q22 47 18 31 M32 57 Q42 47 46 31\" stroke=\"#2c7a55\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 587) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Cake', 'Cake', 'Food', 'food eat birthday party celebration candles', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><rect x=\"10\" y=\"33\" width=\"44\" height=\"19\" rx=\"3\" fill=\"#e27aa0\"/><path d=\"M10 36 Q10 31 14 31 H50 Q54 31 54 36 V39 q-3.7 6 -7.4 0 q-3.6 6 -7.3 0 q-3.7 6 -7.3 0 q-3.7 6 -7.3 0 q-3.7 6 -7.4 0 q-3.6 6 -7.3 0 Z\" fill=\"#fff3dc\"/><rect x=\"18.3\" y=\"19\" width=\"3.4\" height=\"12\" fill=\"#3b6fb6\"/><path d=\"M20 9 q4 5 2 8 h-4 q-2 -3 2 -8\" fill=\"#f0b93a\"/><rect x=\"30.3\" y=\"19\" width=\"3.4\" height=\"12\" fill=\"#3b9b6f\"/><path d=\"M32 9 q4 5 2 8 h-4 q-2 -3 2 -8\" fill=\"#f0b93a\"/><rect x=\"42.3\" y=\"19\" width=\"3.4\" height=\"12\" fill=\"#8a5bb6\"/><path d=\"M44 9 q4 5 2 8 h-4 q-2 -3 2 -8\" fill=\"#f0b93a\"/><ellipse cx=\"32\" cy=\"53\" rx=\"26\" ry=\"3.4\" fill=\"#d3dae2\"/></svg>"}', 588) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Cupcake', 'Cupcake', 'Food', 'food eat bun muffin sweet baking', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><path d=\"M15 35 H49 L44 56 H20 Z\" fill=\"#2f8f9b\"/><path d=\"M22 37 L25 55 M28.6 37 L30 55 M35.4 37 L34 55 M42 37 L39 55\" stroke=\"#226b75\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M11 35 Q9 27 18 26 Q17 17 27 17 Q32 9 37 17 Q47 17 46 26 Q55 27 53 35 Q32 40 11 35 Z\" fill=\"#f6b3cb\"/><path d=\"M19 29 Q32 34 45 27 M26 21 Q34 24 40 20\" stroke=\"#e07fa4\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"11.4\" r=\"4.4\" fill=\"#c8402f\"/></svg>"}', 589) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Doughnut', 'Doughnut', 'Food', 'food eat donut sweet snack', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><circle cx=\"32\" cy=\"32\" r=\"23\" fill=\"#d9933e\"/><path d=\"M32 11 Q52 11 53 31 Q50 36 47 34 Q45 46 39 45 Q34 54 27 47 Q19 49 17 41 Q10 39 11 31 Q12 12 32 11 Z\" fill=\"#ef8fb3\"/><circle cx=\"32\" cy=\"31\" r=\"7.6\" fill=\"#d9933e\"/><circle cx=\"32\" cy=\"31.4\" r=\"6\" fill=\"#dbe9f6\"/><path d=\"M20 24 l1.4 3\" stroke=\"#3b6fb6\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M27 17 l3 1\" stroke=\"#f0b93a\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M38 18 l1.4 3\" stroke=\"#3b9b6f\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M45 27 l3 1\" stroke=\"#ffffff\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M21 35 l1.4 3\" stroke=\"#f0b93a\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M29 43 l3 1\" stroke=\"#ffffff\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M42 38 l1.4 3\" stroke=\"#3b6fb6\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 590) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Biscuit', 'Biscuit', 'Food', 'food eat cookie chocolate chip sweet snack', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><circle cx=\"32\" cy=\"32\" r=\"22\" fill=\"#d9a058\"/><circle cx=\"32\" cy=\"32\" r=\"22\" fill=\"none\" stroke=\"#b87a34\" stroke-width=\"2\"/><circle cx=\"22\" cy=\"23\" r=\"3.6\" fill=\"#5a321c\"/><circle cx=\"36\" cy=\"19\" r=\"3\" fill=\"#5a321c\"/><circle cx=\"45\" cy=\"29\" r=\"3.6\" fill=\"#5a321c\"/><circle cx=\"30\" cy=\"33\" r=\"3.8\" fill=\"#5a321c\"/><circle cx=\"20\" cy=\"38\" r=\"3\" fill=\"#5a321c\"/><circle cx=\"39\" cy=\"43\" r=\"3.6\" fill=\"#5a321c\"/><circle cx=\"27\" cy=\"47\" r=\"2.6\" fill=\"#5a321c\"/></svg>"}', 591) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('IceCream', 'Ice cream', 'Food', 'food eat dessert cone sweet summer', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><path d=\"M19 32 H45 L32 61 Z\" fill=\"#d99a4a\"/><path d=\"M24 33 L36 52 M32 33 L39 45 M40 33 L28 52 M32 33 L25 45\" stroke=\"#a86a24\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"24\" cy=\"24\" r=\"9.6\" fill=\"#f6a9c4\"/><circle cx=\"40\" cy=\"24\" r=\"9.6\" fill=\"#fff3dc\"/><circle cx=\"32\" cy=\"14.6\" r=\"9.6\" fill=\"#8a5a3a\"/><path d=\"M15 29 Q20 36 25 31 Q31 37 36 31 Q43 36 49 29 Q48 33 45 34 H19 Q16 33 15 29 Z\" fill=\"#f6a9c4\"/><circle cx=\"38\" cy=\"6.6\" r=\"3.4\" fill=\"#c8402f\"/></svg>"}', 592) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Chocolate', 'Chocolate', 'Food', 'food eat bar sweet snack', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><g transform=\"rotate(-16 32 32)\"><rect x=\"15\" y=\"6\" width=\"34\" height=\"32\" rx=\"2\" fill=\"#5a321c\"/><rect x=\"17.6\" y=\"8.6\" width=\"8.4\" height=\"8.2\" rx=\"1\" fill=\"#7a4a2c\"/><rect x=\"27.4\" y=\"8.6\" width=\"8.4\" height=\"8.2\" rx=\"1\" fill=\"#7a4a2c\"/><rect x=\"37.2\" y=\"8.6\" width=\"8.4\" height=\"8.2\" rx=\"1\" fill=\"#7a4a2c\"/><rect x=\"17.6\" y=\"18.4\" width=\"8.4\" height=\"8.2\" rx=\"1\" fill=\"#7a4a2c\"/><rect x=\"27.4\" y=\"18.4\" width=\"8.4\" height=\"8.2\" rx=\"1\" fill=\"#7a4a2c\"/><rect x=\"37.2\" y=\"18.4\" width=\"8.4\" height=\"8.2\" rx=\"1\" fill=\"#7a4a2c\"/><rect x=\"17.6\" y=\"28.2\" width=\"8.4\" height=\"8.2\" rx=\"1\" fill=\"#7a4a2c\"/><rect x=\"27.4\" y=\"28.2\" width=\"8.4\" height=\"8.2\" rx=\"1\" fill=\"#7a4a2c\"/><rect x=\"37.2\" y=\"28.2\" width=\"8.4\" height=\"8.2\" rx=\"1\" fill=\"#7a4a2c\"/><path d=\"M13 32 L18 35 L23 31 L28 35 L33 31 L38 35 L43 31 L51 34 V58 H13 Z\" fill=\"#8a5bb6\"/><rect x=\"13\" y=\"42\" width=\"38\" height=\"8\" fill=\"#e3b12f\"/></g></svg>"}', 593) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Honey', 'Honey', 'Food', 'food eat jar bee sweet spread', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><path d=\"M15 23 H49 V50 Q49 56 43 56 H21 Q15 56 15 50 Z\" fill=\"#f0a52b\"/><rect x=\"13\" y=\"14\" width=\"38\" height=\"9\" rx=\"2\" fill=\"#5a3a22\"/><rect x=\"19\" y=\"31\" width=\"26\" height=\"16\" rx=\"2\" fill=\"#fff3dc\"/><path d=\"M32 33 L38 36.4 V42 L32 45.4 L26 42 V36.4 Z\" fill=\"#f0b93a\"/><path d=\"M15 23 H49 V27 q-3 7 -6 0 q-3 5 -6 0 q-3 8 -6 0 q-3 5 -6 0 q-4 7 -7 0 q-1 2 -3 0 Z\" fill=\"#ffd45e\"/></svg>"}', 594) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Popcorn', 'Popcorn', 'Food', 'food eat cinema snack film', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><circle cx=\"18\" cy=\"20\" r=\"6\" fill=\"#fdf0c9\"/><circle cx=\"19.6\" cy=\"21.4\" r=\"1.9\" fill=\"#f0c869\"/><circle cx=\"26\" cy=\"14\" r=\"6\" fill=\"#fdf0c9\"/><circle cx=\"27.6\" cy=\"15.4\" r=\"1.9\" fill=\"#f0c869\"/><circle cx=\"35\" cy=\"13\" r=\"6\" fill=\"#fdf0c9\"/><circle cx=\"36.6\" cy=\"14.4\" r=\"1.9\" fill=\"#f0c869\"/><circle cx=\"44\" cy=\"19\" r=\"6\" fill=\"#fdf0c9\"/><circle cx=\"45.6\" cy=\"20.4\" r=\"1.9\" fill=\"#f0c869\"/><circle cx=\"22\" cy=\"26\" r=\"6\" fill=\"#fdf0c9\"/><circle cx=\"23.6\" cy=\"27.4\" r=\"1.9\" fill=\"#f0c869\"/><circle cx=\"31\" cy=\"22\" r=\"6\" fill=\"#fdf0c9\"/><circle cx=\"32.6\" cy=\"23.4\" r=\"1.9\" fill=\"#f0c869\"/><circle cx=\"40\" cy=\"25\" r=\"6\" fill=\"#fdf0c9\"/><circle cx=\"41.6\" cy=\"26.4\" r=\"1.9\" fill=\"#f0c869\"/><circle cx=\"48\" cy=\"26\" r=\"6\" fill=\"#fdf0c9\"/><circle cx=\"49.6\" cy=\"27.4\" r=\"1.9\" fill=\"#f0c869\"/><circle cx=\"15\" cy=\"27\" r=\"6\" fill=\"#fdf0c9\"/><circle cx=\"16.6\" cy=\"28.4\" r=\"1.9\" fill=\"#f0c869\"/><path d=\"M12 29 H52 L47 57 H17 Z\" fill=\"#ffffff\"/><path d=\"M12 29 H20 L22.4 57 H17 Z M28 29 H36 L34.8 57 H29.2 Z M44 29 H52 L47 57 H41.6 Z\" fill=\"#c8402f\"/></svg>"}', 595) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Coffee', 'Coffee', 'Food', 'food eat drink hot cup espresso', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><path d=\"M24 18 q-3 -4 0 -7 q3 -3.4 0 -6.4 M31 18 q-3 -4 0 -7 q3 -3.4 0 -6.4 M38 18 q-3 -4 0 -7 q3 -3.4 0 -6.4\" stroke=\"#9fb0c0\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M12 22 H49 V38 Q49 51 36 51 H25 Q12 51 12 38 Z\" fill=\"#ffffff\" stroke=\"#d3dae2\" stroke-width=\"1.2\"/><path d=\"M49 26 H53 Q58 27 57 33 Q55 40 48 40\" stroke=\"#ffffff\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"30.5\" cy=\"23.4\" rx=\"17\" ry=\"3.6\" fill=\"#5a321c\"/><ellipse cx=\"31\" cy=\"54\" rx=\"25\" ry=\"3.4\" fill=\"#d3dae2\"/></svg>"}', 596) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Tea', 'Tea', 'Food', 'food eat drink hot mug cup', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><path d=\"M23 16 q-3 -4 0 -7 q3 -3.4 0 -6.4 M31 16 q-3 -4 0 -7 q3 -3.4 0 -6.4 M39 16 q-3 -4 0 -7 q3 -3.4 0 -6.4\" stroke=\"#9fb0c0\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M13 19 H47 V47 Q47 54 40 54 H20 Q13 54 13 47 Z\" fill=\"#c8402f\"/><path d=\"M47 26 H52 Q57 27 57 34 Q57 42 47 43\" stroke=\"#c8402f\" stroke-width=\"4.4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"30\" cy=\"20\" rx=\"15\" ry=\"2.8\" fill=\"#b5651d\"/><path d=\"M24 21 V34\" stroke=\"#fff3dc\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"19.6\" y=\"33\" width=\"9\" height=\"10\" rx=\"1\" fill=\"#fff3dc\"/><circle cx=\"24\" cy=\"38\" r=\"2.4\" fill=\"#5aa84f\"/></svg>"}', 597) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Milk', 'Milk', 'Food', 'food eat drink dairy bottle', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0db\"/><rect x=\"25\" y=\"5\" width=\"14\" height=\"6\" rx=\"1.6\" fill=\"#3b6fb6\"/><path d=\"M26 11 H38 V19 Q46 24 46 33 V53 Q46 57 42 57 H22 Q18 57 18 53 V33 Q18 24 26 19 Z\" fill=\"#eef3f8\" stroke=\"#8996a5\" stroke-width=\"1.3\"/><path d=\"M19 32 H45 V53 Q45 56 42 56 H22 Q19 56 19 53 Z\" fill=\"#ffffff\"/><rect x=\"18.6\" y=\"36\" width=\"26.8\" height=\"12\" fill=\"#3b6fb6\"/><path d=\"M25 42 h14\" stroke=\"#ffffff\" stroke-width=\"2.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 598) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('OrangeJuice', 'Orange juice', 'Food', 'food eat drink glass fruit juice', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f8e3d6\"/><path d=\"M16 14 H46 L42 57 H20 Z\" fill=\"#eef6fb\" stroke=\"#8996a5\" stroke-width=\"1.3\"/><path d=\"M17.4 24 H44.6 L41.4 55.6 H20.6 Z\" fill=\"#f59a2e\"/><path d=\"M36 20 L42 4 H50\" stroke=\"#c8402f\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"46\" cy=\"17\" r=\"8.4\" fill=\"#e8832f\"/><circle cx=\"46\" cy=\"17\" r=\"6.2\" fill=\"#fbd9a6\"/><path d=\"M46 11 V23 M40 17 H52 M41.8 12.8 L50.2 21.2 M50.2 12.8 L41.8 21.2\" stroke=\"#e8832f\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"}', 599) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Water', 'Water', 'Food', 'food eat drink glass bottle', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#d8eeeb\"/><rect x=\"26\" y=\"4\" width=\"12\" height=\"6\" rx=\"1.6\" fill=\"#3b6fb6\"/><path d=\"M27 10 H37 V16 Q44 20 44 28 V53 Q44 58 39 58 H25 Q20 58 20 53 V28 Q20 20 27 16 Z\" fill=\"#bfe3f6\" stroke=\"#6fa9cf\" stroke-width=\"1.4\"/><path d=\"M20.6 32 Q26 29 32 32 T43.4 32 V53 Q43.4 57.4 39 57.4 H25 Q20.6 57.4 20.6 53 Z\" fill=\"#6fb9e6\"/><path d=\"M32 37 Q38 44 35.6 48 Q32 51.4 28.4 48 Q26 44 32 37 Z\" fill=\"#ffffff\"/></svg>"}', 600) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Wine', 'Wine', 'Food', 'food eat drink glass red alcohol', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f7efcd\"/><path d=\"M18 8 H46 Q49 33 32 35 Q15 33 18 8 Z\" fill=\"#f1f6fa\" stroke=\"#8996a5\" stroke-width=\"1.3\"/><path d=\"M17.6 19 H46.4 Q45.6 33 32 34.4 Q18.4 33 17.6 19 Z\" fill=\"#9c2240\"/><path d=\"M32 35 V54\" stroke=\"#8996a5\" stroke-width=\"2.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"32\" cy=\"55.4\" rx=\"11.6\" ry=\"2.8\" fill=\"#8996a5\"/></svg>"}', 601) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Beer', 'Beer', 'Food', 'food eat drink pint glass pub alcohol', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><path d=\"M15 17 H45 L43 56 H17 Z\" fill=\"#f0a52b\"/><path d=\"M22 24 L23 51 M30 24 V51 M38 24 L37 51\" stroke=\"#ffd06a\" stroke-width=\"2.6\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M45 25 H50 Q56 26 55 34 Q54 43 44 44\" stroke=\"#dfe8ef\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M12 20 Q10 12 18 12 Q21 6 28 9 Q35 4 40 10 Q49 10 48 18 Q46 23 42 20 Q38 25 34 21 Q29 26 25 21 Q17 26 12 20 Z\" fill=\"#ffffff\" stroke=\"#d3dae2\" stroke-width=\"1.2\"/></svg>"}', 602) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('Cocktail', 'Cocktail', 'Food', 'food eat drink glass party bar', '{"svg":"<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#ece0f4\"/><path d=\"M9 13 H55 L32 38 Z\" fill=\"#e9f4fa\" stroke=\"#8996a5\" stroke-width=\"1.3\"/><path d=\"M15 18.6 H49 L32 37 Z\" fill=\"#ef6a8a\"/><path d=\"M32 38 V55\" stroke=\"#8996a5\" stroke-width=\"2.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><ellipse cx=\"32\" cy=\"56\" rx=\"11\" ry=\"2.6\" fill=\"#8996a5\"/><path d=\"M26 26 L46 6\" stroke=\"#5a3a22\" stroke-width=\"1.8\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"44\" cy=\"8.6\" r=\"4.4\" fill=\"#5aa84f\"/><circle cx=\"44\" cy=\"8.6\" r=\"1.7\" fill=\"#c8402f\"/></svg>"}', 603) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiWoman', 'Woman emoji', 'Emoji', 'woman lady adult person mother emoji people', '{"emoji":"👩"}', 604) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiMan', 'Man emoji', 'Emoji', 'man adult person father emoji people', '{"emoji":"👨"}', 605) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiPerson', 'Person emoji', 'Emoji', 'person adult somebody anyone emoji people', '{"emoji":"🧑"}', 606) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiGirl', 'Girl emoji', 'Emoji', 'girl child kid daughter emoji people', '{"emoji":"👧"}', 607) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiBoy', 'Boy emoji', 'Emoji', 'boy child kid son emoji people', '{"emoji":"👦"}', 608) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiBaby', 'Baby emoji', 'Emoji', 'baby infant child emoji people', '{"emoji":"👶"}', 609) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiOlderWoman', 'Older woman emoji', 'Emoji', 'grandmother elder old woman gran emoji people', '{"emoji":"👵"}', 610) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiOlderMan', 'Older man emoji', 'Emoji', 'grandfather elder old man grandpa emoji people', '{"emoji":"👴"}', 611) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiWomanWithCurlyHair', 'Woman with curly hair emoji', 'Emoji', 'woman curly hair person emoji people', '{"emoji":"👩‍🦱"}', 612) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiManWithCurlyHair', 'Man with curly hair emoji', 'Emoji', 'man curly hair person emoji people', '{"emoji":"👨‍🦱"}', 613) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiWomanWithRedHair', 'Woman with red hair emoji', 'Emoji', 'woman red hair person emoji people', '{"emoji":"👩‍🦰"}', 614) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiManWithABeard', 'Man with a beard emoji', 'Emoji', 'man beard person emoji people', '{"emoji":"🧔"}', 615) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiManWithWhiteHair', 'Man with white hair emoji', 'Emoji', 'man white hair older person emoji people', '{"emoji":"👨‍🦳"}', 616) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiWomanWithWhiteHair', 'Woman with white hair emoji', 'Emoji', 'woman white hair older person emoji people', '{"emoji":"👩‍🦳"}', 617) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiAccountant', 'Accountant emoji', 'Emoji', 'accountant bookkeeper office worker clerk finance emoji jobs', '{"emoji":"🧑‍💼"}', 618) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiManager', 'Manager emoji', 'Emoji', 'manager boss director executive office emoji jobs', '{"emoji":"👩‍💼"}', 619) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiBanker', 'Banker emoji', 'Emoji', 'banker broker adviser salesman office emoji jobs', '{"emoji":"👨‍💼"}', 620) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiDoctor', 'Doctor emoji', 'Emoji', 'doctor physician medic health emoji jobs', '{"emoji":"🧑‍⚕️"}', 621) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiNurse', 'Nurse emoji', 'Emoji', 'nurse carer health hospital emoji jobs', '{"emoji":"👩‍⚕️"}', 622) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiDentist', 'Dentist emoji', 'Emoji', 'dentist surgeon vet health emoji jobs', '{"emoji":"👨‍⚕️"}', 623) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiTeacher', 'Teacher emoji', 'Emoji', 'teacher tutor school lesson emoji jobs', '{"emoji":"🧑‍🏫"}', 624) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiProfessor', 'Professor emoji', 'Emoji', 'professor lecturer university emoji jobs', '{"emoji":"👨‍🏫"}', 625) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiStudent', 'Student emoji', 'Emoji', 'student pupil graduate school emoji jobs', '{"emoji":"🧑‍🎓"}', 626) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiJudge', 'Judge emoji', 'Emoji', 'judge court law emoji jobs', '{"emoji":"🧑‍⚖️"}', 627) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiLawyer', 'Lawyer emoji', 'Emoji', 'lawyer solicitor attorney law emoji jobs', '{"emoji":"👩‍⚖️"}', 628) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiFarmer', 'Farmer emoji', 'Emoji', 'farmer grower farm emoji jobs', '{"emoji":"🧑‍🌾"}', 629) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiGardener', 'Gardener emoji', 'Emoji', 'gardener grower garden emoji jobs', '{"emoji":"👩‍🌾"}', 630) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiCook', 'Cook emoji', 'Emoji', 'cook kitchen restaurant emoji jobs', '{"emoji":"🧑‍🍳"}', 631) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiChef', 'Chef emoji', 'Emoji', 'chef head cook kitchen restaurant emoji jobs', '{"emoji":"👨‍🍳"}', 632) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiBaker', 'Baker emoji', 'Emoji', 'baker bakery bread emoji jobs', '{"emoji":"👩‍🍳"}', 633) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiMechanic', 'Mechanic emoji', 'Emoji', 'mechanic repair garage fitter emoji jobs', '{"emoji":"🧑‍🔧"}', 634) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiPlumber', 'Plumber emoji', 'Emoji', 'plumber pipes repair emoji jobs', '{"emoji":"👨‍🔧"}', 635) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiElectrician', 'Electrician emoji', 'Emoji', 'electrician wiring repair emoji jobs', '{"emoji":"👩‍🔧"}', 636) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiFactoryWorker', 'Factory worker emoji', 'Emoji', 'factory worker welder plant emoji jobs', '{"emoji":"🧑‍🏭"}', 637) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiScientist', 'Scientist emoji', 'Emoji', 'scientist researcher lab chemist emoji jobs', '{"emoji":"🧑‍🔬"}', 638) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiProgrammer', 'Programmer emoji', 'Emoji', 'programmer developer engineer software computer emoji jobs', '{"emoji":"🧑‍💻"}', 639) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiDesigner', 'Designer emoji', 'Emoji', 'designer analyst computer emoji jobs', '{"emoji":"👩‍💻"}', 640) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiSinger', 'Singer emoji', 'Emoji', 'singer musician band performer emoji jobs', '{"emoji":"🧑‍🎤"}', 641) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiArtist', 'Artist emoji', 'Emoji', 'artist painter illustrator emoji jobs', '{"emoji":"🧑‍🎨"}', 642) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiPilot', 'Pilot emoji', 'Emoji', 'pilot captain airline emoji jobs', '{"emoji":"🧑‍✈️"}', 643) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiAstronaut', 'Astronaut emoji', 'Emoji', 'astronaut space emoji jobs', '{"emoji":"🧑‍🚀"}', 644) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiFirefighter', 'Firefighter emoji', 'Emoji', 'firefighter fire brigade emoji jobs', '{"emoji":"🧑‍🚒"}', 645) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiPoliceOfficer', 'Police officer emoji', 'Emoji', 'police officer constable emoji jobs', '{"emoji":"👮"}', 646) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiDetective', 'Detective emoji', 'Emoji', 'detective investigator inspector auditor emoji jobs', '{"emoji":"🕵️"}', 647) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiGuard', 'Guard emoji', 'Emoji', 'guard security sentry emoji jobs', '{"emoji":"💂"}', 648) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiBuilder', 'Builder emoji', 'Emoji', 'builder construction worker site emoji jobs', '{"emoji":"👷"}', 649) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiWaiter', 'Waiter emoji', 'Emoji', 'waiter server butler restaurant emoji jobs', '{"emoji":"🤵"}', 650) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiReceptionist', 'Receptionist emoji', 'Emoji', 'receptionist help desk assistant front emoji jobs', '{"emoji":"💁"}', 651) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiCustomer', 'Customer emoji', 'Emoji', 'customer client visitor buyer emoji jobs', '{"emoji":"🙋"}', 652) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiJuggler', 'Juggler emoji', 'Emoji', 'juggler performer circus emoji jobs', '{"emoji":"🤹"}', 653) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiClown', 'Clown emoji', 'Emoji', 'clown performer circus emoji jobs', '{"emoji":"🤡"}', 654) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiDancer', 'Dancer emoji', 'Emoji', 'dancer performer emoji jobs', '{"emoji":"💃"}', 655) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiRunner', 'Runner emoji', 'Emoji', 'runner athlete courier emoji jobs', '{"emoji":"🏃"}', 656) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiCyclist', 'Cyclist emoji', 'Emoji', 'cyclist rider courier emoji jobs', '{"emoji":"🚴"}', 657) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiBarber', 'Barber emoji', 'Emoji', 'barber hairdresser salon emoji jobs', '{"emoji":"💇"}', 658) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiWizard', 'Wizard emoji', 'Emoji', 'wizard magician emoji jobs', '{"emoji":"🧙"}', 659) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiHouse', 'House emoji', 'Emoji', 'house home dwelling emoji buildings', '{"emoji":"🏠"}', 660) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiHouseWithAGarden', 'House with a garden emoji', 'Emoji', 'house home garden cottage emoji buildings', '{"emoji":"🏡"}', 661) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiRowOfHouses', 'Row of houses emoji', 'Emoji', 'houses street estate homes emoji buildings', '{"emoji":"🏘️"}', 662) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiOldHouse', 'Old house emoji', 'Emoji', 'old house derelict empty building emoji buildings', '{"emoji":"🏚️"}', 663) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiHut', 'Hut emoji', 'Emoji', 'hut cabin shed emoji buildings', '{"emoji":"🛖"}', 664) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiOfficeBuilding', 'Office building emoji', 'Emoji', 'office building company firm headquarters emoji buildings', '{"emoji":"🏢"}', 665) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiBank', 'Bank emoji', 'Emoji', 'bank finance building emoji buildings', '{"emoji":"🏦"}', 666) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiHospital', 'Hospital emoji', 'Emoji', 'hospital clinic health building emoji buildings', '{"emoji":"🏥"}', 667) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiSchool', 'School emoji', 'Emoji', 'school college building emoji buildings', '{"emoji":"🏫"}', 668) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiPostOffice', 'Post office emoji', 'Emoji', 'post office building emoji buildings', '{"emoji":"🏤"}', 669) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiHotel', 'Hotel emoji', 'Emoji', 'hotel inn building emoji buildings', '{"emoji":"🏨"}', 670) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiShop', 'Shop emoji', 'Emoji', 'shop store corner building emoji buildings', '{"emoji":"🏪"}', 671) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiDepartmentStore', 'Department store emoji', 'Emoji', 'department store mall building emoji buildings', '{"emoji":"🏬"}', 672) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiFactory', 'Factory emoji', 'Emoji', 'factory plant works building emoji buildings', '{"emoji":"🏭"}', 673) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiTownHall', 'Town hall emoji', 'Emoji', 'town hall court museum government building emoji buildings', '{"emoji":"🏛️"}', 674) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiCastle', 'Castle emoji', 'Emoji', 'castle fort building emoji buildings', '{"emoji":"🏰"}', 675) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiChurch', 'Church emoji', 'Emoji', 'church chapel building emoji buildings', '{"emoji":"⛪"}', 676) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiMosque', 'Mosque emoji', 'Emoji', 'mosque building emoji buildings', '{"emoji":"🕌"}', 677) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiSynagogue', 'Synagogue emoji', 'Emoji', 'synagogue building emoji buildings', '{"emoji":"🕍"}', 678) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiTemple', 'Temple emoji', 'Emoji', 'temple building emoji buildings', '{"emoji":"🛕"}', 679) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiStadium', 'Stadium emoji', 'Emoji', 'stadium arena ground emoji buildings', '{"emoji":"🏟️"}', 680) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiBuildingSite', 'Building site emoji', 'Emoji', 'building site construction crane emoji buildings', '{"emoji":"🏗️"}', 681) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiTower', 'Tower emoji', 'Emoji', 'tower mast emoji buildings', '{"emoji":"🗼"}', 682) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiStation', 'Station emoji', 'Emoji', 'station railway platform emoji buildings', '{"emoji":"🚉"}', 683) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiCircusTent', 'Circus tent emoji', 'Emoji', 'circus tent big top emoji buildings', '{"emoji":"🎪"}', 684) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiTent', 'Tent emoji', 'Emoji', 'tent camp emoji buildings', '{"emoji":"⛺"}', 685) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiPark', 'Park emoji', 'Emoji', 'park valley river emoji places', '{"emoji":"🏞️"}', 686) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiBeach', 'Beach emoji', 'Emoji', 'beach seaside coast emoji places', '{"emoji":"🏖️"}', 687) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiMountain', 'Mountain emoji', 'Emoji', 'mountain hill emoji places', '{"emoji":"⛰️"}', 688) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiIsland', 'Island emoji', 'Emoji', 'island emoji places', '{"emoji":"🏝️"}', 689) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiDesert', 'Desert emoji', 'Emoji', 'desert emoji places', '{"emoji":"🏜️"}', 690) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiCampsite', 'Campsite emoji', 'Emoji', 'campsite camp woods emoji places', '{"emoji":"🏕️"}', 691) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiCity', 'City emoji', 'Emoji', 'city town skyline emoji places', '{"emoji":"🏙️"}', 692) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiBridge', 'Bridge emoji', 'Emoji', 'bridge river crossing emoji places', '{"emoji":"🌉"}', 693) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiFerrisWheel', 'Ferris wheel emoji', 'Emoji', 'ferris wheel fair ride emoji places', '{"emoji":"🎡"}', 694) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiRollerCoaster', 'Roller coaster emoji', 'Emoji', 'roller coaster fair ride emoji places', '{"emoji":"🎢"}', 695) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiCarousel', 'Carousel emoji', 'Emoji', 'carousel fair ride emoji places', '{"emoji":"🎠"}', 696) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiPlayground', 'Playground emoji', 'Emoji', 'playground slide emoji places', '{"emoji":"🛝"}', 697) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiFountain', 'Fountain emoji', 'Emoji', 'fountain square emoji places', '{"emoji":"⛲"}', 698) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiForest', 'Forest emoji', 'Emoji', 'forest woods tree emoji places', '{"emoji":"🌲"}', 699) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiMap', 'Map emoji', 'Emoji', 'map region country emoji places', '{"emoji":"🗺️"}', 700) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiGlobe', 'Globe emoji', 'Emoji', 'globe world earth emoji places', '{"emoji":"🌍"}', 701) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiCar', 'Car emoji', 'Emoji', 'car vehicle auto emoji vehicles', '{"emoji":"🚗"}', 702) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiTaxi', 'Taxi emoji', 'Emoji', 'taxi cab car vehicle emoji vehicles', '{"emoji":"🚕"}', 703) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiFourByFour', 'Four by four emoji', 'Emoji', 'suv jeep car vehicle emoji vehicles', '{"emoji":"🚙"}', 704) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiBus', 'Bus emoji', 'Emoji', 'bus coach vehicle emoji vehicles', '{"emoji":"🚌"}', 705) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiVan', 'Van emoji', 'Emoji', 'van minibus vehicle emoji vehicles', '{"emoji":"🚐"}', 706) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiDeliveryTruck', 'Delivery truck emoji', 'Emoji', 'delivery truck lorry vehicle emoji vehicles', '{"emoji":"🚚"}', 707) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiLorry', 'Lorry emoji', 'Emoji', 'lorry truck haulage vehicle emoji vehicles', '{"emoji":"🚛"}', 708) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiPickupTruck', 'Pickup truck emoji', 'Emoji', 'pickup truck vehicle emoji vehicles', '{"emoji":"🛻"}', 709) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiTractor', 'Tractor emoji', 'Emoji', 'tractor farm vehicle emoji vehicles', '{"emoji":"🚜"}', 710) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiFireEngine', 'Fire engine emoji', 'Emoji', 'fire engine truck vehicle emoji vehicles', '{"emoji":"🚒"}', 711) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiAmbulance', 'Ambulance emoji', 'Emoji', 'ambulance vehicle emoji vehicles', '{"emoji":"🚑"}', 712) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiPoliceCar', 'Police car emoji', 'Emoji', 'police car vehicle emoji vehicles', '{"emoji":"🚓"}', 713) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiMotorcycle', 'Motorcycle emoji', 'Emoji', 'motorcycle motorbike vehicle emoji vehicles', '{"emoji":"🏍️"}', 714) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiScooter', 'Scooter emoji', 'Emoji', 'scooter moped vehicle emoji vehicles', '{"emoji":"🛵"}', 715) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiBicycle', 'Bicycle emoji', 'Emoji', 'bicycle bike cycle emoji vehicles', '{"emoji":"🚲"}', 716) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiTrain', 'Train emoji', 'Emoji', 'train railway emoji vehicles', '{"emoji":"🚆"}', 717) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiSteamEngine', 'Steam engine emoji', 'Emoji', 'steam engine locomotive train railway emoji vehicles', '{"emoji":"🚂"}', 718) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiTram', 'Tram emoji', 'Emoji', 'tram streetcar emoji vehicles', '{"emoji":"🚊"}', 719) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiPlane', 'Plane emoji', 'Emoji', 'plane aeroplane aircraft flight emoji vehicles', '{"emoji":"✈️"}', 720) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiHelicopter', 'Helicopter emoji', 'Emoji', 'helicopter aircraft emoji vehicles', '{"emoji":"🚁"}', 721) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiRocket', 'Rocket emoji', 'Emoji', 'rocket space emoji vehicles', '{"emoji":"🚀"}', 722) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiShip', 'Ship emoji', 'Emoji', 'ship ferry liner emoji vehicles', '{"emoji":"🚢"}', 723) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiSailingBoat', 'Sailing boat emoji', 'Emoji', 'sailing boat yacht emoji vehicles', '{"emoji":"⛵"}', 724) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiSpeedboat', 'Speedboat emoji', 'Emoji', 'speedboat boat emoji vehicles', '{"emoji":"🚤"}', 725) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiPhone', 'Phone emoji', 'Emoji', 'phone mobile device emoji objects', '{"emoji":"📱"}', 726) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiLaptop', 'Laptop emoji', 'Emoji', 'laptop computer device emoji objects', '{"emoji":"💻"}', 727) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiComputer', 'Computer emoji', 'Emoji', 'computer desktop screen device emoji objects', '{"emoji":"🖥️"}', 728) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiPrinter', 'Printer emoji', 'Emoji', 'printer device emoji objects', '{"emoji":"🖨️"}', 729) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiCamera', 'Camera emoji', 'Emoji', 'camera photo device emoji objects', '{"emoji":"📷"}', 730) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiTelevision', 'Television emoji', 'Emoji', 'television tv screen emoji objects', '{"emoji":"📺"}', 731) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiClock', 'Clock emoji', 'Emoji', 'clock time emoji objects', '{"emoji":"🕰️"}', 732) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiWatch', 'Watch emoji', 'Emoji', 'watch time emoji objects', '{"emoji":"⌚"}', 733) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiKey', 'Key emoji', 'Emoji', 'key emoji objects', '{"emoji":"🔑"}', 734) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiLock', 'Lock emoji', 'Emoji', 'lock padlock emoji objects', '{"emoji":"🔒"}', 735) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiToolbox', 'Toolbox emoji', 'Emoji', 'toolbox tools kit emoji objects', '{"emoji":"🧰"}', 736) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiSpanner', 'Spanner emoji', 'Emoji', 'spanner wrench tool emoji objects', '{"emoji":"🔧"}', 737) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiHammer', 'Hammer emoji', 'Emoji', 'hammer tool emoji objects', '{"emoji":"🔨"}', 738) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiGear', 'Gear emoji', 'Emoji', 'gear cog part machine emoji objects', '{"emoji":"⚙️"}', 739) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiLightBulb', 'Light bulb emoji', 'Emoji', 'light bulb lamp idea emoji objects', '{"emoji":"💡"}', 740) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiBattery', 'Battery emoji', 'Emoji', 'battery power emoji objects', '{"emoji":"🔋"}', 741) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiBox', 'Box emoji', 'Emoji', 'box package parcel delivery product emoji objects', '{"emoji":"📦"}', 742) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiGift', 'Gift emoji', 'Emoji', 'gift present emoji objects', '{"emoji":"🎁"}', 743) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiShoppingTrolley', 'Shopping trolley emoji', 'Emoji', 'shopping trolley cart order basket emoji objects', '{"emoji":"🛒"}', 744) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiBriefcase', 'Briefcase emoji', 'Emoji', 'briefcase case work emoji objects', '{"emoji":"💼"}', 745) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiBackpack', 'Backpack emoji', 'Emoji', 'backpack bag school emoji objects', '{"emoji":"🎒"}', 746) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiBook', 'Book emoji', 'Emoji', 'book emoji objects', '{"emoji":"📕"}', 747) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiBooks', 'Books emoji', 'Emoji', 'books library emoji objects', '{"emoji":"📚"}', 748) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiPencil', 'Pencil emoji', 'Emoji', 'pencil emoji objects', '{"emoji":"✏️"}', 749) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiChair', 'Chair emoji', 'Emoji', 'chair seat furniture emoji objects', '{"emoji":"🪑"}', 750) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiBed', 'Bed emoji', 'Emoji', 'bed furniture emoji objects', '{"emoji":"🛏️"}', 751) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiGuitar', 'Guitar emoji', 'Emoji', 'guitar instrument music emoji objects', '{"emoji":"🎸"}', 752) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiBall', 'Ball emoji', 'Emoji', 'ball football emoji objects', '{"emoji":"⚽"}', 753) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiTrophy', 'Trophy emoji', 'Emoji', 'trophy cup prize award emoji objects', '{"emoji":"🏆"}', 754) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiTicket', 'Ticket emoji', 'Emoji', 'ticket pass emoji objects', '{"emoji":"🎫"}', 755) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiUmbrella', 'Umbrella emoji', 'Emoji', 'umbrella emoji objects', '{"emoji":"☂️"}', 756) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiTree', 'Tree emoji', 'Emoji', 'tree emoji objects', '{"emoji":"🌳"}', 757) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiFlower', 'Flower emoji', 'Emoji', 'flower sunflower plant emoji objects', '{"emoji":"🌻"}', 758) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiInvoice', 'Invoice emoji', 'Emoji', 'invoice receipt bill emoji papers money', '{"emoji":"🧾"}', 759) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiDocument', 'Document emoji', 'Emoji', 'document page paper emoji papers money', '{"emoji":"📄"}', 760) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiContract', 'Contract emoji', 'Emoji', 'contract memo agreement form emoji papers money', '{"emoji":"📝"}', 761) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiClipboard', 'Clipboard emoji', 'Emoji', 'clipboard checklist report emoji papers money', '{"emoji":"📋"}', 762) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiFolder', 'Folder emoji', 'Emoji', 'folder file emoji papers money', '{"emoji":"📁"}', 763) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiCardIndex', 'Card index emoji', 'Emoji', 'card index dividers files account emoji papers money', '{"emoji":"🗂️"}', 764) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiTaxReturn', 'Tax return emoji', 'Emoji', 'tax return file box records archive emoji papers money', '{"emoji":"🗃️"}', 765) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiLedger', 'Ledger emoji', 'Emoji', 'ledger account book emoji papers money', '{"emoji":"📒"}', 766) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiNotebook', 'Notebook emoji', 'Emoji', 'notebook emoji papers money', '{"emoji":"📓"}', 767) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiCalendar', 'Calendar emoji', 'Emoji', 'calendar date period month emoji papers money', '{"emoji":"📅"}', 768) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiBarChart', 'Bar chart emoji', 'Emoji', 'bar chart report emoji papers money', '{"emoji":"📊"}', 769) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiChartGoingUp', 'Chart going up emoji', 'Emoji', 'chart up growth income emoji papers money', '{"emoji":"📈"}', 770) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiChartGoingDown', 'Chart going down emoji', 'Emoji', 'chart down loss expense emoji papers money', '{"emoji":"📉"}', 771) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiBanknotes', 'Banknotes emoji', 'Emoji', 'banknotes money cash payment emoji papers', '{"emoji":"💵"}', 772) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiMoneyBag', 'Money bag emoji', 'Emoji', 'money bag funds budget emoji papers', '{"emoji":"💰"}', 773) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiCoin', 'Coin emoji', 'Emoji', 'coin money emoji papers', '{"emoji":"🪙"}', 774) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiPaymentCard', 'Payment card emoji', 'Emoji', 'payment card credit debit emoji papers money', '{"emoji":"💳"}', 775) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiEnvelope', 'Envelope emoji', 'Emoji', 'envelope letter mail emoji papers money', '{"emoji":"✉️"}', 776) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiLetterBox', 'Letter box emoji', 'Emoji', 'letter box mail post emoji papers money', '{"emoji":"📬"}', 777) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiAbacus', 'Abacus emoji', 'Emoji', 'abacus calculator count emoji papers money', '{"emoji":"🧮"}', 778) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiScales', 'Scales emoji', 'Emoji', 'scales balance law emoji papers money', '{"emoji":"⚖️"}', 779) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiNewspaper', 'Newspaper emoji', 'Emoji', 'newspaper news emoji papers money', '{"emoji":"📰"}', 780) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiPriceTag', 'Price tag emoji', 'Emoji', 'price tag label emoji papers money', '{"emoji":"🏷️"}', 781) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiDog', 'Dog emoji', 'Emoji', 'dog pet animal emoji animals', '{"emoji":"🐕"}', 782) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiCat', 'Cat emoji', 'Emoji', 'cat pet animal emoji animals', '{"emoji":"🐈"}', 783) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiHorse', 'Horse emoji', 'Emoji', 'horse animal emoji animals', '{"emoji":"🐎"}', 784) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiCow', 'Cow emoji', 'Emoji', 'cow cattle animal emoji animals', '{"emoji":"🐄"}', 785) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiPig', 'Pig emoji', 'Emoji', 'pig animal emoji animals', '{"emoji":"🐖"}', 786) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiSheep', 'Sheep emoji', 'Emoji', 'sheep animal emoji animals', '{"emoji":"🐑"}', 787) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiGoat', 'Goat emoji', 'Emoji', 'goat animal emoji animals', '{"emoji":"🐐"}', 788) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiCockerel', 'Cockerel emoji', 'Emoji', 'cockerel rooster chicken bird animal emoji animals', '{"emoji":"🐓"}', 789) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiDuck', 'Duck emoji', 'Emoji', 'duck bird animal emoji animals', '{"emoji":"🦆"}', 790) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiRabbit', 'Rabbit emoji', 'Emoji', 'rabbit pet animal emoji animals', '{"emoji":"🐇"}', 791) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiFish', 'Fish emoji', 'Emoji', 'fish animal emoji animals', '{"emoji":"🐟"}', 792) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiBird', 'Bird emoji', 'Emoji', 'bird animal emoji animals', '{"emoji":"🐦"}', 793) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiBee', 'Bee emoji', 'Emoji', 'bee insect animal emoji animals', '{"emoji":"🐝"}', 794) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiPizza', 'Pizza emoji', 'Emoji', 'pizza food emoji', '{"emoji":"🍕"}', 795) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiBread', 'Bread emoji', 'Emoji', 'bread loaf food emoji', '{"emoji":"🍞"}', 796) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiCake', 'Cake emoji', 'Emoji', 'cake birthday food emoji', '{"emoji":"🎂"}', 797) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiApple', 'Apple emoji', 'Emoji', 'apple fruit food emoji', '{"emoji":"🍎"}', 798) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiCheese', 'Cheese emoji', 'Emoji', 'cheese food emoji', '{"emoji":"🧀"}', 799) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiBurger', 'Burger emoji', 'Emoji', 'burger food emoji', '{"emoji":"🍔"}', 800) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiHotDog', 'Hot dog emoji', 'Emoji', 'hot dog food emoji', '{"emoji":"🌭"}', 801) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiCoffee', 'Coffee emoji', 'Emoji', 'coffee tea drink cup emoji food', '{"emoji":"☕"}', 802) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiIceCream', 'Ice cream emoji', 'Emoji', 'ice cream food emoji', '{"emoji":"🍦"}', 803) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiSalad', 'Salad emoji', 'Emoji', 'salad food emoji', '{"emoji":"🥗"}', 804) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiEgg', 'Egg emoji', 'Emoji', 'egg food emoji', '{"emoji":"🥚"}', 805) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiCarrot', 'Carrot emoji', 'Emoji', 'carrot vegetable food emoji', '{"emoji":"🥕"}', 806) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+INSERT INTO pictures (picture_id, label, kind, keywords, portrait, sort_order)
+VALUES ('EmojiSoup', 'Soup emoji', 'Emoji', 'soup stew pot food emoji', '{"emoji":"🍲"}', 807) ON CONFLICT (picture_id) DO UPDATE SET label = EXCLUDED.label, kind = EXCLUDED.kind, keywords = EXCLUDED.keywords, portrait = EXCLUDED.portrait, sort_order = EXCLUDED.sort_order;
+
+-- ----------------------------------------------------------------------------
 -- WorldTemplates: The worlds this platform ships with: each is a world file of the worlds folder (worlds/README.md says what a world file is), offered at home when a world is added. A world is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other world file can be dropped onto the home page.
 -- ----------------------------------------------------------------------------
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('hack-q', 'Hack-q', 'Run a hackathon help desk. A request reaches mentors through their skills. Pick a call, pass it back or mark it resolved.', 'hack-q.world.json', FALSE, FALSE, 4, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('from-scratch', 'Hello World', 'An empty world: nobody in it, no classes and no kinds of fact. Add your own and see what follows.', 'from-scratch.world.json', FALSE, FALSE, 1, 'World') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('bremen-musician-town', 'Bremen Musician Town', 'Four classmates play at the bandstand. Find out where Ms Carter teaches by following her pupils to school.', 'bremen-musician-town.world.json', TRUE, FALSE, 17, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('hack-q', 'Hack-q', 'Run a hackathon help desk. A request reaches mentors through their skills. Pick a call, pass it back or mark it resolved.', 'hack-q.world.json', FALSE, FALSE, 6, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('ascii-town', 'ASCII Town', 'Who helps Caret find a book? Follow the borrowers at Bracket Library to their librarian. Everyone on this street is drawn with keyboard characters.', 'ascii-town.world.json', FALSE, FALSE, 19, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('bremen-musician-town', 'Bremen Musician Town', 'Four classmates play at the bandstand. Find out where Ms Carter teaches by following her pupils to school.', 'bremen-musician-town.world.json', TRUE, FALSE, 21, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('emoji-town', 'Emoji Town', 'Rosa and Theo work at Bell Bakery. Follow the bakery’s staff and the families behind the emoji faces.', 'emoji-town.world.json', FALSE, FALSE, 18, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('ascii-town', 'ASCII Town', 'Who helps Caret find a book? Follow the borrowers at Bracket Library to their librarian. Everyone on this street is drawn with keyboard characters.', 'ascii-town.world.json', FALSE, FALSE, 23, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('administration', 'The Platform', 'The platform described as a world of its own type: which visualizers show which kinds of world, which widgets each implements, which stories plug words into which widgets, and which engines compute them.', 'administration.world.json', FALSE, FALSE, 16, 'Administration') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('emoji-town', 'Emoji Town', 'Rosa and Theo work at Bell Bakery. Follow the bakery’s staff and the families behind the emoji faces.', 'emoji-town.world.json', FALSE, FALSE, 22, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('rosas-garage', 'Rosa''s Garage', 'A repair shop with two bays: two mechanics, two customers, a car and a truck waiting to be fixed, and the lift they share. Shown on the Garage, and on the Street and the Board with what they cannot draw carried.', 'rosas-garage.world.json', FALSE, FALSE, 2, 'Garages') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('administration', 'The Platform', 'The platform described as a world of its own type: which visualizers show which kinds of world, which widgets each implements, which stories plug words into which widgets, and which engines compute them.', 'administration.world.json', FALSE, FALSE, 18, 'Administration') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('brake-job', 'A Brake Job', 'No street and no houses: the steps of one brake job from the car coming in to the invoice, which step leads to which, and the skills each step needs. Shown on the Workflow, and on the Street and the Board with what they cannot draw carried.', 'brake-job.world.json', FALSE, FALSE, 13, 'Process') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('rosas-garage', 'Rosa''s Garage', 'A repair shop with two bays: two mechanics, two customers, a car and a truck waiting to be fixed, and the lift they share. Shown on the Garage, and on the Street and the Board with what they cannot draw carried.', 'rosas-garage.world.json', FALSE, FALSE, 3, 'Garages') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('family-fair', 'Family Fair', 'A fair on the green for one afternoon: a Ferris wheel, a roller coaster and a carousel, a hot dog stand and a cotton candy cart, and a family going from ride to ride. Shown on the Fair, and on every other visualizer with what it cannot draw carried.', 'family-fair.world.json', FALSE, FALSE, 3, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('brake-job', 'A Brake Job', 'No street and no houses: the steps of one brake job from the car coming in to the invoice, which step leads to which, and the skills each step needs. Shown on the Workflow, and on the Street and the Board with what they cannot draw carried.', 'brake-job.world.json', FALSE, FALSE, 15, 'Process') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('valley-line', 'The Valley Line', 'A small railway: stations joined by track, two trains and where each one is, and which station can be reached from which. Shown on the Railway, and on every other visualizer with what it cannot draw carried.', 'valley-line.world.json', FALSE, FALSE, 5, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('family-fair', 'Family Fair', 'A fair on the green for one afternoon: a Ferris wheel, a roller coaster and a carousel, a hot dog stand and a cotton candy cart, and a family going from ride to ride. Shown on the Fair, and on every other visualizer with what it cannot draw carried.', 'family-fair.world.json', FALSE, FALSE, 4, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('corner-kitchen', 'The Corner Kitchen', 'A restaurant kitchen on a busy night: cooks at their stations, the dishes on the pass, what each dish is made of and who supplies it. Shown on the Kitchen, and on every other visualizer with what it cannot draw carried.', 'corner-kitchen.world.json', FALSE, FALSE, 1, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('starter-fair', 'Starter Fair', 'The smallest fair to start from: a Ferris wheel, a roller coaster and a hot dog stand, and a family going from ride to ride. Shown on the Fair, and on every other visualizer with what it cannot draw carried.', 'starter-fair.world.json', FALSE, FALSE, 5, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('linden-family', 'The Linden Family', 'Four generations of one family and the people they married, with only a few links stated: who hangs from whom, who stands beside whom, every grandparent and every ancestor are the world''s conclusions. Shown on the Family Tree, and on every other visualizer with what it cannot draw carried.', 'linden-family.world.json', FALSE, FALSE, 15, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('valley-line', 'The Valley Line', 'A small railway: stations joined by track, two trains and where each one is, and which station can be reached from which. Shown on the Railway, and on every other visualizer with what it cannot draw carried.', 'valley-line.world.json', FALSE, FALSE, 7, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('town-hall', 'Town Hall', 'Harbor Hall on election day: the council in its chamber, two candidates, two wards with a resident each, a bakery and a café on the square, and a rule that takes effect at three. Shown on the Town Hall, and on every other visualizer with what it cannot draw carried.', 'town-hall.world.json', FALSE, FALSE, 12, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('corner-kitchen', 'The Corner Kitchen', 'A restaurant kitchen on a busy night: cooks at their stations, the dishes on the pass, what each dish is made of and who supplies it. Shown on the Kitchen, and on every other visualizer with what it cannot draw carried.', 'corner-kitchen.world.json', FALSE, FALSE, 2, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('valley-line-day-one', 'The Valley Line, day one', 'The Valley Line on the morning it opens, still to be built: two stations, one stretch of track, a train due out at 9:40 by the valley''s own clock, an old freight engine with no platform, and every rule switched off. Grow the railway one rule and one station at a time. Shown on the Railway, and on every other visualizer with what it cannot draw carried.', 'valley-line-day-one.world.json', FALSE, FALSE, 11, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('linden-family', 'The Linden Family', 'Four generations of one family and the people they married, with only a few links stated: who hangs from whom, who stands beside whom, every grandparent and every ancestor are the world''s conclusions. Shown on the Family Tree, and on every other visualizer with what it cannot draw carried.', 'linden-family.world.json', FALSE, FALSE, 17, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('anns-brakes', 'Ann''s Brakes', 'Rosa''s Garage at a quarter to twelve: Ann was quoted fifteen minutes for her brakes and her car is still up on the lift, and the brake job is four steps on a board, the invoice last. How late the job is, who is fuming, a test drive ticked too early and a car ready to go are the world''s own conclusions, on its own clock. Shown on the Garage and the Workflow, and on every other visualizer with what it cannot draw carried.', 'anns-brakes.world.json', FALSE, FALSE, 14, 'Garages') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('town-hall', 'Town Hall', 'Harbor Hall on election day: the council in its chamber, two candidates, two wards with a resident each, a bakery and a café on the square, and a rule that takes effect at three. Shown on the Town Hall, and on every other visualizer with what it cannot draw carried.', 'town-hall.world.json', FALSE, FALSE, 14, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('four-generations', 'Four Generations', 'One family over four generations: 53 people and their school. Only who is whose parent, who is married and who goes to school is stated; bring grandparent and ancestor in and every one is the world''s conclusion, on every engine. The built-in world that shows the platform at a size no small example reaches: 54 individuals, with no row kept for a fact that might be concluded. Shown on the Family Tree, the Graph and the Board.', 'four-generations.world.json', FALSE, FALSE, 10, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('valley-line-day-one', 'The Valley Line, day one', 'The Valley Line on the morning it opens, still to be built: two stations, one stretch of track, a train due out at 9:40 by the valley''s own clock, an old freight engine with no platform, and every rule switched off. Grow the railway one rule and one station at a time. Shown on the Railway, and on every other visualizer with what it cannot draw carried.', 'valley-line-day-one.world.json', FALSE, FALSE, 13, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('open-crust', 'The Open Crust', 'A small pizzeria: two pizzas, four toppings, two bases and a sundae. What is on each pizza is stated; that one is cheesy, meaty, spicy or interesting is worked out, and the margherita is not called vegetarian until its crust is closed. Shown on the Pizzeria, and on every other visualizer with what it cannot draw carried.', 'open-crust.world.json', FALSE, FALSE, 8, 'Pizza') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('anns-brakes', 'Ann''s Brakes', 'Rosa''s Garage at a quarter to twelve: Ann was quoted fifteen minutes for her brakes and her car is still up on the lift, and the brake job is four steps on a board, the invoice last. How late the job is, who is fuming, a test drive ticked too early and a car ready to go are the world''s own conclusions, on its own clock. Shown on the Garage and the Workflow, and on every other visualizer with what it cannot draw carried.', 'anns-brakes.world.json', FALSE, FALSE, 16, 'Garages') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('open-crust-menu', 'The Open Crust, the whole menu', 'The same pizzeria on a full evening: eight pizzas, eighteen toppings in their classes, two countries, and a plain crust that is vegetarian with nothing on it. 34 individuals, so the world is reasoned from its tables. Shown on the Pizzeria, and on every other visualizer with what it cannot draw carried.', 'open-crust-menu.world.json', FALSE, FALSE, 9, 'Pizza') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('four-generations', 'Four Generations', 'One family over four generations: 53 people and their school. Only who is whose parent, who is married and who goes to school is stated; bring grandparent and ancestor in and every one is the world''s conclusion, on every engine. The built-in world that shows the platform at a size no small example reaches: 54 individuals, with no row kept for a fact that might be concluded. Shown on the Family Tree, the Graph and the Board.', 'four-generations.world.json', FALSE, FALSE, 12, 'Town') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('pizza-bites', 'Pizza Bites', 'Rocco''s kitchen at home, half an hour before lunch: a pizza each for Leo, Grandpa Sal and Priya, all promised for noon, four toppings and two bases. Priya''s is not called vegetarian until its rope crust is tied shut, and whether each pizza makes noon is worked out on the world''s clock. 12 individuals, reasoned step by step. It can grow into Rocco''s Rope Crust. Shown on the Pizzeria, and on every other visualizer with what it cannot draw carried.', 'pizza-bites.world.json', FALSE, FALSE, 6, 'Pizza') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('open-crust', 'The Open Crust', 'A small pizzeria: two pizzas, four toppings, two bases and a sundae. What is on each pizza is stated; that one is cheesy, meaty, spicy or interesting is worked out, and the margherita is not called vegetarian until its crust is closed. Shown on the Pizzeria, and on every other visualizer with what it cannot draw carried.', 'open-crust.world.json', FALSE, FALSE, 10, 'Pizza') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
-VALUES ('roccos-rope-crust', 'Rocco''s Rope Crust', 'Rocco''s own shop on the morning it opens: eight pizzas, each with his rope crust, eighteen toppings in their classes, two bases, a deck oven that holds four, and the whole ontology with spiciness, countries, prices, ingredients and orders. 35 individuals, so the world is reasoned from its tables. Pizza Bites grows into it. Shown on the Pizzeria, and on every other visualizer with what it cannot draw carried.', 'roccos-rope-crust.world.json', FALSE, FALSE, 7, 'Pizza') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+VALUES ('open-crust-menu', 'The Open Crust, the whole menu', 'The same pizzeria on a full evening: eight pizzas, eighteen toppings in their classes, two countries, and a plain crust that is vegetarian with nothing on it. 34 individuals, so the world is reasoned from its tables. Shown on the Pizzeria, and on every other visualizer with what it cannot draw carried.', 'open-crust-menu.world.json', FALSE, FALSE, 11, 'Pizza') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+
+INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
+VALUES ('pizza-bites', 'Pizza Bites', 'Rocco''s kitchen at home, half an hour before lunch: a pizza each for Leo, Grandpa Sal and Priya, all promised for noon, four toppings and two bases. Priya''s is not called vegetarian until its rope crust is tied shut, and whether each pizza makes noon is worked out on the world''s clock. 12 individuals, reasoned step by step. It can grow into Rocco''s Rope Crust. Shown on the Pizzeria, and on every other visualizer with what it cannot draw carried.', 'pizza-bites.world.json', FALSE, FALSE, 8, 'Pizza') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+
+INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
+VALUES ('roccos-rope-crust', 'Rocco''s Rope Crust', 'Rocco''s own shop on the morning it opens: eight pizzas, each with his rope crust, eighteen toppings in their classes, two bases, a deck oven that holds four, and the whole ontology with spiciness, countries, prices, ingredients and orders. 35 individuals, so the world is reasoned from its tables. Pizza Bites grows into it. Shown on the Pizzeria, and on every other visualizer with what it cannot draw carried.', 'roccos-rope-crust.world.json', FALSE, FALSE, 9, 'Pizza') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+
+INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
+VALUES ('railroad-open-world', 'The Railroad Open World', 'A railroad on the morning a bridge inspector finds a crack: four trains and the engines that pull and push them, what each engine weighs, two bridges built from the same plans, who drives, who looks after what, and the nine o''clock with twenty-seven children on board. Which trains may cross, and which are clear to go, is worked out from what people say about the line, on its own clock.', 'railroad-open-world.world.json', FALSE, FALSE, 19, 'Railways') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
+
+INSERT INTO world_templates (world_template_id, label, description, file, is_default, is_random, sort_order, world_type)
+VALUES ('the-ledger', 'The Ledger', 'A firm of accountants in the middle of January: one accountant, four customers, seven invoices, eight payments and two tax returns. What each invoice still has owed on it, which are overdue, what each customer owes and who is in arrears are worked out from the payments and the world''s own clock.', 'the-ledger.world.json', FALSE, FALSE, 20, 'World') ON CONFLICT (world_template_id) DO UPDATE SET label = EXCLUDED.label, description = EXCLUDED.description, file = EXCLUDED.file, is_default = EXCLUDED.is_default, is_random = EXCLUDED.is_random, sort_order = EXCLUDED.sort_order, world_type = EXCLUDED.world_type;
 
 -- ----------------------------------------------------------------------------
 -- ERBRoles: A named role that users hold. Its default CRUD and default row filter apply to every table unless an ERBRoleTablePermissions row overrides them. Each role becomes a database role and gets its own schema of permitted views.

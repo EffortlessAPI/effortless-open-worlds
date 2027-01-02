@@ -141,12 +141,13 @@ term is in this namespace (<code>{e(onto.prefix)}:</code>) and linked, where one
 """
 
 
-# A world of another type (Administration, Process, Garages, Pizza) is a world file laid over this build; its terms are in the namespace of its type
+# A world of another type (Administration, Process, Garages, Pizza, Railways) is a world file laid over this build; its terms are in the namespace of its type
 # (__meta__ type-namespaces): each type's page is published from its built-in world. Its Turtle is what the running app exports for it, on the TypeScript engine (the one place that
 # knows which facts hold in a world past the step-by-step size), made here the way testing/app/namespaces.test.mjs makes it. Its page is drawn from the
 # same rows the Turtle is written from: the world's, less the platform's kinds it does not hold (app/lib/world-kinds.mjs withoutHidden; until 2026-12-27
 # the pizza page listed the Town's School, isSpouseOf and the rest under pizza:, as the export did).
-WORLDS = {"Administration": "worlds/administration.world.json", "Process": "worlds/brake-job.world.json", "Garages": "worlds/anns-brakes.world.json", "Pizza": "worlds/roccos-rope-crust.world.json"}
+WORLDS = {"Administration": "worlds/administration.world.json", "Process": "worlds/brake-job.world.json", "Garages": "worlds/anns-brakes.world.json", "Pizza": "worlds/roccos-rope-crust.world.json",
+          "Railways": "worlds/railroad-open-world.world.json", "World": "worlds/from-scratch.world.json"}
 EXPORT = """
 import fs from 'node:fs';
 import { startApp } from './testing/her-app/lib.mjs';

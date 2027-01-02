@@ -18,7 +18,7 @@ const HUB = committedHub();
 const FILE = readWorldFile(fs.readFileSync(path.join(PROJECT, 'testing/fixtures/transitive-town.world.json'), 'utf8'));
 const LINE = ['Greta', 'Hanne', 'Otto', 'Lena'];                    // each the parent of the next
 const YOUNGEST = ['Piet', 'Nina'];                                  // Lena's children
-const NOT_OF_A_WORLD = { RulebookVersions: [], RulebookEdits: [], AppUsers: [], AppRoles: [], ERBCustomizations: [], Worlds: [] };
+const NOT_OF_A_WORLD = { RulebookVersions: [], RulebookEdits: [], AppUsers: [], AppRoles: [], ERBCustomizations: [], Worlds: [], Pictures: [], PictureUses: [], ViewUses: [] };   // (the library of pictures, its uses and the views' are the platform's, in no world's rows since 2027-01-01)
 
 async function ancestors(change = (rows) => rows) {
   const sdk = await import(pathToFileURL(path.join(PROJECT, 'effortless-typescript', 'dist', 'erb_sdk.js')).href);

@@ -20,6 +20,8 @@ import { shotsDir } from '../her-app/lib.mjs';
 const SHOTS = shotsDir('railway');
 const RAILWAY = path.join(PROJECT, 'app/public/railway');
 const WIDGETS = ['RailStation', 'RailTrack', 'Reach', 'RailTrain', 'Signalling'];
+// (the widgets of a railway whose engines and bridges are individuals of their own: railway-engines-and-bridges.test.mjs)
+const RAILROAD = ['RailEngine', 'RailBridge', 'RailSignal', 'OnBoard'];
 const box = (sel) => `(() => { const r = document.querySelector(${JSON.stringify(sel)}).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; })()`;
 // A point of the map (its own measures) on the screen.
 const onScreen = (x, y) => `(() => { const s = document.getElementById('railway'), p = s.createSVGPoint(); p.x = ${x}; p.y = ${y}; const q = p.matrixTransform(s.getScreenCTM()); return { x: q.x, y: q.y }; })()`;
@@ -205,7 +207,7 @@ test('the Railway is a tab of the first stop for a world of type Town', { timeou
   assert.equal(type, 'Town');
   const railway = visualizers.find((v) => v.id === 'Railway');
   assert.deepEqual([railway?.page, railway?.hosting, railway?.canShow], ['/railway/', 'in-page', true]);
-  assert.deepEqual(Object.keys(railway.widgets).sort(), [...WIDGETS, 'LinksOnHover', 'Unknowns'].sort());
+  assert.deepEqual(Object.keys(railway.widgets).sort(), [...WIDGETS, ...RAILROAD, 'LinksOnHover', 'Unknowns'].sort());
   assert.equal(railway.widgets.Reach.roles.reaches, 'canReach', 'the terms are the catalog\'s');
   const page = await openPage('http://127.0.0.1:44041/?stop=street&visualizer=Railway', { timeoutMs: 30000 });
   try {

@@ -12,7 +12,7 @@
 set -euo pipefail
 
 PROJECT_NAME="Effortless Open Worlds"
-EXPERIENCE_DESCRIPTION="Jessica Talisman's ontology explainer on one rulebook, with interchangeable Postgres, TypeScript and OWL engines and an admin"
+EXPERIENCE_DESCRIPTION="An Open World Editor: a world kept as one rulebook, with interchangeable Postgres, TypeScript and OWL engines and an admin"
 START_COMMAND='./start.sh'
 PORT=43210
 PRIMARY_URL="http://localhost:${PORT}/"

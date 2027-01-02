@@ -60,3 +60,20 @@ place we were. (including the active tab that we are on)".
 - A new page of the town that is opened at the top of the town (not inside a stop) gets its name in `PAGES` of `town.js`, or it has no address.
 - `node --test testing/app/town-address.test.mjs` (a house, a stop, the versions page, a reload at each, a pasted address, one that names nothing);
   `front.test.mjs` holds the addresses for a town in a copy of its own.
+
+## The header says which world is open, and the name is changed there (2027-01-01)
+
+Owner, 2027-01-01, of a picture of the header: "You can't tell me which world we are editing here, can you? The editable name of the world needs to be visible
+from that header - prominantly - with the logo of the world in fact. The administration button can go under the more list."
+
+- **The picture and the name are `world` of `GET /api/frame`, and of `GET /api/views`** (`worldSaid` in `app/routes/views.mjs`), which the header asks again
+  whenever the rows have moved on, so an Undo, a switch of version and a rename made elsewhere show. The picture is the one Home's cards use (`worldPicture`).
+  At the front a member is told no world there: the one open in the site is an admin's.
+- **A rename is an edit of the world**: `{ op: 'rename', world: true, label }` of `POST /api/world/edit`, the world row's `Label`. It is unsaved until Save, and
+  Undo takes it back. A blank name is refused by the server, in the words of `bar-world-name-blank`.
+- **The name is in two places, and they are one name** (`called`, `keepName` in `app/routes/front.mjs`): the person's list of worlds (`Worlds.Label`: Home and
+  the address) and the open world's row. A house is opened by the list's name, whatever its version was saved with. A name given in the open world reaches the
+  list at once, before any Save (the header says `world-renamed`, and `world.js` asks for what the engine holds), and the address follows. A rename through
+  `POST /api/worlds/:id/rename` is made in the open world too. The conversation kept in the browser by the world's name moves with it.
+- **The browser's tab** says the world first: a page gives its own words to `H.title(...)`, never to `document.title`.
+- Administration is an entry of More. `node --test testing/app/world-name-in-the-header.test.mjs`.

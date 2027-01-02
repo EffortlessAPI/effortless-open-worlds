@@ -10,7 +10,21 @@ import { mk } from './svg.js';
 const STYLE = 'scene-pencil-style';
 // Where the pointer last really moved to, and when (a move to the same place, which a browser sends when the page moves under a still pointer, is no move).
 let moved = { t: 0, x: NaN, y: NaN };
-document.addEventListener('pointermove', (e) => { if (e.clientX !== moved.x || e.clientY !== moved.y) moved = { t: performance.now(), x: e.clientX, y: e.clientY }; }, { capture: true, passive: true });
+// Somebody who drags and lets go points at nothing: a pencil that comes up under the pointer there (on whoever stands where they dropped) is not pointed at until the
+// pointer has gone on from where it let go (2027-01-01, the Fair: a drop beside the height board opened the card of whoever was being measured).
+let pressed = null, letGo = null;
+document.addEventListener('pointerdown', (e) => { pressed = { x: e.clientX, y: e.clientY, dragged: false }; letGo = null; }, { capture: true, passive: true });
+for (const end of ['pointerup', 'pointercancel']) document.addEventListener(end, (e) => { if (pressed?.dragged) { letGo = { x: e.clientX, y: e.clientY }; moved.t = -Infinity; } pressed = null; }, { capture: true, passive: true });
+document.addEventListener('pointermove', (e) => {
+  if (e.clientX === moved.x && e.clientY === moved.y) return;
+  const held = e.buttons !== 0;
+  if (held && pressed && Math.hypot(e.clientX - pressed.x, e.clientY - pressed.y) > 5) pressed.dragged = true;
+  if (letGo && Math.hypot(e.clientX - letGo.x, e.clientY - letGo.y) > 24) letGo = null;
+  moved = { t: held || letGo ? -Infinity : performance.now(), x: e.clientX, y: e.clientY };
+}, { capture: true, passive: true });
+// The last real move of the pointer, a new one each time: what opens by itself when it is pointed at (a pencil's card, the street's popups) asks it, so that
+// a thing drawn under a pointer that lies still opens nothing.
+export const lastMove = () => moved;
 function style() {
   if (document.getElementById(STYLE)) return;
   const s = document.createElement('style');

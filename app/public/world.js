@@ -69,6 +69,13 @@ window.worldDoor = true;        // the world's own pages stop here when they loo
         if (pulled.at?.number) { at = pulled.at; keepAddress(); }
         if (pulled.kept.length) say(T('world-open-kept', { number: pulled.kept[pulled.kept.length - 1] }));
       }
+      // The world has another name (given in its header, or taken back by Undo): the front's list is brought level, and its address is the new name's.
+      if (e.data?.type === 'world-renamed') {
+        const was = at.world, pulled = await post(`/api/copies/${open.copy}/pull`);
+        at = pulled.at; keepAddress(); keepVisualizer();
+        if (at.world !== was) e.source.postMessage({ type: 'world-which', world: at.world, was }, e.origin);      // (the conversation is kept by the world's name)
+      }
+      if (e.data?.type === 'world-title' && typeof e.data.title === 'string') document.title = e.data.title;
       if (e.data?.type === 'world-home') await home();
       // Another house at its own address (the header's Administration): what was saved here is kept first, as on the way home.
       if (e.data?.type === 'world-go' && typeof e.data.path === 'string' && /^\/worlds\/[^/]+\/v\d+(\/|\?|$)/.test(e.data.path)) {

@@ -74,7 +74,7 @@ repair shops and some other workflow based thing". A visualizer is an individual
   does arithmetic on the seconds is no count (`countsDown` in `countdown.js`); a look that comes back a moment late never moves a count up (`meet`); a card and the facts lists keep
   their counts with its `countsShown`, so each second stands for at least half of one even when a look comes just as the count has stepped (2026-12-28); and the
   Railway reads each look as of the instant that keeps its clock going on (`steadyReadAt` in `clock.js`), so the station clock and the tag always make the
-  departure. In a stop's frame the drawing takes the frame's shape (`aspectOfPlace`), the line is spread across it (`EDGE`), and the trains are drawn at
+  departure. In a stop's frame the drawing takes the shape of its room (`aspectOfPlace`, `scene/room.js`), the line is spread across it (`EDGE`), and the trains are drawn at
   `TRAIN` of their size; the stop's page scrolls its header off, so the picture is drawn for the part of the frame on the screen (it stood 42 px past the
   window's foot). The depot stands in the widest stretch of meadow clear of every station and the river (`depotPlace`). A design pass the same day: one
   light (the sun high on the right, every surface lit on its right), two mountain ranges in haze, no black outlines, one shared bed of ballast and
@@ -221,3 +221,167 @@ The Manager's desk said "On track" of every dish the world did not call late or 
 has arrived or has a due time (`timed` in the Kitchen's `plan.js`), and "Not known" (`manager-not-known`) otherwise, a dish that depends on no
 delivery among them: nothing says it is on track. The wording was not the owner's choice: "Not known" is what the app says elsewhere (the validator, the
 Street's lot, the Pizzeria). Test: `kitchen-call-says-facts`.
+
+## The terms a view can draw, in the gear and on a card (2026-12-31)
+
+Owner, 2026-12-31: "A world template has specific predicates (objects, subject, predicates) we need to keep track of which ones are supported for each
+visualizer. And then the UI (when adding or changing data on a card) needs to be able to click + and then see a list of all of the different kinds of facts
+that specific visualizer can handle. Like, on the street, the jugglers, and schools, and empty buildings and big schools ... There should be a formal way to
+add those. It could be in the ontology page maybe. Like an add more - and have it show those extra items to 'turn them on' and basically define them in the
+ontology. We can already turn them on and off from there - we just also (per visualizer) need to be able to pick/choose which ones we got."
+
+Which terms a visualizer draws was in the catalog already (`requiresTerm`, `supportsTerm`: 335 terms over the visualizers on this date). What was missing
+was a term's definition anywhere a world of another type could reach: the Town's terms were laid under towns only, and a kitchen's were in the Corner
+Kitchen's file. `app/lib/terms.mjs` reads both as the parts of a world file they are (the row-to-file mapping is `worldfile.mjs`'s own: `classOfRow`,
+`propertyOfRow`, `axiomOfRow`, `definitionOfRow`), and `{ op: 'bring', terms }` lays them into the world through `grow.mjs`, so "a term is one term" holds
+here too. Ten terms are said differently by two built-in worlds (`worksAt` with and without a domain, `secondsLate` by two formulas); the definition a
+visualizer gets is the one of a world shown in it. One term nothing defines: `isForTable`, the table as a text, which a Corner Kitchen saved before this
+date holds.
+
+- The gear (`picks-box.js`, every gear): under the picks, "More this world's views can draw", a line for each view, a dashed pill with a plus for each
+  term the world lacks or keeps out. The box asks `GET /api/world/terms` itself, once for each state of the world, and the page passes `redraw`.
+- A card (`graph.js` `viewTerms`): a + on its State a fact line opens "what Street can draw", asked with the address of the page around the
+  card. A term in the world is a quiet chip; one that is not is a press away, and the fold of other kinds of fact opens on its new line. It is a + on an
+  existing line (not in the form, which has no button: `card-states-on-entry`), and its list is drawn only while open, because a fold of its own made a turn's card in the Fair film too tall for its frame
+  (`fair-turn-card-compact`) and put "Empty building" in the words of every card (`empty-building`). The gear's offers are `.pm`, never `.pk`: they are
+  no picks of the world (`big-school-setting` counts the picks).
+- Not done: a term keeps the IRI of the namespace that defines it only in the catalog. Taken into a world of another type it is minted in that world's
+  namespace, with no `VocabularyLinks` row back to the term it came from.
+
+Test: `testing/app/terms-a-view-can-draw.test.mjs` (44904-44906).
+
+Later the same day the owner asked "Why doesn't car ownership show up in the garage world?": the Garage's widgets named the customer and the vehicle and not
+"owns", the line between them. Named now (`WaitingRoom`), with the Fair's "has attraction" and "has customer" (`Midway`), and the test holds every view to it: a kind
+of link that a built-in world states between two classes its view draws is a term of that view.
+
+## Filling a view from under it, a popup of ticks, and Discuss (2027-01-01)
+
+Owner: "the UI is currently pretty clumsy for adding those predicates manually. We should be able to get a popup - and then tick off all/none/select ones etc",
+"those should each have a name and a description - (and potentially dependencies) ... list those things (hopefully presented in a friendly way) underneath any
+visualizers at the bottom", "The discuss tab needs to be able to see all of the predicates that the current visualizer supports", and the aim of it all: "I want to
+be able to go to a visualizer, and then be able to easily populate that visualizer manually, or with the help of discuss."
+
+- **`ViewTerms`** (a table of the rulebook) has a row for every term a view draws: its name and what it is in plain words. Which view draws it is the catalog's say, and what
+  it needs is read from its definition (`terms.mjs`), so neither is written there. A term added to the catalog needs a row: `a-view-lists-what-it-draws` names it.
+- **Under every view** (`view-terms.js`, one script line in the view's page; it finds its view by the page's address): things and facts with a + each, what the world works out
+  folded at the foot. The + of a term the world lacks takes it in first. A thing is added in `add-thing.js`
+  (the dialog of the graph's + and of a ring dropped on empty canvas, with that kind picked), a fact in `fact-pop.js`.
+- **The popup** (`terms-pick.js`) took the place of the pills in the gear and of the list in a card. It is drawn in the outermost page of the site, because a gear lives in a
+  frame too small for it. What a ticked term needs is ticked with it, and OK is one `bring`, so one Undo.
+- **Discuss** is sent the view in front (`view`, from the page's address) and has `view_terms` and `bring_terms`. Ask Discuss under a view puts a sentence in its box
+  (`erb-chat-open`, `erb-draft`) and sends nothing.
+- "All" for every view is a test: it found a partial set that said a class was disjoint with one that was not coming (Orders).
+- **What is said between two terms comes with the second of them** (2027-01-01). A session filming a world built by hand took in `hasHome`, `keepsHouseAt` and `livesAt`, and the School
+  view kept everybody under "Not known": each term was cut out of its source alone, so "a home somebody has is a house they keep" was in neither cut. `between` (`terms.mjs`) now reads
+  the definitions of the terms brought and of the terms the views draw that the world has already. An axiom comes when every term it names is in the world after the change and one
+  of them is new to it or was asked for, so an axiom a person took back is not said again because something else is brought. Classes that share no member are read the same way.
+  A kind of fact also needs the broader kind that a widget of its own draws, with the kinds between: `hasHome` alone brings `keepsHouseAt` and `livesAt`, and the popup ticks them
+  with it. The same gap was in Workflow, Railway, Control Room, Family Tree, Family Map and Pizzeria. Test: `testing/app/bring-keeps-axioms.test.mjs` (45050-45055), which compares
+  every view's terms with each world it was made for.
+
+- **A drop on the Street takes in what it needs** (2027-01-01, from a film of a world built by hand, where a drop on the empty lot was refused with `Properties has no
+  row "houseNumber"`). `dropEdits` (`street.js`) asks which of the terms the drop is said with are lacking (`toBring` in `world-tools.js`, which the + under a view
+  uses too), sends one `bring` for them, and then the drop. The terms of a new home are those the catalog binds to the Dwelling widget's roles home, number,
+  street and stated. A home made there wears the picture the Dwelling widget wears in the catalog, 🏠, as the homes of Bremen and Emoji Town do
+  (`wearWidgetPicture`). Test: `street-lot-in-a-bare-world.test.mjs`.
+- The popup of ticks is drawn in the stop's page, whose body carries `data-view`: it looks for a view's heading inside itself only. Test: `terms-pick-in-a-stop.test.mjs`.
+
+## The room a picture has, and the bar under it (2027-01-01)
+
+Owner, of a fair of one ride drawn 565 px wide in a pane of 1,190: "the bar at the bottom of that visualizer (and all of them that have the docs like that
+underneath) need to be able to resize (and remember that size) so that it can fill the whole screen". `app/public/street/scene/room.js` is the one place that
+sizes a view's picture; `view-terms.js` loads it, so each view with the list has it.
+
+- What stands under a picture is one list docked at the foot of what can be seen of the page: the notes (`widgets/notes.js`), what the view can draw
+  (`view-terms.js`) and whatever the page marks `data-under` (the Fair's "Has ridden", the Street's strip of trees). The family views' line on whoever is picked
+  stays between the picture and the bar.
+- The bar is dragged, or pressed to fold the list to a strip of 22 px and back (`localStorage` `worlds.under`, one height for every view). Until somebody has
+  dragged it, the list has what the picture leaves, which at 1800 x 979 is the strip alone for the Railway and the Town Hall.
+- The picture is as large as its viewBox's shape allows in the rest. A page never sets its svg's width, height or `max-height`; one that changes its
+  viewBox is sized again by itself, and `fitRoom()` does it at once for a page about to measure. `erb-room` is heard on the window when the room changed.
+- A picture that can take the shape of its room asks `shapeOfRoom(tallest)` and draws to it (the Railway, 150 ms after the bar or the window rests).
+- A stop's frame runs past the window's foot until the stop is scrolled, so the foot is `visibleBox()`'s (`card.js`) and the bar is in sight either way.
+- A page with no picture (the Manager's desk, the Pizzeria, the Workflow) scrolls behind the list, with room kept at its end. A view with nothing to list (the Handbook) has no bar.
+- A fair of one or two rides is still a narrower drawing (the owner's ruling of 2026-12-29: `fair-narrower-for-few-features.test.mjs`), now drawn as large as the page has room for.
+
+Test: `testing/app/picture-fills-its-pane.test.mjs`.
+
+## Saying what somebody is (2027-01-01)
+
+The owner, in Hello World, with Jo and "accountant" added: the ring between them opened an empty menu, State a fact had an empty list, and "is a" typed under Add a
+property was refused ("There already is a property isA"). "Is a" is the property of kind `type`, and the pages offered only links and values. Now:
+
+- `{ op: 'state', property: <the type property>, objectNamed }` (`explainer.classOfName`): a class by that name, or a new one. A thing of that name with
+  nothing said of it leaves as a thing and is the class; one with facts of its own is refused by name. (Until this date a name that was no class was refused:
+  "This should make it a class.")
+- A card's State a fact lists "is a" first and has it picked only where the world has no other kind of fact; its box then offers the classes. A card with no class has a + after "is a".
+  A name typed under Add a property that the world has already opens State a fact on it.
+- `fact-pop.js` (the small popup beside a list of facts) has it last in its list.
+- The graph's ring: onto something bare, "Jo is an accountant"; onto a class's circle it is stated at once; and where the world has no kind of link yet, a box for one in
+  the reader's own words.
+- The OWL file is headed with the world's name, and a picture's key (`world:<id>`) is no longer written as `rdfs:seeAlso` (`owl.mjs` `saidOfThisWorld`).
+
+Test: `testing/app/say-what-somebody-is.test.mjs` (44920-44922).
+
+## A library of pictures (2027-01-01)
+
+Owner: "When you are picking a new thing to add to the world we only need a name and (ooptionally) a picture", and "a whole list of unique pictures, named,
+and searchable with jobs, kinds of buildings, kinds of objects, etc." Of the first library, 204 emoji: "they are also all VERY similar to each other. It's
+hard to represent linda and bob, and aaron since what we are really picking is what each of their emotional state is - and we are trying to represent their
+identity", and "The other worlds are additional categories I think - so we need a good way to filter/sort".
+
+- **`Pictures`** (a table of the rulebook) has 807 rows: a name, the group it is filed under, the words a search finds it by, and `Portrait`, the JSON of a
+  portrait description as a world file says one. The groups: People 144, Jobs 80, Moods 21, Buildings 56, Places 29, Vehicles 32, Objects 92, Papers and
+  money 55, Animals 47, Food 47, and Emoji 204 (the first library, each `Emoji<its old id>`, with its old group among its words). People, Jobs and Moods
+  are faces of the drawer (`app/lib/portraits.mjs`, whose further parts are `app/lib/face-parts.mjs`: more hair, `wears`, `holds`, `mood`; the list is
+  `worlds/README.md`, "Portraits"); the rest are `{ svg }`. A face that names none of the further parts is drawn as it always was: a world holds its
+  pictures as drawn, and a drawing that changed would be another picture.
+- **The library is the platform's, not the world's** (`Pictures` is one of `DATABASE_TABLES` in `app/lib/hub.mjs`: no engine computes it, no version
+  carries it). It is read from the rulebook file of this build, so a world saved before the library grew offers today's.
+- **`GET /api/pictures`**: `{ kinds, worlds, recent, pictures }`. After the library's groups there is one for each of the other built-in worlds, named for it
+  (`worlds` says which these are), its pictures said as `<world>/<portrait>`. **`{ op: 'join', label, picture }`** and **`{ op: 'portrait', id, picture }`**
+  wear one, whichever it is: it becomes a `Portraits` row of the world (`wearPicture` in `app/routes/views.mjs`, which brings another world's in through
+  `bringPortrait`; two who wear the same picture share the row), so a world's file goes out with the pictures it uses.
+- **Used last** (owner: "a recently used list as well (globally for the app itself)"): `recent` is the ids picked last in the whole app, newest first, at
+  most 24. Each pick is a row of `PictureUses` (the picture, how many times, when last) in the app's own database, which a build's reset keeps
+  (`app/lib/uses.mjs`). Undo does not take a use back. A copy of the site has a database that goes with it: the front hands it the list with each
+  world it lays there, and takes what was picked in it whenever it takes what was saved (Save, another house opened, the copy closed), so a pick reaches
+  other people then, and not at the moment it is made.
+- **The chooser** (`app/public/picture-pick.js`, `PicturePick.html`) is a card's picture fold and the Add a thing dialog's. A search box, the groups as
+  filters ("Recently used" when there are any, and "Other worlds", which opens a line of the worlds), every picture with its name under it, then the
+  world's own portraits. A search looks across every group, at where a word begins ("man" is no woman); a group pressed after it narrows what was found.
+  Every button is in the page and an image is put in when it comes into view. How it was left (the search, the group, how far down) is kept by whose
+  chooser it is, so a card drawn again shows it as it was. The library is asked for when a fold is first opened, and a shut fold holds none of it.
+- The rest of the graph as a world builder is designed in [the-graph-as-a-world-builder.md](the-graph-as-a-world-builder.md).
+
+Tests: `testing/app/picture-library.test.mjs` (44950, 44952), `picture-chooser-on-a-card.test.mjs` (44951).
+
+**"In this world" is the pictures worn in it** (owner, 2027-01-01, of Hello World: "it should only show the ACTUAL people in the world ... there are like 25
+'in this world' but there is currently only 1 actual 'thing'"). The chooser is handed the world's answer (`view`) and lists the portraits an individual or a
+class wears; the spare portraits a world began with are not offered there, and with nothing worn the list is not drawn. Tests: `add-a-thing`, `graph-join`.
+
+## The view picker, and Hello World starts with the Graph (2027-01-01)
+
+Owner: "The Hello world project needs to start with just Graph visualizer. And the plus should bring up a much clearer new UI/UX that makes picking other
+visualizers really easy. each one should have a large picture - logo really (maybe icon?), for that visualizer - and here again, they should be groupable,
+filtered, with a recently used section sorted by most recent use."
+
+- **Hello World** (`worlds/from-scratch.world.json`) names one view, `["Graph"]`. Every other built-in world but The Platform keeps the HermiT validator
+  second (the ruling of 2026-12-28), and what the catalog suggests for a world of type World that names no views is as it was.
+- **The + opens `app/public/view-pick.js`**, a dialog (a sheet below 700 px) that `line` in `admin-shared.js` reads when it is first pressed: a search over names
+  and descriptions, the groups as chips, "Recently used" first when there is any, each group's views the world does not show, then the ones it shows, marked.
+  A press installs the view with the op there was (`{ op: 'view', id, on: true }`) and goes to it; on a view the world shows, it goes there. The search rule and
+  the chips' look are the picture chooser's own (`PicturePick.textOf`, `finds`, the class `pp-kind`). A card says what its view reads and writes when that is
+  something else than facts and facts.
+- **Groups are the catalog's**: a class `ViewGroup` with four individuals (Pictures of a world, Graph and boards, The model as text and tables, Checks and
+  words), and a link `inGroup` from each Visualizer. The picker shows the groups in the order of those individuals. Another group is another individual; a
+  new visualizer says which it is in (`view-picker.test.mjs` fails when it does not). One an admin adds without a group is under "Other views".
+- **A view's picture is the portrait its individual wears**: thirty drawings (`{ svg }`, 64 x 64, shapes alone) where there was an emoji each. They are also its
+  picture on The Platform's own Board and cards. The picker asks `GET /api/views?pictures`, which says each view's `picture` too; without it the
+  answer, which every page asks for, carries no drawing.
+- **Used last** is the whole app's, by the code that keeps it for the pictures, now `app/lib/uses.mjs` (it was `picture-uses.mjs`): `createUses` over a table, and
+  the views have a table of their own, `ViewUses`. A `Kind` column would have needed another key (Garage is both a picture and a view) in a table databases
+  already hold rows of. A press in the picker says `POST /api/views/used { id }`; installing or moving a view any other way is no use. `GET /api/views` carries
+  `recent`, at most six ids, newest first. A copy of the site is handed them and hands its own back, as with the pictures.
+
+Test: `testing/app/view-picker.test.mjs` (45030-45032).

@@ -182,7 +182,7 @@ test('beside the Railway, the graph\'s list of what follows and the notes under 
     const seen = [];
     for (let i = 0; i < 15; i++) { const t = await page.run(`(${LIST})?.textContent ?? ''`); assert.match(t, /^\d+(?::\d{2}){1,2}$/, `the list says it as a clock reads it: "${t}"`); seen.push(seconds(t)); await new Promise((r) => setTimeout(r, 200)); }
     assert.ok(seen.at(-1) < seen[0] && seen.every((v, i) => !i || v <= seen[i - 1]), `it counts down, never up: ${seen.join(', ')}`);
-    const note = await page.run(`[...document.getElementById('stop-editor').contentDocument.querySelectorAll('main *')].map((el) => el.textContent).find((t) => /^\\s*time left /.test(t ?? '')) ?? [...document.getElementById('stop-editor').contentDocument.querySelectorAll('main li, main span, main div')].map((el) => el.textContent).find((t) => /time left/.test(t) && t.length < 60) ?? ''`);
+    const note = await page.run(`[...document.getElementById('stop-editor').contentDocument.querySelectorAll('main *, #under *')].map((el) => el.textContent).find((t) => /^\\s*time left /.test(t ?? '')) ?? [...document.getElementById('stop-editor').contentDocument.querySelectorAll('main li, main span, main div, #under li, #under small')].map((el) => el.textContent).find((t) => /time left/.test(t) && t.length < 60) ?? ''`);
     assert.match(note, /time left \d+(?::\d{2}){1,2}/, `the notes under the picture say it as a clock reads it: "${note}"`);
   } finally { await page.close(); await app.stop(); }
 });

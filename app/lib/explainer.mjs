@@ -203,6 +203,27 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
     return removed;
   }
 
+  // A class of the world's own, taken away (the class editor's Remove, 2027-01-01) with what was said with it, as a kind of fact goes with its facts: who is stated to be one (they stay in the
+  // world), what it is never together with, and the class a kind of fact runs from or to. A class that was a kind of it is a kind of what it was a kind of. Its own definition goes with it;
+  // one that another definition or a chain reads is refused, by the names of what reads it. class-removed.test.mjs
+  function removeClass(id) {
+    const cls = ws.need('Things', id), names = (list) => String(list ?? '').split(',').map((x) => x.trim()).filter(Boolean);
+    const READ = ['IntersectionOf', 'UnionOf', 'NotIn', 'OnClass', 'SomeValuesFrom', 'AllValuesFrom'];
+    const readers = [...ws.rows('ClassDefinitions').filter((d) => d.ClassDefinitionId !== id && READ.some((f) => names(d[f]).includes(id))).map((d) => d.Label),
+      ...ws.rows('PropertyAxioms').filter((a) => a.From === id || a.Through === id).map((a) => ws.need('Properties', a.Property).Label)];
+    if (readers.length) throw new Error(`${cls.Label} cannot be removed while the world works something out from it: ${[...new Set(readers)].join(', ')}. Change that first`);
+    for (const r of ws.rows('Statements').filter((x) => x.ObjectThing === id && x.IsStated)) ws.patch('Statements', r.StatementId, { IsStated: false });
+    for (const t of ws.rows('Things').filter((x) => x.Kind === 'class' && x.ThingId !== id)) {
+      if (t.SubClassOf === id) ws.patch('Things', t.ThingId, { SubClassOf: cls.SubClassOf ?? null });
+      if (names(t.DisjointWith).includes(id)) ws.patch('Things', t.ThingId, { DisjointWith: names(t.DisjointWith).filter((x) => x !== id).join(', ') || null });
+    }
+    for (const p of ws.rows('Properties')) for (const f of ['DomainClass', 'RangeClass']) if (p[f] === id) ws.patch('Properties', p.PropertyId, { [f]: null });
+    for (const [name, field] of [['VocabularyLinks', 'Thing'], ['CompetencyQuestions', 'Subject'], ['CompetencyQuestions', 'Object'], ['ClassDefinitions', 'ClassDefinitionId']]) {
+      if (ws.tables[name]) for (const r of ws.rows(name).filter((x) => x[field] === id)) ws.remove(name, r[ws.table(name).key]);
+    }
+    ws.remove('Things', id);
+  }
+
   function integerValue(value) {   // the original page's own input check, unchanged
     if (!/^[+-]?\d+$/.test(value)) return null;
     const negative = value.charAt(0) === '-';
@@ -251,7 +272,12 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
     if (classSaid(name) || classSaid(id)) throw new Error(`${(classSaid(name) || classSaid(id)).Label} is already a class of this world`);
     const taken = ws.rows('Things').find((thing) => thing.Label === name || thing.ThingId === id);
     if (taken) throw new Error(`${taken.Label} is somebody or something in the world; a class cannot take the name`);
-    const said = subClassOf != null && String(subClassOf).trim() !== '' ? subClassOf : ws.get('__meta__', 'new-class-kind-of')?.StringValue ?? null;
+    // (where the world HAS that class: a world of a type with no Person, a pizzeria or one started from scratch, gets a class that is a kind of nothing)
+    const usual = ws.get('__meta__', 'new-class-kind-of')?.StringValue ?? null;
+    // (and where it is the platform's: a Person somebody made in a world started from scratch is a class like the others there, and the Building made after it, for what
+    // somebody works at, is no kind of it. Until 2027-01-01 it was, and Bingham Financial was concluded to be a Person: kind-of-fact-op.test.mjs)
+    const person = usual == null ? null : classSaid(usual);
+    const said = subClassOf != null && String(subClassOf).trim() !== '' ? subClassOf : person && person.IsCarried !== true ? usual : null;
     let broader = null;
     if (said != null) {
       broader = classSaid(said);
@@ -262,12 +288,26 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
     return ws.insert('Things', { ThingId: id, Label: name, Kind: 'class', SortOrder: order, Portrait: null, SubClassOf: broader ? broader.ThingId : null, IsCarried: true });
   }
 
+  // The class somebody is said to be, when the world has none by that name: a new one. Something in the world by that name, with nothing said of it or to it,
+  // was added to be what somebody is (an "accountant" put beside Jo): it leaves as a thing and is the class, spelled as it was. One of whom something is said
+  // stays who it is, and the change is refused.
+  function classOfName(text, subjectId = null) {
+    const k = String(text ?? '').trim().toLowerCase();
+    const thing = ws.rows('Things').find((t) => t.Kind === 'individual' && String(t.Label).toLowerCase() === k);
+    if (!thing) return classNamed(text);
+    if (thing.ThingId === subjectId) throw new Error(`${thing.Label} cannot be what ${thing.Label} is: say a kind of thing`);
+    const said = ws.rows('Statements').filter((r) => r.IsStated === true && (r.Subject === thing.ThingId || r.ObjectThing === thing.ThingId)).length;
+    if (said || String(thing.ClosedProperties ?? '').trim()) throw new Error(`${thing.Label} is somebody or something in this world, with facts of its own, so it cannot be what somebody is: take those facts back first, or use another name`);
+    removeThings([thing.ThingId]);
+    return classNamed(thing.Label);
+  }
+
   // A class there is, changed: what it is a kind of (SubClassOf: another class, or none), and its name in words. Owner, 2026-12-19, three
   // times in one evening: "I want to make Library a subclass of Building ... Why can't we do this?" (the conversation could only add a class).
   // A kind of itself, by any number of steps, is refused; so is a parent that is no class. The platform's own classes (the rows no world
   // brought) keep the place the build gives them: a world is laid with the build's rows for them, so a change here would be gone at the next
   // opening, and it is refused in words in place of that.
-  function changeClass(said, { subClassOf, label } = {}) {
+  function changeClass(said, { subClassOf, label, disjointWith } = {}) {
     const cls = classSaid(said);
     if (!cls) throw notAClass(said);
     const changes = {};
@@ -289,7 +329,16 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
       if (taken) throw new Error(`${name} is taken: ${taken.Kind === 'class' ? 'another class' : 'somebody or something in the world'} has that name`);
       changes.Label = name;
     }
-    if (!Object.keys(changes).length) throw new Error(`Say what to change of ${cls.Label}: what it is a kind of, or its name`);
+    // The classes it shares no member with (Things.DisjointWith): the whole list, each by its name or id; none clears it.
+    if (disjointWith !== undefined) {
+      if (cls.IsCarried !== true) throw new Error(`${cls.Label} is one of the platform's own classes: what it is never together with is the build's to say. Say it of the other class: it holds both ways`);
+      const named = disjointWith === null ? [] : Array.isArray(disjointWith) ? disjointWith : String(disjointWith).split(',').filter((x) => x.trim());
+      const others = [...new Set(named.map((x) => { const other = classSaid(x); if (!other) throw notAClass(x); return other.ThingId; }))];
+      if (others.includes(cls.ThingId)) throw new Error(`${cls.Label} cannot be never together with itself: it would be a class nobody can be of`);
+      changes.DisjointWith = others.length ? others.join(', ') : null;
+      if (others.length) switchRule(ws.need('FiringKinds', 'disjoint').Rule, true);
+    }
+    if (!Object.keys(changes).length) throw new Error(`Say what to change of ${cls.Label}: what it is a kind of, its name, or what it is never together with`);
     const row = ws.patch('Things', cls.ThingId, changes);
     // (a class made a kind of one the world does not hold, the platform's Building in the Family Fair, brings it in, and what it is a kind of: as a
     // class added as a kind of one does (classNamed). Owner, 2026-12-22: "make all of the rides subclass of building. Then the rides will just show up
@@ -373,5 +422,5 @@ export function createExplainer({ ws, definedSwitches = () => [] }) {
     return { id: thing.ThingId, created };
   }
 
-  return { page, tools, switchFact, switchRule, removeFact, removeThings, runScenario, addFact, addThing, thingNamed, classNamed, changeClass, classSaid, stateFact, nextNumbers, text };
+  return { page, tools, switchFact, switchRule, removeFact, removeThings, removeClass, runScenario, addFact, addThing, thingNamed, classNamed, classOfName, changeClass, classSaid, bringIn, stateFact, nextNumbers, text };
 }

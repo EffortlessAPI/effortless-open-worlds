@@ -9,7 +9,7 @@
 // type offersNext first (Docs, then Discuss), and a built-in world made for one picture names its own (that picture first) and its own picture;
 // install, move and remove; the + is exactly the visualizers not installed; an
 // installed view is saved with a version and back after a switch, and taken back by Undo; it goes out in the world file and comes back; the line draws one
-// row of tabs with a + after the last, and the + and the tab's menu change it; F5 at a view's address comes back to it; and every visualizer of the
+// row of tabs with a + after the last, and the + (the view picker since 2027-01-01: view-picker.test.mjs) and the tab's menu change it; F5 at a view's address comes back to it; and every visualizer of the
 // catalog opens with no error on a Town, an Administration and a Process world.
 //
 // Run: node --test testing/app/world-views.test.mjs   (ports 44131-44136)
@@ -28,6 +28,8 @@ const SHOTS = shotsDir('G');
 const STARTS = ['Graph', 'OntologyEditor'];
 const shoot = async (page, name) => { if (fs.existsSync(SHOTS)) await page.shot(path.join(SHOTS, name)); };
 const ids = (body) => body.views.map((v) => v.id);
+// The cards of the view picker for views the world does not show yet, and the picker with one for each of `count` (a view used lately has two: `recent` and its group's).
+const OFFERED = `[...new Set([...document.querySelectorAll('#view-pick [data-view-pick]:not([data-vp-here])')].map((b) => b.dataset.viewPick))]`;
 const view = (app, ...ops) => app.api('POST', '/api/world/edit', { ops: ops.map((o) => ({ op: 'view', ...o })) });
 const catalog = () => JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds/administration.world.json'), 'utf8'));
 const visualizerIds = () => { const c = catalog(); return c.facts.filter(([, p, o]) => p === 'isA' && o === 'Visualizer').map(([s]) => s); };
@@ -113,19 +115,21 @@ test('a world file says its views, and they come back from it', () => {
 
 // Every built-in world names a small collection of views, 3 to 7, so a person sees the mix-and-match at once (owner, 2026-12-21: "they don't always need
 // to be exactly the same 3 or 5 ... the initial template should demonstrate a small collection"). A world made for one picture opens in it, and says its
-// own picture; a plain World opens on the Street. Every id is a visualizer of the catalog, and the lists are not all one list.
-const MADE_FOR = { 'hack-q': 'HelpDesk', 'rosas-garage': 'Garage', 'brake-job': 'Workflow', 'family-fair': 'Fair', 'valley-line': 'Railway', 'corner-kitchen': 'Kitchen',
-  'linden-family': 'FamilyTree', 'town-hall': 'TownHall', administration: 'Board', 'anns-brakes': 'Garage', 'valley-line-day-one': 'Railway', 'four-generations': 'FamilyTree', 'open-crust': 'Pizzeria', 'open-crust-menu': 'Pizzeria', 'pizza-bites': 'Pizzeria', 'roccos-rope-crust': 'Pizzeria' };
-const PICTURE = { 'hack-q': '🎧', 'rosas-garage': '🔧', 'brake-job': '🧭', 'family-fair': '🎡', 'valley-line': '🚂', 'corner-kitchen': '🍳', 'linden-family': '🌳', 'town-hall': '🏛️', administration: '🗂️', 'anns-brakes': '🧾', 'valley-line-day-one': '🚂', 'four-generations': '🌳', 'open-crust': '🍕', 'open-crust-menu': '🍕' };
-const DRAWN = new Set(['pizza-bites', 'roccos-rope-crust']);
-test('every built-in world names 3 to 8 views (its picture first, and the Graph), and a world made for one picture says its own picture', () => {
+// own picture; a town with no picture of its own opens on the Street, and a world started from scratch, which has no street, on the Graph. Every id is a visualizer of the catalog, and the lists are not all one list.
+// Hello World is the exception since 2027-01-01 (owner: "The Hello world project needs to start with just Graph visualizer"): it shows the Graph alone.
+const MADE_FOR = { 'hack-q': 'HelpDesk', 'rosas-garage': 'Garage', 'brake-job': 'Workflow', 'family-fair': 'Fair', 'starter-fair': 'Fair', 'valley-line': 'Railway', 'railroad-open-world': 'Railway', 'corner-kitchen': 'Kitchen',
+  'linden-family': 'FamilyTree', 'town-hall': 'TownHall', administration: 'Board', 'anns-brakes': 'Garage', 'valley-line-day-one': 'Railway', 'four-generations': 'FamilyTree', 'open-crust': 'Pizzeria', 'open-crust-menu': 'Pizzeria', 'pizza-bites': 'Pizzeria', 'roccos-rope-crust': 'Pizzeria', 'from-scratch': 'Graph', 'the-ledger': 'Graph' };
+const PICTURE = { 'hack-q': '🎧', 'rosas-garage': '🔧', 'brake-job': '🧭', 'family-fair': '🎡', 'starter-fair': '🎡', 'valley-line': '🚂', 'railroad-open-world': '🛤️', 'corner-kitchen': '🍳', 'linden-family': '🌳', 'town-hall': '🏛️', administration: '🗂️', 'anns-brakes': '🧾', 'valley-line-day-one': '🚂', 'four-generations': '🌳', 'open-crust': '🍕', 'open-crust-menu': '🍕', 'from-scratch': '🌍' };
+const DRAWN = new Set(['pizza-bites', 'roccos-rope-crust', 'the-ledger']);
+test('every built-in world names 3 to 8 views (its picture first, and the Graph; Hello World the Graph alone), and a world made for one picture says its own picture', () => {
   const hubPath = path.join(tempDir('world-views-built-in-'), 'effortless-rulebook.json');
   fs.copyFileSync(committedHub(), hubPath);
   const known = new Set(visualizerIds()), lists = new Set();
   for (const name of fs.readdirSync(path.join(PROJECT, 'worlds')).filter((f) => f.endsWith('.world.json'))) {
     const id = name.replace('.world.json', '');
     const file = JSON.parse(fs.readFileSync(path.join(PROJECT, 'worlds', name), 'utf8'));
-    assert.ok(file.views.length >= 3 && file.views.length <= 8, `${name} names ${file.views.length} views; a built-in world shows 3 to 8 (the HermiT validator, second, made it eight for two)`);
+    if (id === 'from-scratch') assert.deepEqual(file.views, ['Graph'], 'Hello World shows the Graph alone');
+    else assert.ok(file.views.length >= 3 && file.views.length <= 8, `${name} names ${file.views.length} views; a built-in world shows 3 to 8 (the HermiT validator, second, made it eight for two)`);
     assert.equal(file.views[0], MADE_FOR[id] ?? 'Street', `${name} opens in its own picture`);
     assert.ok(file.views.includes('Graph'), `${name} shows the Graph`);
     assert.equal(new Set(file.views).size, file.views.length, `${name} names no view twice`);
@@ -159,8 +163,8 @@ test('Rosa\'s Garage opens on its Garage tab, and the + lists every other visual
     await page.until(`document.querySelector('#steps .step.here')?.dataset.view === 'Garage'`, 'the world opens on its Garage');
     assert.deepEqual(await page.run(`[...document.querySelectorAll('#steps .line-stops .step')].map((s) => s.dataset.view)`), own, 'its tabs');
     await page.run(`document.querySelector('#steps .line-add').click()`);
-    await page.until(`document.querySelectorAll('.line-pop [data-add]').length === ${available.length}`, 'the + list');
-    assert.deepEqual(await page.run(`[...document.querySelectorAll('.line-pop [data-add]')].map((b) => b.dataset.add)`), available.map((v) => v.id));
+    await page.until(`${OFFERED}.length === ${available.length}`, 'the view picker');
+    assert.deepEqual((await page.run(OFFERED)).sort(), available.map((v) => v.id).sort());
     for (const picture of ['Street', 'Fair', 'Railway', 'Kitchen']) assert.ok(available.some((v) => v.id === picture), `${picture} is offered`);
     await shoot(page, 'garage-views-plus.png');
     assert.deepEqual(page.errors(), [], 'the page threw nothing');
@@ -190,11 +194,11 @@ test('the line is one row of views with a + after the last: the + installs, the 
 
     // The + lists exactly the views not installed.
     await page.run(`document.querySelector('#steps .line-add').click()`);
-    await page.until(`document.querySelectorAll('.line-pop [data-add]').length === ${available.length}`, 'the + list');
-    assert.deepEqual(await page.run(`[...document.querySelectorAll('.line-pop [data-add]')].map((b) => b.dataset.add)`), available.map((v) => v.id));
+    await page.until(`${OFFERED}.length === ${available.length}`, 'the view picker');
+    assert.deepEqual((await page.run(OFFERED)).sort(), available.map((v) => v.id).sort());
     await shoot(page, 'line-plus.png');
     const extra = available[0].id;
-    await page.run(`document.querySelector('.line-pop [data-add="${extra}"]').click()`);
+    await page.run(`document.querySelector('#view-pick [data-view-pick="${extra}"]').click()`);
     await page.until(`document.querySelector('#steps .step.here')?.dataset.view === ${JSON.stringify(extra)}`, 'installed, and shown');
     assert.equal((await page.run(tabs)).at(-1), extra, 'its tab is the last');
     assert.equal(await page.run(`document.querySelectorAll('#steps .line-add').length`), 1);

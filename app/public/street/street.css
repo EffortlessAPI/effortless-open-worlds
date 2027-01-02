@@ -95,9 +95,9 @@ html.in-frame body { padding: 0; }
 html.in-frame header { padding: 0 12px; }       /* nothing in it but a message when there is one: no line of controls over the street any more */
 html.in-frame header h1, html.in-frame header .lede { display: none; }
 html.in-frame #message, html.in-frame .hint { margin: 0; min-height: 0; }
-/* The street is as wide as the frame and as tall as that makes it (no empty band under it: the lists follow at once), and never taller than the frame under the controls. */
+/* (How large the street is drawn is the page's room: scene/room.js.) */
 html.in-frame .scene { background: #fff; }
-html.in-frame #street { height: auto; max-height: calc(100vh - 46px); border: 0; border-radius: 0; }
+html.in-frame #street { border: 0; border-radius: 0; }
 html.in-frame #trees { margin: 10px 12px; width: calc(100% - 24px); }
 .stop-words { pointer-events: none; }
 .stop-words button { pointer-events: auto; }
@@ -186,6 +186,7 @@ html.in-frame .unknowns { right: 54px; }
 .why-pop { position: absolute; z-index: 20; width: 280px; padding: 10px 12px 11px; border-radius: 10px; background: #fff; color: #1c2a3a; border: 1.5px solid #1c2a3a; box-shadow: 0 8px 22px rgb(0 0 0 / 0.28); font: 500 12.5px/1.4 Figtree, system-ui, sans-serif; }
 .why-pop[hidden] { display: none; }
 .why-pop::after { content: ''; position: absolute; left: var(--arrow-x, 50%); bottom: -8px; width: 13px; height: 13px; background: #fff; border-right: 1.5px solid #1c2a3a; border-bottom: 1.5px solid #1c2a3a; transform: translateX(-50%) rotate(45deg); }
+.why-pop.apart::after { display: none; }       /* (kept under the pointer while what it is about is drawn somewhere else: an arrow would point at nothing) */
 .why-pop.below::after { bottom: auto; top: -8px; transform: translateX(-50%) rotate(225deg); }
 .why-head { display: block; font-size: 13px; font-weight: 800; margin-bottom: 3px; }
 .why-lead { margin: 0; }

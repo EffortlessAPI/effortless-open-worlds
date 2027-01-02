@@ -38,3 +38,13 @@ html.in-frame body { zoom: 1.35; }
 .delivery .asked-tag { font-size: 12px; font-weight: 800; color: #fff; background: #2d6cc0; border-radius: 6px; padding: 2px 8px; }
 .delivery.asked [data-call] { background: #2d6cc0; color: #fff; border-color: #2d6cc0; }
 .delivery.calling .called { color: #1f4f8a; }
+
+/* the tables: the restaurant's list, the minutes it promises, and one to add */
+.promise { margin: 0 0 8px; color: #4a5560; }
+.promise input { width: 5em; font: inherit; padding: 2px 6px; }
+#tables input { font: inherit; padding: 2px 6px; width: 10em; border: 1px solid #c9d1d9; border-radius: 6px; }
+#tables button, .add-table button { font: inherit; padding: 2px 10px; border-radius: 6px; border: 1px solid #c9d1d9; background: #fff; cursor: pointer; }
+.add-table { margin-top: 8px; display: flex; gap: 8px; }
+.add-table input { font: inherit; padding: 4px 8px; border: 1px solid #c9d1d9; border-radius: 6px; }
+#tickets select { font: inherit; padding: 2px 4px; border-radius: 6px; border: 1px solid #c9d1d9; background: #fff; }
+td.needs { color: #4a5560; white-space: nowrap; }

@@ -226,7 +226,7 @@ export interface GraphsRow {
   clock_set_at: string | null;
   /** Whether the world's clock runs. Stopped, the world's time stands still at ClockInstant, and every value worked out from NOW() with it. */
   clock_is_running: boolean | null;
-  /** How many of the world's seconds pass in each second outside it while the clock runs (1: as fast as outside; 10: ten times as fast). */
+  /** How many of the world's seconds pass in each second outside it while the clock runs (1: as fast as outside; 10: ten times as fast; below 0, the world's time runs backwards). */
   clock_speed: number | null;
   /** Order 1. Display name of the graph. */
   name: string | null;
@@ -2918,6 +2918,191 @@ export function loadStreetFeaturesRows(file: string): StreetFeaturesRow[] {
 }
 
 // =============================================================================
+// VIEWTERMS TABLE
+// The kinds of thing and kinds of fact the platform's views can draw, each with its name and what it is in plain words. Which view draws which is the catalog's (the widgets' requiresTerm and supportsTerm); what a term needs is read from its own definition.
+// =============================================================================
+
+/** A row in the ViewTerms table. */
+export interface ViewTermsRow {
+  /** The term, by its local name: what follows the # of its IRI in the catalog (owns, FerrisWheel). */
+  view_term_id: string;
+  /** Its name as a page lists it: the label its definition has where the platform ships it (a type of world's taxonomy, or a built-in world). */
+  label: string;
+  /** What it is, in a sentence or two for somebody who is filling a view: the list under every view, the popup that picks terms, and the conversation read it. */
+  description: string;
+  /** Order 1. The term's name. */
+  name: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const viewTermsFieldTypes: Record<string, FieldType> = {
+  view_term_id: "string",
+  label: "string",
+  description: "string",
+  name: "*string",
+};
+
+/** Computes the Name calculated field.
+ *  Order 1. The term's name.
+ *  Formula: ={{Label}} */
+export function calcViewTermsName(tc: ViewTermsRow): string | null {
+  return toStringPtr(vStrPlain(tc.label));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeViewTerms(tc: ViewTermsRow): ViewTermsRow {
+  // Level 1
+  calcGuard(tc, viewTermsFieldTypes, "name", () => { tc.name = calcViewTermsName(tc); });
+  return tc;
+}
+
+/** Reads ViewTerms rows from a JSON array file. */
+export function loadViewTermsRows(file: string): ViewTermsRow[] {
+  return loadRows(file, { fields: viewTermsFieldTypes }) as unknown as ViewTermsRow[];
+}
+
+// =============================================================================
+// PICTURES TABLE
+// The platform's library of pictures: what somebody or something in a world can be given to wear. Each has a name, the group it is filed under, the words a search finds it by and the description it is drawn from. One that is picked becomes a portrait of that world (a Portraits row), so a world goes out with the pictures it uses and no others; the library itself is no part of any world.
+// =============================================================================
+
+/** A row in the Pictures table. */
+export interface PicturesRow {
+  /** The picture, by a short name of its own (Accountant, OfficeBuilding, EmojiCat). It holds no slash: an id with one is another world's portrait. */
+  picture_id: string;
+  /** Its name as the chooser lists it and as a search finds it. No two pictures have the same. */
+  label: string;
+  /** The group the chooser files it under and filters by: People, Jobs, Moods, Buildings, Places, Vehicles, Objects, Papers and money, Animals, Food, Emoji. */
+  kind: string;
+  /** Other words a search finds it by, separated by spaces, in small letters. */
+  keywords: string;
+  /** The picture itself: the JSON of a portrait description as a world file says one (worlds/README.md, Portraits): a drawn face, a drawn building, an svg or an emoji. */
+  portrait: string;
+  /** Position in the chooser: the groups in order, and the pictures of a group in order. */
+  sort_order: number;
+  /** Order 1. The picture's name. */
+  name: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const picturesFieldTypes: Record<string, FieldType> = {
+  picture_id: "string",
+  label: "string",
+  kind: "string",
+  keywords: "string",
+  portrait: "string",
+  sort_order: "int",
+  name: "*string",
+};
+
+/** Computes the Name calculated field.
+ *  Order 1. The picture's name.
+ *  Formula: ={{Label}} */
+export function calcPicturesName(tc: PicturesRow): string | null {
+  return toStringPtr(vStrPlain(tc.label));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computePictures(tc: PicturesRow): PicturesRow {
+  // Level 1
+  calcGuard(tc, picturesFieldTypes, "name", () => { tc.name = calcPicturesName(tc); });
+  return tc;
+}
+
+/** Reads Pictures rows from a JSON array file. */
+export function loadPicturesRows(file: string): PicturesRow[] {
+  return loadRows(file, { fields: picturesFieldTypes }) as unknown as PicturesRow[];
+}
+
+// =============================================================================
+// PICTUREUSES TABLE
+// The pictures that have been picked, across the whole app: how many times each, and when last, so the chooser offers the ones used last first. The app's own state, in its own database, and about no world: the rulebook file holds no rows, and a build's reset of the database keeps them (effortless.json, keepAcrossDatabaseReset).
+// =============================================================================
+
+/** A row in the PictureUses table. */
+export interface PictureUsesRow {
+  /** The picture that was picked: a Pictures row's id, or <world>/<portrait> for a portrait of another built-in world. */
+  picture_use_id: string;
+  /** How many times it has been picked. */
+  uses: number;
+  /** When it was picked last. */
+  last_used_at: string;
+  /** Order 1. The picture, by its id. */
+  name: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const pictureUsesFieldTypes: Record<string, FieldType> = {
+  picture_use_id: "string",
+  uses: "int",
+  last_used_at: "string",
+  name: "*string",
+};
+
+/** Computes the Name calculated field.
+ *  Order 1. The picture, by its id.
+ *  Formula: ={{PictureUseId}} */
+export function calcPictureUsesName(tc: PictureUsesRow): string | null {
+  return toStringPtr(vStrPlain(tc.picture_use_id));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computePictureUses(tc: PictureUsesRow): PictureUsesRow {
+  // Level 1
+  calcGuard(tc, pictureUsesFieldTypes, "name", () => { tc.name = calcPictureUsesName(tc); });
+  return tc;
+}
+
+/** Reads PictureUses rows from a JSON array file. */
+export function loadPictureUsesRows(file: string): PictureUsesRow[] {
+  return loadRows(file, { fields: pictureUsesFieldTypes }) as unknown as PictureUsesRow[];
+}
+
+// =============================================================================
+// VIEWUSES TABLE
+// The views that have been used from the view picker (the + after the tabs), across the whole app: how many times each, and when last, so the picker offers the ones used last first. The app's own state, in its own database, and about no world, as PictureUses is of the pictures: the rulebook file holds no rows, and a build's reset of the database keeps them (effortless.json, keepAcrossDatabaseReset).
+// =============================================================================
+
+/** A row in the ViewUses table. */
+export interface ViewUsesRow {
+  /** The view that was used: a visualizer of the platform's catalog, by its id. */
+  view_use_id: string;
+  /** How many times it has been added to a world, or gone to, from the picker. */
+  uses: number;
+  /** When it was used last. */
+  last_used_at: string;
+  /** Order 1. The view, by its id. */
+  name: string | null;
+  _erb_errors?: Record<string, string>;
+}
+
+const viewUsesFieldTypes: Record<string, FieldType> = {
+  view_use_id: "string",
+  uses: "int",
+  last_used_at: "string",
+  name: "*string",
+};
+
+/** Computes the Name calculated field.
+ *  Order 1. The view, by its id.
+ *  Formula: ={{ViewUseId}} */
+export function calcViewUsesName(tc: ViewUsesRow): string | null {
+  return toStringPtr(vStrPlain(tc.view_use_id));
+}
+
+/** Computes every calculated field of the row in dependency order. */
+export function computeViewUses(tc: ViewUsesRow): ViewUsesRow {
+  // Level 1
+  calcGuard(tc, viewUsesFieldTypes, "name", () => { tc.name = calcViewUsesName(tc); });
+  return tc;
+}
+
+/** Reads ViewUses rows from a JSON array file. */
+export function loadViewUsesRows(file: string): ViewUsesRow[] {
+  return loadRows(file, { fields: viewUsesFieldTypes }) as unknown as ViewUsesRow[];
+}
+
+// =============================================================================
 // WORLDTEMPLATES TABLE
 // The worlds this platform ships with: each is a world file of the worlds folder (worlds/README.md says what a world file is), offered at home when a world is added. A world is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other world file can be dropped onto the home page.
 // =============================================================================
@@ -4220,7 +4405,7 @@ export function loadWorldsRows(file: string): WorldsRow[] {
 }
 
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 97;
+export const calculatedFieldCount = 101;
 
 /** Every table, in rulebook order. */
 export const erbTables: TableSpec[] = [
@@ -4569,7 +4754,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["layout_slot_id"], run: (tc: any) => calcGuard(tc, layoutSlotsFieldTypes, "name", () => { tc.name = calcLayoutSlotsName(tc as LayoutSlotsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "PageTexts", file: "page_texts", rulebookRows: 743, fields: pageTextsFieldTypes,
+  { name: "PageTexts", file: "page_texts", rulebookRows: 768, fields: pageTextsFieldTypes,
     columns: { page_text_id: "PageTextId", text: "Text", name: "Name" },
     stored: ["page_text_id", "text"],
     compute: (row: any) => computePageTexts(row as PageTextsRow),
@@ -4577,7 +4762,7 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["page_text_id"], run: (tc: any) => calcGuard(tc, pageTextsFieldTypes, "name", () => { tc.name = calcPageTextsName(tc as PageTextsRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "WorldTexts", file: "world_texts", rulebookRows: 1064, fields: worldTextsFieldTypes,
+  { name: "WorldTexts", file: "world_texts", rulebookRows: 1283, fields: worldTextsFieldTypes,
     columns: { world_text_id: "WorldTextId", text: "Text", name: "Name" },
     stored: ["world_text_id", "text"],
     compute: (row: any) => computeWorldTexts(row as WorldTextsRow),
@@ -4625,7 +4810,39 @@ export const erbTables: TableSpec[] = [
       { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, streetFeaturesFieldTypes, "name", () => { tc.name = calcStreetFeaturesName(tc as StreetFeaturesRow); }) },],
     lookups: [],
     aggregations: [] },
-  { name: "WorldTemplates", file: "world_templates", rulebookRows: 19, fields: worldTemplatesFieldTypes,
+  { name: "ViewTerms", file: "view_terms", rulebookRows: 352, fields: viewTermsFieldTypes,
+    columns: { view_term_id: "ViewTermId", label: "Label", description: "Description", name: "Name" },
+    stored: ["view_term_id", "label", "description"],
+    compute: (row: any) => computeViewTerms(row as ViewTermsRow),
+    calcs: [
+      { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, viewTermsFieldTypes, "name", () => { tc.name = calcViewTermsName(tc as ViewTermsRow); }) },],
+    lookups: [],
+    aggregations: [] },
+  { name: "Pictures", file: "pictures", rulebookRows: 807, fields: picturesFieldTypes,
+    columns: { picture_id: "PictureId", label: "Label", kind: "Kind", keywords: "Keywords", portrait: "Portrait", sort_order: "SortOrder", name: "Name" },
+    stored: ["picture_id", "label", "kind", "keywords", "portrait", "sort_order"],
+    compute: (row: any) => computePictures(row as PicturesRow),
+    calcs: [
+      { field: "name", deps: ["label"], run: (tc: any) => calcGuard(tc, picturesFieldTypes, "name", () => { tc.name = calcPicturesName(tc as PicturesRow); }) },],
+    lookups: [],
+    aggregations: [] },
+  { name: "PictureUses", file: "picture_uses", rulebookRows: 0, fields: pictureUsesFieldTypes,
+    columns: { picture_use_id: "PictureUseId", uses: "Uses", last_used_at: "LastUsedAt", name: "Name" },
+    stored: ["picture_use_id", "uses", "last_used_at"],
+    compute: (row: any) => computePictureUses(row as PictureUsesRow),
+    calcs: [
+      { field: "name", deps: ["picture_use_id"], run: (tc: any) => calcGuard(tc, pictureUsesFieldTypes, "name", () => { tc.name = calcPictureUsesName(tc as PictureUsesRow); }) },],
+    lookups: [],
+    aggregations: [] },
+  { name: "ViewUses", file: "view_uses", rulebookRows: 0, fields: viewUsesFieldTypes,
+    columns: { view_use_id: "ViewUseId", uses: "Uses", last_used_at: "LastUsedAt", name: "Name" },
+    stored: ["view_use_id", "uses", "last_used_at"],
+    compute: (row: any) => computeViewUses(row as ViewUsesRow),
+    calcs: [
+      { field: "name", deps: ["view_use_id"], run: (tc: any) => calcGuard(tc, viewUsesFieldTypes, "name", () => { tc.name = calcViewUsesName(tc as ViewUsesRow); }) },],
+    lookups: [],
+    aggregations: [] },
+  { name: "WorldTemplates", file: "world_templates", rulebookRows: 23, fields: worldTemplatesFieldTypes,
     columns: { world_template_id: "WorldTemplateId", label: "Label", description: "Description", file: "File", is_default: "IsDefault", is_random: "IsRandom", sort_order: "SortOrder", world_type: "WorldType", name: "Name" },
     stored: ["world_template_id", "label", "description", "file", "is_default", "is_random", "sort_order", "world_type"],
     compute: (row: any) => computeWorldTemplates(row as WorldTemplatesRow),

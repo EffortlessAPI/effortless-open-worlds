@@ -25,6 +25,10 @@
     {
       "id": "Engine",
       "label": "Engine"
+    },
+    {
+      "id": "ViewGroup",
+      "label": "View group"
     }
   ],
   "properties": [
@@ -179,6 +183,14 @@
       "datatype": "boolean",
       "single": true,
       "domain": "Visualizer"
+    },
+    {
+      "id": "inGroup",
+      "label": "is in the group",
+      "kind": "link",
+      "single": true,
+      "domain": "Visualizer",
+      "range": "ViewGroup"
     }
   ],
   "axioms": [
@@ -273,10 +285,10 @@
     },
     {
       "id": "Street",
-      "label": "Street",
-      "name": "Street",
+      "label": "School",
+      "name": "School",
       "portrait": {
-        "emoji": "🛤️"
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><rect x=\"0\" y=\"40\" width=\"64\" height=\"24\" fill=\"#a9cf95\"/><rect x=\"0\" y=\"48\" width=\"64\" height=\"16\" fill=\"#6b7682\"/><path d=\"M4 56h8M20 56h8M36 56h8M52 56h8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"22\" y=\"20\" width=\"38\" height=\"24\" fill=\"#c4683f\"/><path d=\"M31 20 L41 11 L51 20 Z\" fill=\"#9c4a2b\"/><rect x=\"20\" y=\"18.5\" width=\"42\" height=\"3\" fill=\"#9c4a2b\"/><path d=\"M41 11V3\" fill=\"none\" stroke=\"#2b3a4d\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M41 3 L49 5.5 L41 8 Z\" fill=\"#d8553f\"/><rect x=\"25\" y=\"26\" width=\"6\" height=\"7\" fill=\"#e9f4ff\"/><rect x=\"33\" y=\"26\" width=\"6\" height=\"7\" fill=\"#e9f4ff\"/><rect x=\"45\" y=\"26\" width=\"6\" height=\"7\" fill=\"#e9f4ff\"/><rect x=\"53\" y=\"26\" width=\"6\" height=\"7\" fill=\"#e9f4ff\"/><rect x=\"37.5\" y=\"33\" width=\"7\" height=\"11\" rx=\"1\" fill=\"#2b3a4d\"/><circle cx=\"41\" cy=\"16.3\" r=\"2.2\" fill=\"#fbf6ea\"/><rect x=\"4\" y=\"29\" width=\"14\" height=\"15\" fill=\"#fbf6ea\"/><path d=\"M2 30 L11 21 L20 30 Z\" fill=\"#2f8f9b\"/><rect x=\"9\" y=\"36\" width=\"4\" height=\"8\" fill=\"#8a5a3b\"/><rect x=\"6\" y=\"47\" width=\"20\" height=\"9\" rx=\"2\" fill=\"#f0b93a\"/><rect x=\"8.5\" y=\"49\" width=\"4\" height=\"3.4\" fill=\"#3c4a60\"/><rect x=\"14\" y=\"49\" width=\"4\" height=\"3.4\" fill=\"#3c4a60\"/><rect x=\"19.5\" y=\"49\" width=\"4\" height=\"3.4\" fill=\"#3c4a60\"/><circle cx=\"11\" cy=\"56.5\" r=\"2.4\" fill=\"#2b3a4d\"/><circle cx=\"21\" cy=\"56.5\" r=\"2.4\" fill=\"#2b3a4d\"/></svg>"
       }
     },
     {
@@ -284,7 +296,7 @@
       "label": "Board",
       "name": "Board",
       "portrait": {
-        "emoji": "📋"
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dfe7f0\"/><rect x=\"4\" y=\"6\" width=\"17\" height=\"52\" rx=\"2.5\" fill=\"#ffffff\"/><rect x=\"4\" y=\"6\" width=\"17\" height=\"7\" rx=\"2.5\" fill=\"#3b6fb6\"/><rect x=\"4\" y=\"10\" width=\"17\" height=\"3\" fill=\"#3b6fb6\"/><rect x=\"6.5\" y=\"17\" width=\"12\" height=\"8\" rx=\"1.5\" fill=\"#d9e5f5\"/><rect x=\"8.5\" y=\"20\" width=\"7\" height=\"2\" rx=\"1\" fill=\"#3b6fb6\"/><rect x=\"6.5\" y=\"28\" width=\"12\" height=\"8\" rx=\"1.5\" fill=\"#d9e5f5\"/><rect x=\"8.5\" y=\"31\" width=\"7\" height=\"2\" rx=\"1\" fill=\"#3b6fb6\"/><rect x=\"6.5\" y=\"39\" width=\"12\" height=\"8\" rx=\"1.5\" fill=\"#d9e5f5\"/><rect x=\"8.5\" y=\"42\" width=\"7\" height=\"2\" rx=\"1\" fill=\"#3b6fb6\"/><rect x=\"23.5\" y=\"6\" width=\"17\" height=\"52\" rx=\"2.5\" fill=\"#ffffff\"/><rect x=\"23.5\" y=\"6\" width=\"17\" height=\"7\" rx=\"2.5\" fill=\"#3b9b6f\"/><rect x=\"23.5\" y=\"10\" width=\"17\" height=\"3\" fill=\"#3b9b6f\"/><rect x=\"26\" y=\"17\" width=\"12\" height=\"8\" rx=\"1.5\" fill=\"#d8efe3\"/><rect x=\"28\" y=\"20\" width=\"7\" height=\"2\" rx=\"1\" fill=\"#3b9b6f\"/><rect x=\"26\" y=\"28\" width=\"12\" height=\"8\" rx=\"1.5\" fill=\"#d8efe3\"/><rect x=\"28\" y=\"31\" width=\"7\" height=\"2\" rx=\"1\" fill=\"#3b9b6f\"/><rect x=\"43\" y=\"6\" width=\"17\" height=\"52\" rx=\"2.5\" fill=\"#ffffff\"/><rect x=\"43\" y=\"6\" width=\"17\" height=\"7\" rx=\"2.5\" fill=\"#f0b93a\"/><rect x=\"43\" y=\"10\" width=\"17\" height=\"3\" fill=\"#f0b93a\"/><rect x=\"45.5\" y=\"17\" width=\"12\" height=\"8\" rx=\"1.5\" fill=\"#fbecc6\"/><rect x=\"47.5\" y=\"20\" width=\"7\" height=\"2\" rx=\"1\" fill=\"#f0b93a\"/><rect x=\"45.5\" y=\"39\" width=\"12\" height=\"8\" rx=\"1.5\" fill=\"#fbecc6\"/><rect x=\"47.5\" y=\"42\" width=\"7\" height=\"2\" rx=\"1\" fill=\"#f0b93a\"/><path d=\"M18.5 43 C24 43 23 32 26 32 M38 21 C42 21 42 43 45.5 43\" fill=\"none\" stroke=\"#2b3a4d\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
       }
     },
     {
@@ -292,7 +304,7 @@
       "label": "Garage",
       "name": "Garage",
       "portrait": {
-        "emoji": "🔧"
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#e8eef5\"/><path d=\"M2 18 L32 4 L62 18 V58 H2 Z\" fill=\"#8fa0b3\"/><rect x=\"8\" y=\"20\" width=\"48\" height=\"38\" fill=\"#fbf6ea\"/><rect x=\"0\" y=\"57\" width=\"64\" height=\"7\" fill=\"#6b7682\"/><rect x=\"11\" y=\"24\" width=\"4\" height=\"34\" fill=\"#d8553f\"/><rect x=\"49\" y=\"24\" width=\"4\" height=\"34\" fill=\"#d8553f\"/><rect x=\"11\" y=\"42\" width=\"42\" height=\"3.4\" rx=\"1\" fill=\"#3c4a60\"/><path d=\"M16 38 Q16 33 22 32 L26 26.5 H38 L43 32 Q48 33 48 38 V40 H16 Z\" fill=\"#3b6fb6\"/><path d=\"M27.5 28.4 H31.4 V32.4 H24.8 Z\" fill=\"#e9f4ff\"/><path d=\"M33 28.4 H37.2 L40.4 32.4 H33 Z\" fill=\"#e9f4ff\"/><circle cx=\"23\" cy=\"39.5\" r=\"3.6\" fill=\"#2b3a4d\"/><circle cx=\"41\" cy=\"39.5\" r=\"3.6\" fill=\"#2b3a4d\"/><circle cx=\"23\" cy=\"39.5\" r=\"1.4\" fill=\"#c3cedb\"/><circle cx=\"41\" cy=\"39.5\" r=\"1.4\" fill=\"#c3cedb\"/><circle cx=\"32\" cy=\"49.5\" r=\"2.8\" fill=\"#f2c7a5\"/><path d=\"M26.5 58 Q27 52.5 32 52.5 Q37 52.5 37.5 58 Z\" fill=\"#2f8f9b\"/><circle cx=\"32\" cy=\"13\" r=\"3\" fill=\"#f0b93a\"/></svg>"
       }
     },
     {
@@ -300,7 +312,7 @@
       "label": "Workflow",
       "name": "Workflow",
       "portrait": {
-        "emoji": "🧭"
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#fbf6ea\"/><path d=\"M21 15 H37 M49 24 V31 M39 39 H28\" fill=\"none\" stroke=\"#3c4a60\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M36 11 L42 15 L36 19 Z\" fill=\"#3c4a60\"/><path d=\"M45 29 L49 35 L53 29 Z\" fill=\"#3c4a60\"/><path d=\"M29 35 L23 39 L29 43 Z\" fill=\"#3c4a60\"/><rect x=\"4\" y=\"7\" width=\"18\" height=\"16\" rx=\"3\" fill=\"#3b9b6f\"/><path d=\"M9 15 L12 18 L17.5 11.5\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"42\" y=\"7\" width=\"18\" height=\"16\" rx=\"3\" fill=\"#3b9b6f\"/><path d=\"M47 15 L50 18 L55.5 11.5\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"40\" y=\"35\" width=\"20\" height=\"16\" rx=\"3\" fill=\"#f0b93a\"/><rect x=\"44\" y=\"39.5\" width=\"12\" height=\"2.4\" rx=\"1\" fill=\"#2b3a4d\"/><rect x=\"44\" y=\"44.5\" width=\"8\" height=\"2.4\" rx=\"1\" fill=\"#2b3a4d\"/><rect x=\"4\" y=\"35\" width=\"18\" height=\"16\" rx=\"3\" fill=\"#c3cedb\"/><rect x=\"8\" y=\"39.5\" width=\"10\" height=\"2.4\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"8\" y=\"44.5\" width=\"7\" height=\"2.4\" rx=\"1\" fill=\"#ffffff\"/></svg>"
       }
     },
     {
@@ -308,7 +320,7 @@
       "label": "Fair",
       "name": "Fair",
       "portrait": {
-        "emoji": "🎡"
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><rect x=\"0\" y=\"52\" width=\"64\" height=\"12\" fill=\"#a9cf95\"/><path d=\"M32 27 L20 56 M32 27 L44 56\" fill=\"none\" stroke=\"#3c4a60\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"27\" r=\"19\" fill=\"none\" stroke=\"#7a5bb0\" stroke-width=\"2.6\"/><path d=\"M32 27L49.6 34.2 M32 27L39.3 44.5 M32 27L24.8 44.6 M32 27L14.5 34.3 M32 27L14.4 19.8 M32 27L24.7 9.5 M32 27L39.2 9.4 M32 27L49.5 19.7\" fill=\"none\" stroke=\"#7a5bb0\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"46\" y=\"32.7\" width=\"7.2\" height=\"6\" rx=\"2.4\" fill=\"#d8553f\"/><rect x=\"35.7\" y=\"43\" width=\"7.2\" height=\"6\" rx=\"2.4\" fill=\"#f0b93a\"/><rect x=\"21.2\" y=\"43.1\" width=\"7.2\" height=\"6\" rx=\"2.4\" fill=\"#2f8f9b\"/><rect x=\"10.9\" y=\"32.8\" width=\"7.2\" height=\"6\" rx=\"2.4\" fill=\"#3b9b6f\"/><rect x=\"10.8\" y=\"18.3\" width=\"7.2\" height=\"6\" rx=\"2.4\" fill=\"#d8553f\"/><rect x=\"21.1\" y=\"8\" width=\"7.2\" height=\"6\" rx=\"2.4\" fill=\"#f0b93a\"/><rect x=\"35.6\" y=\"7.9\" width=\"7.2\" height=\"6\" rx=\"2.4\" fill=\"#2f8f9b\"/><rect x=\"45.9\" y=\"18.2\" width=\"7.2\" height=\"6\" rx=\"2.4\" fill=\"#3b9b6f\"/><circle cx=\"32\" cy=\"27\" r=\"3.6\" fill=\"#f0b93a\"/><rect x=\"16\" y=\"55\" width=\"32\" height=\"4\" rx=\"1.5\" fill=\"#3c4a60\"/><rect x=\"3\" y=\"46\" width=\"12\" height=\"13\" fill=\"#fbf6ea\"/><path d=\"M1 47 L9 39 L17 47 Z\" fill=\"#d8553f\"/><rect x=\"7\" y=\"51\" width=\"4\" height=\"8\" fill=\"#8a5a3b\"/></svg>"
       }
     },
     {
@@ -316,7 +328,7 @@
       "label": "Railway",
       "name": "Railway",
       "portrait": {
-        "emoji": "🚂"
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><path d=\"M0 38 L14 20 L26 34 L40 16 L64 40 V64 H0 Z\" fill=\"#b7c9d9\"/><path d=\"M0 42 Q18 32 36 40 T64 38 V64 H0 Z\" fill=\"#a9cf95\"/><rect x=\"0\" y=\"55\" width=\"64\" height=\"3\" fill=\"#8a5a3b\"/><rect x=\"2\" y=\"54\" width=\"3\" height=\"6\" fill=\"#6b4630\"/><rect x=\"10\" y=\"54\" width=\"3\" height=\"6\" fill=\"#6b4630\"/><rect x=\"18\" y=\"54\" width=\"3\" height=\"6\" fill=\"#6b4630\"/><rect x=\"26\" y=\"54\" width=\"3\" height=\"6\" fill=\"#6b4630\"/><rect x=\"34\" y=\"54\" width=\"3\" height=\"6\" fill=\"#6b4630\"/><rect x=\"42\" y=\"54\" width=\"3\" height=\"6\" fill=\"#6b4630\"/><rect x=\"50\" y=\"54\" width=\"3\" height=\"6\" fill=\"#6b4630\"/><rect x=\"58\" y=\"54\" width=\"3\" height=\"6\" fill=\"#6b4630\"/><rect x=\"0\" y=\"53\" width=\"64\" height=\"1.8\" fill=\"#8895a2\"/><rect x=\"10\" y=\"33\" width=\"26\" height=\"13\" rx=\"3\" fill=\"#d8553f\"/><rect x=\"34\" y=\"25\" width=\"15\" height=\"21\" rx=\"2\" fill=\"#d8553f\"/><rect x=\"32\" y=\"23\" width=\"19\" height=\"3.4\" rx=\"1.5\" fill=\"#2b3a4d\"/><rect x=\"38\" y=\"29\" width=\"7.5\" height=\"7\" rx=\"1\" fill=\"#e9f4ff\"/><rect x=\"14\" y=\"25\" width=\"5\" height=\"9\" fill=\"#2b3a4d\"/><rect x=\"12.5\" y=\"23.5\" width=\"8\" height=\"2.6\" rx=\"1\" fill=\"#2b3a4d\"/><circle cx=\"26\" cy=\"33\" r=\"3.4\" fill=\"#f0b93a\"/><rect x=\"7\" y=\"44\" width=\"44\" height=\"4.4\" rx=\"1\" fill=\"#2b3a4d\"/><path d=\"M7 44 L2 52 H10 Z\" fill=\"#2b3a4d\"/><circle cx=\"16\" cy=\"49\" r=\"4.4\" fill=\"#3c4a60\"/><circle cx=\"16\" cy=\"49\" r=\"1.6\" fill=\"#f0b93a\"/><circle cx=\"27\" cy=\"49\" r=\"4.4\" fill=\"#3c4a60\"/><circle cx=\"27\" cy=\"49\" r=\"1.6\" fill=\"#f0b93a\"/><circle cx=\"43\" cy=\"49\" r=\"4.4\" fill=\"#3c4a60\"/><circle cx=\"43\" cy=\"49\" r=\"1.6\" fill=\"#f0b93a\"/><circle cx=\"18\" cy=\"17\" r=\"3.6\" fill=\"#ffffff\"/><circle cx=\"24\" cy=\"12.5\" r=\"4.6\" fill=\"#ffffff\"/><circle cx=\"32\" cy=\"9\" r=\"5.4\" fill=\"#ffffff\"/></svg>"
       }
     },
     {
@@ -324,7 +336,7 @@
       "label": "Kitchen",
       "name": "Kitchen",
       "portrait": {
-        "emoji": "🍳"
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f3dfc9\"/><rect x=\"1\" y=\"17\" width=\"7\" height=\"7\" rx=\"0.5\" fill=\"#fbeedd\"/><rect x=\"9\" y=\"17\" width=\"7\" height=\"7\" rx=\"0.5\" fill=\"#fbeedd\"/><rect x=\"17\" y=\"17\" width=\"7\" height=\"7\" rx=\"0.5\" fill=\"#fbeedd\"/><rect x=\"25\" y=\"17\" width=\"7\" height=\"7\" rx=\"0.5\" fill=\"#fbeedd\"/><rect x=\"33\" y=\"17\" width=\"7\" height=\"7\" rx=\"0.5\" fill=\"#fbeedd\"/><rect x=\"41\" y=\"17\" width=\"7\" height=\"7\" rx=\"0.5\" fill=\"#fbeedd\"/><rect x=\"49\" y=\"17\" width=\"7\" height=\"7\" rx=\"0.5\" fill=\"#fbeedd\"/><rect x=\"57\" y=\"17\" width=\"7\" height=\"7\" rx=\"0.5\" fill=\"#fbeedd\"/><rect x=\"1\" y=\"25\" width=\"7\" height=\"7\" rx=\"0.5\" fill=\"#fbeedd\"/><rect x=\"9\" y=\"25\" width=\"7\" height=\"7\" rx=\"0.5\" fill=\"#fbeedd\"/><rect x=\"17\" y=\"25\" width=\"7\" height=\"7\" rx=\"0.5\" fill=\"#fbeedd\"/><rect x=\"25\" y=\"25\" width=\"7\" height=\"7\" rx=\"0.5\" fill=\"#fbeedd\"/><rect x=\"33\" y=\"25\" width=\"7\" height=\"7\" rx=\"0.5\" fill=\"#fbeedd\"/><rect x=\"41\" y=\"25\" width=\"7\" height=\"7\" rx=\"0.5\" fill=\"#fbeedd\"/><rect x=\"49\" y=\"25\" width=\"7\" height=\"7\" rx=\"0.5\" fill=\"#fbeedd\"/><rect x=\"57\" y=\"25\" width=\"7\" height=\"7\" rx=\"0.5\" fill=\"#fbeedd\"/><rect x=\"0\" y=\"0\" width=\"64\" height=\"5\" fill=\"#3c4a60\"/><rect x=\"6\" y=\"4\" width=\"9\" height=\"12\" fill=\"#ffffff\"/><rect x=\"7.5\" y=\"7\" width=\"6\" height=\"1.3\" fill=\"#c3cedb\"/><rect x=\"7.5\" y=\"10\" width=\"4\" height=\"1.3\" fill=\"#c3cedb\"/><rect x=\"18\" y=\"4\" width=\"9\" height=\"10\" fill=\"#ffffff\"/><rect x=\"19.5\" y=\"7\" width=\"6\" height=\"1.3\" fill=\"#c3cedb\"/><rect x=\"19.5\" y=\"10\" width=\"4\" height=\"1.3\" fill=\"#c3cedb\"/><rect x=\"44\" y=\"4\" width=\"9\" height=\"12\" fill=\"#ffffff\"/><rect x=\"45.5\" y=\"7\" width=\"6\" height=\"1.3\" fill=\"#c3cedb\"/><rect x=\"45.5\" y=\"10\" width=\"4\" height=\"1.3\" fill=\"#c3cedb\"/><rect x=\"0\" y=\"46\" width=\"64\" height=\"18\" fill=\"#8895a2\"/><rect x=\"0\" y=\"44\" width=\"64\" height=\"4\" fill=\"#2b3a4d\"/><rect x=\"10\" y=\"51\" width=\"20\" height=\"13\" rx=\"2\" fill=\"#2b3a4d\"/><rect x=\"13\" y=\"54\" width=\"14\" height=\"7\" rx=\"1\" fill=\"#f0b93a\"/><circle cx=\"40\" cy=\"53\" r=\"2.2\" fill=\"#ffffff\"/><circle cx=\"48\" cy=\"53\" r=\"2.2\" fill=\"#ffffff\"/><circle cx=\"56\" cy=\"53\" r=\"2.2\" fill=\"#ffffff\"/><path d=\"M14 44 Q12 39 17 37 Q17 40 20 40 Q20 36 23 34 Q28 39 26 44 Z\" fill=\"#d8553f\"/><path d=\"M17.5 44 Q17 41 20.5 39.5 Q24 41 23 44 Z\" fill=\"#f0b93a\"/><path d=\"M6 27 H34 L31 37 H9 Z\" fill=\"#3c4a60\"/><rect x=\"33\" y=\"27\" width=\"16\" height=\"3.2\" rx=\"1.5\" fill=\"#8a5a3b\"/><path d=\"M9 27 Q12 20 18 23 Q22 17 27 22 Q32 21 31 27 Z\" fill=\"#3b9b6f\"/><circle cx=\"17\" cy=\"24\" r=\"2\" fill=\"#d8553f\"/><circle cx=\"25\" cy=\"24.5\" r=\"2\" fill=\"#f0b93a\"/><rect x=\"44\" y=\"35\" width=\"15\" height=\"9\" rx=\"1.5\" fill=\"#fbf6ea\"/><rect x=\"42\" y=\"33\" width=\"19\" height=\"3\" rx=\"1.5\" fill=\"#2f8f9b\"/><circle cx=\"51.5\" cy=\"31.8\" r=\"1.8\" fill=\"#2f8f9b\"/></svg>"
       }
     },
     {
@@ -332,7 +344,7 @@
       "label": "Deliveries",
       "name": "Deliveries",
       "portrait": {
-        "emoji": "🚚"
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><rect x=\"0\" y=\"48\" width=\"64\" height=\"16\" fill=\"#6b7682\"/><path d=\"M3 58h9M21 58h9M39 58h9\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"4\" y=\"22\" width=\"34\" height=\"26\" rx=\"2\" fill=\"#fbf6ea\"/><rect x=\"4\" y=\"38\" width=\"34\" height=\"4\" fill=\"#2f8f9b\"/><path d=\"M38 29 H49 L58 38 V48 H38 Z\" fill=\"#2f8f9b\"/><path d=\"M41 32 H48 L53.5 38.5 H41 Z\" fill=\"#e9f4ff\"/><rect x=\"2\" y=\"46\" width=\"57\" height=\"4\" rx=\"1.5\" fill=\"#2b3a4d\"/><circle cx=\"15\" cy=\"50\" r=\"5.4\" fill=\"#2b3a4d\"/><circle cx=\"15\" cy=\"50\" r=\"2.2\" fill=\"#c3cedb\"/><circle cx=\"47\" cy=\"50\" r=\"5.4\" fill=\"#2b3a4d\"/><circle cx=\"47\" cy=\"50\" r=\"2.2\" fill=\"#c3cedb\"/><rect x=\"12\" y=\"26\" width=\"11\" height=\"9\" rx=\"1\" fill=\"#8a5a3b\"/><rect x=\"16.2\" y=\"26\" width=\"2.6\" height=\"9\" fill=\"#f0b93a\"/><circle cx=\"49\" cy=\"14\" r=\"10\" fill=\"#ffffff\"/><circle cx=\"49\" cy=\"14\" r=\"10\" fill=\"none\" stroke=\"#d8553f\" stroke-width=\"2.4\"/><path d=\"M49 8V14L53.5 16.5\" fill=\"none\" stroke=\"#2b3a4d\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
       }
     },
     {
@@ -340,7 +352,15 @@
       "label": "Manager",
       "name": "Manager",
       "portrait": {
-        "emoji": "📋"
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#e4ded2\"/><rect x=\"9\" y=\"8\" width=\"34\" height=\"48\" rx=\"3\" fill=\"#8a5a3b\"/><rect x=\"12.5\" y=\"13\" width=\"27\" height=\"40\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"19\" y=\"5\" width=\"14\" height=\"7\" rx=\"2\" fill=\"#3c4a60\"/><circle cx=\"26\" cy=\"7\" r=\"1.6\" fill=\"#ffffff\"/><rect x=\"16\" y=\"18\" width=\"5\" height=\"5\" rx=\"1\" fill=\"#3b9b6f\"/><rect x=\"23.5\" y=\"19.3\" width=\"12\" height=\"2.4\" rx=\"1\" fill=\"#c3cedb\"/><rect x=\"16\" y=\"26\" width=\"5\" height=\"5\" rx=\"1\" fill=\"#3b9b6f\"/><rect x=\"23.5\" y=\"27.3\" width=\"9\" height=\"2.4\" rx=\"1\" fill=\"#c3cedb\"/><rect x=\"16\" y=\"34\" width=\"5\" height=\"5\" rx=\"1\" fill=\"#f0b93a\"/><rect x=\"23.5\" y=\"35.3\" width=\"12\" height=\"2.4\" rx=\"1\" fill=\"#c3cedb\"/><rect x=\"16\" y=\"42\" width=\"5\" height=\"5\" rx=\"1\" fill=\"#d8553f\"/><rect x=\"23.5\" y=\"43.3\" width=\"8\" height=\"2.4\" rx=\"1\" fill=\"#c3cedb\"/><path d=\"M17.2 20.5 L18.4 21.7 L20 19.3 M17.2 28.5 L18.4 29.7 L20 27.3\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M43 27 Q50 20 57 27 L55 32 L50.5 30 V47 L55 45 L57 50 Q50 57 43 50 Z\" fill=\"#2b3a4d\"/><path d=\"M58.5 32 Q61.5 38.5 58.5 45\" fill=\"none\" stroke=\"#2f8f9b\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M54.5 35 Q56.5 38.5 54.5 42\" fill=\"none\" stroke=\"#2f8f9b\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+      }
+    },
+    {
+      "id": "ControlRoom",
+      "label": "Control room",
+      "name": "Control room",
+      "portrait": {
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#3c4a60\"/><rect x=\"6\" y=\"7\" width=\"52\" height=\"33\" rx=\"3\" fill=\"#2b3a4d\"/><rect x=\"6\" y=\"7\" width=\"52\" height=\"7\" rx=\"3\" fill=\"#2f8f9b\"/><rect x=\"10\" y=\"9.4\" width=\"18\" height=\"2.2\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"10\" y=\"18\" width=\"7\" height=\"3.4\" rx=\"0.8\" fill=\"#f0b93a\"/><rect x=\"20\" y=\"18\" width=\"22\" height=\"3.4\" rx=\"0.8\" fill=\"#f0b93a\"/><circle cx=\"52.5\" cy=\"19.7\" r=\"2\" fill=\"#3b9b6f\"/><rect x=\"10\" y=\"25\" width=\"7\" height=\"3.4\" rx=\"0.8\" fill=\"#f0b93a\"/><rect x=\"20\" y=\"25\" width=\"17\" height=\"3.4\" rx=\"0.8\" fill=\"#f0b93a\"/><circle cx=\"52.5\" cy=\"26.7\" r=\"2\" fill=\"#3b9b6f\"/><rect x=\"10\" y=\"32\" width=\"7\" height=\"3.4\" rx=\"0.8\" fill=\"#f0b93a\"/><rect x=\"20\" y=\"32\" width=\"24\" height=\"3.4\" rx=\"0.8\" fill=\"#f0b93a\"/><circle cx=\"52.5\" cy=\"33.7\" r=\"2\" fill=\"#d8553f\"/><rect x=\"10\" y=\"46\" width=\"44\" height=\"12\" rx=\"3\" fill=\"#55657c\"/><rect x=\"20\" y=\"48.5\" width=\"3\" height=\"7\" rx=\"1.5\" fill=\"#2b3a4d\"/><rect x=\"40\" y=\"48.5\" width=\"3\" height=\"7\" rx=\"1.5\" fill=\"#2b3a4d\"/><path d=\"M21.5 52 L16 42\" fill=\"none\" stroke=\"#c3cedb\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"16\" cy=\"42\" r=\"3\" fill=\"#d8553f\"/><path d=\"M41.5 52 L46 42\" fill=\"none\" stroke=\"#c3cedb\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"46\" cy=\"42\" r=\"3\" fill=\"#3b9b6f\"/></svg>"
       }
     },
     {
@@ -348,7 +368,7 @@
       "label": "Hosted app",
       "name": "Hosted app",
       "portrait": {
-        "emoji": "🌐"
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><rect x=\"4\" y=\"9\" width=\"46\" height=\"38\" rx=\"3\" fill=\"#ffffff\"/><rect x=\"4\" y=\"9\" width=\"46\" height=\"8\" rx=\"3\" fill=\"#3c4a60\"/><rect x=\"4\" y=\"14\" width=\"46\" height=\"3\" fill=\"#3c4a60\"/><circle cx=\"9\" cy=\"13\" r=\"1.5\" fill=\"#d8553f\"/><circle cx=\"14\" cy=\"13\" r=\"1.5\" fill=\"#f0b93a\"/><circle cx=\"19\" cy=\"13\" r=\"1.5\" fill=\"#3b9b6f\"/><rect x=\"24\" y=\"11.4\" width=\"22\" height=\"3.2\" rx=\"1.5\" fill=\"#8fa0b3\"/><circle cx=\"27\" cy=\"32\" r=\"11\" fill=\"#7fb6dd\"/><path d=\"M19 27 Q24 21 29 24 Q28 29 23 30 Q21 33 18 33 Z\" fill=\"#3b9b6f\"/><path d=\"M29 32 Q36 29 37 33 Q34 41 29 41 Q31 36 29 32 Z\" fill=\"#3b9b6f\"/><rect x=\"36\" y=\"40\" width=\"24\" height=\"17\" rx=\"3\" fill=\"#2f8f9b\"/><path d=\"M42 48.5 H53 M49.5 44.5 L53.5 48.5 L49.5 52.5\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
       }
     },
     {
@@ -688,6 +708,14 @@
       }
     },
     {
+      "id": "Tables",
+      "label": "Tables",
+      "name": "Tables",
+      "portrait": {
+        "emoji": "🪑"
+      }
+    },
+    {
       "id": "Pantry",
       "label": "Pantry",
       "name": "Pantry",
@@ -772,7 +800,7 @@
       "label": "Family Tree",
       "name": "Family Tree",
       "portrait": {
-        "emoji": "🌳"
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#fbf6ea\"/><path d=\"M28 64 Q31 50 29 40 H35 Q33 50 36 64 Z\" fill=\"#8a5a3b\"/><circle cx=\"18\" cy=\"36\" r=\"15\" fill=\"#a9cf95\"/><circle cx=\"46\" cy=\"36\" r=\"15\" fill=\"#a9cf95\"/><circle cx=\"32\" cy=\"20\" r=\"18\" fill=\"#a9cf95\"/><circle cx=\"14\" cy=\"22\" r=\"10\" fill=\"#a9cf95\"/><circle cx=\"50\" cy=\"22\" r=\"10\" fill=\"#a9cf95\"/><path d=\"M24 13 H40 M32 13 V25 M15 32 V25 H49 V32 M32 25 V32\" fill=\"none\" stroke=\"#8a5a3b\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"23\" cy=\"13\" r=\"6\" fill=\"#f2c7a5\"/><path d=\"M17 13 A6 6 0 0 1 29 13 Q23 8.8 17 13 Z\" fill=\"#8895a2\"/><circle cx=\"41\" cy=\"13\" r=\"6\" fill=\"#c98d62\"/><path d=\"M35 13 A6 6 0 0 1 47 13 Q41 8.8 35 13 Z\" fill=\"#c3cedb\"/><circle cx=\"15\" cy=\"36\" r=\"6\" fill=\"#e9b98f\"/><path d=\"M9 36 A6 6 0 0 1 21 36 Q15 31.8 9 36 Z\" fill=\"#8a5a3b\"/><circle cx=\"32\" cy=\"36\" r=\"6\" fill=\"#c98d62\"/><path d=\"M26 36 A6 6 0 0 1 38 36 Q32 31.8 26 36 Z\" fill=\"#2b3a4d\"/><circle cx=\"49\" cy=\"36\" r=\"6\" fill=\"#f2c7a5\"/><path d=\"M43 36 A6 6 0 0 1 55 36 Q49 31.8 43 36 Z\" fill=\"#d8553f\"/></svg>"
       }
     },
     {
@@ -820,7 +848,7 @@
       "label": "Family Map",
       "name": "Family Map",
       "portrait": {
-        "emoji": "🗺️"
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><path d=\"M4 14 L23 8 V52 L4 58 Z\" fill=\"#b9dba6\"/><path d=\"M23 8 L42 14 V58 L23 52 Z\" fill=\"#a2cc8c\"/><path d=\"M42 14 L60 8 V52 L42 58 Z\" fill=\"#b9dba6\"/><path d=\"M42 34 Q50 29 60 33 V52 L42 58 Z\" fill=\"#7fb6dd\"/><path d=\"M6 46 Q16 32 26 38 T41 22 L58 17\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"3.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M6 46 Q16 32 26 38 T41 22 L58 17\" fill=\"none\" stroke=\"#f0b93a\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"2.5 3\"/><rect x=\"8\" y=\"22\" width=\"10\" height=\"8\" fill=\"#fbf6ea\"/><path d=\"M6.5 23 L13 16.5 L19.5 23 Z\" fill=\"#d8553f\"/><rect x=\"28\" y=\"43\" width=\"10\" height=\"8\" fill=\"#fbf6ea\"/><path d=\"M26.5 44 L33 37.5 L39.5 44 Z\" fill=\"#7a5bb0\"/><path d=\"M50 27 C44 20 45 11.5 50 11.5 C55 11.5 56 20 50 27 Z\" fill=\"#d8553f\"/><circle cx=\"50\" cy=\"17\" r=\"2.4\" fill=\"#ffffff\"/><rect x=\"21\" y=\"33.4\" width=\"8\" height=\"4.4\" rx=\"1.6\" fill=\"#3b6fb6\"/><circle cx=\"23\" cy=\"38\" r=\"1.5\" fill=\"#2b3a4d\"/><circle cx=\"27\" cy=\"38\" r=\"1.5\" fill=\"#2b3a4d\"/></svg>"
       }
     },
     {
@@ -868,7 +896,7 @@
       "label": "Graph",
       "name": "Graph",
       "portrait": {
-        "emoji": "🕸️"
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#e8eef5\"/><path d=\"M32 32 L13 15 M32 32 L50 13 M32 32 L53 42 M32 32 L18 51 M13 15 L50 13 M18 51 L53 42\" fill=\"none\" stroke=\"#8fa0b3\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"32\" r=\"9\" fill=\"#2f8f9b\"/><circle cx=\"13\" cy=\"15\" r=\"6.6\" fill=\"#d8553f\"/><circle cx=\"50\" cy=\"13\" r=\"6.6\" fill=\"#f0b93a\"/><circle cx=\"53\" cy=\"42\" r=\"6.6\" fill=\"#7a5bb0\"/><circle cx=\"18\" cy=\"51\" r=\"6.6\" fill=\"#3b9b6f\"/><circle cx=\"32\" cy=\"32\" r=\"2.4\" fill=\"#ffffff\"/><circle cx=\"13\" cy=\"15\" r=\"2.4\" fill=\"#ffffff\"/><circle cx=\"50\" cy=\"13\" r=\"2.4\" fill=\"#ffffff\"/><circle cx=\"53\" cy=\"42\" r=\"2.4\" fill=\"#ffffff\"/><circle cx=\"18\" cy=\"51\" r=\"2.4\" fill=\"#ffffff\"/></svg>"
       }
     },
     {
@@ -876,7 +904,7 @@
       "label": "OWL and SHACL",
       "name": "OWL and SHACL",
       "portrait": {
-        "emoji": "🦉"
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#243247\"/><path d=\"M13 8 L7 13 L13 18 M20 8 L26 13 L20 18\" fill=\"none\" stroke=\"#8fd0d6\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"7\" y=\"24\" width=\"12\" height=\"2.6\" rx=\"1.3\" fill=\"#f0b93a\"/><rect x=\"21\" y=\"24\" width=\"5\" height=\"2.6\" rx=\"1.3\" fill=\"#f08a7a\"/><rect x=\"28\" y=\"24\" width=\"16\" height=\"2.6\" rx=\"1.3\" fill=\"#8fd0d6\"/><rect x=\"12\" y=\"31\" width=\"10\" height=\"2.6\" rx=\"1.3\" fill=\"#c3a6ee\"/><rect x=\"24\" y=\"31\" width=\"18\" height=\"2.6\" rx=\"1.3\" fill=\"#9fd8a8\"/><rect x=\"12\" y=\"38\" width=\"14\" height=\"2.6\" rx=\"1.3\" fill=\"#c3a6ee\"/><rect x=\"28\" y=\"38\" width=\"11\" height=\"2.6\" rx=\"1.3\" fill=\"#9fd8a8\"/><rect x=\"12\" y=\"45\" width=\"8\" height=\"2.6\" rx=\"1.3\" fill=\"#c3a6ee\"/><rect x=\"22\" y=\"45\" width=\"15\" height=\"2.6\" rx=\"1.3\" fill=\"#8fd0d6\"/><rect x=\"39\" y=\"45\" width=\"2.6\" height=\"2.6\" rx=\"1.3\" fill=\"#ffffff\"/><rect x=\"7\" y=\"53\" width=\"10\" height=\"2.6\" rx=\"1.3\" fill=\"#f0b93a\"/><rect x=\"19\" y=\"53\" width=\"5\" height=\"2.6\" rx=\"1.3\" fill=\"#f08a7a\"/><rect x=\"26\" y=\"53\" width=\"8\" height=\"2.6\" rx=\"1.3\" fill=\"#8fd0d6\"/><path d=\"M50 37 L60 40.5 V48 Q60 55.5 50 60 Q40 55.5 40 48 V40.5 Z\" fill=\"#3b9b6f\"/><path d=\"M45.3 48.5 L48.8 52 L55 44.6\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"2.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
       }
     },
     {
@@ -884,7 +912,7 @@
       "label": "LinkML",
       "name": "LinkML",
       "portrait": {
-        "emoji": "🧬"
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#e8eef5\"/><rect x=\"8\" y=\"5\" width=\"48\" height=\"54\" rx=\"3\" fill=\"#ffffff\"/><rect x=\"8\" y=\"5\" width=\"48\" height=\"8\" rx=\"3\" fill=\"#2f8f9b\"/><rect x=\"8\" y=\"10\" width=\"48\" height=\"3\" fill=\"#2f8f9b\"/><rect x=\"12\" y=\"7.7\" width=\"16\" height=\"2.6\" rx=\"1.3\" fill=\"#ffffff\"/><rect x=\"13\" y=\"18\" width=\"15\" height=\"2.6\" rx=\"1.3\" fill=\"#7a5bb0\"/><rect x=\"30\" y=\"18\" width=\"3\" height=\"2.6\" rx=\"1.3\" fill=\"#c3cedb\"/><path d=\"M15 23 V52 M15 28 H19 M15 40 H19 M24 31 V35 H27 M24 43 V47 H27 M15 52 H19\" fill=\"none\" stroke=\"#c3cedb\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"21\" y=\"26.7\" width=\"11\" height=\"2.6\" rx=\"1.3\" fill=\"#3b6fb6\"/><rect x=\"34\" y=\"26.7\" width=\"12\" height=\"2.6\" rx=\"1.3\" fill=\"#3b9b6f\"/><rect x=\"29\" y=\"33.7\" width=\"8\" height=\"2.6\" rx=\"1.3\" fill=\"#3b6fb6\"/><rect x=\"39\" y=\"33.7\" width=\"10\" height=\"2.6\" rx=\"1.3\" fill=\"#f0b93a\"/><rect x=\"21\" y=\"38.7\" width=\"13\" height=\"2.6\" rx=\"1.3\" fill=\"#3b6fb6\"/><rect x=\"36\" y=\"38.7\" width=\"8\" height=\"2.6\" rx=\"1.3\" fill=\"#3b9b6f\"/><rect x=\"29\" y=\"45.7\" width=\"6\" height=\"2.6\" rx=\"1.3\" fill=\"#3b6fb6\"/><rect x=\"37\" y=\"45.7\" width=\"13\" height=\"2.6\" rx=\"1.3\" fill=\"#f0b93a\"/><rect x=\"21\" y=\"50.7\" width=\"9\" height=\"2.6\" rx=\"1.3\" fill=\"#3b6fb6\"/><rect x=\"32\" y=\"50.7\" width=\"14\" height=\"2.6\" rx=\"1.3\" fill=\"#3b9b6f\"/></svg>"
       }
     },
     {
@@ -892,7 +920,7 @@
       "label": "Ontology editor",
       "name": "Ontology editor",
       "portrait": {
-        "emoji": "🗂️"
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#efe8f7\"/><rect x=\"4\" y=\"7\" width=\"56\" height=\"10.5\" rx=\"2\" fill=\"#ffffff\"/><rect x=\"6.5\" y=\"9.6\" width=\"13\" height=\"5.3\" rx=\"2.6\" fill=\"#d8553f\"/><rect x=\"23\" y=\"11.4\" width=\"11\" height=\"1.8\" rx=\"0.9\" fill=\"#3c4a60\"/><path d=\"M34 9.8 L38 12.3 L34 14.8 Z\" fill=\"#3c4a60\"/><rect x=\"41\" y=\"9.6\" width=\"16\" height=\"5.3\" rx=\"2.6\" fill=\"#2f8f9b\"/><rect x=\"4\" y=\"20\" width=\"56\" height=\"10.5\" rx=\"2\" fill=\"#ffffff\"/><rect x=\"6.5\" y=\"22.6\" width=\"13\" height=\"5.3\" rx=\"2.6\" fill=\"#d8553f\"/><rect x=\"23\" y=\"24.4\" width=\"11\" height=\"1.8\" rx=\"0.9\" fill=\"#3c4a60\"/><path d=\"M34 22.8 L38 25.3 L34 27.8 Z\" fill=\"#3c4a60\"/><rect x=\"41\" y=\"22.6\" width=\"12\" height=\"5.3\" rx=\"2.6\" fill=\"#f0b93a\"/><rect x=\"4\" y=\"33\" width=\"56\" height=\"10.5\" rx=\"2\" fill=\"#ffffff\"/><rect x=\"6.5\" y=\"35.6\" width=\"13\" height=\"5.3\" rx=\"2.6\" fill=\"#d8553f\"/><rect x=\"23\" y=\"37.4\" width=\"11\" height=\"1.8\" rx=\"0.9\" fill=\"#3c4a60\"/><path d=\"M34 35.8 L38 38.3 L34 40.8 Z\" fill=\"#3c4a60\"/><rect x=\"41\" y=\"35.6\" width=\"16\" height=\"5.3\" rx=\"2.6\" fill=\"#2f8f9b\"/><rect x=\"4\" y=\"46\" width=\"56\" height=\"10.5\" rx=\"2\" fill=\"#ffffff\"/><rect x=\"6.5\" y=\"48.6\" width=\"13\" height=\"5.3\" rx=\"2.6\" fill=\"#d8553f\"/><rect x=\"23\" y=\"50.4\" width=\"11\" height=\"1.8\" rx=\"0.9\" fill=\"#3c4a60\"/><path d=\"M34 48.8 L38 51.3 L34 53.8 Z\" fill=\"#3c4a60\"/><rect x=\"41\" y=\"48.6\" width=\"9\" height=\"5.3\" rx=\"2.6\" fill=\"#3b9b6f\"/><path d=\"M41 57 L43 50 L55.5 37.5 L60.5 42.5 L48 55 Z\" fill=\"#f0b93a\"/><path d=\"M55.5 37.5 L58 35 Q60 33.6 62 35.4 Q64 37.6 62.8 40 L60.5 42.5 Z\" fill=\"#d8553f\"/><path d=\"M41 57 L43 50 L48 55 Z\" fill=\"#fbf6ea\"/><path d=\"M41 57 L41.9 53.9 L44.1 56.1 Z\" fill=\"#2b3a4d\"/></svg>"
       }
     },
     {
@@ -900,7 +928,7 @@
       "label": "Concept editor",
       "name": "Concept editor",
       "portrait": {
-        "emoji": "🧩"
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#fdf1d8\"/><path d=\"M30 22 H38 V43 H36 M14 32 V43 H20\" fill=\"none\" stroke=\"#3c4a60\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"4\" y=\"6\" width=\"27\" height=\"26\" rx=\"2\" fill=\"#ffffff\"/><rect x=\"4\" y=\"6\" width=\"27\" height=\"7\" rx=\"2\" fill=\"#2f8f9b\"/><rect x=\"4\" y=\"10\" width=\"27\" height=\"3\" fill=\"#2f8f9b\"/><rect x=\"7\" y=\"8.4\" width=\"12.2\" height=\"2.2\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"7\" y=\"15.6\" width=\"9.1\" height=\"2.6\" rx=\"1.2\" fill=\"#3b6fb6\"/><rect x=\"18.5\" y=\"15.6\" width=\"9.1\" height=\"2.6\" rx=\"1.2\" fill=\"#c3cedb\"/><rect x=\"7\" y=\"21.6\" width=\"9.1\" height=\"2.6\" rx=\"1.2\" fill=\"#3b6fb6\"/><rect x=\"18.5\" y=\"21.6\" width=\"9.1\" height=\"2.6\" rx=\"1.2\" fill=\"#c3cedb\"/><rect x=\"7\" y=\"27.6\" width=\"9.1\" height=\"2.6\" rx=\"1.2\" fill=\"#3b6fb6\"/><rect x=\"18.5\" y=\"27.6\" width=\"9.1\" height=\"2.6\" rx=\"1.2\" fill=\"#c3cedb\"/><rect x=\"20\" y=\"35\" width=\"28\" height=\"26\" rx=\"2\" fill=\"#ffffff\"/><rect x=\"20\" y=\"35\" width=\"28\" height=\"7\" rx=\"2\" fill=\"#d8553f\"/><rect x=\"20\" y=\"39\" width=\"28\" height=\"3\" fill=\"#d8553f\"/><rect x=\"23\" y=\"37.4\" width=\"12.6\" height=\"2.2\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"23\" y=\"44.6\" width=\"5.6\" height=\"2.6\" rx=\"1.2\" fill=\"#3b6fb6\"/><rect x=\"31\" y=\"44.6\" width=\"5.6\" height=\"2.6\" rx=\"1.2\" fill=\"#c3cedb\"/><rect x=\"39\" y=\"44.6\" width=\"5.6\" height=\"2.6\" rx=\"1.2\" fill=\"#c3cedb\"/><rect x=\"23\" y=\"50.6\" width=\"5.6\" height=\"2.6\" rx=\"1.2\" fill=\"#3b6fb6\"/><rect x=\"31\" y=\"50.6\" width=\"5.6\" height=\"2.6\" rx=\"1.2\" fill=\"#c3cedb\"/><rect x=\"39\" y=\"50.6\" width=\"5.6\" height=\"2.6\" rx=\"1.2\" fill=\"#c3cedb\"/><rect x=\"23\" y=\"56.6\" width=\"5.6\" height=\"2.6\" rx=\"1.2\" fill=\"#3b6fb6\"/><rect x=\"31\" y=\"56.6\" width=\"5.6\" height=\"2.6\" rx=\"1.2\" fill=\"#c3cedb\"/><rect x=\"39\" y=\"56.6\" width=\"5.6\" height=\"2.6\" rx=\"1.2\" fill=\"#c3cedb\"/><rect x=\"37\" y=\"11\" width=\"23\" height=\"20\" rx=\"2\" fill=\"#ffffff\"/><rect x=\"37\" y=\"11\" width=\"23\" height=\"7\" rx=\"2\" fill=\"#7a5bb0\"/><rect x=\"37\" y=\"15\" width=\"23\" height=\"3\" fill=\"#7a5bb0\"/><rect x=\"40\" y=\"13.4\" width=\"10.3\" height=\"2.2\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"40\" y=\"20.6\" width=\"7.1\" height=\"2.6\" rx=\"1.2\" fill=\"#3b6fb6\"/><rect x=\"49.5\" y=\"20.6\" width=\"7.1\" height=\"2.6\" rx=\"1.2\" fill=\"#c3cedb\"/><rect x=\"40\" y=\"26.6\" width=\"7.1\" height=\"2.6\" rx=\"1.2\" fill=\"#3b6fb6\"/><rect x=\"49.5\" y=\"26.6\" width=\"7.1\" height=\"2.6\" rx=\"1.2\" fill=\"#c3cedb\"/></svg>"
       }
     },
     {
@@ -908,7 +936,7 @@
       "label": "Postgres database",
       "name": "Postgres database",
       "portrait": {
-        "emoji": "🐘"
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><path d=\"M6 16 V46 A15 6 0 0 0 36 46 V16 Z\" fill=\"#3b6fb6\"/><ellipse cx=\"21\" cy=\"16\" rx=\"15\" ry=\"6\" fill=\"#7fa8de\"/><path d=\"M6 26 A15 6 0 0 0 36 26 M6 36 A15 6 0 0 0 36 36\" fill=\"none\" stroke=\"#a9c6ea\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"27\" y=\"28\" width=\"33\" height=\"29\" rx=\"2\" fill=\"#ffffff\"/><rect x=\"27\" y=\"28\" width=\"33\" height=\"7\" rx=\"2\" fill=\"#2b3a4d\"/><rect x=\"27\" y=\"32\" width=\"33\" height=\"3\" fill=\"#2b3a4d\"/><path d=\"M27 42.3 H60 M27 49.6 H60 M38 35 V57 M49 35 V57\" fill=\"none\" stroke=\"#c3cedb\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"29.5\" y=\"37.6\" width=\"6\" height=\"2.4\" rx=\"1.2\" fill=\"#2f8f9b\"/><rect x=\"40.5\" y=\"37.6\" width=\"6\" height=\"2.4\" rx=\"1.2\" fill=\"#c3cedb\"/><rect x=\"51.5\" y=\"37.6\" width=\"5\" height=\"2.4\" rx=\"1.2\" fill=\"#c3cedb\"/><rect x=\"29.5\" y=\"45\" width=\"6\" height=\"2.4\" rx=\"1.2\" fill=\"#2f8f9b\"/><rect x=\"40.5\" y=\"45\" width=\"5\" height=\"2.4\" rx=\"1.2\" fill=\"#c3cedb\"/><rect x=\"51.5\" y=\"45\" width=\"6\" height=\"2.4\" rx=\"1.2\" fill=\"#3b9b6f\"/><rect x=\"29.5\" y=\"52.2\" width=\"6\" height=\"2.4\" rx=\"1.2\" fill=\"#2f8f9b\"/><rect x=\"40.5\" y=\"52.2\" width=\"6\" height=\"2.4\" rx=\"1.2\" fill=\"#c3cedb\"/><rect x=\"51.5\" y=\"52.2\" width=\"4\" height=\"2.4\" rx=\"1.2\" fill=\"#3b9b6f\"/></svg>"
       }
     },
     {
@@ -916,7 +944,7 @@
       "label": "Rulebook editor",
       "name": "Rulebook editor",
       "portrait": {
-        "emoji": "📒"
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f4e6dc\"/><rect x=\"9\" y=\"6\" width=\"46\" height=\"53\" rx=\"4\" fill=\"#b3472f\"/><rect x=\"15\" y=\"6\" width=\"40\" height=\"53\" rx=\"4\" fill=\"#d8553f\"/><rect x=\"21\" y=\"12\" width=\"29\" height=\"41\" rx=\"1.5\" fill=\"#fbf6ea\"/><circle cx=\"12\" cy=\"14\" r=\"2\" fill=\"#fbf6ea\"/><circle cx=\"12\" cy=\"24\" r=\"2\" fill=\"#fbf6ea\"/><circle cx=\"12\" cy=\"34\" r=\"2\" fill=\"#fbf6ea\"/><circle cx=\"12\" cy=\"44\" r=\"2\" fill=\"#fbf6ea\"/><circle cx=\"12\" cy=\"52\" r=\"2\" fill=\"#fbf6ea\"/><rect x=\"24.5\" y=\"16\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"#2f8f9b\"/><path d=\"M26 19.2 L27.3 20.5 L29.2 17.8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"33\" y=\"16.6\" width=\"13\" height=\"1.9\" rx=\"1\" fill=\"#3c4a60\"/><rect x=\"33\" y=\"19.7\" width=\"9\" height=\"1.9\" rx=\"1\" fill=\"#c3cedb\"/><rect x=\"24.5\" y=\"25\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"#2f8f9b\"/><path d=\"M26 28.2 L27.3 29.5 L29.2 26.8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"33\" y=\"25.6\" width=\"10\" height=\"1.9\" rx=\"1\" fill=\"#3c4a60\"/><rect x=\"33\" y=\"28.7\" width=\"13\" height=\"1.9\" rx=\"1\" fill=\"#c3cedb\"/><rect x=\"24.5\" y=\"34\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"#2f8f9b\"/><path d=\"M26 37.2 L27.3 38.5 L29.2 35.8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"33\" y=\"34.6\" width=\"13\" height=\"1.9\" rx=\"1\" fill=\"#3c4a60\"/><rect x=\"33\" y=\"37.7\" width=\"7\" height=\"1.9\" rx=\"1\" fill=\"#c3cedb\"/><rect x=\"24.5\" y=\"43\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"#2f8f9b\"/><path d=\"M26 46.2 L27.3 47.5 L29.2 44.8\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"33\" y=\"43.6\" width=\"11\" height=\"1.9\" rx=\"1\" fill=\"#3c4a60\"/><rect x=\"33\" y=\"46.7\" width=\"10\" height=\"1.9\" rx=\"1\" fill=\"#c3cedb\"/></svg>"
       }
     },
     {
@@ -924,7 +952,7 @@
       "label": "Excel",
       "name": "Excel",
       "portrait": {
-        "emoji": "📊"
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dcefe2\"/><rect x=\"4\" y=\"7\" width=\"56\" height=\"50\" rx=\"3\" fill=\"#ffffff\"/><rect x=\"4\" y=\"7\" width=\"56\" height=\"8\" rx=\"3\" fill=\"#3b9b6f\"/><rect x=\"4\" y=\"12\" width=\"56\" height=\"3\" fill=\"#3b9b6f\"/><rect x=\"13\" y=\"9.2\" width=\"42\" height=\"3.6\" rx=\"1\" fill=\"#ffffff\"/><path d=\"M7 9.6 Q9 8.6 8.6 11 T7 13\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"4\" y=\"15\" width=\"56\" height=\"6\" fill=\"#cfe3d6\"/><rect x=\"4\" y=\"15\" width=\"8\" height=\"42\" fill=\"#cfe3d6\"/><path d=\"M12 15 V57 M28 15 V57 M44 15 V57 M4 21 H60 M4 30 H60 M4 39 H60 M4 48 H60\" fill=\"none\" stroke=\"#a9c8b5\" stroke-width=\"1.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"15\" y=\"24.2\" width=\"9\" height=\"2.6\" rx=\"1.2\" fill=\"#3c4a60\"/><rect x=\"31\" y=\"24.2\" width=\"7\" height=\"2.6\" rx=\"1.2\" fill=\"#c3cedb\"/><rect x=\"15\" y=\"33.2\" width=\"7\" height=\"2.6\" rx=\"1.2\" fill=\"#3c4a60\"/><rect x=\"31\" y=\"33.2\" width=\"9\" height=\"2.6\" rx=\"1.2\" fill=\"#c3cedb\"/><rect x=\"47\" y=\"24.2\" width=\"6\" height=\"2.6\" rx=\"1.2\" fill=\"#c3cedb\"/><rect x=\"47\" y=\"33.2\" width=\"9\" height=\"2.6\" rx=\"1.2\" fill=\"#c3cedb\"/><rect x=\"15\" y=\"42.2\" width=\"10\" height=\"2.6\" rx=\"1.2\" fill=\"#3c4a60\"/><rect x=\"31\" y=\"42.2\" width=\"6\" height=\"2.6\" rx=\"1.2\" fill=\"#c3cedb\"/><rect x=\"47\" y=\"51.2\" width=\"8\" height=\"2.6\" rx=\"1.2\" fill=\"#c3cedb\"/><rect x=\"15\" y=\"51.2\" width=\"6\" height=\"2.6\" rx=\"1.2\" fill=\"#3c4a60\"/><rect x=\"44\" y=\"39\" width=\"16\" height=\"9\" fill=\"#e6f5ec\" stroke=\"#3b9b6f\" stroke-width=\"2\"/><rect x=\"47\" y=\"42.2\" width=\"10\" height=\"2.6\" rx=\"1.2\" fill=\"#3b9b6f\"/><rect x=\"58.2\" y=\"46.2\" width=\"3.6\" height=\"3.6\" fill=\"#3b9b6f\"/></svg>"
       }
     },
     {
@@ -932,7 +960,15 @@
       "label": "Docs",
       "name": "Docs",
       "portrait": {
-        "emoji": "📖"
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#e6eef0\"/><path d=\"M32 15 Q20 8 5 12 V52 Q20 48 32 55 Q44 48 59 52 V12 Q44 8 32 15 Z\" fill=\"#2f8f9b\"/><path d=\"M32 17 Q21 10.5 8 14 V48.5 Q21 45.5 32 51.5 Z\" fill=\"#ffffff\"/><path d=\"M32 17 Q43 10.5 56 14 V48.5 Q43 45.5 32 51.5 Z\" fill=\"#f1f5f8\"/><path d=\"M13 21 Q20 19.4 27 22.4 M13 27 Q20 25.4 27 28.4 M13 33 Q20 31.4 27 34.4 M13 39 Q17 38 21 39 M37 28.4 Q44 25.4 51 27 M37 34.4 Q44 31.4 51 33 M37 40.4 Q41 38.6 45 38.6\" fill=\"none\" stroke=\"#8fa0b3\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"37\" y=\"18.5\" width=\"10\" height=\"4.4\" rx=\"1.5\" fill=\"#d8553f\" transform=\"rotate(-8 42 20)\"/><path d=\"M47 11 h6 v12 l-3 -3 l-3 3 Z\" fill=\"#f0b93a\"/></svg>"
+      }
+    },
+    {
+      "id": "Handbook",
+      "label": "Handbook",
+      "name": "Handbook",
+      "portrait": {
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#e4e9f6\"/><path d=\"M12 10 Q12 5 17 5 H52 V52 H17 Q12 52 12 57 Z\" fill=\"#3b6fb6\"/><path d=\"M12 57 Q12 52 17 52 H52 V60 H16 Q12 60 12 57 Z\" fill=\"#274f87\"/><path d=\"M16 57 Q16 54.5 18.5 54.5 H52 V58 H18.5 Q16 58 16 57 Z\" fill=\"#fbf6ea\"/><rect x=\"12\" y=\"8\" width=\"5\" height=\"46\" rx=\"2\" fill=\"#274f87\"/><rect x=\"23\" y=\"13\" width=\"23\" height=\"17\" rx=\"2\" fill=\"#fbf6ea\"/><rect x=\"26.5\" y=\"17\" width=\"16\" height=\"2.6\" rx=\"1.3\" fill=\"#3c4a60\"/><rect x=\"26.5\" y=\"22.8\" width=\"11\" height=\"2.6\" rx=\"1.3\" fill=\"#3c4a60\"/><path d=\"M40 52 h7 v11 l-3.5 -3.4 l-3.5 3.4 Z\" fill=\"#d8553f\"/><path d=\"M24 38 H45 M24 43.5 H38\" fill=\"none\" stroke=\"#8fb0de\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
       }
     },
     {
@@ -940,7 +976,7 @@
       "label": "Discuss",
       "name": "Discuss",
       "portrait": {
-        "emoji": "💬"
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#fbe9dc\"/><rect x=\"5\" y=\"8\" width=\"39\" height=\"26\" rx=\"8\" fill=\"#2f8f9b\"/><path d=\"M13 32 L11 43 L23 33 Z\" fill=\"#2f8f9b\"/><rect x=\"12\" y=\"15.5\" width=\"25\" height=\"2.8\" rx=\"1.4\" fill=\"#ffffff\"/><rect x=\"12\" y=\"22.5\" width=\"17\" height=\"2.8\" rx=\"1.4\" fill=\"#ffffff\"/><rect x=\"23\" y=\"31\" width=\"37\" height=\"22\" rx=\"8\" fill=\"#f0b93a\"/><path d=\"M50 51 L53 61 L40 52 Z\" fill=\"#f0b93a\"/><circle cx=\"33\" cy=\"42\" r=\"2.6\" fill=\"#2b3a4d\"/><circle cx=\"41.5\" cy=\"42\" r=\"2.6\" fill=\"#2b3a4d\"/><circle cx=\"50\" cy=\"42\" r=\"2.6\" fill=\"#2b3a4d\"/></svg>"
       }
     },
     {
@@ -948,7 +984,7 @@
       "label": "Town Hall",
       "name": "Town Hall",
       "portrait": {
-        "emoji": "🏛️"
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dbe9f6\"/><rect x=\"0\" y=\"54\" width=\"64\" height=\"10\" fill=\"#a9cf95\"/><rect x=\"4\" y=\"52\" width=\"56\" height=\"4\" fill=\"#a79f8c\"/><rect x=\"8\" y=\"49\" width=\"48\" height=\"4\" fill=\"#bdb5a2\"/><rect x=\"10\" y=\"27\" width=\"44\" height=\"22\" fill=\"#e6dfcf\"/><rect x=\"12\" y=\"28\" width=\"5\" height=\"21\" fill=\"#ffffff\"/><rect x=\"11\" y=\"27\" width=\"7\" height=\"2\" fill=\"#bdb5a2\"/><rect x=\"11\" y=\"47\" width=\"7\" height=\"2\" fill=\"#bdb5a2\"/><rect x=\"21\" y=\"28\" width=\"5\" height=\"21\" fill=\"#ffffff\"/><rect x=\"20\" y=\"27\" width=\"7\" height=\"2\" fill=\"#bdb5a2\"/><rect x=\"20\" y=\"47\" width=\"7\" height=\"2\" fill=\"#bdb5a2\"/><rect x=\"38\" y=\"28\" width=\"5\" height=\"21\" fill=\"#ffffff\"/><rect x=\"37\" y=\"27\" width=\"7\" height=\"2\" fill=\"#bdb5a2\"/><rect x=\"37\" y=\"47\" width=\"7\" height=\"2\" fill=\"#bdb5a2\"/><rect x=\"47\" y=\"28\" width=\"5\" height=\"21\" fill=\"#ffffff\"/><rect x=\"46\" y=\"27\" width=\"7\" height=\"2\" fill=\"#bdb5a2\"/><rect x=\"46\" y=\"47\" width=\"7\" height=\"2\" fill=\"#bdb5a2\"/><rect x=\"29\" y=\"35\" width=\"6\" height=\"14\" rx=\"1\" fill=\"#8a5a3b\"/><path d=\"M6 27 L32 13 L58 27 Z\" fill=\"#bdb5a2\"/><path d=\"M14 25.4 L32 16 L50 25.4 Z\" fill=\"#e6dfcf\"/><circle cx=\"32\" cy=\"22\" r=\"2.6\" fill=\"#2f8f9b\"/><path d=\"M32 13V3\" fill=\"none\" stroke=\"#2b3a4d\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 3 L42 5.8 L32 8.6 Z\" fill=\"#3b6fb6\"/></svg>"
       }
     },
     {
@@ -1028,7 +1064,7 @@
       "label": "HermiT validator",
       "name": "HermiT validator",
       "portrait": {
-        "emoji": "🧭"
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#e3ecf6\"/><path d=\"M32 4 L56.5 18 V46 L32 60 L7.5 46 V18 Z\" fill=\"#3b6fb6\"/><path d=\"M32 10 L51.3 21 V43 L32 54 L12.7 43 V21 Z\" fill=\"#ffffff\"/><path d=\"M21.5 32.5 L29 40 L43.5 24\" fill=\"none\" stroke=\"#3b9b6f\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
       }
     },
     {
@@ -1096,11 +1132,59 @@
       }
     },
     {
+      "id": "Railways",
+      "label": "Railways",
+      "name": "Railways",
+      "portrait": {
+        "emoji": "🛤️"
+      }
+    },
+    {
+      "id": "RailEngine",
+      "label": "Engine on a train",
+      "name": "Engine on a train",
+      "portrait": {
+        "emoji": "🚂"
+      }
+    },
+    {
+      "id": "RailBridge",
+      "label": "Railway bridge",
+      "name": "Railway bridge",
+      "portrait": {
+        "emoji": "🌉"
+      }
+    },
+    {
+      "id": "RailSignal",
+      "label": "Signal",
+      "name": "Signal",
+      "portrait": {
+        "emoji": "🚦"
+      }
+    },
+    {
+      "id": "OnBoard",
+      "label": "Who is on board",
+      "name": "Who is on board",
+      "portrait": {
+        "emoji": "🧒"
+      }
+    },
+    {
+      "id": "World",
+      "label": "World",
+      "name": "World",
+      "portrait": {
+        "emoji": "🌍"
+      }
+    },
+    {
       "id": "Pizzeria",
       "label": "Pizzeria",
       "name": "Pizzeria",
       "portrait": {
-        "emoji": "🍕"
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#f6e3cf\"/><circle cx=\"32\" cy=\"33\" r=\"26\" fill=\"#d99a4e\"/><circle cx=\"32\" cy=\"33\" r=\"22\" fill=\"#d8553f\"/><circle cx=\"32\" cy=\"33\" r=\"20.4\" fill=\"#f7d977\"/><circle cx=\"23\" cy=\"24\" r=\"4\" fill=\"#b83a2a\"/><circle cx=\"22\" cy=\"23\" r=\"1\" fill=\"#d8705f\"/><circle cx=\"39\" cy=\"21\" r=\"4\" fill=\"#b83a2a\"/><circle cx=\"38\" cy=\"20\" r=\"1\" fill=\"#d8705f\"/><circle cx=\"44\" cy=\"36\" r=\"4\" fill=\"#b83a2a\"/><circle cx=\"43\" cy=\"35\" r=\"1\" fill=\"#d8705f\"/><circle cx=\"29\" cy=\"44\" r=\"4\" fill=\"#b83a2a\"/><circle cx=\"28\" cy=\"43\" r=\"1\" fill=\"#d8705f\"/><circle cx=\"18\" cy=\"37\" r=\"4\" fill=\"#b83a2a\"/><circle cx=\"17\" cy=\"36\" r=\"1\" fill=\"#d8705f\"/><ellipse cx=\"31\" cy=\"16.5\" rx=\"3.6\" ry=\"1.9\" fill=\"#3b9b6f\" transform=\"rotate(20 31 16.5)\"/><ellipse cx=\"33\" cy=\"31\" rx=\"3.6\" ry=\"1.9\" fill=\"#3b9b6f\" transform=\"rotate(-35 33 31)\"/><ellipse cx=\"38\" cy=\"45\" rx=\"3.6\" ry=\"1.9\" fill=\"#3b9b6f\" transform=\"rotate(15 38 45)\"/><ellipse cx=\"24\" cy=\"32\" rx=\"3.6\" ry=\"1.9\" fill=\"#3b9b6f\" transform=\"rotate(70 24 32)\"/><circle cx=\"46\" cy=\"27\" r=\"1.9\" fill=\"#2b3a4d\"/><circle cx=\"46\" cy=\"27\" r=\"0.8\" fill=\"#f7d977\"/><circle cx=\"36\" cy=\"38\" r=\"1.9\" fill=\"#2b3a4d\"/><circle cx=\"36\" cy=\"38\" r=\"0.8\" fill=\"#f7d977\"/><circle cx=\"21\" cy=\"45\" r=\"1.9\" fill=\"#2b3a4d\"/><circle cx=\"21\" cy=\"45\" r=\"0.8\" fill=\"#f7d977\"/><path d=\"M32 33 L32 7 M32 33 L56 43\" fill=\"none\" stroke=\"#fbf6ea\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
       }
     },
     {
@@ -1244,7 +1328,7 @@
       "label": "Class tree",
       "name": "Class tree",
       "portrait": {
-        "emoji": "🌳"
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#fbf6ea\"/><path d=\"M32 17 V24 M12 31 V24 H52 V31 M32 24 V31 M12 41 V46 M6.5 51 V46 H19 V51 M52 41 V51\" fill=\"none\" stroke=\"#3c4a60\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"21\" y=\"7\" width=\"22\" height=\"11\" rx=\"3\" fill=\"#7a5bb0\"/><rect x=\"4\" y=\"30\" width=\"16\" height=\"11\" rx=\"3\" fill=\"#2f8f9b\"/><rect x=\"24\" y=\"30\" width=\"16\" height=\"11\" rx=\"3\" fill=\"#2f8f9b\"/><rect x=\"44\" y=\"30\" width=\"16\" height=\"11\" rx=\"3\" fill=\"#2f8f9b\"/><rect x=\"1.5\" y=\"50\" width=\"10\" height=\"8\" rx=\"2\" fill=\"#f0b93a\"/><rect x=\"14\" y=\"50\" width=\"10\" height=\"8\" rx=\"2\" fill=\"#f0b93a\"/><rect x=\"47\" y=\"50\" width=\"10\" height=\"8\" rx=\"2\" fill=\"#f0b93a\"/><rect x=\"25.5\" y=\"11.3\" width=\"13\" height=\"2.4\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"8\" y=\"34.3\" width=\"8\" height=\"2.4\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"28\" y=\"34.3\" width=\"8\" height=\"2.4\" rx=\"1\" fill=\"#ffffff\"/><rect x=\"48\" y=\"34.3\" width=\"8\" height=\"2.4\" rx=\"1\" fill=\"#ffffff\"/></svg>"
       }
     },
     {
@@ -1252,7 +1336,7 @@
       "label": "Orders",
       "name": "Orders",
       "portrait": {
-        "emoji": "🧾"
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#e8eef5\"/><rect x=\"0\" y=\"8\" width=\"64\" height=\"4\" fill=\"#3c4a60\"/><rect x=\"3\" y=\"10\" width=\"17\" height=\"36\" fill=\"#ffffff\"/><path d=\"M3 46 L4.7 48.6 L6.4 46 L8.1 48.6 L9.8 46 L11.5 48.6 L13.2 46 L14.9 48.6 L16.6 46 L18.3 48.6 L20 46 Z\" fill=\"#ffffff\"/><rect x=\"8\" y=\"6.5\" width=\"7\" height=\"5\" rx=\"1.5\" fill=\"#d8553f\"/><circle cx=\"11.5\" cy=\"24\" r=\"6\" fill=\"#d99a4e\"/><circle cx=\"11.5\" cy=\"24\" r=\"4.4\" fill=\"#f0b93a\"/><circle cx=\"10\" cy=\"23\" r=\"1.3\" fill=\"#d8553f\"/><circle cx=\"13\" cy=\"25.4\" r=\"1.3\" fill=\"#d8553f\"/><rect x=\"6\" y=\"33\" width=\"11\" height=\"2\" rx=\"1\" fill=\"#c3cedb\"/><rect x=\"6\" y=\"37\" width=\"7\" height=\"2\" rx=\"1\" fill=\"#c3cedb\"/><rect x=\"23.5\" y=\"10\" width=\"17\" height=\"36\" fill=\"#ffffff\"/><path d=\"M23.5 46 L25.2 48.6 L26.9 46 L28.6 48.6 L30.3 46 L32 48.6 L33.7 46 L35.4 48.6 L37.1 46 L38.8 48.6 L40.5 46 Z\" fill=\"#ffffff\"/><rect x=\"28.5\" y=\"6.5\" width=\"7\" height=\"5\" rx=\"1.5\" fill=\"#f0b93a\"/><circle cx=\"32\" cy=\"24\" r=\"6\" fill=\"#d99a4e\"/><circle cx=\"32\" cy=\"24\" r=\"4.4\" fill=\"#f0b93a\"/><circle cx=\"30.5\" cy=\"23\" r=\"1.3\" fill=\"#d8553f\"/><circle cx=\"33.5\" cy=\"25.4\" r=\"1.3\" fill=\"#d8553f\"/><rect x=\"26.5\" y=\"33\" width=\"11\" height=\"2\" rx=\"1\" fill=\"#c3cedb\"/><rect x=\"26.5\" y=\"37\" width=\"7\" height=\"2\" rx=\"1\" fill=\"#c3cedb\"/><rect x=\"44\" y=\"10\" width=\"17\" height=\"36\" fill=\"#ffffff\"/><path d=\"M44 46 L45.7 48.6 L47.4 46 L49.1 48.6 L50.8 46 L52.5 48.6 L54.2 46 L55.9 48.6 L57.6 46 L59.3 48.6 L61 46 Z\" fill=\"#ffffff\"/><rect x=\"49\" y=\"6.5\" width=\"7\" height=\"5\" rx=\"1.5\" fill=\"#3b9b6f\"/><circle cx=\"52.5\" cy=\"24\" r=\"6\" fill=\"#d99a4e\"/><circle cx=\"52.5\" cy=\"24\" r=\"4.4\" fill=\"#f0b93a\"/><circle cx=\"51\" cy=\"23\" r=\"1.3\" fill=\"#d8553f\"/><circle cx=\"54\" cy=\"25.4\" r=\"1.3\" fill=\"#d8553f\"/><rect x=\"47\" y=\"33\" width=\"11\" height=\"2\" rx=\"1\" fill=\"#c3cedb\"/><rect x=\"47\" y=\"37\" width=\"7\" height=\"2\" rx=\"1\" fill=\"#c3cedb\"/><rect x=\"3\" y=\"53\" width=\"58\" height=\"5\" rx=\"2.5\" fill=\"#c3cedb\"/><rect x=\"3\" y=\"53\" width=\"37\" height=\"5\" rx=\"2.5\" fill=\"#3b9b6f\"/><circle cx=\"40\" cy=\"55.5\" r=\"4.4\" fill=\"#ffffff\"/><circle cx=\"40\" cy=\"55.5\" r=\"4.4\" fill=\"none\" stroke=\"#3b9b6f\" stroke-width=\"2\"/></svg>"
       }
     },
     {
@@ -1276,7 +1360,7 @@
       "label": "Help desk",
       "name": "Help desk",
       "portrait": {
-        "emoji": "🎧"
+        "svg": "<svg viewBox=\"0 0 64 64\"><rect x=\"0\" y=\"0\" width=\"64\" height=\"64\" fill=\"#dff0ee\"/><path d=\"M13 36 V30 A19 19 0 0 1 51 30 V36\" fill=\"none\" stroke=\"#2b3a4d\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"7\" y=\"32\" width=\"11\" height=\"17\" rx=\"4\" fill=\"#2f8f9b\"/><rect x=\"46\" y=\"32\" width=\"11\" height=\"17\" rx=\"4\" fill=\"#2f8f9b\"/><path d=\"M51 48 Q50 57 38 57\" fill=\"none\" stroke=\"#2b3a4d\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"31\" y=\"54\" width=\"9\" height=\"6\" rx=\"3\" fill=\"#d8553f\"/><rect x=\"22\" y=\"26\" width=\"20\" height=\"14\" rx=\"4\" fill=\"#ffffff\"/><path d=\"M28 39 L27 45 L34 39 Z\" fill=\"#ffffff\"/><circle cx=\"27.5\" cy=\"33\" r=\"1.7\" fill=\"#3c4a60\"/><circle cx=\"32\" cy=\"33\" r=\"1.7\" fill=\"#3c4a60\"/><circle cx=\"36.5\" cy=\"33\" r=\"1.7\" fill=\"#3c4a60\"/></svg>"
       }
     },
     {
@@ -1293,6 +1377,38 @@
       "name": "Hackathon support",
       "portrait": {
         "emoji": "🎫"
+      }
+    },
+    {
+      "id": "PicturesOfAWorld",
+      "label": "Pictures of a world",
+      "name": "Pictures of a world",
+      "portrait": {
+        "emoji": "🖼️"
+      }
+    },
+    {
+      "id": "GraphAndBoards",
+      "label": "Graph and boards",
+      "name": "Graph and boards",
+      "portrait": {
+        "emoji": "🕸️"
+      }
+    },
+    {
+      "id": "TextAndTables",
+      "label": "The model as text and tables",
+      "name": "The model as text and tables",
+      "portrait": {
+        "emoji": "🧾"
+      }
+    },
+    {
+      "id": "ChecksAndWords",
+      "label": "Checks and words",
+      "name": "Checks and words",
+      "portrait": {
+        "emoji": "✅"
       }
     }
   ],
@@ -2709,6 +2825,11 @@
     ],
     [
       "WaitingRoom",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/garages#owns"
+    ],
+    [
+      "WaitingRoom",
       "binds",
       "customer=Customer"
     ],
@@ -3298,6 +3419,91 @@
       "minutesPast=minutesPastServe"
     ],
     [
+      "Pass",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#leastMinutes"
+    ],
+    [
+      "Pass",
+      "binds",
+      "least=leastMinutes"
+    ],
+    [
+      "Tables",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Tables",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Table"
+    ],
+    [
+      "Tables",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Restaurant"
+    ],
+    [
+      "Tables",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasTable"
+    ],
+    [
+      "Tables",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#seatedAt"
+    ],
+    [
+      "Tables",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#serveWithinMinutes"
+    ],
+    [
+      "Tables",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#foodDueAt"
+    ],
+    [
+      "Tables",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#isServedAt"
+    ],
+    [
+      "Tables",
+      "binds",
+      "table=Table"
+    ],
+    [
+      "Tables",
+      "binds",
+      "restaurant=Restaurant"
+    ],
+    [
+      "Tables",
+      "binds",
+      "hasTable=hasTable"
+    ],
+    [
+      "Tables",
+      "binds",
+      "seatedAt=seatedAt"
+    ],
+    [
+      "Tables",
+      "binds",
+      "serveWithin=serveWithinMinutes"
+    ],
+    [
+      "Tables",
+      "binds",
+      "foodDueAt=foodDueAt"
+    ],
+    [
+      "Tables",
+      "binds",
+      "servedAt=isServedAt"
+    ],
+    [
       "Pantry",
       "isA",
       "Widget"
@@ -3400,6 +3606,11 @@
     [
       "Kitchen",
       "implements",
+      "Tables"
+    ],
+    [
+      "Kitchen",
+      "implements",
       "Pantry"
     ],
     [
@@ -3436,6 +3647,11 @@
       "DinnerService",
       "uses",
       "Pass"
+    ],
+    [
+      "DinnerService",
+      "uses",
+      "Tables"
     ],
     [
       "DinnerService",
@@ -3766,6 +3982,16 @@
       "Midway",
       "supportsTerm",
       "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Fairground"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasAttraction"
+    ],
+    [
+      "Midway",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#hasCustomer"
     ],
     [
       "Midway",
@@ -4559,6 +4785,11 @@
     ],
     [
       "Graph",
+      "inGroup",
+      "GraphAndBoards"
+    ],
+    [
+      "Graph",
       "shows",
       "Town"
     ],
@@ -4611,6 +4842,11 @@
       "OwlAndShacl",
       "hasDescription",
       "The world as the Turtle an ontologist opens, with the SHACL checks beside it."
+    ],
+    [
+      "OwlAndShacl",
+      "inGroup",
+      "TextAndTables"
     ],
     [
       "OwlAndShacl",
@@ -4669,6 +4905,11 @@
     ],
     [
       "LinkML",
+      "inGroup",
+      "TextAndTables"
+    ],
+    [
+      "LinkML",
       "shows",
       "Town"
     ],
@@ -4721,6 +4962,11 @@
       "OntologyEditor",
       "hasDescription",
       "The ontology as tables: things, properties, statements, axioms and rules."
+    ],
+    [
+      "OntologyEditor",
+      "inGroup",
+      "TextAndTables"
     ],
     [
       "OntologyEditor",
@@ -4779,6 +5025,11 @@
     ],
     [
       "ConceptEditor",
+      "inGroup",
+      "TextAndTables"
+    ],
+    [
+      "ConceptEditor",
       "shows",
       "Town"
     ],
@@ -4831,6 +5082,11 @@
       "PostgresTables",
       "hasDescription",
       "The world as the tables the platform writes from its rulebook: a fact is a row, a rule a column."
+    ],
+    [
+      "PostgresTables",
+      "inGroup",
+      "TextAndTables"
     ],
     [
       "PostgresTables",
@@ -4889,6 +5145,11 @@
     ],
     [
       "RulebookEditor",
+      "inGroup",
+      "TextAndTables"
+    ],
+    [
+      "RulebookEditor",
       "shows",
       "Town"
     ],
@@ -4941,6 +5202,11 @@
       "Excel",
       "hasDescription",
       "The world's tables as a workbook: every rule a live formula."
+    ],
+    [
+      "Excel",
+      "inGroup",
+      "TextAndTables"
     ],
     [
       "Excel",
@@ -4999,6 +5265,11 @@
     ],
     [
       "Docs",
+      "inGroup",
+      "ChecksAndWords"
+    ],
+    [
+      "Docs",
       "shows",
       "Town"
     ],
@@ -5049,6 +5320,11 @@
     ],
     [
       "Discuss",
+      "inGroup",
+      "ChecksAndWords"
+    ],
+    [
+      "Discuss",
       "shows",
       "Town"
     ],
@@ -5083,6 +5359,11 @@
       "The world as a street: who lives where, who goes to school, who plays with whom."
     ],
     [
+      "Street",
+      "inGroup",
+      "PicturesOfAWorld"
+    ],
+    [
       "Board",
       "reads",
       "facts"
@@ -5096,6 +5377,11 @@
       "Board",
       "hasDescription",
       "Any world as lanes, one for each class, with the links between them."
+    ],
+    [
+      "Board",
+      "inGroup",
+      "GraphAndBoards"
     ],
     [
       "HostedApp",
@@ -5113,6 +5399,11 @@
       "A visualizer hosted on another site, connected to the world through the stop's bridge."
     ],
     [
+      "HostedApp",
+      "inGroup",
+      "PicturesOfAWorld"
+    ],
+    [
       "Garage",
       "reads",
       "facts"
@@ -5126,6 +5417,11 @@
       "Garage",
       "hasDescription",
       "A repair shop: the bays, the cars parked in them and who waits by which."
+    ],
+    [
+      "Garage",
+      "inGroup",
+      "PicturesOfAWorld"
     ],
     [
       "Workflow",
@@ -5143,6 +5439,11 @@
       "A process: its steps in order, the skills they need and what is ready."
     ],
     [
+      "Workflow",
+      "inGroup",
+      "PicturesOfAWorld"
+    ],
+    [
       "Fair",
       "reads",
       "facts"
@@ -5156,6 +5457,11 @@
       "Fair",
       "hasDescription",
       "A fair: the rides, the stalls, who queues and who watches."
+    ],
+    [
+      "Fair",
+      "inGroup",
+      "PicturesOfAWorld"
     ],
     [
       "Railway",
@@ -5173,6 +5479,11 @@
       "A railway: stations, the track between them and where a train can get."
     ],
     [
+      "Railway",
+      "inGroup",
+      "PicturesOfAWorld"
+    ],
+    [
       "Kitchen",
       "reads",
       "facts"
@@ -5186,6 +5497,11 @@
       "Kitchen",
       "hasDescription",
       "A kitchen: the stove, the pass, the pantry and the delivery door."
+    ],
+    [
+      "Kitchen",
+      "inGroup",
+      "PicturesOfAWorld"
     ],
     [
       "Deliveries",
@@ -5238,6 +5554,11 @@
       "The deliveries of a world as a small state machine on its clock (on its way, due soon, past due, arrived, left), with its moves edited on the picture."
     ],
     [
+      "Deliveries",
+      "inGroup",
+      "PicturesOfAWorld"
+    ],
+    [
       "Manager",
       "isA",
       "Visualizer"
@@ -5284,6 +5605,11 @@
     ],
     [
       "Manager",
+      "implements",
+      "Tables"
+    ],
+    [
+      "Manager",
       "reads",
       "facts"
     ],
@@ -5295,7 +5621,12 @@
     [
       "Manager",
       "hasDescription",
-      "A restaurant manager's desk: the same tickets and deliveries as a list, with a button to call a late supplier."
+      "A restaurant manager's desk: the same tickets and deliveries as a list, with a button to call a late supplier, and the restaurant's tables: add one, name it, seat it, take it away, and say which table a ticket is for."
+    ],
+    [
+      "Manager",
+      "inGroup",
+      "PicturesOfAWorld"
     ],
     [
       "FamilyTree",
@@ -5313,6 +5644,11 @@
       "A family tree: generations, couples and their children."
     ],
     [
+      "FamilyTree",
+      "inGroup",
+      "PicturesOfAWorld"
+    ],
+    [
       "FamilyMap",
       "reads",
       "facts"
@@ -5326,6 +5662,11 @@
       "FamilyMap",
       "hasDescription",
       "A family map: who lives where, in the city, the country and by the lake, and who is driving to visit whom."
+    ],
+    [
+      "FamilyMap",
+      "inGroup",
+      "PicturesOfAWorld"
     ],
     [
       "TownHall",
@@ -5466,6 +5807,11 @@
       "Ballot",
       "requiresTerm",
       "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#votesFor"
+    ],
+    [
+      "Ballot",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/towns#Person"
     ],
     [
       "Ballot",
@@ -5926,6 +6272,11 @@
       "TownHall",
       "hasDescription",
       "A town hall: the council chamber, an election's results board, the town's notices, and the square with its wards and businesses."
+    ],
+    [
+      "TownHall",
+      "inGroup",
+      "PicturesOfAWorld"
     ],
     [
       "Pets",
@@ -6418,6 +6769,11 @@
       "The world from one thing's point of view, walked from thing to thing: every line says who vouches for it (stated, HermiT agrees, the engines agree)."
     ],
     [
+      "Validator",
+      "inGroup",
+      "ChecksAndWords"
+    ],
+    [
       "PointOfView",
       "isA",
       "Widget"
@@ -6541,6 +6897,11 @@
       "Pizzeria",
       "hasDescription",
       "A pizzeria: each pizza from above with its toppings and its crust, the topping classes as a tree, and what the world works out of them."
+    ],
+    [
+      "Pizzeria",
+      "inGroup",
+      "PicturesOfAWorld"
     ],
     [
       "Pizza",
@@ -7544,6 +7905,11 @@
     ],
     [
       "ClassTree",
+      "inGroup",
+      "GraphAndBoards"
+    ],
+    [
+      "ClassTree",
       "shows",
       "Pizza"
     ],
@@ -7651,6 +8017,11 @@
       "HelpDesk",
       "hasDescription",
       "Run a hackathon help desk. A request reaches mentors through their skills. Pick a call, pass it back or mark it resolved."
+    ],
+    [
+      "HelpDesk",
+      "inGroup",
+      "PicturesOfAWorld"
     ],
     [
       "MentorQueue",
@@ -7830,6 +8201,11 @@
     [
       "OrderStages",
       "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#Pizza"
+    ],
+    [
+      "OrderStages",
+      "supportsTerm",
       "https://effortlessapi.github.io/effortless-open-worlds/ns/pizza#deliveredAt"
     ],
     [
@@ -7958,6 +8334,436 @@
       "Pizza"
     ],
     [
+      "Railways",
+      "isA",
+      "WorldType"
+    ],
+    [
+      "Railways",
+      "opensIn",
+      "Railway"
+    ],
+    [
+      "Railways",
+      "startsWith",
+      "Graph"
+    ],
+    [
+      "Railways",
+      "startsWith",
+      "OntologyEditor"
+    ],
+    [
+      "Railways",
+      "offersNext",
+      "Docs"
+    ],
+    [
+      "Railways",
+      "offersNext",
+      "Discuss"
+    ],
+    [
+      "Railway",
+      "shows",
+      "Railways"
+    ],
+    [
+      "Graph",
+      "shows",
+      "Railways"
+    ],
+    [
+      "OntologyEditor",
+      "shows",
+      "Railways"
+    ],
+    [
+      "Board",
+      "shows",
+      "Railways"
+    ],
+    [
+      "OwlAndShacl",
+      "shows",
+      "Railways"
+    ],
+    [
+      "LinkML",
+      "shows",
+      "Railways"
+    ],
+    [
+      "ConceptEditor",
+      "shows",
+      "Railways"
+    ],
+    [
+      "PostgresTables",
+      "shows",
+      "Railways"
+    ],
+    [
+      "RulebookEditor",
+      "shows",
+      "Railways"
+    ],
+    [
+      "Excel",
+      "shows",
+      "Railways"
+    ],
+    [
+      "Docs",
+      "shows",
+      "Railways"
+    ],
+    [
+      "Discuss",
+      "shows",
+      "Railways"
+    ],
+    [
+      "Validator",
+      "shows",
+      "Railways"
+    ],
+    [
+      "ClassTree",
+      "shows",
+      "Railways"
+    ],
+    [
+      "TypeScript",
+      "computes",
+      "Railways"
+    ],
+    [
+      "Postgres",
+      "computes",
+      "Railways"
+    ],
+    [
+      "OWL",
+      "computes",
+      "Railways"
+    ],
+    [
+      "RailJourneys",
+      "isStoryOf",
+      "Railways"
+    ],
+    [
+      "PointsOfView",
+      "isStoryOf",
+      "Railways"
+    ],
+    [
+      "RailEngine",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Railway",
+      "implements",
+      "RailEngine"
+    ],
+    [
+      "RailEngine",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#Engine"
+    ],
+    [
+      "RailEngine",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#isPulledBy"
+    ],
+    [
+      "RailEngine",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#isPushedBy"
+    ],
+    [
+      "RailEngine",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#weighsTons"
+    ],
+    [
+      "RailEngine",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#isPainted"
+    ],
+    [
+      "RailEngine",
+      "binds",
+      "engine=Engine"
+    ],
+    [
+      "RailEngine",
+      "binds",
+      "pulledBy=isPulledBy"
+    ],
+    [
+      "RailEngine",
+      "binds",
+      "pushedBy=isPushedBy"
+    ],
+    [
+      "RailEngine",
+      "binds",
+      "weighs=weighsTons"
+    ],
+    [
+      "RailEngine",
+      "binds",
+      "paint=isPainted"
+    ],
+    [
+      "RailJourneys",
+      "uses",
+      "RailEngine"
+    ],
+    [
+      "RailBridge",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Railway",
+      "implements",
+      "RailBridge"
+    ],
+    [
+      "RailBridge",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#Bridge"
+    ],
+    [
+      "RailBridge",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#carriesTrackTo"
+    ],
+    [
+      "RailBridge",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#goesOver"
+    ],
+    [
+      "RailBridge",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#crackInches"
+    ],
+    [
+      "RailBridge",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#takesEnginesUpTo"
+    ],
+    [
+      "RailBridge",
+      "binds",
+      "bridge=Bridge"
+    ],
+    [
+      "RailBridge",
+      "binds",
+      "carries=carriesTrackTo"
+    ],
+    [
+      "RailBridge",
+      "binds",
+      "over=goesOver"
+    ],
+    [
+      "RailBridge",
+      "binds",
+      "crack=crackInches"
+    ],
+    [
+      "RailBridge",
+      "binds",
+      "takes=takesEnginesUpTo"
+    ],
+    [
+      "RailJourneys",
+      "uses",
+      "RailBridge"
+    ],
+    [
+      "RailSignal",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Railway",
+      "implements",
+      "RailSignal"
+    ],
+    [
+      "RailSignal",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#Barred"
+    ],
+    [
+      "RailSignal",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#ClearToGo"
+    ],
+    [
+      "RailSignal",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#OnHold"
+    ],
+    [
+      "RailSignal",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#isOnHold"
+    ],
+    [
+      "RailSignal",
+      "binds",
+      "barred=Barred"
+    ],
+    [
+      "RailSignal",
+      "binds",
+      "clear=ClearToGo"
+    ],
+    [
+      "RailSignal",
+      "binds",
+      "onHold=OnHold"
+    ],
+    [
+      "RailSignal",
+      "binds",
+      "hold=isOnHold"
+    ],
+    [
+      "RailJourneys",
+      "uses",
+      "RailSignal"
+    ],
+    [
+      "OnBoard",
+      "isA",
+      "Widget"
+    ],
+    [
+      "Railway",
+      "implements",
+      "OnBoard"
+    ],
+    [
+      "OnBoard",
+      "requiresTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#isDrivenBy"
+    ],
+    [
+      "OnBoard",
+      "supportsTerm",
+      "https://effortlessapi.github.io/effortless-open-worlds/ns/railways#carriesChildren"
+    ],
+    [
+      "OnBoard",
+      "binds",
+      "drivenBy=isDrivenBy"
+    ],
+    [
+      "OnBoard",
+      "binds",
+      "children=carriesChildren"
+    ],
+    [
+      "RailJourneys",
+      "uses",
+      "OnBoard"
+    ],
+    [
+      "ControlRoom",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "ControlRoom",
+      "hasPage",
+      "/control-room/"
+    ],
+    [
+      "ControlRoom",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "ControlRoom",
+      "shows",
+      "Railways"
+    ],
+    [
+      "ControlRoom",
+      "implements",
+      "RailStation"
+    ],
+    [
+      "ControlRoom",
+      "implements",
+      "RailTrack"
+    ],
+    [
+      "ControlRoom",
+      "implements",
+      "Reach"
+    ],
+    [
+      "ControlRoom",
+      "implements",
+      "RailTrain"
+    ],
+    [
+      "ControlRoom",
+      "implements",
+      "Signalling"
+    ],
+    [
+      "ControlRoom",
+      "implements",
+      "RailEngine"
+    ],
+    [
+      "ControlRoom",
+      "implements",
+      "RailBridge"
+    ],
+    [
+      "ControlRoom",
+      "implements",
+      "RailSignal"
+    ],
+    [
+      "ControlRoom",
+      "implements",
+      "OnBoard"
+    ],
+    [
+      "ControlRoom",
+      "reads",
+      "facts"
+    ],
+    [
+      "ControlRoom",
+      "writes",
+      "facts"
+    ],
+    [
+      "ControlRoom",
+      "hasDescription",
+      "A railway's trains as a departure board: the next one out at the top, how long it has, whether it may go and what is in its way, with a lever that holds it and its bridge to change."
+    ],
+    [
+      "ControlRoom",
+      "inGroup",
+      "PicturesOfAWorld"
+    ],
+    [
       "Orders",
       "reads",
       "facts"
@@ -7971,6 +8777,11 @@
       "Orders",
       "hasDescription",
       "The orders of a pizzeria as a board: a lane for each stage the world works out (preparing, baking, in a box once it is baked, delivered), every pizza a card in the lane of its stage, moved to any other by a drag or its menu."
+    ],
+    [
+      "Orders",
+      "inGroup",
+      "PicturesOfAWorld"
     ],
     [
       "Orders",
@@ -8006,6 +8817,206 @@
       "PizzaLessons",
       "uses",
       "OrderStages"
+    ],
+    [
+      "World",
+      "isA",
+      "WorldType"
+    ],
+    [
+      "World",
+      "opensIn",
+      "Graph"
+    ],
+    [
+      "World",
+      "startsWith",
+      "OntologyEditor"
+    ],
+    [
+      "World",
+      "offersNext",
+      "Docs"
+    ],
+    [
+      "World",
+      "offersNext",
+      "Discuss"
+    ],
+    [
+      "Graph",
+      "shows",
+      "World"
+    ],
+    [
+      "OntologyEditor",
+      "shows",
+      "World"
+    ],
+    [
+      "Board",
+      "shows",
+      "World"
+    ],
+    [
+      "ClassTree",
+      "shows",
+      "World"
+    ],
+    [
+      "Validator",
+      "shows",
+      "World"
+    ],
+    [
+      "OwlAndShacl",
+      "shows",
+      "World"
+    ],
+    [
+      "LinkML",
+      "shows",
+      "World"
+    ],
+    [
+      "ConceptEditor",
+      "shows",
+      "World"
+    ],
+    [
+      "PostgresTables",
+      "shows",
+      "World"
+    ],
+    [
+      "RulebookEditor",
+      "shows",
+      "World"
+    ],
+    [
+      "Excel",
+      "shows",
+      "World"
+    ],
+    [
+      "Docs",
+      "shows",
+      "World"
+    ],
+    [
+      "Handbook",
+      "isA",
+      "Visualizer"
+    ],
+    [
+      "Handbook",
+      "hasPage",
+      "/handbook/"
+    ],
+    [
+      "Handbook",
+      "hosting",
+      "in-page"
+    ],
+    [
+      "Handbook",
+      "reads",
+      "tables"
+    ],
+    [
+      "Handbook",
+      "writes",
+      "nothing"
+    ],
+    [
+      "Handbook",
+      "hasDescription",
+      "The world's rules in sentences, as they stand, with what each word means here and whom each rule holds of now."
+    ],
+    [
+      "Handbook",
+      "inGroup",
+      "ChecksAndWords"
+    ],
+    [
+      "Handbook",
+      "shows",
+      "Town"
+    ],
+    [
+      "Handbook",
+      "shows",
+      "Garages"
+    ],
+    [
+      "Handbook",
+      "shows",
+      "Administration"
+    ],
+    [
+      "Handbook",
+      "shows",
+      "Process"
+    ],
+    [
+      "Handbook",
+      "shows",
+      "Pizza"
+    ],
+    [
+      "Handbook",
+      "shows",
+      "Railways"
+    ],
+    [
+      "Handbook",
+      "shows",
+      "World"
+    ],
+    [
+      "Discuss",
+      "shows",
+      "World"
+    ],
+    [
+      "TypeScript",
+      "computes",
+      "World"
+    ],
+    [
+      "Postgres",
+      "computes",
+      "World"
+    ],
+    [
+      "OWL",
+      "computes",
+      "World"
+    ],
+    [
+      "PointsOfView",
+      "isStoryOf",
+      "World"
+    ],
+    [
+      "PicturesOfAWorld",
+      "isA",
+      "ViewGroup"
+    ],
+    [
+      "GraphAndBoards",
+      "isA",
+      "ViewGroup"
+    ],
+    [
+      "TextAndTables",
+      "isA",
+      "ViewGroup"
+    ],
+    [
+      "ChecksAndWords",
+      "isA",
+      "ViewGroup"
     ]
   ],
   "rules": {
@@ -8039,7 +9050,8 @@
     "wearsStop": true,
     "startsWith": true,
     "offersNext": true,
-    "showsGraphBeside": true
+    "showsGraphBeside": true,
+    "inGroup": true
   },
   "settings": {
     "BigSchoolMinSize": 3,
@@ -8069,6 +9081,7 @@
         "reads",
         "writes",
         "hasDescription",
+        "inGroup",
         "wearsStop",
         "showsGraphBeside",
         "rule:inverse",

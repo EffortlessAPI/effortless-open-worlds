@@ -584,6 +584,8 @@ function applyLate() {
   const warnIds = Object.keys(plan.warns ?? {}).filter((id) => !lateIds.includes(id));
   const litWarn = new Set(warnIds.flatMap((id) => [id, ...plan.warns[id].dishes, ...plan.warns[id].cooks, ...plan.warns[id].ingredients]));
   for (const [id, t] of things) t.g.classList.toggle('warned', litWarn.has(id) && !warnIds.includes(id) && !t.g.classList.contains('at-risk'));
+  // (a dish the world says is at risk with no delivery near its time, because the least it can still take is more than the minutes left, is yellow too)
+  for (const d of plan.dishes) if (d.warned && !things.get(d.id)?.g.classList.contains('at-risk')) things.get(d.id)?.g.classList.add('warned');
   for (const id of warnIds) things.get(id)?.g.classList.add('is-warned');
   for (const id of lateIds) things.get(id)?.g.classList.remove('is-warned');
   for (const id of [...things.keys()].filter((k) => !warnIds.includes(k))) things.get(id)?.g.classList.remove('is-warned');
@@ -596,7 +598,9 @@ function applyLate() {
     const left = t.g.querySelector('.ticket-left');
     if (left) {
       const mins = d.minutesPast == null ? null : -d.minutesPast;
-      left.textContent = d.served ? words('kitchen-served') : mins == null ? '' : mins >= 0 ? words('kitchen-left', { minutes: mins }) : words('kitchen-over', { minutes: -mins });
+      // (beside the minutes left, the least it can still take: its cooking and the wait for a delivery, the world's own number, where the world works one out)
+      left.textContent = d.served ? words('kitchen-served') : mins == null ? '' : mins < 0 ? words('kitchen-over', { minutes: -mins })
+        : d.least == null ? words('kitchen-left', { minutes: mins }) : words('kitchen-left-needs', { minutes: mins, least: d.least });
       left.classList.toggle('over', !!d.pastServe && !d.served);
       t.g.classList.toggle('served', !!d.served);
     }
@@ -866,7 +870,7 @@ function carriedList() {
     + plan.carriedKinds.map((k) => `<div class="carried-kind" data-kind="${esc(k.property)}"><span>${esc(k.words)}</span><b>${k.count}</b></div>`).join('') : '';
   aside.hidden = !plan.carried.length && !plan.carriedKinds.length;
   // (over the kitchen's own wall at the right end of the pass, never over the yard: the vans' signs and the clock stand there)
-  aside.style.top = `${((CEIL + 16) / L.H) * 100}%`; aside.style.right = `${((L.W - L.door.x) / L.W) * 100 + 1}%`;
+  aside.style.top = `max(44px, ${((CEIL + 16) / L.H) * 100}%)`; aside.style.right = `${((L.W - L.door.x) / L.W) * 100 + 1}%`;
 }
 
 // ------------------------------------------------------------------------------------------------ the world, looked at every couple of seconds
@@ -878,8 +882,8 @@ async function look() {
   const p = kitchenPlan(view, BINDINGS);
   clockRead = { clock: view.clock ?? null, at: Date.now() };
   // (what the world says about time moves with the clock: it is painted on every look and is no reason to draw the kitchen again)
-  const timeless = { ...p, clock: null, suppliers: p.suppliers.map((x) => ({ ...x, secondsLate: null, minutesLate: null })), dishes: p.dishes.map((d) => ({ ...d, secondsPast: null, minutesPast: null })) };
-  const key = JSON.stringify([timeless, view.links, view.isA, view.values.filter((v) => !(p.suppliers.length && [p.terms.secondsLate, p.terms.minutesLate, p.terms.secondsPast, p.terms.minutesPast].includes(v.property))), view.texts?.['kitchen-title']]);
+  const timeless = { ...p, clock: null, suppliers: p.suppliers.map((x) => ({ ...x, secondsLate: null, minutesLate: null })), dishes: p.dishes.map((d) => ({ ...d, secondsPast: null, minutesPast: null, least: null, servedBy: null })) };
+  const key = JSON.stringify([timeless, view.links, view.isA, view.values.filter((v) => !v.derived && !(p.suppliers.length && [p.terms.secondsLate, p.terms.minutesLate, p.terms.secondsPast, p.terms.minutesPast].includes(v.property))), view.texts?.['kitchen-title']]);
   Card.lookAgain();
   Facts.render();
   if (key === seen) { plan = p; paintSigns(); paintClock(); applyLate(); return pencils(svg, { label: (id) => labelOf(id), open: openCard }); }

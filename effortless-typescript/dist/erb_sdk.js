@@ -1446,6 +1446,97 @@ export function computeStreetFeatures(tc) {
 export function loadStreetFeaturesRows(file) {
     return loadRows(file, { fields: streetFeaturesFieldTypes });
 }
+const viewTermsFieldTypes = {
+    view_term_id: "string",
+    label: "string",
+    description: "string",
+    name: "*string",
+};
+/** Computes the Name calculated field.
+ *  Order 1. The term's name.
+ *  Formula: ={{Label}} */
+export function calcViewTermsName(tc) {
+    return toStringPtr(vStrPlain(tc.label));
+}
+/** Computes every calculated field of the row in dependency order. */
+export function computeViewTerms(tc) {
+    // Level 1
+    calcGuard(tc, viewTermsFieldTypes, "name", () => { tc.name = calcViewTermsName(tc); });
+    return tc;
+}
+/** Reads ViewTerms rows from a JSON array file. */
+export function loadViewTermsRows(file) {
+    return loadRows(file, { fields: viewTermsFieldTypes });
+}
+const picturesFieldTypes = {
+    picture_id: "string",
+    label: "string",
+    kind: "string",
+    keywords: "string",
+    portrait: "string",
+    sort_order: "int",
+    name: "*string",
+};
+/** Computes the Name calculated field.
+ *  Order 1. The picture's name.
+ *  Formula: ={{Label}} */
+export function calcPicturesName(tc) {
+    return toStringPtr(vStrPlain(tc.label));
+}
+/** Computes every calculated field of the row in dependency order. */
+export function computePictures(tc) {
+    // Level 1
+    calcGuard(tc, picturesFieldTypes, "name", () => { tc.name = calcPicturesName(tc); });
+    return tc;
+}
+/** Reads Pictures rows from a JSON array file. */
+export function loadPicturesRows(file) {
+    return loadRows(file, { fields: picturesFieldTypes });
+}
+const pictureUsesFieldTypes = {
+    picture_use_id: "string",
+    uses: "int",
+    last_used_at: "string",
+    name: "*string",
+};
+/** Computes the Name calculated field.
+ *  Order 1. The picture, by its id.
+ *  Formula: ={{PictureUseId}} */
+export function calcPictureUsesName(tc) {
+    return toStringPtr(vStrPlain(tc.picture_use_id));
+}
+/** Computes every calculated field of the row in dependency order. */
+export function computePictureUses(tc) {
+    // Level 1
+    calcGuard(tc, pictureUsesFieldTypes, "name", () => { tc.name = calcPictureUsesName(tc); });
+    return tc;
+}
+/** Reads PictureUses rows from a JSON array file. */
+export function loadPictureUsesRows(file) {
+    return loadRows(file, { fields: pictureUsesFieldTypes });
+}
+const viewUsesFieldTypes = {
+    view_use_id: "string",
+    uses: "int",
+    last_used_at: "string",
+    name: "*string",
+};
+/** Computes the Name calculated field.
+ *  Order 1. The view, by its id.
+ *  Formula: ={{ViewUseId}} */
+export function calcViewUsesName(tc) {
+    return toStringPtr(vStrPlain(tc.view_use_id));
+}
+/** Computes every calculated field of the row in dependency order. */
+export function computeViewUses(tc) {
+    // Level 1
+    calcGuard(tc, viewUsesFieldTypes, "name", () => { tc.name = calcViewUsesName(tc); });
+    return tc;
+}
+/** Reads ViewUses rows from a JSON array file. */
+export function loadViewUsesRows(file) {
+    return loadRows(file, { fields: viewUsesFieldTypes });
+}
 const worldTemplatesFieldTypes = {
     world_template_id: "string",
     label: "string",
@@ -1974,7 +2065,7 @@ export function loadWorldsRows(file) {
     return loadRows(file, { fields: worldsFieldTypes });
 }
 /** Bounds the runner's passes over the dataset. */
-export const calculatedFieldCount = 97;
+export const calculatedFieldCount = 101;
 /** Every table, in rulebook order. */
 export const erbTables = [
     { name: "__meta__", file: "__meta__", rulebookRows: 22, fields: __meta__FieldTypes,
@@ -2357,7 +2448,7 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "PageTexts", file: "page_texts", rulebookRows: 743, fields: pageTextsFieldTypes,
+    { name: "PageTexts", file: "page_texts", rulebookRows: 768, fields: pageTextsFieldTypes,
         columns: { page_text_id: "PageTextId", text: "Text", name: "Name" },
         stored: ["page_text_id", "text"],
         compute: (row) => computePageTexts(row),
@@ -2366,7 +2457,7 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "WorldTexts", file: "world_texts", rulebookRows: 1064, fields: worldTextsFieldTypes,
+    { name: "WorldTexts", file: "world_texts", rulebookRows: 1283, fields: worldTextsFieldTypes,
         columns: { world_text_id: "WorldTextId", text: "Text", name: "Name" },
         stored: ["world_text_id", "text"],
         compute: (row) => computeWorldTexts(row),
@@ -2420,7 +2511,43 @@ export const erbTables = [
         ],
         lookups: [],
         aggregations: [] },
-    { name: "WorldTemplates", file: "world_templates", rulebookRows: 19, fields: worldTemplatesFieldTypes,
+    { name: "ViewTerms", file: "view_terms", rulebookRows: 352, fields: viewTermsFieldTypes,
+        columns: { view_term_id: "ViewTermId", label: "Label", description: "Description", name: "Name" },
+        stored: ["view_term_id", "label", "description"],
+        compute: (row) => computeViewTerms(row),
+        calcs: [
+            { field: "name", deps: ["label"], run: (tc) => calcGuard(tc, viewTermsFieldTypes, "name", () => { tc.name = calcViewTermsName(tc); }) },
+        ],
+        lookups: [],
+        aggregations: [] },
+    { name: "Pictures", file: "pictures", rulebookRows: 807, fields: picturesFieldTypes,
+        columns: { picture_id: "PictureId", label: "Label", kind: "Kind", keywords: "Keywords", portrait: "Portrait", sort_order: "SortOrder", name: "Name" },
+        stored: ["picture_id", "label", "kind", "keywords", "portrait", "sort_order"],
+        compute: (row) => computePictures(row),
+        calcs: [
+            { field: "name", deps: ["label"], run: (tc) => calcGuard(tc, picturesFieldTypes, "name", () => { tc.name = calcPicturesName(tc); }) },
+        ],
+        lookups: [],
+        aggregations: [] },
+    { name: "PictureUses", file: "picture_uses", rulebookRows: 0, fields: pictureUsesFieldTypes,
+        columns: { picture_use_id: "PictureUseId", uses: "Uses", last_used_at: "LastUsedAt", name: "Name" },
+        stored: ["picture_use_id", "uses", "last_used_at"],
+        compute: (row) => computePictureUses(row),
+        calcs: [
+            { field: "name", deps: ["picture_use_id"], run: (tc) => calcGuard(tc, pictureUsesFieldTypes, "name", () => { tc.name = calcPictureUsesName(tc); }) },
+        ],
+        lookups: [],
+        aggregations: [] },
+    { name: "ViewUses", file: "view_uses", rulebookRows: 0, fields: viewUsesFieldTypes,
+        columns: { view_use_id: "ViewUseId", uses: "Uses", last_used_at: "LastUsedAt", name: "Name" },
+        stored: ["view_use_id", "uses", "last_used_at"],
+        compute: (row) => computeViewUses(row),
+        calcs: [
+            { field: "name", deps: ["view_use_id"], run: (tc) => calcGuard(tc, viewUsesFieldTypes, "name", () => { tc.name = calcViewUsesName(tc); }) },
+        ],
+        lookups: [],
+        aggregations: [] },
+    { name: "WorldTemplates", file: "world_templates", rulebookRows: 23, fields: worldTemplatesFieldTypes,
         columns: { world_template_id: "WorldTemplateId", label: "Label", description: "Description", file: "File", is_default: "IsDefault", is_random: "IsRandom", sort_order: "SortOrder", world_type: "WorldType", name: "Name" },
         stored: ["world_template_id", "label", "description", "file", "is_default", "is_random", "sort_order", "world_type"],
         compute: (row) => computeWorldTemplates(row),

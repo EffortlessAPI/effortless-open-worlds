@@ -47,7 +47,7 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 | Clock Instant | A defined attribute. | _The world's own clock: the time it showed when it was last set (stopped, run, sped up, wound back or on). NOW() in a derived value is the world's now, never the time outside it._ |
 | Clock Set At | A defined attribute. | _The time outside the world when the clock was last set: while it runs, the world's now is ClockInstant and as many seconds more as have passed outside since then, times ClockSpeed (the tables' Reasoning.WorldNow)._ |
 | Clock is Running | A defined attribute. | _Whether the world's clock runs. Stopped, the world's time stands still at ClockInstant, and every value worked out from NOW() with it._ |
-| Clock Speed | A defined attribute. | _How many of the world's seconds pass in each second outside it while the clock runs (1: as fast as outside; 10: ten times as fast)._ |
+| Clock Speed | A defined attribute. | _How many of the world's seconds pass in each second outside it while the clock runs (1: as fast as outside; 10: ten times as fast; below 0, the world's time runs backwards)._ |
 | Name | The same as its label. | _Order 1. Display name of the graph._ |
 | Count of Stated Facts | The total in effect unit across the statements related to the graph. | _Order 5. Facts that are switched on and in effect._ |
 | Count of Conclusions | The total conclusion unit across the statements related to the graph. | _Order 18. Facts that hold only because an enabled rule concluded them._ |
@@ -537,6 +537,37 @@ _Example data is not shown: the formula simulator failed to run: timed out. No v
 
 | Term | Description | Narrative Comment |
 |------|-------------|-------------------|
+| **View Term** | The kinds of thing and kinds of fact the platform's views can draw, each with its name and what it is in plain words. Which view draws which is the catalog's (the widgets' requiresTerm and supportsTerm); what a term needs is read from its own definition. | — |
+| Label | A defined attribute. | _Its name as a page lists it: the label its definition has where the platform ships it (a type of world's taxonomy, or a built-in world)._ |
+| Description | A defined attribute. | _What it is, in a sentence or two for somebody who is filling a view: the list under every view, the popup that picks terms, and the conversation read it._ |
+| Name | The same as its label. | _Order 1. The term's name._ |
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **Picture** | The platform's library of pictures: what somebody or something in a world can be given to wear. Each has a name, the group it is filed under, the words a search finds it by and the description it is drawn from. One that is picked becomes a portrait of that world (a Portraits row), so a world goes out with the pictures it uses and no others; the library itself is no part of any world. | — |
+| Label | A defined attribute. | _Its name as the chooser lists it and as a search finds it. No two pictures have the same._ |
+| Kind | A defined attribute. | _The group the chooser files it under and filters by: People, Jobs, Moods, Buildings, Places, Vehicles, Objects, Papers and money, Animals, Food, Emoji._ |
+| Keywords | A defined attribute. | _Other words a search finds it by, separated by spaces, in small letters._ |
+| Portrait | A defined attribute. | _The picture itself: the JSON of a portrait description as a world file says one (worlds/README.md, Portraits): a drawn face, a drawn building, an svg or an emoji._ |
+| Sort Order | A defined attribute. | _Position in the chooser: the groups in order, and the pictures of a group in order._ |
+| Name | The same as its label. | _Order 1. The picture's name._ |
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **Picture Use** | The pictures that have been picked, across the whole app: how many times each, and when last, so the chooser offers the ones used last first. The app's own state, in its own database, and about no world: the rulebook file holds no rows, and a build's reset of the database keeps them (effortless.json, keepAcrossDatabaseReset). | — |
+| Uses | A defined attribute. | _How many times it has been picked._ |
+| Last Used At | A defined attribute. | _When it was picked last._ |
+| Name | The same as its picture use ID. | _Order 1. The picture, by its id._ |
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
+| **View Use** | The views that have been used from the view picker (the + after the tabs), across the whole app: how many times each, and when last, so the picker offers the ones used last first. The app's own state, in its own database, and about no world, as PictureUses is of the pictures: the rulebook file holds no rows, and a build's reset of the database keeps them (effortless.json, keepAcrossDatabaseReset). | — |
+| Uses | A defined attribute. | _How many times it has been added to a world, or gone to, from the picker._ |
+| Last Used At | A defined attribute. | _When it was used last._ |
+| Name | The same as its view use ID. | _Order 1. The view, by its id._ |
+
+| Term | Description | Narrative Comment |
+|------|-------------|-------------------|
 | **World Template** | The worlds this platform ships with: each is a world file of the worlds folder (worlds/README.md says what a world file is), offered at home when a world is added. A world is data, never part of the rules: these rows say only that the files exist, which one a new person starts with, and in what order they are offered. Any other world file can be dropped onto the home page. | — |
 | Label | A defined attribute. | _The world's name, as home offers it._ |
 | Description | A defined attribute. | _What the world is, in a sentence a person reads before picking it._ |
@@ -946,6 +977,10 @@ already computes (cross-referenced as DR-N in the Definitional Rules below)._
 - A stop **must** have a number; a label; a chip label; a shows; an adds; an editor path; and a form.
 - A street feature group **must** have a label; a description; and a sort order.
 - A street feature **must** have a label; a description; a switch field; and a sort order.
+- A view term **must** have a label and a description.
+- A picture **must** have a label; a kind; a keywords; a portrait; and a sort order.
+- A picture use **must** have an uses and a last used at.
+- A view use **must** have an uses and a last used at.
 - A world template **must** have a label; a description; a file; a sort order; and a world type, and record whether it is a default and whether it is a random.
 - An app user **must** have an email address, and record whether it is active.
 - An ERB customization **must** have a name.
@@ -1138,12 +1173,16 @@ but clunky — a flag for an optional downstream reword pass, not a defect._
 | **DR-174 Name** | A stop's name is the same as its label. |
 | **DR-175 Name** | A street feature group's name is the same as its label. |
 | **DR-176 Name** | A street feature's name is the same as its label. |
-| **DR-177 Name** | A world template's name is the same as its label. |
-| **DR-178 Name** | A rulebook version's name is computed as “v”, followed by the number. |
-| **DR-179 Name** | A rulebook edit's name is computed as the table name, followed by a space, followed by the row key. |
-| **DR-180 Name** | An app user's name is the same as its display name. |
-| **DR-181 Name** | An app role's name is the same as its title. |
-| **DR-182 Name** | A world's name is the same as its label. |
+| **DR-177 Name** | A view term's name is the same as its label. |
+| **DR-178 Name** | A picture's name is the same as its label. |
+| **DR-179 Name** | A picture use's name is the same as its picture use ID. |
+| **DR-180 Name** | A view use's name is the same as its view use ID. |
+| **DR-181 Name** | A world template's name is the same as its label. |
+| **DR-182 Name** | A rulebook version's name is computed as “v”, followed by the number. |
+| **DR-183 Name** | A rulebook edit's name is computed as the table name, followed by a space, followed by the row key. |
+| **DR-184 Name** | An app user's name is the same as its display name. |
+| **DR-185 Name** | An app role's name is the same as its title. |
+| **DR-186 Name** | A world's name is the same as its label. |
 
 ## 5 Traceability to Schema
 
@@ -1328,6 +1367,10 @@ the same logic the rulebook stores, written for a business reader._
 | **Stops.Name** | formula | `Label` |
 | **StreetFeatureGroups.Name** | formula | `Label` |
 | **StreetFeatures.Name** | formula | `Label` |
+| **ViewTerms.Name** | formula | `Label` |
+| **Pictures.Name** | formula | `Label` |
+| **PictureUses.Name** | formula | `PictureUseId` |
+| **ViewUses.Name** | formula | `ViewUseId` |
 | **WorldTemplates.Name** | formula | `Label` |
 | **RulebookVersions.Name** | formula | `Concat("v", Number)` |
 | **RulebookEdits.Name** | formula | `Concat(TableName, " ", RowKey)` |

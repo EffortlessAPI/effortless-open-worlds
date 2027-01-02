@@ -126,10 +126,15 @@ def from_turtle(turtle: str) -> dict:
     for t in declared:
         counts[split(str(t))[0]] = counts.get(split(str(t))[0], 0) + 1
     if not counts:
-        raise OntologyFormError("The file declares no class, property or individual: there is nothing to read")
-    namespace = max(counts, key=lambda ns: (counts[ns], ns))
-    if onto_iri is not None and str(onto_iri).rstrip("#/") + "#" in counts:
+        # An ontology that declares nothing yet (a world started from scratch, 2026-12-31) is still an ontology: its
+        # terms, once there are any, are in the namespace of its own IRI. A file with no header either has nothing to say.
+        if onto_iri is None:
+            raise OntologyFormError("The file has no ontology header and no class, property or individual: there is nothing to read")
         namespace = str(onto_iri).rstrip("#/") + "#"
+    else:
+        namespace = max(counts, key=lambda ns: (counts[ns], ns))
+        if onto_iri is not None and str(onto_iri).rstrip("#/") + "#" in counts:
+            namespace = str(onto_iri).rstrip("#/") + "#"
     meta.insert(0, ("model_namespace", namespace))
     prefixes = {str(ns): p for p, ns in g.namespaces()}
     if prefixes.get(namespace):
@@ -336,6 +341,15 @@ def from_turtle(turtle: str) -> dict:
                     node = g.value(node, RDF.rest)
         return row
 
+    def value_column(pid: str) -> str:
+        """The column of a value: its name, with "Value" after it where a column already has that name (Label; or the class
+        OnHold's IsOnHold beside the value isOnHold)."""
+        taken = {f["name"] for f in schema}
+        column = f"{pid[:1].upper()}{pid[1:]}"
+        while column in taken:
+            column += "Value"
+        return column
+
     # ---- Datatype properties: a column, or a records table when an individual has several values.
     for p in data_props:
         pid = ids[p]
@@ -366,12 +380,12 @@ def from_turtle(turtle: str) -> dict:
             if facts:
                 raise OntologyFormError(f"<{p}> is a derived value (erb:valueFormula) and the file states {len(facts)} value(s) of it: "
                                         "a derived value is computed, never stated")
-            column = f"{pid[:1].upper()}{pid[1:]}" if pid != "Label" else "LabelValue"
+            column = value_column(pid)
             schema.append(_field(column, datatype, description=f"{pid}: a derived value ({derived_by})."))
             erb_fields.append(("Individuals", column, "property", pid, None, {**axioms, "ValueFormula": str(derived_by)}))
             continue
         if not several:
-            column = f"{pid[:1].upper()}{pid[1:]}" if pid != "Label" else "LabelValue"
+            column = value_column(pid)
             if (p, erb("formula"), None) in g:
                 schema.append(_field(column, datatype, description=f"{pid}: derived.", **derived_column(p)))
             else:

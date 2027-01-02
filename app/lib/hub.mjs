@@ -15,7 +15,9 @@ const STORED_TYPES = new Set(['raw', 'relationship']);
 // engine computes ws.tables), and not handed to Excel or the concept form (rulebookWithRows).
 // So are the tables of the people who sign in (the sign-in seed's AppUsers and AppRoles, and each person's Worlds: lib/people.mjs), and the rulebook's
 // place for the database's own SQL (ERBCustomizations: the sign-in seed's rules, which the build runs): none of them says anything of the world.
-export const DATABASE_TABLES = new Set(['RulebookVersions', 'RulebookEdits', 'AppUsers', 'AppRoles', 'Worlds', 'ERBCustomizations']);
+// And the platform's picture library (Pictures, read from this file where it is asked for: routes/views.mjs) with what of it was used last (PictureUses),
+// and the views used last (ViewUses; lib/uses.mjs): a world has the pictures it wears (Portraits), so a version does not carry the library, and a world saved before the library grew shows today's.
+export const DATABASE_TABLES = new Set(['RulebookVersions', 'RulebookEdits', 'AppUsers', 'AppRoles', 'Worlds', 'ERBCustomizations', 'Pictures', 'PictureUses', 'ViewUses']);
 const hashOf = (text) => crypto.createHash('sha256').update(text).digest('hex');
 
 // A rulebook as the text of its file: standard JSON with single-line leaves (one field or one

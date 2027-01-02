@@ -30,7 +30,8 @@ test('the stored rulebook says of a class whether the world includes it', () => 
 
 test('a built-in world that is no school leaves School and Student out, and its file says so again', () => {
   const hub = hubCopy();
-  for (const [id, out] of [['rosas-garage', ['House', 'School', 'Student']], ['family-fair', ['Building', 'House', 'School', 'Student']], ['brake-job', ['Building', 'House', 'Person', 'School', 'Student']], ['bremen-musician-town', []]]) {   // (House: a world with no homes leaves it out, since 2026-12-25)
+  // (a garage and a process are no Town: a school is not a class of theirs to leave out, since 2026-12-31, lib/taxonomy.mjs; the Fair is a Town still)
+  for (const [id, out] of [['rosas-garage', []], ['family-fair', ['Building', 'House', 'School', 'Student']], ['brake-job', []], ['bremen-musician-town', []]]) {   // (House: a world with no homes leaves it out, since 2026-12-25)
     const ws = new Workspace(hub);
     ws.replaceAll(worldRows(fileOf(id), hub));
     assert.deepEqual(outOf(ws), out, `${id}: the classes it leaves out`);
@@ -44,8 +45,8 @@ test('a built-in world that is no school leaves School and Student out, and its 
 
 test('a world saved before classes could be left out is laid with every class in, whatever world was laid before it', () => {
   const hub = hubCopy(), ws = new Workspace(hub);
-  layWorldInto(ws, asWorld(worldRows(fileOf('rosas-garage'), hub)));
-  assert.deepEqual(outOf(ws), ['House', 'School', 'Student']);
+  layWorldInto(ws, asWorld(worldRows(fileOf('family-fair'), hub)));
+  assert.deepEqual(outOf(ws), ['Building', 'House', 'School', 'Student']);
   const old = asWorld(worldRows(fileOf('bremen-musician-town'), hub));
   old.Things.data = old.Things.data.map(({ IsOutOfOntology, ...t }) => t);
   layWorldInto(ws, old);
@@ -53,7 +54,7 @@ test('a world saved before classes could be left out is laid with every class in
 });
 
 test('a world file that says a class is out with anything but false or true is refused, and one that names no class or kind of fact too', () => {
-  const hub = hubCopy(), file = JSON.parse(fileOf('rosas-garage'));
+  const hub = hubCopy(), file = JSON.parse(fileOf('family-fair'));
   assert.throws(() => worldRows(JSON.stringify({ ...file, uses: { ...file.uses, School: 'no' } }), hub), /uses the class School with "no"/);
   assert.throws(() => worldRows(JSON.stringify({ ...file, uses: { ...file.uses, Dragon: false } }), hub), /no kind of fact, and no class/);
 });

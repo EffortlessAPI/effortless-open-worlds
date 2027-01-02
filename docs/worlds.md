@@ -46,6 +46,7 @@ idea; Four Generations is the one made to be large ([Worlds and versions](worlds
 | Pizza Bites | Pizza | Rocco's kitchen half an hour before lunch: three pizzas, each for somebody and promised for noon, four toppings, two bases. Vegetarian waits for a crust tied shut, and whether a pizza makes noon is worked out on the world's clock. 12 individuals. It grows into Rocco's Rope Crust. |
 | Rocco's Rope Crust | Pizza | Rocco's shop: eight pizzas with his rope crust, eighteen toppings, a deck oven that holds four, and the whole Pizza ontology. 35 individuals. |
 | A Brake Job | Process | Six steps of one repair and the skills each needs: "comes before" is concluded from "leads to". |
+| The Ledger | World | A firm of accountants in January: four customers, seven invoices, eight payments, two tax returns. What an invoice still has owed on it, whether it is overdue by the world's clock, what each customer owes and who is in arrears are worked out by formulas and two defined classes. 23 individuals. |
 | The Platform | Administration | The catalog of visualizers, widgets, stories and engines. |
 
 A world of somebody else's (a film's, a show's) is a file outside this repository. It can be dropped on the home
@@ -66,7 +67,7 @@ in the world's file). The **+** after the last tab offers every view the world d
 added to any world. A view that cannot draw something lists it beside the picture as carried.
 
 **Pictures made for a kind of world:** Street, Board (any world, as lanes by class), Garage, Workflow, Fair,
-Railway, Kitchen, Family tree, Family map, Town hall, Pizzeria, Orders, and one example hosted on another site.
+Railway, Control room (a railway's trains as a departure board), Handbook (a world's definitions in sentences, with whom each holds of now), Kitchen, Family tree, Family map, Town hall, Pizzeria, Orders, and one example hosted on another site.
 
 The Workflow draws a step as done, ready or waiting because the world says so: Ready and Waiting are classes the world's own
 rules conclude (a step is ready when it is not done and no step before it is not done), on every engine, and the picture only

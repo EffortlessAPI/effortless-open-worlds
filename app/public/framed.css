@@ -18,6 +18,11 @@ html.framed-graph .stage > * { grid-column: 1 / -1; }
 html.framed-graph .stage > svg#graph { grid-column: 1; grid-row: 2; width: 100%; height: 100%; min-height: 0; max-height: none; margin: 0; }
 html.framed-graph .world-grid.nothing-follows .stage > svg#graph { grid-column: 1 / -1; }
 html.framed-graph .world-grid.nothing-follows .world-main { display: none; }
+/* What there is to say (graph.js puts the tray here) lies over the top of the picture, in the picture's own place of the grid, so its coming and going moves nothing;
+   the pointer goes through it to what is under it. In a page that scrolls it stays at the top of what can be seen. */
+html.framed-graph .stage > .tray { grid-column: 1; grid-row: 2; align-self: start; justify-self: start; position: sticky; top: 6px; z-index: 5; max-width: calc(100% - 16px); padding: 6px 0 0; pointer-events: none; }
+html.framed-graph .stage > .tray .form-message { border: 1px solid var(--line); box-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.45); overflow-wrap: anywhere; }
+html.framed-graph .stage > .tray a, html.framed-graph .stage > .tray button { pointer-events: auto; }
 html.framed-graph .stage-head { flex-wrap: nowrap; align-items: flex-start; }
 html.framed-graph .stage-head h2 { display: none; }
 html.framed-graph .headline div { min-width: 0; flex-direction: row; align-items: baseline; gap: 6px; padding: 2px 10px; }
@@ -25,6 +30,10 @@ html.framed-graph .headline dd { font-size: 1.05rem; }
 .graph-bar { margin-left: auto; flex: none; }
 .graph-bar .pop-open { width: 26px; padding: 3px 0; font-size: 0.82rem; font-weight: 600; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); color: var(--quiet); }
 .graph-bar .pop-open[aria-expanded="true"] { background: var(--ink); border-color: var(--ink); color: var(--panel); }
+.graph-bar .pop-open.kind-new { width: auto; padding: 3px 10px; white-space: nowrap; }
+/* The words of a line open the editor of its kind of fact (kind-editor.js), so a press on them is theirs, not the line's. */
+#graph .edge > text { pointer-events: auto; cursor: pointer; } #graph .edge[data-says].pointed > text { text-decoration: underline; } #graph .edge.pointed > .scene-pencil { opacity: 1; }
+#graph .edge .scene-pencil path { fill: #fff !important; stroke: #fff !important; stroke-width: 0.8 !important; stroke-dasharray: none !important; }      /* (a line's own ink is not its pencil's) */
 html.framed-graph .key [data-text="key-help-graph"] { display: none; }
 html.framed-graph body[data-pop-open="help"] .key [data-text="key-help-graph"] { display: block; flex-basis: 100%; }
 /* What follows: plain small text in the colour of a conclusion, the two ends of each in bold; the rule that drew it
@@ -52,6 +61,7 @@ html.framed-graph .follows h2 { position: sticky; top: 0; margin: 0 0 4px; paddi
 html.framed-graph .follows .hint { display: none; }
 html.framed-graph .follows .inferred { display: block; }
 html.framed-graph .inferred li { display: block; margin-left: -5px; padding: 2px 5px; border: 0; border-radius: 0; background: none; font-size: 10pt; white-space: normal; overflow-wrap: anywhere; overflow: visible; line-height: 1.3; color: var(--fx); cursor: default; }
+html.framed-graph .inferred li.none { margin-left: 0; padding-left: 2px; }   /* (a line that says there is none is no fact to light: it starts inside its list, where its slanted first letter is whole) */
 html.framed-graph .inferred.stated li { color: var(--ink); }
 html.framed-graph .follows #follows-title { margin-top: 8px; }
 html.framed-graph .inferred li.clash { color: var(--alarm); background: none; }
@@ -124,6 +134,8 @@ html.framed-graph #graph .node { cursor: grab; }
 #graph .node-values tspan { font-weight: 700; fill: var(--ink); }
 /* A class, as a node of the graph (what somebody is, stated or concluded). */
 #graph .node.class-node .shape { stroke-dasharray: 4 3; fill: var(--panel); }
+#graph .node.class-node.has-picture .shape { fill: transparent; }
+#graph .node.class-node:is(.sel, :focus) .scene-pencil { opacity: 1; }
 #graph .node.class-node text.initial { fill: var(--quiet); }
 #graph .bench line { stroke: var(--line); stroke-dasharray: 3 5; }
 #graph .bench text { font-size: 11px; fill: var(--quiet); stroke: none; }
@@ -144,13 +156,21 @@ html.framed-graph #graph .node { cursor: grab; }
 dialog.person-pop { position: fixed; margin: 0; z-index: 45; border: 1px solid var(--line); border-radius: 14px; padding: 0; width: min(360px, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow: auto;
   background: var(--panel); color: var(--ink); box-shadow: 0 12px 36px rgba(0,0,0,.28); }
 dialog.person-pop .person.card { border: 0; margin: 0; }
+/* The card in the graph is sized by its corner and moved by its head (graph.js wholePop); it is never wider or taller than the window has room for. */
+dialog.person-pop { resize: both; min-width: min(300px, calc(100vw - 16px)); min-height: 120px; max-width: calc(100vw - 16px); box-sizing: border-box; }
+dialog.person-pop .pop-grip { position: sticky; top: 0; z-index: 2; height: 12px; cursor: grab; background: color-mix(in srgb, var(--fx, var(--ink)) 12%, var(--panel)); }
+dialog.person-pop .pop-grip::after { content: ""; position: absolute; left: 50%; top: 4px; width: 34px; height: 4px; margin-left: -17px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 30%, transparent); }
+dialog.person-pop .pop-close { top: 16px; }
+dialog.person-pop .person-top { cursor: grab; }
+dialog.person-pop.carried, dialog.person-pop.carried .person-top { cursor: grabbing; user-select: none; }
+dialog.person-pop .person-top :is(input, button, a, .chip) { cursor: revert; }
 dialog.person-pop .pop-close { position: absolute; top: 6px; right: 6px; margin: 0; z-index: 1; }
 /* ?frame=card: the card is the whole frame (the street's pencil on an avatar puts this frame beside them). */
 /* (the explainer's own layers stay: the card it opens over a marked value, and its full view. They are the explainer's, added to the body, and a
    card whose chips say why would otherwise open them unseen: the owner pointed at "Big school" on camera, 2026-12-18, and nothing came.) */
-html.framed-card body > *:not(dialog.person-pop):not(.dag-hovercard-shell):not(.dag-modal) { display: none !important; }
+html.framed-card body > *:not(dialog.person-pop):not(.dag-hovercard-shell):not(.dag-modal):not(#class-editor):not(#kind-editor) { display: none !important; }
 html.framed-card, html.framed-card body { height: 100%; margin: 0; overflow: hidden; }
-html.framed-card dialog.person-pop { position: fixed; inset: 0; width: 100%; height: 100%; max-height: none; border: 0; border-radius: 0; box-shadow: none; left: 0 !important; top: 0 !important; }
+html.framed-card dialog.person-pop { position: fixed; inset: 0; width: 100%; height: 100%; max-height: none; max-width: none; min-width: 0; resize: none; border: 0; border-radius: 0; box-shadow: none; left: 0 !important; top: 0 !important; }
 /* A card in a frame is compact (owner, 2026-12-23, of a turn's card in the Max film at 3:00: "way too big" and "glitching". It stood a hair taller than the
    frame had room for, so a look that changed one number by a digit tipped it from full size to scaled down, every row wrapping anew). A row is one line where
    it can be: the kind of fact in a column of its own as wide as a 400 px card allows (card.js), a value the world works out or a link it concludes without
@@ -286,4 +306,5 @@ html.framed-bar body > *:not(#graph-bar):not(.fact-pop):not(.dag-hovercard-shell
 html.framed-bar body { text-align: right; }
 html.framed-bar #graph-bar { display: inline-flex; gap: 6px; padding: 4px 6px; margin: 0; text-align: left; }      /* (as wide as its buttons: the frame is sized to it) */
 html.framed-bar #graph-bar .pop-open { width: 30px; height: 30px; padding: 0; font-size: 0.95rem; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+html.framed-bar #graph-bar .pop-open[aria-expanded="true"] { background: var(--ink); }      /* (its sign is the panel's white while it is open) */
 html.framed-bar #graph-bar .join-pop { position: fixed; right: 6px; left: auto; max-height: calc(100vh - 50px); overflow: auto; }

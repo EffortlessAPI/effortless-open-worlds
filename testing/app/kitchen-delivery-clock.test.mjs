@@ -104,7 +104,8 @@ test('the Kitchen draws the delivery: the wall clock, a van sign that says when 
     // a click on a van is no statement of anything
     const box = await page.run('(() => { const r = document.querySelector(".van[data-supplier=CrumbBakery] .van-body").getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; })()');
     await page.click(box[0], box[1]);
-    assert.deepEqual((await ask(port, null, 'GET', '/api/world')).values.filter((v) => v.property === 'hasArrived' && v.individual !== 'HillFarm'), []);
+    // (the two that are still out say so, since 2026-12-31: a dish's wait for a delivery is known only where the world says whether it has arrived)
+    assert.deepEqual((await ask(port, null, 'GET', '/api/world')).values.filter((v) => v.property === 'hasArrived' && v.individual !== 'HillFarm').map((v) => [v.individual, v.value]).sort(), [['CrumbBakery', false], ['GreenAcre', false]], 'nobody arrived by a click on a van');
     // the button: Crumb Bakery arrives
     await page.run('document.querySelector("#late .late-row[data-supplier=CrumbBakery] .late-arrives").click()');
     await page.until('document.querySelectorAll("#late .late-row").length === 1', 'the bakery no longer late');
