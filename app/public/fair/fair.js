@@ -99,14 +99,16 @@ function layout() {
   const vendors = plan.vendors.map((v) => slot(v, v.kind));
   // (a fair of one or two rides and stands is drawn as wide as they need and no wider; owner, 2026-12-29: "make the visualizer get narrower if there are only 1 or 2
   // features. Right now it is always the same length". Three or more keep the whole width.)
-  const W = rides.length + vendors.length >= 3 ? Math.max(FULL_W, x + 110) : Math.max(MIN_W, x + 110);
+  // (and as far as the last ride's own signs reach: nothing of a sign is cut off)
+  const far = Math.max(x + 110, ...plan.rides.map((r, k) => signsOf(r, rides[k]).right + 12));
+  const W = Math.max(rides.length + vendors.length >= 3 ? FULL_W : MIN_W, far);
   L = { W, rides: new Map(rides.map((s) => [s.id, s])), vendors: new Map(vendors.map((s) => [s.id, s])) };
   // Where each person is meant to stand when they are not in a ride: in a line, at a fence, or with their group on the green.
   const stand = new Map();
   for (const r of plan.rides) {
     const s = L.rides.get(r.id);
     // (the line starts beyond whoever the ride turned away, who stand beside it under their signs: nobody stands on another)
-    const lines = turnedLines(r, s), kept = lines.length ? lines[lines.length - 1].cx + lines[lines.length - 1].w / 2 - s.x + 24 : 0;
+    const lines = turnedLines(r, s), kept = lines.length ? lines[lines.length - 1].xs.at(-1) - s.x + 45 : 0;
     r.queue.forEach((id, k) => stand.set(id, { x: s.x + Math.max(84, kept) + k * 34, y: QUEUE_Y }));
     // (whoever the world says is at the height check stands at the board, being measured)
     r.check.forEach((id, k) => stand.set(id, { x: s.x + 50 + k * 30, y: QUEUE_Y, checking: true }));
@@ -249,24 +251,29 @@ function drawRide(r, s) {
   plate(g, s.x + s.w / 2, FLOOR + 22, r.label);
   pencil(g, { x: s.x + s.w - 16, y: FLOOR - 4, label: r.label, open: (el) => Card.show(r.id, el) });
   if (r.minHeight || r.maxHeight || r.boards.length) boardSteps(r, heightBoard(layers.front, s.x + 24, r.minHeight, r.maxHeight, limitless(r)));      // (in front of the ride's cars as they run through its station, like its lamp and its signs: owner, 2026-12-29, "the cars appear to be on the wrong z-index")
+  const from = layers.front.childElementCount;              // (what is put in front from here on is a sign of this ride: showView)
   // the lamp and the measuring bar of the height check, beside the board (paintChecks lights them)
   const lamp = mk('g', { class: 'check-lamp', 'data-check': r.id, 'data-state': 'idle' }, layers.front);
   mk('rect', { class: 'check-bar', x: s.x + 34, y: QUEUE_Y - 120, width: 34, height: 4, rx: 2 }, lamp);
   mk('circle', { class: 'lamp', cx: s.x + 24, cy: QUEUE_Y - Math.max(r.minHeight ?? 0, r.maxHeight ?? 0) * CM - 82, r: 9 }, lamp);
   drawExit(r, s);
-  for (const { who, key, kind, cx: at } of turnedLines(r, s)) {
-    const sign = plate(layers.front, at, TURNED_Y + 36, words(key), `turned-sign ${kind}`);
+  for (const { kind, cx: at, w, text, rule, title } of turnedLines(r, s)) {
+    const sign = mk('g', { class: `turned-sign ${kind}`, transform: `translate(${at} ${TURNED_Y + 37})` }, layers.front), tall = rule ? 36 : 26;
+    mk('rect', { x: -w / 2, y: -tall / 2, width: w, height: tall, rx: 7 }, sign);
+    mk('text', { y: rule ? -2 : 4.5 }, sign).textContent = text;
+    if (rule) mk('text', { class: 'rule', y: 11.5 }, sign).textContent = rule;
     sign.dataset.turned = kind; sign.dataset.ride = r.id;
-    mk('title', {}, sign).textContent = words(`${key}-title`, { person: who.map(labelOf).join(', '), ride: r.label });
+    mk('title', {}, sign).textContent = title;
   }
   rideTimer(r, s);
   if (r.busy) {
-    const top = r.kind === 'wheel' ? FLOOR - HUB_UP - WHEEL_R - 26 : r.kind === 'coaster' ? FLOOR - 300 : FLOOR - 286;
+    const top = busyTop(r);
     const sign = mk('g', { class: 'busy-sign flicker', transform: `translate(${s.cx + (r.kind === 'wheel' ? 0 : 40)} ${top})` }, layers.front);
     mk('rect', { x: -58, y: -24, width: 116, height: 36, rx: 8, fill: '#1c1330', stroke: '#ff3d6e', 'stroke-width': 2 }, sign);
     const t = mk('text', { y: 3 }, sign); t.textContent = words('fair-busy');
     mk('title', {}, sign).textContent = `${r.label}: ${classLabel(plan.terms.busy)}`;
   }
+  for (const el of [...layers.front.children].slice(from)) el.dataset.signOf = r.id;
   mk('title', {}, g).textContent = describe(r.id);
 }
 
@@ -374,7 +381,7 @@ function heightBoard(parent, x, cm, most, none) {
 // lowering the Comet's minimum never puts Max, turned away at 15:00, on the ride he never rode. notes/the-fair-turns-and-its-board.md.
 const BOARD_STEP = 10;
 function boardSteps(r, { g, top, none }) {
-  g.dataset.board = r.id;
+  g.dataset.board = r.id; g.dataset.signOf = r.id;
   mk('title', {}, g).textContent = none ? none.why : words('fair-board-post-title', { ride: r.label });
   for (const [dx, sign, key] of [[-44, '−', 'lower'], [44, '+', 'raise']]) {
     const b = mk('g', { class: `step ${key}`, 'data-board-step': key, transform: `translate(${dx} ${top - 40})` }, g);
@@ -776,26 +783,42 @@ const greenAt = (p) => {
 };
 // The lines of riders a ride turns away, one beside the next, each as wide as its sign or its people: no sign covers another (2026-12-20: with one
 // rider too short and one with no start time at the Comet, the second sign hid the first).
-const TURNED = [['tooShort', 'fair-too-short', 'short'], ['tooTall', 'fair-too-tall', 'tall'], ['noTime', 'fair-no-time', 'no-time']];
+// A sign says which of the world's classes turned them away, and under it the limit the world checked them against (the turn's own: rideMinCm, rideMaxCm), and on hover
+// the whole of it. Of somebody turned away in a world that holds neither class the sign says what the world does: the class Turned away, and what that means.
+const TURNED = [['tooShort', 'fair-too-short', 'short', 'min'], ['tooTall', 'fair-too-tall', 'tall', 'max'], ['noTime', 'fair-no-time', 'no-time', null], ['unsaid', null, 'away', null]];
 function turnedLines(r, s) {
   const lines = [];
   let x = s.x + 3;
-  for (const [field, key, kind] of TURNED) {
+  for (const [field, key, kind, limit] of TURNED) {
     const who = r[field];
     if (!who.length) continue;
-    const w = Math.max(who.length * 34, 118), cx = x + w / 2;
-    lines.push({ who, key, kind, cx, w, xs: who.map((_, k) => cx + (k - (who.length - 1) / 2) * 34) });
+    const text = key ? words(key) : classLabel(plan.terms.turnedAway), person = who.map(labelOf).join(', ');
+    const limits = limit ? [...new Set(who.map((id) => plan.people.find((p) => p.id === id).turn[limit]).filter(Boolean))] : [];
+    const rule = limits.length ? words(`${key}-rule`, { cm: limits.map((n) => words('fair-cm', { n })).join(', ') }) : '';
+    const title = key ? words(`${key}-title`, { person, ride: r.label }) : `${person}: ${view.definitions?.find((d) => d.ClassDefinitionId === plan.terms.turnedAway)?.Meaning ?? text}`;
+    const w = Math.max(who.length * 34, text.length * 7.6 + 20, rule.length * 5.9 + 20), cx = x + w / 2;      // (as wide as its sign: laid by less, a sign hung out past the ride's square and was cut off there)
+    lines.push({ who, kind, cx, w, text, rule, title, xs: who.map((_, k) => cx + (k - (who.length - 1) / 2) * 34) });
     x += w + 6;
   }
   return lines;
+}
+const busyTop = (r) => (r.kind === 'wheel' ? FLOOR - HUB_UP - WHEEL_R - 26 : r.kind === 'coaster' ? FLOOR - 300 : FLOOR - 286);
+// How far a ride's own signs reach: its height board with its − and +, its name, whoever it turned away, and BUSY over it.
+function signsOf(r, s) {
+  const plateW = Math.max(56, r.label.length * 7.6 + 20) / 2, lines = turnedLines(r, s), last = lines[lines.length - 1];
+  return { left: Math.min(s.x - 34, s.cx - plateW - 4), right: Math.max(s.cx + plateW + 4, last ? last.cx + last.w / 2 + 4 : 0), top: busyTop(r) - 30, turned: last ? last.cx + last.w / 2 : 0, last: last ? last.xs.at(-1) : 0 };
 }
 // One ride alone, in a square (owner, 2026-12-28: "click on a ride, and to zoom into that ride as a square - so that we are not always looking at the
 // whole fair. And then the people can all go to the bottom of that screen and stop moving around"). Drawing only: who is on a ride stays on it and
 // whoever is in this ride's line, at its board or on its way out is drawn there as ever; everybody else stands in rows along the bottom, still.
 let zoomed = null;
 const ROW_Y = 582, ROW_STEP = 46;
-// (the square holds the whole ride and the way out of it, to its sign and a little past: whoever steps off is seen walking off, never out of the picture)
-const zoomBox = () => { const s = L.rides.get(zoomed), left = s.x - 10, right = s.x + s.w + GAP / 2 + 4 + 70, side = Math.max(500, right - left); return { x: (left + right) / 2 - side / 2, y: H - side, side }; };
+// (the square holds the whole ride with every sign of it and the way out of it, to its sign and a little past: whoever steps off is seen walking off, never out of the
+// picture; the height board's − and the sign of somebody turned away were cut off at its left edge until 2027-01-01)
+const zoomBox = () => {
+  const s = L.rides.get(zoomed), signs = signsOf(plan.rides.find((r) => r.id === zoomed), s), left = signs.left, right = Math.max(s.x + s.w + GAP / 2 + 4 + 70, signs.right), side = Math.max(500, right - left, H - signs.top);
+  return { x: (left + right) / 2 - side / 2, y: H - side, side, signs };
+};
 const inTheRide = (p) => p.where === 'riding' || p.where === 'exiting' || (p.at === zoomed && (p.where === 'queue' || p.where === 'check' || !!L.stand.get(p.id)?.turned));
 // Who stands along the bottom, in the order they came there: somebody who steps off the ride joins the end of the row, in the order they left, and nobody
 // who was standing there is moved to make room (owner, 2026-12-28: "the riders should all line up. Right now when Max gets off the ride it's kind of funky").
@@ -806,15 +829,19 @@ function rowNow() {
   return rowOrder;
 }
 function parkedAt(p, s) {
-  const { x, side } = zoomBox(), parked = rowNow(), per = Math.max(1, Math.floor((side / 2 - 20) / ROW_STEP));      // (the right half only: the left has the line to go in, and the height sign under it)
-  const k = parked.indexOf(p.id), row = Math.floor(k / per);
-  return { x: x + side - 30 - (k % per) * ROW_STEP, y: ROW_Y - row * 84 - headAbove(s), r: 0, s, pose: 'still', seated: false, parked: true };
+  // (the right half only: the left has the line to go in, and the height sign under it. The first row keeps clear of the signs of whoever is turned away, the rows
+  // over it of the people who stand there)
+  const { x, side, signs } = zoomBox(), half = x + side / 2 + 20, fits = (from) => Math.max(1, Math.floor((x + side - 30 - Math.max(half, from)) / ROW_STEP) + 1), first = fits(signs.turned + 24), per = fits(signs.last + ROW_STEP);
+  const k = rowNow().indexOf(p.id), row = k < first ? 0 : 1 + Math.floor((k - first) / per), at = row ? (k - first) % per : k;
+  return { x: x + side - 30 - at * ROW_STEP, y: ROW_Y - row * 84 - headAbove(s), r: 0, s, pose: 'still', seated: false, parked: true };
 }
 function showView() {
   if (zoomed && !L.rides.has(zoomed)) zoomed = null;
   if (zoomed) { const b = zoomBox(); svg.setAttribute('viewBox', `${b.x} ${b.y} ${b.side} ${b.side}`); }
   else svg.setAttribute('viewBox', `0 0 ${L.W} ${H}`);
   svg.classList.toggle('zoomed', !!zoomed);
+  // (alone in its square, a ride has its own signs: one of the ride or the stand next door, whose edge the square takes in, would be cut off there)
+  for (const el of svg.querySelectorAll('[data-sign-of], .ride .plate-sign, .vendor .plate-sign')) el.classList.toggle('next-door', !!zoomed && (el.dataset.signOf ?? el.closest('.thing').dataset.thing) !== zoomed);
   $('unzoom').hidden = !zoomed;
   fitRoom();
   placeUnzoom();
@@ -858,7 +885,13 @@ const Card = cardPopup({ engine, keepOpenOn: '.pencil, .unknown', onChanged: () 
 // The world's own + ⚙ ? in the corner (the graph's bar, framed: ../street/scene/worldbar.js, the same on every visualizer).
 const Bar = worldBar({ engine, onChanged: () => { look(); tellParent(); } });
 // What is stated, what follows and what is defined (scene/factsbar.js): while something is picked, the facts that name it; a line pointed at is lit on the picture.
-const Facts = factsBar({ tools: await loadTools(), words, view: () => view, picked: () => Pick.picked(), draw: lightFacts({ Links, pick: () => Pick, view: () => view }), watch: true });
+const Facts = factsBar({ tools: await loadTools(), words, view: () => view, picked: () => Pick.picked(), draw: lightFacts({ Links, pick: () => Pick, view: () => view }), bar: $('world-facts'), watch: true });
+// Its counts stand in the page's own row of controls, which takes a second line where the page is narrow (fair.css .tools): the list a count opens is under that row.
+function placeFacts() {
+  const top = Math.max(8, Math.round($('world-facts').getBoundingClientRect().bottom) + 8), box = $('facts-pop');
+  box.style.top = `${top}px`; box.style.maxHeight = `calc(100vh - ${top + 12}px)`;
+}
+for (const moves of ['erb-room', 'resize', 'scroll']) addEventListener(moves, placeFacts, { passive: true });
 const tellParent = () => worldChanged();      // (the page around this one, or the browser's other pages: ../world-changes.js)
 const linksOf = (id) => view.links.filter((l) => l.subject === id || l.object === id).map((l) => ({ s: l.subject, o: l.object, words: l.words || l.property, state: l.stated ? 'stated' : 'concluded' }));
 // What the pointer is on has its links drawn; with nothing pointed at, the one picked has (owner, 2026-12-19: "The click in the fair should select that
@@ -928,9 +961,16 @@ async function endDrag(e) {
   t.g.classList.remove('dragging'); hint.textContent = '';
   drag = null;
   if (!moved) { if (e.type === 'pointerup') pick(id); return; }
-  if (e.type !== 'pointerup') return;
-  const d = dropAt(e);
-  try { await moveTo(id, d); } catch (err) { console.error(err); say(err.message); }
+  const d = e.type === 'pointerup' ? dropAt(e) : null, fall = ['riding', 'exiting'].includes(t.p?.where) ? null : land(t);      // (a rider on a ride is carried on in their seat)
+  try { await new Promise((done) => setTimeout(done, fall?.ms ?? 0)); if (d) await moveTo(id, d); } catch (err) { console.error(err); say(err.message); } finally { if (t.fall === fall) t.fall = null; }
+}
+// Whoever is let go comes down onto the ground under the place they were let go at, stands there until the world has answered, and walks from there to where its answer puts
+// them (2027-01-01: they went back to the green first, or were at the height board at once). It is a fall of a fifth of a second and no more, over before the world is told:
+// nobody floats down through the sky and the ride (owner, 2026-12-23).
+function land(t) {
+  const ground = QUEUE_Y - headAbove(t.s), ms = t.hy + headAbove(t.s) < FLOOR + 20 ? Math.min(200, 12 * Math.sqrt(ground - t.hy)) : 0;
+  t.fall = { from: t.hy, to: ms ? ground : t.hy, at: performance.now(), ms }; t.dropped = true;
+  return t.fall;
 }
 svg.addEventListener('pointerup', endDrag);
 svg.addEventListener('pointercancel', endDrag);
@@ -942,6 +982,7 @@ svg.addEventListener('pointercancel', endDrag);
 // it stood behind. A rider on a ride or on the way out stays there (the hint says so). Dropped on a stand they bought from it; on the green they leave
 // whatever line they are in. Each is the world's own fact, stated or taken back (only stated facts can be).
 async function moveTo(id, { ride, vendor, green }) {
+  if (ride) await sayWhy();
   const T = plan.terms, q = plan.people.find((x) => x.id === id), turn = q?.turn ?? null;
   if (turn && ['riding', 'exiting'].includes(turn.stage) && (ride || vendor || green)) { say(words('fair-drop-on-ride', { person: labelOf(id), ride: labelOf(turn.on) })); return; }
   // (a turn still waiting, or one the ride turned away, holds its rider at the ride: dragged off, it is given up; one dragged to another ride keeps
@@ -958,6 +999,13 @@ async function moveTo(id, { ride, vendor, green }) {
     for (const l of mine(T.queuesFor)) ops.push({ op: 'unstate', subject: id, property: T.queuesFor, object: l.object });
   }
   if (ops.length) await edit(ops);
+}
+// What a ride's turning somebody away is read from, in the world before a turn is stated: that it did, for which of its two reasons, and the limit it checked them
+// against. A world filled by hand can hold a turn's stages without them, and then nothing in it says why. What the world has stays as it is, a class kept out too.
+async function sayWhy() {
+  const T = plan.terms, has = (id) => view.definitions?.some((d) => d.ClassDefinitionId === id) || view.classes?.some((c) => c.id === id) || view.properties.some((p) => p.PropertyId === id);
+  const lacking = has(T.turn) ? [T.turnedAway, T.tooShort, T.tooTall, T.checkedMin, T.checkedMax].filter((id) => !has(id)) : [];
+  if (lacking.length) await edit([{ op: 'bring', terms: lacking }]);
 }
 function takeTurn(id, ride) {
   const T = plan.terms, now = worldNow();
@@ -1124,7 +1172,7 @@ async function look() {
   if (key === seen) return;
   Bar.lookAgain();                                   // (the world changed: the bar's counts and who could join with it)
   notesInto(document.querySelector('main'), view, { words, onPick: (id) => Pick.pick(id) });      // (what the world holds, in words, under the picture: widgets/notes.js)
-  const drawn = (q) => [q.rides.map((r) => [r.id, r.kind, r.label, r.minHeight, r.maxHeight, r.boards, r.rideSeconds, r.busy, r.tooShort, r.tooTall, r.noTime]), q.vendors.map((v) => [v.id, v.kind, v.label])];
+  const drawn = (q) => [q.rides.map((r) => [r.id, r.kind, r.label, r.minHeight, r.maxHeight, r.boards, r.rideSeconds, r.busy, ...[r.tooShort, r.tooTall, r.noTime, r.unsaid].map((who) => who.map((id) => { const t = q.people.find((p) => p.id === id).turn; return [id, t.min, t.max]; }))]), q.vendors.map((v) => [v.id, v.kind, v.label])];
   const gateOf = (q) => (q.park ? labelOf(q.park) : '');
   const relayout = !plan || JSON.stringify([...drawn(p), gateOf(p)]) !== JSON.stringify([...drawn(plan), plan.gate]);
   seen = key; plan = p; plan.world = view.world?.Label; plan.gate = gateOf(p);
@@ -1203,18 +1251,23 @@ function frame(now) {
     th.seated = want.seated;
     th.g.classList.toggle('seated', want.seated);
     let speed = 0;
-    if (drag?.t !== th) {
+    if (th.fall && drag?.t !== th) {
+      // (let go, and the world has not answered yet: onto the ground under where they were let go, and there they stand)
+      const u = th.fall.ms ? Math.min(1, (performance.now() - th.fall.at) / th.fall.ms) : 1;
+      th.hy = th.fall.from + (th.fall.to - th.fall.from) * u * u; th.r = 0; th.settled = false;
+    } else if (drag?.t !== th) {
       // (a person newly drawn comes in from the right of the green, the side the list of what is not drawn is on: owner, 2026-12-23, Gran "walks in from
       // the left side, and it takes about 10 seconds. If we have her walk in from the right we can probably cut 3-4 seconds")
       if (th.hx === null) { th.hx = th.fresh ? L.W - 30 : want.x; th.hy = th.fresh ? GREEN_TOP + 14 - headAbove(want.s) : want.y; th.s = want.s; th.fresh = false; }
-      // Dropped up on a ride (on its car, its track, a seat) and meant to stand on the ground (in its line, at its height board, beside it under a sign):
-      // they are there at once, never floating down through the sky and the ride to get there (owner, 2026-12-23: "When he steps up to the board, there
-      // is a glitch"). Somebody stepping off a ride that has come home walks down from it.
+      // Up on a ride (on its car, its track, a seat) and meant to stand on the ground (in its line, at its height board, beside it under a sign): they are there at
+      // once, never floating down through the sky and the ride to get there (owner, 2026-12-23: "When he steps up to the board, there is a glitch"). Somebody let
+      // go up there has landed already (land); somebody stepping off a ride that has come home walks down from it.
       if (!want.seated && !th.aboard && th.hy + headAbove(th.s) < FLOOR + 20) { th.hx = want.x; th.hy = want.y; th.s = want.s; }
-      if (want.parked) { th.hx = want.x; th.hy = want.y; th.s = want.s; th.r = 0; }      // (at the bottom at once: nobody walks the length of the fair)
+      if (want.parked && !th.dropped) { th.hx = want.x; th.hy = want.y; th.s = want.s; th.r = 0; }      // (at the bottom at once: nobody walks the length of the fair, but whoever was let go in the square walks to their place in it)
       // Off the ride and onto its way out: they step off at the exit at once, never walking back through the ride and over its name plate.
       if (want.jump && Math.hypot(want.x - th.hx, want.y - th.hy) > 40) { th.hx = want.x; th.hy = want.y; th.s = want.s; }
       const d = Math.hypot(want.x - th.hx, want.y - th.hy);
+      if (d < 3 || still || want.seated) th.dropped = false;
       if ((want.seated && th.settled) || still) { th.hx = want.x; th.hy = want.y; th.settled = want.seated; }      // (stopped: put where they are, no walking)
       else {
         // walking pace on the ground; a quicker glide into a seat, after which the rider is carried with it

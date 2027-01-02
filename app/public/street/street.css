@@ -186,6 +186,7 @@ html.in-frame .unknowns { right: 54px; }
 .why-pop { position: absolute; z-index: 20; width: 280px; padding: 10px 12px 11px; border-radius: 10px; background: #fff; color: #1c2a3a; border: 1.5px solid #1c2a3a; box-shadow: 0 8px 22px rgb(0 0 0 / 0.28); font: 500 12.5px/1.4 Figtree, system-ui, sans-serif; }
 .why-pop[hidden] { display: none; }
 .why-pop::after { content: ''; position: absolute; left: var(--arrow-x, 50%); bottom: -8px; width: 13px; height: 13px; background: #fff; border-right: 1.5px solid #1c2a3a; border-bottom: 1.5px solid #1c2a3a; transform: translateX(-50%) rotate(45deg); }
+.why-pop.apart::after { display: none; }       /* (kept under the pointer while what it is about is drawn somewhere else: an arrow would point at nothing) */
 .why-pop.below::after { bottom: auto; top: -8px; transform: translateX(-50%) rotate(225deg); }
 .why-head { display: block; font-size: 13px; font-weight: 800; margin-bottom: 3px; }
 .why-lead { margin: 0; }

@@ -10,7 +10,7 @@ import { polyLength, along, route, rounded, uTurn } from './scene/geometry.js';
 import * as World from './scene/world.js';
 import { Music } from './scene/music.js';
 import { cardPopup } from './scene/card.js';
-import { pencil } from './scene/pencil.js';
+import { pencil, lastMove } from './scene/pencil.js';
 import { bodyOf } from './scene/person.js';
 import { WIDGETS, byId } from './widgets/index.js';
 import { notesInto } from './widgets/notes.js';
@@ -104,7 +104,7 @@ const termOf = (widget, role) => {
   // ---------------------------------------------------------------------------------------------- drawing
   const svg = $('street');
   const layers = {};
-  for (const name of ['back', 'ground', 'places', 'row2', 'buses', 'links', 'people', 'fx', 'link-words']) layers[name] = mk('g', { id: `layer-${name}` }, svg);
+  for (const name of ['back', 'ground', 'places', 'row2', 'buses', 'links', 'people', 'fx', 'link-words', 'held']) layers[name] = mk('g', { id: `layer-${name}` }, svg);
   layers.row2.setAttribute('transform', `translate(0 ${DY})`);     // the second row of buildings: the first moved down
   const defs = mk('defs', {}, svg);
   const clip = mk('clipPath', { id: 'face' }, defs); mk('circle', { r: 16 }, clip);
@@ -141,7 +141,7 @@ const termOf = (widget, role) => {
     pill.style.left = `${m.a * (L.RX - 26 - 14) + m.e - box.left}px`;
     pill.style.top = `${m.d * 358 + m.f - box.top}px`;
   }
-  new ResizeObserver(() => placeSetting()).observe(svg);
+  new ResizeObserver(() => { placeSetting(); whyPlace(); }).observe(svg);
 
   function drawStatic() {
     for (const n of ['back', 'ground', 'places', 'row2', 'buses']) clear(layers[n]);
@@ -222,10 +222,11 @@ const termOf = (widget, role) => {
     e.preventDefault();
     drag = { id, from: plan.attends[id] ?? null, home: L.home.get(id).i, mode: where(id, u).mode, pointer: e.pointerId, pos: toSvg(e), start: toSvg(e) };
     p.g.classList.add('dragging');
-    layers.people.append(p.wrap);
+    layers.held.append(p.wrap);            // above everything the street draws, until they are let go (letGo)
     svg.setPointerCapture(e.pointerId);
     svg.classList.add('dragging');
   }
+  const letGo = (p) => { if (!p) return; p.g.classList.remove('dragging'); layers.people.append(p.wrap); };
   svg.addEventListener('pointermove', (e) => {
     if (!drag || e.pointerId !== drag.pointer) return;
     drag.pos = toSvg(e);
@@ -243,7 +244,7 @@ const termOf = (widget, role) => {
       for (const el of svg.querySelectorAll('.drop')) el.classList.remove('drop');
       svg.classList.remove('dragging');
       try { svg.releasePointerCapture(e.pointerId); } catch { /* already let go */ }
-      drag = null; p?.g.classList.remove('dragging');
+      drag = null; letGo(p);
       return pick(id);
     }
     // Dropped on somebody else: what links the two is asked there and then (a kind of link the world keeps), and they go back to where they were.
@@ -252,15 +253,15 @@ const termOf = (widget, role) => {
       for (const el of svg.querySelectorAll('.drop')) el.classList.remove('drop');
       svg.classList.remove('dragging');
       try { svg.releasePointerCapture(e.pointerId); } catch { /* already let go */ }
-      drag = null; p?.g.classList.remove('dragging');
+      drag = null; letGo(p);
       return linkMenu(id, onto, e);
     }
     const place = dropped ? placeAt(e) : null, house = dropped ? houseAt(e) : null, lot = dropped && !place && lotAt(e);
     for (const el of svg.querySelectorAll('.drop')) el.classList.remove('drop');
     svg.classList.remove('dragging');
     try { svg.releasePointerCapture(e.pointerId); } catch { /* already let go */ }
-    const done = () => { drag = null; p.hold = false; p.g.classList.remove('dragging'); };
-    const putBack = () => { drag = null; p?.g.classList.remove('dragging'); };
+    const done = () => { drag = null; p.hold = false; letGo(p); };
+    const putBack = () => { drag = null; letGo(p); };
     if (place) {                           // onto a school or a building: they attend it
       if (place === from) return putBack();
       p.hold = true;                       // stays where it was dropped until the world has answered
@@ -293,7 +294,8 @@ const termOf = (widget, role) => {
   // ---- the popup that says WHY (hover on an indicator). It is a small card of the scene's own with an arrow pointing at the indicator; it stays while the pointer is on the
   // indicator or in it, so what it holds can be used: a school's carries the size that makes a school big, and changing that makes the school big or small there and then.
   const pop = $('why-pop');
-  let whyKey = null, whyEl = null, whyTimer = null;
+  let whyKey = null, whyEl = null, whyTimer = null, whyNext = null, whyMove = null;
+  let pressed = null;             // the control of the popup that was pressed, and where it was: { step, x, y }. It stays there until the popup goes.
   const keyOf = (el) => (el.dataset.whySchool ? `school:${el.dataset.whySchool}` : `el:${el.dataset.why}`);
   function whyContent() {
     if (whyKey?.startsWith('school:')) {
@@ -320,8 +322,15 @@ const termOf = (widget, role) => {
     const scene = pop.parentElement.getBoundingClientRect(), a = whyEl.getBoundingClientRect();
     if (!a.width && !a.height) return;
     const w = pop.offsetWidth, h = pop.offsetHeight, cx = a.left + a.width / 2 - scene.left;
-    const above = a.top - scene.top > h + 14, left = Math.max(6, Math.min(scene.width - w - 6, cx - w / 2));
-    pop.style.left = `${left}px`; pop.style.top = `${above ? a.top - scene.top - h - 12 : a.bottom - scene.top + 12}px`;
+    const above = a.top - scene.top > h + 14;
+    let left = Math.max(6, Math.min(scene.width - w - 6, cx - w / 2)), top = above ? a.top - scene.top - h - 12 : a.bottom - scene.top + 12;
+    pop.style.left = `${left}px`; pop.style.top = `${top}px`;
+    // A press in the popup changes what it is about (a school that is big now is drawn taller, and its count elsewhere): the popup does not follow it. The control
+    // that was pressed stays under the pointer, so it can be pressed again.
+    const control = pressed && pop.querySelector(`[data-why-step="${pressed.step}"]`)?.getBoundingClientRect();
+    const dx = control ? pressed.x - control.left - control.width / 2 : 0, dy = control ? pressed.y - control.top - control.height / 2 : 0;
+    if (control) { left += dx; top += dy; pop.style.left = `${left}px`; pop.style.top = `${top}px`; }
+    pop.classList.toggle('apart', Math.abs(dy) > 6 || cx < left || cx > left + w);
     pop.classList.toggle('below', !above);
     pop.style.setProperty('--arrow-x', `${Math.max(14, Math.min(w - 14, cx - left))}px`);
   }
@@ -343,17 +352,30 @@ const termOf = (widget, role) => {
   function whyShow(el) {
     clearTimeout(whyTimer);
     const key = keyOf(el);
+    pressed = null;
     if (!pop.hidden && key === whyKey) { whyEl = el; return whyPlace(); }
     whyKey = key; whyEl = el; pop.hidden = false; whyRefresh();
   }
   function whyHide(now) {
     clearTimeout(whyTimer);
-    const go = () => { pop.hidden = true; whyKey = null; whyEl = null; };
+    const go = () => { pop.hidden = true; whyKey = null; whyEl = null; pressed = null; };
     if (now) go(); else whyTimer = setTimeout(go, 280);
   }
-  svg.addEventListener('pointerover', (e) => { if (drag) return; const el = e.target.closest?.('.why-target'); if (el) { clearTimeout(whyTimer); whyTimer = setTimeout(() => whyShow(el), 120); } });
+  // It opens when the pointer moved onto the indicator and rested a moment: the browser says `pointerover` too when the indicator is drawn under a pointer that
+  // lies still (the page opens, the world is drawn again), and that opens nothing. A finger has no pointer to move: its press is the pointing.
+  const whyPoint = (e) => {
+    const el = drag ? null : e.target.closest?.('.why-target') ?? null;
+    if (!el || el === whyNext) return;
+    whyNext = el; clearTimeout(whyTimer);
+    whyTimer = setTimeout(() => { if (!drag) whyShow(el); }, 120);
+  };
+  svg.addEventListener('pointermove', (e) => { if (lastMove() === whyMove) return; whyMove = lastMove(); whyPoint(e); });
+  svg.addEventListener('pointerover', (e) => { if (e.pointerType === 'touch') whyPoint(e); });
   // It closes when the pointer is more than about half an inch (48 px) from both the popup and the indicator, so there is room to get from one to the other, and it works like a tooltip.
-  svg.addEventListener('pointerout', (e) => { if (pop.hidden && e.target.closest?.('.why-target')) clearTimeout(whyTimer); });
+  svg.addEventListener('pointerout', (e) => { if (!e.target.closest?.('.why-target')) return; whyNext = null; if (pop.hidden) clearTimeout(whyTimer); });
+  // (out of the page altogether, a frame's edge or the window's, the pointer says nothing more here: it has left, whatever was near)
+  document.documentElement.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'touch') { whyNext = null; whyHide(true); } });
+  pop.addEventListener('pointerdown', (e) => { const b = e.target.closest('[data-why-step]'); if (!b) return; const r = b.getBoundingClientRect(); pressed = { step: b.dataset.whyStep, x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
   document.addEventListener('pointermove', (e) => {
     if (pop.hidden || !whyEl) return;
     const near = (r) => e.clientX > r.left - 48 && e.clientX < r.right + 48 && e.clientY > r.top - 48 && e.clientY < r.bottom + 48;
@@ -530,8 +552,8 @@ const termOf = (widget, role) => {
     const busOf = Ride.drive(dt);
     const fights = Quarrel.find(night), fighting = new Set(fights.flat()), now = performance.now();
     for (const [id, p] of people) {
-      const t = where(id, u);
-      if (Ride.carry(p, t, busOf, dt, alpha)) continue;
+      const t = where(id, u), held = drag?.id === id || p.hold;            // held: in the hand, or where they were dropped until the world has answered
+      if (!held && Ride.carry(p, t, busOf, dt, alpha)) continue;
       p.ride = null;
       if (t.mode === 'home') home.add(L.home.get(id).i);
       // At home they live in the house, small: a little version of themselves behind the wall. To go out they come to the front door and
@@ -568,7 +590,7 @@ const termOf = (widget, role) => {
       const grown = drag?.id === id || sch || house.lot || t.mode === 'park' || t.mode === 'juggle' ? 1 : Math.max(0, Math.min(1, (p.cur.y - nest.y) / (LAWN_Y - nest.y)));
       // Behind a school's wall (in it, and not yet out at the side) they show only at its windows and door.
       let clipId = null;
-      for (const s2 of [...L.schools, ...L.buildings]) if (p.cur.x >= s2.x && p.cur.x <= s2.x + s2.w && p.cur.y < 246 + DY && p.cur.y > (s2.kind === 'building' ? 196 : s2.big ? 122 : 186) + DY) { clipId = s2.clipId; break; }
+      if (!held) for (const s2 of [...L.schools, ...L.buildings]) if (p.cur.x >= s2.x && p.cur.x <= s2.x + s2.w && p.cur.y < 246 + DY && p.cur.y > (s2.kind === 'building' ? 196 : s2.big ? 122 : 186) + DY) { clipId = s2.clipId; break; }
       if (clipId) p.wrap.setAttribute('clip-path', `url(#${clipId})`); else p.wrap.removeAttribute('clip-path');
       const yard = sch?.play && p.cur.x > sch.x + sch.w;
       // (the play spot's own size only for somebody who is at one: a child still inside the house when the day is moved into
@@ -863,15 +885,15 @@ const termOf = (widget, role) => {
     },
     edit: {
       unstate: (f) => act([Tools.unstateOp(f)]),
-      plus: (anchor) => window.FactPop.open({ anchor, view: lastView, words, edit: (ops) => postEdits(ops).then(() => true), subject: picked && lastView.individuals.some((i) => i.id === picked) ? picked : null }),
+      plus: (anchor) => window.FactPop.open({ anchor, view: lastView, words, edit: (ops) => dropEdits(ops).then(() => true), subject: picked && lastView.individuals.some((i) => i.id === picked) ? picked : null }),
     },
   });
   const renderFacts = () => Facts.render();
-  // -- one person dropped on another (on the street or in the list of unknowns): what is the first to the second? The kinds of link the world keeps are
+  // -- one person dropped on another (on the street or in the list of unknowns): what is the first to the second? The kinds of link the world keeps that fit the two are
   // offered where they were dropped, and the one picked is stated, the way the graph beside a stop asks when an arrow is drawn from one to another.
   let linking = null;
   function linkMenu(s, o, at) {
-    const box = $('link-menu'), kinds = Tools.linkable(lastView), scene = box.parentElement.getBoundingClientRect();
+    const box = $('link-menu'), kinds = Tools.statable(lastView).filter(Tools.fitting(lastView, s, o)), scene = box.parentElement.getBoundingClientRect();
     linking = { s, o };
     box.innerHTML = `<b>${esc(words('link-menu-title', { s: labelOf(s), o: labelOf(o) }))}</b>${kinds.map((k) => `<button type="button" data-link="${esc(k.id)}">${esc(labelOf(s))} <i>${esc(k.label)}</i> ${esc(labelOf(o))}</button>`).join('')}<button type="button" class="linkish" data-link-cancel>${esc(words('link-cancel'))}</button>`;
     box.hidden = false;

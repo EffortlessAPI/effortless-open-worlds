@@ -220,21 +220,16 @@ async function change(ops) {
     return true;
   } catch (e) { writing = Math.max(0, writing - 1); console.error(e); say(e.message); return false; }
 }
-// The classes an individual is of, with the classes those are kinds of.
-function classesOf(id) {
-  const out = new Set(world.isA.filter((m) => m.individual === id).map((m) => m.class));
-  for (const c of [...out]) { let k = world.classes.find((x) => x.id === c); while (k?.subClassOf && !out.has(k.subClassOf)) { out.add(k.subClassOf); k = world.classes.find((x) => x.id === k.subClassOf); } }
-  return out;
-}
-// The facts that could join two boxes: each kind whose domain and range fit the way round the drag went, else the way back (a kind said of anything fits both).
+// The facts that could join two boxes: each kind whose domain and range fit the way round the drag went, else the way back (a kind said of anything fits both). Whether a
+// kind fits two ends is the shared reading (WorldTools.fitting), the graph's and the Street's too.
 // A box nothing is known of (no class: the Unknown lane's) fits any domain or range: stating the fact is how the world learns what it is (the Domain and range
 // rule concludes it), so "is friend of" (Person to Person, since 2026-12-21) is still offered between Zed, who is nothing yet, and Otto.
 function kindsBetween(a, b) {
-  const ca = classesOf(a), cb = classesOf(b), fits = (k, s, o) => (!k.domain || !s.size || s.has(k.domain)) && (!k.range || !o.size || o.has(k.range));
+  const there = Tools.fitting(world, a, b), back = Tools.fitting(world, b, a);
   const out = [];
   for (const k of Tools.statable(world)) {
-    if (fits(k, ca, cb)) out.push({ ...k, s: a, o: b });
-    else if (fits(k, cb, ca)) out.push({ ...k, s: b, o: a });
+    if (there(k)) out.push({ ...k, s: a, o: b });
+    else if (back(k)) out.push({ ...k, s: b, o: a });
   }
   return out.map((k) => ({ ...k, said: world.links.some((l) => l.subject === k.s && l.property === k.id && l.object === k.o && l.stated) }));
 }

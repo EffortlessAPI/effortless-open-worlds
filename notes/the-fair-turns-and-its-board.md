@@ -533,7 +533,7 @@ another ride, even checked at the same moments, does not count. Rows of the worl
 | `isTurnOfAChildOf` (Turn to Person) | chain `isTurnOf` then `isChildOf` (the platform's inverse of `isParentOf`) |
 | `parentHasTurn` (Turn to Turn) | chain `isTurnOfAChildOf` then `hasTurn`: every turn of a parent of the rider, on any ride |
 | `rideNumber` (stated of each ride, a working) | the ride's number on the fair's map: 1, 2, 3. No domain: like a height board's links it says nothing of what the ride is (Subclass off still leaves the Big Wheel unknown) |
-| `turnRideNumber` (working) | `={{isTurnOn.rideNumber}}` |
+| `turnRideNumber` (working; both this and `ridesWithAParent` since 2027-01-01: the last section) | `={{isTurnOn.rideNumber}}` |
 | `ridesWithAParent` | `=COUNT({{parentHasTurn}}, {{parentHasTurn.turnRideNumber}} = {{turnRideNumber}}, {{parentHasTurn.checkDoneAt}} >= {{reachesFrontAt}}, {{parentHasTurn.reachesFrontAt}} <= {{checkDoneAt}}) > 0` |
 | `tooShortAlone` | `=AND({{isTooShort}}, NOT({{ridesWithAParent}}))` |
 | `fitsTheRide` | `=NOT(OR({{tooShortAlone}}, {{isTooTall}}))` (was `{{isTooShort}}`) |
@@ -584,3 +584,25 @@ Owner, of a picture of a world started from scratch with the Fair's terms taken 
   force would be the rulebook's own way to say it; there is none yet.
 
 Test: `testing/app/fair-board-by-hand.test.mjs` (45010-45014).
+
+## Five faults met filming a fair built by hand (2027-01-01)
+
+Each has a test that failed on the code before it. The tests build the same world, `testing/app/fair-by-hand.mjs`: the empty world with the Fair's terms taken in.
+
+- **A ride with no number turned a child away with their parent in line.** `turnRideNumber` was blank on such a ride, a blank meets no condition, and `ridesWithAParent` was false. It is now
+  `=SUM({{isTurnOn.rideNumber}})` (0 where the ride states none), and at 0 the rule asks for the same check, ride and way-out seconds and the same minimum at the check, in place of the same
+  number. All four are values of the turn, so two turns on one ride agree in them unless its board was changed between their two checks. Two rides with no number that agree in all four are
+  taken for one ride; a number on either tells them apart. The cure for that is in "Why a ride number", above: a condition in rulebook-to-ontology that compares two links. Saved worlds get both
+  formulas as they are read (`PARENT_FORMULAS`, `app/lib/upgrades.mjs`). Test: `fair-parent-without-a-ride-number`, on the three engines.
+- **The red sign says the rule**: the class, and under it the limit of that turn's own check (`fair-too-short-rule`, `fair-too-tall-rule`; `rideMinCm` and `rideMaxCm` of the turn). A drop on a
+  ride takes in the classes and limits that say why, where the world lacks them (`sayWhy`). In a world with neither class the sign reads "Turned away", the class's own label, with its meaning on
+  hover. It used to say "too short" there whatever the reason was.
+- **Signs are whole.** A turned-away line is as wide as its sign, and `signsOf` says how far a ride's signs reach: the height board with its − and +, the name, the turned-away signs and BUSY. The
+  square of one ride and the width of the fair hold all of it, and the square leaves out the signs of the ride or the stand next door (`next-door`). Test: `fair-signs-are-whole`.
+- **The page's controls are one row over the picture** (`.tools`): the faces, "Not drawn here" and the three counts, left of the world's bar, on a second line where the page is narrow. The
+  counts are the shared facts bar drawn into that row (`factsBar({ bar })`). Below 1,150 and 760 px the Dashboard's panels stand one under the other. "Back to the fair" stays at the top left of
+  the square, smaller on a narrow page. Test: `fair-controls-overlap-nothing`, at 560, 940 and 1,400 px.
+- **Whoever is let go walks from there.** They come down onto the ground under that place in at most a fifth of a second, before the world is told, wait there for its answer, and walk (`land`).
+  So the ruling of 2026-12-23 holds as well: nobody floats down through the ride. With the clock stopped they are put in their place, as before. Test: `fair-dropped-walks-from-there`.
+- **A pencil keeps its size, and a drop opens no card.** `countdownRing` set the radius of every circle inside the ring, and the ring's pencil is one. `pencil.js` counts a pointer that has just
+  let go of a drag as resting until it has moved 24 px on. Test: `fair-pencil-keeps-its-size`.

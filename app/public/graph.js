@@ -2040,7 +2040,8 @@
     if (fact) linkMenu(fact.s, fact.o, e, fact);
   });
 
-  // ---- the menu a drop or a click opens: every kind of link the world has (a property whose values are individuals), from
+  // ---- the menu a drop or a click opens: every kind of link the world has that may be stated of the two (a property whose values are individuals, whose
+  // domain and range fit what each of them is: WorldTools.statable and fitting, which the Board's and the Street's menus ask too), from
   // the first to the second; for a link already stated, the others it can become, and taking it away.
   function newLink(s, words, o) {
     const id = camel(words), there = V.properties.find((p) => p.PropertyId === id);
@@ -2058,7 +2059,9 @@
       document.body.appendChild(menu);
     }
     // In the same order every time: by what each says (is ancestor of, is child of, is friend of, ...), whichever link opened the menu.
-    const options = linkKinds().filter((p) => !fact || p.FactPatternId !== fact.p.FactPatternId).sort((a, b) => a.Wording.localeCompare(b.Wording, undefined, { sensitivity: 'base' }));
+    const fits = WorldTools.fitting(V, s, o), may = new Set(WorldTools.statable(V).filter(fits).map((k) => k.id));
+    const absent = absentKinds().filter((p) => { const row = V.properties.find((x) => x.PropertyId === p.Property); return fits({ domain: row.DomainClass, range: row.RangeClass }); });
+    const options = linkKinds().filter((p) => may.has(p.Property) && (!fact || p.FactPatternId !== fact.p.FactPatternId)).sort((a, b) => a.Wording.localeCompare(b.Wording, undefined, { sensitivity: 'base' }));
     // Something nothing is said of may be what the first one is (an "accountant" put beside Jo): offered when it wears no picture, or when there is no link to
     // offer. And where the world has no kind of link yet, one in the reader's own words. Owner, 2027-01-01: the menu between Jo and accountant was empty.
     const bare = !fact && !V.links.some((l) => l.stated && (l.subject === o || l.object === o)) && !V.isA.some((m) => m.stated && String(m.individual) === o) && !V.values.some((v) => !v.derived && String(v.individual) === o);
@@ -2073,7 +2076,7 @@
       `<datalist id="link-names">${nameOptions([s, o])}</datalist></label>`;
     const icon = (d) => `<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="${d}"/></svg>`;
     // Add property (owner, 2026-12-18): the links the world does not have yet, to choose one that is then switched on and used for this very link.
-    const addBtn = fact || !absentKinds().length ? '' : `<button type="button" class="menu-add" data-link-add="1">+ ${esc(worded('link-add-property', 'Add property'))}</button>`;
+    const addBtn = fact || !absent.length ? '' : `<button type="button" class="menu-add" data-link-add="1">+ ${esc(worded('link-add-property', 'Add property'))}</button>`;
     if (GRAPH) menu.innerHTML = `<p class="menu-title"><span>${esc(fact ? `${nameOf(s)} ${fact.p.Wording} ${nameOf(o)}` : T('link-menu-title', { s: nameOf(s), o: nameOf(o) }))}</span>` +
       (fact ? `<button type="button" class="icon danger" data-link-remove="1" title="${esc(T('link-remove'))}" aria-label="${esc(T('link-remove'))}">${icon('M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.5h5.8l.6-8.5M6.8 7v4M9.2 7v4')}</button>` : '') +
       `<button type="button" class="icon" data-link-cancel="1" title="${esc(T('link-cancel'))}" aria-label="${esc(T('link-cancel'))}">${icon('M4 4l8 8M12 4l-8 8')}</button></p>` +
@@ -2109,7 +2112,7 @@
       // Add property: the same menu, now listing what the world does not have yet; Back is the first list again.
       if (b.dataset.linkAdd) {
         menu.innerHTML = `<p class="menu-title"><span>${esc(worded('link-add-title', 'Add a property to the world, and use it for this link'))}</span></p>` +
-          absentKinds().sort((x, y) => x.Wording.localeCompare(y.Wording, undefined, { sensitivity: 'base' })).map((p) => `<button type="button" data-link-enable="${esc(p.FactPatternId)}">${esc(`${nameOf(s)} ${p.Wording} ${nameOf(o)}`)}</button>`).join('') +
+          absent.sort((x, y) => x.Wording.localeCompare(y.Wording, undefined, { sensitivity: 'base' })).map((p) => `<button type="button" data-link-enable="${esc(p.FactPatternId)}">${esc(`${nameOf(s)} ${p.Wording} ${nameOf(o)}`)}</button>`).join('') +
           `<button type="button" data-link-back="1">${esc(worded('link-back', 'Back'))}</button>`;
         return null;
       }

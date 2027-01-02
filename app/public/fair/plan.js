@@ -11,7 +11,8 @@
 //   Turns       a go on a ride (turn): whose it is (of), on which ride (on), and the stage the world says it is in, a class each (queuing, qualifying,
 //               riding, exiting, done, turnedAway), with the seconds left in that stage (left) and how long the stage lasts (length). A person stands
 //               where their turn is: in the ride's line in the order of the turns ahead (ahead), at its height board being measured, in a seat, on the
-//               way out, or beside the ride under the sign of why it turned them away (tooShort, tooTall), or of a turn with no time (noTime). A turn
+//               way out, or beside the ride under the sign of why it turned them away (tooShort, tooTall, with the limit of its check: checkedMin,
+//               checkedMax), or that it did and the world does not say why (neither class is in it), or of a turn with no time (noTime). A turn
 //               that is over leaves its rider on the green. Of a person's turns the one drawn is the one they joined last (joined)
 //   Concession  a vendor (vendor), drawn as a hot dog stand, a cotton candy cart or a plain booth; whoever bought from one (boughtFrom) holds what it sells
 //   RideQueue   whoever is queuing for a vendor (queuesFor) stands in its line
@@ -69,7 +70,7 @@ export function fairPlan(view, bindings) {
     minHeight: number(valueOf(T.minHeight, id)), maxHeight: number(valueOf(T.maxHeight, id)), rideSeconds: number(valueOf(T.rideSeconds, id)),
     qualifySeconds: number(valueOf(T.qualifySeconds, id)), exitSeconds: number(valueOf(T.exitSeconds, id)),
     busy: is(id, T.busy), boards: objects(T.hasBoard, id).filter((b) => boardIds.includes(b)).map(boardOf).sort((a, b) => instantOf(a.from) - instantOf(b.from) || a.id.localeCompare(b.id)),
-    riders: [], queue: [], check: [], exiting: [], watchers: [], tooShort: [], tooTall: [], noTime: [] }));
+    riders: [], queue: [], check: [], exiting: [], watchers: [], tooShort: [], tooTall: [], noTime: [], unsaid: [] }));
   const vendors = claim(T.vendor).map((id) => ({ ...face(id), kind: is(id, T.hotdog) ? 'hotdog' : is(id, T.candy) ? 'candy' : 'vendor', queue: [], customers: [] }));
   const ride = new Map(rides.map((r) => [r.id, r])), vendor = new Map(vendors.map((v) => [v.id, v]));
   // The turns: each with its stage (the class the world says it is of), its values as the world gives them, and whose and on which ride.
@@ -78,7 +79,7 @@ export function fairPlan(view, bindings) {
     return { id, label: who.get(id).label ?? id, of: objects(T.of, id)[0] ?? null, on: objects(T.on, id).find((r) => ride.has(r)) ?? null, stage,
       noTime: is(id, T.noTime), tooShort: is(id, T.tooShort), tooTall: is(id, T.tooTall), joined: valueOf(T.joined, id), ahead: number(valueOf(T.ahead, id)),
       left: number(valueOf(T.left, id)), length: number(valueOf(T.length, id)), behind: objects(T.behind, id),
-      front: valueOf(T.front, id), checked: valueOf(T.checked, id), ends: valueOf(T.ends, id), out: valueOf(T.out, id) };
+      min: number(valueOf(T.checkedMin, id)), max: number(valueOf(T.checkedMax, id)), front: valueOf(T.front, id), checked: valueOf(T.checked, id), ends: valueOf(T.ends, id), out: valueOf(T.out, id) };
   });
   const personIds = claim(T.person);
   const people = personIds.map((id) => ({ ...face(id), height: number(valueOf(T.height, id)), thrill: is(id, T.thrill), where: 'green', at: null, seat: null,
@@ -103,8 +104,9 @@ export function fairPlan(view, bindings) {
     if (!r) continue;
     if (t.noTime) { p.where = 'no-time'; p.at = r.id; r.noTime.push(p.id); continue; }
     if (t.stage === 'turnedAway') {
-      const why = t.tooTall && !t.tooShort ? 'tooTall' : 'tooShort';
-      p.where = why === 'tooShort' ? 'too-short' : 'too-tall'; p.at = r.id; r[why].push(p.id); continue;
+      // (why is the world's word, never a guess: a world that holds neither class says only that they were turned away, and until 2027-01-01 this said too short)
+      const why = t.tooShort ? 'tooShort' : t.tooTall ? 'tooTall' : 'unsaid';
+      p.where = { tooShort: 'too-short', tooTall: 'too-tall', unsaid: 'turned-away' }[why]; p.at = r.id; r[why].push(p.id); continue;
     }
     const where = placed[t.stage];
     if (!where) continue;                                                     // (done: back on the green)

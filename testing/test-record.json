@@ -630,9 +630,23 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/fair-controls-overlap-nothing.test.mjs": {
+   "green": true,
+   "seconds": 39,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/fair-draws-the-turn-under-way.test.mjs": {
    "green": true,
    "seconds": 3,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-dropped-walks-from-there.test.mjs": {
+   "green": true,
+   "seconds": 14,
    "pass": 1,
    "fail": 0,
    "skipped": 0
@@ -703,6 +717,20 @@
   "testing/app/fair-no-maximum-is-blank.test.mjs": {
    "green": true,
    "seconds": 25,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-parent-without-a-ride-number.test.mjs": {
+   "green": true,
+   "seconds": 27,
+   "pass": 3,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-pencil-keeps-its-size.test.mjs": {
+   "green": true,
+   "seconds": 9,
    "pass": 1,
    "fail": 0,
    "skipped": 0
@@ -788,6 +816,13 @@
    "green": true,
    "seconds": 4,
    "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-signs-are-whole.test.mjs": {
+   "green": true,
+   "seconds": 26,
+   "pass": 3,
    "fail": 0,
    "skipped": 0
   },
@@ -1005,6 +1040,13 @@
    "green": true,
    "seconds": 21,
    "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/garage-layout.test.mjs": {
+   "green": true,
+   "seconds": 27,
+   "pass": 4,
    "fail": 0,
    "skipped": 0
   },
@@ -1376,6 +1418,13 @@
    "green": true,
    "seconds": 9,
    "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/link-menu-fits-the-ends.test.mjs": {
+   "green": true,
+   "seconds": 6,
+   "pass": 2,
    "fail": 0,
    "skipped": 0
   },
@@ -1946,10 +1995,24 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/street-held-above-everything.test.mjs": {
+   "green": true,
+   "seconds": 6,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/street-homes-are-the-worlds.test.mjs": {
    "green": true,
    "seconds": 23,
    "pass": 8,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/street-hover-needs-a-move.test.mjs": {
+   "green": true,
+   "seconds": 13,
+   "pass": 2,
    "fail": 0,
    "skipped": 0
   },
@@ -1995,6 +2058,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/street-pressed-control-stays.test.mjs": {
+   "green": true,
+   "seconds": 12,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/street-settings.test.mjs": {
    "green": true,
    "seconds": 43,
@@ -2006,6 +2076,13 @@
    "green": true,
    "seconds": 9,
    "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/street-spouse-brings-the-home.test.mjs": {
+   "green": true,
+   "seconds": 16,
+   "pass": 3,
    "fail": 0,
    "skipped": 0
   },
@@ -2040,6 +2117,13 @@
   "testing/app/tables-no-column-fragment.test.mjs": {
    "green": true,
    "seconds": 6,
+   "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/tabs-row-scrolls.test.mjs": {
+   "green": true,
+   "seconds": 13,
    "pass": 1,
    "fail": 0,
    "skipped": 0

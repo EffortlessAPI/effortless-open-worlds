@@ -117,6 +117,14 @@ function growWorld(into) {
 //   undefined   nothing the platform ships defines it (a term of before, which a saved world may still hold)
 // `about` is the rulebook's own description of it (ViewTerms: every term a view draws has a row there, its name and what it is in plain words), and
 // `workedOut` says that nobody states it. `brings` is what comes with it that the world lacks or has switched out (a kind of fact's classes, what a definition reads).
+// Whether a kind of fact a view draws from another comes into the world with that other (terms.mjs definitionOf, `comes`): one the world does not have, whose every part the world
+// takes as it is. A part that is there and kept out is somebody's say, and a part whose name a thing of the world has cannot come: the fact is stated without it.
+const comesInto = (sources, visualizer) => (id) => {
+  if (ws.get('Properties', id)) return false;
+  const said = definitionOf(id, sources, visualizer);
+  const classFits = (c) => { const t = ws.get('Things', c); return !t || (t.Kind === 'class' && t.IsOutOfOntology !== true); };
+  return !!said && said.parts.properties.every((p) => ws.get('Properties', p.id)?.IsOutOfOntology !== true) && said.parts.classes.every((c) => classFits(c.id)) && said.parts.definitions.every((d) => classFits(d.ClassDefinitionId));
+};
 async function termsNow({ page = null, view = null } = {}) {
   const { views } = await worldViews(), sources = termSources(builtIns());
   const world = worldRow(), hidden = hiddenInRows(ws);
@@ -129,8 +137,10 @@ async function termsNow({ page = null, view = null } = {}) {
     if (c && c.Kind === 'class') return { label: c.Label, kind: 'class', on: c.IsOutOfOntology !== true && !hidden.classes.has(id) };
     return null;
   };
+  // (a class the world works out on the way to something else, that no view draws, is in the world whether the pages show it or not: "has no home stated" starts hidden in every world)
+  const drawn = new Set(views.filter((v) => !v.missing).flatMap((v) => termsOf(v).map((t) => t.id))), lacking = (id) => !(definition(id) && !drawn.has(id)) && standing(id)?.on !== true;
   const shown = views.filter((v) => !v.missing).map((v) => ({ id: v.id, label: v.label, page: v.page ?? null, terms: termsOf(v).map((t, _, all) => {
-    const here = standing(t.id), said = definitionOf(t.id, sources, v.id, besideOf(t.id, all));
+    const here = standing(t.id), said = definitionOf(t.id, sources, v.id, besideOf(t.id, all), comesInto(sources, v.id));
     const parts = said ? [...said.parts.definitions.map((d) => [d.ClassDefinitionId, d.Label]), ...said.parts.classes.map((c) => [c.id, c.label]), ...said.parts.properties.map((x) => [x.id, x.label])] : [];
     // (what a kind of fact is said of and what its other end is, in words, and the formula that works it out: the world's own where it has the term)
     const row = here ? ws.get('Properties', t.id) : null, parts1 = said?.parts.properties.find((x) => x.id === t.id);
@@ -138,7 +148,7 @@ async function termsNow({ page = null, view = null } = {}) {
     const of = named(row ? row.DomainClass : parts1?.domain), to = named(row ? row.RangeClass : parts1?.range), formula = (row ? row.ValueFormula : parts1?.formula) ?? null;
     return { ...t, label: here?.label ?? said?.label ?? ws.get('ViewTerms', t.id)?.Label ?? t.id, kind: here?.kind ?? said?.kind ?? null, about: ws.get('ViewTerms', t.id)?.Description ?? said?.about ?? null, from: said?.from ?? null, of, to, formula, workedOut: said?.workedOut ?? !!formula,
       state: here ? (here.on ? 'in' : 'off') : said ? 'absent' : 'undefined',
-      brings: parts.filter(([id]) => id !== t.id && standing(id)?.on !== true).map(([id, label]) => ({ id, label: label ?? id })) };
+      brings: parts.filter(([id]) => id !== t.id && lacking(id)).map(([id, label]) => ({ id, label: label ?? id })) };
   }) }));
   // (the view a reader is in front of: the one named, or the one whose page asks, a card beside the Street; it is said only when it draws terms of its own)
   const path = page ? String(page).split('?')[0] : null;
@@ -155,7 +165,7 @@ async function bringTerms(ids) {
   for (const id of asked) {
     const view = views.find((v) => v.terms.some((t) => t.id === id));
     if (!view) throw new Error(`None of this world's views draws a term ${id} (they draw ${[...new Set(views.flatMap((v) => v.terms.map((t) => t.id)))].join(', ') || 'none'})`);
-    const said = definitionOf(id, sources, view.id, besideOf(id, view.terms));
+    const said = definitionOf(id, sources, view.id, besideOf(id, view.terms), comesInto(sources, view.id));
     if (!said) throw new Error(`Nothing the platform ships defines the term ${id}: it cannot be brought into a world`);
     labels.push(said.label); from.add(said.from); definitions.push(said);
     for (const c of said.parts.classes) if (!parts.classes.has(c.id)) parts.classes.set(c.id, c);
@@ -169,7 +179,7 @@ async function bringTerms(ids) {
   const there = new Set();
   for (const v of views) for (const t of v.terms) if (['in', 'off'].includes(t.state) && !asked.has(t.id) && !there.has(t.id)) {
     there.add(t.id);
-    const said = definitionOf(t.id, sources, v.id, besideOf(t.id, v.terms));
+    const said = definitionOf(t.id, sources, v.id, besideOf(t.id, v.terms), comesInto(sources, v.id));
     if (said) definitions.push(said);                     // (a term of before that nothing defines any more, which a saved world may hold, says nothing of another)
   }
   const inWorld = (id) => !!ws.get('Properties', id) || ws.get('Things', id)?.Kind === 'class' || hasDefinition(id);
@@ -183,10 +193,12 @@ async function bringTerms(ids) {
     axioms: [...parts.axioms.values()].filter((a) => !ws.get('PropertyAxioms', a.id)),
     definitions: [...parts.definitions.values()].filter((d) => !hasDefinition(d.ClassDefinitionId)),
   };
+  // (a class worked out is shown by the pages when it was asked for or a view draws it; the ones on the way to something else are worked out and not shown)
+  const showsClass = (id) => asked.has(id) || views.some((v) => v.terms.some((t) => t.id === id));
   const added = lacking.classes.length + lacking.properties.length + lacking.definitions.length;
   if (added + lacking.axioms.length) {
     const small = worldFile(ws);
-    const switches = Object.fromEntries(lacking.definitions.map((d) => d.SwitchField).filter(Boolean).map((f) => [f, true]));
+    const switches = Object.fromEntries(lacking.definitions.filter((d) => d.SwitchField).map((d) => [d.SwitchField, showsClass(d.ClassDefinitionId)]));
     const big = { format: small.format, ...(small.type ? { type: small.type } : {}), id: 'terms', name: [...from].join(', '), ...lacking,
       uses: Object.fromEntries(lacking.properties.map((p) => [p.id, true])), rules: Object.fromEntries([...rules].map((r) => [r, true])), settings: switches };
     const { file } = grown(small, big, { single: oneValue });
@@ -200,7 +212,7 @@ async function bringTerms(ids) {
   for (const c of parts.classes.values()) { const t = ws.get('Things', c.id); if (t?.IsOutOfOntology === true) { ws.patch('Things', t.ThingId, { IsOutOfOntology: false }); switchedOn++; } }
   for (const p of parts.properties.values()) { const r = ws.get('Properties', p.id); if (r?.IsOutOfOntology === true) { ws.patch('Properties', r.PropertyId, { IsOutOfOntology: false }); switchedOn++; } }
   const world = worldRow(), key = ws.table('Graphs').key;
-  for (const d of parts.definitions.values()) { const r = ws.get('ClassDefinitions', d.ClassDefinitionId); if (r?.SwitchField && world[r.SwitchField] !== true) { ws.patch('Graphs', world[key], { [r.SwitchField]: true }); switchedOn++; } }
+  for (const d of parts.definitions.values()) { const r = ws.get('ClassDefinitions', d.ClassDefinitionId); if (r?.SwitchField && showsClass(d.ClassDefinitionId) && world[r.SwitchField] !== true) { ws.patch('Graphs', world[key], { [r.SwitchField]: true }); switchedOn++; } }
   for (const r of rules) { const row = ws.get('Rules', r); if (row && row.IsEnabled !== true) explainer.switchRule(row.RuleId, true); }
   return { terms: labels, from: [...from], added, switchedOn };
 }

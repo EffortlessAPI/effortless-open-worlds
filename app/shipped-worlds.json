@@ -1,7 +1,7 @@
 {
- "rulebook": "b412a9c7a16ea757d4bd7bf742984011a2cf50eea5a8cf6057911c9ccf447fdf",
+ "rulebook": "45ee3836f2b1188f7c3175328e535b7600589672a24cdd9d39c60af093e7e640",
  "versionOne": {
-  "rows": "093ce0f816aab5c8e0542a71e41802f79da74ff958b9e64633c48afa6e50fb7e",
+  "rows": "66426867bd875aaf895529a594c8523f4bc37b29437d5e7fdb0bbcd005e5e191",
   "says": {
    "view": {
     "features": [
@@ -1125,7 +1125,7 @@
    }
   },
   "family-fair": {
-   "file": "bfc74fef98642b9552dbb3f69b6ccecba765d1107105d3ebaac7a48e363599e5",
+   "file": "51a19177456ec77894ad1d9d3b19d0f124fdb8566f1851e7ee9c28eba5c0190e",
    "says": {
     "view": {
      "features": [
@@ -1549,7 +1549,7 @@
    }
   },
   "starter-fair": {
-   "file": "7fe28dc7656b0b453df7ada63f81791d548496717534aa086c5c83e9fc7469e0",
+   "file": "c0c01be2ae3f1070a423fdf886c3c6c53a1a761eb7a62051d8a360896ba88185",
    "says": {
     "view": {
      "features": [

@@ -221,6 +221,23 @@ UPGRADES.push({
   file(file) { return (file.properties ?? []).some((p) => boardFormula(p.id, p.formula) !== p.formula) ? { ...file, properties: file.properties.map((p) => (p.formula ? { ...p, formula: boardFormula(p.id, p.formula) } : p)) } : file; },
 });
 
+// A child too short for a ride rides it with a parent in line beside them, whether or not the ride has a number on the fair's map (2027-01-01). "The same ride" was two
+// equal numbers, and a ride put up by hand has none: blank equals nothing, and a child with their parent right ahead of them was turned away. A ride with no number is
+// known by what its turns say of it: how long its check, its ride and its way out take, and its minimum at their checks. Worded before, these two are as they are now.
+const WITH = '{{parentHasTurn', THE_SAME = (id) => `${WITH}.${id}}} = {{${id}}}`, BESIDE = `${WITH}.checkDoneAt}} >= {{reachesFrontAt}}, ${WITH}.reachesFrontAt}} <= {{checkDoneAt}}`;
+const BY_NUMBER = `COUNT(${WITH}}}, ${THE_SAME('turnRideNumber')}, ${BESIDE})`;
+export const PARENT_FORMULAS = {          // [as it was, as it is]
+  turnRideNumber: ['={{isTurnOn.rideNumber}}', '=SUM({{isTurnOn.rideNumber}})'],
+  ridesWithAParent: [`=${BY_NUMBER} > 0`, `=IF({{turnRideNumber}} = 0, COUNT(${WITH}}}, ${['turnRideNumber', 'checkSeconds', 'turnRideSeconds', 'turnExitSeconds', 'rideMinCm'].map(THE_SAME).join(', ')}, ${BESIDE}), ${BY_NUMBER}) > 0`],
+};
+const parentFormula = (id, formula) => (formula && PARENT_FORMULAS[id]?.[0] === formula ? PARENT_FORMULAS[id][1] : formula);
+UPGRADES.push({
+  since: '2027-01-01',
+  what: "a turn's rider rides with a parent on a ride with no number on the fair's map too: such a ride is known by its timings and its minimum",
+  apply(rows) { for (const p of rows.Properties ?? []) if (p.ValueFormula) p.ValueFormula = parentFormula(p.PropertyId, p.ValueFormula); return rows; },
+  file(file) { return (file.properties ?? []).some((p) => parentFormula(p.id, p.formula) !== p.formula) ? { ...file, properties: file.properties.map((p) => (p.formula ? { ...p, formula: parentFormula(p.id, p.formula) } : p)) } : file; },
+});
+
 export function upgraded(rows) {
   return UPGRADES.reduce((r, u) => u.apply(r), rows);
 }

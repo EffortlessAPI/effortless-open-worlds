@@ -80,8 +80,10 @@ const kindIn = (source, id) => {
 // formula reads, a class's broader classes, what a definition reads), each as a world file says it, in the order the source has them. `beside`: the terms drawn
 // beside it (besideOf): of a fact somebody states, the values among them whose formula reads it come with it, and all they need; and of a kind of fact, the
 // broader kinds among them, with the kinds between (the School view draws who is in a house from livesAt, and a home somebody has is read there through the
-// house they keep). `said`: every axiom of the source that names a kind of fact of the cut, for what is said BETWEEN terms (between, below).
-export function definitionOf(id, sources, visualizerId = null, beside = []) {
+// house they keep); and, of a link, the kinds among them that a chain works out beginning with it, or with its other end, and that are a narrower kind of another among them
+// (the School view draws who is in a house from livesAt: a spouse is there by "lives at their spouse's home", a child by "lives at a parent's home"), while `comes(kind)` says
+// the world can take that kind in. `said`: every axiom of the source that names a kind of fact of the cut, for what is said BETWEEN terms (between, below).
+export function definitionOf(id, sources, visualizerId = null, beside = [], comes = () => true) {
   const shown = sources.filter((s) => visualizerId && s.views.includes(visualizerId)), bare = sources.filter((s) => !s.views.length && !shown.includes(s));
   const source = [...shown, ...bare, ...sources.filter((s) => !shown.includes(s) && !bare.includes(s))].find((s) => kindIn(s, id));
   if (!source) return null;
@@ -103,7 +105,13 @@ export function definitionOf(id, sources, visualizerId = null, beside = []) {
     up(a.first, way);
   } };
   if (kind === 'link' || kind === 'value') up(id, []);
-  const within = { properties: new Set(kind === 'link' || kind === 'value' ? [id, ...shownBy, ...readAs] : []), classes: new Set(kind === 'class' || kind === 'defined' ? [id] : []) };
+  // (begins with it: what the chain concludes is then said of the one the fact is about. One it only ends with, a home that a spouse may live in too, draws nobody new. And a
+  // kind of a broader one drawn beside it: a further way for that one to hold, as a spouse's home is one for "lives at". A conclusion of its own, a picture more, is asked for by name.)
+  const ends = new Set([id, ...source.axioms.filter(({ row: a }) => a.kind === 'inverse' && (a.property === id || a.first === id)).flatMap(({ row: a }) => [a.property, a.first])]);
+  const broaderBeside = (b) => source.axioms.some(({ row: a }) => a.kind === 'subproperty' && a.property === b && beside.includes(a.first));
+  const drawnFrom = kind !== 'link' ? [] : beside.filter((b) => b !== id && source.axioms.some(({ row: a }) => a.kind === 'chain' && a.property === b && ends.has(a.first)) && broaderBeside(b) && comes(b));
+  for (const b of drawnFrom) up(b, []);
+  const within = { properties: new Set(kind === 'link' || kind === 'value' ? [id, ...shownBy, ...drawnFrom, ...readAs] : []), classes: new Set(kind === 'class' || kind === 'defined' ? [id] : []) };
   const defined = new Set();
   for (let grew = true; grew;) {
     grew = false;

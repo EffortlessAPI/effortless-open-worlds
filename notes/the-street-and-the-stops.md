@@ -271,6 +271,9 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
   anyone to have to click through 5 tabs to find what they want." The tabs are one row that scrolls sideways (`stops.css` `.line-stops`), the tab shown is
   brought into sight when the line is drawn (`line` in `admin-shared.js`), and the + stays at the end of what is in sight. Until then a band under 1180 px
   showed a tab as its number. Test: `discuss.test.mjs`, "when the line narrows every tab keeps its name".
+- **The first tab is never out of reach.** The row is scrolled no further than the tab shown needs (not at all when it fits), worked out afresh when the row or
+  the window changes size; a wheel or a drag takes it back to the first tab, and its left edge fades while there is more that way (`scrollingRow` in
+  `admin-shared.js`). Test: `tabs-row-scrolls.test.mjs`.
 - **The graph's card is whole in the window.** Owner: "The Graph editor popup cards often scroll off the bottom of the page. Let's make those movable and
   resizable. It should remember the size with a max width/height. Ultimately - it can never get clipped." It was placed once, when it opened, and a fold
   opened in it grew it past the window's foot (270 px past, in the test). `wholePop` in `graph.js` puts it back inside whenever its size or the window's
@@ -282,3 +285,20 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
 - **What the graph has to say lies over the picture.** "Cora has joined the world" stood in a bar above the graph, and when it went the graph jumped up under the
   pointer. `graph.js` puts the header's tray into the picture's own place of the page's grid (`framed.css`, top left, the pointer goes through it), in the
   graph alone and beside a view. Test: `graph-message-moves-nothing.test.mjs`.
+
+## Five faults from filming a world built by hand (2027-01-01)
+
+- **A popup of the Street opens when the pointer moves onto the thing.** A browser says `pointerover` when a thing is drawn under a pointer that lies still, so the page opened with "Where they
+  live is not known" already up. `street.js` opens it on a real move (`lastMove` in `scene/pencil.js`, which the pencils use too), and closes it when the pointer leaves the page's frame as well.
+  A finger's press still opens it. Test: `street-hover-needs-a-move.test.mjs`.
+- **A − or + that was pressed stays under the pointer.** The popup stays where it is from the press until it goes, without its arrow once the school is drawn elsewhere; it does not follow the
+  count to its new place. Pointed at again, the count has it beside it. Test: `street-pressed-control-stays.test.mjs`.
+- **Whoever is held is drawn above the rest of the street**, whole, in a layer of its own (`held`), until the world has answered the drop. Standing where a school's wall is used to clip them to its
+  windows, and somebody on the bus stayed on it while they were dragged. Test: `street-held-above-everything.test.mjs`.
+- **A menu between two things offers the kinds of fact that fit them**: `WorldTools.statable` with `WorldTools.fitting`, asked by the graph, the Street and the Board. Somebody known only as a Person
+  may attend a school (Student is a kind of Person); nobody is a House. The graph no longer offers a kind that narrower kinds or a chain make true (lives at), which a card still can. A transitive
+  kind made by hand is offered. Test: `link-menu-fits-the-ends.test.mjs`.
+- **A spouse taken in for the Street comes with "lives at their spouse's home"**, and a parent with "lives at a parent's home". The rule is `definitionOf`'s (`terms.mjs`): a kind that a chain works
+  out beginning with the fact comes too, when it is a narrower kind of one the same widget draws (lives at). Over the catalog of this date that is these two and no other view's. It comes only where the
+  world lacks it and nothing it needs is kept out or is the name of a thing there; the fact is stated either way. The classes on the way (has no home stated) start hidden, as in the built-in
+  worlds. Test: `street-spouse-brings-the-home.test.mjs`.
