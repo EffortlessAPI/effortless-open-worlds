@@ -170,6 +170,8 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
     };
     // The pointer moved to a point, with no button: what hovering is.
     const hover = (x, y) => send('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y, button: 'none', buttons: 0 }, sessionId);
+    // The wheel turned over a point: dy down (or up, below zero), as a mouse without a sideways wheel turns it.
+    const wheel = (x, y, dx, dy) => send('Input.dispatchMouseEvent', { type: 'mouseWheel', x, y, deltaX: dx, deltaY: dy }, sessionId);
     const type = async (text) => { for (const ch of text) { await send('Input.insertText', { text: ch }, sessionId); await new Promise((r) => setTimeout(r, 30)); } };
     // A frame of ANOTHER site inside the page (a visualizer hosted outside the platform), found by the origin its document is at: run and until in it.
     // The page cannot reach into it (the same-origin rule), so it is reached as the browser's own target.
@@ -198,7 +200,7 @@ export async function openPage(url, { timeoutMs = 20000 } = {}) {
       };
       return { run: runIn, until: untilIn };
     };
-    return { run, until, reload, goto, inEveryPage, clickUntil, close, shot, size, click, drag, type, hover, frame, errors: () => [...thrown] };
+    return { run, until, reload, goto, inEveryPage, clickUntil, close, shot, size, click, drag, type, hover, wheel, frame, errors: () => [...thrown] };
   } catch (e) { await close(); throw e; }
 }
 

@@ -99,6 +99,52 @@ window.RulebookAdmin = (function () {
     el.classList.toggle('dirty', unsaved > 0);
   }
 
+  // The row of tabs, wired once. It is scrolled as little as the tab shown needs to be clear of the + that stays at its end (not at all when the row fits),
+  // worked out afresh each time, so a scroll made while the row was narrower, or before its looks were in, is not left behind. A reader takes it elsewhere
+  // with a wheel (up and down too), a finger or a drag, and it stays there until the window changes size. While there is more to the left, that edge fades.
+  function scrollingRow(list) {
+    if (list.bring) return;
+    const more = () => list.classList.toggle('more-left', list.scrollLeft > 1);
+    list.bring = () => {
+      const shown = list.querySelector('.step.here'), add = list.querySelector('.line-add');
+      if (!list.held && shown && add) {
+        const r = list.getBoundingClientRect(), t = shown.getBoundingClientRect(), at = t.left - r.left + list.scrollLeft;
+        list.scrollLeft = Math.max(0, Math.min(at, at + t.width + add.offsetWidth + 16 - list.clientWidth));
+      }
+      more();
+    };
+    list.addEventListener('scroll', more, { passive: true });
+    list.addEventListener('wheel', (e) => {
+      if (list.scrollWidth <= list.clientWidth) return;
+      list.held = true;
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;        // (sideways already: the browser's own scroll)
+      e.preventDefault();
+      list.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 16 : 1);
+    }, { passive: false });
+    list.addEventListener('touchstart', () => { list.held = true; }, { passive: true });
+    list.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || list.scrollWidth <= list.clientWidth) return;
+      const x = e.clientX, from = list.scrollLeft;
+      let dragged = false;
+      const move = (m) => {
+        if (!dragged && Math.abs(m.clientX - x) < 5) return;
+        dragged = list.held = true;
+        list.scrollLeft = from - (m.clientX - x);
+      };
+      const end = () => {
+        removeEventListener('pointermove', move); removeEventListener('pointerup', end); removeEventListener('pointercancel', end);
+        if (!dragged) return;
+        // (the click that ends a drag opens nothing)
+        const eat = (c) => { c.preventDefault(); c.stopPropagation(); };
+        addEventListener('click', eat, { capture: true, once: true });
+        setTimeout(() => removeEventListener('click', eat, { capture: true }), 0);
+      };
+      addEventListener('pointermove', move); addEventListener('pointerup', end); addEventListener('pointercancel', end);
+    });
+    new ResizeObserver(() => list.bring()).observe(list);
+    addEventListener('resize', () => { list.held = false; list.bring(); });
+  }
+
   // The line of views (owner, 2026-12-20: "let's change the interface to make that list of tabs extensible, and itself (potentially) part of the world"):
   // ONE row of tabs, the views this world is shown in, in its order (GET /api/views: the world's WorldViews rows, or the ones the catalog suggests for its
   // type), each at its address (/?stop=<view id>; in a world, /worlds/<world>/v<n>/<view id>). here: the view this page shows. After the last a + opens
@@ -123,17 +169,20 @@ window.RulebookAdmin = (function () {
       const marks = `data-view="${esc(v.id)}" data-stop="${esc(v.stop?.StopId ?? v.id)}" title="${esc(hoverOf(v))}"${v.missing ? ' data-missing=""' : ''}`;
       return v.id === here
         ? `<span class="step here" aria-current="page" ${marks}>${words}<button type="button" class="step-menu" aria-haspopup="menu" aria-label="${esc(S('line-view-menu'))}" title="${esc(S('line-view-menu'))}"><span aria-hidden="true">\u25be</span></button></span>`
-        : `<a class="step" href="/?stop=${encodeURIComponent(v.id)}" ${marks} aria-label="${esc(v.label)}">${words}</a>`;
+        : `<a class="step" draggable="false" href="/?stop=${encodeURIComponent(v.id)}" ${marks} aria-label="${esc(v.label)}">${words}</a>`;
     }).join('');
     // (the + is the last of the row, drawn with it, so the line runs on to it)
     const add = document.createElement('button');
     add.type = 'button'; add.className = 'line-add'; add.setAttribute('aria-haspopup', 'dialog');
     add.innerHTML = '<span aria-hidden="true">+</span>';
     list.append(add);
-    // (the row of tabs scrolls sideways when it is wider than its place: the tab shown is brought into sight, clear of the + that stays at the row's end)
-    const bring = () => { const shown = list.querySelector('.step.here'); if (!shown || !add.isConnected) return; const r = list.getBoundingClientRect(), t = shown.getBoundingClientRect(), room = add.offsetWidth + 16; if (t.right > r.right - room) list.scrollLeft += t.right - (r.right - room); else if (t.left < r.left) list.scrollLeft -= r.left - t.left; };
+    // (the row of tabs scrolls sideways when it is wider than its place: the tab shown is brought into sight. Another tab shown, or other tabs, and the row is
+    // placed afresh, wherever a reader had taken it)
+    scrollingRow(list);
+    const key = JSON.stringify([here, views.map((v) => v.id)]);
+    if (list.dataset.tabs !== key) { list.dataset.tabs = key; list.held = false; }
     // (now, and once the line's looks and its letters are in: until then the tabs are not yet as wide as they will be)
-    bring(); requestAnimationFrame(bring); for (const ms of [150, 600]) setTimeout(bring, ms); document.fonts?.ready.then(bring);
+    list.bring(); requestAnimationFrame(list.bring); for (const ms of [150, 600]) setTimeout(list.bring, ms); document.fonts?.ready.then(list.bring);
     add.title = S('line-add-hint'); add.setAttribute('aria-label', S('line-add'));
     // What a click on the tab's menu does: a small box under it, closed by a click elsewhere or Escape.
     const pop = (anchor, html, wire) => {

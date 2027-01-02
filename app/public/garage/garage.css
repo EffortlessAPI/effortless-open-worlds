@@ -8,6 +8,9 @@ h1 { margin: 0; font-size: 1.35rem; }
 .lede { margin: 4px 0 10px; color: var(--quiet); max-width: 80ch; }
 .note { margin: 0 0 8px; padding: 8px 12px; border-radius: 10px; background: #fff3c4; color: #6b4e00; max-width: 80ch; }
 .note[hidden] { display: none; }
+/* Framed in a stop the heading is gone and the note would start at the top of the page, under the three counts and the world's bar (both fixed there:
+   ../street/scene/factsbar.css, worldbar.css): it starts below the counts. */
+html.in-frame #note { margin-top: 36px; }
 #message { min-height: 1.3em; margin: 0; color: #a8201a; }
 .scene { position: relative; }
 #garage { width: 100%; height: auto; display: block; border-radius: 14px; border: 1px solid var(--line); background: #dff1ff; user-select: none; touch-action: none; }

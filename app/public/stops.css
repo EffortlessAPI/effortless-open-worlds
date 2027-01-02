@@ -4,6 +4,7 @@
 /* Every tab keeps its name, however narrow the band (owner, 2027-01-01: "they should probably always be expanded and then scroll ... we don't want anyone to
    have to click through 5 tabs to find what they want"): the tabs are one row that scrolls sideways, the + staying at the end of what is in sight. */
 .band .steps.line .line-stops { display: flex; flex-wrap: nowrap; align-items: center; gap: 0; min-width: 0; flex: 0 1 auto; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.45) transparent; padding: 2px 0; }
+.band .steps.line .line-stops.more-left { -webkit-mask-image: linear-gradient(to right, transparent, #000 36px); mask-image: linear-gradient(to right, transparent, #000 36px); }   /* there are tabs to the left (admin-shared.js scrollingRow) */
 .band .steps.line .line-stops > .step { flex: none; white-space: nowrap; }
 .band .steps.line .line-stops > .step .long { display: inline; }   /* (the shared sheet folds a step's name away in a narrow band: never on the line) */
 .band .steps.line .line-stops > .line-add { flex: none; position: sticky; right: 0; z-index: 1; background: var(--band); box-shadow: -10px 0 8px -4px var(--band); }

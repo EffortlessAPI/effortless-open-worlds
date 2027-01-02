@@ -161,8 +161,9 @@ function drawStatic() {
   drawLot();
   for (const v of L.vendors) drawVendor(v);
   if (plan.none) {
-    const cx = L.W / 2, sign = mk('g', { class: 'no-garage', transform: `translate(${cx} 250)` }, layers.building);
-    mk('rect', { x: -4, y: 30, width: 8, height: FLOOR - 280, fill: '#6b4a2b' }, sign);
+    // (high enough that the lot's parking sign, which it can stand in front of, is whole under it)
+    const cx = L.W / 2, sign = mk('g', { class: 'no-garage', transform: `translate(${cx} 160)` }, layers.building);
+    mk('rect', { x: -4, y: 30, width: 8, height: FLOOR - 190, fill: '#6b4a2b' }, sign);
     mk('rect', { x: -210, y: -40, width: 420, height: 76, rx: 10, fill: '#fffdf5', stroke: '#1c2a3a', 'stroke-width': 2.5 }, sign);
     const t = mk('text', { class: 'no-garage-words', y: -10 }, sign); t.textContent = view.world?.Label ?? '';
     const u = mk('text', { class: 'no-garage-sub', y: 16 }, sign); u.textContent = words('garage-none', { world: view.world?.Label ?? '', garage: classLabel(plan.terms.garage) }).split(':')[0];
@@ -203,11 +204,14 @@ function drawGarage(g) {
   for (const dx of [-sw / 2 + 24, sw / 2 - 24]) mk('rect', { x: dx - 3, y: 22, width: 6, height: 20, fill: '#3b3f46' }, sign);
   mk('rect', { x: -sw / 2, y: -28, width: sw, height: 52, rx: 10, fill: '#fff4d6', stroke: '#9b2f1f', 'stroke-width': 4 }, sign);
   const t = mk('text', { class: 'roof-words', y: 9 }, sign); t.textContent = name;
+  // (a name longer than the widest sign its building takes is drawn narrower, so it stays on the sign)
+  if (t.getComputedTextLength() > sw - 30) { t.setAttribute('textLength', String(sw - 30)); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
   const bulbs = Math.floor(sw / 22);
   for (let i = 0; i < bulbs; i++) for (const y of [-28, 24]) mk('circle', { class: `bulb ${i % 2 ? 'odd' : 'even'}`, cx: -sw / 2 + 11 + i * ((sw - 22) / Math.max(1, bulbs - 1)), cy: y, r: 3.2 }, sign);
   // The shop's wall clock over the first garage's left corner: the world's own now, which a job's quote, promise and lateness are all read against.
+  // It hangs wholly above the roof sign (face and digits end over the sign's top bulbs), so a sign as wide as its building never runs under it.
   if (!clockEls) {
-    const c = mk('g', { class: 'wall-clock', id: 'wall-clock', transform: `translate(${g.x0 + 52} 66)` }, front);
+    const c = mk('g', { class: 'wall-clock', id: 'wall-clock', transform: `translate(${g.x0 + 52} 28)` }, front);
     clockEls = clockFace(mk, c, { r: 26, digitsClass: 'wall-clock-digits' });
     mk('title', {}, c).textContent = words('garage-clock-title');
   }
