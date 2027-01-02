@@ -75,7 +75,7 @@
       box.addEventListener('click', async (e) => {
         if (busy) return;
         if (e.target === box || e.target.closest('.tp-cancel')) return box.close();                    // (a press beside the popup is Cancel)
-        const tab = e.target.closest('[data-view]');
+        const tab = e.target.closest('.tp-views [data-view]');          // (a heading of this popup's own: the stop's page around it says its view on its body, as data-view too)
         if (tab) { shown = views.find((v) => v.id === tab.dataset.view); draw(); $('.tp-list').scrollTop = 0; return; }
         // (All and None are of the list on show: the view that is open, and what the words typed leave of it)
         if (e.target.closest('.tp-all')) { for (const t of shown.terms) if (offered(t) && matches(t)) ticked.add(t.id); trouble = ''; return draw(); }

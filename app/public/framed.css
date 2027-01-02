@@ -18,6 +18,11 @@ html.framed-graph .stage > * { grid-column: 1 / -1; }
 html.framed-graph .stage > svg#graph { grid-column: 1; grid-row: 2; width: 100%; height: 100%; min-height: 0; max-height: none; margin: 0; }
 html.framed-graph .world-grid.nothing-follows .stage > svg#graph { grid-column: 1 / -1; }
 html.framed-graph .world-grid.nothing-follows .world-main { display: none; }
+/* What there is to say (graph.js puts the tray here) lies over the top of the picture, in the picture's own place of the grid, so its coming and going moves nothing;
+   the pointer goes through it to what is under it. In a page that scrolls it stays at the top of what can be seen. */
+html.framed-graph .stage > .tray { grid-column: 1; grid-row: 2; align-self: start; justify-self: start; position: sticky; top: 6px; z-index: 5; max-width: calc(100% - 16px); padding: 6px 0 0; pointer-events: none; }
+html.framed-graph .stage > .tray .form-message { border: 1px solid var(--line); box-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.45); overflow-wrap: anywhere; }
+html.framed-graph .stage > .tray a, html.framed-graph .stage > .tray button { pointer-events: auto; }
 html.framed-graph .stage-head { flex-wrap: nowrap; align-items: flex-start; }
 html.framed-graph .stage-head h2 { display: none; }
 html.framed-graph .headline div { min-width: 0; flex-direction: row; align-items: baseline; gap: 6px; padding: 2px 10px; }

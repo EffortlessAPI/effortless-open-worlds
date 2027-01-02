@@ -11,7 +11,7 @@ import { ws, engines, explainer, tables, tablesEngine, engineOf, engineIdOf, wor
 import { route, write, takeFiles, worldNow } from '../core/state.mjs';
 import { rowAdd, rowChange } from './admin.mjs';
 import { comesWith, leftBehind } from '../lib/left-behind.mjs';
-import { changeViews, bringPortrait, wearPicture, picturesUsed, builtIns, worldViews } from './views.mjs';
+import { changeViews, bringPortrait, wearPicture, wearWidgetPicture, picturesUsed, builtIns, worldViews } from './views.mjs';
 import { termsOf, termSources, definitionOf, besideOf, between } from '../lib/terms.mjs';
 import { hiddenInRows } from '../lib/world-kinds.mjs';
 import { createKinds } from '../lib/kinds.mjs';
@@ -177,7 +177,8 @@ async function bringTerms(ids) {
   for (const a of among) { if (!parts.axioms.has(a.id)) parts.axioms.set(a.id, a); rules.add(a.kind); }
   const lacking = {
     // (a class says it shares no member with another only where the other is in the world or comes with it: Pizza without its toppings says nothing of them)
-    classes: [...parts.classes.values()].filter((c) => !ws.get('Things', c.id)).map((c) => { const { disjointWith: _, ...row } = c, here = apart(c.id).filter((id) => parts.classes.has(id) || ws.get('Things', id)?.Kind === 'class'); return here.length ? { ...row, disjointWith: here } : row; }),
+    // (a thing of the world with a class's id, somebody's "House" in a world with no such class, is not that class: grow.mjs refuses it by name)
+    classes: [...parts.classes.values()].filter((c) => ws.get('Things', c.id)?.Kind !== 'class').map((c) => { const { disjointWith: _, ...row } = c, here = apart(c.id).filter((id) => parts.classes.has(id) || ws.get('Things', id)?.Kind === 'class'); return here.length ? { ...row, disjointWith: here } : row; }),
     properties: [...parts.properties.values()].filter((p) => !ws.get('Properties', p.id)),
     axioms: [...parts.axioms.values()].filter((a) => !ws.get('PropertyAxioms', a.id)),
     definitions: [...parts.definitions.values()].filter((d) => !hasDefinition(d.ClassDefinitionId)),
@@ -446,8 +447,10 @@ async function changeWorld(req, ops) {
     } else if (op.op === 'home') {
       // A new home of the world for somebody (the street's empty lot): a House whose number is the world's next (Graphs.NextHouseNumber, worked out by
       // the engine from the houses' numbers: 101 when none is higher), on the street the page names, and the person's has home. One a change: the next
-      // number is the world's answer to the rows as they were before it.
+      // number is the world's answer to the rows as they were before it. It wears the picture of the widget that draws homes, as the built-in worlds' homes do.
       if (ops.filter((o) => o.op === 'home').length > 1) throw new Error('One new home a change: the next one takes the number the world works out after this one');
+      const lacks = ['House', 'houseNumber', 'onStreet', 'hasHome'].filter((id) => !(ws.get('Properties', id) || ws.get('Things', id)?.Kind === 'class'));
+      if (lacks.length) throw new Error(`A new home is said with what this world does not have yet: ${lacks.map((id) => ws.get('ViewTerms', id)?.Label ?? id).join(', ')}. Take that in first, from the list under a view that draws homes`);
       const who = individual(op.of), street = String(op.street ?? '').trim();
       if (!street) throw new Error('A new home is on a street: send street');
       const [g] = await engine.read('Graphs', ['NextHouseNumber']);
@@ -461,6 +464,7 @@ async function changeWorld(req, ops) {
       explainer.stateFact(next, thing.ThingId, prop('houseNumber'), null, String(number));
       explainer.stateFact(next, thing.ThingId, prop('onStreet'), null, street);
       explainer.stateFact(next, who, prop('hasHome'), thing.ThingId, null);
+      ws.patch('Things', thing.ThingId, { Portrait: await wearWidgetPicture('Dwelling') });
     } else if (op.op === 'leave') {
       // Whoever leaves takes the rows that name them (explainer.removeThings), and the candidate rows follow the cast.
       explainer.removeThings([individual(op.id)]);

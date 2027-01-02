@@ -133,12 +133,23 @@ function wearPicture(id) {
   if (id.includes('/')) return bringPortrait(id).portrait;
   const row = ws.hub.doc.Pictures.data.find((r) => r.PictureId === id);
   if (!row) throw new Error(`The platform has no picture ${id}`);
-  const image = pictureImage(row), same = ws.rows('Portraits').find((p) => p.Image === image);
+  return wearImage(row.PictureId, row.Label, pictureImage(row));
+}
+function wearImage(id, label, image) {
+  const same = ws.rows('Portraits').find((p) => p.Image === image);
   if (same) return same.PortraitId;
-  let portrait = row.PictureId;
-  for (let n = 2; ws.get('Portraits', portrait); n++) portrait = `${row.PictureId}${n}`;
-  ws.insert('Portraits', { PortraitId: portrait, DisplayName: row.Label, Page: null, Image: image, SortOrder: Math.max(0, ...ws.rows('Portraits').map((r) => Number(r.SortOrder) || 0)) + 1 });
+  let portrait = id;
+  for (let n = 2; ws.get('Portraits', portrait); n++) portrait = `${id}${n}`;
+  ws.insert('Portraits', { PortraitId: portrait, DisplayName: label, Page: null, Image: image, SortOrder: Math.max(0, ...ws.rows('Portraits').map((r) => Number(r.SortOrder) || 0)) + 1 });
   return portrait;
+}
+// The picture of what a widget draws, as a portrait of this world: the one its entry in the catalog wears (Dwelling: a house, the picture the built-in worlds' homes
+// wear), for something the platform makes in the widget's own terms (routes/world.mjs `home`). Named as the library names the same picture; null for an entry with none.
+async function wearWidgetPicture(widget) {
+  const spec = (await fromCatalog((file) => portraitsInCatalog(ws, WORLDS_DIR, { file })))[widget];
+  if (!spec) return null;
+  const image = portraitImage(spec, widget), known = library().pictures.find((p) => p.image === image);
+  return wearImage(known?.id ?? `${widget}Picture`, known?.label ?? widget, image);
 }
 // The pictures a change put on somebody (its ops, as the page said them), remembered as the ones used last.
 const picturesUsed = (ops) => pictureUses.add(ops.filter((o) => ['join', 'portrait'].includes(o.op)).map((o) => o.picture ?? o.portraitFrom).filter((id) => id != null).map((id) => ({ id: String(id) })));
@@ -235,4 +246,4 @@ app.get('/api/visualizers/:id', route(async (req) => {
 }));
 }
 
-export { fullRows, WORLDS_DIR, WORLD_KEY, builtIns, builtInRows, worldFileOf, savedCatalog, worldPicture, worldSaid, viewsSaid, worldViews, changeViews, bringPortrait, wearPicture, picturesUsed };
+export { fullRows, WORLDS_DIR, WORLD_KEY, builtIns, builtInRows, worldFileOf, savedCatalog, worldPicture, worldSaid, viewsSaid, worldViews, changeViews, bringPortrait, wearPicture, wearWidgetPicture, picturesUsed };

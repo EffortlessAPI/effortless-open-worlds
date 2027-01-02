@@ -279,3 +279,6 @@ The line of stops is built (its plan, `SLICE-PLAN.md`, was retired on 2026-12-14
   as before. Test: `graph-card-stays-whole.test.mjs`.
 - **At phone width** (found while a film was made of the graph 560 to 600 px wide) the hint over the unlinked is laid in as many lines as the picture's width
   needs, with the unlinked under its last line, and "Nothing is concluded yet" starts inside its list. Test: `graph-narrow-page.test.mjs`.
+- **What the graph has to say lies over the picture.** "Cora has joined the world" stood in a bar above the graph, and when it went the graph jumped up under the
+  pointer. `graph.js` puts the header's tray into the picture's own place of the page's grid (`framed.css`, top left, the pointer goes through it), in the
+  graph alone and beside a view. Test: `graph-message-moves-nothing.test.mjs`.

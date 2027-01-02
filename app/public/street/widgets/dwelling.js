@@ -77,6 +77,9 @@ function drawLot(h) {
   h.windows = [];
 }
 
+// The terms a new home on the lot is said with, as the catalog binds them to this widget's roles: that it is a home, its number, its street, and whose it is.
+const newHomeTerms = () => ['home', 'number', 'street', 'stated'].map((role) => S.term('Dwelling', role));
+
 // A house's windows are lit while somebody is at home in it.
 function light(home) { for (const h of S.L.houses) for (const w of h.windows) w.classList.toggle('occupied', home.has(h.i)); }
 
@@ -84,5 +87,5 @@ export default {
   id: 'dwelling',
   roles: { requires: ['an individual that is a Person, who lives at a home of the world or nowhere it says'], supports: ['gathering', 'quarrel', 'ring'] },
   install(scene) { S = scene; },
-  arrange, settle, draw, light,
+  arrange, settle, draw, light, newHomeTerms,
 };

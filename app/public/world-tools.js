@@ -168,6 +168,10 @@
     if (Object.keys(values).length) ops.push({ op: 'set', values });
     return { ops, also };
   }
+  // Which of some terms a view can draw (`terms`: that view's, from GET /api/world/terms) have to be taken into the world before a fact is said with them, as ids for
+  // { op: 'bring' }: those this world does not have or keeps out, and those it has without something they need (a world that took in the height board before the limit
+  // came with it). A term the view does not draw is not this list's to bring.
+  const toBring = (terms, ids) => [...new Set(ids)].filter((id) => { const t = terms.find((x) => x.id === id); return !!t && (t.state !== 'in' || t.brings.length > 0); });
   // The links one individual can be stated to have to another: the kinds of link the world keeps that a reader may state.
   const linkable = (view) => need(view, 'properties').filter((p) => p.PropertyKind === 'object' && p.IsOutOfOntology !== true && p.IsUserAddable === true).map((p) => ({ id: p.PropertyId, label: p.Label }));
   // Which kind of link words mean: one the world has, whatever the case (switched on when the world keeps it out), or a new one, made by the same change.
@@ -191,5 +195,5 @@
 
   // The small trash can beside a stated fact, on the street's lists and the graph's (its only drawing: one icon, so both draw the same one).
   const TRASH = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M3 4.5h10M6.5 4.5V3h3v1.5M4.5 4.5l.6 8.2c0 .4.4.8.8.8h4.2c.4 0 .8-.4.8-.8l.6-8.2M7 7v4M9 7v4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  return { isWording, articled, needsAn, waiting, joinOp, newOp, fromOp, otherWorldsHtml, leaveOps, facts, unstateOp, picks, pickOps, linkable, statable, linkInWords, spaced, TRASH };
+  return { isWording, articled, needsAn, waiting, joinOp, newOp, fromOp, otherWorldsHtml, leaveOps, facts, unstateOp, picks, pickOps, toBring, linkable, statable, linkInWords, spaced, TRASH };
 });

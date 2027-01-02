@@ -1113,6 +1113,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/graph-message-moves-nothing.test.mjs": {
+   "green": true,
+   "seconds": 26,
+   "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/graph-narrow-page.test.mjs": {
    "green": true,
    "seconds": 4,
@@ -1953,6 +1960,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/street-lot-in-a-bare-world.test.mjs": {
+   "green": true,
+   "seconds": 16,
+   "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/street-music.test.mjs": {
    "green": true,
    "seconds": 7,
@@ -2055,6 +2069,13 @@
    "green": true,
    "seconds": 9,
    "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/terms-pick-in-a-stop.test.mjs": {
+   "green": true,
+   "seconds": 3,
+   "pass": 1,
    "fail": 0,
    "skipped": 0
   },

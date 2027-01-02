@@ -49,6 +49,9 @@
     quiet: () => !!drag || !!document.getElementById('person-pop')?.open,
     drawn: () => V?.rowsAt,
   });
+  // What there is to say lies over the picture's top edge (framed.css), so the picture stays where it is when a message comes and when it goes. Until 2027-01-01 the
+  // tray stood above the graph, and when "Cora has joined the world" left, the graph jumped up under the pointer.
+  if (GRAPH) $('stage').append($('tray'));
   const T = (key, values = {}) => {
     if (V.texts[key] == null) throw new Error(`The rulebook has no world text "${key}": the app was started before this page was made, so stop it and start it again (./start.sh)`);
     return V.texts[key].replace(/\{(\w+)\}/g, (_, k) => values[k]);

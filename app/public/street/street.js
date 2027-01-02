@@ -387,6 +387,20 @@ const termOf = (widget, role) => {
     await refresh();
     worldChanged();       // the world's graph beside this page draws again at once
   }
+  // A drop, and what a menu of the street answers, is said in the street's own terms, and a world built by hand may not have them yet: the ones it lacks are taken in first, with what they need, as the + under
+  // the picture does (view-terms.js). That is a change of its own (the server takes `bring` alone), sent only when something is lacking; then what the drop says.
+  async function dropEdits(ops) {
+    say('');
+    const ids = ops.flatMap((o) => (o.op === 'home' ? Dwelling.newHomeTerms() : o.op === 'state' ? [o.property] : []));
+    if (ids.length) {
+      const res = await fetch(`/api/world/terms?page=${encodeURIComponent(location.pathname)}`), said = await res.json();
+      if (!res.ok) throw new Error(said.error || `/api/world/terms answered ${res.status}`);
+      // (a street opened by its address in a world that does not list it among its views has no terms to take in: the world answers the drop as it is)
+      const terms = Tools.toBring(said.views.find((v) => v.id === said.here)?.terms ?? [], ids);
+      if (terms.length) await postEdits([{ op: 'bring', terms }]);
+    }
+    await postEdits(ops);
+  }
   // A link is a fact of the world: taking it away is the fact stated from either end taken back, and making one is the fact stated.
   const statedLinks = (property) => lastView.links.filter((l) => l.property === property && l.stated);
   const unstateOf = (l) => ({ op: 'unstate', subject: l.subject, property: l.property, object: l.object });
@@ -428,7 +442,7 @@ const termOf = (widget, role) => {
   // owner, 2026-12-19, the main road is "the main street name"), and no longer the home they state.
   async function newHome(id) {
     const street = plan.households.find((h) => h.street)?.street || words('street-main-default');
-    await postEdits([...statedHomes(id).map(unstateOf), { op: 'home', of: id, street }]);
+    await dropEdits([...statedHomes(id).map(unstateOf), { op: 'home', of: id, street }]);
   }
   async function moveStudent(id, from, to) {
     // They attend the place they were dropped on, and no other: every other place of theirs goes (a place that is no school yet counts too,
@@ -437,7 +451,7 @@ const termOf = (widget, role) => {
     const ops = mine.filter((l) => l.object !== to).map((l) => ({ op: 'unstate', subject: id, property: termOf('DailyTrip', 'goesTo'), object: l.object }));
     if (!mine.some((l) => l.object === to)) ops.push({ op: 'state', subject: id, property: termOf('DailyTrip', 'goesTo'), object: to });
     if (!ops.length) return;
-    await postEdits(ops);
+    await dropEdits(ops);
   }
   // One individual's card, beside the avatar it is of: the world page in a frame (scene/card.js, shared with every visualizer that opens one). A change
   // made in it is the street's to look at (and the stop's graph's).
@@ -777,7 +791,7 @@ const termOf = (widget, role) => {
       ...(at?.by ?? []).map(kindWords),
       ...f.at.filter((a) => a.house !== house).map((a) => words('street-home-also', { address: name(a.house) }))];
   };
-  const act = (ops) => (ops.length ? postEdits(ops).catch((e) => { console.error(e); say(e.message); }) : Promise.resolve());
+  const act = (ops) => (ops.length ? dropEdits(ops).catch((e) => { console.error(e); say(e.message); }) : Promise.resolve());
   // -- the plus: the portraits nobody wears yet. A click adds that one to the world and the list goes; with nothing known about them yet they wait in the list of
   // unknowns. Its foot: everyone leaves the world, asked twice (Undo brings them back).
   // After the portraits, a + adds somebody (something) new by a name typed there (Tools.newOp).

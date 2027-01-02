@@ -279,6 +279,13 @@ be able to go to a visualizer, and then be able to easily populate that visualiz
   with it. The same gap was in Workflow, Railway, Control Room, Family Tree, Family Map and Pizzeria. Test: `testing/app/bring-keeps-axioms.test.mjs` (45050-45055), which compares
   every view's terms with each world it was made for.
 
+- **A drop on the Street takes in what it needs** (2027-01-01, from a film of a world built by hand, where a drop on the empty lot was refused with `Properties has no
+  row "houseNumber"`). `dropEdits` (`street.js`) asks which of the terms the drop is said with are lacking (`toBring` in `world-tools.js`, which the + under a view
+  uses too), sends one `bring` for them, and then the drop. The terms of a new home are those the catalog binds to the Dwelling widget's roles home, number,
+  street and stated. A home made there wears the picture the Dwelling widget wears in the catalog, 🏠, as the homes of Bremen and Emoji Town do
+  (`wearWidgetPicture`). Test: `street-lot-in-a-bare-world.test.mjs`.
+- The popup of ticks is drawn in the stop's page, whose body carries `data-view`: it looks for a view's heading inside itself only. Test: `terms-pick-in-a-stop.test.mjs`.
+
 ## The room a picture has, and the bar under it (2027-01-01)
 
 Owner, of a fair of one ride drawn 565 px wide in a pane of 1,190: "the bar at the bottom of that visualizer (and all of them that have the docs like that

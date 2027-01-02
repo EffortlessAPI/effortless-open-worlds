@@ -80,9 +80,8 @@ async function edit(ops) {
   return said;
 }
 const attempt = async (fn) => { busy = true; trouble = ''; draw(); try { await fn(); } catch (e) { console.error(e); trouble = e.message; } finally { busy = false; draw(); } };
-// A term this world does not have yet is taken in first, with what it needs; and one it has without something it needs (a world that took in the height board before
-// the limit came with it) gets that.
-const have = async (id) => { if (term(id).state !== 'in' || term(id).brings.length) await edit([{ op: 'bring', terms: [id] }]); };
+// A term this world does not have yet is taken in first, with what it needs (world-tools.js toBring).
+const have = async (id) => { const terms = window.WorldTools.toBring(mine.terms, [id]); if (terms.length) await edit([{ op: 'bring', terms }]); };
 
 box.addEventListener('click', (e) => {
   if (busy) return;
