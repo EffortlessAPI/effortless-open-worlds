@@ -12,8 +12,7 @@ h1 { margin: 0; font-size: 1.35rem; }
 .scene { position: relative; }
 #fair { width: 100%; height: auto; display: block; margin-inline: auto; border-radius: 14px; border: 1px solid var(--line); background: #bfe6ff; user-select: none; touch-action: none; }
 
-/* One ride alone: a square that fits the window, with its way back to the whole fair. */
-#fair.zoomed { margin: 0 auto; aspect-ratio: 1; }
+/* One ride alone: a square that fits the page's room (street/scene/room.js), with its way back to the whole fair. */
 .unzoom { position: absolute; top: 10px; left: 10px; z-index: 3; height: 34px; padding: 0 14px; border: 1px solid var(--line); border-radius: 17px; background: var(--panel); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; }
 .unzoom[hidden] { display: none; }
 
@@ -78,7 +77,7 @@ h1 { margin: 0; font-size: 1.35rem; }
 .countdown .left { font: 900 15px Figtree, system-ui, sans-serif; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: #ff3d6e; stroke-width: 3.5px; stroke-linejoin: round; }
 .moment { pointer-events: none; }
 .moment text { font: 900 15px Figtree, system-ui, sans-serif; fill: #2a7a3a; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
-.ridden { margin: 8px 0 0; font-size: 13px; color: var(--quiet); }
+.ridden { margin: 10px 14px 0; font-size: 13px; color: var(--quiet); }
 .ridden[hidden] { display: none; }
 .ridden b { color: var(--ink); margin-right: 4px; }
 

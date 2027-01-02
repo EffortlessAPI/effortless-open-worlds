@@ -83,7 +83,7 @@ h1 { margin: 0; font-size: 1.35rem; }
 .link-menu button.cancel { color: var(--quiet); font-size: 12px; }
 
 /* Who is picked, and their ancestors: a line under the tree. */
-.lineage { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--line); max-width: 110ch; }
+.lineage { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--line); white-space: nowrap; overflow-x: auto; scrollbar-width: thin; }      /* (one line, whoever is picked: the picture over it keeps its size) */
 .lineage b { color: #6b3d14; }
 .lineage .chip { display: inline-block; margin: 0 2px; padding: 0 7px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: #fff; }
 .lineage .chip.ancestor { background: #c98a06; } .lineage .chip.grandparent { background: #8a4f9e; } .lineage .chip.descendant { background: var(--kin); }

@@ -870,7 +870,7 @@ function carriedList() {
     + plan.carriedKinds.map((k) => `<div class="carried-kind" data-kind="${esc(k.property)}"><span>${esc(k.words)}</span><b>${k.count}</b></div>`).join('') : '';
   aside.hidden = !plan.carried.length && !plan.carriedKinds.length;
   // (over the kitchen's own wall at the right end of the pass, never over the yard: the vans' signs and the clock stand there)
-  aside.style.top = `${((CEIL + 16) / L.H) * 100}%`; aside.style.right = `${((L.W - L.door.x) / L.W) * 100 + 1}%`;
+  aside.style.top = `max(44px, ${((CEIL + 16) / L.H) * 100}%)`; aside.style.right = `${((L.W - L.door.x) / L.W) * 100 + 1}%`;
 }
 
 // ------------------------------------------------------------------------------------------------ the world, looked at every couple of seconds

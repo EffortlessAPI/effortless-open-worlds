@@ -11,6 +11,7 @@ import { pencil } from '../street/scene/pencil.js';
 import { cardPopup } from '../street/scene/card.js';
 import { worldBar } from '../street/scene/worldbar.js';
 import { notesInto } from '../street/widgets/notes.js';
+import { shapeOfRoom } from '../street/scene/room.js';
 import Links from '../street/widgets/links.js';
 import { factsBar, lightFacts, loadTools } from '../street/scene/factsbar.js';
 import { picking, pencils } from '../street/scene/pick.js';
@@ -46,14 +47,12 @@ const LINE = 9;
 const WIDE = 1120, EDGE = 0.085;
 // The trains are drawn at TRAIN of their size, so more of them fit on the line ("make the trains just slightly smaller so that more of them fit").
 const TRAIN = 0.8;
-// The shape of the place the picture is shown in: in a stop's frame, the part of the frame on the screen less its header band (12 px: railway.css
-// caps the picture there), so the drawing fills it. The stop's page scrolls its header off, so unscrolled its frame runs past the window's foot by the
-// header's height: the picture is drawn for what shows (it stood 42 px past the foot, Old Bess's tag in the depot under it). A page of its own scrolls,
-// and is drawn WIDE. Read from the windows, never from what stands above the picture, so a line of words appearing over it never moves the stations.
-function aspectOfPlace() {
+// The shape of the place the picture is shown in: in a stop's frame, the room over the list under it (street/scene/room.js), so the drawing fills it; `least` is the
+// narrowest the line can be drawn. A page of its own is drawn WIDE. Never measured from what stands above the picture, so a line of words appearing over it
+// never moves the stations.
+function aspectOfPlace(least) {
   if (!document.documentElement.classList.contains('in-frame')) return WIDE / H;
-  const frame = window.frameElement, shows = frame ? window.parent.innerHeight - Math.max(0, frame.getBoundingClientRect().top) : window.innerHeight;
-  const wide = svg.parentElement.getBoundingClientRect().width, tall = Math.min(window.innerHeight, shows) - 12;
+  const { wide, tall } = shapeOfRoom(H / least);
   return wide > 0 && tall > 0 ? wide / tall : WIDE / H;
 }
 const CAR = { express: ['coach', 'coach'], freight: ['wagon', 'wagon', 'van'], train: ['coach'] };
@@ -109,13 +108,14 @@ const classLabel = (id) => view.classes?.find((c) => c.id === id)?.label ?? id;
 const ruleLabel = (id) => view.rules?.find((r) => r.RuleId === id)?.Label ?? id;
 const rulesWords = (ids) => ids.map(ruleLabel).join(', ');
 
+let drawnFor = 0, leastWide = WIDE;      // (the shape the drawing was made for, and the narrowest it can be made)
 // Where everything stands: each station at its place on the map (mapOf: a column a piece of track, a branch a row up into the hills), the river through
 // the middle of the line, and a bridge wherever a piece of track crosses it.
 function layout() {
   const place = mapOf(plan, kept);
   kept = place;
   const cols = Math.max(0, ...Object.values(place).map((p) => p.col)), rows = Math.max(0, ...Object.values(place).map((p) => p.row));
-  const fit = Math.max(WIDE, H * aspectOfPlace()), X0 = Math.round(fit * EDGE);
+  const fit = Math.max(WIDE, H * (drawnFor = aspectOfPlace(leastWide = Math.max(WIDE, (cols * COL) / (1 - 2 * EDGE))))), X0 = Math.round(fit * EDGE);
   const col = Math.max(COL, (fit - 2 * X0) / Math.max(1, cols)), W = Math.max(fit, 2 * X0 + cols * col);
   // (a station up in the hills stands half a column along from the one below it, so the track down to that one never runs through a station)
   const at = new Map(plan.stations.map((s) => [s.id, { x: X0 + (place[s.id].col + (place[s.id].row ? 0.5 : 0)) * col, y: BASE - place[s.id].row * ROW }]));
@@ -1353,9 +1353,9 @@ async function look() {
 const guard = () => look().catch((e) => { console.error(e); say(e.message); });
 onWorldChanged(() => guard());      // (the page around says look, or another page of the browser changed the world: ../world-changes.js)
 setInterval(guard, 2500);
-// (the place the picture is shown in changed shape: drawn again to fit it, every station where it was on the map)
+// (the place the picture is shown in changed shape, the window's or the bar's under it let go: drawn again to fit it, every station where it was on the map)
 let resized = 0;
-window.addEventListener('resize', () => { clearTimeout(resized); resized = setTimeout(() => { seen = ''; guard(); }, 150); });
+window.addEventListener('erb-room', () => { clearTimeout(resized); resized = setTimeout(() => { if (L && Math.abs(aspectOfPlace(leastWide) - drawnFor) > 0.002) { seen = ''; guard(); } }, 150); });
 
 // ------------------------------------------------------------------------------------------------ the scene's motion
 // The trains run there and back along their routes, calling at every station on the way, puffing (a train that cannot go stands, its fire banked); the river flows; the clouds drift; the signal

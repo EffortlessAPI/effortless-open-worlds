@@ -95,9 +95,9 @@ html.in-frame body { padding: 0; }
 html.in-frame header { padding: 0 12px; }       /* nothing in it but a message when there is one: no line of controls over the street any more */
 html.in-frame header h1, html.in-frame header .lede { display: none; }
 html.in-frame #message, html.in-frame .hint { margin: 0; min-height: 0; }
-/* The street is as wide as the frame and as tall as that makes it (no empty band under it: the lists follow at once), and never taller than the frame under the controls. */
+/* (How large the street is drawn is the page's room: scene/room.js.) */
 html.in-frame .scene { background: #fff; }
-html.in-frame #street { height: auto; max-height: calc(100vh - 46px); border: 0; border-radius: 0; }
+html.in-frame #street { border: 0; border-radius: 0; }
 html.in-frame #trees { margin: 10px 12px; width: calc(100% - 24px); }
 .stop-words { pointer-events: none; }
 .stop-words button { pointer-events: auto; }

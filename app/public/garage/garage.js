@@ -92,7 +92,7 @@ function layout() {
   // (a parts supplier stands to the right of the lot: where a mechanic the world says is fetching parts is)
   const vendors = plan.vendors.map((v) => { const r = { id: v.id, label: v.label, x, w: VENDOR_W, cx: x + VENDOR_W / 2 }; x += VENDOR_W + 20; return r; });
   // (the list of what is not drawn lies over the right of the picture, about 170 px of the page wide: the picture leaves that much room, so it covers sky and never the supplier)
-  const aside = plan.carried.length || plan.carriedKinds.length ? Math.round(185 * x / Math.max(300, (svg.clientWidth || 1900) - 185)) : 0;
+  const aside = plan.carried.length || plan.carriedKinds.length ? Math.round(185 * x / Math.max(300, (svg.parentElement.clientWidth || 1900) - 185)) : 0;
   const W = Math.max(960, x + aside);
   const bays = new Map([...garages.flatMap((g) => g.bays), ...outside].map((b) => [b.id, b]));
   L = { W, garages, outside, lot, vendors, bays, lotPeople: lotPeople.map((p) => p.id) };

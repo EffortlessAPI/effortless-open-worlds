@@ -1,13 +1,15 @@
 // The list under a view of what it can draw (owner, 2027-01-01: "we can also list those things (hopefully presented in a friendly way) underneath any visualizers
 // at the bottom", "I want to be able to go to a visualizer, and then be able to easily populate that visualizer manually, or with the help of discuss").
 //
-// A view's page loads this file and nothing else: it finds which view the page is, by its address, and draws itself after the page's `main`. Each kind of thing
+// A view's page loads this file and nothing else: it finds which view the page is, by its address, and draws itself in the list docked under the page's picture, after
+// the notes of what the world holds (street/scene/room.js: the list, and the bar that sizes it). Each kind of thing
 // and kind of fact the view knows stands there with its name, what it is (the rulebook's ViewTerms) and how many the world has. A + puts one in: a thing through
 // the dialog that adds one (add-thing.js), its kind picked already, a fact through the one popup that states facts (fact-pop.js). One
 // this world does not have yet is taken into its ontology first, with what it needs.
 // "Add several at once" is the popup of ticks (terms-pick.js); "Ask Discuss" opens the conversation with a first sentence in its box. What the world works out is
 // folded at the foot. Nothing is decided here: the terms are GET /api/world/terms, the world GET /api/world, a change POST /api/world/edit.
 import { worldChanged, onWorldChanged } from './world-changes.js';
+import { nameUnder } from './street/scene/room.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const engine = () => new URL(location.href).searchParams.get('backend') ?? '';
@@ -58,6 +60,8 @@ function item(t) {
 }
 function draw() {
   box.hidden = !mine;
+  const noted = !!document.querySelector('#under-list .world-notes');
+  nameUnder({ title: mine ? words(noted ? 'under-title' : 'terms-under-title', { view: mine.label }) : words('under-title-world'), about: words('under-about'), fold: words('under-fold'), unfold: words('under-unfold') });
   if (!mine) return;
   const shown = mine.terms.filter((t) => t.state !== 'undefined'), said = shown.filter((t) => !t.workedOut), worked = shown.filter((t) => t.workedOut);
   const list = (items) => `<ul>${items.map(item).join('')}</ul>`, group = (key, items) => (items.length ? `<h3>${esc(words(key))}</h3>${list(items)}` : '');
@@ -76,8 +80,9 @@ async function edit(ops) {
   return said;
 }
 const attempt = async (fn) => { busy = true; trouble = ''; draw(); try { await fn(); } catch (e) { console.error(e); trouble = e.message; } finally { busy = false; draw(); } };
-// A term this world does not have yet is taken in first, with what it needs.
-const have = async (id) => { if (term(id).state !== 'in') await edit([{ op: 'bring', terms: [id] }]); };
+// A term this world does not have yet is taken in first, with what it needs; and one it has without something it needs (a world that took in the height board before
+// the limit came with it) gets that.
+const have = async (id) => { if (term(id).state !== 'in' || term(id).brings.length) await edit([{ op: 'bring', terms: [id] }]); };
 
 box.addEventListener('click', (e) => {
   if (busy) return;
@@ -105,7 +110,7 @@ box.addEventListener('click', (e) => {
   style.textContent = CSS; document.head.append(style);
   await script('/world-tools.js', () => window.WorldTools);
   await Promise.all([script('/fact-pop.js', () => window.FactPop), script('/terms-pick.js', () => window.TermsPick), script('/picture-pick.js', () => window.PicturePick), script('/add-thing.js', () => window.AddThing)]);
-  (document.querySelector('main') ?? document.body.lastElementChild).after(box);
+  document.getElementById('under-list').append(box);
   const again = () => { if (!busy) look().catch((e) => console.error(e)); };
   await look();
   onWorldChanged(again);

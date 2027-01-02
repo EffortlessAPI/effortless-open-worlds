@@ -64,12 +64,12 @@ export function notesInto(main, view, { words, onPick = null, sections = null } 
 }`;
     document.head.append(s);
   }
-  let box = main.querySelector(':scope > .world-notes');
+  let box = document.querySelector('.world-notes');
   if (!box) {
     box = document.createElement('div');
     box.className = 'world-notes';
     box.addEventListener('click', (e) => { const li = e.target.closest('[data-thing]'); if (li && onPick) onPick(li.dataset.thing); });
-    main.append(box);
+    (document.getElementById('under-list') ?? main).insertBefore(box, document.getElementById('view-terms'));      // (in the list docked under the picture, where the page has one: scene/room.js)
   }
   const all = sections ?? defaultSections(view, words);
   const html = all.filter((s) => s.lines.length || s.empty).map((s) => `<section><h2>${esc(s.title)}</h2><ul${s.id ? ` id="${esc(s.id)}"` : ''}>${s.lines.map((l) =>

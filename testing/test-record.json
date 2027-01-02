@@ -105,6 +105,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/bring-keeps-axioms.test.mjs": {
+   "green": true,
+   "seconds": 23,
+   "pass": 10,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/build-says-when-it-did-not-run.test.mjs": {
    "green": true,
    "seconds": 0,
@@ -571,6 +578,13 @@
    "green": true,
    "seconds": 8,
    "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/fair-board-by-hand.test.mjs": {
+   "green": true,
+   "seconds": 27,
+   "pass": 6,
    "fail": 0,
    "skipped": 0
   },
@@ -1127,6 +1141,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/graph-words-above-lines.test.mjs": {
+   "green": true,
+   "seconds": 12,
+   "pass": 2,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/grow-world.test.mjs": {
    "green": true,
    "seconds": 33,
@@ -1544,6 +1565,13 @@
    "green": true,
    "seconds": 3,
    "pass": 1,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/picture-fills-its-pane.test.mjs": {
+   "green": true,
+   "seconds": 93,
+   "pass": 10,
    "fail": 0,
    "skipped": 0
   },
@@ -2254,6 +2282,13 @@
    "fail": 0,
    "skipped": 0
   },
+  "testing/app/view-picker.test.mjs": {
+   "green": true,
+   "seconds": 25,
+   "pass": 4,
+   "fail": 0,
+   "skipped": 0
+  },
   "testing/app/views.test.mjs": {
    "green": true,
    "seconds": 4,
@@ -2468,6 +2503,13 @@
    "green": true,
    "seconds": 3,
    "pass": 6,
+   "fail": 0,
+   "skipped": 0
+  },
+  "testing/app/world-name-in-the-header.test.mjs": {
+   "green": true,
+   "seconds": 45,
+   "pass": 3,
    "fail": 0,
    "skipped": 0
   },
