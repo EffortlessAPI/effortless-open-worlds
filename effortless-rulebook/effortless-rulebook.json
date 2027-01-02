@@ -7634,6 +7634,8 @@
       { "WorldTextId": "fair-too-tall", "Text": "Too tall to ride", "Name": "fair-too-tall" },
       { "WorldTextId": "fair-too-short-title", "Text": "{person} is too short to ride {ride} alone: the world concludes it from their height, the ride's minimum height, and no parent of theirs going through the height check with them. They wait here, off the ride.", "Name": "fair-too-short-title" },
       { "WorldTextId": "fair-too-tall-title", "Text": "{person} is too tall for {ride}: the world concludes it from their height and the ride's maximum height. They wait here, off the ride.", "Name": "fair-too-tall-title" },
+      { "WorldTextId": "fair-too-short-rule", "Text": "at least {cm}, or with a parent", "Name": "fair-too-short-rule" },
+      { "WorldTextId": "fair-too-tall-rule", "Text": "at most {cm}", "Name": "fair-too-tall-rule" },
       { "WorldTextId": "fair-no-start-title", "Text": "{person}: no start time is said for {ride}, and a ride that has a length lets nobody on without one. Drag them onto it to start the ride now.", "Name": "fair-no-start-title" },
       { "WorldTextId": "fair-max", "Text": "max {n} cm", "Name": "fair-max" },
       { "WorldTextId": "fair-ride-seconds", "Text": "{n} s", "Name": "fair-ride-seconds" },
